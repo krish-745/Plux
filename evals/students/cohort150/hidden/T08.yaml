@@ -118,9 +118,9 @@ goal_origin: money
 goal_events: []
 term_hours:
   semesters:
+  - 5
   - 6
   - 7
-  - 8
   real_hours:
   - 4.9
   - 4.7

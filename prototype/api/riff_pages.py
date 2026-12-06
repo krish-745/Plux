@@ -18,7 +18,7 @@ from datetime import date
 from fastapi import APIRouter, HTTPException
 from psycopg.types.json import Jsonb
 
-from prototype.api import calendar_research, challenges, db, goal_graphs, kg_read, progress, views
+from prototype.api import calendar_research, challenges, db, goal_graphs, kg_read, progress, topic_course, views
 from prototype.api.engine import world
 from prototype.api.explain import goal_name, topic_name
 
@@ -53,6 +53,40 @@ def _clock_time(minute: int) -> str:
     return f"{(h % 12) or 12}{f':{m:02d}' if m else ''} {'am' if h < 12 else 'pm'}"
 
 
+DEMO_EVENING = 19 * 60 + 40  # the time of day shown when the student's clock sits on a whole day (no time of its own)
+
+
+def _hhmm(minute: int) -> str:
+    h, m = divmod(int(minute), 60)
+    return f"{h:02d}:{m:02d}"
+
+
+def now_minute(clock: float) -> tuple[int, str]:
+    """The demo clock's time of day in minutes and where it came from: the clock's own fraction of a day, or the fixed
+    demo evening when the clock is on a whole day."""
+    frac = clock - math.floor(clock)
+    if frac > 1e-9:
+        return int(round(frac * 1440)) % 1440, "clock"
+    return DEMO_EVENING, "demo_evening"
+
+
+def free_windows(slots: list[dict], on: str, booked: list[tuple[int, int]], after: int | None = None) -> list[dict]:
+    """The day's free windows (the student's or the seeded evening ones, on that weekday) minus booked sessions, and
+    from `after` on when given (today, from now)."""
+    weekday = date.fromisoformat(on).weekday()
+    spans = sorted([s["start_minute"], s["end_minute"]] for s in slots if s["kind"] == "free" and s["weekday"] == weekday)
+    merged: list[list[int]] = []
+    for a, b in spans:
+        if merged and a <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], b)
+        else:
+            merged.append([a, b])
+    cuts = sorted(booked) + ([(0, after)] if after is not None else [])
+    for a, b in cuts:
+        merged = [[x, y] for lo, hi in merged for x, y in ((lo, min(hi, a)), (max(lo, b), hi)) if x < y]
+    return [{"from": _hhmm(a), "minutes": b - a} for a, b in merged if b - a >= 5]
+
+
 def _label(day: dict) -> dict | None:
     """The one calendar word a day carries: a holiday, an exam, or an event. None when the day is plain."""
     holiday = day.get("holiday")
@@ -62,6 +96,8 @@ def _label(day: dict) -> dict | None:
     for item in day.get("assessments") or []:
         if item.get("kind") == "exam":
             return {"word": "Exam", "kind": "exam"}
+    if day.get("kept_free"):  # a day the student keeps free (calendar_busy): its own word, like a holiday's
+        return {"word": day["kept_free"]["word"], "kind": "event"}
     for event in day.get("events") or []:
         word = event.get("label") or event.get("event")
         if word:
@@ -92,57 +128,83 @@ def _session_kind(reason: str, exam_week: bool) -> str:
 def plan_days(w, sid: str) -> dict:
     """Seven days with sessions. Uses the allocator's clock times when the student gave free windows; otherwise the
     blocks are dealt across the days in plan order against each day's calendar-weighted minutes, with no clock time."""
-    wk = views.week(w, sid)
+    wk = views.week(w, sid, rolling=True)  # today first, then the next six days (Plan v3's week, 6 Dec)
     cal = wk["calendar"]
     targets = cal.get("day_targets") or []
     schedule = cal.get("schedule") or {}
     blocks = {b["topic"]: b for b in wk["blocks"]}
     placed: dict[str, list[dict]] = {d["on"]: [] for d in cal["days"]}
+    label = topic_course.labeller(w, sid)  # the real course (code and name), else the goal: never a placeholder
 
     def session(block: dict, at: int | None = None, minutes: int | None = None) -> dict:
-        out = {"id": f"blk-{block['topic']}", "t": block["topic_name"], "course": "Goal" if block["reason"] in GOAL_REASONS else "Course",
+        out = {"id": f"blk-{block['topic']}", "t": block["topic_name"], **label(block["topic"]),
                "m": minutes if minutes is not None else block["minutes"],
-               "kind": _session_kind(block["reason"], bool(wk["exam_week"])), "card": block["topic"]}
+               "kind": _session_kind(block["reason"], bool(wk["exam_week"])), "card": block["topic"],
+               "card_id": block.get("card_id")}
         if at is not None:
             out["at"] = _clock_time(at)
         return out
 
     unscheduled: list[str] = []
+    booked: dict[str, list[tuple[int, int]]] = {d["on"]: [] for d in cal["days"]}
     if schedule.get("status") == "scheduled":
         for s in schedule["sessions"]:
             b = blocks.get(s["topic"])
             if b and s["on"] in placed:
                 placed[s["on"]].append(session(b, s["start_minute"], s["end_minute"] - s["start_minute"]))
+                booked[s["on"]].append((s["start_minute"], s["end_minute"]))
         unscheduled = list(schedule.get("unscheduled") or [])
+        why = dict(schedule.get("reasons") or {})
     else:
+        why = {}
         remaining = [max(0, int(t["minutes"])) for t in targets]
         cursor = next((i for i, d in enumerate(cal["days"]) if d["on"] == cal["today"]), 0)
+        # 6 Dec: the targets share the whole weekly budget; when the week's blocks come to less, filling each day to
+        # its full target piles them on the first days and leaves the last ones empty. Scale the targets from today on
+        # to what is planned (a block that no longer fits anywhere goes on the roomiest day), so the week spreads over all its days.
+        ahead = sum(remaining[cursor:])
+        planned = sum(b["minutes"] for b in wk["blocks"])
+        if ahead and planned < ahead:
+            k = min(1.0, planned / ahead)
+            remaining = [r if i < cursor else int(round(r * k)) for i, r in enumerate(remaining)]
         for b in wk["blocks"]:
             need = b["minutes"]
+            # first fit from today: a block goes on the earliest day with room for it, so a long block that skips a
+            # short day leaves that day's room to the small blocks after it (today was coming out empty, 6 Dec)
             fit = next((i for i in range(cursor, len(remaining)) if remaining[i] >= need), None)
             if fit is None:
-                tail = [(remaining[i], i) for i in range(cursor, len(remaining)) if remaining[i] > 0]
-                fit = max(tail)[1] if tail else None
+                # bigger than any day's room: the roomiest day takes it
+                tail = [(remaining[i], -i) for i in range(cursor, len(remaining)) if remaining[i] > 0]
+                fit = -max(tail)[1] if tail else None
             if fit is None:
                 unscheduled.append(b["topic"])
+                why[b["topic"]] = "no study time left this week from today"
                 continue
             remaining[fit] -= need
-            cursor = fit
             placed[cal["days"][fit]["on"]].append(session(b))
     today = cal["today"]
+    now, now_source = now_minute(w.clock(sid))
+    slots = cal.get("slots") or []
     days = []
     for d in cal["days"]:
         on = date.fromisoformat(d["on"])
         days.append({"on": d["on"], "d": "Today" if d["on"] == today else WEEKDAYS[on.weekday()],
                      "date": f"{WEEKDAYS[on.weekday()]} {on.day}" if d["on"] == today else str(on.day),
-                     "label": _label(d), "busy": _busy(cal.get("slots") or [], d), "sessions": placed[d["on"]]})
+                     "label": _label(d), "busy": _busy(cal.get("slots") or [], d), "kept_free": d.get("kept_free"),
+                     "sessions": placed[d["on"]],
+                     # free time left that day (today: from now on), e.g. [{"from": "20:30", "minutes": 25}]
+                     "free_windows": [] if d["on"] < today else free_windows(
+                         slots, d["on"], booked[d["on"]], now if d["on"] == today else None)})
     # `minutes` is what sits on the days (from today on); late in the week less fits than the week's kept blocks, the
     # rest are in `unscheduled`. `planned_minutes` is the week's kept blocks.
     placed_minutes = sum(s["m"] for d in days for s in d["sessions"])
-    return {"version": wk["version"], "today": today, "budget_minutes": wk["budget_minutes"], "minutes": placed_minutes,
+    return {"version": wk["version"], "today": today, "now": _hhmm(now), "now_source": now_source,
+            "budget_minutes": wk["budget_minutes"], "minutes": placed_minutes,
             "planned_minutes": wk["minutes"],
             "exam_week": wk["exam_week"], "schedule_status": schedule.get("status") or "scheduled", "days": days,
-            "unscheduled": [{"topic": t, "name": topic_name(t)} for t in unscheduled]}
+            "classes_known": schedule.get("classes_known"),  # false: placed in the free windows without a class list
+            "unscheduled": [{"topic": t, "name": topic_name(t),
+                             "reason": why.get(t) or (schedule.get("reasons") or {}).get(t)} for t in unscheduled]}
 
 
 def _kind(row: dict) -> str:
@@ -199,16 +261,21 @@ def goals_overview(w, sid: str) -> dict:
     p = w.profile(sid)
     states = w.states(sid)
     own = list(dict.fromkeys([p.goal_id, *p.goal_ids]))
+    _claimed, checked = progress.outside_status(sid)  # an outside skill counts as proven once its return check passed
     out = []
     for gid, goal in w.kg.goals.items():
         targets = list(goal.targets)
+        ext = [t for t in w.kg.ext_goal_targets.get(gid, {}) if t not in goal.targets]
         scope = goal_graphs.plan_scope(w.kg, gid)
-        total = sum(goal.weights.get(t, 1.0) for t in targets)
+        total = sum(goal.weights.get(t, 1.0) for t in targets) + len(ext)
+        in_course = sum(1 for t in targets if t in states and states[t].proficiency_demonstrated)
+        outside_proven = sum(1 for t in ext if t in checked)
         share = sum(goal.weights.get(t, 1.0) for t in targets if t in states and states[t].proficiency_demonstrated)
         out.append({"id": gid, "name": goal.name, "lead": gid == p.goal_id, "own": gid in own,
-                    "ready": round(100 * share / total) if total else 0,
-                    "proven": sum(1 for t in targets if t in states and states[t].proficiency_demonstrated),
-                    "of": len(targets), "mapped": scope["mapped"], "plan_mode": scope["plan_mode"]})
+                    "ready": round(100 * (share + outside_proven) / total) if total else 0,
+                    "proven": in_course + outside_proven, "of": len(targets) + len(ext),
+                    "outside_proven": outside_proven, "outside_of": len(ext),
+                    "mapped": scope["mapped"], "plan_mode": scope["plan_mode"]})
     out.sort(key=lambda g: (own.index(g["id"]) if g["own"] else len(own), g["name"]))
     return {"goal_id": p.goal_id, "goals": out}
 

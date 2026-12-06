@@ -615,6 +615,7 @@ class _Run:
         self.planner = True
         if "semester" in new:  # prerequisites must be taught in the same or an earlier semester: re-check both ways
             self.moves.append({"course": op.id, "from": row["semester"], "to": new["semester"]})
+            self._warn_load(op.id, new["semester"])
             # what this course needs: requires leaving its own skills
             for r in self.all("""SELECT e.src FROM kg_edges e JOIN kg_skills s ON s.id = e.src
                                  WHERE e.type = 'requires' AND s.course_id = %s""", (op.id,)):
@@ -627,6 +628,38 @@ class _Run:
                                                 AND n.kind = 'topic' WHERE t.dst = %s AND t.type = 'part_of'))""",
                               (op.id, op.id)):
                 self.requires_src.add(r["src"])
+
+    def _warn_load(self, cid: str, sem: int) -> None:
+        """A move can make every student's plan for that semester impossible: warn when the semester's weekly contact
+        hours (L + T + P of its Core courses, this one included) pass the ordinance cap, so the page says so before
+        Apply and not after minutes of failed re-plans. The cap is the verified rule row (seed/rules
+        contact_hours_max_sem, as the planner reads it); with no verified row there is no warning."""
+        from experiments.prototype_1_3.rules import REAL_RULES
+
+        rule = REAL_RULES["academic_rules"].scalar("contact_hours_max_sem")
+        try:
+            cap = float(rule.row["value"]) if rule else None
+        except (KeyError, TypeError, ValueError):
+            cap = None
+        if cap is None:
+            return
+        mine = self.one("SELECT programmes FROM kg_courses WHERE id = %s", (cid,))["programmes"] or []
+
+        def hours(ltpc: str | None) -> int:
+            try:
+                return sum(int(x) for x in (ltpc or "").split("-")[:3])
+            except ValueError:
+                return 0
+
+        total = 0  # per programme (a student sees one programme's courses): the heaviest one counts
+        for prog in mine:
+            rows = self.all("SELECT ltpc FROM kg_courses WHERE semester = %s AND course_type = 'Core' "
+                            "AND %s = ANY(programmes)", (sem, prog))
+            total = max(total, sum(hours(r["ltpc"]) for r in rows))
+        if total > cap:
+            self.warnings.append(f"Semester {sem} would have {total} contact hours a week with {cid}; the cap is "
+                                 f"{cap:g}. Students' plans for that semester are likely "
+                                 "to fail to re-plan (the old plan stays), and Apply can take several minutes.")
 
     def requires(self, op: Requires) -> None:
         s = self.node(op.skill)
@@ -1073,9 +1106,13 @@ def _registration_updates(cs: ChangeSet, sids: list[str]) -> tuple[dict[str, lis
 
 
 def _kept_registered(cs: ChangeSet, sids: list[str]) -> list[str]:
-    """Keep a student's current plan when a course is removed or hidden mid-semester."""
+    """Keep a student's current plan when a course she is registered for this semester is removed, hidden or moved
+    to another semester mid-semester: the registration holds until the semester ends (a hard rule in the planner),
+    so re-planning her against the moved course is infeasible (found 6 Dec: CSX19 to semester 6 left 13 semester-5
+    students with RulesInfeasible OFFERED_CSX19)."""
     affected = {op.id for op in cs.ops if isinstance(op, RemoveCourse)
-                or isinstance(op, SetAvailable) and not op.available}
+                or isinstance(op, SetAvailable) and not op.available
+                or isinstance(op, SetCourse) and op.semester is not None}
     if not affected or not sids:
         return []
     with db.cursor() as cur:
@@ -1119,6 +1156,9 @@ def apply(cs: ChangeSet, follow_up: bool = True) -> dict:
         if follow_up:
             out["follow_up"] = _safe_after(cs.graph, out["planner"]["reload"], sids,
                                            f"the catalogue changed: {cs.title}", registrations_after)
+            failed = ((out["follow_up"] or {}).get("replan_summary") or {}).get("message")
+            if failed:  # never silent: the apply answer names the students left on their old plan
+                out["warnings"] = [*(out.get("warnings") or []), failed]
         return out
 
 
@@ -1287,8 +1327,22 @@ def after_change(graph: str, planner: bool, sids: list[str], reason: str,
         if sids:
             w = _world()
             out["replans"] = w.admin_replan([s for s in sids if s in w.student_ids], reason)
+            out["replan_summary"] = replan_summary(out["replans"])
     out["seconds"] = round(time.monotonic() - t0, 2)
     return out
+
+
+def replan_summary(replans: dict[str, dict]) -> dict:
+    """Counts by outcome and every student whose plan could not be rebuilt, with why (kept on the old plan)."""
+    counts: dict[str, int] = {}
+    for r in replans.values():
+        counts[r.get("status") or "failed"] = counts.get(r.get("status") or "failed", 0) + 1
+    failed = [{"student": sid, "status": r.get("status"), "error": r.get("error")}
+              for sid, r in sorted(replans.items()) if r.get("status") in ("failed", "invalid")]
+    line = (f"{len(failed)} student plan{'s' if len(failed) != 1 else ''} could not be rebuilt and kept the old plan: "
+            + ", ".join(f"{f['student']} ({f['error']})" for f in failed[:5]) + ("..." if len(failed) > 5 else "")
+            ) if failed else None
+    return {"counts": counts, "failed": failed, "message": line}
 
 
 def refresh_readers() -> None:
@@ -1493,8 +1547,12 @@ def _log_edit(change_id: int, title: str, what: str, status: str, follow_up: dic
     """T256: every apply and undo from the admin console leaves a row in the admin edit log (p1_admin_edits). Source
     'course-changes' keeps reset from trying to restore it: reset undoes the change sets themselves."""
     try:
-        rp = [{"student": sid, "status": r.get("status"), "version": r.get("version")}
+        rp = [{"student": sid, "status": r.get("status"), "version": r.get("version"),
+               **({"error": r["error"]} if r.get("error") else {})}
               for sid, r in ((follow_up or {}).get("replans") or {}).items() if isinstance(r, dict)][:300]
+        failed = ((follow_up or {}).get("replan_summary") or {}).get("message")
+        if failed:  # the status stays (readers filter on it); the message names who kept the old plan
+            title = f"{title}. {failed}"
         with db.cursor() as cur:
             cur.execute("INSERT INTO p1_admin_edits (source, kind, target, what, before, after, replans, status, message) "
                         "VALUES ('course-changes','course',%s,%s,NULL,%s,%s,%s,%s)",

@@ -12,7 +12,9 @@ const config: NextConfig = {
   // second dev mount would lose the sky's WebGL context.
   reactStrictMode: false,
   // Kubai's barrel lists 800+ icons; only the few we import should reach the bundle.
-  experimental: { optimizePackageImports: ['kubai-icons-react'] },
+  // proxyTimeout: the /api rewrite gives up after 30 s by default, but admin's reset (about 55 s) and a catalogue-wide
+  // course change (every affected student re-planned) take longer. The backend finished; the browser saw a hang-up.
+  experimental: { optimizePackageImports: ['kubai-icons-react'], proxyTimeout: 180_000 },
   // Our own backend (prototype/api, uvicorn on 8000), same origin for the browser. Not an outside call.
   async rewrites() {
     const api = process.env.FUNDA_API ?? 'http://127.0.0.1:8000'

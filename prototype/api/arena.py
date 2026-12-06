@@ -6,7 +6,7 @@ own seeded key. Every finished run is one row in `p1_arena_runs`; the page's "pl
 the level of each axis on the tape are read back from those rows, so the tape only claims a level for an axis a
 graded run has scored (an axis nobody scored is level 0, "Not graded yet").
 
-    GET  /api/students/{sid}/arena                      goal, levels per axis, played, ghost, next exam
+    GET  /api/students/{sid}/arena                      goal, the track's rooms, levels per axis, played, ghost, next exam
     GET  /api/students/{sid}/arena/practice/{room}      questions of a practice desk (no keys)
     POST /api/students/{sid}/arena/practice/{room}/check   one answer (or "show me"), graded; hints use /api/items/{id}/hint
     POST /api/students/{sid}/arena/practice/{room}/finish  the whole desk re-graded and recorded (never moves a level)
@@ -33,6 +33,7 @@ from fastapi import APIRouter, HTTPException
 from psycopg.types.json import Jsonb
 from pydantic import BaseModel, ConfigDict, Field
 
+from bank.games.market_making.engine import Game
 from prototype.api import arena_studio, db, grading, kg_read
 from prototype.api.engine import world
 from prototype.api.studio import marking
@@ -46,13 +47,141 @@ GOALS = {"goal_software_engineer": "backend", "goal_ai_engineer": "backend", "go
          "goal_quant": "quant", "goal_founder": "founder",
          # the engine's own goal ids (what a student's profile holds), the same three tracks
          "GOAL_SDE": "backend", "GOAL_AI": "backend", "GOAL_GATE_CS": "backend",
-         "GOAL_QUANT": "quant", "GOAL_FOUNDER": "founder"}
+         "GOAL_QUANT": "quant", "GOAL_FOUNDER": "founder",
+         # nearest of the three tracks; civil services (goal_upsc / GOAL_CIVIL_SERVICES) has none, so it stays null
+         "goal_designer": "founder", "goal_ms": "backend", "GOAL_DESIGNER": "founder",
+         "GOAL_HIGHER_STUDIES": "backend", "GOAL_FINANCE": "quant"}
+# Each room the Arena runs, as the frontend's room catalogue names it (riffs/arena/v2/data.ts ROOMS): minutes and
+# kind (test = timed and marked by code, talk = a fixed-rubric conversation, practice = hints free, game = scored play).
+ROOMS = {
+    "oa": ("Online assessment mock", 20, "test"), "osmid": ("OS mid-sem paper", 25, "test"),
+    "tech": ("Technical round", 15, "talk"), "trees": ("Practice: trees", 8, "practice"),
+    "viva": ("Project viva", 10, "talk"), "pitch": ("Seed pitch", 15, "talk"), "prof": ("Meet a professor", 10, "talk"),
+    "quantpath": ("Dice and expectation", 30, "practice"), "quanttest": ("Quant online test", 60, "test"),
+    "sprint": ("Mental maths sprint", 8, "game"), "market": ("Market-making", 6, "game"),
+    "customer": ("Customer interview", 12, "talk"),
+}
+# The rooms each track offers, first offered first (the frontend's OFFERS: up next, first, also; quant adds its test).
+TRACK_ROOMS = {
+    "backend": ("oa", "tech", "trees", "viva", "osmid"),
+    "quant": ("quantpath", "quanttest", "sprint", "market", "trees", "oa"),
+    "founder": ("customer", "pitch", "viva", "prof"),
+}
+
+
+# The skill cards (kg/cards.json ids) each room works, as the frontend's ROOM_SKILLS lists them; the quant test is
+# its own brief's parts: timed probability and mental-maths sections, then a market-making game.
+ROOM_SKILLS = {
+    "oa": ("arrays", "graphs", "timed_sets"), "osmid": ("scheduling",), "tech": ("databases", "networks"),
+    "trees": ("search_trees", "recursion"), "viva": ("deployed_project", "code_review"),
+    "pitch": ("pitching", "unit_economics"), "prof": ("h_research_and_sop",),
+    "quantpath": ("q_combinatorics_ev", "probability"),
+    "quanttest": ("probability", "q_mental_arithmetic", "q_market_making"),
+    "sprint": ("q_mental_arithmetic",), "market": ("q_market_making",), "customer": ("customer_interviews",),
+}
+# A room that is a paper of the term's own exams: the next one (mid-sem, else end-sem) comes from the academic calendar
+ROOM_TERM_EXAM = {"osmid": ("mid_sem_exam", "end_sem_exam")}
+_STATE_RANK = {"proven": 0, "review_due": 1, "practising": 2, "you_said_so": 3, "not_started": 4}
+_STATE_WORDS = {"proven": "proven", "review_due": "proven, review due", "practising": "practising",
+                "you_said_so": "you said so, not checked yet", "not_started": "not started"}
+
+
+def rooms(track: str | None, sid: str | None = None) -> list[dict]:
+    """The rooms of one track, in offer order; none for a goal with no track (civil services). With a student, each
+    room says why from their model (its first card not yet proven, and where that card stands) and what is coming up
+    on their calendar for it (null when nothing is)."""
+    ids = TRACK_ROOMS.get(track or "", ())
+    out = [{"id": r, "name": ROOMS[r][0], "minutes": ROOMS[r][1], "kind": ROOMS[r][2], "skills": list(ROOM_SKILLS[r])}
+           for r in ids]
+    if sid is None or not out:
+        return out
+    states, upcoming = _card_states(sid), _upcoming_for(sid)
+    for room in out:
+        room["why"] = _why(room["skills"], states) if states is not None else None
+        room["upcoming"] = upcoming(room["id"], room["skills"])
+    return out
+
+
+def _card_states(sid: str) -> dict[str, str] | None:
+    """card id -> the best proof state of the student's /model rows on that card; None while they have no plan yet."""
+    from prototype.api import views
+
+    try:
+        topics = views.model(world(), sid)["topics"]
+    except KeyError:  # no plan yet, so no model to read
+        return None
+    best: dict[str, str] = {}
+    for row in topics:
+        c, st = row.get("card"), row.get("state")
+        if c and st in _STATE_RANK and _STATE_RANK[st] < _STATE_RANK.get(best.get(c, ""), 9):
+            best[c] = st
+    return best
+
+
+def _why(skills: list[str], states: dict[str, str]) -> str | None:
+    from prototype.api import card_ids
+
+    names = {c["id"]: c["name"] for c in card_ids.cards()}
+    known = [c for c in skills if c in names]
+    if not known:
+        return None
+    card = next((c for c in known if states.get(c, "not_started") not in ("proven", "review_due")), known[0])
+    return f"{names[card]} · {_STATE_WORDS[states.get(card, 'not_started')]}"
+
+
+def _upcoming_for(sid: str):
+    """room -> the next exam on this student's calendar for a course they take that teaches the room's cards: an exam
+    they added, else (for a room that is a term paper) the term's own exam from the academic calendar."""
+    from datetime import date as _date
+
+    from prototype.api import calendar_student
+
+    w = world()
+    try:
+        p, timeline = w.profile(sid), calendar_student.term_timeline(w, sid)
+        exams = calendar_student.personal_exams(sid)
+    except Exception:  # noqa: BLE001 - no calendar for this student: nothing is coming up
+        log.warning("arena: no calendar for %s", sid, exc_info=True)
+        return lambda room, skills: None
+    today = _date.fromisoformat(timeline["today"])
+    names = kg_read.course_names()
+
+    def at(day: _date) -> dict:
+        return {"date": day.isoformat(), "days": (day - today).days}
+
+    def upcoming(room: str, skills: list[str]) -> dict | None:
+        topics = {t for c in skills for t in (getattr(w, "c2l", {}) or {}).get(c, ())}
+        taking = [c for c in p.registered_courses if c in w.kg.courses and topics & set(w.kg.courses[c].teaches)]
+        if not taking:
+            return None
+        for e in exams:
+            if e["course_id"] in taking and e["exam_date"] >= today:
+                return {"kind": "exam", "course_id": e["course_id"],
+                        "name": names.get(e["course_id"], {}).get("name"), **at(e["exam_date"])}
+        kinds = ROOM_TERM_EXAM.get(room, ())
+        spans = sorted((s for s in timeline.get("spans", []) if s["kind"] in kinds and s["end"] >= today.isoformat()),
+                       key=lambda s: s["start"])
+        if not spans:
+            return None
+        span = spans[0]
+        return {"kind": span["kind"], "label": span["label"], "course_id": taking[0],
+                "name": names.get(taking[0], {}).get("name") or w.kg.courses[taking[0]].title,
+                **at(max(today, _date.fromisoformat(span["start"])))}
+
+    return upcoming
+
+
 TITLES = {"oa": "Online assessment mock", "osmid": "OS mid-sem paper", "tech": "Technical round", "viva": "Project viva",
-          "pitch": "Seed pitch", "prof": "Meet a professor", "trees": "Practice: trees", "sprint": "Mental maths sprint"}
+          "pitch": "Seed pitch", "prof": "Meet a professor", "trees": "Practice: trees", "sprint": "Mental maths sprint",
+          "plan": "Practice: your plan", "market": "Market-making", "customer": "Customer interview",
+          "quantpath": "Practice: dice and expectation"}
 
 # Skills each practice desk and past paper draws questions from (seed graph skill ids; the first with questions win).
 PRACTICE = {"trees": {"n": 4, "skills": ["x_bst_insert_delete", "trees_properties", "x_trees_and_bst_traversals",
-                                         "m_way_search_trees", "x_trees_and_bst_lca", "x_fenwick_tree"]}}
+                                         "m_way_search_trees", "x_trees_and_bst_lca", "x_fenwick_tree"]},
+            # ROOM_SKILLS' q_combinatorics_ev / probability have no questions; these are the seed skills that do (MCQs: 7, 9, 28, 33, 14)
+            "quantpath": {"n": 5, "skills": ["permutations_combinations", "discrete_expectation_linearity", "expectation_variance",
+                                             "probability_axioms", "conditional_probability_bayes"]}}
 PAPERS = {"osmid": {"n": 5, "minutes": 25, "skills": ["process_concept", "paging", "page_replacement", "deadlock_conditions",
                                                        "mutex_semaphores", "fcfs_sjf_srtf", "tlb", "context_switching",
                                                        "demand_paging", "critical_section_problem"]}}
@@ -168,9 +297,18 @@ def home(sid: str) -> dict:
     goal_id = getattr(world().profile(sid), "goal_id", None)
     played = [{"id": str(r["id"]), "room": r["room"], "title": r["title"], "state": r["state"], "headline": r["headline"],
                "at": r["finished_at"].isoformat()} for r in reversed(runs[:40])]  # oldest first: one cell each
-    return {"goal": GOALS.get(goal_id or ""), "goal_id": goal_id, "levels": _levels(runs), "played": played,
+    track = GOALS.get(goal_id or "")
+    return {"goal": track, "goal_id": goal_id, "rooms": rooms(track, sid), "levels": _levels(runs), "played": played,
             "ghost": _ghost(runs), "upcoming": _upcoming(sid), "solo": _solo(runs),
-            "recipe": RECIPE}
+            "plan": _plan_home(sid), "recipe": RECIPE}
+
+
+def _plan_home(sid: str) -> dict:
+    """What the plan desk will draw from, for the roster's line: the first few topic names and how many there are."""
+    from prototype.api.explain import topic_name
+
+    skills = _plan_skills(sid)
+    return {"topics": [topic_name(t) for t in skills[:3]], "n": len(skills)}
 
 
 # ---------------------------------------------------------------------------------------------- questions
@@ -242,7 +380,34 @@ class Finish(BaseModel):
     tries: list[Pick] = Field(max_length=20)
 
 
-def _practice(room: str) -> dict:
+PLAN_DESK_N = 5
+
+
+def _plan_skills(sid: str, limit: int = 12) -> list[str]:
+    """The student's own open topics, in plan order: today's step first, then this week's blocks (6 Dec). The plan desk
+    draws from these, so the Arena follows what the plan has the student on now, not a fixed topic list."""
+    from prototype.api import views
+
+    w = world()
+    out: list[str] = []
+    try:
+        step = (views.today(w, sid, 30) or {}).get("step") or {}
+        if step.get("topic"):
+            out.append(step["topic"])
+    except Exception:  # noqa: BLE001 - no step is a normal state (a holiday, everything done)
+        log.debug("arena plan desk: no step for %s", sid, exc_info=True)
+    try:
+        for b in views.week(w, sid, rolling=True)["blocks"]:
+            if b["topic"] not in out:
+                out.append(b["topic"])
+    except Exception:  # noqa: BLE001 - a student with no plan yet gets no plan desk, never a 500
+        log.warning("arena plan desk: no week for %s", sid, exc_info=True)
+    return out[:limit]
+
+
+def _practice(room: str, sid: str | None = None) -> dict:
+    if room == "plan" and sid is not None:
+        return {"n": PLAN_DESK_N, "skills": _plan_skills(sid)}
     if room not in PRACTICE:
         raise HTTPException(404, "no such practice desk")
     return PRACTICE[room]
@@ -287,7 +452,7 @@ def _only_served(items: list[str], ids: list[str]) -> None:
 @router.get("/practice/{room}")
 def practice_set(sid: str, room: str) -> dict:
     _sid(sid)
-    cfg = _practice(room)
+    cfg = _practice(room, sid)
     qs = _questions(cfg["skills"], cfg["n"], past=False, exclude=_seen_in_practice(sid, room))
     if len(qs) < cfg["n"]:  # the desk has run out of fresh questions: start the bank over rather than go empty
         qs = _questions(cfg["skills"], cfg["n"], past=False, exclude=[])
@@ -299,7 +464,8 @@ def practice_set(sid: str, room: str) -> dict:
 def practice_check(sid: str, room: str, body: Pick) -> dict:
     """One answer, graded by code; `shown` reveals instead (no evidence either way, remembered like main.submit)."""
     _sid(sid)
-    _practice(room)
+    if room != "plan":  # the plan desk has no fixed config; what it served is checked below
+        _practice(room)
     _only_served(_served(sid, room, "practice")[1], [body.item_id])
     out = _check_one(body.item_id, body.response, body.shown)
     if body.shown:
@@ -313,7 +479,8 @@ def practice_check(sid: str, room: str, body: Pick) -> dict:
 def practice_finish(sid: str, room: str, body: Finish) -> dict:
     """Re-grade the desk from the item ids and picks, record it. Practice never moves a level; it feeds the solo rate."""
     _sid(sid)
-    _practice(room)
+    if room != "plan":  # the plan desk has no fixed config; what it served is checked below
+        _practice(room)
     served_id, served = _served(sid, room, "practice")
     _only_served(served, [t.item_id for t in body.tries])
     rows = [{**_check_one(t.item_id, t.response, t.shown), "hints": t.hints} for t in body.tries]
@@ -455,6 +622,25 @@ RUBRICS: dict[str, list[tuple[str, list[Check], str]]] = {
                       ("a specific idea", ["idea", "propose", "i would like to try", "i could try"]),
                       ("a way to follow up", ["email", "send", "follow up", "after this", "write to you"])],
          "Say what they get and leave a way to follow up."),
+    ],
+    # Mom Test style: past behaviour and costs earn marks, pitching and "would you" questions earn none
+    "customer": [
+        ("Asking", [("about the last time", ["last time", "last week", "yesterday", "walk me through", "tell me about the last"]),
+                    ("how often or how much", ["how often", "how much", "how many", "every day", "per day", "a week"]),
+                    ("what they do today", ["how do you", "what do you do", "what do you use", "right now", "at the moment"])],
+         "Ask about the last time it happened: walk me through your last lunch rush, and how much did you lose?"),
+        ("Listening", [("a follow-up why", ["why", "what happened", "what made", "how come"]),
+                       ("asking for more", ["tell me more", "go on", "say more", "such as", "for example"]),
+                       ("using their words", ["you said", "you mentioned", "earlier you", "you told me"])],
+         "Pick up what they said: you mentioned the queue, why does it build up then? Tell me more."),
+        ("Numbers", [("a cost or price", ["rupees", "cost", "pay for", "spend", "margin", "price"]),
+                     ("a count or rate", ["how many", "per day", "per hour", "a day", "an hour", "percent", "every"]),
+                     ("waste or loss", ["waste", "unsold", "throw", "lose", "loss", "left over", "leftover"])],
+         "Get the numbers from them: how many plates a day, what does a plate cost you, how much goes unsold."),
+        ("Clarity", [("a plain opening", ["i am", "i'm", "thanks for", "thank you for", "i'd like to learn", "i want to learn"]),
+                     ("one question at a time", ["what", "how", "when", "who", "where"]),
+                     ("a close", ["thank", "that helps", "that's helpful", "one last", "anything else"])],
+         "Say why you are here, ask one open question at a time, and close with anything else I should know."),
     ],
 }
 
@@ -640,6 +826,118 @@ def sprint_finish(sid: str, run: UUID) -> dict:
                      run_id=run)
     return {"run_id": rid, "score": score, "right": right, "wrong": wrong, "reached": reached, "ticks": ticks,
             "accuracy": round(acc, 3), "headline": head, "ghost": ghost, "past_ghost": past}
+
+
+# ---------------------------------------------------------------------------------------------- market-making
+
+MARKET_TURNS = 4
+MARKET_DICE = 3
+# Prices are integer half-points (the engine works in whole ticks): 21 means 10.5, the mean of three dice.
+MARKET_START = 21
+
+
+def _market_scenario(seed: int, dice: list[int]) -> dict:
+    """The engine's own scenario shape (bank/games/market_making/scenarios.json), cut to 4 rounds. Round r's quote
+    meets a fair value that already holds die r (a jump of 2d-7 half-points off the mean), so informed traders
+    know what the die said. volatility adds a small drift the student never sees: that is the hidden part."""
+    return {"seed": seed, "description": "Three dice", "start": MARKET_START, "turns": MARKET_TURNS, "trend": 0,
+            "volatility": 1, "jumps": {str(i): 2 * d - 7 for i, d in enumerate(dice)}, "informed": 0.4, "traders": 3,
+            "limit": 10, "tick_size": 1, "spread_band": [2, 6]}
+
+
+def _market_game(d: dict) -> Game:
+    """Replay the saved quotes through the engine: same seed, same quotes, same fills, nothing else stored."""
+    game = Game(_market_scenario(d["seed"], d["dice"]))
+    for q in d["quotes"]:
+        game.quote(q["bid"], q["ask"], q["size"])
+    return game
+
+
+def _market_public(d: dict, game: Game) -> dict:
+    """What the student may see: dice shown so far, their own fills and position. Never the fair value."""
+    turn = game.turn
+    shown = d["dice"][:min(turn + 1, MARKET_DICE)] if turn < MARKET_TURNS else d["dice"]
+    rounds = [{"bid": q["bid"], "ask": q["ask"], "size": q["size"], "fills": [{k: t[k] for k in ("side", "price", "size")} for t in row["trades"]]}
+              for q, row in zip(d["quotes"], game.history)]
+    return {"turn": min(turn + 1, MARKET_TURNS), "turns": MARKET_TURNS, "done": turn >= MARKET_TURNS, "dice_shown": shown,
+            "new_die": None if turn >= MARKET_TURNS or turn >= MARKET_DICE else d["dice"][turn],
+            "prior": MARKET_START, "unit": "half-points", "inventory": game.inventory, "inventory_limit": game.scenario["limit"],
+            "cash": game.cash, "rounds": rounds}
+
+
+def _market_row(conn, sid: str, run: UUID, *, lock: bool = False) -> dict:
+    row = conn.execute("SELECT id, detail, finished_at FROM p1_arena_runs WHERE student_id=%s AND id=%s AND room='market'"
+                       + (" FOR UPDATE" if lock else ""), (sid, run)).fetchone()
+    if row is None:
+        raise HTTPException(404, "no such market run")
+    return row
+
+
+@router.post("/market", status_code=201)
+def market_start(sid: str) -> dict:
+    """A new market: three hidden dice and a seed, kept server-side. An unfinished run is dropped, as the sprint does."""
+    _sid(sid)
+    rng = random.SystemRandom()
+    detail = {"seed": rng.randrange(1, 2**31), "dice": [rng.randint(1, 6) for _ in range(MARKET_DICE)], "quotes": [], "started_at": _now()}
+    rid = uuid4()
+    with db.connect(autocommit=False) as conn:
+        conn.execute("DELETE FROM p1_arena_runs WHERE student_id=%s AND room='market' AND finished_at IS NULL", (sid,))
+        conn.execute("""INSERT INTO p1_arena_runs (id, student_id, room, kind, title, state, headline, detail)
+                        VALUES (%s,%s,'market','market',%s,'live','',%s)""", (rid, sid, TITLES["market"], Jsonb(detail)))
+    return {"run_id": str(rid), **_market_public(detail, _market_game(detail))}
+
+
+class MarketQuote(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    bid: int = Field(ge=0, le=100)
+    ask: int = Field(ge=0, le=100)
+    size: int = Field(1, ge=1, le=5)
+
+
+@router.post("/market/{run}/quote")
+def market_quote(sid: str, run: UUID, body: MarketQuote) -> dict:
+    """One round: the engine fills the two-sided quote against its traders. Returns this round's fills and the next state."""
+    _sid(sid)
+    if body.bid >= body.ask:
+        raise HTTPException(422, "the bid must be below the ask")
+    with db.connect(autocommit=False) as conn:
+        row = _market_row(conn, sid, run, lock=True)
+        d = row["detail"]
+        if row["finished_at"] is not None:
+            raise HTTPException(409, "this market is over")
+        if len(d["quotes"]) >= MARKET_TURNS:
+            raise HTTPException(409, "all four rounds are quoted; finish the run")
+        game = _market_game(d)
+        fills = game.quote(body.bid, body.ask, body.size)
+        d["quotes"].append({"bid": body.bid, "ask": body.ask, "size": body.size})
+        conn.execute("UPDATE p1_arena_runs SET detail=%s WHERE student_id=%s AND id=%s", (Jsonb(d), sid, run))
+    return {"fills": fills, **_market_public(d, game)}
+
+
+@router.post("/market/{run}/finish")
+def market_finish(sid: str, run: UUID) -> dict:
+    """Score by code from the engine's own metrics, record it, and only now reveal the dice and the true value."""
+    _sid(sid)
+    with db.connect(autocommit=False) as conn:
+        row = _market_row(conn, sid, run, lock=True)
+        d = row["detail"]
+        if row["finished_at"] is not None:
+            raise HTTPException(409, "this market is already recorded")
+        if len(d["quotes"]) < MARKET_TURNS:
+            raise HTTPException(409, f"quote all {MARKET_TURNS} rounds first")
+        game = _market_game(d)
+    m = game.scores()
+    pnl = m["pnl"]
+    in_band = round(m["spread_discipline"] * MARKET_TURNS)
+    fair = game.history[-1]["fair"]
+    head = f"P&L {'+' if pnl >= 0 else '−'}{abs(pnl)} over {MARKET_TURNS} rounds"
+    # A fixed-scenario room: practice, so the record caps it at Solid. Bands are the room's own, in half-points.
+    rid = record_run(sid, room="market", kind="market", state="practice", headline=head, score=pnl, of=None,
+                     axes={"Probability": {"level": _band(pnl, (1, 5, 9, 13)), "note": f"P&L {pnl} against a hidden sum of {sum(d['dice'])}"},
+                           "Numbers": {"level": _band(in_band, (1, 2, 3, 4)), "note": f"{in_band} of {MARKET_TURNS} spreads inside 2 to 6 half-points"}},
+                     detail={**d, "metrics": m, "fair": fair, "recipe": RECIPE}, run_id=run)
+    return {"run_id": rid, "headline": head, "pnl": pnl, "metrics": m, "dice": d["dice"], "sum": sum(d["dice"]),
+            "fair": fair, "fair_value": fair / 2, "rounds": _market_public(d, game)["rounds"]}
 
 
 # ---------------------------------------------------------------------------------------------- Studio hand-in

@@ -20,6 +20,7 @@ import { splitCitations } from './parts/words'
 import { TOOL_CARDS } from './cards'
 import { PART_CARDS } from './parts/ToolCards'
 import { Cite } from './parts/Cite'
+import { RichText, isRich } from './parts/RichText'
 import type { Source } from './parts/types'
 import { ToolCall, ToolGroup } from './tools'
 import { STREAM_MS, STREAM_WORDS, useChat, useChatMaybe } from './runtime'
@@ -399,6 +400,8 @@ export function StreamingText({ text, live = false, reveal = false, className, c
   const first = useRef<number | null>(null)
   if (first.current === null) first.current = shown.length
   const plain = pieces.map((p) => ('text' in p ? p.text : '')).join('').replace(/\s+([.,;:])/g, '$1')
+  /* a reply with lines, lists, bold or code keeps its shape: paragraphs and lists, not one run of words */
+  if (!cite && isRich(text)) return <RichText text={text} className={className} live={live || revealing} />
   const Line = cite ? 'div' : 'p'
   let n = 0
   return (

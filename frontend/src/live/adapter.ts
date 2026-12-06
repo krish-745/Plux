@@ -88,6 +88,8 @@ export function toFront(d: BackendComponent, prompt?: string): Front {
   }
 }
 
+const CHECKED = new Set(['tree', 'funnel', 'stack', 'table', 'equation', 'schedule', 'matrix', 'contrast'])
+
 /** The Board's part ids for a backend target's part (`node:8`, `row:2`). Empty for the whole component. */
 export function partsFor(kind: Kind, data: unknown, part?: string): string[] {
   if (!part) return []
@@ -193,6 +195,72 @@ export interface LiveBoardState {
 }
 export const emptyBoard = (): LiveBoardState => ({ template: 'single', drawSlot: 'main', drawn: false, writes: [], figures: [], zoom: null, cites: [], checkpoints: [], marked: [] })
 
+/** A topic's map as the backend sends it (live_tools.explain_draft): the topic `this`, what it needs (`p0`…), what it
+ *  opens (`n0`…), edges [from, to, relation]. */
+export interface Diagram { component: 'diagram'; nodes: { id: string; label: string }[]; edges: [string, string, string?][] }
+
+/** Wraps a label at `max` characters a line, at most three lines (the last ends in an ellipsis if it was cut). */
+function wrapLabel(text: string, max = 20): string[] {
+  const out: string[] = []
+  let cur = ''
+  for (const w of text.split(/\s+/).filter(Boolean)) {
+    if (cur && (cur + ' ' + w).length > max) { out.push(cur); cur = w } else cur = cur ? `${cur} ${w}` : w
+  }
+  if (cur) out.push(cur)
+  if (out.length > 3) return [...out.slice(0, 2), `${out[2]!.replace(/[.,;:]$/, '')}…`]
+  return out
+}
+
+/**
+ * A diagram as a composed figure the Board draws with its own blocks (scenes/blocks/Composed): the topic in the
+ * middle, what it builds on in a column to its left, what it opens to its right, each joined by an arrow, and a
+ * caption over each side column. Laid out here, in the same slot pixels (640 wide, text at 14 px) the server uses for
+ * a compose, since the backend sends the map without a layout.
+ */
+export function diagramFigure(id: string, slot: Slot, d: Diagram): BoardFigure | null {
+  const root = d.nodes.find((n) => n.id === 'this') ?? d.nodes[0]
+  if (!root) return null
+  const into = new Set(d.edges.filter(([, b]) => b === root.id).map(([a]) => a))
+  const outOf = new Set(d.edges.filter(([a]) => a === root.id).map(([, b]) => b))
+  const pre = d.nodes.filter((n) => n.id !== root.id && into.has(n.id))
+  const post = d.nodes.filter((n) => n.id !== root.id && !into.has(n.id) && (outOf.has(n.id) || !d.edges.length))
+  const [W, COL, GAP, LINE, PADV] = [640, 168, 18, 18, 14]
+  const H = Math.max(200, Math.max(pre.length, post.length, 1) * 76 + 60)
+  const boxH = (lines: number) => lines * LINE + 2 * PADV
+  const column = (ns: typeof pre, x: number) => {
+    const sized = ns.map((n) => ({ n, lines: wrapLabel(n.label) }))
+    const total = sized.reduce((t, s) => t + boxH(s.lines.length), 0) + GAP * Math.max(0, sized.length - 1)
+    let y = 36 + (H - 36 - total) / 2
+    return sized.map(({ n, lines }) => {
+      const box = { id: n.id, type: 'node', x, y, w: COL, h: boxH(lines.length), lines }
+      y += box.h + GAP
+      return box
+    })
+  }
+  const mid = wrapLabel(root.label, 18)
+  const centre = { id: root.id, type: 'node', x: (W - COL - 16) / 2, y: 36 + (H - 36 - boxH(mid.length)) / 2, w: COL + 16, h: boxH(mid.length), lines: mid }
+  const left = column(pre, 16)
+  const right = column(post, W - 16 - COL)
+  /* each side's caption sits just over its first box */
+  const caption = (cid: string, text: string, col: typeof left) => ({ id: cid, type: 'label', x: col[0]!.x, y: col[0]!.y - 30, w: COL, h: 24, lines: [text] })
+  const boxes = [
+    ...(left.length ? [caption('builds_on', 'Builds on', left)] : []),
+    ...left, centre, ...right,
+    ...(right.length ? [caption('opens', 'Opens', right)] : []),
+  ]
+  const links = [
+    ...left.map((b) => ({ id: `e_${b.id}`, from: b.id, to: root.id, variant: 'arrow' as const })),
+    ...right.map((b) => ({ id: `e_${b.id}`, from: root.id, to: b.id, variant: 'arrow' as const })),
+  ]
+  const blocks = [
+    ...boxes.map((b) => (b.type === 'label'
+      ? { type: 'label' as const, id: b.id, text: b.lines[0]!, variant: 'caption' as const }
+      : { type: 'node' as const, id: b.id, label: b.lines.join(' ').slice(0, 28), variant: b.id === root.id ? ('accent' as const) : ('plain' as const) })),
+    ...links.map((l) => ({ type: 'edge' as const, id: l.id, from: l.from, to: l.to, variant: l.variant })),
+  ]
+  return { id, slot, data: { component: 'compose', template: 'tree', blocks }, layout: { w: W, h: H, template: 'tree', boxes, links } }
+}
+
 /** One command applied to the board around the drawing. Pure. Say, ask, step, point and component marks are played by
  *  the Board's loop, not here. */
 export function applyCommand(st: LiveBoardState, cmd: Command, componentId = 'example'): LiveBoardState {
@@ -216,6 +284,11 @@ export function applyCommand(st: LiveBoardState, cmd: Command, componentId = 'ex
     case 'board_draw':
       /* A compose is drawn beside the checked drawing, never in its place: it needs the server's layout to be drawn. */
       if (cmd.data.component === 'compose') return cmd.layout ? { ...st, figures: [...st.figures.filter((f) => f.id !== cmd.id), { id: cmd.id, slot: cmd.slot, data: cmd.data, layout: cmd.layout }] } : st
+      /* A topic's map (an explain lesson's diagram): drawn as a figure, what it builds on, the topic, what it opens. */
+      if ((cmd.data as { component: string }).component === 'diagram') {
+        const fig = diagramFigure(cmd.id, cmd.slot, cmd.data as unknown as Diagram)
+        return fig ? { ...st, figures: [...st.figures.filter((f) => f.id !== cmd.id), fig] } : st
+      }
       return { ...st, drawSlot: cmd.slot, drawn: true }
     case 'board_variant':
       return { ...st, drawn: true }
@@ -345,8 +418,9 @@ export class LiveLesson {
   get explain() {
     return !!this.beats[0] && !this.checkedDraw(this.beats[0])
   }
+  /** A drawing the Board can check (toFront knows it). Anything else (a compose, a topic's diagram) makes an explain lesson. */
   private checkedDraw(b: LiveBeat) {
-    return b.commands.find((c): c is Extract<Command, { command: 'board_draw' }> & { data: BackendComponent } => c.command === 'board_draw' && c.data.component !== 'compose')
+    return b.commands.find((c): c is Extract<Command, { command: 'board_draw' }> & { data: BackendComponent } => c.command === 'board_draw' && CHECKED.has(c.data.component))
   }
   /** Whether `fig.block` names a block of a composed figure this lesson draws. */
   hasBlock(target: string) {
@@ -354,9 +428,18 @@ export class LiveLesson {
     return !!part && this.beats.some((b) => b?.commands.some((c) => c.command === 'board_draw' && c.id === id && c.data.component === 'compose' && c.data.blocks.some((k) => k.id === part)))
   }
 
+  /** `map.node:this` on a topic's diagram: that node's box in the figure the diagram is drawn as (diagramFigure). */
+  private diagramNode(target: string) {
+    const { id, part } = splitTarget(target)
+    const n = part?.replace(/^node:/, '')
+    const hit = n && this.beats.some((b) => b?.commands.some((c) => c.command === 'board_draw' && c.id === id && (c.data as { component: string }).component === 'diagram' && (c.data as unknown as Diagram).nodes.some((x) => x.id === n)))
+    return hit ? `${id}.${n}` : null
+  }
   /** The Board's part ids for a backend target, on the current data. A block of a composed figure is its own ref. */
   resolve(target: string, variant = false): string[] {
     if (this.hasBlock(target)) return [target]
+    const node = this.diagramNode(target)
+    if (node) return [node]
     const f = variant && this.variantFront ? this.variantFront : this.front
     if (!f) return []
     return partsFor(f.kind, f.data, splitTarget(target).part)

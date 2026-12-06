@@ -43,14 +43,20 @@ import Wheel, { type WheelItem } from './Wheel'
 import Plux from './Plux'
 import Play from './Play'
 import Packs from './Packs'
+import DayList from './List'
+import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/react/segmented-control'
 import { Waiting, Week } from './Rows'
 import { KIND, SCENARIOS, WEEK_CARDS, type Kind, type Scenario } from './data'
-import { PackLayers, cardOf, type SetCard, type TaskKind } from '@/base/cards'
+import { byTopic } from './live'
+import { PackLayers, SET, cardOf, topicFamily, type FamilyKey, type SetCard, type TaskKind } from '@/base/cards'
 import { findSkill, persona } from '@/base/journey'
 import { act, applyLive, cardDone, dayDone, dealt, liveOn, stepNone, stepOf, today } from './state'
 import { loadToday } from './api'
 import OfflineNotice from '@/api/OfflineNotice'
 import LoadError from '@/api/LoadError'
+import LiveWait from '@/base/LiveWait'
+import { strictLive } from '@/api/client'
+import { onPlanChanged } from '@/api/planChanged'
 import { hideUnbuilt } from '@/base/demoFlags'
 import { useDevScenarios } from '../../../../app/devTools'
 import { AGENT_AT, hurry, onReady, restart, stage } from './stage'
@@ -60,6 +66,8 @@ import { useSnap } from './snap'
 /** The wheel's cards, the one at the top first: the step (the warm-up on a comeback), then the deck in its order. */
 /** The skill a card names ("Graphs, for CS 210", "CS 201: Search trees"), as its card in the set, so its creature can show. */
 function skillIn(title: string, topic?: string): SetCard | undefined {
+  /* live: the topic's own card from /model, or none. The sample persona's skills never stand in for a real student's. */
+  if (liveOn(today)) { const id = topic ? today.live.cards?.[topic] : undefined; return id ? SET.find((k) => k.id === id) : undefined }
   const known = topic ? findSkill(topic) : undefined
   if (known) return cardOf(known)
   const t = title.toLowerCase()
@@ -67,27 +75,34 @@ function skillIn(title: string, topic?: string): SetCard | undefined {
   const s = all.find((k) => t.startsWith(k.t.toLowerCase()) || t.includes(`: ${k.t.toLowerCase()}`))
   return s ? cardOf(s) : undefined
 }
+/** A live topic's subject (its skill card's family, else its course's), so card-less faces differ by subject. */
+function familyIn(title: string, topic?: string): FamilyKey | undefined {
+  if (!liveOn(today)) return undefined
+  return topicFamily({ card: topic ? today.live.cards?.[topic] : undefined, topic, name: title }, today.live.courses)
+}
 /** A saved mistake is a recall card that opens on the student's own wrong answer (03:287). */
 const kindOf = (c: { id: string; kind: Kind; line?: string }): TaskKind => (c.kind === 'recall' && (c.id.endsWith('-mis') || c.line?.startsWith('You missed')) ? 'mistake' : c.kind)
 
 export function wheelItems(): WheelItem[] {
   const s = today
   const st = stepOf(s)
-  const step: WheelItem = { id: 'step', word: KIND.step.word, title: st.title, kind: 'step', skill: skillIn(st.title, st.topic), done: s.stepDone || stepNone(s) }
-  const cards = dealt(s).map((c) => ({ id: c.id, word: KIND[c.kind].word, title: c.title, kind: kindOf(c), skill: skillIn(c.title, c.topic), done: cardDone(s, c.id), optional: c.optional }))
+  const step: WheelItem = { id: 'step', word: KIND.step.word, title: st.title, kind: 'step', skill: skillIn(st.title, st.topic), family: familyIn(st.title, st.topic), done: s.stepDone || stepNone(s) }
+  /* two questions on one topic are one face ("2 questions"): it stands for the picked one, else the next open one, so
+     the play order inside stays as dealt */
+  const cards = byTopic(dealt(s), s.sel, (id) => cardDone(s, id)).map(({ card: c, all: g }) => {
+    return { id: c.id, word: KIND[c.kind].word, title: c.title, kind: kindOf(c), skill: skillIn(c.title, c.topic), family: familyIn(c.title, c.topic), done: g.every((x) => cardDone(s, x.id)), optional: g.every((x) => x.optional), count: g.length }
+  })
   const day = s.scenario === 'comeback' ? [cards[0]!, step, ...cards.slice(1)] : [step, ...cards]
   /* round the loop: today (its first card on top), the weekend ahead, then Monday to Thursday behind you, so Sunday
      meets Monday at the seam. Back after nine days, the days behind you were missed, not proven. */
   const week = (w: (typeof WEEK_CARDS)[number], when: WheelItem['when']): WheelItem =>
-    ({ id: w.id, word: KIND[w.kind].word, title: w.title, kind: w.kind, skill: skillIn(w.title), done: when === 'past', when, day: w.day })
+    ({ id: w.id, word: KIND[w.kind].word, title: w.title, kind: w.kind, skill: skillIn(w.title, w.topic), family: w.kind === 'warm' ? undefined : familyIn(w.title, w.topic), done: when === 'past', when, day: w.day, days: w.days })
   /* live: this week's other days from the planner (a day with nothing is a Free card); the days behind you are "planned",
      because the plan doesn't say which of them were kept. The sample keeps its own Friday evening. */
   const on = liveOn(s) && s.live.week.on
-  const order = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
-  const idx = on ? s.live.week.todayIdx : 4
-  const ahead = on ? s.live.week.cards.filter((w) => order.indexOf(w.day) > idx).map((w) => week(w, 'planned'))
+  const ahead = on ? s.live.week.ahead.map((w) => week(w, 'planned'))
     : WEEK_CARDS.filter((w) => w.day === 'Sat' || w.day === 'Sun').map((w) => week(w, 'coming'))
-  const behind = on ? s.live.week.cards.filter((w) => order.indexOf(w.day) <= idx).map((w) => week(w, 'planned'))
+  const behind = on ? s.live.week.behind.map((w) => week(w, 'planned'))
     : WEEK_CARDS.filter((w) => w.day !== 'Sat' && w.day !== 'Sun').map((w) => week(w, s.scenario === 'comeback' ? 'missed' : 'past'))
   return [...day, ...ahead, ...behind]
 }
@@ -118,8 +133,24 @@ function useUrl() {
   return { sc: q.get('sc') as Scenario | null, setSc: (s: Scenario) => (act.scenario(s), set('sc', s)) }
 }
 
+/** Wheel or list: the student's pick, remembered on this browser; ?view=list|wheel opens one directly. */
+type View = 'wheel' | 'list'
+function useView() {
+  const [view, setView] = useState<View>(() => {
+    const q = typeof location === 'undefined' ? null : new URLSearchParams(location.search).get('view')
+    if (q === 'list' || q === 'wheel') return q
+    try { return localStorage.getItem('funda.today.view') === 'list' ? 'list' : 'wheel' } catch { return 'wheel' }
+  })
+  const pick = (v: View) => {
+    setView(v)
+    try { localStorage.setItem('funda.today.view', v) } catch { /* private window: the pick lasts this visit */ }
+  }
+  return [view, pick] as const
+}
+
 function Page({ run }: { run: number }) {
   useTrack(today)
+  const [view, setView] = useView()
   const [spinAt, setSpinAt] = useState({ at: -1e9, k: 1 })
   const cols = useRef<HTMLDivElement>(null)
   const body = useRef<HTMLDivElement>(null)
@@ -133,11 +164,22 @@ function Page({ run }: { run: number }) {
   return (
     <main key={run} className="td-page" data-ready={ready || stage.played ? '' : undefined}>
       <div ref={body} className="td-body-wrap">
-        <section className="td-hero" aria-label="Today’s deck">
-          <Wheel items={wheelItems()} sel={today.sel} onPick={act.pick} spinAt={spinAt} />
-          <Plux rest={restMood()} onSpin={(k) => setSpinAt({ at: performance.now(), k })} />
-          <Arrive at={arrive(0)} className="td-hero-play"><Play /></Arrive>
-        </section>
+        <SegmentedControl className="ui-seg td-view" aria-label="Show today as" value={view} onValueChange={(v) => v && setView(v as View)}>
+          <SegmentedControlIndicator className="ui-seg-ind" />
+          <SegmentedControlItem value="wheel" className="ui-seg-item">Cards</SegmentedControlItem>
+          <SegmentedControlItem value="list" className="ui-seg-item">List</SegmentedControlItem>
+        </SegmentedControl>
+        {view === 'wheel' ? (
+          <section className="td-hero" aria-label="Today’s deck">
+            <Wheel items={wheelItems()} sel={today.sel} onPick={act.pick} spinAt={spinAt} />
+            <Plux rest={restMood()} onSpin={(k) => setSpinAt({ at: performance.now(), k })} />
+            <Arrive at={arrive(0)} className="td-hero-play"><Play /></Arrive>
+          </section>
+        ) : (
+          <section className="td-hero td-hero-list" aria-label="Today’s plan">
+            <DayList><div className="td-hero-play td-plan-play"><Play /></div></DayList>
+          </section>
+        )}
         <div ref={cols} className="td-cols">
           <Arrive at={arrive(1)}><Waiting /></Arrive>
           <Arrive at={arrive(2)}><Week /></Arrive>
@@ -169,6 +211,8 @@ export default function Today() {
     void loadToday(today.min).then((live) => { if (!alive) return; today.live = live; applyLive(live) }).catch(() => {})
     return () => { alive = false }
   }, [tries])
+  /* a change approved in the sidebar (agent/Proposal): read today again */
+  useEffect(() => onPlanChanged(() => setTries((n) => n + 1)), [])
   useEffect(() => {
     const d = document.documentElement.dataset
     d.edition = 'mvp'
@@ -190,6 +234,7 @@ export default function Today() {
       off?.()
     }
   }, [run])
+  const waiting = strictLive() && !today.live
   const replay = () => {
     restart()
     setRun((r) => r + 1)
@@ -199,11 +244,12 @@ export default function Today() {
       {/* /mvp's own ground, exactly as App draws it on Today. */}
       <div className="app-stage" aria-hidden="true"><Sky /></div>
       <Surface top={<TopBar screen="today" />} look={mvpDials.surfaceLook}>
-        <Page run={run} />
+        {/* strict live: the student's own day or nothing, never the sample's while it loads or after a failed load */}
+        {waiting ? <LiveWait what="your day" /> : <Page run={run} />}
       </Surface>
       <AgentLayer look={mvpDials.surfaceLook} setLook={(l) => (mvpDials.surfaceLook = l)} />
-      <PackLayers />
-      <GlassPills />
+      {!waiting && <PackLayers />}
+      {!waiting && <GlassPills />}
       <Toaster />
       <OfflineNotice />
       <LoadError what="your day" onRetry={() => setTries((n) => n + 1)} />

@@ -1,0 +1,4172 @@
+[
+ {
+  "topic": "acf_pacf",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "acid_properties",
+  "card": "databases",
+  "why": "modelling, querying or maintaining a relational database"
+ },
+ {
+  "topic": "activity_selection",
+  "card": "timed_sets",
+  "why": "a standard algorithmic problem pattern practised under time"
+ },
+ {
+  "topic": "amortized_analysis",
+  "card": "timed_sets",
+  "why": "complexity analysis: choosing an algorithm fast enough is the core of a timed set"
+ },
+ {
+  "topic": "anova",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "assembly_line_scheduling",
+  "card": "recursion",
+  "why": "dynamic programming: recursion with remembered subproblems"
+ },
+ {
+  "topic": "avl_insert_delete",
+  "card": "search_trees",
+  "why": "searching and updating a binary search tree or a balanced or multiway search tree"
+ },
+ {
+  "topic": "avl_rotations",
+  "card": "search_trees",
+  "why": "searching and updating a binary search tree or a balanced or multiway search tree"
+ },
+ {
+  "topic": "b_trees",
+  "card": "search_trees",
+  "why": "searching and updating a binary search tree or a balanced or multiway search tree"
+ },
+ {
+  "topic": "backpropagation",
+  "card": "regression_classification",
+  "why": "training a neural network for a prediction task"
+ },
+ {
+  "topic": "backup_recovery",
+  "card": "databases",
+  "why": "modelling, querying or maintaining a relational database"
+ },
+ {
+  "topic": "bagging",
+  "card": "regression_classification",
+  "why": "training a model to predict a number or a class"
+ },
+ {
+  "topic": "basis_dimension",
+  "card": "linear_algebra",
+  "why": "vectors, matrices, subspaces or linear transformations"
+ },
+ {
+  "topic": "bayes_classifier",
+  "card": "regression_classification",
+  "why": "training a model to predict a number or a class"
+ },
+ {
+  "topic": "bayes_decision_theory",
+  "card": "regression_classification",
+  "why": "training a model to predict a number or a class"
+ },
+ {
+  "topic": "bayes_minimax_estimators",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "bayesian_vs_frequentist",
+  "card": "probability",
+  "why": "random variables, distributions or probabilistic models"
+ },
+ {
+  "topic": "bcnf",
+  "card": "databases",
+  "why": "modelling, querying or maintaining a relational database"
+ },
+ {
+  "topic": "bellman_ford",
+  "card": "graphs",
+  "why": "a graph traversal, shortest-path, spanning-tree or flow algorithm"
+ },
+ {
+  "topic": "best_linear_predictor",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "beta_binomial_model",
+  "card": "probability",
+  "why": "random variables, distributions or probabilistic models"
+ },
+ {
+  "topic": "beta_gamma",
+  "card": "probability",
+  "why": "random variables, distributions or probabilistic models"
+ },
+ {
+  "topic": "bfs",
+  "card": "graphs",
+  "why": "a graph traversal, shortest-path, spanning-tree or flow algorithm"
+ },
+ {
+  "topic": "bfs_search_ai",
+  "card": "graphs",
+  "why": "a graph traversal, shortest-path, spanning-tree or flow algorithm"
+ },
+ {
+  "topic": "bfs_unweighted_shortest_path",
+  "card": "graphs",
+  "why": "a graph traversal, shortest-path, spanning-tree or flow algorithm"
+ },
+ {
+  "topic": "bgp",
+  "card": "networks",
+  "why": "how data crosses a network layer: links, routing, transport or application protocols"
+ },
+ {
+  "topic": "bias_variance_decomposition",
+  "card": "evaluating_model",
+  "why": "measuring a model's performance or diagnosing its errors"
+ },
+ {
+  "topic": "big_o",
+  "card": "timed_sets",
+  "why": "complexity analysis: choosing an algorithm fast enough is the core of a timed set"
+ },
+ {
+  "topic": "big_omega",
+  "card": "timed_sets",
+  "why": "complexity analysis: choosing an algorithm fast enough is the core of a timed set"
+ },
+ {
+  "topic": "big_theta",
+  "card": "timed_sets",
+  "why": "complexity analysis: choosing an algorithm fast enough is the core of a timed set"
+ },
+ {
+  "topic": "binary_search",
+  "card": "arrays",
+  "why": "searching, sorting or hashing over an indexed collection"
+ },
+ {
+  "topic": "bipartite_matching",
+  "card": "graphs",
+  "why": "graph theory: representing graphs and reasoning about their structure"
+ },
+ {
+  "topic": "boosting",
+  "card": "regression_classification",
+  "why": "training a model to predict a number or a class"
+ },
+ {
+  "topic": "bootstrap_subsampling",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "box_jenkins",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "branch_and_bound",
+  "card": "recursion",
+  "why": "backtracking: recursive search with base cases and pruning"
+ },
+ {
+  "topic": "brute_force",
+  "card": "recursion",
+  "why": "backtracking: recursive search with base cases and pruning"
+ },
+ {
+  "topic": "bst_delete",
+  "card": "search_trees",
+  "why": "searching and updating a binary search tree or a balanced or multiway search tree"
+ },
+ {
+  "topic": "bst_search_insert",
+  "card": "search_trees",
+  "why": "searching and updating a binary search tree or a balanced or multiway search tree"
+ },
+ {
+  "topic": "bubble_sort",
+  "card": "arrays",
+  "why": "searching, sorting or hashing over an indexed collection"
+ },
+ {
+  "topic": "bucket_sort",
+  "card": "arrays",
+  "why": "searching, sorting or hashing over an indexed collection"
+ },
+ {
+  "topic": "c_bitwise_operators",
+  "card": "timed_sets",
+  "why": "a standard algorithmic problem pattern practised under time"
+ },
+ {
+  "topic": "c_free_and_leaks",
+  "card": "arrays",
+  "why": "pointers index into arrays and memory blocks; this is array and string handling"
+ },
+ {
+  "topic": "c_malloc_calloc",
+  "card": "arrays",
+  "why": "pointers index into arrays and memory blocks; this is array and string handling"
+ },
+ {
+  "topic": "c_pass_by_reference",
+  "card": "arrays",
+  "why": "pointers index into arrays and memory blocks; this is array and string handling"
+ },
+ {
+  "topic": "c_pointer_arithmetic",
+  "card": "arrays",
+  "why": "pointers index into arrays and memory blocks; this is array and string handling"
+ },
+ {
+  "topic": "c_pointer_array_relation",
+  "card": "arrays",
+  "why": "pointers index into arrays and memory blocks; this is array and string handling"
+ },
+ {
+  "topic": "c_pointer_basics",
+  "card": "arrays",
+  "why": "pointers index into arrays and memory blocks; this is array and string handling"
+ },
+ {
+  "topic": "c_realloc",
+  "card": "arrays",
+  "why": "pointers index into arrays and memory blocks; this is array and string handling"
+ },
+ {
+  "topic": "c_string_char_arrays",
+  "card": "arrays",
+  "why": "pointers index into arrays and memory blocks; this is array and string handling"
+ },
+ {
+  "topic": "c_string_library",
+  "card": "arrays",
+  "why": "pointers index into arrays and memory blocks; this is array and string handling"
+ },
+ {
+  "topic": "c_struct_arrays_nesting",
+  "card": "arrays",
+  "why": "pointers index into arrays and memory blocks; this is array and string handling"
+ },
+ {
+  "topic": "cascades_threshold_models",
+  "card": "graphs",
+  "why": "graph theory: representing graphs and reasoning about their structure"
+ },
+ {
+  "topic": "case_analysis",
+  "card": "timed_sets",
+  "why": "complexity analysis: choosing an algorithm fast enough is the core of a timed set"
+ },
+ {
+  "topic": "cayley_hamilton",
+  "card": "linear_algebra",
+  "why": "vectors, matrices, subspaces or linear transformations"
+ },
+ {
+  "topic": "cdf",
+  "card": "probability",
+  "why": "random variables, distributions or probabilistic models"
+ },
+ {
+  "topic": "central_tendency_variability",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "centrality_measures",
+  "card": "graphs",
+  "why": "graph theory: representing graphs and reasoning about their structure"
+ },
+ {
+  "topic": "cheeger_inequality",
+  "card": "graphs",
+  "why": "graph theory: representing graphs and reasoning about their structure"
+ },
+ {
+  "topic": "chi_square_tests",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "chromatic_polynomial",
+  "card": "graphs",
+  "why": "graph theory: representing graphs and reasoning about their structure"
+ },
+ {
+  "topic": "classification_metrics",
+  "card": "evaluating_model",
+  "why": "measuring a model's performance or diagnosing its errors"
+ },
+ {
+  "topic": "client_server_p2p",
+  "card": "networks",
+  "why": "how data crosses a network layer: links, routing, transport or application protocols"
+ },
+ {
+  "topic": "closest_pair_of_points",
+  "card": "recursion",
+  "why": "divide and conquer: a problem solved by recursive calls on smaller parts"
+ },
+ {
+  "topic": "collision_free_protocols",
+  "card": "networks",
+  "why": "how data crosses a network layer: links, routing, transport or application protocols"
+ },
+ {
+  "topic": "colouring_applications",
+  "card": "graphs",
+  "why": "graph theory: representing graphs and reasoning about their structure"
+ },
+ {
+  "topic": "complex_networks",
+  "card": "graphs",
+  "why": "graph theory: representing graphs and reasoning about their structure"
+ },
+ {
+  "topic": "complex_vector_spaces",
+  "card": "linear_algebra",
+  "why": "vectors, matrices, subspaces or linear transformations"
+ },
+ {
+  "topic": "concurrency_control_locking",
+  "card": "databases",
+  "why": "modelling, querying or maintaining a relational database"
+ },
+ {
+  "topic": "containers_docker",
+  "card": "deployed_project",
+  "why": "deploying and running software: containers, CI/CD, cloud and monitoring"
+ },
+ {
+  "topic": "correlation_sampling",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "counting_sort",
+  "card": "arrays",
+  "why": "searching, sorting or hashing over an indexed collection"
+ },
+ {
+  "topic": "covariance_tests",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "da_acf_pacf",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "da_chart_selection",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "da_forecast_accuracy",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "da_regression_diagnostics",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "da_simple_multiple_regression",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "data_communication_basics",
+  "card": "networks",
+  "why": "how data crosses a network layer: links, routing, transport or application protocols"
+ },
+ {
+  "topic": "data_transformation_normalization",
+  "card": "trained_model",
+  "why": "a step of building and delivering a model end to end: data, pipeline, serving, operations"
+ },
+ {
+  "topic": "db_security_users",
+  "card": "databases",
+  "why": "modelling, querying or maintaining a relational database"
+ },
+ {
+  "topic": "dcf_pcf",
+  "card": "networks",
+  "why": "how data crosses a network layer: links, routing, transport or application protocols"
+ },
+ {
+  "topic": "degree_correlations",
+  "card": "graphs",
+  "why": "graph theory: representing graphs and reasoning about their structure"
+ },
+ {
+  "topic": "degree_distributions",
+  "card": "graphs",
+  "why": "graph theory: representing graphs and reasoning about their structure"
+ },
+ {
+  "topic": "denormalization",
+  "card": "databases",
+  "why": "modelling, querying or maintaining a relational database"
+ },
+ {
+  "topic": "des_8pt_spacing_system",
+  "card": "layout_spacing",
+  "why": "consistent spacing, alignment and grids"
+ },
+ {
+  "topic": "des_a_case_study_outcome",
+  "card": "case_study",
+  "why": "documenting a design problem, process and outcome"
+ },
+ {
+  "topic": "des_a_case_study_problem",
+  "card": "case_study",
+  "why": "documenting a design problem, process and outcome"
+ },
+ {
+  "topic": "des_a_case_study_process",
+  "card": "case_study",
+  "why": "documenting a design problem, process and outcome"
+ },
+ {
+  "topic": "des_a_case_study_storytelling",
+  "card": "case_study",
+  "why": "documenting a design problem, process and outcome"
+ },
+ {
+  "topic": "des_aesthetic_usability_effect",
+  "card": "laws_of_ux",
+  "why": "a named UX law or platform guideline applied to a decision"
+ },
+ {
+  "topic": "des_alt_text",
+  "card": "d_accessibility",
+  "why": "designing and checking for accessibility"
+ },
+ {
+  "topic": "des_assumption_mapping",
+  "card": "framing_a_problem",
+  "why": "framing the user problem before designing"
+ },
+ {
+  "topic": "des_auto_layout",
+  "card": "design_tool",
+  "why": "working with frames, components, styles and handoff in a design tool"
+ },
+ {
+  "topic": "des_avoiding_leading_questions",
+  "card": "customer_interviews",
+  "why": "running unbiased user interviews"
+ },
+ {
+  "topic": "des_building_palettes",
+  "card": "colour_contrast",
+  "why": "colour choices and contrast for legibility"
+ },
+ {
+  "topic": "des_colour_theory",
+  "card": "colour_contrast",
+  "why": "colour choices and contrast for legibility"
+ },
+ {
+  "topic": "des_component_libraries",
+  "card": "design_tool",
+  "why": "working with frames, components, styles and handoff in a design tool"
+ },
+ {
+  "topic": "des_components_and_variants",
+  "card": "design_tool",
+  "why": "working with frames, components, styles and handoff in a design tool"
+ },
+ {
+  "topic": "des_confirm_and_undo",
+  "card": "d_agent_experience",
+  "why": "how an agent confirms, hands off, fails and shows uncertainty"
+ },
+ {
+  "topic": "des_content_first_design",
+  "card": "wireframing",
+  "why": "mapping structure and flow before visual design"
+ },
+ {
+  "topic": "des_conversation_design",
+  "card": "d_agent_experience",
+  "why": "how an agent confirms, hands off, fails and shows uncertainty"
+ },
+ {
+  "topic": "des_dark_mode",
+  "card": "colour_contrast",
+  "why": "colour choices and contrast for legibility"
+ },
+ {
+  "topic": "des_decisions_and_trade_offs",
+  "card": "case_study",
+  "why": "documenting a design problem, process and outcome"
+ },
+ {
+  "topic": "des_defending_decisions",
+  "card": "design_critique",
+  "why": "presenting, defending and critiquing design work"
+ },
+ {
+  "topic": "des_design_critique_round_iterating",
+  "card": "design_critique",
+  "why": "presenting, defending and critiquing design work"
+ },
+ {
+  "topic": "des_design_systems_documentation",
+  "card": "design_tool",
+  "why": "working with frames, components, styles and handoff in a design tool"
+ },
+ {
+  "topic": "des_design_thinking",
+  "card": "framing_a_problem",
+  "why": "framing the user problem before designing"
+ },
+ {
+  "topic": "des_design_tokens",
+  "card": "design_tool",
+  "why": "working with frames, components, styles and handoff in a design tool"
+ },
+ {
+  "topic": "des_developer_handoff",
+  "card": "design_tool",
+  "why": "working with frames, components, styles and handoff in a design tool"
+ },
+ {
+  "topic": "des_doherty_threshold",
+  "card": "laws_of_ux",
+  "why": "a named UX law or platform guideline applied to a decision"
+ },
+ {
+  "topic": "des_error_identification",
+  "card": "d_accessibility",
+  "why": "designing and checking for accessibility"
+ },
+ {
+  "topic": "des_f_and_z_reading_patterns",
+  "card": "visual_hierarchy",
+  "why": "ordering elements by importance with type, size and grouping"
+ },
+ {
+  "topic": "des_figma_frames",
+  "card": "design_tool",
+  "why": "working with frames, components, styles and handoff in a design tool"
+ },
+ {
+  "topic": "des_fitts_s_law",
+  "card": "laws_of_ux",
+  "why": "a named UX law or platform guideline applied to a decision"
+ },
+ {
+  "topic": "des_focus_order",
+  "card": "d_accessibility",
+  "why": "designing and checking for accessibility"
+ },
+ {
+  "topic": "des_font_pairing",
+  "card": "visual_hierarchy",
+  "why": "ordering elements by importance with type, size and grouping"
+ },
+ {
+  "topic": "des_gestalt_principles",
+  "card": "laws_of_ux",
+  "why": "a named UX law or platform guideline applied to a decision"
+ },
+ {
+  "topic": "des_giving_and_receiving_feedback",
+  "card": "design_critique",
+  "why": "presenting, defending and critiquing design work"
+ },
+ {
+  "topic": "des_hick_s_law",
+  "card": "laws_of_ux",
+  "why": "a named UX law or platform guideline applied to a decision"
+ },
+ {
+  "topic": "des_hierarchy_with_type",
+  "card": "visual_hierarchy",
+  "why": "ordering elements by importance with type, size and grouping"
+ },
+ {
+  "topic": "des_how_might_we_questions",
+  "card": "framing_a_problem",
+  "why": "framing the user problem before designing"
+ },
+ {
+  "topic": "des_inclusive_design",
+  "card": "d_accessibility",
+  "why": "designing and checking for accessibility"
+ },
+ {
+  "topic": "des_information_architecture",
+  "card": "wireframing",
+  "why": "mapping structure and flow before visual design"
+ },
+ {
+  "topic": "des_interactive_prototypes",
+  "card": "prototyping",
+  "why": "an interactive prototype and its motion"
+ },
+ {
+  "topic": "des_jakob_s_law",
+  "card": "laws_of_ux",
+  "why": "a named UX law or platform guideline applied to a decision"
+ },
+ {
+  "topic": "des_keyboard_navigation",
+  "card": "d_accessibility",
+  "why": "designing and checking for accessibility"
+ },
+ {
+  "topic": "des_layout_and_spacing_alignment",
+  "card": "layout_spacing",
+  "why": "consistent spacing, alignment and grids"
+ },
+ {
+  "topic": "des_layout_and_spacing_grids",
+  "card": "layout_spacing",
+  "why": "consistent spacing, alignment and grids"
+ },
+ {
+  "topic": "des_layout_and_spacing_whitespace",
+  "card": "layout_spacing",
+  "why": "consistent spacing, alignment and grids"
+ },
+ {
+  "topic": "des_line_height_and_line_length",
+  "card": "layout_spacing",
+  "why": "consistent spacing, alignment and grids"
+ },
+ {
+  "topic": "des_low_fidelity_sketches",
+  "card": "wireframing",
+  "why": "mapping structure and flow before visual design"
+ },
+ {
+  "topic": "des_material_design_and_apple_hig",
+  "card": "laws_of_ux",
+  "why": "a named UX law or platform guideline applied to a decision"
+ },
+ {
+  "topic": "des_micro_interactions",
+  "card": "prototyping",
+  "why": "an interactive prototype and its motion"
+ },
+ {
+  "topic": "des_miller_s_law",
+  "card": "laws_of_ux",
+  "why": "a named UX law or platform guideline applied to a decision"
+ },
+ {
+  "topic": "des_moderated_vs_unmoderated",
+  "card": "usability_testing",
+  "why": "watching users attempt tasks and measuring the result"
+ },
+ {
+  "topic": "des_open_ended_questions",
+  "card": "customer_interviews",
+  "why": "running unbiased user interviews"
+ },
+ {
+  "topic": "des_presenting_work",
+  "card": "design_critique",
+  "why": "presenting, defending and critiquing design work"
+ },
+ {
+  "topic": "des_problem_statements",
+  "card": "framing_a_problem",
+  "why": "framing the user problem before designing"
+ },
+ {
+  "topic": "des_prototyping_transitions",
+  "card": "prototyping",
+  "why": "an interactive prototype and its motion"
+ },
+ {
+  "topic": "des_recruiting_and_sampling",
+  "card": "d_ux_research",
+  "why": "planning research and synthesising evidence"
+ },
+ {
+  "topic": "des_research_ops",
+  "card": "d_ux_research",
+  "why": "planning research and synthesising evidence"
+ },
+ {
+  "topic": "des_research_planning",
+  "card": "d_ux_research",
+  "why": "planning research and synthesising evidence"
+ },
+ {
+  "topic": "des_responsive_layouts",
+  "card": "layout_spacing",
+  "why": "consistent spacing, alignment and grids"
+ },
+ {
+  "topic": "des_screen_readers",
+  "card": "d_accessibility",
+  "why": "designing and checking for accessibility"
+ },
+ {
+  "topic": "des_semantic_colours",
+  "card": "colour_contrast",
+  "why": "colour choices and contrast for legibility"
+ },
+ {
+  "topic": "des_showing_uncertainty",
+  "card": "d_agent_experience",
+  "why": "how an agent confirms, hands off, fails and shows uncertainty"
+ },
+ {
+  "topic": "des_size_and_weight",
+  "card": "visual_hierarchy",
+  "why": "ordering elements by importance with type, size and grouping"
+ },
+ {
+  "topic": "des_sus_score",
+  "card": "usability_testing",
+  "why": "watching users attempt tasks and measuring the result"
+ },
+ {
+  "topic": "des_synthesis_across_methods",
+  "card": "d_ux_research",
+  "why": "planning research and synthesising evidence"
+ },
+ {
+  "topic": "des_synthesis_and_affinity_mapping",
+  "card": "d_ux_research",
+  "why": "planning research and synthesising evidence"
+ },
+ {
+  "topic": "des_synthesising_findings",
+  "card": "d_ux_research",
+  "why": "planning research and synthesising evidence"
+ },
+ {
+  "topic": "des_target_size",
+  "card": "d_accessibility",
+  "why": "designing and checking for accessibility"
+ },
+ {
+  "topic": "des_task_success_rate",
+  "card": "usability_testing",
+  "why": "watching users attempt tasks and measuring the result"
+ },
+ {
+  "topic": "des_test_scripts",
+  "card": "usability_testing",
+  "why": "watching users attempt tasks and measuring the result"
+ },
+ {
+  "topic": "des_testing_with_prototypes",
+  "card": "usability_testing",
+  "why": "watching users attempt tasks and measuring the result"
+ },
+ {
+  "topic": "des_the_mom_test",
+  "card": "customer_interviews",
+  "why": "running unbiased user interviews"
+ },
+ {
+  "topic": "des_think_aloud",
+  "card": "usability_testing",
+  "why": "watching users attempt tasks and measuring the result"
+ },
+ {
+  "topic": "des_tool_and_capability_descriptions",
+  "card": "d_agent_experience",
+  "why": "how an agent confirms, hands off, fails and shows uncertainty"
+ },
+ {
+  "topic": "des_type_scale",
+  "card": "visual_hierarchy",
+  "why": "ordering elements by importance with type, size and grouping"
+ },
+ {
+  "topic": "des_typography_readability",
+  "card": "visual_hierarchy",
+  "why": "ordering elements by importance with type, size and grouping"
+ },
+ {
+  "topic": "des_user_flows",
+  "card": "wireframing",
+  "why": "mapping structure and flow before visual design"
+ },
+ {
+  "topic": "des_visual_hierarchy_proximity",
+  "card": "visual_hierarchy",
+  "why": "ordering elements by importance with type, size and grouping"
+ },
+ {
+  "topic": "des_wcag_contrast_ratios",
+  "card": "colour_contrast",
+  "why": "colour choices and contrast for legibility"
+ },
+ {
+  "topic": "des_wcag_guidelines",
+  "card": "d_accessibility",
+  "why": "designing and checking for accessibility"
+ },
+ {
+  "topic": "des_working_in_a_design_tool_styles",
+  "card": "design_tool",
+  "why": "working with frames, components, styles and handoff in a design tool"
+ },
+ {
+  "topic": "determinants",
+  "card": "linear_algebra",
+  "why": "vectors, matrices, subspaces or linear transformations"
+ },
+ {
+  "topic": "dfs",
+  "card": "graphs",
+  "why": "a graph traversal, shortest-path, spanning-tree or flow algorithm"
+ },
+ {
+  "topic": "dfs_iterative_deepening",
+  "card": "graphs",
+  "why": "a graph traversal, shortest-path, spanning-tree or flow algorithm"
+ },
+ {
+  "topic": "diagonalization",
+  "card": "linear_algebra",
+  "why": "vectors, matrices, subspaces or linear transformations"
+ },
+ {
+  "topic": "dijkstra",
+  "card": "graphs",
+  "why": "a graph traversal, shortest-path, spanning-tree or flow algorithm"
+ },
+ {
+  "topic": "disjoint_set_union",
+  "card": "graphs",
+  "why": "a graph traversal, shortest-path, spanning-tree or flow algorithm"
+ },
+ {
+  "topic": "disk_scheduling",
+  "card": "scheduling",
+  "why": "an operating-system scheduling policy"
+ },
+ {
+  "topic": "distance_vector_routing",
+  "card": "networks",
+  "why": "how data crosses a network layer: links, routing, transport or application protocols"
+ },
+ {
+  "topic": "divide_and_conquer_pattern",
+  "card": "recursion",
+  "why": "divide and conquer: a problem solved by recursive calls on smaller parts"
+ },
+ {
+  "topic": "dns",
+  "card": "networks",
+  "why": "how data crosses a network layer: links, routing, transport or application protocols"
+ },
+ {
+  "topic": "dp_principles",
+  "card": "recursion",
+  "why": "dynamic programming: recursion with remembered subproblems"
+ },
+ {
+  "topic": "dropout",
+  "card": "regression_classification",
+  "why": "training a neural network for a prediction task"
+ },
+ {
+  "topic": "dsge_simulated_moments",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "early_stopping",
+  "card": "evaluating_model",
+  "why": "measuring a model's performance or diagnosing its errors"
+ },
+ {
+  "topic": "edge_colouring",
+  "card": "graphs",
+  "why": "graph theory: representing graphs and reasoning about their structure"
+ },
+ {
+  "topic": "elementary_row_operations",
+  "card": "linear_algebra",
+  "why": "vectors, matrices, subspaces or linear transformations"
+ },
+ {
+  "topic": "email_protocols",
+  "card": "networks",
+  "why": "how data crosses a network layer: links, routing, transport or application protocols"
+ },
+ {
+  "topic": "er_entities_attributes",
+  "card": "databases",
+  "why": "modelling, querying or maintaining a relational database"
+ },
+ {
+  "topic": "er_relationships_cardinality",
+  "card": "databases",
+  "why": "modelling, querying or maintaining a relational database"
+ },
+ {
+  "topic": "er_weak_entities_specialization",
+  "card": "databases",
+  "why": "modelling, querying or maintaining a relational database"
+ },
+ {
+  "topic": "error_detection",
+  "card": "networks",
+  "why": "how data crosses a network layer: links, routing, transport or application protocols"
+ },
+ {
+  "topic": "euler_hamilton_paths",
+  "card": "graphs",
+  "why": "graph theory: representing graphs and reasoning about their structure"
+ },
+ {
+  "topic": "expectation_variance",
+  "card": "probability",
+  "why": "random variables, distributions or probabilistic models"
+ },
+ {
+  "topic": "exploratory_data_analysis",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "extendible_hashing",
+  "card": "databases",
+  "why": "modelling, querying or maintaining a relational database"
+ },
+ {
+  "topic": "feature_extraction_projection",
+  "card": "linear_algebra",
+  "why": "vectors, matrices, subspaces or linear transformations"
+ },
+ {
+  "topic": "feature_selection_methods",
+  "card": "trained_model",
+  "why": "a step of building and delivering a model end to end: data, pipeline, serving, operations"
+ },
+ {
+  "topic": "finite_automaton_matching",
+  "card": "arrays",
+  "why": "an array or string technique: windows, pointers, prefix sums, stacks over a sequence"
+ },
+ {
+  "topic": "flow_networks",
+  "card": "graphs",
+  "why": "a graph traversal, shortest-path, spanning-tree or flow algorithm"
+ },
+ {
+  "topic": "floyd_warshall",
+  "card": "graphs",
+  "why": "a graph traversal, shortest-path, spanning-tree or flow algorithm"
+ },
+ {
+  "topic": "fnd_a_first_version_iterating",
+  "card": "first_version",
+  "why": "scoping and shipping the first usable version"
+ },
+ {
+  "topic": "fnd_a_first_version_onboarding",
+  "card": "first_version",
+  "why": "scoping and shipping the first usable version"
+ },
+ {
+  "topic": "fnd_aarrr_funnel",
+  "card": "metrics",
+  "why": "choosing and reading product measures"
+ },
+ {
+  "topic": "fnd_assumption_mapping",
+  "card": "framing_a_problem",
+  "why": "defining the user's problem and its context"
+ },
+ {
+  "topic": "fnd_avoiding_leading_questions",
+  "card": "customer_interviews",
+  "why": "planning, running and synthesising user interviews"
+ },
+ {
+  "topic": "fnd_beachhead_market",
+  "card": "picking_a_segment",
+  "why": "choosing who the product is for"
+ },
+ {
+  "topic": "fnd_bottom_up_sizing",
+  "card": "f_market_sizing",
+  "why": "estimating market size from assumptions"
+ },
+ {
+  "topic": "fnd_burn_rate_and_runway",
+  "card": "unit_economics",
+  "why": "revenue and cost per customer, and pricing"
+ },
+ {
+  "topic": "fnd_cap_tables",
+  "card": "mock_investor_round",
+  "why": "facing investors: questions, valuation and deal terms"
+ },
+ {
+  "topic": "fnd_channel_selection",
+  "card": "getting_users",
+  "why": "finding and acquiring users"
+ },
+ {
+  "topic": "fnd_clickable_mockups_figma",
+  "card": "prototyping",
+  "why": "a testable stand-in for the product"
+ },
+ {
+  "topic": "fnd_cold_outreach",
+  "card": "getting_users",
+  "why": "finding and acquiring users"
+ },
+ {
+  "topic": "fnd_collecting_feedback",
+  "card": "customer_interviews",
+  "why": "planning, running and synthesising user interviews"
+ },
+ {
+  "topic": "fnd_competing_alternatives",
+  "card": "framing_a_problem",
+  "why": "defining the user's problem and its context"
+ },
+ {
+  "topic": "fnd_content_and_seo",
+  "card": "getting_users",
+  "why": "finding and acquiring users"
+ },
+ {
+  "topic": "fnd_convertible_notes",
+  "card": "mock_investor_round",
+  "why": "facing investors: questions, valuation and deal terms"
+ },
+ {
+  "topic": "fnd_doing_things_that_don_t_scale",
+  "card": "getting_users",
+  "why": "finding and acquiring users"
+ },
+ {
+  "topic": "fnd_early_adopters",
+  "card": "picking_a_segment",
+  "why": "choosing who the product is for"
+ },
+ {
+  "topic": "fnd_fake_door_tests",
+  "card": "prototyping",
+  "why": "a testable stand-in for the product"
+ },
+ {
+  "topic": "fnd_follow_ups",
+  "card": "customer_interviews",
+  "why": "planning, running and synthesising user interviews"
+ },
+ {
+  "topic": "fnd_forces_of_progress_push_pull_anxiety_habit",
+  "card": "framing_a_problem",
+  "why": "defining the user's problem and its context"
+ },
+ {
+  "topic": "fnd_gross_margin",
+  "card": "unit_economics",
+  "why": "revenue and cost per customer, and pricing"
+ },
+ {
+  "topic": "fnd_handling_q_and_a",
+  "card": "mock_investor_round",
+  "why": "facing investors: questions, valuation and deal terms"
+ },
+ {
+  "topic": "fnd_impact_vs_effort",
+  "card": "prioritising",
+  "why": "ranking work against explicit criteria"
+ },
+ {
+  "topic": "fnd_job_statements",
+  "card": "framing_a_problem",
+  "why": "defining the user's problem and its context"
+ },
+ {
+  "topic": "fnd_jtbd_framework",
+  "card": "framing_a_problem",
+  "why": "defining the user's problem and its context"
+ },
+ {
+  "topic": "fnd_kano_model",
+  "card": "prioritising",
+  "why": "ranking work against explicit criteria"
+ },
+ {
+  "topic": "fnd_ltv_cac_ratio",
+  "card": "unit_economics",
+  "why": "revenue and cost per customer, and pricing"
+ },
+ {
+  "topic": "fnd_market_segmentation",
+  "card": "picking_a_segment",
+  "why": "choosing who the product is for"
+ },
+ {
+  "topic": "fnd_metrics_activation",
+  "card": "metrics",
+  "why": "choosing and reading product measures"
+ },
+ {
+  "topic": "fnd_mvp_types_landing_page_concierge_wizard_of_oz",
+  "card": "first_version",
+  "why": "scoping and shipping the first usable version"
+ },
+ {
+  "topic": "fnd_north_star_metric",
+  "card": "metrics",
+  "why": "choosing and reading product measures"
+ },
+ {
+  "topic": "fnd_open_ended_questions",
+  "card": "customer_interviews",
+  "why": "planning, running and synthesising user interviews"
+ },
+ {
+  "topic": "fnd_pain_vs_nice_to_have",
+  "card": "framing_a_problem",
+  "why": "defining the user's problem and its context"
+ },
+ {
+  "topic": "fnd_paper_prototypes",
+  "card": "prototyping",
+  "why": "a testable stand-in for the product"
+ },
+ {
+  "topic": "fnd_payback_period",
+  "card": "unit_economics",
+  "why": "revenue and cost per customer, and pricing"
+ },
+ {
+  "topic": "fnd_picking_a_segment_personas",
+  "card": "picking_a_segment",
+  "why": "choosing who the product is for"
+ },
+ {
+  "topic": "fnd_pitch_deck_structure",
+  "card": "pitching",
+  "why": "telling the product's story persuasively"
+ },
+ {
+  "topic": "fnd_pitching_storytelling",
+  "card": "pitching",
+  "why": "telling the product's story persuasively"
+ },
+ {
+  "topic": "fnd_pitching_to_a_panel",
+  "card": "mock_investor_round",
+  "why": "facing investors: questions, valuation and deal terms"
+ },
+ {
+  "topic": "fnd_pre_post_money_valuation",
+  "card": "mock_investor_round",
+  "why": "facing investors: questions, valuation and deal terms"
+ },
+ {
+  "topic": "fnd_pricing_models_freemium_subscription_usage",
+  "card": "unit_economics",
+  "why": "revenue and cost per customer, and pricing"
+ },
+ {
+  "topic": "fnd_prioritising_roadmaps",
+  "card": "prioritising",
+  "why": "ranking work against explicit criteria"
+ },
+ {
+  "topic": "fnd_problem_solution_fit",
+  "card": "framing_a_problem",
+  "why": "defining the user's problem and its context"
+ },
+ {
+  "topic": "fnd_problem_solution_traction_slides",
+  "card": "pitching",
+  "why": "telling the product's story persuasively"
+ },
+ {
+  "topic": "fnd_problem_statements",
+  "card": "framing_a_problem",
+  "why": "defining the user's problem and its context"
+ },
+ {
+  "topic": "fnd_recruiting_interviewees",
+  "card": "customer_interviews",
+  "why": "planning, running and synthesising user interviews"
+ },
+ {
+  "topic": "fnd_retention_and_cohorts",
+  "card": "metrics",
+  "why": "choosing and reading product measures"
+ },
+ {
+  "topic": "fnd_riskiest_assumption",
+  "card": "framing_a_problem",
+  "why": "defining the user's problem and its context"
+ },
+ {
+  "topic": "fnd_sanity_checking_an_estimate",
+  "card": "f_market_sizing",
+  "why": "estimating market size from assumptions"
+ },
+ {
+  "topic": "fnd_saying_no",
+  "card": "prioritising",
+  "why": "ranking work against explicit criteria"
+ },
+ {
+  "topic": "fnd_scoping_an_mvp",
+  "card": "first_version",
+  "why": "scoping and shipping the first usable version"
+ },
+ {
+  "topic": "fnd_shipping_fast",
+  "card": "first_version",
+  "why": "scoping and shipping the first usable version"
+ },
+ {
+  "topic": "fnd_synthesis_and_affinity_mapping",
+  "card": "customer_interviews",
+  "why": "planning, running and synthesising user interviews"
+ },
+ {
+  "topic": "fnd_tam_sam_som",
+  "card": "f_market_sizing",
+  "why": "estimating market size from assumptions"
+ },
+ {
+  "topic": "fnd_term_sheets_dilution",
+  "card": "mock_investor_round",
+  "why": "facing investors: questions, valuation and deal terms"
+ },
+ {
+  "topic": "fnd_term_sheets_safes",
+  "card": "mock_investor_round",
+  "why": "facing investors: questions, valuation and deal terms"
+ },
+ {
+  "topic": "fnd_term_sheets_vesting",
+  "card": "mock_investor_round",
+  "why": "facing investors: questions, valuation and deal terms"
+ },
+ {
+  "topic": "fnd_the_mom_test",
+  "card": "customer_interviews",
+  "why": "planning, running and synthesising user interviews"
+ },
+ {
+  "topic": "fnd_top_down_sizing",
+  "card": "f_market_sizing",
+  "why": "estimating market size from assumptions"
+ },
+ {
+  "topic": "fnd_traction_story",
+  "card": "pitching",
+  "why": "telling the product's story persuasively"
+ },
+ {
+  "topic": "fnd_unit_economics_cac",
+  "card": "unit_economics",
+  "why": "revenue and cost per customer, and pricing"
+ },
+ {
+  "topic": "fnd_unit_economics_ltv",
+  "card": "unit_economics",
+  "why": "revenue and cost per customer, and pricing"
+ },
+ {
+  "topic": "fnd_van_westendorp_survey",
+  "card": "unit_economics",
+  "why": "revenue and cost per customer, and pricing"
+ },
+ {
+  "topic": "fnd_vanity_vs_actionable_metrics",
+  "card": "metrics",
+  "why": "choosing and reading product measures"
+ },
+ {
+  "topic": "fnd_willingness_to_pay",
+  "card": "unit_economics",
+  "why": "revenue and cost per customer, and pricing"
+ },
+ {
+  "topic": "ford_fulkerson_edmonds_karp",
+  "card": "graphs",
+  "why": "a graph traversal, shortest-path, spanning-tree or flow algorithm"
+ },
+ {
+  "topic": "forecast_evaluation",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "fractional_knapsack",
+  "card": "timed_sets",
+  "why": "a standard algorithmic problem pattern practised under time"
+ },
+ {
+  "topic": "functional_dependencies",
+  "card": "databases",
+  "why": "modelling, querying or maintaining a relational database"
+ },
+ {
+  "topic": "geometric_negative_binomial",
+  "card": "probability",
+  "why": "random variables, distributions or probabilistic models"
+ },
+ {
+  "topic": "gibbs_sampling",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "gradient_descent",
+  "card": "regression_classification",
+  "why": "training a neural network for a prediction task"
+ },
+ {
+  "topic": "gram_schmidt_qr",
+  "card": "linear_algebra",
+  "why": "vectors, matrices, subspaces or linear transformations"
+ },
+ {
+  "topic": "graph_colouring",
+  "card": "graphs",
+  "why": "a graph traversal, shortest-path, spanning-tree or flow algorithm"
+ },
+ {
+  "topic": "graph_eigenvalues",
+  "card": "graphs",
+  "why": "graph theory: representing graphs and reasoning about their structure"
+ },
+ {
+  "topic": "graph_embedding_surfaces",
+  "card": "graphs",
+  "why": "graph theory: representing graphs and reasoning about their structure"
+ },
+ {
+  "topic": "graph_isomorphism",
+  "card": "graphs",
+  "why": "graph theory: representing graphs and reasoning about their structure"
+ },
+ {
+  "topic": "graph_laplacian",
+  "card": "graphs",
+  "why": "graph theory: representing graphs and reasoning about their structure"
+ },
+ {
+  "topic": "graph_minors_wqo",
+  "card": "graphs",
+  "why": "graph theory: representing graphs and reasoning about their structure"
+ },
+ {
+  "topic": "graph_partitioning",
+  "card": "graphs",
+  "why": "graph theory: representing graphs and reasoning about their structure"
+ },
+ {
+  "topic": "graph_types",
+  "card": "graphs",
+  "why": "graph theory: representing graphs and reasoning about their structure"
+ },
+ {
+  "topic": "greedy_choice_property",
+  "card": "timed_sets",
+  "why": "a standard algorithmic problem pattern practised under time"
+ },
+ {
+  "topic": "grid_approximation",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "growth_rate_ordering",
+  "card": "timed_sets",
+  "why": "complexity analysis: choosing an algorithm fast enough is the core of a timed set"
+ },
+ {
+  "topic": "gru",
+  "card": "regression_classification",
+  "why": "training a neural network for a prediction task"
+ },
+ {
+  "topic": "hamiltonian_cycle",
+  "card": "recursion",
+  "why": "backtracking: recursive search with base cases and pruning"
+ },
+ {
+  "topic": "hamiltonian_monte_carlo",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "handshaking_degree",
+  "card": "graphs",
+  "why": "graph theory: representing graphs and reasoning about their structure"
+ },
+ {
+  "topic": "hash_functions",
+  "card": "arrays",
+  "why": "searching, sorting or hashing over an indexed collection"
+ },
+ {
+  "topic": "hdlc_framing",
+  "card": "networks",
+  "why": "how data crosses a network layer: links, routing, transport or application protocols"
+ },
+ {
+  "topic": "heap_sort",
+  "card": "arrays",
+  "why": "searching, sorting or hashing over an indexed collection"
+ },
+ {
+  "topic": "hidden_markov_models",
+  "card": "probability",
+  "why": "random variables, distributions or probabilistic models"
+ },
+ {
+  "topic": "hidden_terminal_rts_cts",
+  "card": "networks",
+  "why": "how data crosses a network layer: links, routing, transport or application protocols"
+ },
+ {
+  "topic": "homogeneous_coordinates",
+  "card": "linear_algebra",
+  "why": "vectors, matrices, subspaces or linear transformations"
+ },
+ {
+  "topic": "hotelling_t2",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "hotelling_test",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "http",
+  "card": "networks",
+  "why": "how data crosses a network layer: links, routing, transport or application protocols"
+ },
+ {
+  "topic": "huffman_encoding",
+  "card": "timed_sets",
+  "why": "a standard algorithmic problem pattern practised under time"
+ },
+ {
+  "topic": "hungarian_algorithm",
+  "card": "graphs",
+  "why": "graph theory: representing graphs and reasoning about their structure"
+ },
+ {
+  "topic": "hypotheses_errors",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "icmp",
+  "card": "networks",
+  "why": "how data crosses a network layer: links, routing, transport or application protocols"
+ },
+ {
+  "topic": "incidence_matrix",
+  "card": "graphs",
+  "why": "graph theory: representing graphs and reasoning about their structure"
+ },
+ {
+  "topic": "inorder_traversal",
+  "card": "search_trees",
+  "why": "walking or rebuilding a binary tree, the base of every search tree operation"
+ },
+ {
+  "topic": "insertion_sort",
+  "card": "arrays",
+  "why": "searching, sorting or hashing over an indexed collection"
+ },
+ {
+  "topic": "integrity_constraints",
+  "card": "databases",
+  "why": "modelling, querying or maintaining a relational database"
+ },
+ {
+  "topic": "intserv_diffserv",
+  "card": "networks",
+  "why": "how data crosses a network layer: links, routing, transport or application protocols"
+ },
+ {
+  "topic": "ip_forwarding_datagram",
+  "card": "networks",
+  "why": "how data crosses a network layer: links, routing, transport or application protocols"
+ },
+ {
+  "topic": "ipv4_subnetting_cidr",
+  "card": "networks",
+  "why": "how data crosses a network layer: links, routing, transport or application protocols"
+ },
+ {
+  "topic": "ipv6",
+  "card": "networks",
+  "why": "how data crosses a network layer: links, routing, transport or application protocols"
+ },
+ {
+  "topic": "karger_min_cut",
+  "card": "graphs",
+  "why": "a graph traversal, shortest-path, spanning-tree or flow algorithm"
+ },
+ {
+  "topic": "kernel_density_estimation",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "kmp",
+  "card": "arrays",
+  "why": "an array or string technique: windows, pointers, prefix sums, stacks over a sequence"
+ },
+ {
+  "topic": "knapsack_01",
+  "card": "recursion",
+  "why": "dynamic programming: recursion with remembered subproblems"
+ },
+ {
+  "topic": "kruskal_mst",
+  "card": "graphs",
+  "why": "a graph traversal, shortest-path, spanning-tree or flow algorithm"
+ },
+ {
+  "topic": "kuratowski_wagner",
+  "card": "graphs",
+  "why": "graph theory: representing graphs and reasoning about their structure"
+ },
+ {
+  "topic": "lan_ethernet_switching",
+  "card": "networks",
+  "why": "how data crosses a network layer: links, routing, transport or application protocols"
+ },
+ {
+  "topic": "laplacian_properties",
+  "card": "graphs",
+  "why": "graph theory: representing graphs and reasoning about their structure"
+ },
+ {
+  "topic": "lda_fisher",
+  "card": "regression_classification",
+  "why": "training a model to predict a number or a class"
+ },
+ {
+  "topic": "lda_qda_gaussian",
+  "card": "regression_classification",
+  "why": "training a model to predict a number or a class"
+ },
+ {
+  "topic": "leaky_token_bucket",
+  "card": "networks",
+  "why": "how data crosses a network layer: links, routing, transport or application protocols"
+ },
+ {
+  "topic": "least_squares",
+  "card": "linear_algebra",
+  "why": "vectors, matrices, subspaces or linear transformations"
+ },
+ {
+  "topic": "level_order_traversal",
+  "card": "search_trees",
+  "why": "walking or rebuilding a binary tree, the base of every search tree operation"
+ },
+ {
+  "topic": "line_coding_pcm",
+  "card": "networks",
+  "why": "how data crosses a network layer: links, routing, transport or application protocols"
+ },
+ {
+  "topic": "linear_inverse_problems",
+  "card": "linear_algebra",
+  "why": "vectors, matrices, subspaces or linear transformations"
+ },
+ {
+  "topic": "linear_map_definition",
+  "card": "linear_algebra",
+  "why": "vectors, matrices, subspaces or linear transformations"
+ },
+ {
+  "topic": "linear_regression_gradient_descent",
+  "card": "regression_classification",
+  "why": "training a model to predict a number or a class"
+ },
+ {
+  "topic": "linear_search",
+  "card": "arrays",
+  "why": "searching, sorting or hashing over an indexed collection"
+ },
+ {
+  "topic": "linear_systems",
+  "card": "linear_algebra",
+  "why": "vectors, matrices, subspaces or linear transformations"
+ },
+ {
+  "topic": "linear_time_selection",
+  "card": "recursion",
+  "why": "divide and conquer: a problem solved by recursive calls on smaller parts"
+ },
+ {
+  "topic": "link_state_routing",
+  "card": "networks",
+  "why": "how data crosses a network layer: links, routing, transport or application protocols"
+ },
+ {
+  "topic": "logistic_regression_intro",
+  "card": "regression_classification",
+  "why": "training a model to predict a number or a class"
+ },
+ {
+  "topic": "longest_common_subsequence",
+  "card": "recursion",
+  "why": "dynamic programming: recursion with remembered subproblems"
+ },
+ {
+  "topic": "loss_functions",
+  "card": "regression_classification",
+  "why": "training a neural network for a prediction task"
+ },
+ {
+  "topic": "lstm",
+  "card": "regression_classification",
+  "why": "training a neural network for a prediction task"
+ },
+ {
+  "topic": "mac_protocols",
+  "card": "networks",
+  "why": "how data crosses a network layer: links, routing, transport or application protocols"
+ },
+ {
+  "topic": "manova",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "markov_chains_basics",
+  "card": "probability",
+  "why": "random variables, distributions or probabilistic models"
+ },
+ {
+  "topic": "master_theorem",
+  "card": "recursion",
+  "why": "analysing recursion through its recurrence"
+ },
+ {
+  "topic": "matrix_chain_multiplication",
+  "card": "recursion",
+  "why": "dynamic programming: recursion with remembered subproblems"
+ },
+ {
+  "topic": "matrix_factorization_embeddings",
+  "card": "linear_algebra",
+  "why": "vectors, matrices, subspaces or linear transformations"
+ },
+ {
+  "topic": "matrix_inverse",
+  "card": "linear_algebra",
+  "why": "vectors, matrices, subspaces or linear transformations"
+ },
+ {
+  "topic": "matrix_rank",
+  "card": "linear_algebra",
+  "why": "vectors, matrices, subspaces or linear transformations"
+ },
+ {
+  "topic": "max_flow_min_cut",
+  "card": "graphs",
+  "why": "a graph traversal, shortest-path, spanning-tree or flow algorithm"
+ },
+ {
+  "topic": "maximum_likelihood",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "maximum_subarray",
+  "card": "recursion",
+  "why": "divide and conquer: a problem solved by recursive calls on smaller parts"
+ },
+ {
+  "topic": "mean_vector_sampling",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "memoization_vs_tabulation",
+  "card": "recursion",
+  "why": "dynamic programming: recursion with remembered subproblems"
+ },
+ {
+  "topic": "menger_theorem",
+  "card": "graphs",
+  "why": "graph theory: representing graphs and reasoning about their structure"
+ },
+ {
+  "topic": "merge_sort",
+  "card": "recursion",
+  "why": "divide and conquer: a problem solved by recursive calls on smaller parts"
+ },
+ {
+  "topic": "message_passing_dc",
+  "card": "networks",
+  "why": "how data crosses a network layer: links, routing, transport or application protocols"
+ },
+ {
+  "topic": "metric_tsp_approx",
+  "card": "graphs",
+  "why": "a graph traversal, shortest-path, spanning-tree or flow algorithm"
+ },
+ {
+  "topic": "min_cost_perfect_matching",
+  "card": "graphs",
+  "why": "a graph traversal, shortest-path, spanning-tree or flow algorithm"
+ },
+ {
+  "topic": "minimax",
+  "card": "recursion",
+  "why": "backtracking: recursive search with base cases and pruning"
+ },
+ {
+  "topic": "misclassification_cost",
+  "card": "regression_classification",
+  "why": "training a model to predict a number or a class"
+ },
+ {
+  "topic": "mlp_architecture",
+  "card": "regression_classification",
+  "why": "training a neural network for a prediction task"
+ },
+ {
+  "topic": "momentum_nag",
+  "card": "regression_classification",
+  "why": "training a neural network for a prediction task"
+ },
+ {
+  "topic": "mpls",
+  "card": "networks",
+  "why": "how data crosses a network layer: links, routing, transport or application protocols"
+ },
+ {
+  "topic": "multicast_routing",
+  "card": "networks",
+  "why": "how data crosses a network layer: links, routing, transport or application protocols"
+ },
+ {
+  "topic": "multivariate_regression",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "mv_mle",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "mv_probability_inequalities",
+  "card": "probability",
+  "why": "random variables, distributions or probabilistic models"
+ },
+ {
+  "topic": "mvn_joint_marginal_conditional",
+  "card": "probability",
+  "why": "random variables, distributions or probabilistic models"
+ },
+ {
+  "topic": "mvn_linear_functions",
+  "card": "probability",
+  "why": "random variables, distributions or probabilistic models"
+ },
+ {
+  "topic": "mvn_quadratic_forms",
+  "card": "probability",
+  "why": "random variables, distributions or probabilistic models"
+ },
+ {
+  "topic": "n_queens",
+  "card": "recursion",
+  "why": "backtracking: recursive search with base cases and pruning"
+ },
+ {
+  "topic": "naive_bayes_ai",
+  "card": "regression_classification",
+  "why": "training a model to predict a number or a class"
+ },
+ {
+  "topic": "naive_string_matching",
+  "card": "arrays",
+  "why": "an array or string technique: windows, pointers, prefix sums, stacks over a sequence"
+ },
+ {
+  "topic": "nat_dhcp",
+  "card": "networks",
+  "why": "how data crosses a network layer: links, routing, transport or application protocols"
+ },
+ {
+  "topic": "network_routing_fault_tolerance",
+  "card": "graphs",
+  "why": "graph theory: representing graphs and reasoning about their structure"
+ },
+ {
+  "topic": "network_topologies",
+  "card": "networks",
+  "why": "how data crosses a network layer: links, routing, transport or application protocols"
+ },
+ {
+  "topic": "nfv",
+  "card": "networks",
+  "why": "how data crosses a network layer: links, routing, transport or application protocols"
+ },
+ {
+  "topic": "nonlinear_regression",
+  "card": "regression_classification",
+  "why": "training a model to predict a number or a class"
+ },
+ {
+  "topic": "nonparametric_density_estimation",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "nonparametric_regression",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "normal_distribution",
+  "card": "probability",
+  "why": "random variables, distributions or probabilistic models"
+ },
+ {
+  "topic": "normal_forms_1nf_3nf",
+  "card": "databases",
+  "why": "modelling, querying or maintaining a relational database"
+ },
+ {
+  "topic": "open_addressing",
+  "card": "arrays",
+  "why": "searching, sorting or hashing over an indexed collection"
+ },
+ {
+  "topic": "orthogonal_subspaces_projection",
+  "card": "linear_algebra",
+  "why": "vectors, matrices, subspaces or linear transformations"
+ },
+ {
+  "topic": "orthonormal_states",
+  "card": "linear_algebra",
+  "why": "vectors, matrices, subspaces or linear transformations"
+ },
+ {
+  "topic": "overfitting_underfitting",
+  "card": "evaluating_model",
+  "why": "measuring a model's performance or diagnosing its errors"
+ },
+ {
+  "topic": "p2p_applications",
+  "card": "networks",
+  "why": "how data crosses a network layer: links, routing, transport or application protocols"
+ },
+ {
+  "topic": "parametric_density_estimation",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "paths_components",
+  "card": "graphs",
+  "why": "graph theory: representing graphs and reasoning about their structure"
+ },
+ {
+  "topic": "pca",
+  "card": "linear_algebra",
+  "why": "vectors, matrices, subspaces or linear transformations"
+ },
+ {
+  "topic": "planar_graphs",
+  "card": "graphs",
+  "why": "graph theory: representing graphs and reasoning about their structure"
+ },
+ {
+  "topic": "pmf_pdf",
+  "card": "probability",
+  "why": "random variables, distributions or probabilistic models"
+ },
+ {
+  "topic": "point_estimation_unbiased",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "point_interval_forecasts",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "poisson_distribution",
+  "card": "probability",
+  "why": "random variables, distributions or probabilistic models"
+ },
+ {
+  "topic": "population_vs_sample",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "posterior_predictive",
+  "card": "probability",
+  "why": "random variables, distributions or probabilistic models"
+ },
+ {
+  "topic": "postorder_traversal",
+  "card": "search_trees",
+  "why": "walking or rebuilding a binary tree, the base of every search tree operation"
+ },
+ {
+  "topic": "preorder_traversal",
+  "card": "search_trees",
+  "why": "walking or rebuilding a binary tree, the base of every search tree operation"
+ },
+ {
+  "topic": "prim_mst",
+  "card": "graphs",
+  "why": "a graph traversal, shortest-path, spanning-tree or flow algorithm"
+ },
+ {
+  "topic": "prior_likelihood_posterior",
+  "card": "probability",
+  "why": "random variables, distributions or probabilistic models"
+ },
+ {
+  "topic": "probabilistic_graphical_models",
+  "card": "probability",
+  "why": "random variables, distributions or probabilistic models"
+ },
+ {
+  "topic": "probability_inequalities",
+  "card": "probability",
+  "why": "random variables, distributions or probabilistic models"
+ },
+ {
+  "topic": "push_relabel",
+  "card": "graphs",
+  "why": "graph theory: representing graphs and reasoning about their structure"
+ },
+ {
+  "topic": "qos_service_classes",
+  "card": "networks",
+  "why": "how data crosses a network layer: links, routing, transport or application protocols"
+ },
+ {
+  "topic": "query_optimization",
+  "card": "databases",
+  "why": "modelling, querying or maintaining a relational database"
+ },
+ {
+  "topic": "quick_sort",
+  "card": "recursion",
+  "why": "divide and conquer: a problem solved by recursive calls on smaller parts"
+ },
+ {
+  "topic": "rabin_karp",
+  "card": "arrays",
+  "why": "an array or string technique: windows, pointers, prefix sums, stacks over a sequence"
+ },
+ {
+  "topic": "radix_sort",
+  "card": "arrays",
+  "why": "searching, sorting or hashing over an indexed collection"
+ },
+ {
+  "topic": "random_graph_applications",
+  "card": "graphs",
+  "why": "graph theory: representing graphs and reasoning about their structure"
+ },
+ {
+  "topic": "random_graph_properties",
+  "card": "graphs",
+  "why": "graph theory: representing graphs and reasoning about their structure"
+ },
+ {
+  "topic": "randomized_quicksort",
+  "card": "recursion",
+  "why": "divide and conquer: a problem solved by recursive calls on smaller parts"
+ },
+ {
+  "topic": "range_null_space",
+  "card": "linear_algebra",
+  "why": "vectors, matrices, subspaces or linear transformations"
+ },
+ {
+  "topic": "rank_nullity",
+  "card": "linear_algebra",
+  "why": "vectors, matrices, subspaces or linear transformations"
+ },
+ {
+  "topic": "recurrence_from_code",
+  "card": "recursion",
+  "why": "analysing recursion through its recurrence"
+ },
+ {
+  "topic": "recursion_tree_method",
+  "card": "recursion",
+  "why": "analysing recursion through its recurrence"
+ },
+ {
+  "topic": "red_black_trees",
+  "card": "search_trees",
+  "why": "searching and updating a binary search tree or a balanced or multiway search tree"
+ },
+ {
+  "topic": "regression_metrics",
+  "card": "evaluating_model",
+  "why": "measuring a model's performance or diagnosing its errors"
+ },
+ {
+  "topic": "risk_loss_decision",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "rnn_bptt",
+  "card": "regression_classification",
+  "why": "training a neural network for a prediction task"
+ },
+ {
+  "topic": "rpc",
+  "card": "networks",
+  "why": "how data crosses a network layer: links, routing, transport or application protocols"
+ },
+ {
+  "topic": "sampling_distributions",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "schema_design_practice",
+  "card": "databases",
+  "why": "modelling, querying or maintaining a relational database"
+ },
+ {
+  "topic": "sdn",
+  "card": "networks",
+  "why": "how data crosses a network layer: links, routing, transport or application protocols"
+ },
+ {
+  "topic": "selection_sort",
+  "card": "arrays",
+  "why": "searching, sorting or hashing over an indexed collection"
+ },
+ {
+  "topic": "separate_chaining",
+  "card": "arrays",
+  "why": "searching, sorting or hashing over an indexed collection"
+ },
+ {
+  "topic": "serializability",
+  "card": "databases",
+  "why": "modelling, querying or maintaining a relational database"
+ },
+ {
+  "topic": "sigmoid_log_loss",
+  "card": "regression_classification",
+  "why": "training a model to predict a number or a class"
+ },
+ {
+  "topic": "simple_partial_multiple_correlation",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "socket_programming",
+  "card": "networks",
+  "why": "how data crosses a network layer: links, routing, transport or application protocols"
+ },
+ {
+  "topic": "softmax_multiclass",
+  "card": "regression_classification",
+  "why": "training a model to predict a number or a class"
+ },
+ {
+  "topic": "sort_properties",
+  "card": "arrays",
+  "why": "searching, sorting or hashing over an indexed collection"
+ },
+ {
+  "topic": "space_complexity",
+  "card": "timed_sets",
+  "why": "complexity analysis: choosing an algorithm fast enough is the core of a timed set"
+ },
+ {
+  "topic": "span_linear_independence",
+  "card": "linear_algebra",
+  "why": "vectors, matrices, subspaces or linear transformations"
+ },
+ {
+  "topic": "spark_mllib",
+  "card": "regression_classification",
+  "why": "training a model to predict a number or a class"
+ },
+ {
+  "topic": "special_matrices",
+  "card": "linear_algebra",
+  "why": "vectors, matrices, subspaces or linear transformations"
+ },
+ {
+  "topic": "spectral_partitioning",
+  "card": "graphs",
+  "why": "graph theory: representing graphs and reasoning about their structure"
+ },
+ {
+  "topic": "splay_trees",
+  "card": "search_trees",
+  "why": "searching and updating a binary search tree or a balanced or multiway search tree"
+ },
+ {
+  "topic": "sql_functions_procedures",
+  "card": "databases",
+  "why": "modelling, querying or maintaining a relational database"
+ },
+ {
+  "topic": "sql_indexing",
+  "card": "databases",
+  "why": "modelling, querying or maintaining a relational database"
+ },
+ {
+  "topic": "sql_joins",
+  "card": "databases",
+  "why": "modelling, querying or maintaining a relational database"
+ },
+ {
+  "topic": "sql_subqueries",
+  "card": "databases",
+  "why": "modelling, querying or maintaining a relational database"
+ },
+ {
+  "topic": "sql_views",
+  "card": "databases",
+  "why": "modelling, querying or maintaining a relational database"
+ },
+ {
+  "topic": "stable_matching",
+  "card": "graphs",
+  "why": "graph theory: representing graphs and reasoning about their structure"
+ },
+ {
+  "topic": "state_space_kalman",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "state_space_tree",
+  "card": "recursion",
+  "why": "backtracking: recursive search with base cases and pruning"
+ },
+ {
+  "topic": "statistical_outliers",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "step_counting",
+  "card": "timed_sets",
+  "why": "complexity analysis: choosing an algorithm fast enough is the core of a timed set"
+ },
+ {
+  "topic": "stochastic_block_model",
+  "card": "graphs",
+  "why": "graph theory: representing graphs and reasoning about their structure"
+ },
+ {
+  "topic": "stochastic_gradient_descent",
+  "card": "regression_classification",
+  "why": "training a neural network for a prediction task"
+ },
+ {
+  "topic": "strassen_matrix_multiplication",
+  "card": "recursion",
+  "why": "divide and conquer: a problem solved by recursive calls on smaller parts"
+ },
+ {
+  "topic": "structural_induction_recursion",
+  "card": "recursion",
+  "why": "analysing recursion through its recurrence"
+ },
+ {
+  "topic": "subset_sum_recursive",
+  "card": "recursion",
+  "why": "backtracking: recursive search with base cases and pruning"
+ },
+ {
+  "topic": "substitution_method",
+  "card": "recursion",
+  "why": "analysing recursion through its recurrence"
+ },
+ {
+  "topic": "test_normal_mean",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "topological_sort",
+  "card": "graphs",
+  "why": "a graph traversal, shortest-path, spanning-tree or flow algorithm"
+ },
+ {
+  "topic": "transforms_2d",
+  "card": "linear_algebra",
+  "why": "vectors, matrices, subspaces or linear transformations"
+ },
+ {
+  "topic": "transforms_3d",
+  "card": "linear_algebra",
+  "why": "vectors, matrices, subspaces or linear transformations"
+ },
+ {
+  "topic": "transmission_media",
+  "card": "networks",
+  "why": "how data crosses a network layer: links, routing, transport or application protocols"
+ },
+ {
+  "topic": "travelling_salesman",
+  "card": "graphs",
+  "why": "a graph traversal, shortest-path, spanning-tree or flow algorithm"
+ },
+ {
+  "topic": "tree_from_traversals",
+  "card": "search_trees",
+  "why": "walking or rebuilding a binary tree, the base of every search tree operation"
+ },
+ {
+  "topic": "trees_properties",
+  "card": "graphs",
+  "why": "graph theory: representing graphs and reasoning about their structure"
+ },
+ {
+  "topic": "ts_imputation",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "ts_outliers_anomalies",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "uniform_cost_search",
+  "card": "graphs",
+  "why": "a graph traversal, shortest-path, spanning-tree or flow algorithm"
+ },
+ {
+  "topic": "uniform_exponential",
+  "card": "probability",
+  "why": "random variables, distributions or probabilistic models"
+ },
+ {
+  "topic": "ups_agriculture_food",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_ancient_india",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_architecture_sculpture",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_argument_assumptions",
+  "card": "u_csat",
+  "why": "a CSAT aptitude, reasoning or comprehension skill"
+ },
+ {
+  "topic": "ups_basic_structure",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_biodiversity_conservation",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_biotech_health",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_budget_deficits",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_carbon_pricing",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_caste_secularism",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_civil_services_role",
+  "card": "u_mains_writing",
+  "why": "ethics, essay and language papers are answered in writing at mains"
+ },
+ {
+  "topic": "ups_climate_agreements",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_climate_science",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_climatology",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_colonial_rule",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_constitution_making",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_constitutional_bodies",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_counting",
+  "card": "u_csat",
+  "why": "a CSAT aptitude, reasoning or comprehension skill"
+ },
+ {
+  "topic": "ups_data_interpretation",
+  "card": "u_csat",
+  "why": "a CSAT aptitude, reasoning or comprehension skill"
+ },
+ {
+  "topic": "ups_demography",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_development_measurement",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_disaster_management",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_ecosystems",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_emotional_intelligence",
+  "card": "u_mains_writing",
+  "why": "ethics, essay and language papers are answered in writing at mains"
+ },
+ {
+  "topic": "ups_energy_technology",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_essay_writing",
+  "card": "u_mains_writing",
+  "why": "ethics, essay and language papers are answered in writing at mains"
+ },
+ {
+  "topic": "ups_ethics_case_studies",
+  "card": "u_mains_writing",
+  "why": "ethics, essay and language papers are answered in writing at mains"
+ },
+ {
+  "topic": "ups_executive_judiciary",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_external_sector",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_federalism",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_fiscal_federalism",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_freedom_struggle",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_fundamental_rights_dpsp",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_geomorphology",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_groupings_institutions",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_india_foreign_policy",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_indian_physiography",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_inflation_money",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_infrastructure_investment",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_integrity_probity",
+  "card": "u_mains_writing",
+  "why": "ethics, essay and language papers are answered in writing at mains"
+ },
+ {
+  "topic": "ups_interview_communication",
+  "card": "u_interview",
+  "why": "answering the interview board"
+ },
+ {
+  "topic": "ups_interview_judgement",
+  "card": "u_interview",
+  "why": "answering the interview board"
+ },
+ {
+  "topic": "ups_is_lm_policy",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_it_cyber",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_land_water_food",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_logical_puzzles",
+  "card": "u_csat",
+  "why": "a CSAT aptitude, reasoning or comprehension skill"
+ },
+ {
+  "topic": "ups_mapping_locations",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_mcq_technique",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_medieval_india",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_migration_diaspora",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_money_laundering_cyber",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_moral_thinkers",
+  "card": "u_mains_writing",
+  "why": "ethics, essay and language papers are answered in writing at mains"
+ },
+ {
+  "topic": "ups_national_income",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_normative_ethics",
+  "card": "u_mains_writing",
+  "why": "ethics, essay and language papers are answered in writing at mains"
+ },
+ {
+  "topic": "ups_oceanography",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_official_sources",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_parliament_legislation",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_percentages_ratios",
+  "card": "u_csat",
+  "why": "a CSAT aptitude, reasoning or comprehension skill"
+ },
+ {
+  "topic": "ups_performing_arts_literature",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_post_independence",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_poverty_targeting",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_precis_grammar",
+  "card": "u_mains_writing",
+  "why": "ethics, essay and language papers are answered in writing at mains"
+ },
+ {
+  "topic": "ups_public_goods_externalities",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_rates_work_time",
+  "card": "u_csat",
+  "why": "a CSAT aptitude, reasoning or comprehension skill"
+ },
+ {
+  "topic": "ups_reading_inference",
+  "card": "u_csat",
+  "why": "a CSAT aptitude, reasoning or comprehension skill"
+ },
+ {
+  "topic": "ups_resources_distribution",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_rti_accountability",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_security_challenges",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_space_technology",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_taxation",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_urbanisation",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_vulnerable_sections",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_welfare_schemes",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "ups_whistleblowing",
+  "card": "u_mains_writing",
+  "why": "ethics, essay and language papers are answered in writing at mains"
+ },
+ {
+  "topic": "ups_world_history_revolutions",
+  "card": "u_gs_prelims",
+  "why": "general studies content tested in the prelims"
+ },
+ {
+  "topic": "vanishing_exploding_gradients",
+  "card": "regression_classification",
+  "why": "training a neural network for a prediction task"
+ },
+ {
+  "topic": "var_models",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "vector_algebra",
+  "card": "linear_algebra",
+  "why": "vectors, matrices, subspaces or linear transformations"
+ },
+ {
+  "topic": "vertex_colouring",
+  "card": "graphs",
+  "why": "graph theory: representing graphs and reasoning about their structure"
+ },
+ {
+  "topic": "vertex_cover",
+  "card": "graphs",
+  "why": "a graph traversal, shortest-path, spanning-tree or flow algorithm"
+ },
+ {
+  "topic": "vertex_cover_2_approx",
+  "card": "graphs",
+  "why": "a graph traversal, shortest-path, spanning-tree or flow algorithm"
+ },
+ {
+  "topic": "vertex_edge_connectivity",
+  "card": "graphs",
+  "why": "graph theory: representing graphs and reasoning about their structure"
+ },
+ {
+  "topic": "vlans",
+  "card": "networks",
+  "why": "how data crosses a network layer: links, routing, transport or application protocols"
+ },
+ {
+  "topic": "wishart_distribution",
+  "card": "probability",
+  "why": "random variables, distributions or probabilistic models"
+ },
+ {
+  "topic": "x_1d_2d_dp",
+  "card": "recursion",
+  "why": "dynamic programming: recursion with remembered subproblems"
+ },
+ {
+  "topic": "x_a_b_testing",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "x_ablation_studies",
+  "card": "evaluating_model",
+  "why": "measuring a model's performance or diagnosing its errors"
+ },
+ {
+  "topic": "x_activation_functions",
+  "card": "regression_classification",
+  "why": "training a neural network for a prediction task"
+ },
+ {
+  "topic": "x_ad_click_prediction",
+  "card": "regression_classification",
+  "why": "training a model to predict a number or a class"
+ },
+ {
+  "topic": "x_advanced_trie",
+  "card": "search_trees",
+  "why": "an ordered tree built for search and update queries"
+ },
+ {
+  "topic": "x_analytical_reasoning",
+  "card": "u_csat",
+  "why": "aptitude, reasoning and comprehension questions"
+ },
+ {
+  "topic": "x_android_kotlin",
+  "card": "deployed_project",
+  "why": "building or shipping a working web, mobile or backend project"
+ },
+ {
+  "topic": "x_api_gateway",
+  "card": "deployed_project",
+  "why": "building or shipping a working web, mobile or backend project"
+ },
+ {
+  "topic": "x_api_versioning",
+  "card": "deployed_project",
+  "why": "building or shipping a working web, mobile or backend project"
+ },
+ {
+  "topic": "x_apis_graphql",
+  "card": "deployed_project",
+  "why": "building or shipping a working web, mobile or backend project"
+ },
+ {
+  "topic": "x_apis_grpc",
+  "card": "deployed_project",
+  "why": "building or shipping a working web, mobile or backend project"
+ },
+ {
+  "topic": "x_apis_pagination",
+  "card": "deployed_project",
+  "why": "building or shipping a working web, mobile or backend project"
+ },
+ {
+  "topic": "x_apis_rest",
+  "card": "deployed_project",
+  "why": "building or shipping a working web, mobile or backend project"
+ },
+ {
+  "topic": "x_attention_is_all_you_need",
+  "card": "h_research_and_sop",
+  "why": "reading or reproducing research papers"
+ },
+ {
+  "topic": "x_auth_jwt",
+  "card": "deployed_project",
+  "why": "building or shipping a working web, mobile or backend project"
+ },
+ {
+  "topic": "x_auth_sso",
+  "card": "deployed_project",
+  "why": "building or shipping a working web, mobile or backend project"
+ },
+ {
+  "topic": "x_aws_ec2",
+  "card": "deployed_project",
+  "why": "deploying and running software: containers, CI/CD, cloud and monitoring"
+ },
+ {
+  "topic": "x_aws_sagemaker",
+  "card": "trained_model",
+  "why": "a step of building and delivering a model end to end: data, pipeline, serving, operations"
+ },
+ {
+  "topic": "x_azure_ml",
+  "card": "trained_model",
+  "why": "a step of building and delivering a model end to end: data, pipeline, serving, operations"
+ },
+ {
+  "topic": "x_b_tree_indexes",
+  "card": "databases",
+  "why": "querying, modelling or scaling a data store"
+ },
+ {
+  "topic": "x_batch_norm",
+  "card": "regression_classification",
+  "why": "training a neural network for a prediction task"
+ },
+ {
+  "topic": "x_batch_vs_real_time_inference",
+  "card": "trained_model",
+  "why": "a step of building and delivering a model end to end: data, pipeline, serving, operations"
+ },
+ {
+  "topic": "x_behavioural_collaboration",
+  "card": "mock_rounds",
+  "why": "a canonical interview question or round: design problems, coding rounds, behavioural answers"
+ },
+ {
+  "topic": "x_bfs_dfs",
+  "card": "graphs",
+  "why": "a graph traversal, shortest-path, spanning-tree or flow algorithm"
+ },
+ {
+  "topic": "x_bias_detection",
+  "card": "evaluating_model",
+  "why": "measuring a model's performance or diagnosing its errors"
+ },
+ {
+  "topic": "x_bias_variance_trade_off",
+  "card": "evaluating_model",
+  "why": "measuring a model's performance or diagnosing its errors"
+ },
+ {
+  "topic": "x_big_data_sql",
+  "card": "databases",
+  "why": "querying, modelling or scaling a data store"
+ },
+ {
+  "topic": "x_big_o",
+  "card": "timed_sets",
+  "why": "complexity analysis: choosing an algorithm fast enough is the core of a timed set"
+ },
+ {
+  "topic": "x_binary_search",
+  "card": "arrays",
+  "why": "searching, sorting or hashing over an indexed collection"
+ },
+ {
+  "topic": "x_binary_search_on_answer",
+  "card": "timed_sets",
+  "why": "a standard algorithmic problem pattern practised under time"
+ },
+ {
+  "topic": "x_bitmask_dp",
+  "card": "recursion",
+  "why": "dynamic programming: recursion with remembered subproblems"
+ },
+ {
+  "topic": "x_blue_green_deploys",
+  "card": "deployed_project",
+  "why": "deploying and running software: containers, CI/CD, cloud and monitoring"
+ },
+ {
+  "topic": "x_browser_rendering",
+  "card": "deployed_project",
+  "why": "building or shipping a working web, mobile or backend project"
+ },
+ {
+  "topic": "x_bst_insert_delete",
+  "card": "search_trees",
+  "why": "searching and updating a binary search tree or a balanced or multiway search tree"
+ },
+ {
+  "topic": "x_caching_predictions",
+  "card": "trained_model",
+  "why": "a step of building and delivering a model end to end: data, pipeline, serving, operations"
+ },
+ {
+  "topic": "x_capacity_estimation",
+  "card": "mock_rounds",
+  "why": "a canonical interview question or round: design problems, coding rounds, behavioural answers"
+ },
+ {
+  "topic": "x_chat_app",
+  "card": "deployed_project",
+  "why": "building or shipping a working web, mobile or backend project"
+ },
+ {
+  "topic": "x_ci_cd_for_ml",
+  "card": "trained_model",
+  "why": "a step of building and delivering a model end to end: data, pipeline, serving, operations"
+ },
+ {
+  "topic": "x_ci_cd_jenkins",
+  "card": "deployed_project",
+  "why": "deploying and running software: containers, CI/CD, cloud and monitoring"
+ },
+ {
+  "topic": "x_cloud_iam",
+  "card": "deployed_project",
+  "why": "deploying and running software: containers, CI/CD, cloud and monitoring"
+ },
+ {
+  "topic": "x_cloud_lambda",
+  "card": "deployed_project",
+  "why": "deploying and running software: containers, CI/CD, cloud and monitoring"
+ },
+ {
+  "topic": "x_cloud_rds",
+  "card": "databases",
+  "why": "querying, modelling or scaling a data store"
+ },
+ {
+  "topic": "x_cloud_s3",
+  "card": "deployed_project",
+  "why": "deploying and running software: containers, CI/CD, cloud and monitoring"
+ },
+ {
+  "topic": "x_cnns_convolutions",
+  "card": "regression_classification",
+  "why": "training a neural network for a prediction task"
+ },
+ {
+  "topic": "x_cnns_efficientnet",
+  "card": "regression_classification",
+  "why": "training a neural network for a prediction task"
+ },
+ {
+  "topic": "x_cnns_pooling",
+  "card": "regression_classification",
+  "why": "training a neural network for a prediction task"
+ },
+ {
+  "topic": "x_cnns_resnet",
+  "card": "regression_classification",
+  "why": "training a neural network for a prediction task"
+ },
+ {
+  "topic": "x_cnns_vgg",
+  "card": "regression_classification",
+  "why": "training a neural network for a prediction task"
+ },
+ {
+  "topic": "x_code_splitting",
+  "card": "deployed_project",
+  "why": "building or shipping a working web, mobile or backend project"
+ },
+ {
+  "topic": "x_coding_round_dsa",
+  "card": "mock_rounds",
+  "why": "a canonical interview question or round: design problems, coding rounds, behavioural answers"
+ },
+ {
+  "topic": "x_component_lifecycle",
+  "card": "deployed_project",
+  "why": "building or shipping a working web, mobile or backend project"
+ },
+ {
+  "topic": "x_computer_networks_dns",
+  "card": "networks",
+  "why": "how data crosses a network layer: links, routing, transport or application protocols"
+ },
+ {
+  "topic": "x_concept_drift",
+  "card": "evaluating_model",
+  "why": "measuring a model's performance or diagnosing its errors"
+ },
+ {
+  "topic": "x_confidence_intervals",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "x_containers_and_orchestration_kubeflow",
+  "card": "trained_model",
+  "why": "a step of building and delivering a model end to end: data, pipeline, serving, operations"
+ },
+ {
+  "topic": "x_containers_dockerfiles",
+  "card": "deployed_project",
+  "why": "deploying and running software: containers, CI/CD, cloud and monitoring"
+ },
+ {
+  "topic": "x_context_api",
+  "card": "deployed_project",
+  "why": "building or shipping a working web, mobile or backend project"
+ },
+ {
+  "topic": "x_core_web_vitals",
+  "card": "deployed_project",
+  "why": "building or shipping a working web, mobile or backend project"
+ },
+ {
+  "topic": "x_cross_platform_flutter",
+  "card": "deployed_project",
+  "why": "building or shipping a working web, mobile or backend project"
+ },
+ {
+  "topic": "x_cross_validation",
+  "card": "evaluating_model",
+  "why": "measuring a model's performance or diagnosing its errors"
+ },
+ {
+  "topic": "x_cryptography_tls",
+  "card": "networks",
+  "why": "how data crosses a network layer: links, routing, transport or application protocols"
+ },
+ {
+  "topic": "x_css_flexbox_grid",
+  "card": "deployed_project",
+  "why": "building or shipping a working web, mobile or backend project"
+ },
+ {
+  "topic": "x_cycle_detection",
+  "card": "graphs",
+  "why": "a graph traversal, shortest-path, spanning-tree or flow algorithm"
+ },
+ {
+  "topic": "x_data_cleaning",
+  "card": "trained_model",
+  "why": "a step of building and delivering a model end to end: data, pipeline, serving, operations"
+ },
+ {
+  "topic": "x_data_collection",
+  "card": "trained_model",
+  "why": "a step of building and delivering a model end to end: data, pipeline, serving, operations"
+ },
+ {
+  "topic": "x_data_distribution_partitioning",
+  "card": "databases",
+  "why": "querying, modelling or scaling a data store"
+ },
+ {
+  "topic": "x_data_distribution_replication",
+  "card": "databases",
+  "why": "querying, modelling or scaling a data store"
+ },
+ {
+  "topic": "x_data_distribution_sharding",
+  "card": "databases",
+  "why": "querying, modelling or scaling a data store"
+ },
+ {
+  "topic": "x_data_drift",
+  "card": "evaluating_model",
+  "why": "measuring a model's performance or diagnosing its errors"
+ },
+ {
+  "topic": "x_data_imbalance_smote",
+  "card": "trained_model",
+  "why": "a step of building and delivering a model end to end: data, pipeline, serving, operations"
+ },
+ {
+  "topic": "x_data_interpretation",
+  "card": "u_csat",
+  "why": "aptitude, reasoning and comprehension questions"
+ },
+ {
+  "topic": "x_data_lakes",
+  "card": "databases",
+  "why": "querying, modelling or scaling a data store"
+ },
+ {
+  "topic": "x_data_processing_outliers",
+  "card": "trained_model",
+  "why": "a step of building and delivering a model end to end: data, pipeline, serving, operations"
+ },
+ {
+  "topic": "x_data_versioning_dvc",
+  "card": "trained_model",
+  "why": "a step of building and delivering a model end to end: data, pipeline, serving, operations"
+ },
+ {
+  "topic": "x_deep_learning_concepts",
+  "card": "regression_classification",
+  "why": "training a neural network for a prediction task"
+ },
+ {
+  "topic": "x_design_problems_uber",
+  "card": "mock_rounds",
+  "why": "a canonical interview question or round: design problems, coding rounds, behavioural answers"
+ },
+ {
+  "topic": "x_design_problems_youtube",
+  "card": "mock_rounds",
+  "why": "a canonical interview question or round: design problems, coding rounds, behavioural answers"
+ },
+ {
+  "topic": "x_distributions_normal_bernoulli_poisson",
+  "card": "probability",
+  "why": "random variables, distributions or probabilistic models"
+ },
+ {
+  "topic": "x_django_fastapi",
+  "card": "deployed_project",
+  "why": "building or shipping a working web, mobile or backend project"
+ },
+ {
+  "topic": "x_dl_frameworks_jax",
+  "card": "regression_classification",
+  "why": "training a neural network for a prediction task"
+ },
+ {
+  "topic": "x_dl_frameworks_pytorch",
+  "card": "regression_classification",
+  "why": "training a neural network for a prediction task"
+ },
+ {
+  "topic": "x_docker_compose",
+  "card": "deployed_project",
+  "why": "deploying and running software: containers, CI/CD, cloud and monitoring"
+ },
+ {
+  "topic": "x_dom_manipulation",
+  "card": "deployed_project",
+  "why": "building or shipping a working web, mobile or backend project"
+ },
+ {
+  "topic": "x_dp_on_grids_and_trees",
+  "card": "recursion",
+  "why": "dynamic programming: recursion with remembered subproblems"
+ },
+ {
+  "topic": "x_eigenvalues_eigenvectors",
+  "card": "linear_algebra",
+  "why": "vectors, matrices, subspaces or linear transformations"
+ },
+ {
+  "topic": "x_elastic_net",
+  "card": "regression_classification",
+  "why": "training a model to predict a number or a class"
+ },
+ {
+  "topic": "x_encoding_one_hot_target",
+  "card": "trained_model",
+  "why": "a step of building and delivering a model end to end: data, pipeline, serving, operations"
+ },
+ {
+  "topic": "x_end_to_end_ml_design",
+  "card": "trained_model",
+  "why": "a step of building and delivering a model end to end: data, pipeline, serving, operations"
+ },
+ {
+  "topic": "x_ensemble_methods_bagging",
+  "card": "regression_classification",
+  "why": "training a model to predict a number or a class"
+ },
+ {
+  "topic": "x_ensemble_methods_stacking",
+  "card": "regression_classification",
+  "why": "training a model to predict a number or a class"
+ },
+ {
+  "topic": "x_er_modelling",
+  "card": "databases",
+  "why": "querying, modelling or scaling a data store"
+ },
+ {
+  "topic": "x_estimation_sanity_checks",
+  "card": "q_estimation",
+  "why": "estimating from assumptions and checking the estimate"
+ },
+ {
+  "topic": "x_event_loop",
+  "card": "deployed_project",
+  "why": "building or shipping a working web, mobile or backend project"
+ },
+ {
+  "topic": "x_exchange_argument",
+  "card": "timed_sets",
+  "why": "a standard algorithmic problem pattern practised under time"
+ },
+ {
+  "topic": "x_experiment_tracking_mlflow",
+  "card": "trained_model",
+  "why": "a step of building and delivering a model end to end: data, pipeline, serving, operations"
+ },
+ {
+  "topic": "x_experiment_tracking_reproducibility",
+  "card": "trained_model",
+  "why": "a step of building and delivering a model end to end: data, pipeline, serving, operations"
+ },
+ {
+  "topic": "x_explainability_lime",
+  "card": "evaluating_model",
+  "why": "measuring a model's performance or diagnosing its errors"
+ },
+ {
+  "topic": "x_explainability_shap",
+  "card": "evaluating_model",
+  "why": "measuring a model's performance or diagnosing its errors"
+ },
+ {
+  "topic": "x_fairness_metrics",
+  "card": "evaluating_model",
+  "why": "measuring a model's performance or diagnosing its errors"
+ },
+ {
+  "topic": "x_fast_and_slow_pointers",
+  "card": "arrays",
+  "why": "an array or string technique: windows, pointers, prefix sums, stacks over a sequence"
+ },
+ {
+  "topic": "x_feature_crosses",
+  "card": "trained_model",
+  "why": "a step of building and delivering a model end to end: data, pipeline, serving, operations"
+ },
+ {
+  "topic": "x_feature_importance",
+  "card": "evaluating_model",
+  "why": "measuring a model's performance or diagnosing its errors"
+ },
+ {
+  "topic": "x_feature_pipeline",
+  "card": "trained_model",
+  "why": "a step of building and delivering a model end to end: data, pipeline, serving, operations"
+ },
+ {
+  "topic": "x_feature_stores_feast",
+  "card": "trained_model",
+  "why": "a step of building and delivering a model end to end: data, pipeline, serving, operations"
+ },
+ {
+  "topic": "x_fenwick_tree",
+  "card": "search_trees",
+  "why": "an ordered tree built for search and update queries"
+ },
+ {
+  "topic": "x_fermi_uncertainty_ranges",
+  "card": "q_estimation",
+  "why": "estimating from assumptions and checking the estimate"
+ },
+ {
+  "topic": "x_fractions_and_percentages",
+  "card": "q_mental_arithmetic",
+  "why": "fast, accurate arithmetic"
+ },
+ {
+  "topic": "x_fraud_detection",
+  "card": "regression_classification",
+  "why": "training a model to predict a number or a class"
+ },
+ {
+  "topic": "x_frequency_counting",
+  "card": "arrays",
+  "why": "an array or string technique: windows, pointers, prefix sums, stacks over a sequence"
+ },
+ {
+  "topic": "x_gcp_vertex_ai",
+  "card": "trained_model",
+  "why": "a step of building and delivering a model end to end: data, pipeline, serving, operations"
+ },
+ {
+  "topic": "x_git_branching",
+  "card": "code_review",
+  "why": "what a reviewer checks for correctness and maintainability: tests, design principles, the PR flow"
+ },
+ {
+  "topic": "x_github_actions",
+  "card": "deployed_project",
+  "why": "deploying and running software: containers, CI/CD, cloud and monitoring"
+ },
+ {
+  "topic": "x_gradient_descent",
+  "card": "regression_classification",
+  "why": "training a neural network for a prediction task"
+ },
+ {
+  "topic": "x_graphs_dijkstra",
+  "card": "graphs",
+  "why": "a graph traversal, shortest-path, spanning-tree or flow algorithm"
+ },
+ {
+  "topic": "x_hallucination_detection",
+  "card": "evaluating_model",
+  "why": "measuring a model's performance or diagnosing its errors"
+ },
+ {
+  "topic": "x_handling_ambiguity",
+  "card": "mock_rounds",
+  "why": "a canonical interview question or round: design problems, coding rounds, behavioural answers"
+ },
+ {
+  "topic": "x_hashmap_hashset",
+  "card": "arrays",
+  "why": "searching, sorting or hashing over an indexed collection"
+ },
+ {
+  "topic": "x_html_semantics",
+  "card": "deployed_project",
+  "why": "building or shipping a working web, mobile or backend project"
+ },
+ {
+  "topic": "x_http_https",
+  "card": "networks",
+  "why": "how data crosses a network layer: links, routing, transport or application protocols"
+ },
+ {
+  "topic": "x_hyperparameter_tuning_grid_random_bayesian",
+  "card": "evaluating_model",
+  "why": "measuring a model's performance or diagnosing its errors"
+ },
+ {
+  "topic": "x_hypothesis_testing",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "x_iac_cloudformation",
+  "card": "deployed_project",
+  "why": "deploying and running software: containers, CI/CD, cloud and monitoring"
+ },
+ {
+  "topic": "x_iac_terraform",
+  "card": "deployed_project",
+  "why": "deploying and running software: containers, CI/CD, cloud and monitoring"
+ },
+ {
+  "topic": "x_image_classification",
+  "card": "regression_classification",
+  "why": "training a model to predict a number or a class"
+ },
+ {
+  "topic": "x_implement_ml_from_scratch_linear_regression_k_means_attention",
+  "card": "regression_classification",
+  "why": "training a model to predict a number or a class"
+ },
+ {
+  "topic": "x_indexing_and_transactions_locking",
+  "card": "databases",
+  "why": "querying, modelling or scaling a data store"
+ },
+ {
+  "topic": "x_inventory_skew",
+  "card": "q_market_making",
+  "why": "quoting, inventory and adverse selection in market making"
+ },
+ {
+  "topic": "x_ios_swift",
+  "card": "deployed_project",
+  "why": "building or shipping a working web, mobile or backend project"
+ },
+ {
+  "topic": "x_isolation_levels",
+  "card": "databases",
+  "why": "querying, modelling or scaling a data store"
+ },
+ {
+  "topic": "x_javascript_and_dom_events",
+  "card": "deployed_project",
+  "why": "building or shipping a working web, mobile or backend project"
+ },
+ {
+  "topic": "x_jump_game",
+  "card": "arrays",
+  "why": "an array or string technique: windows, pointers, prefix sums, stacks over a sequence"
+ },
+ {
+  "topic": "x_kadane_s_algorithm",
+  "card": "arrays",
+  "why": "an array or string technique: windows, pointers, prefix sums, stacks over a sequence"
+ },
+ {
+  "topic": "x_kelly_sizing",
+  "card": "q_options_and_betting",
+  "why": "option payoffs, replication or bet sizing"
+ },
+ {
+  "topic": "x_key_papers_lora",
+  "card": "h_research_and_sop",
+  "why": "reading or reproducing research papers"
+ },
+ {
+  "topic": "x_l1_l2",
+  "card": "regression_classification",
+  "why": "training a model to predict a number or a class"
+ },
+ {
+  "topic": "x_l4_vs_l7",
+  "card": "networks",
+  "why": "how data crosses a network layer: links, routing, transport or application protocols"
+ },
+ {
+  "topic": "x_layer_norm",
+  "card": "regression_classification",
+  "why": "training a neural network for a prediction task"
+ },
+ {
+  "topic": "x_lazy_loading",
+  "card": "deployed_project",
+  "why": "building or shipping a working web, mobile or backend project"
+ },
+ {
+  "topic": "x_leadership_principles",
+  "card": "mock_rounds",
+  "why": "a canonical interview question or round: design problems, coding rounds, behavioural answers"
+ },
+ {
+  "topic": "x_linear_algebra_svd",
+  "card": "linear_algebra",
+  "why": "vectors, matrices, subspaces or linear transformations"
+ },
+ {
+  "topic": "x_linked_lists_reversal",
+  "card": "arrays",
+  "why": "an array or string technique: windows, pointers, prefix sums, stacks over a sequence"
+ },
+ {
+  "topic": "x_lis_lcs",
+  "card": "recursion",
+  "why": "dynamic programming: recursion with remembered subproblems"
+ },
+ {
+  "topic": "x_lld_problems_bookmyshow",
+  "card": "mock_rounds",
+  "why": "a canonical interview question or round: design problems, coding rounds, behavioural answers"
+ },
+ {
+  "topic": "x_lld_problems_elevator",
+  "card": "mock_rounds",
+  "why": "a canonical interview question or round: design problems, coding rounds, behavioural answers"
+ },
+ {
+  "topic": "x_lld_problems_splitwise",
+  "card": "mock_rounds",
+  "why": "a canonical interview question or round: design problems, coding rounds, behavioural answers"
+ },
+ {
+  "topic": "x_llm_as_judge",
+  "card": "evaluating_model",
+  "why": "measuring a model's performance or diagnosing its errors"
+ },
+ {
+  "topic": "x_llm_evaluation_benchmarks",
+  "card": "evaluating_model",
+  "why": "measuring a model's performance or diagnosing its errors"
+ },
+ {
+  "topic": "x_loss_functions",
+  "card": "regression_classification",
+  "why": "training a neural network for a prediction task"
+ },
+ {
+  "topic": "x_lr_scheduling",
+  "card": "regression_classification",
+  "why": "training a neural network for a prediction task"
+ },
+ {
+  "topic": "x_lstm_forecasting",
+  "card": "regression_classification",
+  "why": "training a neural network for a prediction task"
+ },
+ {
+  "topic": "x_machine_coding",
+  "card": "mock_rounds",
+  "why": "a canonical interview question or round: design problems, coding rounds, behavioural answers"
+ },
+ {
+  "topic": "x_market_making_adverse_selection",
+  "card": "q_market_making",
+  "why": "quoting, inventory and adverse selection in market making"
+ },
+ {
+  "topic": "x_matrix_multiplication",
+  "card": "linear_algebra",
+  "why": "vectors, matrices, subspaces or linear transformations"
+ },
+ {
+  "topic": "x_median_of_stream",
+  "card": "timed_sets",
+  "why": "a standard algorithmic problem pattern practised under time"
+ },
+ {
+  "topic": "x_memoization_vs_tabulation",
+  "card": "recursion",
+  "why": "dynamic programming: recursion with remembered subproblems"
+ },
+ {
+  "topic": "x_merge_k_sorted",
+  "card": "timed_sets",
+  "why": "a standard algorithmic problem pattern practised under time"
+ },
+ {
+  "topic": "x_merge_lists",
+  "card": "arrays",
+  "why": "an array or string technique: windows, pointers, prefix sums, stacks over a sequence"
+ },
+ {
+  "topic": "x_metrics_accuracy",
+  "card": "evaluating_model",
+  "why": "measuring a model's performance or diagnosing its errors"
+ },
+ {
+  "topic": "x_metrics_f1",
+  "card": "evaluating_model",
+  "why": "measuring a model's performance or diagnosing its errors"
+ },
+ {
+  "topic": "x_missing_values",
+  "card": "trained_model",
+  "why": "a step of building and delivering a model end to end: data, pipeline, serving, operations"
+ },
+ {
+  "topic": "x_ml_fundamentals",
+  "card": "regression_classification",
+  "why": "training a model to predict a number or a class"
+ },
+ {
+  "topic": "x_ml_libraries_lightgbm",
+  "card": "regression_classification",
+  "why": "training a model to predict a number or a class"
+ },
+ {
+  "topic": "x_ml_libraries_xgboost",
+  "card": "regression_classification",
+  "why": "training a model to predict a number or a class"
+ },
+ {
+  "topic": "x_ml_pipelines",
+  "card": "trained_model",
+  "why": "a step of building and delivering a model end to end: data, pipeline, serving, operations"
+ },
+ {
+  "topic": "x_ml_system_design_round_metrics",
+  "card": "evaluating_model",
+  "why": "measuring a model's performance or diagnosing its errors"
+ },
+ {
+  "topic": "x_mle_map",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "x_model_evaluation_overfitting",
+  "card": "evaluating_model",
+  "why": "measuring a model's performance or diagnosing its errors"
+ },
+ {
+  "topic": "x_model_registry",
+  "card": "trained_model",
+  "why": "a step of building and delivering a model end to end: data, pipeline, serving, operations"
+ },
+ {
+  "topic": "x_model_serving_fastapi",
+  "card": "trained_model",
+  "why": "a step of building and delivering a model end to end: data, pipeline, serving, operations"
+ },
+ {
+  "topic": "x_model_serving_onnx",
+  "card": "trained_model",
+  "why": "a step of building and delivering a model end to end: data, pipeline, serving, operations"
+ },
+ {
+  "topic": "x_model_serving_torchserve",
+  "card": "trained_model",
+  "why": "a step of building and delivering a model end to end: data, pipeline, serving, operations"
+ },
+ {
+  "topic": "x_model_serving_triton",
+  "card": "trained_model",
+  "why": "a step of building and delivering a model end to end: data, pipeline, serving, operations"
+ },
+ {
+  "topic": "x_monitoring_prometheus_grafana",
+  "card": "deployed_project",
+  "why": "deploying and running software: containers, CI/CD, cloud and monitoring"
+ },
+ {
+  "topic": "x_monotonic_stack",
+  "card": "arrays",
+  "why": "an array or string technique: windows, pointers, prefix sums, stacks over a sequence"
+ },
+ {
+  "topic": "x_mst_kruskal_prim",
+  "card": "graphs",
+  "why": "a graph traversal, shortest-path, spanning-tree or flow algorithm"
+ },
+ {
+  "topic": "x_neural_network_basics_perceptron",
+  "card": "regression_classification",
+  "why": "training a neural network for a prediction task"
+ },
+ {
+  "topic": "x_news_feed",
+  "card": "mock_rounds",
+  "why": "a canonical interview question or round: design problems, coding rounds, behavioural answers"
+ },
+ {
+  "topic": "x_next_greater_element",
+  "card": "arrays",
+  "why": "an array or string technique: windows, pointers, prefix sums, stacks over a sequence"
+ },
+ {
+  "topic": "x_nlp_tasks_classification",
+  "card": "regression_classification",
+  "why": "training a model to predict a number or a class"
+ },
+ {
+  "topic": "x_node_js_express",
+  "card": "deployed_project",
+  "why": "building or shipping a working web, mobile or backend project"
+ },
+ {
+  "topic": "x_normalization_1nf_bcnf",
+  "card": "databases",
+  "why": "querying, modelling or scaling a data store"
+ },
+ {
+  "topic": "x_nosql_cassandra",
+  "card": "databases",
+  "why": "querying, modelling or scaling a data store"
+ },
+ {
+  "topic": "x_nosql_dynamodb",
+  "card": "databases",
+  "why": "querying, modelling or scaling a data store"
+ },
+ {
+  "topic": "x_nosql_mongodb",
+  "card": "databases",
+  "why": "querying, modelling or scaling a data store"
+ },
+ {
+  "topic": "x_nosql_redis",
+  "card": "databases",
+  "why": "querying, modelling or scaling a data store"
+ },
+ {
+  "topic": "x_number_sequence_patterns",
+  "card": "u_csat",
+  "why": "aptitude, reasoning and comprehension questions"
+ },
+ {
+  "topic": "x_numerical_aptitude",
+  "card": "u_csat",
+  "why": "aptitude, reasoning and comprehension questions"
+ },
+ {
+  "topic": "x_oauth_2_0",
+  "card": "deployed_project",
+  "why": "building or shipping a working web, mobile or backend project"
+ },
+ {
+  "topic": "x_observability_logging",
+  "card": "deployed_project",
+  "why": "deploying and running software: containers, CI/CD, cloud and monitoring"
+ },
+ {
+  "topic": "x_observability_tracing",
+  "card": "deployed_project",
+  "why": "deploying and running software: containers, CI/CD, cloud and monitoring"
+ },
+ {
+  "topic": "x_online_offline_evaluation",
+  "card": "evaluating_model",
+  "why": "measuring a model's performance or diagnosing its errors"
+ },
+ {
+  "topic": "x_optimization_adam",
+  "card": "regression_classification",
+  "why": "training a neural network for a prediction task"
+ },
+ {
+  "topic": "x_optimization_momentum",
+  "card": "regression_classification",
+  "why": "training a neural network for a prediction task"
+ },
+ {
+  "topic": "x_option_static_replication",
+  "card": "q_options_and_betting",
+  "why": "option payoffs, replication or bet sizing"
+ },
+ {
+  "topic": "x_orchestration_deployments",
+  "card": "deployed_project",
+  "why": "deploying and running software: containers, CI/CD, cloud and monitoring"
+ },
+ {
+  "topic": "x_orchestration_helm",
+  "card": "deployed_project",
+  "why": "deploying and running software: containers, CI/CD, cloud and monitoring"
+ },
+ {
+  "topic": "x_orchestration_kubernetes",
+  "card": "deployed_project",
+  "why": "deploying and running software: containers, CI/CD, cloud and monitoring"
+ },
+ {
+  "topic": "x_orchestration_pods",
+  "card": "deployed_project",
+  "why": "deploying and running software: containers, CI/CD, cloud and monitoring"
+ },
+ {
+  "topic": "x_osi_model",
+  "card": "networks",
+  "why": "how data crosses a network layer: links, routing, transport or application protocols"
+ },
+ {
+  "topic": "x_p_values",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "x_parking_lot",
+  "card": "mock_rounds",
+  "why": "a canonical interview question or round: design problems, coding rounds, behavioural answers"
+ },
+ {
+  "topic": "x_past_ml_projects",
+  "card": "mock_rounds",
+  "why": "a canonical interview question or round: design problems, coding rounds, behavioural answers"
+ },
+ {
+  "topic": "x_pattern_recognition",
+  "card": "u_csat",
+  "why": "aptitude, reasoning and comprehension questions"
+ },
+ {
+  "topic": "x_performance_and_a11y_aria",
+  "card": "d_accessibility",
+  "why": "designing and checking for accessibility"
+ },
+ {
+  "topic": "x_pointers_and_memory",
+  "card": "arrays",
+  "why": "pointers index into arrays and memory blocks; this is array and string handling"
+ },
+ {
+  "topic": "x_pr_auc",
+  "card": "evaluating_model",
+  "why": "measuring a model's performance or diagnosing its errors"
+ },
+ {
+  "topic": "x_pr_workflow",
+  "card": "code_review",
+  "why": "what a reviewer checks for correctness and maintainability: tests, design principles, the PR flow"
+ },
+ {
+  "topic": "x_precision_recall",
+  "card": "evaluating_model",
+  "why": "measuring a model's performance or diagnosing its errors"
+ },
+ {
+  "topic": "x_prefix_sum",
+  "card": "arrays",
+  "why": "an array or string technique: windows, pointers, prefix sums, stacks over a sequence"
+ },
+ {
+  "topic": "x_project_deep_dives",
+  "card": "mock_rounds",
+  "why": "a canonical interview question or round: design problems, coding rounds, behavioural answers"
+ },
+ {
+  "topic": "x_promises_async_await",
+  "card": "deployed_project",
+  "why": "building or shipping a working web, mobile or backend project"
+ },
+ {
+  "topic": "x_put_call_parity",
+  "card": "q_options_and_betting",
+  "why": "option payoffs, replication or bet sizing"
+ },
+ {
+  "topic": "x_quant_heteroscedasticity_robust_inference",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "x_quant_ols_gauss_markov",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "x_query_optimization",
+  "card": "databases",
+  "why": "querying, modelling or scaling a data store"
+ },
+ {
+  "topic": "x_quick_sort",
+  "card": "arrays",
+  "why": "searching, sorting or hashing over an indexed collection"
+ },
+ {
+  "topic": "x_random_forest",
+  "card": "regression_classification",
+  "why": "training a model to predict a number or a class"
+ },
+ {
+  "topic": "x_random_variables",
+  "card": "probability",
+  "why": "random variables, distributions or probabilistic models"
+ },
+ {
+  "topic": "x_rate_limiter",
+  "card": "mock_rounds",
+  "why": "a canonical interview question or round: design problems, coding rounds, behavioural answers"
+ },
+ {
+  "topic": "x_react_native",
+  "card": "deployed_project",
+  "why": "building or shipping a working web, mobile or backend project"
+ },
+ {
+  "topic": "x_react_next_js_hooks",
+  "card": "deployed_project",
+  "why": "building or shipping a working web, mobile or backend project"
+ },
+ {
+  "topic": "x_react_next_js_routing",
+  "card": "deployed_project",
+  "why": "building or shipping a working web, mobile or backend project"
+ },
+ {
+  "topic": "x_react_query",
+  "card": "deployed_project",
+  "why": "building or shipping a working web, mobile or backend project"
+ },
+ {
+  "topic": "x_reading_arxiv_papers",
+  "card": "h_research_and_sop",
+  "why": "reading or reproducing research papers"
+ },
+ {
+  "topic": "x_rebase_vs_merge",
+  "card": "code_review",
+  "why": "what a reviewer checks for correctness and maintainability: tests, design principles, the PR flow"
+ },
+ {
+  "topic": "x_recursion_and_backtracking_permutations",
+  "card": "recursion",
+  "why": "backtracking: recursive search with base cases and pruning"
+ },
+ {
+  "topic": "x_recursion_and_backtracking_subsets",
+  "card": "recursion",
+  "why": "backtracking: recursive search with base cases and pruning"
+ },
+ {
+  "topic": "x_recursion_and_backtracking_sudoku",
+  "card": "recursion",
+  "why": "backtracking: recursive search with base cases and pruning"
+ },
+ {
+  "topic": "x_relational_dbs_mysql",
+  "card": "databases",
+  "why": "querying, modelling or scaling a data store"
+ },
+ {
+  "topic": "x_relational_dbs_postgresql",
+  "card": "databases",
+  "why": "querying, modelling or scaling a data store"
+ },
+ {
+  "topic": "x_reproducing_results",
+  "card": "h_research_and_sop",
+  "why": "reading or reproducing research papers"
+ },
+ {
+  "topic": "x_responsive_design",
+  "card": "deployed_project",
+  "why": "building or shipping a working web, mobile or backend project"
+ },
+ {
+  "topic": "x_retraining_triggers",
+  "card": "trained_model",
+  "why": "a step of building and delivering a model end to end: data, pipeline, serving, operations"
+ },
+ {
+  "topic": "x_rmse_mae",
+  "card": "evaluating_model",
+  "why": "measuring a model's performance or diagnosing its errors"
+ },
+ {
+  "topic": "x_roc_auc",
+  "card": "evaluating_model",
+  "why": "measuring a model's performance or diagnosing its errors"
+ },
+ {
+  "topic": "x_rolling_hash",
+  "card": "arrays",
+  "why": "an array or string technique: windows, pointers, prefix sums, stacks over a sequence"
+ },
+ {
+  "topic": "x_round_robin",
+  "card": "scheduling",
+  "why": "an operating-system scheduling policy"
+ },
+ {
+  "topic": "x_scaling_normalization",
+  "card": "trained_model",
+  "why": "a step of building and delivering a model end to end: data, pipeline, serving, operations"
+ },
+ {
+  "topic": "x_schema_design_denormalization",
+  "card": "databases",
+  "why": "querying, modelling or scaling a data store"
+ },
+ {
+  "topic": "x_scikit_learn",
+  "card": "regression_classification",
+  "why": "training a model to predict a number or a class"
+ },
+ {
+  "topic": "x_segment_tree",
+  "card": "search_trees",
+  "why": "an ordered tree built for search and update queries"
+ },
+ {
+  "topic": "x_sessions_and_cookies",
+  "card": "deployed_project",
+  "why": "building or shipping a working web, mobile or backend project"
+ },
+ {
+  "topic": "x_sliding_window",
+  "card": "arrays",
+  "why": "an array or string technique: windows, pointers, prefix sums, stacks over a sequence"
+ },
+ {
+  "topic": "x_sliding_window_max",
+  "card": "arrays",
+  "why": "an array or string technique: windows, pointers, prefix sums, stacks over a sequence"
+ },
+ {
+  "topic": "x_solid_dip",
+  "card": "code_review",
+  "why": "what a reviewer checks for correctness and maintainability: tests, design principles, the PR flow"
+ },
+ {
+  "topic": "x_solid_isp",
+  "card": "code_review",
+  "why": "what a reviewer checks for correctness and maintainability: tests, design principles, the PR flow"
+ },
+ {
+  "topic": "x_solid_lsp",
+  "card": "code_review",
+  "why": "what a reviewer checks for correctness and maintainability: tests, design principles, the PR flow"
+ },
+ {
+  "topic": "x_solid_ocp",
+  "card": "code_review",
+  "why": "what a reviewer checks for correctness and maintainability: tests, design principles, the PR flow"
+ },
+ {
+  "topic": "x_solid_srp",
+  "card": "code_review",
+  "why": "what a reviewer checks for correctness and maintainability: tests, design principles, the PR flow"
+ },
+ {
+  "topic": "x_space_time_trade_offs",
+  "card": "timed_sets",
+  "why": "complexity analysis: choosing an algorithm fast enough is the core of a timed set"
+ },
+ {
+  "topic": "x_spatial_reasoning",
+  "card": "u_csat",
+  "why": "aptitude, reasoning and comprehension questions"
+ },
+ {
+  "topic": "x_speed_arithmetic",
+  "card": "q_mental_arithmetic",
+  "why": "fast, accurate arithmetic"
+ },
+ {
+  "topic": "x_spring_boot",
+  "card": "deployed_project",
+  "why": "building or shipping a working web, mobile or backend project"
+ },
+ {
+  "topic": "x_sql_aggregations",
+  "card": "databases",
+  "why": "querying, modelling or scaling a data store"
+ },
+ {
+  "topic": "x_sql_joins",
+  "card": "databases",
+  "why": "querying, modelling or scaling a data store"
+ },
+ {
+  "topic": "x_sql_subqueries",
+  "card": "databases",
+  "why": "querying, modelling or scaling a data store"
+ },
+ {
+  "topic": "x_ssr_ssg",
+  "card": "deployed_project",
+  "why": "building or shipping a working web, mobile or backend project"
+ },
+ {
+  "topic": "x_star_method",
+  "card": "mock_rounds",
+  "why": "a canonical interview question or round: design problems, coding rounds, behavioural answers"
+ },
+ {
+  "topic": "x_state_management_redux",
+  "card": "deployed_project",
+  "why": "building or shipping a working web, mobile or backend project"
+ },
+ {
+  "topic": "x_state_management_zustand",
+  "card": "deployed_project",
+  "why": "building or shipping a working web, mobile or backend project"
+ },
+ {
+  "topic": "x_statistics_questions",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "x_string_matching_kmp",
+  "card": "arrays",
+  "why": "an array or string technique: windows, pointers, prefix sums, stacks over a sequence"
+ },
+ {
+  "topic": "x_supervised_learning_svm",
+  "card": "regression_classification",
+  "why": "training a model to predict a number or a class"
+ },
+ {
+  "topic": "x_tcp_ip",
+  "card": "networks",
+  "why": "how data crosses a network layer: links, routing, transport or application protocols"
+ },
+ {
+  "topic": "x_tensorflow_keras",
+  "card": "regression_classification",
+  "why": "training a neural network for a prediction task"
+ },
+ {
+  "topic": "x_testing_e2e",
+  "card": "code_review",
+  "why": "what a reviewer checks for correctness and maintainability: tests, design principles, the PR flow"
+ },
+ {
+  "topic": "x_testing_integration",
+  "card": "code_review",
+  "why": "what a reviewer checks for correctness and maintainability: tests, design principles, the PR flow"
+ },
+ {
+  "topic": "x_testing_mocking",
+  "card": "code_review",
+  "why": "what a reviewer checks for correctness and maintainability: tests, design principles, the PR flow"
+ },
+ {
+  "topic": "x_testing_tdd",
+  "card": "code_review",
+  "why": "what a reviewer checks for correctness and maintainability: tests, design principles, the PR flow"
+ },
+ {
+  "topic": "x_testing_unit",
+  "card": "code_review",
+  "why": "what a reviewer checks for correctness and maintainability: tests, design principles, the PR flow"
+ },
+ {
+  "topic": "x_time_series_arima",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "x_time_series_prophet",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "x_time_series_seasonality",
+  "card": "statistics",
+  "why": "estimation, testing, regression analysis or summarising data"
+ },
+ {
+  "topic": "x_timed_dsa",
+  "card": "timed_sets",
+  "why": "a standard algorithmic problem pattern practised under time"
+ },
+ {
+  "topic": "x_top_k",
+  "card": "timed_sets",
+  "why": "a standard algorithmic problem pattern practised under time"
+ },
+ {
+  "topic": "x_topological_sort",
+  "card": "graphs",
+  "why": "a graph traversal, shortest-path, spanning-tree or flow algorithm"
+ },
+ {
+  "topic": "x_train_val_test_split",
+  "card": "evaluating_model",
+  "why": "measuring a model's performance or diagnosing its errors"
+ },
+ {
+  "topic": "x_transfer_learning",
+  "card": "regression_classification",
+  "why": "training a neural network for a prediction task"
+ },
+ {
+  "topic": "x_trees_and_bst_diameter",
+  "card": "search_trees",
+  "why": "walking or rebuilding a binary tree, the base of every search tree operation"
+ },
+ {
+  "topic": "x_trees_and_bst_lca",
+  "card": "search_trees",
+  "why": "walking or rebuilding a binary tree, the base of every search tree operation"
+ },
+ {
+  "topic": "x_trees_and_bst_serialization",
+  "card": "search_trees",
+  "why": "walking or rebuilding a binary tree, the base of every search tree operation"
+ },
+ {
+  "topic": "x_trees_and_bst_traversals",
+  "card": "search_trees",
+  "why": "walking or rebuilding a binary tree, the base of every search tree operation"
+ },
+ {
+  "topic": "x_two_pointers",
+  "card": "arrays",
+  "why": "an array or string technique: windows, pointers, prefix sums, stacks over a sequence"
+ },
+ {
+  "topic": "x_two_sided_quotes",
+  "card": "q_market_making",
+  "why": "quoting, inventory and adverse selection in market making"
+ },
+ {
+  "topic": "x_updating_quotes_on_order_flow",
+  "card": "q_market_making",
+  "why": "quoting, inventory and adverse selection in market making"
+ },
+ {
+  "topic": "x_url_shortener",
+  "card": "mock_rounds",
+  "why": "a canonical interview question or round: design problems, coding rounds, behavioural answers"
+ },
+ {
+  "topic": "x_vanishing_gradients",
+  "card": "regression_classification",
+  "why": "training a neural network for a prediction task"
+ },
+ {
+  "topic": "x_vector_dbs_faiss_pinecone_pgvector",
+  "card": "databases",
+  "why": "querying, modelling or scaling a data store"
+ },
+ {
+  "topic": "x_verbal_reasoning",
+  "card": "u_csat",
+  "why": "aptitude, reasoning and comprehension questions"
+ },
+ {
+  "topic": "x_weight_initialization",
+  "card": "regression_classification",
+  "why": "training a neural network for a prediction task"
+ },
+ {
+  "topic": "x_weights_and_biases",
+  "card": "trained_model",
+  "why": "a step of building and delivering a model end to end: data, pipeline, serving, operations"
+ },
+ {
+  "topic": "x_window_functions",
+  "card": "databases",
+  "why": "querying, modelling or scaling a data store"
+ }
+]

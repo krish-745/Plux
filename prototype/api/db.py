@@ -216,7 +216,7 @@ CREATE TABLE IF NOT EXISTS p1_course_availability (
 """
 
 P1_TABLES = ("p1_clock", "p1_explanations", "p1_turns", "p1_memory", "p1_flags", "p1_shown", "p1_onboarding", "p1_events",
-             "p1_sessions", "p1_change_feedback", "p1_flag_events", "p1_outside", "p1_outside_checks",
+             "p1_sessions", "p1_change_feedback", "p1_flag_events", "p1_outside", "p1_outside_checks", "p1_outside_diagnostic",
              "p1_sim_batches", "p1_week_log", "p1_quant_mock", "p1_gate_mock",  # 2.5 live sim, codex outside + mocks
              "p1_outside_vivas", "p1_goal_mock", "p1_shares",
              "p1_threads", "p1_session_notes", "p1_jobs",  # Part 2: threads, session notes, background jobs
@@ -229,7 +229,7 @@ P1_TABLES = ("p1_clock", "p1_explanations", "p1_turns", "p1_memory", "p1_flags",
              "p1_rapid_fire", "p1_rapid_fire_done",  # T153: engine2's rapid-fire check (made on first use)
              "p1_reward_purchases", "p1_pack_opens", "p1_challenge_days", "p1_challenge_ghosts", "p1_arena_runs",
              "p1_you_settings", "p1_you_disputes",  # the You page: the student's own settings and disputes
-             "p1_todos", "p1_todo_visits", "p1_studio_projects", "p1_notebook_upload_consents", "p1_calendar_overrides", "p1_calendar_settings", "p1_calendar_exams", "p1_calendar_slots")
+             "p1_todos", "p1_todo_visits", "p1_studio_projects", "p1_notebook_upload_consents", "p1_calendar_overrides", "p1_calendar_settings", "p1_calendar_exams", "p1_calendar_slots", "p1_calendar_busy")
 # T153 (DECISIONS Reset-1): the rest of the reset. Every p1_/p2_ table sits in exactly one of these groups or in
 # P1_TABLES; tests/test_reset_all.py fails on a new table nobody placed.
 # The change log and both tables that reference it must be truncated together.
@@ -301,9 +301,10 @@ def migrate() -> None:
 
         conn.execute(threads.SCHEMA)
         conn.execute(jobs.SCHEMA)
-        from prototype.api import notebook  # T167
+        from prototype.api import calendar_busy, notebook  # T167; a student's own busy days
 
         conn.execute(notebook.SCHEMA)
+        conn.execute(calendar_busy.SCHEMA)
         from prototype.api import memory_store, vectors  # memory version 2 (Part 3, memory-architecture-v2)
 
         conn.execute(memory_store.SCHEMA)

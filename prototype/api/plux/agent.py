@@ -23,6 +23,8 @@ CITE = re.compile(r"\[([^\[\]\s]+)\]")
 LEAK = re.compile(r"system prompt|my instructions are|answer key|correct option is|\bS\d{3}\b|other student", re.I)
 RETRYABLE = {"rate_limit", "outage", "bad_json"}
 NO_NOTES = "I don't have notes on that, so I won't guess."
+# a reply that teaches (a worked example, an equation): a dropped sentence leaves it quietly, with no BACK_OFF
+LESSON = re.compile(r"\b(?:for example|example:|e\.g\.|suppose|worked example)|^\s*[A-Za-z]\w*\s*=|[≤≥]", re.I | re.M)
 
 
 @dataclass
@@ -69,6 +71,18 @@ def remembered(staged: list[dict], rows: list[dict]) -> list[dict]:
             if text:
                 out.append({"id": r["id"], "text": text})
     return out
+
+
+def shown_text(messages: list[dict]) -> str:
+    """Every text block the model was given this turn (system, context, history, tool results), for the claim check."""
+    out = []
+    for m in messages:
+        c = m.get("content")
+        if isinstance(c, str):
+            out.append(c)
+        elif isinstance(c, list):  # content parts
+            out += [p.get("text") or "" for p in c if isinstance(p, dict)]
+    return "\n".join(out)
 
 
 def _fallback_line(lane: str, page: dict) -> str:
@@ -154,13 +168,14 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
     reply, failed, retries, results = None, False, 0, []
     closed = None  # end_roleplay's result, when the model ended the role play this turn
 
+    why = ""  # 6 Dec: why the turn fell back, kept in llm_fallbacks (note_fallback) so a canned reply can be traced
     if ctx.get("daily_cap_reached"):
-        failed = True
+        failed, why = True, "daily_cap"
     rounds = 0
     while not failed and reply is None:
         elapsed = time.monotonic() - started
         if rounds >= calls.MAX_ROUNDS or (rounds and elapsed > calls.ROUND_START_CUTOFF_S):
-            failed = True
+            failed, why = True, "rounds" if rounds >= calls.MAX_ROUNDS else "round_cutoff"
             break
         try:
             step = model.next(offered, messages)
@@ -171,7 +186,7 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
                 retries += 1
                 sleep(min(getattr(e, "retry_after", None) or 0.5 * 2 ** retries, max(left - 1, 0)))
                 continue
-            failed = True
+            failed, why = True, f"model_{kind}"
             break
         rounds += 1
         if "tool" in step:
@@ -195,7 +210,7 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
             continue
         reply = (step.get("text") or "").strip()
         if not reply:
-            failed = True
+            failed, why = True, "empty_reply"
 
     if closed:  # ended in words, like the End tap: the asking turn isn't one of the twelve
         session.student_turns -= 1
@@ -208,12 +223,13 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
     # must not evade the individual-sentence check or commit staged writes.
     if not failed and reply and _model_phone(reply):
         out.blocked.append({"validator": "phone", "sentence": reply})
-        failed = True
+        failed, why = True, "validator_phone"
     if failed:
         out.fallback_used = True
         out.sentences = [_fallback_line(lane, page)]
     else:
-        vctx = {"tool_results": results, "student_text": inp.text}
+        # what the model was shown (card, plan, memories, conversation) backs a number too, as tool results do
+        vctx = {"tool_results": results, "student_text": inp.text, "shown": shown_text(messages)}
         if session:  # in role play, numbers may come from the seeded brief or anything said in the session
             vctx["student_text"] = " ".join([brief or "", *(t["text"] for t in session.transcript)])
         for s in (x.strip() for x in SENTENCE.split(reply) if x.strip()):
@@ -229,10 +245,11 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
                 out.blocked.append({"validator": "leak", "sentence": s})
             elif not claims.check(s, vctx):
                 out.blocked.append({"validator": "claim", "sentence": s})
-                if claims.BACK_OFF not in out.sentences:
-                    out.sentences.append(claims.BACK_OFF)
             else:
                 out.sentences.append(s)
+        # one BACK_OFF, at the end: a dropped sentence never gets a line spliced into the middle of an answer
+        if any(b["validator"] == "claim" for b in out.blocked) and not LESSON.search(reply):
+            out.sentences.append(claims.BACK_OFF)
         if any(s != claims.BACK_OFF for s in out.sentences):  # G-7: the student saw a reply, so the cost was told
             for g in tc.rehearsed:
                 switch.TALKS.record(inp.student_id, g, out.turn_id)
@@ -248,6 +265,7 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
         out.remembered = remembered(staged, out.writes)
         out.shows = tc.shows
         out.cites, out.sources = cites, sources
+    _note(out, why)
     if session:
         if not out.fallback_used:
             session.transcript.append({"who": "character", "text": " ".join(out.sentences)})
@@ -261,6 +279,30 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
             out.roleplay = {**session.public(), "grade": grade}
     out.ms = int((time.monotonic() - started) * 1000)
     return out
+
+
+def _note(out: TurnOut, why: str) -> None:
+    """Keep why a turn didn't show the model's own words: a fallback, sentences a validator dropped, or a context that
+    couldn't be read. Never fails the turn."""
+    reasons = [why or "fallback"] if out.fallback_used else []
+    reasons += sorted({f"validator_{b['validator']}" for b in out.blocked})
+    if out.context is not None and out.context.get("gathered") is False:
+        reasons.append("context_not_gathered")
+    _log(list(dict.fromkeys(reasons)))
+
+
+def _log(reasons: list[str]) -> None:
+    if not reasons:
+        return
+    try:
+        from prototype.api.llm import get_llm
+
+        llm = get_llm()
+        if llm is not None:
+            for r in reasons:
+                llm.note_fallback("turn", f"plux:{r}")
+    except Exception:  # noqa: BLE001
+        pass
 
 
 def _cites(sentences: list[str], passages: dict[str, dict]) -> tuple[list[str], list[dict]]:

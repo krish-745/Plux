@@ -56,7 +56,8 @@ import {
   BlockView, CheatSheet, Cite, DiffProposal, DraftNotes, MasteryDot, NotebookContents, NotebookEmpty, NotebookLog, VersionHistory,
   type LogItem,
 } from '@/base/ds/Notebook'
-import { INCOMING, KIND_WORD, PAPER, PROPOSALS, afterText, blocksIn, masteryOf, type Blk, type Book } from './data'
+import { BOOKS, booksLive, INCOMING, KIND_WORD, PAPER, PROPOSALS, afterText, blocksIn, masteryOf, type Blk, type Book } from './data'
+import { nextStep } from './mastery'
 import {
   accept, acceptNotes, allBooks, bookById, bringBack, byNewest, canEdit, canRemove, capture, decline, declineNotes,
   discardUnsent, dueIn, editBlock, filed, flushUnsent, hydrate, makeMix, makeNotes, newIn, noClassNotes, ready,
@@ -70,6 +71,7 @@ import { unitsOf } from './units'
 import { downloadMarkdown, notebookMarkdown } from './export'
 import { ProposalCard, Solution, dueLabel, src, toBlock } from './parts'
 import { hideUnbuilt } from '@/base/demoFlags'
+import { strictLive } from '@/api/client'
 import { giveConsent, uploadNote, UploadError } from './api'
 import { shrinkPhoto } from './compress'
 
@@ -104,6 +106,20 @@ function shelfBook(s: NbState, b: Book): ShelfBook {
       count: f.count ? `${f.count} kept` : '',
     },
   }
+}
+
+/** An empty notebook points at the student's own next step: the lesson where their first line or missed question comes from. */
+function FirstKeep() {
+  const st = nextStep()
+  if (!st) return <NotebookEmpty onOpen={() => { location.href = '/mvp#board' }} />
+  return (
+    <div className="nbr-empty">
+      <EmptyState scene="tray" title="Nothing kept yet"
+        action={<button type="button" className="pill small" onClick={() => { location.href = `/mvp#board/${encodeURIComponent(st.topic)}` }}>Open {st.name}</button>}>
+        Your next step is {st.name}. Save a line from it, or a question you miss, and it files itself into the right book on the shelf.
+      </EmptyState>
+    </div>
+  )
 }
 
 /* ── The page ──────────────────────────────────────────────────────────── */
@@ -153,7 +169,8 @@ function Page() {
             <Contents book={book} onJump={(blk) => setOpen({ id: book.id, blk })} />
           </aside>
         )}
-        {!book && (
+        {/* strict live (the demo build) draws the shelf once it holds the student's own books */}
+        {!book && (booksLive || !strictLive()) && (
           <aside className={cx('nbr-lib', { 'is-leaving': leaving })} aria-label="Library">
             <Shelf
               books={shelf.map((b) => shelfBook(s, b))}
@@ -262,9 +279,9 @@ function Home({ lit, onOpen }: { lit: Book | null; onOpen: (id: string, blk?: st
         <p>{plural(s.blocks.length, 'thing')}, filed into your notebooks by syllabus</p>
         {s.status === 'loading' && <p className="nbr-key" role="status">Opening your notebook</p>}
         {s.status === 'sample' && <p className="nbr-key" role="status">Couldn’t reach the server, so this is a sample notebook.</p>}
-        {s.status === 'live' && <p className="nbr-key" role="note">The books, skills and dots on the shelf are a preview. What you keep below is real.</p>}
+        {s.status === 'live' && !strictLive() && !booksLive && <p className="nbr-key" role="note">The books, skills and dots on the shelf are a preview. What you keep below is real.</p>}
       </header>
-      <Capture home={lit ? (lit.kind === 'mix' ? lit.of![0]! : lit.id) : 'ds'} label={lit ? `Add a line to ${lit.title}` : undefined} />
+      <Capture home={lit ? (lit.kind === 'mix' ? lit.of![0]! : lit.id) : BOOKS[0]!.id} label={lit ? `Add a line to ${lit.title}` : undefined} />
       <Download />
       {fresh.length > 0 && (
         <p className="nbr-fresh ui-status" data-state="done" role="status">
@@ -272,7 +289,7 @@ function Home({ lit, onOpen }: { lit: Book | null; onOpen: (id: string, blk?: st
         </p>
       )}
       {s.status === 'live' && <Upload />}
-      {s.status === 'failed' ? <NotebookEmpty state="failed" reason={s.error} onRetry={() => void hydrate()} /> : ready(s) && s.blocks.length === 0 ? <NotebookEmpty onOpen={() => { location.href = '/mvp#board' }} /> : s.status === 'loading' ? null : <NotebookLog items={items} onOpen={openBlock} />}
+      {s.status === 'failed' ? <NotebookEmpty state="failed" reason={s.error} onRetry={() => void hydrate()} /> : ready(s) && s.blocks.length === 0 ? <FirstKeep /> : s.status === 'loading' ? null : <NotebookLog items={items} onOpen={openBlock} />}
     </div>
   )
 }
@@ -738,13 +755,13 @@ function MixMaker({ books, onMade, onCancel }: { books: Book[]; onMade: (id: str
       <p>Pick two or more. It shows the same saves in syllabus order; nothing is copied.</p>
       <div className="nbr-mix-pick">
         {books.map((b) => (
-          <button key={b.id} type="button" aria-pressed={pick.includes(b.id)} className={cx('pill small ghosted', { picked: pick.includes(b.id) })} onClick={() => setPick(pick.includes(b.id) ? pick.filter((x) => x !== b.id) : [...pick, b.id])}>
-            {b.title}
+          <button key={b.id} type="button" aria-pressed={pick.includes(b.id)} className={cx('pill small ghosted nbr-mix-book', { picked: pick.includes(b.id) })} onClick={() => setPick(pick.includes(b.id) ? pick.filter((x) => x !== b.id) : [...pick, b.id])}>
+            {pick.includes(b.id) && <Icon name="check" size={13} />}{b.title}
           </button>
         ))}
       </div>
       <div className="nbr-mix-foot">
-        <button type="button" className="pill small accent" disabled={pick.length < 2} onClick={() => void Promise.resolve(makeMix(pick)).then((id) => { if (id) onMade(id) })}>Make the mix</button>
+        <button type="button" className="pill small accent" disabled={pick.length < 2} onClick={() => void Promise.resolve(makeMix(pick)).then((id) => { if (id) onMade(id) })}>{pick.length < 2 ? `Pick ${2 - pick.length} more` : `Make the mix of ${pick.length}`}</button>
         <button type="button" className="pill small ghosted" onClick={onCancel}>Cancel</button>
       </div>
     </div>

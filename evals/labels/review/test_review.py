@@ -143,3 +143,37 @@ def test_image_route_only_serves_crops_from_the_set_folder(tmp_path):
             image_bytes(tmp_path, entry, bad)
     with pytest.raises(ValueError):
         image_bytes(tmp_path, {**entry, "ref": None}, "figures/crops/a.png")
+
+
+def test_t303_set_counts_orders_and_exports(tmp_path):
+    import subprocess, json
+    from evals.t303 import export
+    bank = {"seed_data/kg/me/kg_questions.json": [
+        {"id": "s", "kind": "stem", "source": None, "format": None, "question_text": "stem", "stem_id": None},
+        {"id": "q1", "kind": "question", "source": "pyq", "format": "numeric", "question_text": "See the figure. Find x.", "stem_id": "s"},
+        {"id": "q2", "kind": "question", "source": "generated", "format": "numeric", "question_text": "y?", "stem_id": None}],
+        "seed_data/kg/me/kg_answers.json": [{"question_id": "q2", "answer": "4", "solution": "4"}],
+        "seed_data/kg/me/kg_answer_grading.json": [{"question_id": "q2", "checked_by": "code"}],
+        "seed_data/kg/me/kg_courses.json": [{"id": "C1", "name": "Course", "course_code": "C1", "course_type": "Core", "programmes": ["me"]}],
+        "seed_data/kg/me/kg_skills.json": [{"id": "sk", "course_id": "C1"}],
+        "seed_data/kg/me/kg_edges.json": [{"src": "q1", "dst": "sk", "type": "tests", "w": 1}, {"src": "q2", "dst": "sk", "type": "tests", "w": 1}]}
+    for path, rows in bank.items():
+        f = tmp_path / path
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(json.dumps(rows), encoding="utf-8")
+    git = lambda *a: subprocess.run(["git", "-C", str(tmp_path), *a], check=True, capture_output=True)
+    git("init", "-q"); git("add", "."); git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "x"); git("branch", "-M", "v2")
+    entry = {"id": "t303-keys", "kind": "t303", "ref": "v2", "correction": True,
+             "choices": [{"value": v, "text": v, "key": v} for v in "123"]}
+    items = review.load_items(entry, tmp_path)
+    assert [i["key"] for i in items] == ["q1"]            # only the unchecked question, not the stem or checked one
+    view = items[0]["view"]
+    assert view["flagged"] and view["needs_fix"] and view["group"] == "me/C1"
+    assert any(f[0] == "Figure or table?" for f in view["fields"])
+    review.save_label(entry, "tech-pm", items[0], "2", "wrong", tmp_path, fix="x = 3")
+    row = review.read_store(review.store_path(entry, "tech-pm", tmp_path))["q1"]
+    assert row["corrected_key"] == "x = 3"
+    with pytest.raises(ValueError):
+        review.save_label(entry, "tech-pm", items[0], "2", "see me at a@b.com", tmp_path)
+    out = export.read_verdicts(review.store_path(entry, "tech-pm", tmp_path))
+    assert out == [{"question_id": "q1", "verdict": "wrong", "checked_by": "tech-pm (human)", "note": "wrong", "corrected_key": "x = 3"}]

@@ -7,7 +7,7 @@ import { runway, TERMS_LEFT } from '@/mvp/planRules'
 import { cardOf, detailOf, openSkillCard, proofOf } from '@/base/cards'
 import { findSkill } from '@/base/journey'
 import type { LivePlan } from './api'
-import { liveDays, liveVersions, type LiveVersion } from './live'
+import { liveDays, liveVersions, logDate, type LiveVersion } from './live'
 import { DAYS, EXAM_DAYS, FACE, GOALS, RECORD, SKIPS, stop, VERSIONS, type Dist, type Scenario, type Version } from './data'
 
 export type Sheet =
@@ -78,7 +78,11 @@ export const liveWeek = (s: { live: LivePlan | null }) => (s.live?.days.live ? s
 
 export const days = (s = plan) => {
   const lw = liveWeek(s)
-  if (lw) return liveDays(lw.days)
+  if (lw) {
+    /* a session names its topic; its coin is the skill card that topic feeds (/model card), so the week shows the student's own creatures */
+    const card = new Map(((lw.model.topics ?? []) as { topic: string; card?: string | null }[]).filter((t) => t.card).map((t) => [t.topic, t.card as string]))
+    return liveDays(lw.days, lw.kept ?? []).map((d) => ({ ...d, sessions: d.sessions.map((x) => ({ ...x, skill: (x as { card_id?: string | null }).card_id ?? (x.card ? card.get(x.card) : undefined) })) }))
+  }
   const base = s.scenario === 'exam' ? EXAM_DAYS : DAYS
   return base.map((d) => {
     let sessions = d.sessions
@@ -94,7 +98,7 @@ export const fmtMin = (m: number) => (m < 60 ? `${m} min` : `${Math.floor(m / 60
 
 /** the student's own moves become plan versions after the fixture history */
 export function versions(s = plan): (Version | LiveVersion)[] {
-  if (s.live?.log.live) return liveVersions(s.live.log.entries as never)
+  if (s.live?.log.live) return liveVersions(s.live.log.entries as never, logDate(s.live.exams?.today, s.live.today?.day))
   const out = VERSIONS.map((v) => (v.tier === 'proposed' ? { ...v, tier: s.proposal === 'accepted' ? ('applied' as const) : v.tier } : v)).filter((v) => !(v.tier === 'proposed' && s.proposal === 'declined'))
   let n = VERSIONS.length + 1
   for (const id of s.added) {

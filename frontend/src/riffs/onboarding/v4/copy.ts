@@ -10,6 +10,7 @@ export const DECK = {
   hello: { moment: 'plux', text: 'Hi, I’m Plux. What should I call you?' },
   helloHint: { moment: 'label', text: 'First name or a nickname' },
   nameBad: { moment: 'error', text: 'A first name or a nickname works. No numbers or email.' },
+  pilotDown: { moment: 'error', text: 'Couldn’t read {sid}’s answers. Is the backend running?' },
   passDrop: { moment: 'plux', text: 'Nice to meet you, {name}. I’m an AI, and that’s your pass. It fills in as we talk.' },
 
   /* consent (contract step: consent) */
@@ -37,7 +38,8 @@ export const DECK = {
   gradesSkip: { moment: 'button', text: 'Skip for now' },
   cgpaAsk: { moment: 'plux', text: 'Your CGPA, out of {cgpa_max}. “Not sure” is fine.' },
   cgpaHint: { moment: 'label', text: 'Like {cgpa_eg}, or not sure' },
-  cgpaKept: { moment: 'plux', text: 'Noted: {cgpa}. Only your plan sees it.' },
+  cgpaKept: { moment: 'plux', text: 'Noted: {cgpa}. It stays off your pass. Your plan and I use it.' },
+  cgpaSaveFailed: { moment: 'plux', text: 'I couldn’t save your CGPA. You can add it later on the Plan page.' },
   cgpaUnknown: { moment: 'plux', text: 'No CGPA for now. I’ll plan without it and ask later.' },
   readSaid: { moment: 'plux', text: 'Read {file_name}: {rows_n} rows. Check them, then confirm. Nothing is saved before that.' },
   readSample: { moment: 'label', text: 'Sample rows: this riff reads nothing' },
@@ -107,6 +109,9 @@ export const DECK = {
   /* finish and the wait (contract: finish, then the reveal) */
   finishAsk: { moment: 'plux', text: 'That’s you, {name}. Ready for day one?' },
   finishGo: { moment: 'button', text: 'Build the plan' },
+  finishFailed: { moment: 'plux', text: 'I couldn’t save your answers just now. Try again?' },
+  finishRetry: { moment: 'button', text: 'Try again' },
+  finishStuck: { moment: 'plux', text: 'Still not saving. Keep this page open, wait a few minutes, then try again.' },
   loadSave: { moment: 'loading', text: 'Saving your answers' },
   loadChecked: { moment: 'loading', text: 'Placing {subjects_n} checked subjects' },
   loadWeek: { moment: 'loading', text: 'Building week one around {subject}' },

@@ -55,10 +55,15 @@ COPY prototype/api/seed/course_alias.json ./experiments/prototype_1_3/data/real/
 # eval harness and never goes into the image.
 COPY evals/students/profiles ./evals/students/profiles
 COPY evals/students/named ./evals/students/named
+# the second cohort (cohort150): same visible-only rule, so the image seeds the same 132 students a local run does
+# (realdata.student_ids reads <root> and <root>/cohort150). cohort150/hidden never goes in.
+COPY evals/students/cohort150/profiles ./evals/students/cohort150/profiles
+COPY evals/students/cohort150/named ./evals/students/cohort150/named
 COPY evals/students/memory_seed.json ./evals/students/memory_seed.json
 
 RUN useradd -m funda && mkdir -p /data && chown funda /data
 USER funda
 EXPOSE 8000
 HEALTHCHECK --interval=10s --timeout=3s --start-period=60s CMD python -c "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/api/health')"
-CMD ["uvicorn", "prototype.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+# keep idle sockets open past the Next /api rewrite's reuse window (uvicorn's 5 s default gave ECONNRESET -> 500)
+CMD ["uvicorn", "prototype.api.main:app", "--host", "0.0.0.0", "--port", "8000", "--timeout-keep-alive", "75"]

@@ -32,7 +32,7 @@ done
 
 # Capture the seed file list before copying so a destination inside the source
 # cannot cause newly staged files to be picked up during this run.
-mapfile -d '' seed_files < <(find "$seed_source" -type f ! -name '.env' -print0)
+mapfile -d '' seed_files < <(find "$seed_source" -type f ! -name '.env' ! -name '*.gz' -print0)
 seed_abs="$(cd -- "$seed_source" && pwd)"
 case "$dest_root/" in
   "$seed_abs/"*)
@@ -53,14 +53,17 @@ for source in "${seed_files[@]}"; do
 done
 
 for relative in "${generator_sources[@]}"; do
-  case "$relative" in
-    kg/*) target="$dest_root/prototype/$relative" ;;
-    kb/src/*) target="$dest_root/prototype/$relative" ;;
-  esac
+  target="$seed_target/generators/$(basename -- "$relative")"
   mkdir -p -- "$(dirname -- "$target")"
   cp -p -- "$repo_root/$relative" "$target"
   printf 'copied %s -> %s\n' "$repo_root/$relative" "$target"
   ((copied += 1))
 done
 
-printf 'Total files copied: %d (seed files exclude .env)\n' "$copied"
+if [[ -f "$seed_source/README.md" ]]; then
+  cp -p -- "$seed_source/README.md" "$seed_target/README.md"
+  printf 'copied %s -> %s\n' "$seed_source/README.md" "$seed_target/README.md"
+  ((copied += 1))
+fi
+
+printf 'Total files copied: %d (seed files exclude .env and .gz files)\n' "$copied"

@@ -332,7 +332,7 @@ Per course family, 20 cards [untested count]: first-pass validity rate, repair r
 2. **Is a fast cascade with a reflex lane what you mean by "voice-to-voice"?** True speech-to-speech needs a GPU. A provider realtime model is possible as an off-by-default experiment, but it bypasses our checks.
 3. **Should voice be in the judged image, or shown in the demo video only?** It depends on the STT spike and the 5 GB total.
 4. **Is Indus's English good enough to teach in?** Our own demo calls it off-domain. A 20-sentence listening test by the team would settle it.
-5. **Is one female voice acceptable for every role,** or do interviews need a second voice (which needs a voice sample we have rights to)?
+5. **Is one voice acceptable for every role, and can we choose one that does not read as a gender (T235)?** or do interviews need a second voice (which needs a voice sample we have rights to)?
 6. **Is the picker for students or for the admin page only?**
 7. **Has anyone confirmed the 5 GB rule in writing?** D003 and I-401 disagree.
 8. **MCP inside the product, or dev-only?** I recommend dev-only (section 3.2).

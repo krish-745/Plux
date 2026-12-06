@@ -78,16 +78,27 @@ def _new_cards(w, sid, day, goal_id, unavailable):
     def rank(qid):
         return sha256(f"{sid}:{day}:{qid}".encode()).digest()
 
-    candidates = {}
-    for topic in sorted(topics):
-        for resource in w.kg.resources_for(topic):
-            if resource.activity not in views.ASSESSED:
-                continue
-            qid = kg_read.question_id(resource.id)
-            key = None if qid in unavailable else kg_read.key_for(qid)
-            if key and key[0].gradable:
-                candidates.setdefault(qid, {})[topic] = key[1]["difficulty"] or 0
+    def graded(topic_list):
+        found = {}
+        for topic in topic_list:
+            for resource in w.kg.resources_for(topic):
+                if resource.activity not in views.ASSESSED:
+                    continue
+                qid = kg_read.question_id(resource.id)
+                key = None if qid in unavailable else kg_read.key_for(qid)
+                if key and key[0].gradable:
+                    found.setdefault(qid, {})[topic] = key[1]["difficulty"] or 0
+        return found
+
+    candidates = graded(sorted(topics))
     ordered = sorted(candidates, key=rank)
+    if len(candidates) < MIN_CARDS:
+        # the goal's own topics can't fill a deck (an outside-study goal): deal from the graded topics in this
+        # week's plan, today's first, after any goal cards
+        week = [t for t in plan_topics(w, sid) if t not in topics]
+        extra = {qid: by for qid, by in graded(week).items() if qid not in candidates}
+        candidates.update(extra)
+        ordered += sorted(extra, key=rank)
     first_topic = {qid: next(iter(candidates[qid])) for qid in ordered}
     picks = {}
     for topic in due:
@@ -106,7 +117,19 @@ def _new_cards(w, sid, day, goal_id, unavailable):
         if len(picks) >= MAX_CARDS:
             break
         picks.setdefault(qid, {"question_id": qid, "topic": first_topic[qid], "kind": "practice"})
+    for card in picks.values():
+        card["from"] = "goal" if card["topic"] in topics else "week"
     return list(picks.values())
+
+
+def plan_topics(w, sid) -> list[str]:
+    """This week's plan topics, today's placed sessions first."""
+    from prototype.api import riff_pages
+
+    days = riff_pages.plan_days(w, sid)
+    today = next((d for d in days["days"] if d["on"] == days["today"]), {})
+    first = [s["card"] for s in today.get("sessions", [])]
+    return list(dict.fromkeys(first + [b["topic"] for b in views.week(w, sid)["blocks"]]))
 
 
 def _unavailable(cur, sid):
@@ -136,7 +159,8 @@ def _visible_cards(cur, w, sid, row):
     unavailable = _unavailable(cur, sid)
     goal = w.kg.goals.get(profile.goal_id)
     topics = set(goal.targets) - profile.locked_out_nodes if goal else set()
-    return [card for card in row["cards"] if card["question_id"] not in unavailable and card["topic"] in topics
+    return [card for card in row["cards"] if card["question_id"] not in unavailable
+            and (card["topic"] in topics or card.get("from") == "week")
             and (key := kg_read.key_for(card["question_id"])) and key[0].gradable]
 
 
@@ -146,7 +170,7 @@ def _public_cards(cards):
 
 def _daily_view(cur, w, sid, row):
     results = row["results"]
-    cards = []
+    cards, reason = [], None
     if row["stopped"]:
         status = "stopped"
     elif w.profile(sid).goal_id != row["goal_id"]:
@@ -155,10 +179,15 @@ def _daily_view(cur, w, sid, row):
         cards = _visible_cards(cur, w, sid, row)
         if len(cards) < MIN_CARDS:
             status, cards = "insufficient_cards", []
+            # Designer, Founder, Civil Services have no graded targets in the kg (outside-study goals): say so, not just "short"
+            goal = w.kg.goals.get(w.profile(sid).goal_id)
+            reason = "goal_has_no_graded_topics" if goal is None or not goal.targets else "too_few_graded_questions"
         else:
             status = "complete" if all(c["question_id"] in results for c in cards) else "ready"
+            if any(c.get("from") == "week" for c in cards):
+                reason = "from your courses this week"
     return {
-        "day": row["day"], "status": status, "cards": _public_cards(cards),
+        "day": row["day"], "status": status, "reason": reason, "cards": _public_cards(cards),
         "progress": {"answered": len(results), "correct": sum(r["correct"] for r in results.values()),
                      "total": len(cards) if cards else len(row["cards"])},
         "results": list(results.values()),
@@ -204,6 +233,7 @@ def answer_daily(sid: str, body: DeckAnswer) -> dict:
         qid = body.question_id
         if qid not in {c["question_id"] for c in view["cards"]}:
             _reject(409, "card_not_in_deck")
+        missed = None
         if qid not in row["results"]:
             result = row["results"][qid] = _grade(body, settings)
             result["hinted"] = body.hinted
@@ -213,7 +243,14 @@ def answer_daily(sid: str, body: DeckAnswer) -> dict:
                 (Jsonb(row["results"]), Jsonb(row["judgments"]), sid, day),
             )
             view = _daily_view(cur, w, sid, row)
-        return {"result": row["results"][qid], "deck": view}
+            if result["correct"] is False:
+                missed = next((c["topic"] for c in row["cards"] if c["question_id"] == qid), None)
+        out = {"result": row["results"][qid], "deck": view}
+    if missed:  # after the deck's transaction: the miss goes into the notebook under the card's skill
+        from prototype.api import explain, notebook_filing
+
+        notebook_filing.file_miss(w, sid, qid, missed, body.response, f"Today · a check on {explain.topic_name(missed)}")
+    return out
 
 
 @router.post("/daily/stop")

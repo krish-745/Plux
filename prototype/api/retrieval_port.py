@@ -285,6 +285,18 @@ def _ground_candidates(graphs: list[str], text: str, k: int, qv=None, *, off_rec
     return ground(graphs, text, k=max(10, 3 * k), qv=qv, record_event=not off_record)
 
 
+def _no_vector_note(grounded, candidates: list[dict]) -> str | None:
+    """Why `_cosines` had nothing: no candidates (nothing to check, no alarm), the question's embed ran out its wait
+    (search_slow: words only this turn), or the store has no vectors for the model (no_vectors)."""
+    from kb import vectors
+
+    if not candidates:
+        return None
+    if (grounded.ms or {}).get("embed", 0) >= vectors.query_timeout() * 1000 * 0.9:
+        return "search_slow"
+    return "no_vectors"
+
+
 def _kb_passages(graphs: list[str], text: str, k: int, budget_tokens: int | None,
                  prefer: list[str] | None = None, qv=None, *, off_record: bool = False) -> list[dict]:
     grounded = _ground_candidates(graphs, text, k, qv, off_record=off_record)
@@ -294,7 +306,9 @@ def _kb_passages(graphs: list[str], text: str, k: int, budget_tokens: int | None
     fl = floors(got[1]) if got else None
     if fl is None:  # audit P3: the cosine check is off for this search; say why, so the lab can show it
         if got or not off_record:  # an off-record turn skips the vector on purpose: not a degraded retrieval
-            degraded.note("retrieval", f"no_floor:{got[1]}" if got else "no_vectors")
+            why = f"no_floor:{got[1]}" if got else _no_vector_note(grounded, rows + pref)
+            if why:
+                degraded.note("retrieval", why)
         if _off_topic(graphs, text):
             return []
     else:

@@ -142,7 +142,10 @@ button.pls-yours:hover { background: var(--tile-hover); }
 span.pls-yours { padding-right: 8px; font-size: var(--t-caption); }
 
 /* ── every card ── */
-.pls-deck { display: flex; flex-wrap: wrap; gap: 22px 20px; }
+.pls-deck { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 24px 12px; justify-items: center; align-items: start; }
+/* titles wrap to two lines under their own card instead of running into the next one */
+.pls-deck .pl-card-label { width: 112px; white-space: normal; }
+.pls-deck .pl-card-label b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.25; overflow-wrap: anywhere; }
 
 /* ── history: the versions as a trail, the picked one beside it ── */
 .pls-hist { display: grid; grid-template-columns: 268px minmax(0, 1fr); gap: 28px; align-items: start; }
@@ -216,3 +219,16 @@ span.pls-yours { padding-right: 8px; font-size: var(--t-caption); }
 .pls-hand-card:first-child { margin-left: 0; }
 .pls-hand-card:hover { translate: 0 -8px; z-index: 2; }
 .pls-hand-more { align-self: center; margin-left: 10px; font-size: var(--t-caption); font-weight: 650; color: var(--soft); white-space: nowrap; }
+/* Every card: a face's name and count wrap to two lines inside the card's own width, never into the next card */
+.pls-deck .pl-card-label { width: calc(var(--cf-w) + 16px); white-space: normal; }
+.pls-deck .pl-card-label b, .pls-deck .pl-card-label span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; line-height: 1.3; }
+/* the exam-date form: the sheet's own fields, not the browser's white controls */
+.pls-row.wrap label { display: inline-flex; align-items: center; gap: 8px; }
+.pls-row.wrap select, .pls-row.wrap input[type='date'] { height: 34px; padding: 0 10px; border: 0; border-radius: var(--r-sm); background: rgb(var(--paper-rgb) / 0.07); box-shadow: inset 0 0 0 1px rgb(var(--paper-rgb) / 0.12); color: var(--text); font: inherit; font-size: var(--t-small); color-scheme: dark; }
+.pls-row.wrap select:focus-visible, .pls-row.wrap input[type='date']:focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 1px; }
+.pls-asked.two li { grid-template-columns: minmax(0, 1fr) auto; }
+/* a first plan's courses, one line per term */
+.pls-first { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.pls-first li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; padding: 8px 0; box-shadow: inset 0 -1px 0 var(--line); font-size: var(--t-small); line-height: 20px; color: var(--soft); }
+.pls-first li:last-child { box-shadow: none; }
+.pls-first b { font-weight: 600; color: var(--text); }

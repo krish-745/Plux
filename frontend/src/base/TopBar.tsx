@@ -9,7 +9,8 @@ import { logo } from './logoStore'
 import TabBar, { placeHref } from './TabBar'
 import { cx } from './cx'
 import { journey, persona } from './journey'
-import { loadTopCounts, top } from './topCounts'
+import { loadTopCounts, top, topicChip } from './topCounts'
+import { strictLive } from '@/api/client'
 import type { MoodId } from './moods'
 import { useTrack } from './store'
 import { theme } from './theme'
@@ -36,6 +37,17 @@ const PLACE_CHIPS: Record<string, string[]> = {
   you: ['What do you think I know?', 'What should I prove next?', 'What do you keep about me?'],
 }
 
+/* The dock's general starters. Live: the topic chip is the student's own current topic (Today's step), or left off when
+   there is none; never the sample persona's "Explain recursion". The persona's chips only while nothing is live. */
+const GENERAL = ['Why this order?', 'Plan my week']
+function dockChips(): string[] {
+  if (top.status === 'live' || strictLive()) {
+    const t = top.status === 'live' ? topicChip(top.topic) : null
+    return t ? [t, ...GENERAL] : GENERAL
+  }
+  return persona().chips
+}
+
 export default function TopBar({ screen }: { screen: string }) {
   useTrack(journey, theme, logo, dock, log, notebook, top)
   const counts = top
@@ -46,7 +58,7 @@ export default function TopBar({ screen }: { screen: string }) {
     document.addEventListener('visibilitychange', back)
     return () => document.removeEventListener('visibilitychange', back)
   }, [])
-  const chips = PLACE_CHIPS[screen] ?? persona().chips
+  const chips = PLACE_CHIPS[screen] ?? dockChips()
   const guide = useRef<GuideHandle>(null)
   const input = useRef<HTMLInputElement>(null)
   const [open, setOpen] = useState(false)

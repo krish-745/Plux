@@ -16,6 +16,11 @@ def row(item, source, provenance="internal", *, candidate=False):
             "review_state": "candidate" if candidate else "auto"}
 
 
+def write_rows(path, rows):
+    body = ",\n".join(json.dumps(value, ensure_ascii=False, sort_keys=True) for value in rows)
+    path.write_text(f"[\n{body}\n]\n" if rows else "[]\n", encoding="utf-8")
+
+
 def test_coverage_prefers_internal_and_excludes_candidates():
     items = [("a", "cs", "pyq"), ("b", "cs", "pyq"), ("c", "me", "pyq")]
     rows = [row("a", "external", "external_by_skill"), row("a", "internal"),
@@ -90,9 +95,7 @@ def test_linker_uses_teaching_licence_and_graph_rules(tmp_path):
     rejected = [dict(valid, role="origin_candidate", review_state="candidate"),
                 dict(valid, role="worked_solution", review_state="candidate"),
                 dict(valid, review_state="rejected"), dict(valid, graph="econ")]
-    (tmp_path / "cs" / "teaching_sources.jsonl").write_text(
-        "\n".join(json.dumps(row) for row in [*rejected, valid]) + "\n", encoding="utf-8",
-    )
+    write_rows(tmp_path / "cs" / "teaching_sources.json", [*rejected, valid])
     assert links_for_item("cs", "shared", tmp_path) == [valid]
     assert links_for_item("cs", "unknown", tmp_path) == []
 
@@ -183,11 +186,11 @@ def test_api_joins_public_citations_by_served_question_id(monkeypatch):
 def test_teaching_digest_is_bound_separately_from_the_bank_hash(tmp_path):
     folder = tmp_path / "cs"
     folder.mkdir()
-    path = folder / "teaching_sources.jsonl"
-    path.write_text("{}\n", encoding="utf-8")
+    path = folder / "teaching_sources.json"
+    write_rows(path, [{"item_id": "before"}])
     bank = release.bank_sha(["cs"], tmp_path)
     baseline = teaching_sources_sha(["cs"], tmp_path)
-    path.write_text('{"item_id":"q"}\n', encoding="utf-8")
+    write_rows(path, [{"item_id": "q"}])
     assert release.bank_sha(["cs"], tmp_path) == bank
     manifest = tmp_path / "bank.json"
     manifest.write_text(json.dumps({"bank_sha": bank, "version": 56}), encoding="utf-8")

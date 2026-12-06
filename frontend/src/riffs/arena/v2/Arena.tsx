@@ -49,6 +49,7 @@ import { ENTER, Entering, type EnteringPhase } from '@/base/Entering'
 import { GlassDropdownMenu, GlassDropdownMenuContent, GlassDropdownMenuItem, GlassDropdownMenuTrigger, GlassPills, Toaster, toast } from '@/base/glass'
 import { SideSheet } from '@/base/Sheet'
 import { SkillCoin, skill } from '@/base/cards'
+import { SET } from '@/base/cards/set'
 import { live } from '@/base/placeKeep'
 import { hideUnbuilt } from '@/base/demoFlags'
 import { useDials } from '@/base/dials'
@@ -65,26 +66,49 @@ import MockRoom from './Mock'
 import TalkRoom from './Talk'
 import PracticeRoom from './Practice'
 import SprintRoom from './Sprint'
+import MarketRoom from './Market'
 import SheetRoom from './studio/Sheet'
 import CanvasRoom from './studio/Canvas'
 import PadRoom from './studio/Pad'
 import PitchRoom from './studio/Pitch'
-import { GOALS, OFFERS, ROOMS, ROOM_SKILLS, STUDIO, type GoalId } from './data'
-import { axesLive, loadHome, playedOf, type ApiHome } from './api'
+import { GOALS, OFFERS, ROOMS, STUDIO, type GoalId } from './data'
+import { studentClock } from '@/api/student-clock'
+import { axesLive, loadCards, loadHome, loadSemester, playedOf, roomSkills, roomWhy, type ApiHome, type CardEv } from './api'
 import { Loading, Notice, fresh } from './Wait'
 
 /** where each room opens in /mvp; the three /mvp doesn't have yet say so */
 const ROUTE: Record<string, string> = {
   oa: 'arena/mock', osmid: 'arena/mock/os-midsem', tech: 'arena/room/tech', viva: 'arena/room/viva', pitch: 'arena/room/pitch',
-  prof: 'arena/room/prof', trees: 'arena/practice/trees', sprint: 'arena/studio/game',
+  prof: 'arena/room/prof', trees: 'arena/practice/trees', plan: 'arena/practice/plan', sprint: 'arena/studio/game',
   rapid: 'arena/rapid', gate: 'arena/gate', quanttest: 'arena/quant',
+  market: 'arena/market', customer: 'arena/room/customer', quantpath: 'arena/practice/quantpath',
 }
+/** "a", "a and b", "a, b and c" */
+const words = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`)
 const builtOffer = (o: (typeof OFFERS)[GoalId]): (typeof OFFERS)[GoalId] => {
   const ok = (id: string) => !!ROUTE[id]
   const first = o.first.filter(ok), also = o.also.filter(ok), ask = o.ask.filter(ok)
   const next = ok(o.next) ? o.next : first[0] ?? also[0] ?? ask[0] ?? o.next
   return { next, first: first.filter((x) => x !== next), also: also.filter((x) => x !== next), ask: ask.filter((x) => x !== next) }
 }
+/** The track's own rooms (GET /arena `rooms`, in the server's order) as the roster: the first is up next, two are picked
+ *  for you, two more also, the rest on request. Rooms this build can't open are left off in the demo build. */
+const trackOffer = (rooms: NonNullable<ApiHome['rooms']>, cards: Record<string, CardEv>): (typeof OFFERS)[GoalId] | null => {
+  const ids = rooms.map((r) => r.id).filter((id) => ROOMS[id] && (!hideUnbuilt || ROUTE[id]))
+  if (!ids.length) return null
+  /* picked: the rooms that work the student's own cards, the most of their topics first; the rest of the track is "also",
+     then on request */
+  const weight = (id: string) => roomSkills({ rooms }, id).reduce((n, c) => n + (cards[c]?.n ?? 0), 0)
+  const rest = ids.slice(1)
+  const mine = rest.filter((id) => weight(id) > 0).sort((a, b) => weight(b) - weight(a))
+  const other = rest.filter((id) => weight(id) === 0)
+  const first = mine.slice(0, 2)
+  const also = [...mine.slice(2), ...other].slice(0, 2)
+  return { next: ids[0]!, first, also, ask: rest.filter((id) => !first.includes(id) && !also.includes(id)) }
+}
+/** the course a past-paper room is from, matched against the student's own semester by name */
+const PAPER_COURSE: Record<string, RegExp> = { osmid: /operating system/i }
+const cardName = (id: string) => SET.find((k) => k.id === id)?.name ?? id
 const STUDIO_ROUTE: Record<string, string> = { game: 'arena/studio/game', sheet: 'arena/studio/sheet', canvas: 'arena/studio/canvas', pad: 'arena/studio/pad', talk: 'arena/studio/talk' }
 
 /** the bell, in ms: how long the ring is set (the slide waits on it) before Go */
@@ -102,6 +126,7 @@ const ROOM_STEPS: Record<string, readonly string[]> = {
   oa: ['Picking five questions', 'Loading the test cases', 'Starting the clock'],
   osmid: ['Opening the past paper', 'Setting its format', 'Starting the clock'],
   tech: ['Finding your interviewer', 'Reading your backend notes', 'Choosing the first question'],
+  plan: ['Reading this week’s plan', 'Picking five questions', 'Setting out the board'],
   trees: ['Pulling trees from past papers', 'Ordering them easy to hard', 'Setting out the board'],
   viva: ['Reading your chat app', 'Writing the examiner’s questions', 'Warming up the mic'],
   pitch: ['Finding your angel investor', 'Reading your pitch notes', 'Warming up the mic'],
@@ -123,8 +148,9 @@ function useHash() {
 }
 
 /** the goal, said in the subtitle and changed right there: the kit's dropdown on a quiet key */
-function GoalMenu({ goal, setGoal }: { goal: GoalId; setGoal: (g: GoalId) => void }) {
-  const word = GOALS.find((g) => g.id === goal)!.word
+function GoalMenu({ goal, setGoal, own }: { goal: GoalId; setGoal: (g: GoalId) => void; own?: string | null }) {
+  /* on the student's own track the chip says their goal as the engine names it; the menu lists the tracks */
+  const word = own ?? GOALS.find((g) => g.id === goal)!.word
   return (
     <GlassDropdownMenu>
       <GlassDropdownMenuTrigger className="ar1-goal">
@@ -197,7 +223,7 @@ function usePluxToRing() {
 
 const TICK_WORD: Record<PlayedMatch['state'], string> = { counted: 'Counted', practice: 'Practice', split: 'Split', grading: 'Grading' }
 
-function Jumbotron({ o, played: PLAYED, onOpen }: { o: Opponent; played: PlayedMatch[]; onOpen: (m: PlayedMatch) => void }) {
+function Jumbotron({ o, played: PLAYED, track, skills, onOpen }: { o: Opponent; played: PlayedMatch[]; track: Opponent[]; skills: string[]; onOpen: (m: PlayedMatch) => void }) {
   const counted = PLAYED.filter((m) => m.state === 'counted').length
   const ticks = [...PLAYED].reverse()
   const line = (copy: boolean) => (
@@ -223,6 +249,8 @@ function Jumbotron({ o, played: PLAYED, onOpen }: { o: Opponent; played: PlayedM
                   <button type="button" data-state={m.state} aria-label={`${m.o.title}, ${m.when}: ${TICK_WORD[m.state]}. ${m.headline}`} data-tip={`${m.o.title}, ${m.when.toLowerCase()}`} onClick={() => onOpen(m)} />
                 </li>
               ))}
+              {/* nothing played yet: a hollow cell for each room on the track, waiting for its first match */}
+              {!PLAYED.length && track.map((r) => <li key={r.id}><span className="ar1-tron-open" data-tip={`${r.title}: not played yet`} /></li>)}
             </ol>
           </div>
         </div>
@@ -235,7 +263,7 @@ function Jumbotron({ o, played: PLAYED, onOpen }: { o: Opponent; played: PlayedM
               <b>{o.title}</b>
             </span>
             <span className="ar1-tron-meta ar2-tron-meta">
-              {(ROOM_SKILLS[o.id] ?? []).length > 0 && <span className="ar2-coins">{ROOM_SKILLS[o.id]!.map((id) => <SkillCoin key={id} c={skill(id)} s={22} title />)}</span>}
+              {skills.length > 0 && <span className="ar2-coins">{skills.map((id) => <SkillCoin key={id} c={skill(id)} s={22} title />)}</span>}
               {o.who} · {o.mins} min{o.timed ? ' · timed' : ''}
             </span>
           </div>
@@ -245,7 +273,7 @@ function Jumbotron({ o, played: PLAYED, onOpen }: { o: Opponent; played: PlayedM
           <div className="ar1-tron-screen">
             <small>Counted</small>
             <b className="ar1-tron-num is-amber">{counted}</b>
-            <span className="ar1-tron-meta">of {PLAYED.length} toward proof</span>
+            <span className="ar1-tron-meta">{PLAYED.length ? `of ${PLAYED.length} toward proof` : 'Win a round to count it'}</span>
           </div>
         </div>
       </div>
@@ -257,7 +285,15 @@ function Jumbotron({ o, played: PLAYED, onOpen }: { o: Opponent; played: PlayedM
             {line(true)}
           </div>
         ) : (
-          <span className="ar1-tron-run"><span className="ar1-tron-tick">Nothing played yet. Your record starts with your first match.</span></span>
+          /* nothing played yet: the band runs the student's own track, room by room, until the first match is on it */
+          <div className="ar1-tron-roll">
+            {[false, true].map((copy) => (
+              <span key={String(copy)} className="ar1-tron-run" aria-hidden={copy || undefined}>
+                <span className="ar1-tron-tick"><b>Your record</b> Starts with your first match.</span>
+                {track.map((r) => <span key={r.id} className="ar1-tron-tick" data-state="practice"><b>On your track</b> {r.title}, {r.mins} min{r.timed ? ', timed' : ''}. {r.who}.</span>)}
+              </span>
+            ))}
+          </div>
         )}
       </div>
     </section>
@@ -266,24 +302,36 @@ function Jumbotron({ o, played: PLAYED, onOpen }: { o: Opponent; played: PlayedM
 
 function Home({ goal, setGoal, onEnter, onStudio, home }: { goal: GoalId; setGoal: (g: GoalId) => void; onEnter: (id: string, from: Element) => void; onStudio: (id: string) => void; home: ApiHome }) {
   /* NEXT_PUBLIC_DEMO_HIDE_UNBUILT=1: rooms with no backend (no route) are left off the roster */
-  const offer = hideUnbuilt ? builtOffer(OFFERS[goal]) : OFFERS[goal]
-  const [pick, setPick] = useState(offer.next)
+  /* live: the student's own track from the server; another goal picked from the menu shows that track's usual rooms */
+  const offer = (goal === home.goal && home.rooms?.length ? trackOffer(home.rooms, home.cards ?? {}) : null) ?? (hideUnbuilt ? builtOffer(OFFERS[goal]) : OFFERS[goal])
+  /* the plan desk leads when the plan has open topics: what to solve now follows the plan, the goal's rooms come after */
+  const planRoom: Opponent | null = home.plan?.n ? { ...ROOMS.plan!, brief: `Five questions on ${words(home.plan.topics)}${home.plan.n > home.plan.topics.length ? ' and more' : ''}, from your plan this week.` } : null
+  /* a course's past paper the student isn't taking this semester is goal practice, and says so */
+  const ROOM = (id: string): Opponent => {
+    if (id === 'plan' && planRoom) return planRoom
+    const r = ROOMS[id]!
+    const course = PAPER_COURSE[id]
+    return course && home.courses && !home.courses.some((c) => course.test(c)) ? { ...r, title: `Goal practice · ${r.title.replace(/ mid-sem paper$/, ' paper')}` } : r
+  }
+  const track = [...(planRoom ? ['plan'] : []), offer.next, ...offer.first, ...offer.also, ...offer.ask].filter((id) => ROOMS[id]).map(ROOM)
+  const [pick, setPick] = useState(planRoom ? 'plan' : offer.next)
   const [more, setMore] = useState(false)
   const [bell, setBell] = useState<Bell>('idle')
   const [looked, setLooked] = useState(false)
   const [open, setOpen] = useState<PlayedMatch | null>(null)
 
-  const o = ROOMS[pick] ?? ROOMS[offer.next]!
+  const o = ROOMS[pick] ? ROOM(pick) : ROOM(offer.next)
   const axes = axesLive(goal, o, home.levels)
-  const up = home.upcoming
-  const PLAYED = playedOf(home.played)
+  /* the picked room's own next exam (rooms[].upcoming), else the track's; nothing said when there's none */
+  const up = home.rooms?.find((r) => r.id === o.id)?.upcoming ?? home.upcoming
+  const PLAYED = playedOf(home.played, home.clock)
 
   const groups = [
-    { word: 'Up next', items: [ROOMS[offer.next]!] },
-    { word: 'Picked for you', items: offer.first.map((id) => ROOMS[id]!) },
-    { word: 'Also', items: offer.also.map((id) => ROOMS[id]!) },
-    ...(more ? [{ word: 'On request', items: offer.ask.map((id) => ROOMS[id]!) }] : []),
-  ]
+    ...(planRoom ? [{ word: 'Up next', items: [planRoom] }, { word: 'Picked for you', items: [offer.next, ...offer.first].map(ROOM) }]
+      : [{ word: 'Up next', items: [ROOM(offer.next)] }, { word: 'Picked for you', items: offer.first.map(ROOM) }]),
+    { word: 'Also', items: offer.also.map(ROOM) },
+    ...(more ? [{ word: 'On request', items: offer.ask.map(ROOM) }] : []),
+  ].filter((g) => g.items.length)
 
   /* the fold opens in place: the roster scrolls (the page never does), down to the rooms it just showed */
   const fold = () => {
@@ -323,10 +371,10 @@ function Home({ goal, setGoal, onEnter, onStudio, home }: { goal: GoalId; setGoa
         <div className="ar1-side">
           <header className="ar1-head">
             <h1>Who do you want to face?</h1>
-            <div className="ar1-sub">For <GoalMenu goal={goal} setGoal={setGoal} /> {home.goal === null && home.goal_id && <><span className="ar1-dot" aria-hidden="true">·</span> Arena has no track for your goal yet, so this is the backend one </>}{up && <><span className="ar1-dot" aria-hidden="true">·</span> {up.name ? `your ${up.name} exam` : 'your next exam'} in {up.days} days</>}</div>
+            <div className="ar1-sub">For <GoalMenu goal={goal} setGoal={setGoal} own={goal === home.goal ? home.goalName : null} /> {home.goal === null && home.goal_id && <><span className="ar1-dot" aria-hidden="true">·</span> Arena has no track for your goal yet, so this is the backend one </>}{up && <><span className="ar1-dot" aria-hidden="true">·</span> {up.name ? `your ${up.name} exam` : 'your next exam'} in {up.days} days</>}</div>
           </header>
           <div className="ar1-roster">
-            <Roster groups={groups} sel={pick} onPick={pick_} axes={(r) => axesLive(goal, r, home.levels)} more={{ n: offer.ask.length, open: more, onToggle: fold }} />
+            <Roster groups={groups} sel={pick} onPick={pick_} why={(r) => (goal === home.goal ? home.rooms?.find((x) => x.id === r.id)?.why ?? roomWhy(r.id, home.cards ?? {}, cardName) ?? r.who : undefined)} axes={(r) => axesLive(goal, r, home.levels)} more={offer.ask.length ? { n: offer.ask.length, open: more, onToggle: fold } : undefined} />
           </div>
           {/* the Studio: five workspaces, one cell each, the line of what's in it a hover away */}
           <nav className="ar1-studio" aria-labelledby="ar1-studio">
@@ -356,7 +404,7 @@ function Home({ goal, setGoal, onEnter, onStudio, home }: { goal: GoalId; setGoa
         <section className="ar1-stage" data-bell={bell} data-plux={plux} aria-label="The match">
           {/* the record hangs over the ring like an arena's screen cube (lead, 5 Dec: WWE's big screens): played on the
               left face, the cells in the middle, counted on the right, and every match running on the band under it */}
-          <Jumbotron o={o} played={PLAYED} onOpen={setOpen} />
+          <Jumbotron o={o} played={PLAYED} track={track} skills={roomSkills(home, o.id)} onOpen={setOpen} />
           <Ring
             bell={bell}
             referee={{ call, mood }}
@@ -393,7 +441,8 @@ export default function Arena() {
   const room = hash.startsWith('arena/')
   const read = () => {
     setFailed(false)
-    loadHome().then((h) => { noteHit('arena record'); fresh.levels = null; setHome(h) }).catch(() => { noteMiss('arena record'); setFailed(true) })
+    Promise.all([loadHome(), loadCards().catch(() => ({})), loadSemester().catch(() => ({ goalName: null, courses: [] })), studentClock().catch(() => undefined)])
+      .then(([h, cards, sem, clock]) => { noteHit('arena record'); fresh.levels = null; setHome({ ...h, cards, ...sem, clock }) }).catch(() => { noteMiss('arena record'); setFailed(true) })
   }
   useEffect(read, [room])
   const goal: GoalId = pickedGoal ?? home?.goal ?? 'backend'
@@ -406,10 +455,11 @@ export default function Arena() {
   const talkAxis = hardest(talkAxes) ?? talkAxes[0]
   const practiceOpp = hash.startsWith('arena/practice/') && hash !== 'arena/practice/oa' ? ROOMS[hash.split('/')[2]!] : undefined
   const game = hash === 'arena/studio/game'
+  const market = hash === 'arena/market'
   const ws = hash.startsWith('arena/studio/') ? hash.split('/')[2] : null
   const leave = () => (location.hash = '')
   /* rooms only /mvp draws (rapid fire, GATE, Quant, a report) don't read the record, so they open without waiting for it */
-  const plain = room && !mock && !practiceOpp && !game && !ws && !(talkOpp && talkAxis)
+  const plain = room && !mock && !practiceOpp && !game && !market && !ws && !(talkOpp && talkAxis)
   /* a room is a workspace you sit in, a match as much as a studio: full screen, no header, nav or dock (the lead's
      ask, 5 Dec) */
   const studio = !!room
@@ -493,6 +543,8 @@ export default function Arena() {
           <PracticeRoom key={hash} o={practiceOpp} room={hash.split('/')[2]!} onLeave={() => (location.hash = '')} />
         ) : game ? (
           <SprintRoom key={hash} o={ROOMS.sprint!} goal={goal} levels={levels} axis={sprintAxis} onLeave={() => (location.hash = '')} />
+        ) : market ? (
+          <MarketRoom key={hash} goal={goal} levels={levels} onLeave={() => (location.hash = '')} />
         ) : ws === 'sheet' ? (
           <SheetRoom key={hash} goal={goal} onLeave={leave} />
         ) : ws === 'canvas' ? (

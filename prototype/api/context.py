@@ -40,7 +40,7 @@ SAFETY = 1.15  # the estimate is multiplied by the measured ratio and by this
 MSG_OVERHEAD = 4  # tokens per message for role and framing
 
 # Section caps in estimated tokens (§2.5). H and passages come from settings.
-CAPS = {"S0": 1200, "S1": 250, "S2": 350, "S3_index": 600, "S3_notes": 200, "S4": 2000, "gap": 200,
+CAPS = {"S0": 1200, "S1": 250, "S2": 800, "S3_index": 600, "S3_notes": 200, "S4": 2000, "gap": 200,
         "V_plan": 1100, "V_page": 150, "V_focus": 250, "V_memory": 400, "V_message": 400,
         "habits": 120, "notebook": 300}  # T227 (G-5): weekly habit facts, context only
 NEVER_CUT = ("S0", "S1", "S2", "V_plan", "V_page", "V_message")
@@ -555,12 +555,40 @@ def recent_asides(thread_id: str, n: int = 5) -> list[dict]:
     return out[-n:]
 
 
-def card_of(w, sid: str) -> dict:
+# 6 Dec: per-course grades reach the model only when the student's message is about their record, as block 7 adds
+# extra context by question type; the CGPA and counts are on the card every turn.
+RECORD_ASK = re.compile(r"\b(?:c?gpa|sgpa|cpi|grades?|marks?|scores?|credits?|transcript|results?|backlogs?|"
+                        r"courses?|subjects?|semesters?|sem|passed|failed|cleared)\b", re.I)
+
+
+def card_of(w, sid: str, message: str = "") -> dict:
     from prototype.api import views
 
     c = views.student_card(w, sid)
-    return {k: c[k] for k in ("programme", "year", "semester", "goal", "goal_id", "weekly_hours",
-                              "remaining_open_electives", "credit_headroom", "preferences") if k in c}
+    # 6 Dec: the CGPA, the two counts and the confirmed transcript let the agent answer "what's my CGPA / my grade in
+    # X / how many credits have I done" from the record; redact.py lets them reach the provider. Never the name.
+    card = {k: c[k] for k in ("programme", "year", "semester", "cgpa", "goal", "goal_id", "weekly_hours",
+                              "remaining_open_electives", "credit_headroom", "preferences", "completed_courses",
+                              "claims") if k in c}
+    rec = transcript_of(w, sid) if RECORD_ASK.search(message or "") else {"courses": []}
+    if rec["courses"]:
+        card["transcript"] = rec["courses"]
+        card["credits_done_by_term"] = rec["credits_done_by_term"]
+    return card
+
+
+def transcript_of(w, sid: str, n: int = 40) -> dict:
+    """The transcript the student confirmed (T205, the You page): one line per course at its latest revision, newest
+    `n`, and credits done by term. Read as GET /api/students/{sid}/record reads it. Empty when there is none."""
+    try:
+        with w.lock:
+            rows = w.store.latest_academic_record(sid)
+            by_term = w.profile(sid).credits_done_by_term
+    except Exception:  # noqa: BLE001 - no record is a normal state
+        return {"courses": [], "credits_done_by_term": {}}
+    lines = [f"term {r.term} {r.course_code}: {r.grade:g}/{r.grade_scale:g}, {r.credits:g} credits, {r.result}"
+             + (", backlog" if r.backlog else "") for r in rows][-n:]
+    return {"courses": lines, "credits_done_by_term": by_term}
 
 
 def _block_notes(thread_id: str | None) -> list[str]:
@@ -653,7 +681,7 @@ def plan_of(w, sid: str) -> dict:
     sem = str(w.profile(sid).current_semester)
     r = views.readiness(w, sid)
     evs = w.store.events(sid)[-3:]
-    return {"plan_version": v, "this_semester_courses": plan["semesters"].get(sem, []),
+    return {"today": _today_words(w, sid), "plan_version": v, "this_semester_courses": plan["semesters"].get(sem, []),
             "this_week_topics": [b["micro"] for b in plan.get("week", {}).get("blocks", [])][:12],
             "path_ahead": path_ahead(w, sid, plan),
             "goal_coverage": (plan.get("coverage") or {}).get("level"),
@@ -661,7 +689,33 @@ def plan_of(w, sid: str) -> dict:
             "completed_courses": len(w.profile(sid).completed_courses),
             "readiness": {k: r.get(k) for k in ("goal", "proven", "practising", "topics", "has_topic_map")},
             "recent_evidence": [{"topic": e.node_id, "score": round(float(e.raw_score), 2),
-                                 "day": round(float(e.timestamp_days), 1)} for e in reversed(evs)]}
+                                 "day": round(float(e.timestamp_days), 1)} for e in reversed(evs)],
+            "kept_free": _kept_free(w, sid)}
+
+
+def _kept_free(w, sid: str) -> list[dict]:
+    """Days the student keeps free in the next 8 weeks, so the agent names them and doesn't plan study there."""
+    from datetime import timedelta
+
+    from prototype.api import calendar_busy
+
+    try:
+        today = calendar_busy.today_of(w, sid)
+        rows = calendar_busy.busy_days(sid, today, today + timedelta(days=calendar_busy.MAX_AHEAD_DAYS))
+    except Exception:  # noqa: BLE001 - no calendar: the plan block goes on without them
+        return []
+    return [{"on": b["on"], "label": b["label"], "minutes_free": b["minutes_free"]} for b in rows]
+
+
+def _today_words(w, sid: str) -> str | None:
+    """The student's calendar today with its weekday ("Wednesday 2026-10-21"), so "this Saturday" has a date."""
+    from prototype.api import calendar_busy
+
+    try:
+        d = calendar_busy.today_of(w, sid)
+    except Exception:  # noqa: BLE001 - no calendar: the plan block goes on without a date
+        return None
+    return f"{d.strftime('%A')} {d.isoformat()}"
 
 
 RECALL_TOKENS, EXTRA_TOKENS = 500, 300
@@ -726,7 +780,7 @@ def gather(w, thread: dict, *, message: str, page: dict | None = None, mode: str
     return Inputs(
         session_goal=session_goal.render(goal), recalled=recall(sid, thread.get("id"), message),
         extra=extra_for(w, sid, facts, page),
-        tone=tone_of(sid), card=card_of(w, sid), memory_lines=list(fr.get("memory_index") or []),
+        tone=tone_of(sid), card=card_of(w, sid, message), memory_lines=list(fr.get("memory_index") or []),
         session_notes=list(fr.get("session_notes") or []), summary=thread.get("summary") or "",
         turns=unsummarised(thread), plan=plan_of(w, sid), page=page or {}, facts=facts or {},
         passages=passages or [], asides=recent_asides(thread["id"]) if mode == "aside" else [],

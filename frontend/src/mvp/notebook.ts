@@ -7,7 +7,7 @@ import { proxy } from 'valtio/vanilla'
 import type { Author, Mastery, Piece, Source } from '@/base/ds/Notebook'
 import type { MockQ } from './arena'
 import { edits, noteRemoval, onRemoval, recordEdit, type NbEdit } from './notebook-edits'
-import { DOWN, deleteRow, editSave, isRemoved, keepRow, listOrDown, saveRow, versionRows, type Save } from '@/riffs/notebook/v2/api'
+import { DOWN, deleteRow, editSave, isRemoved, keepLine, keepRow, listOrDown, saveRow, versionRows, type Save } from '@/riffs/notebook/v2/api'
 
 export type NbKind = 'text' | 'own' | 'scene' | 'question' | 'citation'
 export interface NbBlock {
@@ -29,6 +29,8 @@ export interface NbBlock {
   card?: string
   /** A saved question's options, so it can be asked again exactly. */
   ask?: { options: string[]; right: number }
+  /** A lesson's line: saved through POST notebook/line, which files it under its skill and home book (7.21). */
+  line?: boolean
   /** A question's worked solution, when the check had one. */
   says?: string
   /**
@@ -226,7 +228,7 @@ async function sendState(src: string): Promise<'saved' | 'already' | 'unsent'> {
   if (!b || b.sync !== 'unsent' || inflight.has(src)) return 'unsent'
   inflight.add(src)
   try {
-    const r = await keepRow(toBody(b))
+    const r = b.line ? await keepLine({ source_id: b.src, skill_id: b.skill, text: b.text, from: 'A lesson on the Board' }) : await keepRow(toBody(b))
     const now = notebook.blocks.find((x) => x.src === src)
     if (r.state === 'saved' || r.state === 'already') {
       if (now) { now.sync = 'sent'; now.server = r.blockId }
@@ -350,6 +352,11 @@ export function saveTurn(turn: { id: string; text: string; cites?: string[]; ski
  *  A `/btw` side answer is a `citation` saved word for word (NB-10). */
 export function saveLine(src: string, text: string, skill: string | null, from = 'Saved from the Board · just now', kind: NbKind = 'text') {
   return keep({ id: `l-${src}`, kind, src, skill, by: 'saved', text, from })
+}
+/** A Board lesson's "Save to notes" (7.21): the same block, sent through POST notebook/line so the server files it
+ *  under the lesson's skill and its home book. */
+export function saveLessonLine(src: string, text: string, skill: string | null) {
+  return keep({ id: `l-${src}`, kind: 'text', src, skill, by: 'saved', text, from: 'Saved from the Board · just now', line: true })
 }
 /** A side answer from /btw (NB-10): kind citation, word for word. */
 export const saveSide = (src: string, text: string, skill: string | null) => saveLine(src, text, skill, 'Side question · just now', 'citation')

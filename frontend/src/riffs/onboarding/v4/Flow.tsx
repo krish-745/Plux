@@ -47,6 +47,8 @@ import { post } from '@/api/client'
 import { confirmRows, toEditRows, uploadFailed, uploadTranscript, type EditRow, type UploadOut } from './transcript'
 import { Background, Consent, Cores, Goals, Grades, Offer, One, Results, Review, Sharpen, Skip, Teach, Time, Voice } from './Cards'
 import { t } from './copy'
+import { pilotAnswers, pilotChip, pilotOf, pilotRow } from './autopilot'
+import { DEMO_STUDENTS, demoLocked } from '@/api/demoStudents'
 import type { CardFace } from '@/base/pass/badge'
 import {
   EMPTY, GOALS, NOT_SURE, TEACHABLE, TESTOUT_N, answerLine, describe, feedbackHoldMs, gapOf, goal, isRight, parseCgpa, parseName,
@@ -63,6 +65,8 @@ const wait = sleep
 /** Thrown into a script run that an Edit has replaced, at its next await, so it stops where it stands. */
 const ABORT = Symbol('rewound')
 type Logged = { v: unknown; said?: string }
+/* How long an autopilot answer's card stays up before it's answered, so each step can be seen. */
+const PILOT_MS = 1100
 /** Plux "types" for about as long as reading the line takes, clamped so it never drags. */
 const typingFor = (s: string) => (reduced() ? 80 : Math.min(1100, Math.max(420, s.length * 16)))
 
@@ -135,6 +139,17 @@ export default function Flow() {
   const log = useRef<Logged[]>([])
   const replay = useRef<Logged[]>([])
   const pendingEdit = useRef<string | null>(null)
+  /* Autopilot (decision 6, autopilot.ts): a demo student's own answers by step name. Each card shows, then takes its
+     answer after PILOT_MS. No draft is started or finished, so no new student is made; the app opens as that student. */
+  const pilot = useRef<Record<string, Logged> | null>(null)
+  const pilotSid = useRef<string | null>(null)
+  const step = useRef('')
+  const autoFill = (answer: (a: Logged) => void) => {
+    const a = pilot.current?.[step.current]
+    if (!a) return
+    const r = runRef.current
+    setTimeout(() => { if (r === runRef.current) answer(a) }, reduced() ? 150 : PILOT_MS)
+  }
   const msgsNow = useRef<Msg[]>([])
   msgsNow.current = msgs
   const quick = () => replay.current.length > 0
@@ -234,6 +249,7 @@ export default function Flow() {
         : null
       setComposer({ placeholder, off: !typed })
       tryEdit()
+      autoFill((a) => done(a.v as T, a.said))
     })
   }
 
@@ -253,6 +269,7 @@ export default function Flow() {
       }
       setComposer({ placeholder, suggestions, off: false })
       tryEdit()
+      autoFill((a) => listen.current?.(a.said ?? ''))
     })
   }
 
@@ -356,11 +373,7 @@ export default function Flow() {
       await say(why ? t('readFailed', { why }) : t('readEmpty'))
       const typeIt = await ask<boolean>((done) => <Offer go={t('gradesType')} later={t('gradesSkip')} onPick={(g) => done(g, g ? t('gradesType') : t('gradesSkip'))} />)
       if (!typeIt) return
-      await say(t('cgpaAsk', { cgpa_max: CGPA_MAX }))
-      const cgpa = await hear(t('cgpaHint', { cgpa_eg: '8.2' }), (text) => parseCgpa(text), ['Not sure'])
-      p.current.cgpa = cgpa
-      if (cgpa !== 'unknown') await post(`/api/students/${encodeURIComponent(studentId)}/profile`, { cgpa }).catch((e) => console.warn('[funda] onboarding cgpa save', e))
-      await say(cgpa === 'unknown' ? t('cgpaUnknown') : t('cgpaKept', { cgpa }))
+      await askCgpa(studentId)
       return
     }
     await say(t('readSaid', { file_name: file.name, rows_n: rows.length }))
@@ -372,12 +385,28 @@ export default function Flow() {
       console.warn('[funda] onboarding transcript confirm', e)
       await say(t('readSaveFailed'))
     }
+    /* 6 Dec: a transcript gives grades per course, not the CGPA, so it's asked here too ("Not sure" is fine). Without
+       it, Plux had nothing to answer "what's my CGPA" with. */
+    await askCgpa(studentId)
+  }
+
+  /** The CGPA after finish, saved on the student's record (POST /profile, the Plan page's path). A failed save is said
+   *  out loud: the student can set it later on the Plan page. */
+  async function askCgpa(studentId: string) {
+    await say(t('cgpaAsk', { cgpa_max: CGPA_MAX }))
+    const cgpa = await hear(t('cgpaHint', { cgpa_eg: '8.2' }), (text) => parseCgpa(text), ['Not sure'])
+    p.current.cgpa = cgpa
+    if (cgpa === 'unknown') return void (await say(t('cgpaUnknown')))
+    try {
+      await post(`/api/students/${encodeURIComponent(studentId)}/profile`, { cgpa })
+      await say(t('cgpaKept', { cgpa }))
+    } catch (e) {
+      console.warn('[funda] onboarding cgpa save', e)
+      await say(t('cgpaSaveFailed'))
+    }
   }
 
   async function conversation(run = runRef.current) {
-    if (!draftId.current) {
-      try { draftId.current = (await startDraft()).id } catch { /* sample flow remains usable while the API is down */ }
-    }
     /* Each answer is saved before the script moves on (the queue keeps them in order). */
     const save = async (step: string, value: Record<string, unknown> | null) => {
       await persist(step, value)
@@ -401,21 +430,47 @@ export default function Flow() {
       setMsgs([hello])
       name = await hear(t('helloHint'), (text) => parseName(text) || undefined)
     } else name = await new Promise<string>((resolve) => {
+      const take = (n: string) => {
+        listen.current = null
+        log.current.push({ v: n, said: n })
+        setMsgs([hello, { id: id(), from: 'me', text: n, at: Date.now(), step: 0 }])
+        resolve(n)
+      }
       listen.current = (text) => {
+        /* A demo build's hero chip: that student's answers fill the flow in (autopilot.ts); their id stands for the name. */
+        const demo = pilotOf(text)
+        if (demo) {
+          listen.current = null
+          setComposer({ placeholder: t('helloHint'), off: true })
+          void pilotRow(demo).then((row) => {
+            if (!row) { setHeroNote(t('pilotDown', { sid: demo })); listen.current = hero; setComposer({ placeholder: t('helloHint'), off: false, suggestions: chips }); return }
+            pilot.current = pilotAnswers(row)
+            pilotSid.current = demo
+            take(demo)
+          })
+          return true
+        }
         const n = parseName(text)
         if (!n) {
           setHeroNote(t('nameBad'))
           return true
         }
-        listen.current = null
-        log.current.push({ v: n, said: n })
-        setMsgs([hello, { id: id(), from: 'me', text: n, at: Date.now(), step: 0 }])
-        resolve(n)
+        take(n)
         return true
       }
-      setComposer({ placeholder: t('helloHint'), off: false })
+      const hero = listen.current
+      const chips = demoLocked() ? DEMO_STUDENTS.map(pilotChip) : undefined
+      setComposer({ placeholder: t('helloHint'), off: false, suggestions: chips })
+      /* ?autopilot=N01 starts it without the chip (rehearsals, screenshots). */
+      const asked = pilotChip(new URLSearchParams(location.search).get('autopilot') ?? '')
+      if (pilotOf(asked)) hero(asked)
     })
     alive(run)
+    /* The draft starts once the name is in, so an autopilot run (decided by the hero chip) never makes one. */
+    if (!draftId.current && !pilot.current) {
+      try { draftId.current = (await startDraft()).id } catch { /* sample flow remains usable while the API is down */ }
+      alive(run)
+    }
     p.current.name = name
     await save('who', { name })
     setComposer({ placeholder: t('typeHint'), off: true })
@@ -428,6 +483,7 @@ export default function Flow() {
 
     /* consent */
     await say(t('consentAsk'))
+    step.current = 'consent'
     await ask<void>((done) => <Consent onDone={() => done(undefined, t('consentGo'))} />)
     p.current.consent = true
     await save('consent', { adult: true, store_answers: true })
@@ -435,6 +491,7 @@ export default function Flow() {
 
     /* a strength first, then its test-out */
     await say(t('teachAsk'))
+    step.current = 'teach'
     const topic = await ask<string | null>(
       (done) => <Teach onDone={(s) => done(s, s ?? t('teachNone'))} />,
       (text) => TEACHABLE.find((s) => s.toLowerCase().includes(text.toLowerCase().trim()) || text.toLowerCase().includes(s.toLowerCase().split(' ')[0]!))
@@ -443,6 +500,7 @@ export default function Flow() {
       p.current.teach = topic
       stamp({ teach: { topic, proven: false } })
       await say(t('teachOffer', { n: TESTOUT_N, topic }))
+      step.current = 'teachOffer'
       const go = await ask<boolean>((done) => <Offer go={t('teachGo')} later={t('teachLater')} onPick={(g) => done(g, g ? t('teachGo') : t('teachLater'))} />)
       if (go) {
         /* Live when the topic is one the backend can test out (GET /teachable, then POST /teach); else the samples. */
@@ -474,6 +532,7 @@ export default function Flow() {
 
     /* the goal, now that they hold something */
     await say(t('goalAsk'))
+    step.current = 'goals'
     const [lead, others] = await ask<[string, string[]]>(
       (done) => <Goals onDone={(l, o) => done([l, o], [l, ...o].map((g) => goal(g)?.name ?? t('goalNotSure')).join(', '))} />,
       (text) => {
@@ -491,8 +550,11 @@ export default function Flow() {
     await save('goals', goalsBody)
     if (lead === NOT_SURE || goalsBody.lead === NOT_SURE) {
       await say(t('sharpenAsk'))
+      step.current = 'sharpen'
       p.current.planGoal = await ask<string>((done) => <Sharpen onDone={(g) => done(g, goal(g)?.name)} />)
-      await save('sharpen', sharpenValue(p.current.planGoal, opts))
+      /* a pick the backend can't plan for: an unmapped lead goal is kept as it is ("keep"); only a "not sure" lead
+         has nothing to keep (T279 C08: a dropped sharpen made finish refuse) */
+      await save('sharpen', sharpenValue(p.current.planGoal, opts) ?? (goalsBody.lead !== NOT_SURE ? { choice: 'keep' } : null))
     }
     const heading = goal(planGoalOf(p.current))?.name
     if (heading) {
@@ -503,6 +565,7 @@ export default function Flow() {
 
     /* the degree it has to fit */
     await say(t('progAsk'))
+    step.current = 'background'
     const [prog, sem] = await ask<[string, number]>(
       (done) => <Background onDone={(pr, s) => done([pr, s], `${programme(pr)?.short}, semester ${s}`)} />,
       (text) => {
@@ -526,6 +589,7 @@ export default function Flow() {
     const coresN = liveCores?.length ?? pastCores(prog, sem).length
     if (coresN) {
       await say(t('coresAsk', { cores_n: coresN }))
+      step.current = 'cores'
       p.current.notPassed = await ask<string[]>((done) => <Cores programme={prog} semester={sem} cores={liveCores ?? undefined} onDone={(off) => done(off, t('coresGo'))} />)
       // sample names (backend down) aren't codes, so backgroundValue sends none of them
       if (p.current.notPassed.length) await save('background', backgroundValue(progName, sem, p.current.notPassed, liveCores, opts))
@@ -536,11 +600,13 @@ export default function Flow() {
 
     /* grades: optional, never on the pass */
     await say(t('gradesAsk'))
+    step.current = 'grades'
     const [way, file] = await ask<['upload' | 'type' | 'skip', File | undefined]>((done) => (
       <Grades onPick={(w, f) => done([w, f], w === 'upload' ? f?.name ?? '' : w === 'type' ? t('gradesType') : t('gradesSkip'))} />
     ))
     if (way === 'type') {
       await say(t('cgpaAsk', { cgpa_max: CGPA_MAX }))
+      step.current = 'cgpa'
       const cgpa = await hear(t('cgpaHint', { cgpa_eg: '8.2' }), (text) => parseCgpa(text), ['Not sure'])
       p.current.cgpa = cgpa
       // the typed CGPA rides the background step (0 to 10); "not sure" sends nothing
@@ -563,6 +629,7 @@ export default function Flow() {
     let rapidN = 0
     if (queue.length) {
       await say(t('checkOffer', { rapid_secs: RAPID_SECS, rapid_n: Math.min(queue.length, 5) }))
+      step.current = 'rapid'
       const go = await ask<boolean>((done) => <Offer go={t('checkGo')} later={t('checkSkip')} onPick={(g) => done(g, g ? t('checkGo') : t('checkSkip'))} />)
       if (go) {
         const answers = await check(queue, (i, item) => t('checkWhere', { subject: item.subject, at: i + 1, n: queue.length }), (as) => rapidDone(as, queue))
@@ -588,6 +655,7 @@ export default function Flow() {
 
     /* the week */
     await say(t('timeAsk'))
+    step.current = 'time'
     const [hours, session, learnBy] = await ask<[number, number, string[]]>((done) => (
       <Time onDone={(h, s, by) => done([h, s, by], `${h} hours a week, ${s} minutes at a time`)} />
     ))
@@ -600,6 +668,7 @@ export default function Flow() {
 
     /* the voice: heard, not described */
     await say(t('voiceAsk'))
+    step.current = 'voice'
     p.current.voice = await ask<string>((done) => (
       <Voice onHear={() => guide.current?.feel('right')} onDone={(v) => done(v, t('voiceGo'))} />
     ))
@@ -607,6 +676,7 @@ export default function Flow() {
 
     /* their own line, optional */
     await say(t('aboutAsk'))
+    step.current = 'about'
     const about = await ask<string>(
       (done) => <Skip label={t('aboutSkip')} onClick={() => done('', t('aboutSkip'))} />,
       (text) => text.trim().slice(0, 120) || undefined,
@@ -621,11 +691,27 @@ export default function Flow() {
 
     /* finish */
     await say(t('finishAsk', { name }))
+    step.current = 'finish'
     await ask<void>((done) => <One label={t('finishGo')} onClick={() => done(undefined, t('finishGo'))} />)
-    if (draftId.current) {
+    if (pilotSid.current) rememberStudent({ student_id: pilotSid.current })
+    else if (draftId.current) {
       await saving.current
       let made: string | null = null
-      try { made = rememberStudent(await finishLive(draftId.current)) } catch (e) { console.warn('[funda] onboarding finish: sample reveal kept', e) }
+      /* the plan is built from the saved answers: a failed finish says so and offers a retry, and never lands on
+         another student's Today (it used to fall through to the default student, 6 Dec). A finish with no student id
+         is a failure too. From the third try the line says to wait first; the draft lives only in this page, so it stays here. */
+      for (let tries = 1; ; tries++) {
+        try {
+          const r = await finishLive(draftId.current)
+          if (!r.student_id) throw new Error('finish returned no student id')
+          made = rememberStudent(r)
+          break
+        } catch (e) { console.warn('[funda] onboarding finish', e) }
+        alive(run)
+        await say(t(tries >= 3 ? 'finishStuck' : 'finishFailed'))
+        await ask<void>((done) => <One label={t('finishRetry')} onClick={() => done(undefined, t('finishRetry'))} />)
+        alive(run)
+      }
       if (made && keptFile.current) await readTranscript(made, keptFile.current)
       keptFile.current = null
       alive(run)
@@ -647,7 +733,7 @@ export default function Flow() {
     guide.current?.settle(null)
     setStage('out')
     /* Today's code loads while the glow rises over the screen, so the hold under it is short. */
-    const ready = import('@/riffs/today/v2/Today').catch(() => {})
+    const ready = import('@/riffs/today/v3/Today').catch(() => {})
     await Promise.all([wait(reduced() ? 0 : 900), ready])
     /* Onward to Today where it lives now (its pinned version, places.ts), in place: the glow stays over the swap, then
        rises off the top to show Today (placeNav.ts 'sweep', transitions.css). A reload here flashed a blank page. */
@@ -681,6 +767,8 @@ export default function Flow() {
     replay.current = keep
     log.current = []
     pendingEdit.current = text
+    pilot.current = null
+    pilotSid.current = null
     cards.current.clear()
     listen.current = null
     answerQ.current = null

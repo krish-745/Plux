@@ -23,7 +23,7 @@ NOTES_K = 4  # passages per search: the Professor's search tool asks for 4 too (
 ERRORS = ("not_found", "blocked", "unsupported", "gated", "timeout", "refused")
 # llm_v2_c §10 plus the notebook kinds (Q-NB-TOOL)
 KINDS = ("add_review", "pin_first", "defer", "set_minutes", "set_steps_done", "change_goal",
-         "notebook_add", "notebook_move", "notebook_edit")
+         "notebook_add", "notebook_move", "notebook_edit", "busy_day")
 MODALITIES = ("M3", "M4", "M5", "M6", "M7", "M8", "M9", "M11", "M20", "M21", "M22")
 
 S, I, N = "string", "integer", "null"
@@ -38,39 +38,39 @@ TOOLS: list[dict] = [
     _o({"goal": {"type": [S, N]}, "programme": {"type": [S, N], "enum": ["cse", "aids", "me", "econ", None]},
         "semesters_done": {"type": [I, N], "minimum": 0, "maximum": 8},
         "hours_per_week": {"type": [I, N], "minimum": 0, "maximum": 60}},
-       "Save goal, programme, semesters done or weekly hours the student stated.", "update_profile"),
+       "Save profile facts the student stated.", "update_profile"),
     _o({"kind": {"type": S, "enum": list(KINDS)},
-        "args": {"type": "object", "additionalProperties": False, "required": ["card", "minutes", "steps", "goal"],
+        "args": {"type": "object", "additionalProperties": False,
+                 "required": ["card", "minutes", "steps", "goal", "date", "label"],
                  "properties": {"card": {"type": [S, N]}, "minutes": {"type": [I, N]}, "steps": {"type": [I, N]},
-                                "goal": {"type": [S, N]}}},
+                                "goal": {"type": [S, N]},
+                                "date": {"type": [S, N]}, "label": {"type": [S, N]}}},  # busy_day: code checks
         "why": {"type": S, "maxLength": 200}},
-       "Propose a plan change. The student approves it in the app.", "propose_change"),
+       "Propose a plan change for the student to approve.", "propose_change"),
     _o({"kind": {"type": S, "enum": ["placement", "prove_it", "review", "test_out"]}, "card": {"type": [S, N]}},
-       "Start a check; its question shows as stored and the turn ends.", "start_check"),
+       "Start a check; the turn ends.", "start_check"),
     _o({"query": {"type": S, "maxLength": 300}, "card": {"type": [S, N]},
         "where": {"type": [S, N], "enum": ["class", "notebook", None]}},
-       "Search notes. where=class (default): study material, cite [id]. where=notebook: the student's own saved "
-       "Notebook blocks (card limits to one skill); say 'in your notebook'; empty means they saved nothing; never "
-       "proof of a skill.", "search_notes"),
+       "Search class notes (cite [id]) or, where=notebook, their saved blocks.", "search_notes"),
     _o({"type": {"type": S, "enum": list(memory.TYPES)}, "name": {"type": S, "pattern": "^[a-z0-9-]{3,40}$"},
         "description": {"type": S, "maxLength": 120}, "body": {"type": [S, N], "maxLength": 600}},
-       "Save one fact the student chose to tell you.", "remember"),
+       "Save one fact.", "remember"),
     _o({"ids": {"type": ["array", N], "items": {"type": I}, "maxItems": 3}, "query": {"type": [S, N]}},
-       "Read memory bodies by id or words.", "recall"),
-    _o({"id": {"type": I}}, "Delete a memory the student asked you to forget.", "forget"),
+       "Read memories by id or words.", "recall"),
+    _o({"id": {"type": I}}, "Delete a memory they asked you to forget.", "forget"),
     _o({"ids": {"type": ["array", N], "items": {"type": S}, "maxItems": 6},
         "around": {"type": ["object", N], "additionalProperties": False, "required": ["skill", "steps"],
                    "properties": {"skill": {"type": S}, "steps": {"type": I, "enum": [1, 2]}}}},
-       "Show card states and check days. Omit ids and around for a goal tally (\"how am I doing\").", "show_cards"),
+       "Card states; no ids or around: a goal tally (\"how am I doing\").", "show_cards"),
     _o({"card": {"type": S}, "level": {"type": [S, N], "enum": ["beginner", "intermediate", "advanced", None]}},
        "Open a card's lesson.", "open_lesson"),
     _o({"question": {"type": S, "maxLength": 140},
         "options": {"type": "array", "items": {"type": S, "maxLength": 40}, "minItems": 2, "maxItems": 4}},
-       "Ask one multiple-choice question about the student's wishes.", "ask_choice"),
+       "Multiple choice about their wishes.", "ask_choice"),
     _o({"kind": {"type": S, "enum": list(MODALITIES)}, "card": {"type": [S, N]}},
        "Start a practice mode.", "start_modality"),
     _o({"card": {"type": S}, "direction": {"type": S, "enum": ["forward", "back"]}},
-       "Explain why a card is in the plan and what it leads to.", "explain_path"),
+       "Why a card is planned and what it leads to.", "explain_path"),
 ]
 NAMES = tuple(t["function"]["name"] for t in TOOLS)
 
@@ -78,7 +78,8 @@ NAMES = tuple(t["function"]["name"] for t in TOOLS)
 # they are. Offered only with PLUX_AGENT_TOOLS on (lanes.agent_offered).
 AGENT_TOOLS: list[dict] = [
     _o({"goal": {"type": S, "maxLength": 60}},
-       "Cost a goal switch before any change: what carries over and the hours needed. Changes nothing.",
+       "Cost a goal switch before any change: what carries over and the hours needed. Changes nothing. goal: the "
+       "goal's id or its name in the student's words.",
        "rehearse_switch"),
     _o({}, "End the role play when the student asks to stop, in any words.", "end_roleplay"),
 ]
@@ -216,7 +217,36 @@ def _update_profile(a: dict, c: Ctx) -> dict:
     return {"saved": saved, "missing": [k for k in ("goal", "programme", "semesters_done") if a[k] is None]}
 
 
+BUSY_AHEAD_DAYS = 56  # calendar_busy.MAX_AHEAD_DAYS: the next 8 weeks
+
+
+def _busy_day(a: dict, c: Ctx) -> dict | None:
+    """busy_day's own checks: a real date, not past, at most 8 weeks out (the student's calendar today)."""
+    from datetime import date
+
+    args = a["args"] or {}
+    try:
+        on = date.fromisoformat(str(args.get("date") or ""))
+    except ValueError:
+        return error("blocked", rule_text="busy_day needs args.date as YYYY-MM-DD", nearest=None)
+    try:
+        from prototype.api import calendar_busy, engine
+
+        today = calendar_busy.today_of(engine.world(), c.student_id)
+    except Exception:  # noqa: BLE001 - no calendar here (unit tests): the date check waits for the proposal
+        log.info("plux busy_day: no calendar for %s", c.student_id)
+        return None
+    if on < today:
+        return error("blocked", rule_text=f"{on.isoformat()} has already passed (today is {today.isoformat()})",
+                     nearest=None)
+    if (on - today).days > BUSY_AHEAD_DAYS:
+        return error("blocked", rule_text="only days in the next 8 weeks can be kept free", nearest=None)
+    return None
+
+
 def _propose_change(a: dict, c: Ctx) -> dict:
+    if a["kind"] == "busy_day" and (bad := _busy_day(a, c)):
+        return bad
     card = (a["args"] or {}).get("card")
     if card and not kgdata.known(card):
         return error("not_found", what="card", id=card)
@@ -225,12 +255,18 @@ def _propose_change(a: dict, c: Ctx) -> dict:
         to = (a["args"] or {}).get("goal")
         if not to:
             return error("blocked", rule_text="change_goal needs args.goal", nearest=None)
+        try:  # the student's words for a goal resolve to its id, as rehearse_switch recorded it
+            from prototype.api import engine
+
+            to = switch.resolve(engine.world().kg, to) or to
+        except Exception:  # noqa: BLE001 - no graph: the cost below says not_found
+            pass
         if lanes.agent_tools() and not switch.TALKS.talked(c.student_id, to, c.turn_id):  # G-7
             return error("blocked", rule_text="talk the switch through first: rehearse_switch, then the student's "
                          "answer in a later turn", nearest="rehearse_switch")
         cost = switch.from_world(c.student_id, c.goal, to)
         if cost is None:
-            return error("not_found", what="goal", id=to)
+            return error("not_found", what="goal", id=to, goals=switch.goal_list())
     w = _stage(c, "change", "proposed", change=a["kind"], args=a["args"], why=a["why"])
     out = {"change_id": f"chg-{len(c.staged)}", "status": w["status"]}
     if cost is not None:  # a goal change is tier 3: only the student makes it, in the app (v0.2 TIER-3)
@@ -429,9 +465,9 @@ def _explain_path(a: dict, c: Ctx) -> dict:
 def _rehearse_switch(a: dict, c: Ctx) -> dict:
     """G-7: code costs the switch (switch.from_world); nothing is staged, so no record changes."""
     cost = switch.from_world(c.student_id, c.goal, a["goal"])
-    if cost is None:
-        return error("not_found", what="goal", id=a["goal"])
-    c.rehearsed.append(a["goal"])  # agent.py records it only if the turn ends without a fallback
+    if cost is None:  # nothing matched: hand the model the real goals, so it offers them instead of a dead end
+        return error("not_found", what="goal", id=a["goal"], goals=switch.goal_list())
+    c.rehearsed.append(cost["to"])  # the resolved id; agent.py records it only if the turn ends without a fallback
     return {**cost, "next": "explain it and ask what draws the student to it; propose only after they answer"}
 
 

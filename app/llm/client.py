@@ -1,4 +1,8 @@
-"""The only door to a model. Everything goes through LiteLLM, configured by env vars alone."""
+"""The only door to a model. Everything goes through LiteLLM, configured by env vars alone.
+
+For tagging and the CLI only. prototype/api must never import this module: it has no daily cap or call log, and ignores
+LLM_FAKE. The API uses prototype.api.llm.get_llm() (the model door) instead.
+"""
 
 from __future__ import annotations
 

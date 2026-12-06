@@ -12,8 +12,9 @@
  * "Bring back" returns it. A save that fails stays on screen as "Not saved yet" and retries. One dock request with a notebook
  * open makes one edit proposal (proposal.ts). Only courses with a saved block are books. The notebook closes during checks.
  */
-import { loadMastery } from './mastery'
+import { loadBooks, loadMastery } from './mastery'
 import { ApiError, noteHit, noteMiss, sid, strictLive } from '@/api/client'
+import { studentClock } from '@/api/student-clock'
 import { useSyncExternalStore } from 'react'
 import { feel } from '@/base/theme'
 import { toast } from '@/base/glass'
@@ -23,7 +24,7 @@ import {
   type Row, type Save,
 } from './api'
 import {
-  BOOKS, INCOMING, NOTES, PROPOSALS, START, VERSIONS, afterText, blocksIn, booksFor, draft, fileBook, guessSkill, masteryOf, mixOrder,
+  BOOKS, booksLive, setLiveBooks, INCOMING, NOTES, PROPOSALS, START, VERSIONS, afterText, blocksIn, booksFor, draft, fileBook, guessSkill, masteryOf, mixOrder,
   type Blk, type Book, type BookId, type By, type DraftPart, type Version,
 } from './data'
 import { isNotebookLocked } from '@/mvp/notebook-lock'
@@ -122,8 +123,9 @@ const sub = (f: () => void) => (subs.add(f), () => subs.delete(f))
 export const useNb = () => useSyncExternalStore(sub, () => state, () => state)
 
 export const allBooks = (s: NbState) => [...BOOKS, ...s.mixes].map((b) => (b.kind === 'mix' ? { ...b, order: mixOrder(b.of ?? [], BOOKS) } : b))
-/** The books on the shelf: a course appears only once something is saved to it (NB-10); goals and mixes the student made stay. */
-export const shelfBooks = (s: NbState) => allBooks(s).filter((b) => b.kind !== 'course' || inBook(s, b).length > 0)
+/** The books on the shelf: a course appears only once something is saved to it (NB-10); goals and mixes the student made stay.
+ *  Live, the student's own courses this semester all stand on the shelf, kept in or not (demo, 6 Dec: the shelf is never bare). */
+export const shelfBooks = (s: NbState) => allBooks(s).filter((b) => b.kind !== 'course' || booksLive || inBook(s, b).length > 0)
 export const bookById = (s: NbState, id: BookId) => allBooks(s).find((b) => b.id === id) ?? BOOKS[0]!
 export const where = (s: NbState, b: Blk) => booksFor(b, allBooks(s)).filter((k) => k.kind !== 'mix')
 export const filed = (s: NbState, book: Book) => fileBook(book, s.blocks, allBooks(s))
@@ -151,9 +153,11 @@ const placeWord = (b: Blk) => {
 const rows = new Map<string, Row>()
 /** Every version row (GET /history), kept so a write updates History without another GET. */
 let hist: Row[] = []
+let clockOffset = 0
+const notebookNow = () => Date.now() + clockOffset
 /** Find's server answers, by scope and words: the block ids the server matched. Cleared whenever the notebook changes. */
 const found = new Map<string, Set<string>>()
-const keep = (r: Row) => (rows.set(r.block_id, r), fromRow(r))
+const keep = (r: Row) => (rows.set(r.block_id, r), fromRow(r, notebookNow()))
 /** The newest version of each block: the ones whose newest version is `removed` leave the books and wait in History. */
 function split(r: Row[]) {
   const blocks: Blk[] = []
@@ -175,6 +179,7 @@ const NOT_READY = () =>
  * The sample shows only when the backend can't be reached; an error answer stays live-empty with an error line.
  */
 export async function hydrate() {
+  const clock = studentClock().catch(() => Date.now())
   let r: Row[] | typeof DOWN
   try {
     r = await listOrDown()
@@ -191,8 +196,10 @@ export async function hydrate() {
     set(strictLive() ? empty('failed', 'Your notebook didn’t load') : load())
     return false
   }
+  clockOffset = (await clock) - Date.now()
   noteHit('notebook')
   await loadMastery() // the dots read the student's own levels, ready before the first draw
+  setLiveBooks(await loadBooks()) // the shelf holds the student's own courses and goal
   rows.clear()
   // One GET for the whole History; if it fails, each block's latest row stands in, so the blocks still show.
   hist = await historyRows().catch(() => r)
@@ -200,7 +207,7 @@ export async function hydrate() {
   const mixes = mixBooks(await mixRows().catch(() => []))
   const { blocks, removed } = split(r)
   const pending = readUnsent().filter((u) => !blocks.some((b) => b.src === u.src))
-  set({ ...fresh(), status: 'live', mixes, blocks: [...blocks, ...pending], removed, versions: historyOf(hist) })
+  set({ ...fresh(), status: 'live', mixes, blocks: [...blocks, ...pending], removed, versions: historyOf(hist, notebookNow()) })
   if (pending.length) armRetry()
   return true
 }
@@ -249,7 +256,7 @@ export async function flushUnsent() {
       rows.set(row.block_id, row)
       hist = [...hist, row]
       found.clear()
-      set({ ...state, blocks: state.blocks.map((x) => (x.id === b.id ? { ...fromRow(row), fresh: true } : x)), versions: historyOf(hist) })
+      set({ ...state, blocks: state.blocks.map((x) => (x.id === b.id ? { ...fromRow(row, notebookNow()), fresh: true } : x)), versions: historyOf(hist, notebookNow()) })
     } catch (e) {
       if (!retryable(e)) {
         set({ ...state, blocks: state.blocks.filter((x) => x.id !== b.id) })
@@ -269,8 +276,8 @@ async function addLive(b: Blk) {
     rows.set(row.block_id, row)
     hist = [...hist, row]
     found.clear()
-    const blk = fromRow(row)
-    set({ ...state, blocks: [...state.blocks, { ...blk, fresh: true }], versions: historyOf(hist) })
+    const blk = fromRow(row, notebookNow())
+    set({ ...state, blocks: [...state.blocks, { ...blk, fresh: true }], versions: historyOf(hist, notebookNow()) })
     say(placeWord(blk), () => void removeBlock(blk.id))
     return true
   } catch (e) {
@@ -296,7 +303,7 @@ export async function removeBlock(id: string): Promise<boolean> {
     if (!isServerBlock(b) || !held) return false
     const row = await liveSave(removeSave(held, what))
     if (!row) return false
-    set({ ...state, blocks: state.blocks.filter((x) => x.id !== id), removed: [{ ...fromRow(row), removed: true }, ...state.removed], versions: historyOf(hist) })
+    set({ ...state, blocks: state.blocks.filter((x) => x.id !== id), removed: [{ ...fromRow(row, notebookNow()), removed: true }, ...state.removed], versions: historyOf(hist, notebookNow()) })
   } else {
     set({ ...state, blocks: state.blocks.filter((x) => x.id !== id), removed: [b, ...state.removed], versions: [{ n: nextN(), what, who: 'you', when: 'Just now', book: b.home, blk: id }, ...state.versions] })
   }
@@ -314,7 +321,7 @@ export async function bringBack(id: string): Promise<boolean> {
     if (!held) return false
     const row = await liveSave(bringBackSave(held, what))
     if (!row) return false
-    set({ ...state, blocks: [...state.blocks, { ...fromRow(row), removed: undefined }], removed: state.removed.filter((x) => x.id !== id), versions: historyOf(hist) })
+    set({ ...state, blocks: [...state.blocks, { ...fromRow(row, notebookNow()), removed: undefined }], removed: state.removed.filter((x) => x.id !== id), versions: historyOf(hist, notebookNow()) })
   } else {
     set({ ...state, blocks: [...state.blocks, { ...g, removed: undefined }], removed: state.removed.filter((x) => x.id !== id), versions: [{ n: nextN(), what, who: 'you', when: 'Just now', book: g.home, blk: id }, ...state.versions] })
   }
@@ -361,13 +368,13 @@ export async function editBlock(id: string, text: string, who: 'you' | 'plux' = 
     if (latest) {
       rows.set(id, latest)
       if (!hist.some((r) => r.block_id === id && r.version === latest!.version)) hist = [...hist, latest]
-      set({ ...state, blocks: state.blocks.map((x) => (x.id === id ? { ...fromRow(latest!), fresh: x.fresh } : x)), versions: historyOf(hist) })
+      set({ ...state, blocks: state.blocks.map((x) => (x.id === id ? { ...fromRow(latest!, notebookNow()), fresh: x.fresh } : x)), versions: historyOf(hist, notebookNow()) })
     }
     return (say('This line changed somewhere else since it loaded. Here are the newer words; edit again if you still want to.'), false)
   }
   const row = await liveSave(editSave(held, t, who === 'plux' ? 'plux' : 'student'))
   if (!row) return false
-  set({ ...state, blocks: state.blocks.map((x) => (x.id === id ? { ...fromRow(row), fresh: x.fresh } : x)), versions: historyOf(hist) })
+  set({ ...state, blocks: state.blocks.map((x) => (x.id === id ? { ...fromRow(row, notebookNow()), fresh: x.fresh } : x)), versions: historyOf(hist, notebookNow()) })
   recordEdit(id, b.text, t) // the changes tray lists it with Undo (T297, NAV-03)
   say('Edited. Version saved.')
   return true
@@ -431,7 +438,7 @@ async function restoreLive(n: number) {
     hist = await historyRows().catch(() => r)
     rows.clear()
     found.clear()
-    set({ ...state, ...split(r), versions: historyOf(hist) })
+    set({ ...state, ...split(r), versions: historyOf(hist, notebookNow()) })
   } catch (e) {
     return say(whyNot(e, 'Not restored'))
   }

@@ -12,6 +12,7 @@ import { aboutSubject, dock, guard, turn, type Subject, type Turn } from '@/mvp/
 import { chatTurns, closeChat, isUnreachable, pluxTurn, type ApiTurn, type Source } from './api'
 import { find, undo as undoChange } from '@/mvp/log'
 import { notebook, uncapture } from '@/mvp/notebook'
+import { placeOf } from '@/base/places'
 
 /** What Plux did on the surface for one turn: where it went, what it points at, and the words on the tool card. */
 export interface Act {
@@ -96,9 +97,19 @@ export function actOf(t: Turn, from = here()): Act | null {
   return null
 }
 
+/** The place the current route opens (base/places), or null off a place or when the URL can't be read. */
+const routePlace = () => {
+  try {
+    return typeof location === 'undefined' || !location.href ? null : placeOf(new URL(location.href))
+  } catch {
+    return null
+  }
+}
+
 /** The place the student is on, as TurnBody.page.screen names it. */
-export function screenOf(h = here()): string {
-  const p = place(h)
+export function screenOf(h?: string): string {
+  // A place on its riff route (/riffs/plan/v3) has no hash: the path names it. /mvp still names it by its hash.
+  const p = h !== undefined ? place(h) : (routePlace() ?? place(here()))
   return p === 'map' ? 'plan' : p || 'today'
 }
 
@@ -145,7 +156,7 @@ async function runLive(id: string, q: string, subject: Subject | null, offline?:
       }
     })
     const at = mine()
-    if (at && at.t.kind === 'live' && !at.stopped) Object.assign(at.t, { state: 'done', text: r.text, sources: r.sources, tools: r.tools ?? [], shows: r.shows ?? [], fallback: r.fallback, room: r.room ?? null, remembered: r.remembered ?? [], reads: r.reads })
+    if (at && at.t.kind === 'live' && !at.stopped) Object.assign(at.t, { state: 'done', text: r.text, sources: r.sources, tools: r.tools ?? [], shows: r.shows ?? [], fallback: r.fallback, room: r.room ?? null, remembered: r.remembered ?? [], reads: r.reads, proposals: r.proposals ?? [], proposed: r.proposed })
     if (r.threadId && !at?.off) agent.threadId = r.threadId
   } catch (e) {
     const at = mine()

@@ -34,7 +34,7 @@ mastery:
   regression_classification: 0.11
   evaluating_model: 0.26
   trained_model: 0.16
-  framing_a_problem: 0.18
+  framing_a_problem: 0.8
   customer_interviews: 0.25
   picking_a_segment: 0.27
   metrics: 0.27

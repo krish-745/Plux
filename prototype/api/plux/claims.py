@@ -2,8 +2,16 @@
 
 - Prerequisite claims ("A builds on / needs / requires / leans on / depends on B") must match a direct `requires`
   edge. A sentence that only mentions a skill is not a claim and passes.
-- Numbers must appear in the turn's tool results or the student's own message, when the turn has tool results.
-On a failure the sentence is dropped and the student sees BACK_OFF instead."""
+- A number about the student's record (one next to a word like CGPA, credits, hours, semester, topics, questions or
+  %) must appear in what the model was shown: the turn's tool results, the context it was given (`shown`: card, plan,
+  memories, the conversation) or the student's own message. Numbers compare as numbers (6 = 6.0; 70% = 0.7). A
+  number with no record word near it (a worked example: "insert 8, 3 and 1") is teaching, not a claim, and passes.
+  (6 Dec: before this, only tool results counted, so a CGPA read off the student card was dropped.)
+- Only a sentence about the student states their figures: one that says you/your, or names a figure only a student
+  has (CGPA, SGPA, CPI, backlogs). A question, or a sentence that sets up a case ("If you had 40 hours", "Suppose
+  ..."), is teaching too. So a worked example's "a table takes 4 hours; 40 hours are free" passes (6 Dec: an LP lesson
+  lost its 40-hour line to BACK_OFF).
+On a failure the sentence is dropped. The agent adds BACK_OFF at the end of the reply, never inside a lesson."""
 from __future__ import annotations
 
 import json
@@ -11,7 +19,7 @@ import re
 
 from .kgdata import graph, norm
 
-BACK_OFF = "I can't back that from the graph yet. Want the path?"
+BACK_OFF = "I don’t have that number on your record, so I left it out."
 VERBS = r"builds on|build on|needs|need|requires|require|leans on|lean on|depends on|depend on|comes after"
 CLAIM = re.compile(rf"\s+({VERBS})\s+", re.I)
 NUM = re.compile(r"(?<![\w.])\d+(?:\.\d+)?(?![\w.]\d)")
@@ -43,14 +51,55 @@ def prerequisite_ok(sentence: str) -> bool:
     return not verdicts or any(verdicts)
 
 
+# words that make a nearby number a claim about the student's record or plan
+RECORD = re.compile(r"^(?:c?gpa|sgpa|cpi|grades?|marks?|scores?|credits?|hours?|hrs?|minutes?|mins?|semesters?|sems?|"
+                    r"weeks?|days?|months?|topics?|cards?|courses?|questions?|checks?|items?|skills?|sessions?|"
+                    r"attempts?|streaks?|ranks?|deadlines?|exams?|electives?|backlogs?|percent|%)$", re.I)
+TOKEN = re.compile(r"\d+(?:\.\d+)?|%|[A-Za-z]+")
+NEAR = 3  # words either side
+
+
+def _nums(text: str) -> set[float]:
+    out = set()
+    for n in NUM.findall(text):
+        v = float(n)
+        out.add(v)
+        if 0 < v <= 1:
+            out.add(round(v * 100, 1))  # a 0.7 in the data may be said as 70%
+    return out
+
+
+# a sentence about the student: second person, or a figure only a student has
+ABOUT_THEM = re.compile(r"\b(?:you|your|yours|yourself|you['’](?:ve|re|d|ll)|c?gpa|sgpa|cpi|backlogs?)\b", re.I)
+# a sentence that sets up a case rather than reporting one
+SETS_UP = re.compile(r"^\W*(?:if|suppose|say|imagine|assume|let'?s say|consider|for example|e\.g\.|example)\b", re.I)
+
+
+def record_numbers(sentence: str) -> list[float]:
+    """The numbers in a sentence about the student that sit within NEAR words of a record word."""
+    s = sentence.strip()
+    if not ABOUT_THEM.search(s) or s.endswith("?") or SETS_UP.match(s):
+        return []
+    toks = TOKEN.findall(sentence)
+    out = []
+    for i, t in enumerate(toks):
+        if t[0].isdigit() and any(RECORD.match(x) for x in toks[max(0, i - NEAR):i + NEAR + 1]):
+            out.append(float(t))
+    return out
+
+
 def numbers_ok(sentence: str, context: dict) -> bool:
     if "tool_results" not in context:
         return True
-    pool = json.dumps(context["tool_results"], ensure_ascii=False) + " " + (context.get("student_text") or "")
-    have = set(NUM.findall(pool))
-    have |= {str(len(v)) for r in context["tool_results"] if isinstance(r, dict) for v in r.values()
+    claimed = record_numbers(sentence)
+    if not claimed:
+        return True
+    pool = " ".join([json.dumps(context["tool_results"], ensure_ascii=False, default=str),
+                     context.get("student_text") or "", context.get("shown") or ""])
+    have = _nums(pool)
+    have |= {float(len(v)) for r in context["tool_results"] if isinstance(r, dict) for v in r.values()
              if isinstance(v, list)}
-    return all(n in have for n in NUM.findall(sentence))
+    return all(n in have for n in claimed)
 
 
 def check(sentence: str, context: dict | None = None) -> bool:

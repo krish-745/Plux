@@ -50,8 +50,18 @@ class P1Settings:
     preset: str
     students: tuple[str, ...]  # empty: every profile in students_dir
     students_dir: Path
+    extra_profiles: Path
     onboarding_v: int  # 1: claims set the prior, questions by rising difficulty; 2: grades set the prior, mid-chain questions
     kg_from_pg: bool  # the planner reads the graph from Postgres (pg_graph.py); off falls back to stream 4 files on disk
+
+
+# The three students the demo walks through, in order: the Board follows them, the student list puts them first, and
+# GET /api/demo/students publishes them for the frontend and admin. One place to change them: FUNDA_DEMO_STUDENTS
+# (comma-separated ids) overrides the default. N01: Mechanical, software goal; C011: Economics, quant;
+# S037: CSE, founder.
+DEMO_STUDENTS_DEFAULT = ("N01", "C011", "S037")
+DEMO_STUDENTS: tuple[str, ...] = tuple(
+    s.strip() for s in os.environ.get("FUNDA_DEMO_STUDENTS", "").split(",") if s.strip()) or DEMO_STUDENTS_DEFAULT
 
 
 def get_p1_settings() -> P1Settings:
@@ -65,9 +75,10 @@ def get_p1_settings() -> P1Settings:
         llm_reasoning_effort=env("LLM_REASONING_EFFORT") or None,
         llm_send_temperature=env("LLM_SEND_TEMPERATURE", "") not in ("", "0", "false", "False"),
         preset=env("P1_PRESET", "confident"),  # Proof-3 (3 Dec); P1_PRESET=d017 switches back
-        # the seed: all 63 synthetic profiles in git (PS section 4 asks for 50 to 100 or more); P1_STUDENTS narrows it
+        # the seed: every visible profile in git (evals/students + cohort150, 132 on 6 Dec) (PS section 4 asks for 50 to 100 or more); P1_STUDENTS narrows it
         students=tuple(s for s in env("P1_STUDENTS", "").split(",") if s),
         students_dir=Path(env("P1_STUDENTS_DIR", str(ROOT / "evals" / "students"))),
+        extra_profiles=Path(env("P1_EXTRA_PROFILES", str(ROOT / "seed_data" / "student_profiles.json"))),
         onboarding_v=2 if env("P1_ONBOARDING_V", "1") == "2" else 1,  # stays 1 until v2 beats v1 on E1 (I-p11-onboarding-v2)
         kg_from_pg=env("P1_KG_FROM_PG", "1") not in ("", "0", "false", "False"),
     )
@@ -223,7 +234,7 @@ def get_door_settings() -> DoorSettings:
         llm_max_retries=int(env("LLM_MAX_RETRIES", "2")),
         llm_daily_cap=int(env("LLM_DAILY_CAP", "500")),
         llm_reasoning_effort=effort if effort in EFFORTS else "",
-        llm_effort_by_call=_effort_map(env("LLM_EFFORT_BY_CALL", "turn=low,side_question=low,reply=low,explain=low,hint=low,route=low,guard=low,rerank=low,onboard_fill=low,memory_extract=low,chat_summarize=low,admin_digest=low,course_draft=low,course_map=low,preflight=low")),
+        llm_effort_by_call=_effort_map(env("LLM_EFFORT_BY_CALL", "turn=low,side_question=low,reply=low,explain=low,hint=low,route=low,guard=low,rerank=low,onboard_fill=low,memory_extract=low,chat_summarize=low,admin_digest=low,course_draft=low,course_map=low,transcript_read=low,preflight=low")),
         llm_model_by_call=_model_map(env("LLM_MODEL_BY_CALL", "")),
         llm_send_temperature=p1.llm_send_temperature,
         openrouter_data_collection=env("OPENROUTER_DATA_COLLECTION", "deny"),

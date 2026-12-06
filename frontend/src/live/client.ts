@@ -1,7 +1,8 @@
 /**
  * The Board's live channel client. One WebSocket per Board session; when a socket can't open, the same events come as
- * a `text/event-stream` from `POST /api/board/live/turn`; when the backend can't be reached at all, the mock server
- * replays a recorded stock lesson, so the Board always works.
+ * a `text/event-stream` from `POST /api/board/live/turn`. The mock server (a recorded stock lesson) runs only with `?mock`:
+ * a turn always goes to the real backend, and when it can't be reached the student sees an error line, never a recorded
+ * reply passed off as Plux's (6 Dec).
  *
  * - Reconnects a dropped socket with backoff; turns sent while it is down go over the stream fallback.
  * - Keeps per-turn state (reply text, tool trail, latency) and hands every event to listeners in order.
@@ -71,11 +72,11 @@ export class LiveClient {
     this.closed = false
     if (this.b.mock) return this.useMock()
     if (await this.openSocket()) return (this.transport = 'ws')
-    if (await this.reachable()) {
-      this.emit({ type: 'speech', up: false })
-      return (this.transport = 'sse')
-    }
-    return this.useMock()
+    // No socket: every turn goes over the stream fallback, which says so when the backend is down. The socket keeps
+    // retrying in the background.
+    this.emit({ type: 'speech', up: false })
+    if (!this.closed) this.reconnect()
+    return (this.transport = 'sse')
   }
 
   close() {
@@ -104,6 +105,7 @@ export class LiveClient {
       let id = ''
       const off = this.on((e) => {
         if (e.type === 'turn_start' && !id) id = e.turn_id ?? ''
+        if (!id && e.type === 'error' && !e.turn_id) return void (off(), ok(null)) // the server never answered
         if (id && e.turn_id === id && (e.type === 'turn_end' || e.type === 'error')) {
           off()
           ok(this.turns.get(id) ?? null)
@@ -198,7 +200,7 @@ export class LiveClient {
       }
       ws.binaryType = 'arraybuffer'
       let opened = false
-      const timer = setTimeout(() => (opened ? null : (ws.close(), ok(false))), 1500)
+      const timer = setTimeout(() => (opened ? null : (ws.close(), ok(false))), 4000)
       ws.onopen = () => {
         opened = true
         clearTimeout(timer)
@@ -225,8 +227,7 @@ export class LiveClient {
       if (this.closed || this.ws) return
       if (await this.openSocket()) this.transport = 'ws'
       else {
-        this.transport = (await this.reachable()) ? 'sse' : 'mock'
-        if (this.transport === 'mock' && !this.mock) this.mock = new MockServer((e) => this.emit(e))
+        this.transport = 'sse'
         this.reconnect()
       }
     }, wait)
@@ -249,14 +250,6 @@ export class LiveClient {
     }
   }
 
-  private async reachable() {
-    try {
-      const r = await withTimeout(fetch(`${this.b.api}/api/board/students`, { method: 'GET' }), 1500, null)
-      return !!r?.ok
-    } catch {
-      return false
-    }
-  }
 
   /** The stream fallback: POST, then read `data:` events (or one JSON event) as they come. */
   private async stream(path: string, body: unknown) {
@@ -284,9 +277,9 @@ export class LiveClient {
         }
       }
     } catch (err) {
-      /* The backend went away mid-turn: say so once, and the next turn goes to the mock. */
-      this.emit({ type: 'error', code: 'unreachable', message: (err as Error).message || 'The Board server can’t be reached' })
-      if (!(await this.reachable())) this.useMock()
+      /* The backend went away mid-turn: say so. The next turn tries the backend again. */
+      console.warn('[funda] board turn stream', err)
+      this.emit({ type: 'error', code: 'unreachable', message: 'I can’t reach the server right now. Ask me again in a moment.' })
     }
   }
 }

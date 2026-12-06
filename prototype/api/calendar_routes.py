@@ -148,7 +148,7 @@ def set_student_calendar(sid: str, settings: StudentCalendarSettings) -> dict:
     if sid not in w.student_ids:
         raise HTTPException(404, "Student not found")
     clock = w.clock(sid)
-    default_cohort = calendar_student._profile_cohort(w.profile(sid), datetime.now(calendar.TIMEZONE).date())
+    default_cohort = calendar_student._profile_cohort(w.profile(sid), calendar_student.today_date())
     config = calendar_student.settings(sid, clock, default_cohort)
     period = calendar_student.exam_period(config["anchor_date"] + timedelta(days=floor(clock)))
     with db.cursor() as cur:

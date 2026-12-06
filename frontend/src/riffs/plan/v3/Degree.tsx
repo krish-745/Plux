@@ -16,8 +16,26 @@ import { act, plan, runwayOf, sampleOnly, SAMPLE_WHY } from './state'
 import { saveCgpa } from './api'
 import { hideUnbuilt } from '@/base/demoFlags'
 import { ApiError } from '@/api/client'
-import { liveTerms } from './live'
-import { Ask, Head, TrailCard } from './parts'
+import { liveSetDeck, liveTerms, type DeckFace } from './live'
+import { Ask, Head, LiveCard, TrailCard } from './parts'
+
+/**
+ * A live term's hand: the skill cards its courses feed (/plan/semester feeds, by topic name, crossed with /model's cards),
+ * grouped the way Every card groups them; a term whose topics feed no card shows its courses' class-recap face. Null when
+ * the plan isn't live (the sample's hands stand), empty when the route has no courses for that term.
+ */
+function liveHand(n: string): DeckFace[] | null {
+  const lv = plan.live
+  if (!lv?.semester.semesters?.length) return null
+  const num = Number(/\d+/.exec(n)?.[0])
+  const sem = lv.semester.semesters.find((s) => s.semester === num)
+  if (!sem) return []
+  const names = new Set((sem.courses ?? []).flatMap((c) => c.feeds ?? []).map((x) => x.toLowerCase()))
+  const topics = (lv.model.topics ?? []).filter((t) => names.has((t.name ?? t.topic).toLowerCase()))
+  const faces = liveSetDeck(topics, sem.courses).faces
+  const skill = faces.filter((f) => !f.task)
+  return skill.length ? skill : faces.slice(0, 1)
+}
 import './degree.css'
 
 /** The lead goal and how ready the student is for it: the server's own count (live), or the sample's. */
@@ -33,7 +51,8 @@ function leadGoal() {
 
 /** the SPI scale a tile's height spans */
 const LO = 6.5
-const HI = 9.5
+/* 10.5, not 10: a need near 9 (C011, 8.80) keeps its line under the tile's number and its word, never through them */
+const HI = 10.5
 /** a visible floor: a low SPI still draws a stub, never a vanished bar */
 const FLOOR = 0.06
 const lvl = (spi: number) => `${Math.max(FLOOR, Math.min(1, (spi - LO) / (HI - LO))) * 100}%`
@@ -49,31 +68,40 @@ export default function DegreeDist() {
 
   return (
     <>
-      <Head title="Your degree, to the cup" sub={plan.live?.goals.live ? <><b>{lg.ready}% ready</b> for {lead.t} now: {lg.proven} of {lg.of} cards proven.</> : <><b>{FORECAST.ready}% ready</b> for {lead.t} now, likely {FORECAST.likely[0]} to {FORECAST.likely[1]}% by {FORECAST.by}.</>}>
+      <Head title="Your degree, to the cup" sub={plan.live?.goals.live ? <><b>{lg.ready}% ready</b> for {lead.t} now{lg.of > 0 ? `, ${lg.proven} of the ${lg.of} topics it needs proven` : ''}.</> : <><b>{FORECAST.ready}% ready</b> for {lead.t} now, likely {FORECAST.likely[0]} to {FORECAST.likely[1]}% by {FORECAST.by}.</>}>
         <button type="button" className="pill small" onClick={() => act.open({ k: 'goals' })}><Icon name="flag" size={14} />{lead.t}{lg.more > 0 && <span className="pd-more">and {lg.more} more {lg.more === 1 ? 'goal' : 'goals'}</span>}</button>
         <button type="button" className="pill small ghosted" onClick={() => act.open({ k: 'runway' })}>CPI runway</button>
       </Head>
 
       <div className="pd-row" style={{ '--pd-target': lvl(plan.target) } as CSSProperties}>
         <div className="pd-terms">
-          {known && <span className="pd-target" aria-hidden="true"><span>Target CPI {plan.target.toFixed(1)}{plan.targetEstimated && ' (estimate)'}</span></span>}
+          {known && <span className={cx('pd-target', (plan.target - LO) / (HI - LO) > 0.62 && 'under')} aria-hidden="true"><span>Target CPI {plan.target.toFixed(1)}</span></span>}
           {terms.map((t, i) => {
             const cards = t.cards.map((id) => stop(id)).filter((c) => !!c)
-            const proven = cards.filter((c) => c.state === 'proven').length
+            const hand = liveHand(t.n)
+            const proven = hand ? hand.filter((c) => c.state === 'proven').length : cards.filter((c) => c.state === 'proven').length
             const spi = t.spi ?? (t.state === 'ahead' ? need : t.state === 'now' && plan.live?.degree.live ? plan.cgpa : null)
             return (
               <div key={t.n} className={cx('pd-term', t.state)} style={{ '--pd-i': i } as CSSProperties}>
                 <button type="button" className="pd-term-open" onClick={() => act.open({ k: 'terms', term: t.n })}
-                  aria-label={`${t.n}: ${t.spi ? `SPI ${t.spi}` : t.state === 'done' ? 'SPI not recorded yet, add it on You' : t.state === 'now' ? 'this term' : need ? `needs SPI ${need.toFixed(2)}` : 'ahead'}, ${proven} of ${cards.length} cards proven`} />
+                  aria-label={`${t.n}: ${t.spi ? `SPI ${t.spi}` : t.state === 'done' ? 'SPI not recorded yet, add it on You' : t.state === 'now' ? 'this term' : need ? `needs SPI ${need.toFixed(2)}` : 'ahead'}, ${proven} of ${hand ? hand.length : cards.length} cards proven`} />
                 {known && spi != null && <span className={cx('pd-fill', t.state === 'ahead' && 'need')} style={{ height: lvl(spi) }} aria-hidden="true" />}
                 <span className="pd-term-h" aria-hidden="true"><b>{t.n}</b>{t.state === 'now' && <span className="pl-here">Now</span>}</span>
                 <span className="pd-spi" aria-hidden="true">
                   {t.spi && known ? <><b>{t.spi.toFixed(1)}</b><span>SPI</span></> : t.spi ? <span>SPI not given</span>
                     : t.state === 'done' ? <><span className="pd-missing">Not recorded</span><span>Add this SPI on You</span></>
-                    : t.state === 'now' ? (known && plan.live?.degree.live ? <><b>{plan.cgpa!.toFixed(1)}</b><span>CGPA so far</span></> : <span>Grades not out yet</span>)
+                    : t.state === 'now' ? (known && plan.live?.degree.live ? <><b>{plan.cgpa!.toFixed(1)}</b><span>CGPA</span></> : <span>Grades not out yet</span>)
                     : known && need ? <><b className="need">{need.toFixed(2)}</b><span>needed</span></> : <span>Ahead</span>}
                 </span>
-                {cards.length > 0 && (
+                {hand ? hand.length > 0 && (
+                  <span className="pd-cards">
+                    <span className="pd-hand" title={hand.map((c) => `${c.t}: ${c.n} ${c.n === 1 ? 'topic' : 'topics'}, ${PROOF_WORD[c.state]}`).join('\n')}>
+                      {hand.slice(0, 3).map((c, k) => <LiveCard key={c.id} c={c} w={48} label={false} detail={c.detail} style={{ '--pd-k': k, '--pd-n': Math.min(3, hand.length) } as CSSProperties} className="pd-hand-card" />)}
+                      {hand.length > 3 && <span className="pd-more-n">+{hand.length - 3}</span>}
+                    </span>
+                    <span className="pd-count">{hand.filter((c) => c.state === 'proven').length} of {hand.length}</span>
+                  </span>
+                ) : cards.length > 0 && (
                   <span className="pd-cards">
                     {/* a small hand of the term's cards, always the same size: three at most, then how many more */}
                     <span className="pd-hand" title={cards.map((c) => `${c.t}: ${PROOF_WORD[c.state]}`).join('\n')}>

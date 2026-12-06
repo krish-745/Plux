@@ -234,11 +234,11 @@ def teaching_links(root, ref, graphs):
     links = {}
     for name in graphs:
         result = subprocess.run(
-            ["git", "show", f"{ref}:kg/{name}/teaching_sources.jsonl"],
+            ["git", "show", f"{ref}:kg/{name}/teaching_sources.json"],
             cwd=root, capture_output=True, text=True,
         )
         if result.returncode == 0:
-            links[name] = [json.loads(line) for line in result.stdout.splitlines() if line.strip()]
+            links[name] = json.loads(result.stdout)
         elif "does not exist in" not in result.stderr:
             raise ValueError(f"Could not read the teaching link export for {name}: {result.stderr.strip()}")
     return links

@@ -3,21 +3,38 @@
  * Same origin: next.config.ts rewrites /api/* to the backend (FUNDA_API, default 127.0.0.1:8000). No outside calls.
  */
 
-/** Seeded dev student (matches /api/admin/students default). 'demo' is not a student and 404s. */
-export const DEFAULT_SID = 'S028'
+import { DEMO_STUDENTS, demoLocked, isDemoStudent } from './demoStudents'
 
-/** The student id: ?sid=… in the URL, else the last one used, else the dev default. GAP: no real sign-in yet. */
+/** Seeded dev student (matches /api/admin/students default). 'demo' is not a student and 404s. The demo build
+ *  (demoStudents.ts) starts on the first demo student instead. */
+export const DEFAULT_SID = 'S028'
+const fallbackSid = () => (demoLocked() ? DEMO_STUDENTS[0] : DEFAULT_SID)
+
+/** The student id: ?sid=… in the URL, else the last one used, else the dev default. GAP: no real sign-in yet.
+ *  Demo build: a ?sid= outside the demo students is not remembered, so dropping it from the URL comes back. */
 export function sid(): string {
-  if (typeof window === 'undefined') return DEFAULT_SID
+  if (typeof window === 'undefined') return fallbackSid()
   const fromUrl = new URLSearchParams(window.location.search).get('sid')
   try {
-    if (fromUrl) localStorage.setItem('funda.sid', fromUrl)
-    return fromUrl ?? localStorage.getItem('funda.sid') ?? DEFAULT_SID
+    if (fromUrl && (!demoLocked() || isDemoStudent(fromUrl))) localStorage.setItem('funda.sid', fromUrl)
+    return fromUrl ?? localStorage.getItem('funda.sid') ?? fallbackSid()
   } catch {
-    return fromUrl ?? DEFAULT_SID
+    return fromUrl ?? fallbackSid()
   }
 }
 
+/** The student someone chose (?sid=… or the one onboarding or the dev tools saved), or null. No dev default: callers
+ *  that can follow a demo persona instead (the Board) use this to tell a real student from "nobody picked".
+ *  Demo build: nobody picked means the first demo student, never a sample persona. */
+export function chosenSid(): string | null {
+  if (typeof window === 'undefined') return null
+  const fromUrl = new URLSearchParams(window.location.search).get('sid')
+  let picked: string | null
+  try { picked = fromUrl ?? localStorage.getItem('funda.sid') } catch { picked = fromUrl }
+  return picked ?? (demoLocked() ? DEMO_STUDENTS[0] : null)
+}
+
+const isJsonBody = (t: string) => { try { JSON.parse(t); return true } catch { return false } }
 export class ApiError extends Error {
   constructor(public status: number, public path: string, public body: string) {
     super(`${status} ${path}`)
@@ -26,11 +43,16 @@ export class ApiError extends Error {
 
 export async function api<T>(path: string, init?: RequestInit & { json?: unknown }): Promise<T> {
   const { json, ...rest } = init ?? {}
-  const res = await fetch(path, {
+  const go = () => fetch(path, {
     ...rest,
     headers: { ...(json !== undefined ? { 'content-type': 'application/json' } : {}), ...(rest.headers ?? {}) },
     body: json !== undefined ? JSON.stringify(json) : rest.body
   })
+  let res = await go()
+  // A read the proxy dropped is tried once more: the /api rewrite reuses a kept-alive socket the backend has just
+  // closed (uvicorn drops idle ones after 5 s), the proxy answers 500 ECONNRESET in plain text (or 502), and a whole page
+  // fell to "Could not load". A 500 with a JSON body is the backend's own answer, so it stands.
+  if ((rest.method ?? 'GET').toUpperCase() === 'GET' && (res.status === 502 || (res.status === 500 && !isJsonBody(await res.clone().text())))) res = await go()
   if (!res.ok) {
     const body = await res.text()
     if (res.status === 404) forgetUnknownStudent(body)

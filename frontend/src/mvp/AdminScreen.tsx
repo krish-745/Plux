@@ -18,9 +18,14 @@ import { BackendStatus, LiveFlags, LiveRowStats, LiveTag, LiveTimeMachine, Recen
 import { liveStudents, type AdminStudents } from './adminApi'
 import { sid } from '@/api/client'
 import { hideUnbuilt } from '@/base/demoFlags'
+import { demoLocked, isDemoStudent } from '@/api/demoStudents'
 import { LiveCatalogue, LiveEvalBars, LiveJudgePresets, LiveProofRule } from './AdminLiveTabs'
 import AdminCourses from './AdminCourses'
 import AdminTurns from './AdminTurns'
+import AdminEdits from './AdminEdits'
+import { InTheDemo, StudentPanel } from './AdminDemo'
+import { loadDemoIds } from './adminDemoApi'
+import { DEMO_STUDENTS } from '@/api/demoStudents'
 
 const TABS = [
   { id: 'students', t: 'Students and clock' },
@@ -28,6 +33,7 @@ const TABS = [
   { id: 'catalogue', t: 'Catalogue and bank' },
   { id: 'courses', t: 'Course changes' },
   { id: 'turns', t: 'Agent turns' },
+  { id: 'edits', t: 'Edit log' },
   { id: 'system', t: 'System' },
   { id: 'evals', t: 'Eval lab' }
 ] as const
@@ -99,6 +105,8 @@ const EVENTS = (): Event[] => {
 const SEMS = [4, 5, 6, 7, 8].map((s) => ({ value: String(s), label: `Sem ${s}` }))
 
 /** 'S028 · Year 2 · Software engineer' from the backend's long label. */
+/** the route writes the programme in capitals ("B.TECH MECHANICAL ENGINEERING"); cards write it as the pass does ("B.Tech Mechanical Engineering") */
+export const normalCase = (label: string) => label.replace(/\b[A-Z][A-Z.]{2,}\b/g, (w) => (w === 'AND' || w === 'OF' ? w.toLowerCase() : w.split('.').map((p) => (p ? p[0] + p.slice(1).toLowerCase() : p)).join('.')))
 const shortStudent = (id: string, label: string) => {
   const year = /year (\d)/.exec(label)?.[1]
   const goal = /goal: (.*)$/.exec(label)?.[1]
@@ -116,6 +124,8 @@ export default function AdminScreen() {
   const [resetLine, setResetLine] = useState('')
   const tab = useTab()
 
+  const [demoIds, setDemoIds] = useState<string[]>([...DEMO_STUDENTS])
+  useEffect(() => { void loadDemoIds().then(setDemoIds) }, [])
   useEffect(() => {
     /* Sample personas always show (they drive the sample screens); live students join them when the backend answers. */
     void liveStudents({ students: [] }).then((result) => setLiveStudentData(result.data))
@@ -142,7 +152,7 @@ export default function AdminScreen() {
     }
     try { localStorage.setItem('funda.sid', id) } catch { /* storage blocked: the choice lasts for this page */ }
     setLiveSid(id)
-    toast.success(`${id} is the live student now`, { description: 'Today, Plan and the rest load this student.' })
+    toast.success(`${id} is the live student now`, { description: demoLocked() && !isDemoStudent(id) ? 'This student is only in the admin view.' : 'Today, Plan and the rest load this student.' })
   }
   const selected = (id: string) => (isPersona(id) ? journey.personaId === id : liveSid === id)
   function fire(e: Event) {
@@ -156,7 +166,7 @@ export default function AdminScreen() {
       <LoadError what="the admin console" />
       <header className="mv-a-head">
         <div>
-          <small>Admin · sample parts are marked</small>
+          {!hideUnbuilt && <small>Admin · sample parts are marked</small>}
           <h1>Plux admin</h1>
           <LiveTag />
         </div>
@@ -173,6 +183,7 @@ export default function AdminScreen() {
       </nav>
       {tab === 'presets' && (hideUnbuilt ? <LiveJudgePresets key={liveSid} sid={liveSid} /> : <JudgePresets />)}
       {tab === 'courses' && <AdminCourses />}
+      {tab === 'edits' && <AdminEdits />}
       {tab === 'turns' && (
         <>
           <header className="at-head">
@@ -180,7 +191,7 @@ export default function AdminScreen() {
             {liveStudentData && (
               <label className="at-pick">Student
                 <select value={liveSid} onChange={(e) => { setLiveSid(e.target.value); try { localStorage.setItem('funda.sid', e.target.value) } catch { /* private mode */ } }}>
-                  {liveStudentData.students.map((x) => <option key={x.id} value={x.id}>{shortStudent(x.id, x.label)}</option>)}
+                  {liveStudentData.students.map((x) => <option key={x.id} value={x.id}>{shortStudent(x.id, normalCase(x.label))}</option>)}
                 </select>
               </label>
             )}
@@ -203,8 +214,11 @@ export default function AdminScreen() {
 
       {tab === 'students' && (
       <>
+      {/* decision 3: the demo students first, the picked student under them, then every student in the Appendix */}
+      <InTheDemo cards={demoIds.map((id) => { const x = liveStudentData?.students.find((s) => s.id === id); return { id, label: normalCase(x?.label ?? '') } })} sel={liveSid} onPick={select} />
+      {liveStudentData?.students.some((x) => x.id === liveSid) && <StudentPanel key={liveSid} sid={liveSid} />}
       <section data-req="ADM-03">
-        <h2>Students</h2>
+        <h2>Appendix (All)</h2>
         <table className="mv-table plain">
           <thead>
             <tr>
@@ -221,7 +235,7 @@ export default function AdminScreen() {
                 <td>{isPersona(s.id) ? s.label : s.id}</td>
                 {/* Live rows: readiness from GET /api/admin/lab/readiness, plan changes from GET /api/admin/journey/{sid}, per row on demand.
                     GAP: one call for the whole table needs readiness and change count on GET /api/admin/students (patch in the ADMIN report). */}
-                <td>{isPersona(s.id) ? `${NAMES[s.id]} (sample)` : s.label}</td>
+                <td>{isPersona(s.id) ? `${NAMES[s.id]} (sample)` : normalCase(s.label)}</td>
                 {isPersona(s.id) ? (
                   <>
                     <td>{journey.personaId === s.id ? `${readiness()}%` : '—'}</td>

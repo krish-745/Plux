@@ -18,3 +18,15 @@
 .c2-deck { display: grid; grid-template-columns: repeat(5, 200px); gap: 40px 28px; }
 .c2-packs { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 56px 72px; min-height: 420px; }
 .c2-again { margin-left: auto; align-self: center; }
+.c2-own { display: grid; justify-items: center; align-content: start; gap: 12px; }
+.c2-own > span { display: grid; gap: 2px; max-width: 200px; font-size: 12px; line-height: 1.35; color: var(--faint); text-align: center; text-wrap: pretty; }
+.c2-own > span b { font-weight: 600; color: var(--soft); }
+.c2-loose { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px 28px; margin: 0; padding: 0; list-style: none; }
+.c2-loose li { display: grid; gap: 2px; font-size: 13px; line-height: 1.35; color: var(--faint); }
+.c2-loose b { font-weight: 560; color: var(--soft); text-wrap: pretty; }
+.c2-deck.c2-tasks { grid-template-columns: repeat(6, 160px); gap: 32px 40px; }
+/* the header and the small lines sit on the sky's bright pattern: a solid backing for the header, a halo for the small lines */
+.cards-v2 h2 { width: fit-content; margin-left: -14px; padding: 8px 14px; border-radius: var(--r-md); background: color-mix(in oklab, var(--ground) 82%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.cards-v2 h2 span { color: var(--soft); }
+.cards-v2 .c2-cap, .cards-v2 .c2-note, .cards-v2 .c2-pick > span { text-shadow: 0 0 6px var(--ground), 0 0 14px var(--ground); }
+.cards-v2 .c2-own > span { text-shadow: 0 0 6px var(--ground), 0 0 14px var(--ground); }

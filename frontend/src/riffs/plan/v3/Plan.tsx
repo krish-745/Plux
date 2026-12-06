@@ -40,6 +40,7 @@ import { usePluxArrive, usePluxCues } from '@/base/pluxCues'
 import { nextExam } from '@/mvp/rhythm'
 import { log as dayLog } from '@/mvp/log'
 import { PROBE } from './data'
+import { liveSetDeck } from './live'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { GlassPills, Toaster } from '@/base/glass'
@@ -68,6 +69,8 @@ import { loadPlan } from './api'
 import { live } from '@/base/placeKeep'
 import OfflineNotice from '@/api/OfflineNotice'
 import LoadError from '@/api/LoadError'
+import { strictLive } from '@/api/client'
+import { onPlanChanged } from '@/api/planChanged'
 
 /** the rail's row pitch: one distance per row */
 const ROW = 58
@@ -97,7 +100,7 @@ function offFact(k: (typeof OFF)[number]['k']) {
     return next ? <span className="pl-offb-n lav">{next.inDays}d</span> : null
   }
   if (k === 'cards') {
-    if (lv?.model.live) return <span className="pl-offb-n">{lv.model.topics?.filter((c) => c.state === 'proven').length ?? 0}/{lv.model.topics?.length ?? 0}</span>
+    if (lv?.model.live) { const s = liveSetDeck(lv.model.topics); return <span className="pl-offb-n" title={`${s.proven} of ${s.cards} cards proven`}>{s.proven}/{s.cards}</span> }
     return <span className="pl-offb-n">{STOPS.filter((c) => c.state === 'proven').length}/{STOPS.length}</span>
   }
   const waiting = lv?.proposals.live ? lv.proposals.list.length > 0 : plan.proposal === 'proposed'
@@ -221,10 +224,17 @@ function Page() {
   )
 }
 
+/** A live build never draws the sample while the student's plan loads: a quiet wait; a failed load gets <LoadError>'s retry. */
+function PlanWait() {
+  return <div className="pl-wait" role="status" aria-live="polite"><span className="pl-wait-dot" aria-hidden="true" />Loading your plan</div>
+}
+
 export default function Plan() {
   useTrack(plan, mvpDials)
   const url = useUrl()
   const first = useRef(true)
+  /* the distance a deep link asked for (?d=semester); Semester joins the trail only once the live term has loaded */
+  const want = useRef<Dist | null>(url.d)
   if (first.current) {
     first.current = false
     if (url.sc) act.scenario(url.sc)
@@ -235,9 +245,16 @@ export default function Plan() {
   useEffect(() => {
     let alive = true
     /* strict live mode: loadPlan rejects (api/client.ts), and <LoadError> below speaks for it */
-    void loadPlan().then((live) => { if (alive) applyLive(live) }).catch(() => {})
+    void loadPlan().then((live) => {
+      if (!alive) return
+      applyLive(live)
+      if (want.current && dists().some((d) => d.id === want.current)) plan.dist = want.current
+      want.current = null
+    }).catch(() => {})
     return () => { alive = false }
   }, [tries])
+  /* a change approved in the sidebar (agent/Proposal): read the plan again so the week shows the move */
+  useEffect(() => onPlanChanged(() => setTries((n) => n + 1)), [])
   useEffect(() => {
     const d = document.documentElement.dataset
     d.edition = 'mvp'
@@ -278,7 +295,7 @@ export default function Plan() {
     <Mvp.Provider value>
       <div className="app-stage" aria-hidden="true"><Sky /></div>
       <Surface top={<TopBar screen="map" />} look={mvpDials.surfaceLook}>
-        <Page />
+        {strictLive() && !plan.live ? <PlanWait /> : <Page />}
       </Surface>
       <AgentLayer look={mvpDials.surfaceLook} setLook={(l) => (mvpDials.surfaceLook = l)} />
       <PackLayers />

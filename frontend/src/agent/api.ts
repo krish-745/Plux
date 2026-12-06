@@ -29,6 +29,10 @@ export interface PluxReply {
   remembered?: Remembered[]
   /** The student's thread the turn joined (`done.thread_id`; chat_store), so the next turn and New chat name it. */
   threadId?: string
+  /** The plan changes this turn proposed, as stored cards (empty when the stream carried none). */
+  proposals?: ProposalCard[]
+  /** propose_change ran without an error: a proposal waits for the student's yes. */
+  proposed?: boolean
   /** What `search_notes` read, as the chat's retrieval rows; undefined when the turn didn't search. */
   reads?: Chunk[]
 }
@@ -113,7 +117,44 @@ export const listMemories = () => get<{ paused?: boolean; active: ApiMemoryRow[]
 /** Forget one memory (main.py DELETE /api/students/{sid}/memory/{id}). */
 export const forgetMemory = (id: number) => api<{ ok: boolean }>(`/api/students/${encodeURIComponent(sid())}/memory/${id}`, { method: 'DELETE' })
 
-type TurnEvent = { type?: string; delta?: string; fallback?: boolean; turn_id?: string | null; lane?: string; cites?: unknown; sources?: unknown; name?: string; kind?: string; data?: unknown; context?: unknown; remembered?: unknown; thread_id?: string | null; result?: unknown }
+/** A busy day's preview (calendar_busy.preview): the day kept free, the study it frees and the days that take it. */
+export interface BusyPreview {
+  on: string
+  minutes_free: number
+  label: string
+  freed: number
+  moved_to: { on: string; minutes: number }[]
+  words?: string
+}
+/** One open proposal as proposals.card returns it (GET /api/students/{sid}/proposals, or a turn's `proposal`). */
+export interface ProposalCard {
+  id: number
+  kind: string
+  payload?: Record<string, unknown>
+  reason?: string
+  status?: string
+  only_you?: boolean
+  /** professor.change_reply's mark for a change that applied at once (apply-with-undo): no question left */
+  applied?: boolean
+  preview?: { added?: string[]; removed?: string[]; moved?: string[]; week_changes?: number }
+  busy?: BusyPreview
+}
+const isProposal = (v: unknown): v is ProposalCard => !!v && typeof v === 'object' && typeof (v as ProposalCard).id === 'number' && typeof (v as ProposalCard).kind === 'string'
+/** A proposal wherever a turn carries one: the card itself, or `{ card }` / `{ proposal }` around it. */
+export const proposalIn = (v: unknown): ProposalCard | null => {
+  if (isProposal(v)) return v
+  if (!v || typeof v !== 'object') return null
+  const o = v as { card?: unknown; proposal?: unknown }
+  return isProposal(o.card) ? o.card : isProposal(o.proposal) ? o.proposal : proposalIn(o.proposal)
+}
+/** The student's open proposals, oldest first (main.py GET /api/students/{sid}/proposals). */
+export const openProposals = () => get<ProposalCard[]>(`${me()}/proposals`)
+/** Yes to a proposal (POST …/proposals/{id}/approve): the same route the plan's own card uses. */
+export const approveProposal = (id: number) => post<{ status: string; id?: number }>(`${me()}/proposals/${id}/approve`, {})
+/** Not now (POST …/proposals/{id}/decline). */
+export const declineProposal = (id: number) => post<{ status: string }>(`${me()}/proposals/${id}/decline`, { reason: 'something_else' })
+
+type TurnEvent = { type?: string; delta?: string; fallback?: boolean; turn_id?: string | null; lane?: string; cites?: unknown; sources?: unknown; name?: string; kind?: string; data?: unknown; context?: unknown; remembered?: unknown; thread_id?: string | null; result?: unknown; proposal?: unknown }
 
 /** A `show` event (tools.py): something the reply wants drawn next to its words (lesson, cards, map, choice, …). */
 export interface Show {
@@ -143,6 +184,9 @@ export function parseTurnStream(raw: string): PluxReply {
   const tools: string[] = []
   const shows: Show[] = []
   let reads: Chunk[] | undefined
+  const proposals: ProposalCard[] = []
+  let proposed = false
+  const keep = (p: ProposalCard | null) => { if (p && !proposals.some((x) => x.id === p.id)) proposals.push(p) }
   for (const line of raw.split(/\r?\n/)) {
     // A malformed record is ignored; the rest of the stream still counts.
     const event = parseEventLine(line)
@@ -150,11 +194,19 @@ export function parseTurnStream(raw: string): PluxReply {
     if (event.type === 'text') text += event.delta ?? ''
     if (event.type === 'tool' && event.name) tools.push(event.name)
     if (event.type === 'tool' && event.name === 'search_notes') reads = [...(reads ?? []), ...readsOf(event.result)]
+    // propose_change only stages a change; the card the student answers is the stored proposal, carried by the turn
+    // (the tool result, a `proposal` show or done.proposal) or else read back from GET …/proposals once it ends.
+    if (event.type === 'tool' && event.name === 'propose_change') {
+      const res = event.result as { error?: unknown } | null | undefined
+      if (!res || typeof res !== 'object' || !res.error) proposed = true
+      keep(proposalIn(event.result))
+    }
     if (event.type === 'show') {
       const sh = asShow(event)
-      if (sh) shows.push(sh)
+      if (sh?.kind === 'proposal') keep(proposalIn(sh.data))
+      else if (sh) shows.push(sh)
     }
-    if (event.type === 'done') done = event
+    if (event.type === 'done') (done = event), keep(proposalIn(event.proposal))
   }
   if (!done) throw new Error('Plux stream ended before done')
   const cites = Array.isArray(done?.cites) ? done.cites.filter((c): c is string => typeof c === 'string') : []
@@ -162,7 +214,7 @@ export function parseTurnStream(raw: string): PluxReply {
   for (const c of cites) text = text.split(` [${c}]`).join('').split(`[${c}]`).join('')
   text = text.trim()
   if (!text) throw new Error('Plux returned no text')
-  return { text, turnId: done?.turn_id ?? undefined, fallback: Boolean(done?.fallback), lane: done?.lane, cites, sources, tools, shows, room: asRoom(done?.context), remembered: asRemembered(done?.remembered), threadId: typeof done?.thread_id === 'string' && done.thread_id ? done.thread_id : undefined, reads }
+  return { text, turnId: done?.turn_id ?? undefined, fallback: Boolean(done?.fallback), lane: done?.lane, cites, sources, tools, shows, room: asRoom(done?.context), remembered: asRemembered(done?.remembered), threadId: typeof done?.thread_id === 'string' && done.thread_id ? done.thread_id : undefined, reads, proposals, proposed: proposed || proposals.length > 0 }
 }
 
 export interface TurnOpts {

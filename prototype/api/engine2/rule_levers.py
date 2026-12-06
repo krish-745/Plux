@@ -49,7 +49,10 @@ def plan_credits(w, plan: dict) -> float:
 
 
 def _unplaced(plan: dict) -> set[str]:
-    return set(plan.get("programme", {}).get("not_placed", {}))
+    """Required courses and slots the plan could not place. An open elective slot left empty because the student has
+    no open elective slot left is the limit doing its job, not a conflict, so it is not counted."""
+    return {k for k, why in plan.get("programme", {}).get("not_placed", {}).items()
+            if not str(why).startswith(macro.OPEN_SLOTS_USED)}
 
 
 def _try(w, cid: str, changes: dict) -> tuple[dict | None, str | None]:
@@ -67,8 +70,8 @@ def _programme_minimum(w, p) -> float:
     kg = w.buddy.kg
     need = macro.requirements(p, kg)
     total = sum(kg.courses[c].credits for c in need.cores if c in kg.courses)
-    for options in need.slots.values():
-        total += min((kg.courses[o].credits for o in options if o in kg.courses), default=0.0)
+    for slot, options in need.slots.items():  # the cheapest course, or the cheapest few for a larger group (R049)
+        total += sum(sorted(kg.courses[o].credits for o in options if o in kg.courses)[:need.sizes.get(slot, 1)])
     return round(total, 2)
 
 

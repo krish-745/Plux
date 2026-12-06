@@ -71,7 +71,7 @@ LESSON = [{"tool": "open_lesson", "args": {"card": "fcfs_sjf_srtf", "level": Non
 def test_students_map_personas(live):
     _, tc = live
     got = tc.get("/api/board/students").json()
-    assert {s["persona"]: s["id"] for s in got} == {"sde": "N01", "quant": "N07", "pm": "N02"}
+    assert {s["persona"]: s["id"] for s in got} == {"sde": "N01", "quant": "C011", "pm": "S037"}  # config.DEMO_STUDENTS
     assert all(set(s) == {"id", "persona", "label"} for s in got)
 
 
@@ -531,3 +531,30 @@ def test_a_reply_that_is_only_a_tool_call_still_says_a_line(live, monkeypatch):
     said = [e["text"] for e in events if e["type"] == "say"]
     assert said and said[0].strip()
     assert "".join(e["text"] for e in events if e["type"] == "text_delta").strip()
+
+
+def test_board_turns_join_the_students_thread(live, monkeypatch):
+    """6 Dec: the Board talks on the student's own thread (plux/chat_store), so the agent's context reads the earlier
+    turns from the database, the sidebar shares them, and a reload keeps them."""
+    from prototype.api.plux import agent as plux_agent
+    from prototype.api.plux import chat_store
+
+    mod, tc = live
+    script(mod, monkeypatch, [{"text": REPLY}])
+    recorded, seen = [], []
+    monkeypatch.setattr(chat_store, "thread_for", lambda sid, tid: {"id": "T-board", "student_id": sid})
+    monkeypatch.setattr(chat_store, "record", lambda *a, **k: recorded.append((a, k)))
+    real = plux_agent.run_turn
+
+    def spy(inp, *a, **k):
+        seen.append(dict(inp.context))
+        return real(inp, *a, **k)
+
+    monkeypatch.setattr(plux_agent, "run_turn", spy)
+    with tc.websocket_connect(f"/api/board/live?student_id={STUDENT}") as ws:
+        ws.receive_json()
+        turn(ws, "What is shortest job first?")
+    assert seen and seen[0]["thread_id"] == "T-board" and seen[0]["history"] == []
+    (sid, tid, _turn_id, text, reply), kw = recorded[0]
+    assert (sid, tid, text) == (STUDENT, "T-board", "What is shortest job first?")
+    assert reply and kw["page"]["screen"] == "board"

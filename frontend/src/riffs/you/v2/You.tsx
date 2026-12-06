@@ -56,7 +56,7 @@ import UnderTabs from './Tabs'
 import { record } from './record'
 import { CHALK, tierOf } from './data'
 import { advice, HEX, LIGHTS, useDots } from './Field'
-import { act, face, fields, full, has, you, type Field, type SectionId, type Side } from './state'
+import { act, face, fields, full, has, wordOf, you, type Field, type SectionId, type Side } from './state'
 
 /* ── the pass column: the pass, and one way to turn it. Nothing else lives under it. ─────────────────── */
 
@@ -133,7 +133,7 @@ function FrontPage() {
             return (
               <li key={k}>
                 <button type="button" aria-pressed={on} className={cx('yo-line', !on && 'off', you.touched === k && 'touched')} onClick={() => act.toggle(k)}>
-                  <span className="yo-line-k">{word}</span>
+                  <span className="yo-line-k">{wordOf(k, word)}</span>
                   <span className="yo-line-v">{line(k)}</span>
                   <span className="yo-line-s">{on ? 'Shown' : 'Hidden'}</span>
                 </button>
@@ -144,7 +144,7 @@ function FrontPage() {
       </section>
       {has('teach') && !full().teach.proven && (
         <section className="yo-ask">
-          <p>Your pass says you can teach <b>{full().teach.topic}</b>, on your word. Two minutes with Plux and it says <em>Proven</em>.</p>
+          <p>Your pass says {full().teach.label ? 'you know' : 'you can teach'} <b>{full().teach.topic}</b>, on your word. Two minutes with Plux and it says <em>Proven</em>.</p>
           <button type="button" className="pill small matte accent" onClick={() => { act.open('beliefs'); act.turn('back') }}>Prove it</button>
         </section>
       )}
@@ -157,7 +157,7 @@ function FrontPage() {
 function line(k: Field): string {
   const F = full()
   const v = F[k]
-  if (k === 'teach') return F.teach.topic
+  if (k === 'teach') return you.teachNote ? `${F.teach.topic} · ${you.teachNote}` : F.teach.topic
   if (k === 'days') return `${F.days.kept} of ${F.days.target} proof-days this week`
   if (Array.isArray(v)) return v.join(', ')
   return String(v)

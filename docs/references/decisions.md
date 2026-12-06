@@ -22,3 +22,4 @@ The decision file is the truth; read it before acting on a line here.
 | [D018: three levels for the student (course, topic, micro-topic), stored as exactly that tree](../../ops/decisions\D018-three-levels-view.md) | proposed |  |
 | [D019 (proposed): which proof rule runs while most topics have no questions](../../ops/decisions\D019-proof-rule-until-the-bank-grows.md) | proposed |  |
 | [D020: what a skill-tree row says when it is searched and embedded](../../ops/decisions\D020-search-row-text.md) | proposed |  |
+| [D024: Plux has no gender](../../ops/decisions\D024-plux-has-no-gender.md) | agreed |  |

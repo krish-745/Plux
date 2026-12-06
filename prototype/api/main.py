@@ -35,6 +35,8 @@ from prototype.api import (
     challenges,
     goal_mocks,
     notebook,
+    notebook_filing,
+    calendar_busy,
     outside_work,
     rewards,
     riff_pages,
@@ -83,8 +85,10 @@ from prototype.api.engine import world
 from prototype.api.ground import router as ground_router
 from prototype.api.plux.router import router as plux_router
 from prototype.api.plux.agent import TurnIn, TurnOut, run_turn
+from prototype.api.plux import changes as plux_changes
 from prototype.api.engine2 import events_v2, levels_router, levers_router, loop_router
 from prototype.api.engine2.router import router as engine2_router
+from prototype.api.config import get_door_settings
 from prototype.api.llm import budget as llm_budget
 from prototype.api.llm import get_llm, note_off, preflight
 from prototype.api.modeldoor import effort_override
@@ -287,6 +291,8 @@ def _sid(sid: str) -> str:
 
 
 app.include_router(notebook.router, dependencies=[Depends(_sid)])  # T167 Notebook
+app.include_router(notebook_filing.router, dependencies=[Depends(_sid)])  # misses and lesson lines, filed once
+app.include_router(calendar_busy.router)  # a student's own busy days ("move my plan around Saturday")
 app.include_router(riff_pages.router, dependencies=[Depends(_sid)])  # Plan v1 and Today v2 riff read models
 
 
@@ -314,6 +320,14 @@ def _plux_reply(body: TurnReq, sid: str) -> dict:
            "end": bool(page.get("end")) or body.text.strip().lower() == "/end"}
     if "goal" in page:
         ctx["goal"] = page["goal"]
+    # 6 Dec: the cutover route talks on the student's thread too, as /api/plux/turn does (plux/chat_store)
+    from prototype.api.plux import chat_store
+
+    thread = None if body.off_record else chat_store.thread_for(sid, body.thread_id)
+    if thread:
+        ctx["thread_id"] = thread["id"]
+        if lane == "side":
+            ctx["history"] = chat_store.recent_lines(thread)
     try:
         with call_meta(off_record=body.off_record):
             out = run_turn(TurnIn(student_id=sid, text=body.text, context=ctx, lane=lane, session_id=body.session_id))
@@ -321,11 +335,18 @@ def _plux_reply(body: TurnReq, sid: str) -> dict:
         log.exception("plux cutover turn failed")
         out = TurnOut(turn_id=uuid.uuid4().hex[:12], lane=lane, offered=[], fallback_used=True,
                       sentences=["I'll have that in a moment. Ask me again."])
+    if thread and out.lane == "main" and out.mode != "roleplay" and not (out.guard or out.fallback_used or out.roleplay):
+        chat_store.record(sid, thread["id"], out.turn_id, body.text, " ".join(out.sentences), cites=out.cites,
+                          sources=out.sources, page=page, ms=out.ms)
     thread_id = body.thread_id or body.session_id or uuid.uuid4().hex[:24]
     intent = "side_question" if out.lane == "side" else ("roleplay" if out.mode == "roleplay" else "open_question")
     r = {"thread_id": thread_id, "turn_id": body.client_turn_id or out.turn_id, "kind": "words",
          "intent": intent, "text": " ".join(out.sentences), "actions": _plux_show_actions(out.shows),
-         "cites": out.cites, "sources": out.sources, "resume": out.resume_beat, "done": True, "source": "agent",
+         "cites": out.cites, "sources": out.sources, "resume": out.resume_beat, "done": True,
+         # the client can tell a canned or offline reply from a real one: "fallback" for the stand-in sentence,
+         # "fake" when LLM_FAKE is on, else "agent" (as digest.py reports source "template")
+         "source": "fallback" if out.fallback_used else ("fake" if get_door_settings().llm_fake else "agent"),
+         "fake": bool(get_door_settings().llm_fake),
          "detail": {"calls": out.calls, "shows": out.shows}, "fallback": out.fallback_used,
          "roleplay": out.roleplay, "latency_ms": out.ms, "auto_ok": True, "context": out.context,
          "memory_saved": None, "proposal": None, "effort": None, "thinking": None, "route": None,
@@ -333,21 +354,7 @@ def _plux_reply(body: TurnReq, sid: str) -> dict:
     return _plux_change(r, out, sid, body.text)
 
 
-# The agent's staged plan changes, as the plan engine's change kinds. The other agent kinds (add_review, pin_first,
-# defer, set_minutes, set_steps_done, notebook_*) have no engine change yet: they stay in detail, with no card.
-def _plux_changes(writes: list[dict]) -> tuple[list[tuple[str, dict, str]], list[str]]:
-    mapped, unmapped = [], []
-    for wr in writes:
-        if wr.get("kind") == "change":
-            args = wr.get("args") or {}
-            if wr.get("change") == "change_goal" and args.get("goal"):
-                mapped.append(("change_goal", {"goal_id": str(args["goal"])}, wr.get("why") or "a goal change"))
-            else:
-                unmapped.append(str(wr.get("change")))
-        elif wr.get("kind") == "profile" and (wr.get("fields") or {}).get("hours_per_week") is not None:
-            h = float(wr["fields"]["hours_per_week"])
-            mapped.append(("set_hours", {"hours_per_week": h}, f"plan for {h:g} hours a week"))
-    return mapped, unmapped
+_plux_changes = plux_changes.staged  # the agent's staged plan changes as engine kinds (plux/changes.py)
 
 
 def _plux_change(r: dict, out, sid: str, text: str) -> dict:
@@ -356,21 +363,15 @@ def _plux_change(r: dict, out, sid: str, text: str) -> dict:
     `actions` (Accept, Reject, Tell me more; or Undo once applied) and `proposal` are the Professor's, and the tap
     reaches /api/students/{sid}/proposals/{id}/approve. A change the engine refuses says why, with no chips. One card
     per turn, as in the Professor."""
-    from types import SimpleNamespace
-
     mapped, unmapped = _plux_changes(out.writes)
     if unmapped:
         r["detail"]["unmapped_changes"] = unmapped
     if not mapped or out.fallback_used:
         return r
-    kind, payload, reason = mapped[0]
-    t = SimpleNamespace(sid=sid, thread={"id": r["thread_id"]}, text=text, untrusted=False, modality="text",
-                        intent="plan_request")
-    try:
-        c = professor.change_reply(world(), t, kind, payload, reason)
-    except Exception:  # noqa: BLE001 - the reply still stands without its card
-        log.exception("plux cutover change failed")
+    made = plux_changes.cards(sid, r["thread_id"], text, out.writes, limit=1)
+    if not made:
         return r
+    c = made[0]
     r.update(kind=c["kind"], text=c["text"], intent=c["intent"], actions=c["actions"],
              proposal=c.get("proposal"), source="agent")
     r["detail"]["change"] = c.get("detail")
@@ -424,9 +425,19 @@ def health() -> dict:
     return {"status": "ok"}
 
 
+@app.get("/api/demo/students")
+def demo_students() -> dict:
+    """The demo's walk-through students (config.DEMO_STUDENTS, FUNDA_DEMO_STUDENTS overrides), read-only."""
+    return {"students": views.demo_students(world())}
+
+
 @app.get("/api/students")
-def students() -> list[dict]:
+def students(readiness: bool = False) -> list[dict]:
+    """The student list (admin, onboarding picker, the pass front): profile fields only, so it answers at once.
+    Goal readiness replays every student's evidence; it comes with ?readiness=1, or per student on /model."""
     w = world()
+    if not readiness:
+        return [views.student_card(w, s) for s in w.student_ids]
     return [{**views.student_card(w, s), "readiness": views.readiness(w, s)} for s in w.student_ids]
 
 
@@ -582,6 +593,8 @@ def submit(sid: str, topic: str, body: BlockAnswers) -> dict:
         if correct is not None:
             graded.append({"item": it, "correct": correct, "attempts": 1 + a.hints,
                            "minutes": round(a.seconds / 60.0, 2)})
+        if correct is False:  # a miss goes into the notebook under this block's skill
+            notebook_filing.file_miss(w, sid, a.item_id, topic, a.response, f"A block on {explain.topic_name(topic)}")
     out = w.submit_block(sid, topic, graded)
     planlog.record(w, sid, out, origin="evidence", kind="evidence", control="log_only")  # Part 4 §4.7.3
     try:
@@ -615,9 +628,44 @@ def pass_front(sid: str) -> dict:
         cur.execute("SELECT reveal FROM p1_onboarding WHERE student_id = %s", (sid,))
         r = cur.fetchone()
     p = ((r or {}).get("reveal") or {}).get("pass")
+    if p is None and r is None and world().is_seed(sid):  # a seed student never onboarded: lines from the profile
+        from prototype.api import onboarding_v4
+
+        p = onboarding_v4.pass_from_profile(world(), sid)
     if p is None:
-        raise HTTPException(404, "no pass was written for this student")
-    return p
+        # A known student who never onboarded (the seeded ones) has an empty pass, not a 404: in the demo build a 404
+        # here put a load error on the You page. An unknown student still 404s in _sid above. The model's cards
+        # (interests, teach) still come with it.
+        p = {"intro": "", "tags": [], "teach": None}
+    return {**p, "could_teach": p.get("teach"), **_pass_cards(world(), sid)}
+
+
+PASS_INTERESTS = 6
+_PROVEN = ("proven", "review_due")
+
+
+def _pass_cards(w, sid: str) -> dict:
+    """The pass's cards, from the student's model. `interests`: the cards of topics they claimed at onboarding (never
+    how they like to learn), strongest claim first. `teach`: their strongest proven card, else null. `could_teach`
+    keeps the subject they said at onboarding they could teach."""
+    from prototype.api import card_ids
+
+    names = {c["id"]: c["name"] for c in card_ids.cards()}
+    try:
+        topics = views.model(w, sid)["topics"]
+    except KeyError:  # no plan yet, so no model to read
+        return {"interests": [], "teach": None}
+    rows = [x for x in topics if x.get("card") in names]
+    claimed = [x for x in rows if x.get("claimed_level") is not None or x.get("evidence_source") == "you said"]
+    claimed.sort(key=lambda x: (-(x.get("claimed_level") or 0), names[x["card"]]))
+    interests = [{"card": c, "name": names[c]} for c in dict.fromkeys(x["card"] for x in claimed)][:PASS_INTERESTS]
+    proven = sorted((x for x in rows if x.get("state") in _PROVEN),
+                    key=lambda x: (-((x.get("bar") or {}).get("value") or 0), x["state"] != "proven",
+                                   not x.get("for_goal"), names[x["card"]]))
+    best = proven[0] if proven else None
+    teach = {"card": best["card"], "name": names[best["card"]], "topic": names[best["card"]], "proven": True,
+             "evidence": (best.get("progress") or {}).get("evidence")} if best else None
+    return {"interests": interests, "teach": teach}
 
 
 CHECK_SIZE = 3  # a 60-second check: a few short questions
@@ -802,8 +850,19 @@ def profile_update(sid: str, body: onboarding.ProfileUpdate) -> dict:
     if only_hours:  # Part 4 §4.7: an hours change is a student change that can be undone
         return _ui_change(sid, "set_hours", {"hours_per_week": body.hours_per_week})
     before = planlog.inputs_of(w, _sid(sid))
+    was = w.profile(sid).model_copy(deep=True)
     out = onboarding.profile_update(w, sid, body)
-    planlog.record(w, sid, out, origin="student_ui", kind="profile", control="log_only", before=before)
+    if "error" in out:  # kept a 200: the frontend reads `error` in the body as a refusal (riffs plan/you saveCgpa)
+        return {**reasons.scrub(out), "change": None}
+    now = w.profile(sid)
+    # what changed, before and after (the log row was {} for a CGPA change); grades are listed by course only
+    payload = {k: {"before": getattr(was, k), "after": getattr(now, k)}
+               for k in ("cgpa", "cgpa_known", "weekly_hours_available", "next_sem_credit_headroom")
+               if getattr(was, k) != getattr(now, k)}
+    if body.grades:
+        payload["grades_for"] = sorted(body.grades)
+    planlog.record(w, sid, out, origin="student_ui", kind="profile", control="log_only", before=before,
+                   payload=payload)
     return {**reasons.scrub(out), "change": views.change_card(w, sid, out["version"]) if out.get("changed") else None}
 
 
@@ -811,7 +870,46 @@ class _Blocked(Exception):
     """A goal change a rule refused; carries the blocked answer to the goal route."""
 
 
-def _ui_change(sid: str, kind: str, payload: dict) -> dict:
+CREDITS_NOT_WIRED = ("Saving a credits limit is not wired: seed/rules has no published minimum for remaining credits "
+                     "or elective slots (T033 rows not published). Preview it with /api/engine2/{sid}/levers/credits.")
+
+
+@app.post("/api/students/{sid}/levers/{kind}", response_model=dict)
+def student_lever(sid: str, kind: str, body: levers_router.LeverBody) -> dict | JSONResponse:
+    """T130: the Adobe levers saved for the student (change log, undo). Restored after the 4 Dec merge a31d2a77 dropped
+    it; /api/engine2/{sid}/levers/{kind} stays the throwaway-copy preview."""
+    w = world()
+    sid = _sid(sid)
+    with w.lock:
+        if kind == "study_time":
+            _, _, hours = levers_router.study_hours(w, sid, body)
+            return _ui_change(sid, "set_hours", {"hours_per_week": hours}, readback=True)
+        if kind == "goal":
+            try:
+                out = _ui_change(sid, "change_goal", {"goal_id": levers_router.goal_id(w, body)}, readback=True)
+            except _Blocked as refused:  # no valid plan meets that goal: the blocked answer, the plan stays
+                return levers_router.refusal_response({"error": "blocked", "detail": refused.args[0]["detail"]})
+            if isinstance(out, dict) and out.get("changed"):  # goals memories learned before ask "Still true?"
+                from prototype.api import memory_store
+
+                memory_store.goal_changed(sid)
+            return out
+        if kind == "offering":
+            course, term = levers_router.placement(w, body)
+            return _ui_change(sid, "set_placement", {"course": course, "semester": term}, readback=True)
+        if kind == "skill_score":
+            skill, score, count = levers_router.assessment(w, body)
+            if levers_router.outside_skill(w, skill):  # founder/design skills: done or not, never proof (fix 17)
+                return levers_router.outside_score(w, sid, skill, score, save=True)
+            return _ui_change(sid, "record_assessment", {"skill": skill, "score": score, "count": count}, readback=True)
+        if kind == "credits":
+            return levers_router.refusal_response(levers_router.blocked_answer("missing_source", CREDITS_NOT_WIRED, None))
+        if kind == "exam_date":
+            return _ui_change(sid, "set_exam_date", {"exam_date": levers_router.exam_date(body)}, readback=True)
+        raise HTTPException(404, f"unknown lever {kind}")
+
+
+def _ui_change(sid: str, kind: str, payload: dict, *, readback: bool = False) -> dict | JSONResponse:
     """A direct tap on a plan screen (Part 4 §4.7.1 case 3): the tap is the decision, so it applies at once, with Undo
     where an inverse exists. Every change gets a change-log row."""
     from prototype.api import control
@@ -825,13 +923,19 @@ def _ui_change(sid: str, kind: str, payload: dict) -> dict:
     if not out.get("valid"):
         if kind == "change_goal" and out.get("error") == "blocked":  # the goal route's structured refusal (409)
             raise _Blocked(out)
+        if readback and "error" in out:  # a saved lever's refusal: the shared blocked answer (T130)
+            return levers_router.refusal_response({"error": out["error"], "detail": out["detail"]})
+        if readback:  # the candidate failed verification (PlanInvalid): nothing was saved
+            return levers_router.refusal_response(levers_router.blocked_answer(
+                "plan_invalid", str(out.get("blocked_by") or "The proposed plan failed verification.")[:300], None))
         raise HTTPException(422, out.get("blocked_by") or "that change isn't allowed")
+    saved = {"plan": w.verified_readback(sid, out["version"])} if readback else {}  # the persisted plan, re-verified
     origin = "student_ui"
     if out.get("triggers") == ["INIT"]:
         kind, origin = "init", "system"
     ctl, _ = control.decide(kind, origin)
     planlog.record(w, sid, out, origin=origin, kind=kind, control=ctl, before=before, payload=payload)
-    return {**reasons.scrub(out), "control": ctl, "undo": {"version": out["version"]} if out.get("changed")
+    return {**reasons.scrub(out), **saved, "control": ctl, "undo": {"version": out["version"]} if out.get("changed")
             and ctl == "apply_undo" else None,
             "change": views.change_card(w, sid, out["version"]) if out.get("changed") else None}
 

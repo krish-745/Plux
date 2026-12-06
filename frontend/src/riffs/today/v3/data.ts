@@ -21,7 +21,7 @@ export const SCENARIOS: { id: Scenario; word: string }[] = [
 export interface Q { ask: string; options: string[]; right: string; says: string }
 
 /** The step, chosen by rule for the minutes you have (HOME-01, HOME-08). */
-export interface Step { id: string; title: string; why: string; rule: string; min: number; /** the live topic id, for the Board and the pack */ topic?: string }
+export interface Step { id: string; title: string; why: string; rule: string; min: number; /** the live topic id, for the Board and the pack */ topic?: string; /** live: the line under the title (live.ts stepLine) */ line?: string }
 export function stepFor(min: number): Step {
   if (min <= 5) return { id: 's5', title: 'Keep your Recursion card', why: 'It fades in 2 days, and Search trees stands on it.', rule: 'Keeps a card from fading', min: 5 }
   if (min <= 15) return { id: 's10', title: 'Finish Search trees', why: 'You’re halfway. One walk-through left, then a 2-minute check.', rule: 'Finishes what you started', min: 10 }
@@ -64,7 +64,8 @@ export const EXAM_DECK: Card[] = [
 /** This week's other days, round the wheel with today: Monday to Thursday behind you, the weekend ahead. Sunday meets
  * Monday at the wheel's seam, so the loop reads as the week going round. Sample cards on the same course. */
 export type WeekDay = 'Mon' | 'Tue' | 'Wed' | 'Thu' | 'Fri' | 'Sat' | 'Sun'
-export interface WeekCard { id: string; day: WeekDay; kind: Kind; title: string; art: string }
+/** `days`: every day this card stands for (a topic planned twice, days off in a row), for the hover. */
+export interface WeekCard { id: string; day: WeekDay; days?: WeekDay[]; kind: Kind; title: string; art: string; topic?: string }
 export const WEEK_CARDS: WeekCard[] = [
   { id: 'wk-mon-1', day: 'Mon', kind: 'recap', title: 'CS 201: Arrays', art: 'stack' },
   { id: 'wk-mon-2', day: 'Mon', kind: 'recall', title: 'Recursion', art: 'loop' },

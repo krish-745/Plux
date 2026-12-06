@@ -116,6 +116,25 @@ def test_practice_desk_grades_by_key_and_never_moves_a_level(client):
     assert client.get(f"{URL}/practice/nope").status_code == 404
 
 
+def test_the_plan_desk_draws_from_the_students_own_plan(client, monkeypatch):
+    """6 Dec: the plan desk follows the plan (today's step, then this week's topics), not a fixed topic list."""
+    _clear()
+    plan = arena._plan_skills(SID)
+    home = client.get(URL).raise_for_status().json()
+    assert home["plan"]["n"] == len(plan) and len(home["plan"]["topics"]) == min(3, len(plan))
+    desk = client.get(f"{URL}/practice/plan").raise_for_status().json()
+    assert desk["title"] == "Practice: your plan"
+    from prototype.api.explain import topic_name
+    assert desk["questions"] and {q["skill"] for q in desk["questions"]} <= {topic_name(t) for t in plan}
+    q = desk["questions"][0]
+    assert client.post(f"{URL}/practice/plan/check", json={"item_id": q["item_id"], "shown": True}).status_code == 200
+    fin = client.post(f"{URL}/practice/plan/finish", json={"tries": [{"item_id": q["item_id"], "shown": True}]}).raise_for_status().json()
+    assert fin["tried"] == 1 and client.get(URL).json()["played"][-1]["room"] == "plan"
+    # a student with no plan gets an empty plan line, never a 500
+    monkeypatch.setattr(arena, "_plan_skills", lambda sid, limit=12: [])
+    assert client.get(URL).raise_for_status().json()["plan"] == {"topics": [], "n": 0}
+
+
 def test_past_paper_is_marked_by_code_and_recorded_as_practice(client):
     _clear()
     paper = client.get(f"{URL}/paper/osmid").raise_for_status().json()
@@ -170,3 +189,52 @@ def test_the_mock_run_follows_what_was_graded(client):
     assert (first["state"], over["state"], blank["state"]) == ("counted", "practice", "counted") and over["headline"].endswith("so practice.")
     levels = home["levels"]  # newest run first: the blank, fast submit scored Speed 0, not 4
     assert levels["Speed"]["level"] == 0 and levels["Problem solving"]["level"] == 0
+
+
+def test_rooms_follow_the_track_and_the_frontend_catalogue():
+    import re
+
+    from prototype.api.config import ROOT
+
+    names = {t: [r["name"] for r in arena.rooms(t)] for t in ("backend", "quant", "founder")}
+    assert "Online assessment mock" in names["backend"] and "Technical round" in names["backend"]
+    assert {"Mental maths sprint", "Quant online test"} <= set(names["quant"])
+    assert {"Seed pitch", "Project viva"} <= set(names["founder"])
+    assert arena.rooms(None) == [] and arena.rooms(arena.GOALS["GOAL_QUANT"])[0]["minutes"] > 0
+    # the same titles and minutes as the frontend's room catalogue, so the two can't drift apart silently
+    data = (ROOT / "frontend" / "src" / "riffs" / "arena" / "v2" / "data.ts").read_text(encoding="utf-8")
+    for rid, (title, minutes, _) in arena.ROOMS.items():
+        assert re.search(rf"{rid}: {{ id: '{rid}', title: '{re.escape(title)}',.*?mins: {minutes},", data), rid
+
+
+def test_each_room_names_its_cards_as_the_frontend_does():
+    import re
+
+    from prototype.api import card_ids
+    from prototype.api.config import ROOT
+
+    data = (ROOT / "frontend" / "src" / "riffs" / "arena" / "v2" / "data.ts").read_text(encoding="utf-8")
+    block = re.search(r"ROOM_SKILLS[^=]*= \{(.*?)\n\}", data, re.S).group(1)
+    front = {k: re.findall(r"'([a-z0-9_]+)'", v) for k, v in re.findall(r"(\w+): \[([^\]]*)\]", block)}
+    known = {c["id"] for c in card_ids.cards()}
+    for rid in arena.ROOMS:
+        assert set(arena.ROOM_SKILLS[rid]) <= known, rid  # every id is a real card
+        if rid in front:
+            assert list(arena.ROOM_SKILLS[rid]) == front[rid], rid
+
+
+def test_why_names_the_first_card_not_yet_proven():
+    states = {"arrays": "proven", "graphs": "practising"}
+    assert arena._why(["arrays", "graphs", "timed_sets"], states) == "Graphs · practising"
+    assert arena._why(["timed_sets"], {}) == "Timed sets · not started"
+    assert arena._why(["arrays"], states) == "Arrays · proven"
+    assert arena._why(["no_such_card"], {}) is None
+
+
+def test_the_home_rooms_carry_skills_why_and_upcoming(client):
+    sid = client.get("/api/students").json()[0]["id"]
+    home = client.get(f"/api/students/{sid}/arena").json()
+    for room in home["rooms"]:
+        assert room["skills"] and room["why"] and " · " in room["why"]
+        up = room["upcoming"]
+        assert up is None or (up["date"] and up["days"] >= 0 and up["course_id"])

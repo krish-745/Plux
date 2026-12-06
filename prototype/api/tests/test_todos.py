@@ -76,6 +76,8 @@ def civil(client, monkeypatch, tmp_path):
     (tmp_path / "rows.jsonl").write_text(json.dumps(legacy) + "\n", encoding="utf-8")
     monkeypatch.setattr(todo_seed, "DATED_DIRECTORY", tmp_path)
     monkeypatch.setattr(todos, "date", PreviewDate)
+    # to-dos run on the student's calendar date; pin it, leaving the calendar itself on its own date
+    monkeypatch.setattr(todos, "_student_date", lambda w, sid: PreviewDate(2026, 12, 3))
     monkeypatch.setenv("P1_TODOS", "demo")
     _ok(client.post("/api/admin/reset"))
     _set_goal(client, SID, "GOAL_CIVIL_SERVICES")
@@ -180,6 +182,7 @@ def test_demo_seed_does_not_enter_release_and_role_copy_omits_identifiers(design
             return cls(2026, 12, 3)
 
     monkeypatch.setattr(todos, "date", DemoDate)
+    monkeypatch.setattr(todos, "_student_date", lambda w, sid: DemoDate(2026, 12, 3))
     monkeypatch.setenv("P1_TODOS", "demo")
     monkeypatch.setenv("LLM_FAKE", "1")
     with db.cursor() as cur:
@@ -300,3 +303,21 @@ def test_return_check_after_absence_and_done_alone_never_write_evidence(design):
     assert SKILL in progress.outside_status(SID)[1]
     assert _refresh(design)["return_check"] is None
     assert learner.store.events(SID) == proof_before
+
+
+
+def test_due_dates_use_the_students_calendar_date(monkeypatch):
+    """To-dos are due on the student's calendar date (demo clock + anchor + clock days), never the machine's date."""
+    from types import SimpleNamespace
+
+    from prototype.api import calendar_student
+
+    seen = {}
+
+    def date_of_day(w, sid, day):
+        seen["day"] = day
+        return "2026-10-23"
+
+    monkeypatch.setattr(calendar_student, "date_of_day", date_of_day)
+    assert todos._student_date(SimpleNamespace(clock=lambda sid: 2.0), "X") == date(2026, 10, 23)
+    assert seen["day"] == 2.0

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from experiments.prototype_1_3 import macro, ordinance, settings as engine_settings
+from experiments.prototype_1_3 import macro, ordinance, realdata as R, settings as engine_settings
 from experiments.prototype_1_3.academic_rules import Registration
 from experiments.prototype_1_3.coverage import coverage as plan_coverage
 from experiments.prototype_1_3.kt_engine import GATE_N, confident_low, proof_line
@@ -10,7 +10,7 @@ from experiments.prototype_1_3.outcomes import blocked_answer
 from experiments.prototype_1_3.schemas import StudentProfile
 from experiments.prototype_1_3.stats import sigmoid
 
-from prototype.api import db, feedback, kg_read, outside, reasons, retrieve, sources, strength
+from prototype.api import card_ids, db, feedback, kg_read, outside, reasons, retrieve, sources, strength
 from prototype.api import progress as pts
 from prototype.api.engine import World
 from prototype.api.explain import cached, goal_name, humanize, template_for, topic_name
@@ -27,6 +27,37 @@ def proof_state(s, has_evidence: bool, claimed: bool, now: float) -> str:
     if claimed:
         return "you_said_so"
     return "not_started"
+
+
+def diagnostic_label(as_of: str | None) -> str:
+    """The source label for evidence from an earlier diagnostic: never shown as earned live."""
+    from datetime import date
+
+    try:
+        d = date.fromisoformat(as_of) if as_of else None
+    except ValueError:
+        d = None
+    return f"from your diagnostic, {d.day} {d.strftime('%b %Y')}" if d else "from your diagnostic"
+
+
+def claim_word(level: float | None) -> str | None:
+    """A claimed level in [0, 1] back to the profile's word (realdata.CLAIM_LEVEL)."""
+    from experiments.prototype_1_3.realdata import CLAIM_LEVEL
+
+    if level is None:
+        return None
+    return min(CLAIM_LEVEL, key=lambda w: abs(CLAIM_LEVEL[w] - level))
+
+
+def claim_gap_label(word: str | None, as_of: str | None, pct: int) -> str:
+    """Interest vs evidence, said plainly: what the student claimed and what the diagnostic showed."""
+    from datetime import date
+
+    try:
+        on = f" on {date.fromisoformat(as_of).day} {date.fromisoformat(as_of).strftime('%b')}" if as_of else ""
+    except ValueError:
+        on = ""
+    return f"You said {word or 'you know it'}; your diagnostic{on} showed {pct}%"
 
 
 def progress(s) -> dict:
@@ -83,23 +114,54 @@ def readiness(w: World, sid: str) -> dict:
     p = w.profile(sid)
     g = _profile_goal(w, p)
     states = w.states(sid)
-    total = sum(g.weights.get(t, 1.0) for t in g.targets) or 0.0
-    proven = sum(g.weights.get(t, 1.0) for t in g.targets if t in states and states[t].proficiency_demonstrated)
-    practising = sum(1 for t in g.targets if t in states and states[t].assessments_taken > 0)
     ext = set(w.kg.ext_goal_targets.get(p.goal_id, {}))
     claimed, checked = pts.outside_status(sid) if ext else (set(), set())
+    # the same count as riff_pages.goals_overview: outside skills not already a course target weigh 1 each and count
+    # as proven once their return check passed (a claim alone never does)
+    ext_only = ext - set(g.targets)
+    outside_proven = len(ext_only & checked)
+    total = (sum(g.weights.get(t, 1.0) for t in g.targets) or 0.0) + len(ext_only)
+    proven = sum(g.weights.get(t, 1.0) for t in g.targets if t in states and states[t].proficiency_demonstrated)
+    practising = sum(1 for t in g.targets if t in states and states[t].assessments_taken > 0)
+    course_proven = sum(1 for t in g.targets if t in states and states[t].proficiency_demonstrated)
     return {
         "goal_id": p.goal_id,
         "goal": g.name,
-        "topics": len(g.targets),
-        "proven_share": round(proven / total, 3) if total else 0.0,
-        "proven": sum(1 for t in g.targets if t in states and states[t].proficiency_demonstrated),
+        "topics": len(g.targets) + len(ext_only),
+        "proven_share": round((proven + outside_proven) / total, 3) if total else 0.0,
+        "proven": course_proven + outside_proven,
+        "course_topics": len(g.targets),
+        "course_proven": course_proven,
+        "outside_proven": outside_proven,
         "practising": practising,
-        "has_topic_map": bool(g.targets),
+        "has_topic_map": bool(g.targets or ext_only),
         "outside_total": len(ext),
         "outside_done": len(ext & (claimed | checked)),
         "outside_checked": len(ext & checked),
     }
+
+
+# goal -> the frontend's persona key (journey.personaId; the Board's studentFor matches on it)
+DEMO_PERSONA = {"GOAL_SDE": "sde", "GOAL_AI": "sde", "GOAL_QUANT": "quant", "GOAL_FOUNDER": "pm",
+                "GOAL_DESIGNER": "designer"}
+
+
+def demo_students(w: World) -> list[dict]:
+    """config.DEMO_STUDENTS that exist in this world, in order, with what a picker needs. Ids only, no names."""
+    from prototype.api.config import DEMO_STUDENTS
+
+    out = []
+    for sid in DEMO_STUDENTS:
+        if sid not in w.student_ids:
+            continue
+        p = w.profile(sid)
+        goal = w.kg.goals.get(p.goal_id)
+        goal_name = goal.name if goal else R.GOAL_NAMES.get(p.goal_id, p.goal_id or "no goal yet")
+        programme = (p.programme or "").replace("B.Tech ", "").replace("BS ", "")
+        out.append({"id": sid, "persona": DEMO_PERSONA.get(p.goal_id, (p.goal_id or "").removeprefix("GOAL_").lower()),
+                    "label": f"{programme}, semester {p.current_semester}, aiming at {goal_name.lower()}",
+                    "goal_id": p.goal_id, "programme": p.programme, "semester": p.current_semester})
+    return out
 
 
 def onboarding_name(sid: str) -> str | None:
@@ -152,6 +214,8 @@ def _block_view(w: World, b: dict, graphs: list[str]) -> dict:
     return {
         "topic": b["micro"],
         "topic_name": topic_name(b["micro"]),
+        "card_id": card_ids.card_for(b["micro"], topic_name(b["micro"]),
+                                     card_ids.membership(getattr(w, "c2l", {}) or {})),  # kg/cards.json card, for art
         "reason": b["reason"],
         "support": "free" if b["reason"] == "BRIDGE_VERIFY" else "guided",
         "reason_words": reasons.block_words(b["reason"]),
@@ -175,7 +239,9 @@ def _reviews_due(w: World, sid: str, wk: dict) -> list:
     return list(dict.fromkeys([*(wk.get("reviews_due") or []), *core_loop_runtime.due_topics(w, sid)]))
 
 
-def week(w: World, sid: str) -> dict:
+def week(w: World, sid: str, rolling: bool = False) -> dict:
+    """The week's blocks on the calendar. `rolling` (the Plan's day view, 6 Dec) lays them on today and the six days
+    after it instead of Monday to Sunday, so late in the week the plan still has days to spread over."""
     from prototype.api.assessment_formats import assessment_formats
 
     from prototype.api import calendar_student
@@ -183,7 +249,7 @@ def week(w: World, sid: str) -> dict:
     wk = plan.get("week", {})
     profile = w.profile(sid)
     graphs = retrieve.graphs_for(profile)  # R1 hook (A3)
-    calendar_week = calendar_student.week(w, sid)
+    calendar_week = calendar_student.week(w, sid, aligned=not rolling)
     calendar_week["day_targets"] = calendar_student.day_budgets(
         calendar_week, int(wk.get("budget_minutes") or wk.get("budget") or 0))
     selected, calendar_deferred = w.calendar_blocks(sid, wk, calendar_week)
@@ -303,7 +369,9 @@ def history(w: World, sid: str) -> list[dict]:
             "trigger": reasons.slug(h["trigger"]),  # never the engine's code (S1)
             "initial": h["trigger"] == "INIT",
             "trigger_words": reasons.clause(h["trigger"]),
-            "why": reasons.sentence(h["trigger"]),  # S1: one plain sentence per trigger
+            # S1: one plain sentence per trigger; answers with no single trigger name the topics that moved (fix 18)
+            "why": (h["trigger"] in (None, "NO_TRIGGER") and reasons.moved_sentence(d.get("kt_changes"), topic_name))
+                   or reasons.sentence(h["trigger"]),
             "reason": reasons.scrub(humanize(d.get("trigger_reason", ""))),
             "added": d.get("added_courses", []),
             "removed": d.get("removed_courses", []),
@@ -360,12 +428,20 @@ def model(w: World, sid: str) -> dict:
     now = w.clock(sid)
     raw = w.store.states(sid)  # before the clock's decay, for the strength bar
     this_week = {b["micro"] for b in w.latest(sid)[1].get("week", {}).get("blocks", [])}
+    member = card_ids.membership(getattr(w, "c2l", {}) or {})
     rows = []
     for t, s in states.items():
         has = s.assessments_taken > 0
         claimed = t in p.self_declared_skills
-        if not (has or claimed or t in this_week):
+        prior = p.prior_diagnostic.get(t)  # an earlier diagnostic from the seed profile (proves only when strong, >= bar)
+        if not (has or claimed or t in this_week or prior is not None):
             continue
+        diag = prior is not None and not has  # a diagnostic outranks a claim; a live check outranks both
+        word = claim_word(p.self_declared_skills.get(t)) if claimed else None
+        pct = round(prior * 100) if prior is not None else None
+        gap = diag and claimed and not s.proficiency_demonstrated  # claimed, and a diagnostic below the bar
+        source = ("your checks" if has else claim_gap_label(word, p.diagnostic_as_of.get(t), pct) if gap else
+                  diagnostic_label(p.diagnostic_as_of.get(t)) if diag else "you said" if claimed else None)
         rows.append({
             "topic": t,
             "name": topic_name(t),
@@ -375,17 +451,100 @@ def model(w: World, sid: str) -> dict:
             "progress": progress(s),
             "bar": strength.bar(raw[t], s),  # S3: fades with the clock
             "claimed_level": p.self_declared_skills.get(t),
-            "evidence_source": "your checks" if has else ("you said" if claimed else None),
-            "strength": "strong" if s.proficiency_demonstrated else ("medium" if has else ("weak" if claimed else None)),
+            "evidence_source": source,
+            "strength": "strong" if s.proficiency_demonstrated else ("medium" if has else ("weak" if claimed or diag else None)),
+            "prior_diagnostic": round(prior * 100) if prior is not None else None,
+            "diagnostic_date": p.diagnostic_as_of.get(t) if prior is not None else None,
+            "claim_level": word,  # the profile's word for the claim (beginner, intermediate, advanced), or None
+            "diagnostic_pct": pct,
+            "card": card_ids.card_for(t, topic_name(t), member),  # the kg/cards.json card, for its art
         })
+    rows += outside_cards(w, sid, p, now)
     order = {"proven": 0, "practising": 1, "you_said_so": 2, "not_started": 3}
     rows.sort(key=lambda r: (order.get(r["state"], 9), not r["for_goal"], r["name"]))
     return {"topics": rows, "readiness": readiness(w, sid), "strength_note": strength.COPY["faded_note"],
             "goal_topics_untouched": sum(1 for t in g.targets if t in states and states[t].assessments_taken == 0
                                          and t not in p.self_declared_skills),
             "completed_courses": [{"code": c, "grade": round(gp, 2) if gp is not None else None,
-                                   **({"simulated": True} if c in p.simulated_completed_courses else {})}
+                                   **({"simulated": True} if c in p.simulated_completed_courses else {}),
+                                   **({"not_on_record": True} if c in p.courses_not_on_record else {})}
                                   for c, gp in sorted(p.completed_courses.items())]}
+
+
+_OUTSIDE_PARENT: dict[str, tuple[str, str]] = {}
+
+
+def _outside_parent(skill: str) -> tuple[str, str] | None:
+    """An outside skill's card: its parent topic in the outside graph (id, name), read once from the KG tables."""
+    if not _OUTSIDE_PARENT:
+        with db.cursor() as cur:
+            cur.execute("SELECT e.src, e.dst, t.name FROM kg_edges e JOIN kg_topics t ON t.id = e.dst "
+                        "WHERE e.type = 'part_of' AND t.kind = 'topic' AND e.graph = e.dst_graph "
+                        "AND e.src IN (SELECT id FROM kg_skills WHERE source IS DISTINCT FROM 'syllabus')")
+            for r in cur.fetchall():
+                _OUTSIDE_PARENT.setdefault(r["src"], (r["dst"], r["name"]))
+    return _OUTSIDE_PARENT.get(skill)
+
+
+def outside_cards(w: World, sid: str, p, now: float) -> list[dict]:
+    """The goal's outside-the-syllabus skills as cards, one per parent topic (e.g. Customer interviews), shown like
+    course topics: proven when every skill under it passed its return check, practising when some did, you_said_so
+    when only claimed, not_started when this week asks for one. Only cards the student has touched or has this week."""
+    ext = w.kg.ext_goal_targets.get(p.goal_id, {})
+    if not ext:
+        return []
+    claimed, checked = pts.outside_status(sid)
+    diags = pts.outside_diagnostics(sid)  # earlier diagnostic per skill; strong ones at the bar are in `checked`
+    levels = w.outside_claim_levels(sid) if hasattr(w, "outside_claim_levels") else {}
+    live = checked - {s for s, d in diags.items() if d["proves"]}
+    wk = w.latest(sid)[1].get("week", {})
+    this_week = {s["skill"] for s in pts.outside_steps(wk, sid, now)}
+    cards: dict[str, dict] = {}
+    for skill in ext:
+        par = _outside_parent(skill)
+        if par is None:
+            continue
+        c = cards.setdefault(par[0], {"name": par[1], "skills": [], "checked": 0, "claimed": 0, "week": False,
+                                      "live": 0, "diag": [], "said": []})
+        c["skills"].append(skill)
+        c["checked"] += skill in checked
+        c["claimed"] += skill in claimed or skill in checked
+        c["week"] |= skill in this_week
+        c["live"] += skill in live
+        if skill in diags:
+            c["diag"].append(diags[skill])
+        if skill in claimed:
+            c["said"].append(levels.get(skill))
+    rows = []
+    for cid, c in cards.items():
+        n = len(c["skills"])
+        if not (c["claimed"] or c["week"] or c["diag"]):
+            continue
+        state = ("proven" if c["checked"] == n else "practising" if c["checked"] else
+                 "you_said_so" if c["claimed"] else "not_started")
+        as_of = max((d["as_of"] for d in c["diag"] if d["as_of"]), default=None)
+        pct = round(100 * sum(d["score"] for d in c["diag"]) / len(c["diag"])) if c["diag"] else None
+        known = [x for x in c["said"] if x is not None]
+        word = claim_word(max(known)) if known else None
+        # claimed, and the diagnostic came in below the bar (one at the bar proves its skills, so no gap to show)
+        gap = bool(c["diag"] and c["said"] and state != "proven" and not c["live"]
+                   and not any(d["proves"] for d in c["diag"]))
+        source = ("your checks" if c["live"] else claim_gap_label(word, as_of, pct) if gap else
+                  diagnostic_label(as_of) if c["diag"] else "you said" if c["claimed"] else None)
+        how = "checked outside your courses" if c["live"] or not c["diag"] else "proven by your diagnostic"
+        rows.append({"topic": cid, "name": c["name"], "state": state, "for_goal": True, "goal_level": None,
+                     "progress": {"checks": c["checked"], "checks_needed": n,
+                                  "evidence": f"{c['checked']} of {n} skills {how}."},
+                     "bar": None, "claimed_level": None, "outside": True,
+                     "evidence_source": source,
+                     "strength": "strong" if state == "proven" else ("medium" if c["checked"] else
+                                                                     "weak" if c["diag"] or c["claimed"] else None),
+                     "prior_diagnostic": pct,
+                     "diagnostic_date": as_of,
+                     "claim_level": word,
+                     "diagnostic_pct": pct,
+                     "card": card_ids.card_for_outside(c["name"], c["skills"], getattr(w, "card_outside", {}) or {})})
+    return rows
 
 
 def evidence(w: World, sid: str, limit: int = 30) -> list[dict]:
@@ -444,6 +603,9 @@ def today(w: World, sid: str, minutes: int = 30) -> dict:
     holiday_off = bool(holiday and not wk["calendar"]["study_holidays"])
     if holiday_off:
         step, alts = None, []
+    from prototype.api import step_evidence
+
+    step = step_evidence.annotate(w, sid, step)  # checks_needed and last_answer, for the step line
     hist = history(w, sid)
     changes = [change_card(w, sid, h["version"]) for h in hist[:3] if not h["initial"] or len(hist) == 1]
     return {

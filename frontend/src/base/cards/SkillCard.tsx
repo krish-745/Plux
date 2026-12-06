@@ -60,7 +60,7 @@ function Lower({ d, proof }: { d: Detail; proof: Proof }) {
 function Back({ c, d, proof }: { c: SetCard; d: Detail; proof: Proof }) {
   return (
     <div className={`kc-back p-${proof}`}>
-      <img className="kc-back-art" src={skillChalk(c)} alt="" draggable={false} />
+      {c.art && <img className="kc-back-art" src={skillChalk(c)} alt="" draggable={false} />}
       <b className="kc-back-name">{c.name}</b>
       <span className="kc-back-word">{PROOF_WORD[proof]}</span>
       <ul className="kc-back-record">

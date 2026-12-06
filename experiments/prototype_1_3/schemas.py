@@ -86,6 +86,10 @@ class SkillKTState(BaseModel):
     conformal_ci_90: tuple[float, float] = (0.0, 1.0)
     routine_unlocked: bool = False
     proficiency_demonstrated: bool = False
+    # "diagnostic": proven at seed by a strong-source diagnostic at the live bar (diagnostic.DIAGNOSTIC_PROOF). The
+    # proof rules see no passed items for it, so the planning projection keeps it (diagnostic.project) until live
+    # evidence re-decides the topic (the stored flag goes false, or CoreLoop's verdict takes over)
+    proof_source: str | None = None
     # used by the D017 rules (settings.py); the baseline rules ignore them
     elo_theta: float = 0.0  # online Elo ability on the logit scale
     # confident_elo: the uncertainty (variance) of elo_theta; shrinks with each eligible answer. A row saved before this field
@@ -117,8 +121,19 @@ class StudentProfile(BaseModel):
     weeks_to_target: int | None = None  # negative means the student's goal target date has passed
     completed_courses: dict[str, float | None] = {}  # course code -> grade in [0, 1], or unknown
     simulated_completed_courses: list[str] = []  # completions created by the admin lab
+    # courses the seed record cannot show: branch cores the profile counts in `courses_outside_kb` (completed, grade
+    # unknown, so they also sit in completed_courses with no grade) and courses added to the graph after the record
+    # was made (realdata.NOT_YET_ON_STUDENT_RECORDS: not completed, but never a backlog either)
+    courses_not_on_record: list[str] = []
     credits_done_by_term: dict[int, float] = {}  # earned credits documented in the academic record
     self_declared_skills: dict[str, float] = {}  # micro id -> claimed level in [0, 1]
+    # micro id -> score in [0, 1] on an earlier diagnostic the seed profile carries (prior evidence, not live): read
+    # into the topic's prior as a calibration check (diagnostic.PROFILE_CHECK_ID), so it moves planning
+    prior_diagnostic: dict[str, float] = {}
+    # micro id -> mean score of the strong-source diagnostics only (source diagnostic, strength strong). A diagnostic is
+    # a real check the student took: at or above the live proof bar (diagnostic.PROVE_BAR) it proves the topic
+    diagnostic_strong: dict[str, float] = {}
+    diagnostic_as_of: dict[str, str] = {}  # micro id -> the latest diagnostic date on it (ISO), for the label
     remaining_open_electives: int = 2
     next_sem_credit_headroom: int = 20
     max_remaining_credits: float | None = Field(None, ge=0)  # a ceiling on the credits planned from this semester on; None = no ceiling

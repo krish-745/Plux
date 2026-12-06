@@ -32,7 +32,7 @@ import {
 } from './data'
 import { act, days, fmtMin, plan, runwayOf, versions, type Sheet, sampleOnly, SAMPLE_WHY } from './state'
 import { addExam, approvePlanProposal, declinePlanProposal, deleteExam, objectTo, putBack as putBackLive, reloadPlan, saveCgpa, switchGoal } from './api'
-import { liveDeck, liveTerms, type LiveVersion } from './live'
+import { liveSetDeck, liveTerms, type DeckFace, type LiveVersion } from './live'
 import { ApiError } from '@/api/client'
 import { Face, LiveCard, TrailCard } from './parts'
 import './sheets.css'
@@ -126,8 +126,42 @@ function cardFoot(id: string) {
 }
 
 /* ── a course ── */
+/** a live course from /plan/semester, by code */
+const liveCourse = (code: string) => {
+  for (const s of plan.live?.semester.semesters ?? []) { const c = s.courses?.find((x) => x.code === code); if (c) return { ...c, semester: s.semester } }
+  return null
+}
+/** A live course: its topics in syllabus order with their proof state from /model; no syllabus in the graph yet says so. */
+function LiveCourseSheet({ code }: { code: string }) {
+  const c = liveCourse(code)!
+  const by = new Map((plan.live?.model.topics ?? []).map((t) => [(t.name ?? t.topic).toLowerCase(), t]))
+  const feeds = (c.feeds ?? []).map((n) => ({ n, s: (by.get(n.toLowerCase())?.state ?? 'not_started') as ProofState }))
+  const proven = feeds.filter((f) => f.s === 'proven').length
+  const meta = <span className="pls-faint">Sem {c.semester}{c.credits ? ` · ${c.credits} credits` : ''}{c.type ? ` · ${c.type.toLowerCase()}` : ''}</span>
+  if (!feeds.length) return (
+    <>
+      {meta}
+      <EmptyState scene="list" title="Syllabus not in yet">
+        Its topics aren’t in the course graph yet, so the plan can’t place this course on your trail.
+      </EmptyState>
+    </>
+  )
+  return (
+    <>
+      {meta}
+      <section className="pls-sec">
+        <H aside={`${proven} of ${feeds.length} proven`}>Topics, in syllabus order</H>
+        <ul className="pls-asked two">
+          {feeds.map((f) => <li key={f.n}><b className="pls-asked-t">{f.n}</b><Proof s={f.s} /></li>)}
+        </ul>
+      </section>
+    </>
+  )
+}
+
 function CourseSheet({ code }: { code: string }) {
   useTrack(plan)
+  if (liveCourse(code)) return <LiveCourseSheet code={code} />
   if (code === COURSE_ADDED.code) return (
     <>
       <p className="pls-lead">Added by {COURSE_ADDED.by.toLowerCase()}, {COURSE_ADDED.when.toLowerCase()}.</p>
@@ -178,6 +212,7 @@ function DaySheet({ i }: { i: number }) {
       <div className="pls-row wrap">
         {d.label && <span className={cx('pl-tag', d.label.kind === 'exam' ? 'exam' : 'event')}>{d.label.word}</span>}
         {d.busy && <span className="pls-line tight"><Icon name="lock" size={13} />{d.busy}</span>}
+        {d.kept && <span className="pls-line tight"><Icon name="lock" size={13} />Kept free for {d.kept.label.toLowerCase()}{d.kept.free ? `, ${fmtMin(d.kept.free)} of study` : ''}</span>}
         <span className="pls-faint pls-push">{total ? `${fmtMin(total)} planned` : 'Nothing planned'}</span>
       </div>
       {d.sessions.length ? (
@@ -247,7 +282,8 @@ function LiveGoalsSheet() {
         <span className="pls-label">Evidence</span>
         {g.of === 0 && g.plan_mode === 'outside'
           ? <p className="pls-faint">Planned as outside steps (projects and practice beyond your courses), not cards.</p>
-          : <PillMeter n={g.proven} of={Math.max(g.of, 1)} label={`${g.proven} of ${g.of} cards proven`}>{g.proven}/{g.of} proven</PillMeter>}
+          : <PillMeter n={g.proven} of={Math.max(g.of, 1)} label={`${g.proven} of the ${g.of} topics this goal needs are proven`}>{g.proven}/{g.of} goal topics proven</PillMeter>}
+        {(g.outside_of ?? 0) > 0 && <p className="pls-faint">{g.outside_of} of these sit outside your courses, {g.outside_proven ?? 0} proven.</p>}
         {!g.mapped && <p className="pls-faint">The knowledge graph has no topics for it yet.</p>}
       </div>
       <footer className="pls-goal-f">
@@ -498,13 +534,23 @@ function ExamsSheet({ start }: { start?: string }) {
 type Filter = 'all' | 'proven' | 'practising' | 'review_due' | 'not_started'
 const inFilter = (s: ProofState, f: Filter) => f === 'all' || s === f || (f === 'not_started' && s === 'you_said_so')
 /** the student's own cards: every topic the model holds, those for their goal first */
+/** the words under a face: its topics, and how many of them are proven */
+function faceSub(c: DeckFace) {
+  const topics = `${c.n} ${c.n === 1 ? 'topic' : 'topics'}`
+  if (c.proven) return `${c.proven} of ${topics} proven`
+  return `${c.state === 'you_said_so' ? 'You said so' : PROOF_WORD[c.state]} · ${topics}`
+}
 function LiveCardsSheet() {
   const [f, setF] = useState<Filter>('all')
-  const deck = liveDeck(plan.live!.model.topics)
+  const lv = plan.live!
+  const set = liveSetDeck(lv.model.topics, lv.semester.semesters?.flatMap((s) => s.courses ?? []))
+  const deck = set.faces
   const n = (x: Filter) => deck.filter((c) => inFilter(c.state, x)).length
   const groups = [
-    { k: 'goal', t: 'For your goal', ids: deck.filter((c) => c.forGoal && inFilter(c.state, f)) },
-    { k: 'other', t: 'Other topics', ids: deck.filter((c) => !c.forGoal && inFilter(c.state, f)) },
+    { k: 'goal', t: 'For your goal', ids: deck.filter((c) => c.group === 'goal' && inFilter(c.state, f)) },
+    { k: 'outside', t: 'Outside your courses', ids: deck.filter((c) => c.group === 'outside' && inFilter(c.state, f)) },
+    { k: 'other', t: 'Your other skill cards', ids: deck.filter((c) => c.group === 'other' && inFilter(c.state, f)) },
+    { k: 'course', t: 'Course topics with no card yet', ids: deck.filter((c) => c.group === 'course' && inFilter(c.state, f)) },
   ].filter((g) => g.ids.length)
   return (
     <>
@@ -514,11 +560,11 @@ function LiveCardsSheet() {
           { v: 'review_due', t: 'Shaky', n: n('review_due') }, { v: 'not_started', t: 'Not started', n: n('not_started') },
         ]} />
       </div>
-      <p className="pls-faint">{n('proven')} of {deck.length} proven. A card is proven by a check, never by saying so.</p>
+      <p className="pls-faint">{set.proven} of {set.cards} cards proven{set.loose ? `, and ${set.loose} course topics that feed no card yet` : ''}. A card is proven by a check, never by saying so.</p>
       {groups.length ? groups.map((g) => (
         <section key={g.k} className="pls-sec">
-          <H aside={`${g.ids.length} ${g.ids.length === 1 ? 'card' : 'cards'}`}>{g.t}</H>
-          <div key={f} className="pls-deck lu-deal">{g.ids.map((c) => <LiveCard key={c.id} c={c} w={96} />)}</div>
+          <H aside={g.k === 'course' ? `${g.ids.length} ${g.ids.length === 1 ? 'course' : 'courses'}` : `${g.ids.length} ${g.ids.length === 1 ? 'card' : 'cards'}`}>{g.t}</H>
+          <div key={f} className="pls-deck lu-deal">{g.ids.map((c) => <LiveCard key={c.id} c={c} w={96} sub={faceSub(c)} detail={c.detail} />)}</div>
         </section>
       )) : <p className="pls-note">None right now.</p>}
     </>
@@ -638,6 +684,27 @@ function HistorySheet({ focus }: { focus?: number }) {
   )
 }
 
+/** A first plan's courses, by term (/plan/semester): what the plan was built with, not moves from an earlier plan. */
+function FirstPlan({ added }: { added: { id?: string; name: string }[] }) {
+  const sems = plan.live?.semester.semesters ?? []
+  const left = new Map(added.map((c) => [c.id ?? c.name, c.name]))
+  const terms: { label: string; names: string[] }[] = []
+  for (const s of sems) {
+    const names = (s.courses ?? []).filter((c) => left.has(c.code)).map((c) => { const n = left.get(c.code)!; left.delete(c.code); return n })
+    if (names.length) terms.push({ label: `Sem ${s.semester}`, names })
+  }
+  if (left.size) terms.push({ label: terms.length ? 'Other' : 'Courses', names: [...left.values()] })
+  if (!terms.length) return null
+  return (
+    <section className="pls-sec">
+      <H aside={`${added.length} ${added.length === 1 ? 'course' : 'courses'}`}>Your first plan holds</H>
+      <ul className="pls-first">
+        {terms.map((t) => <li key={t.label}><b>{t.label}</b><span>{t.names.join(', ')}</span></li>)}
+      </ul>
+    </section>
+  )
+}
+
 /** one move as before → after: the old value struck, the new one plain */
 function MoveRow({ m }: { m: Move }) {
   const before = m.kind === 'added' ? 'Not on the plan' : m.from ?? m.t
@@ -709,13 +776,14 @@ function VersionDetail({ x }: { x: Version & Partial<LiveVersion> }) {
     )
   return (
     <>
-      <span className="pls-who"><Icon name={who.icon} size={14} />{x.tier === 'proposed' ? `${who.word} proposes, ${x.when.toLowerCase()}` : `${who.word}, ${x.when}`}<span className="pls-faint"> · v{x.v}</span></span>
+      <span className="pls-who"><Icon name={who.icon} size={14} />{x.tier === 'proposed' ? `${who.word} proposes, ${x.when.toLowerCase()}` : `${who.word}, ${x.when.replace(/^(At the start|Earlier)/, (m) => m.toLowerCase())}`}<span className="pls-faint"> · v{x.v}</span></span>
       <p className="pls-big">{x.why}</p>
       <Cite>{x.source}</Cite>
       {x.said && <blockquote className="pls-said"><Icon name="quotes" size={15} />{x.said.replace(/[“”]/g, '')}</blockquote>}
+      {x.first && <FirstPlan added={x.first} />}
       {x.moved.length > 0 && <ul className="pls-moves">{x.moved.map((m) => <MoveRow key={m.t + m.kind} m={m} />)}</ul>}
       {x.slipped.length > 0 && <p className="pls-line"><Icon name="clock" size={15} />{x.slipped.join('. ')}.</p>}
-      {x.moved.length === 0 && x.slipped.length === 0 && <p className="pls-faint">Nothing moved. It set where the plan starts.</p>}
+      {!x.first && x.moved.length === 0 && x.slipped.length === 0 && <p className="pls-faint">Nothing moved. It set where the plan starts.</p>}
       {x.tier === 'proposed' ? (
         <div className="pls-row">
           <button type="button" className="pill small accent" onClick={() => { plan.proposal = 'accepted'; toast('Timed sets are on Thursdays', { action: { label: 'Undo', onAction: () => (plan.proposal = 'proposed') } }) }}>Accept</button>
@@ -901,7 +969,7 @@ const META: Record<Exclude<K, 'row'>, { icon: string; tint: string; wide?: boole
 function titleOf(s: NonNullable<Sheet>): string {
   switch (s.k) {
     case 'card': return stop(s.id)?.t ?? 'Card'
-    case 'course': { if (s.code === COURSE_ADDED.code) return `${COURSE_ADDED.code} ${COURSE_ADDED.t}`; const c = COURSES.find((x) => x.code === s.code); return c ? `${c.code} ${c.t}` : 'Course' }
+    case 'course': { if (s.code === COURSE_ADDED.code) return `${COURSE_ADDED.code} ${COURSE_ADDED.t}`; const l = liveCourse(s.code); if (l) return `${l.code} ${l.name}`; const c = COURSES.find((x) => x.code === s.code); return c ? `${c.code} ${c.t}` : 'Course' }
     case 'day': { const d = days()[s.i]; return d ? `${d.d}, ${d.date}` : 'Day' }
     case 'goals': return 'Your goals, side by side'
     case 'probe': return 'Probe sprint: Product or founder'
@@ -941,6 +1009,8 @@ function body(s: NonNullable<Sheet>) {
 function Foot({ s }: { s: NonNullable<Sheet> }) {
   useTrack(plan, ui)
   if (s.k === 'card') return cardFoot(s.id)
+  /* the sample's papers and course actions are not the student's: a live plan shows no disabled sample button */
+  if (plan.live?.live && (s.k === 'exams' || s.k === 'course')) return null
   if (s.k === 'exams') {
     /* one action, and only when the papers can carry a mock */
     const p = PAPERS.find((x) => x.id === ui.paper)
@@ -949,7 +1019,7 @@ function Foot({ s }: { s: NonNullable<Sheet> }) {
   if (s.k === 'course' && !COURSES.find((c) => c.code === s.code)?.syllabus && s.code !== COURSE_ADDED.code) return <button type="button" disabled={sampleOnly()} title={sampleOnly() ? SAMPLE_WHY : undefined} className="pill accent" onClick={() => toast('Add the topics', { description: 'From the syllabus or your notes' })}>Add the topics</button>
   return null
 }
-const hasFoot = (s: NonNullable<Sheet>) => s.k === 'card' ? !!cardFoot(s.id) : s.k === 'exams' ? PAPERS.find((x) => x.id === ui.paper)?.eligible !== false : (s.k === 'course' && !COURSES.find((c) => c.code === s.code)?.syllabus && s.code !== COURSE_ADDED.code)
+const hasFoot = (s: NonNullable<Sheet>) => plan.live?.live && (s.k === 'exams' || s.k === 'course') ? false : s.k === 'card' ? !!cardFoot(s.id) : s.k === 'exams' ? PAPERS.find((x) => x.id === ui.paper)?.eligible !== false : (s.k === 'course' && !COURSES.find((c) => c.code === s.code)?.syllabus && s.code !== COURSE_ADDED.code)
 
 export default function Sheets() {
   useTrack(plan, ui)

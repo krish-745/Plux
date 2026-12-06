@@ -13,6 +13,7 @@
  */
 import { ApiError, api, get, post, sid } from '@/api/client'
 import { BOOKS, type Book, type BookId, type Blk, type By, type Kind, type SceneId, type Version } from './data'
+import { shelfHome, topicName } from './mastery'
 
 /** One row as notebook.py `_COLUMNS` returns it. */
 export interface Row {
@@ -97,12 +98,12 @@ export function fromRow(r: Row, now = Date.now()): Blk {
   const c = r.content ?? {}
   const ck = (str(c.kind) ?? str(c.ui)) as Kind | undefined
   const kind: Kind = ck && LEGACY[ck] ? LEGACY[ck]! : ck && KINDS.includes(ck) ? ck : r.kind === 'own words' ? 'own' : KINDS.includes(r.kind as Kind) ? (r.kind as Kind) : 'text'
-  const home = str(c.home)
+  const home = shelfHome(str(c.home))
   const b: Blk = {
     id: r.block_id,
     kind,
     src: r.source_id ?? r.block_id,
-    skill: r.skill_id ?? null,
+    skill: r.skill_id ? topicName(r.skill_id) : null,
     home: (home && BOOKS.some((k) => k.id === home) ? home : BOOKS[0]!.id) as BookId,
     by: AUTHOR_IN[r.author] ?? 'saved',
     // content.text is the router's convention (tests, uploads); studio's report card saves a scene as {title, report}.
@@ -264,6 +265,16 @@ export const isRemoved = (r: Pick<Row, 'content'>) => r.content?.removed === tru
  * Keep one block in the student's notebook (POST /notebook). The same source twice keeps one block. A source whose
  * block was removed comes back as the next version of that block, not as a second block.
  */
+/** A lesson's "save this line" (POST notebook/line, 7.21): the server files it once under its skill and home book. */
+export async function keepLine(line: { source_id: string; skill_id: string | null; text: string; from?: string }, student = sid()): Promise<Kept> {
+  try {
+    const r = await post<{ state: 'saved' | 'already'; block: { block_id: string } }>(`/api/students/${encodeURIComponent(student)}/notebook/line`,
+      { source_id: line.source_id, skill_id: line.skill_id, text: line.text, ...(line.from ? { from: line.from } : {}) })
+    return { state: r.state, blockId: r.block.block_id }
+  } catch (e) {
+    return unreachable(e) ? { state: 'offline' } : { state: 'refused', why: whyNot(e) }
+  }
+}
 export async function keepRow(body: Save, student = sid()): Promise<Kept> {
   try {
     const all = await listOrDown(student)

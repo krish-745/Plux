@@ -193,9 +193,46 @@ def elective_slots(programme: str, conn=None) -> dict[str, str]:
             rows = cur.fetchall()
     else:
         rows = _rows(conn, sql, (programme,))
-    # Economics specialisations span terms and can share courses. A single required elective
-    # slot cannot represent them until the source rules say what a learner must choose.
-    return {r["course_id"]: r["slot"] for r in rows if not (programme == "econ" and r["slot"].startswith("Spec-"))}
+    # Economics specialisations span semesters 7-8 and share courses (HSX58 is in two tracks), so their three track
+    # lists are one elective group, SPEC, whose size comes from the published rule (R049, see make_world).
+    return {r["course_id"]: (SPEC if programme == "econ" and r["slot"].startswith("Spec-") else r["slot"]) for r in rows}
+
+
+SPEC = "Spec"  # the BS Economics specialisation electives (R049: at least four courses in semesters VII-VIII)
+
+
+def _spec_rule():
+    from experiments.prototype_1_3.rules import REAL_RULES
+
+    release = REAL_RULES.get("academic_rules")
+    return release.scalar("elective_specialisation") if release else None
+
+
+def spec_size() -> int | None:
+    """How many specialisation courses the published release requires (R049), or None when it is not verified."""
+    row = _spec_rule()
+    return row.row["value"]["min_courses"] if row else None
+
+
+def spec_tracks(conn=None) -> dict[str, list[str]]:
+    """The specialisation tracks (R049's names) -> their courses, from kg_programme_slots' Spec-* lists. A named
+    specialisation takes all its courses from one track."""
+    sql = "SELECT slot, course_id FROM kg_programme_slots WHERE programme = 'econ' AND slot LIKE 'Spec-%%' ORDER BY slot, course_id"
+    if conn is None:
+        with db.cursor() as cur:
+            cur.execute(sql)
+            rows = cur.fetchall()
+    else:
+        rows = _rows(conn, sql)
+    row = _spec_rule()
+    names = row.row["value"]["tracks"] if row else []
+    out: dict[str, list[str]] = {}
+    for r in rows:
+        suffix = r["slot"].removeprefix("Spec-")
+        # R049 names the tracks ("Finance & Risk Management"); the slot lists carry a short form ("Finance-Risk")
+        name = next((n for n in names if n.split()[0].casefold() == suffix.split("-")[0].casefold()), suffix)
+        out.setdefault(name, []).append(r["course_id"])
+    return out
 
 
 def base_source(conn=None) -> dict:
@@ -252,8 +289,16 @@ def make_world(program: str = "cse", goals_from: str = "kg", conn=None, also=ALS
     cards = R.load_cards()
     idx = R.GraphIndex(g)
     c2l = R.card_leaves(cards, idx)
+    size = spec_size()
+    if size is None:  # no verified rule says how many: leave the specialisation courses out of the slots, as before
+        slots = {c: s for c, s in slots.items() if s != SPEC}
     seed = R.build_seed(g, cards, goals_from, slots=slots, external_root=ROOT / "kg" / "cs")
+    if size is not None and SPEC in slots.values():
+        seed["slot_sizes"] = {SPEC: size}
+        seed["slot_tracks"] = {SPEC: spec_tracks(conn)}  # never mix tracks: R049's named specialisation
     if also:
         seed["course_programmes"] = course_programmes(conn)
         seed["programmes_loaded"] = [program, *also]
-    return KnowledgeGraph(goal_graphs.merge_into(seed)), c2l  # founder and design goals' outside material
+    kg = KnowledgeGraph(goal_graphs.merge_into(seed))  # founder and design goals' outside material
+    c2l, _outside = R.extend_card_leaves(c2l, kg)  # every goal's cards, not only the 23 sample ones (fix 4)
+    return kg, c2l

@@ -35,6 +35,11 @@ export const ROOMS: Record<string, Opponent> = {
     brief: 'Design a rate limiter out loud. It pushes on trade-offs and on what breaks.',
     rules: ['Talk or type', 'Scored by a fixed rubric'],
     push: { 'Problem solving': 3, 'Trade-offs': 4, Clarity: 3, 'Edge cases': 3, Speed: 1, Explaining: 3 } },
+  /* 6 Dec: the desk the student's own plan fills (today's step, then this week's topics), from GET /arena/practice/plan */
+  plan: { id: 'plan', title: 'Practice: your plan', who: 'From this week’s plan', art: 'book', tint: 'pis', icon: 'route', mins: 10, counts: 'practice',
+    brief: 'Five questions on the topics your plan has you on this week. Take a nudge whenever you’re stuck.',
+    rules: ['Hints free', 'At your pace', 'From your plan'],
+    push: { 'Problem solving': 2, 'Trade-offs': 1, Clarity: 1, 'Edge cases': 2, Speed: 1 } },
   trees: { id: 'trees', title: 'Practice: trees', who: 'From past papers', art: 'tree', tint: 'pis', icon: 'node-tree', mins: 8, counts: 'practice',
     brief: 'Four questions on AVL trees and heaps. Take a nudge whenever you’re stuck.',
     rules: ['Hints free', 'At your pace'],
@@ -82,10 +87,12 @@ export const ROOMS: Record<string, Opponent> = {
     push: { Asking: 4, Listening: 4, Numbers: 1, Pitching: 1, Clarity: 2 } },
 }
 
-/** MOD-11 offers per goal: up next, first, also, and only on request (MOD-12 keeps every room askable) */
+/** MOD-11 offers per goal: up next, first, also, and only on request (MOD-12 keeps every room askable). Up next,
+ *  first and also hold the track's own rooms only; another track's rooms (and a course paper not every student sits,
+ *  like the OS mid-sem) wait under On request. */
 export const OFFERS: Record<GoalId, { next: string; first: string[]; also: string[]; ask: string[] }> = {
-  backend: { next: 'oa', first: ['tech', 'trees'], also: ['viva', 'osmid'], ask: ['pitch', 'prof', 'customer', 'market', 'quantpath'] },
-  quant: { next: 'quantpath', first: ['sprint', 'market'], also: ['trees', 'oa'], ask: ['tech', 'customer', 'pitch'] },
+  backend: { next: 'oa', first: ['tech', 'trees'], also: ['viva'], ask: ['osmid', 'pitch', 'prof', 'customer', 'market', 'quantpath'] },
+  quant: { next: 'quantpath', first: ['sprint', 'quanttest', 'market'], also: [], ask: ['trees', 'oa', 'tech', 'customer', 'pitch'] },
   founder: { next: 'customer', first: ['pitch', 'viva'], also: ['prof'], ask: ['market', 'tech', 'oa'] },
 }
 

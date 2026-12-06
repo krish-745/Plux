@@ -1,6 +1,7 @@
 // The chat parts: pieces around and inside a conversation with Plux. Pure components on data props; samples in samples.ts.
 import './parts.css'
 export { Cite } from './Cite'
+export { RichText, isRich, blocksOf } from './RichText'
 export { CitedText, SourceList } from './Citations'
 export { RetrievalGroup, type RetrievalState } from './Retrieval'
 export { DocRef, DocRefs } from './DocRef'

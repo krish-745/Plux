@@ -100,3 +100,31 @@ def scrub(obj):
     if isinstance(obj, (list, tuple)):
         return [scrub(v) for v in obj]
     return obj
+
+
+MOVED_MIN = 0.01  # a belief change smaller than this (on 0-1) is not worth naming
+MOVED_NAMES = 3
+
+
+def moved_sentence(kt_changes: dict | None, name) -> str | None:
+    """After answers with no single trigger: name the topics whose belief moved and which way, biggest first.
+    `name` turns a topic id into words. None when nothing moved enough to name."""
+    up, down = [], []
+    rows = sorted((kt_changes or {}).items(), key=lambda kv: (-abs(kv[1].get("new_p", 0) - kv[1].get("prev_p", 0)), kv[0]))
+    for topic, c in rows:
+        d = c.get("new_p", 0) - c.get("prev_p", 0)
+        if abs(d) >= MOVED_MIN:
+            (up if d > 0 else down).append(name(topic))
+
+    def names(xs: list[str]) -> str:
+        xs = xs[:MOVED_NAMES]
+        return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+
+    said = []
+    if up:
+        said.append(f"went up for {names(up)}")
+    if down:
+        said.append(f"went down for {names(down)}")
+    if not said:
+        return None
+    return "Your latest answers changed what we think you know: it " + ", and ".join(said) + ". The plan moved a little."

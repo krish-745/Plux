@@ -10,7 +10,7 @@ text-embedding-3-large at 768; re-measure it for another EMBEDDING_MODEL.
 from __future__ import annotations
 
 import base64
-import gzip
+import binascii
 import json
 import logging
 import re
@@ -54,9 +54,9 @@ Answer with one JSON object per line and nothing else:
 Course: {course}
 """
 
-# Skill-name vectors: seed_data/part_vectors/<model>/skill_name_vectors.<model>.gz holds them for the model we tested (lines "sha 	 base64 of
-# float16s", after a "# model" header), so the first mapping after a start embeds nothing. Anything missing (another
-# model, a skill added since) is embedded on demand and kept in this process.
+# Skill-name vectors: seed_data/part_vectors/<model>/skill_name_vectors.<model>.json holds vectors for the model we
+# tested as base64-encoded little-endian float16 values keyed by text hash, so the first mapping after a start embeds
+# nothing. Anything missing (another model, a skill added since) is embedded on demand and kept in this process.
 _cache: dict[tuple[str, str], np.ndarray] = {}
 _seeded: set[str] = set()
 _lock = threading.Lock()
@@ -64,7 +64,7 @@ _lock = threading.Lock()
 
 def seed_path(model: str) -> Path:
     safe = re.sub(r'[^A-Za-z0-9.@-]+', '_', model)
-    return vectors.PART_SEED_DIR / safe / f"skill_name_vectors.{safe}.gz"
+    return vectors.PART_SEED_DIR / safe / f"skill_name_vectors.{safe}.json"
 
 
 def _load_seed(model: str) -> int:
@@ -77,17 +77,35 @@ def _load_seed(model: str) -> int:
             log.warning("course mapping: no skill-name vector seed for %s (%s): the first mapping embeds every skill "
                         "name and is slow; build it with `python -m prototype.api.course_map export-seed`", model, path.name)
             return 0
-        n = 0
-        with gzip.open(path, "rt", encoding="utf-8") as f:
-            if f.readline().strip() != f"# {model}":
-                log.warning("course mapping: %s is not for %s; ignored", path.name, model)
-                return 0
-            for line in f:
-                h, b = line.rstrip("\n").split("\t")
-                raw = base64.b64decode(b)
-                _cache[(model, h)] = np.asarray(struct.unpack(f"<{len(raw) // 2}e", raw), dtype=np.float32)
-                n += 1
+        seed = json.loads(path.read_text(encoding="utf-8"))
+        # the seed may name the provider route (openrouter/openai/text-embedding-3-large@768); the same model by any
+        # route gives the same vectors, so compare the way kg_vectors keys do (model_key drops the route)
+        if str(seed.get("model", "")).rsplit("/", 1)[-1] != model.rsplit("/", 1)[-1]:
+            log.warning("course mapping: %s is not for %s; ignored", path.name, model)
+            return 0
+        n, skipped = 0, 0
+        for h, b in seed["vectors"].items():
+            v = _seed_vector(b)
+            if v is None:  # a row that does not decode is left out (that text is embedded on demand), never guessed
+                skipped += 1
+                continue
+            _cache[(model, h)] = v
+            n += 1
+        if skipped:
+            log.warning("course mapping: %d of %d rows in %s did not decode and were skipped", skipped,
+                        len(seed["vectors"]), path.name)
         return n
+
+
+def _seed_vector(b) -> np.ndarray | None:
+    """One seed row (base64 of little-endian float16s) as float32, or None when it is not a whole vector."""
+    try:
+        raw = base64.b64decode(str(b).strip(), validate=True)
+    except (binascii.Error, ValueError):
+        return None
+    if not raw or len(raw) % 2:
+        return None
+    return np.asarray(struct.unpack(f"<{len(raw) // 2}e", raw), dtype=np.float32)
 
 
 def _embed(texts: list[str]) -> np.ndarray | None:
@@ -132,7 +150,7 @@ def warm() -> None:
 
 
 def export_seed() -> int:
-    """Write seed_data/part_vectors/<model>/skill_name_vectors.<model>.gz for every skill in the database (run after the graph seed changes)."""
+    """Write seed_data/part_vectors/<model>/skill_name_vectors.<model>.json for every skill in the database (run after the graph seed changes)."""
     model = vectors.model_key()
     if not model:
         raise SystemExit("EMBEDDING_MODEL is not set")
@@ -140,12 +158,13 @@ def export_seed() -> int:
     if _embed(texts) is None:
         raise SystemExit("embedding failed")
     path = seed_path(model)
-    with open(path, "wb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", compresslevel=9, mtime=0) as out:
-        out.write(f"# {model}\n".encode())
-        for t in sorted(texts, key=vectors.sha):
-            h = vectors.sha(t)
-            v = _cache[(model, h)]
-            out.write(f"{h}\t{base64.b64encode(struct.pack(f'<{len(v)}e', *v)).decode()}\n".encode())
+    data = {"model": model, "vectors": {}}
+    for t in texts:
+        h = vectors.sha(t)
+        v = _cache[(model, h)]
+        data["vectors"][h] = base64.b64encode(struct.pack(f"<{len(v)}e", *v)).decode()
+    path.write_text(json.dumps(data, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n",
+                    encoding="utf-8", newline="\n")
     print(f"wrote {len(texts)} vectors to {path}")
     return len(texts)
 

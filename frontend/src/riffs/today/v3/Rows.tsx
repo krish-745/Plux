@@ -106,7 +106,7 @@ function TodoRow({ t }: { t: Todo }) {
     : st === 'added' ? <><span className="td-note">On your plan for {t.when.toLowerCase()}.</span>{t.liveId ? <button className="pill small accent" onClick={() => act.todo(t.id, 'proven')}>Mark done</button> : <button className="td-link" onClick={() => act.todo(t.id, 'open')}>Take it off</button>}</>
     : <span className="td-note">Proven. It counts toward this week.</span>
   return (
-    <Row id={t.id} icon={t.type === 'campus' ? 'megaphone' : t.kind === 'Read' ? 'book' : 'code'} tint={t.type === 'campus' ? 'var(--c-pis)' : 'var(--c-lav)'}
+    <Row id={t.id} icon={t.type === 'campus' ? 'megaphone' : t.kind === 'Read' || t.kind === 'Learn' ? 'book' : 'code'} tint={t.type === 'campus' ? 'var(--c-pis)' : 'var(--c-lav)'}
       title={t.t} meta={<>{t.kind} · {t.when}{minutes ? ` · ${minutes}` : ''}</>} status={status} dim={st === 'skipped'}
       quick={st === 'open' && <button className="td-t-add" aria-label={`Add ${t.t} to your plan`} onClick={add}><Icon name="plus" size={16} /></button>}
       kicker={TYPE_WORD[t.type]} heading={`${t.kind}: ${t.t}`} foot={foot}>
@@ -207,8 +207,8 @@ export function Waiting() {
         {!hideUnbuilt && <AddOwn />}
       </ul>
       <ul className="td-list td-list-quiet">
-        <Row id="changes" icon="cycle" tint="var(--brand-amber)" title={live.length ? `Plux changed ${live.length} ${live.length === 1 ? 'thing' : 'things'}` : 'Changes undone'}
-          meta={live.length ? live.map((c) => c.what).join(' · ') : 'Your plan is as you left it'} kicker="Plux’s changes" heading="What Plux changed">
+        <Row id="changes" icon="cycle" tint="var(--brand-amber)" title={live.length ? `Plux changed ${live.length} ${live.length === 1 ? 'thing' : 'things'}` : applied.length ? 'Changes undone' : 'No changes from Plux yet'}
+          meta={live.length ? live.map((c) => c.what).join(' · ') : applied.length ? 'Your plan is as you left it' : 'When Plux moves something in your plan, it shows here with an undo'} kicker="Plux’s changes" heading="What Plux changed">
           {applied.map((c) => (
             <div key={c.id} className={cx('td-change', s.changes[c.id] === 'undone' && 'dim')}>
               <div><p>{c.what}</p><p className="td-faint">{c.why}{c.source ? ` From ${c.source.toLowerCase()}.` : ''}</p></div>
@@ -252,6 +252,27 @@ export function Week() {
         <p className="td-faint">Today’s line: {stopMin} min, then Plux stops asking.</p>
       </div>
       <ul className="td-list">
+        {/* live: the planner's own week, in numbers: what it placed, against the hours set, and what didn't fit and why */}
+        {lv && lv.week.on && (() => {
+          const p = lv.week.plan
+          const changed = liveChanges().length
+          return (
+            <Row id="week" icon="sunrise" tint="var(--brand-amber)" title="This week’s plan" meta={`${p.sessions} sessions · ${p.minutes} of ${p.budget} min placed${changed ? ` · ${changed} changed` : ''}`}
+              status={p.unfit.length ? <span className="td-dot amber">{p.unfit.length} didn’t fit</span> : null} kicker="Your week" heading="This week’s plan">
+              <dl className="td-facts">
+                <Fact k="Sessions">{p.sessions}</Fact>
+                <Fact k="Placed">{p.minutes} of {p.budget} min</Fact>
+                <Fact k="Proven so far">{proofs(s)}</Fact>
+                {p.tonight && <Fact k="Tonight">{p.tonight.n} from {p.tonight.at}</Fact>}
+              </dl>
+              {p.unfit.length > 0 && <>
+                <p className="td-sheet-label">Didn’t fit this week</p>
+                <ul className="td-ul">{p.unfit.slice(0, 6).map((u) => <li key={u.topic}>{u.name}</li>)}</ul>
+                {p.unfit[0]?.reason && <p className="td-note">{p.unfit[0].reason[0]!.toUpperCase() + p.unfit[0].reason.slice(1)}.</p>}
+              </>}
+            </Row>
+          )
+        })()}
         {!on && (
         <Row id="week" icon="sunrise" tint="var(--brand-amber)" title="Last week" meta={`${RECKON.planned} planned · ${RECKON.proven} proven · 1 changed`}
           status={s.habit === null ? <span className="td-dot amber">1 question</span> : null} kicker="Your week" heading="Last week"
@@ -279,6 +300,19 @@ export function Week() {
           </div>
           )}
         </Row>
+        {/* live, no fest: the days the calendar labels (a holiday, an event) that the planner left empty */}
+        {lv && !fest && lv.week.plan.off.length > 0 && (() => {
+          const off = lv.week.plan.off
+          const word = off[0]!.word
+          const days = off.filter((d) => d.word === word).map((d) => d.day)
+          const list = days.length > 1 ? `${days.slice(0, -1).join(', ')} and ${days.at(-1)}` : days[0]!
+          return (
+            <Row id="weather" icon="storm" tint="var(--c-pis)" title={`${word} on ${list}`} meta={`Nothing placed ${days.length > 1 ? 'those days' : 'that day'}. The week fits around ${days.length > 1 ? 'them' : 'it'}.`} kicker="The week" heading={`${word} on ${list}`}>
+              <ul className="td-ul">{off.map((d) => <li key={`${d.day}-${d.word}`}>{d.day}: {d.word}</li>)}</ul>
+              <p className="td-note">Plux plans nothing on a {word.toLowerCase()}. The sessions go to the other days of the week.</p>
+            </Row>
+          )
+        })()}
         {s.scenario !== 'exam' && (!on || fest) && (
           <Row id="weather" icon="storm" tint="var(--c-pis)" title={on ? 'Fest this weekend' : WEATHER.title} meta={on ? fest!.message ?? '' : s.smallWeekend ? 'Small days on Saturday and Sunday' : WEATHER.line} kicker="The week ahead" heading={on ? 'Fest this weekend' : WEATHER.title}
             foot={on ? undefined : s.smallWeekend ? <button className="td-link" onClick={() => (s.smallWeekend = false)}>Undo</button> : <button className="pill accent" onClick={() => (s.smallWeekend = true)}>Use small days</button>}>

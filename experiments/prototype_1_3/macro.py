@@ -20,6 +20,23 @@ from experiments.prototype_1_3.rules import DEFAULT_RULES
 from experiments.prototype_1_3.schemas import CgpaAsk, CgpaGate, SkillKTState, StudentProfile
 
 SCALE = 100
+# A programme's open (interdisciplinary) elective slots: IDE-I, IDE-II ... An IDE course is open to B.Tech/BS students
+# outside the offering department (rule R059) and the release lists each one as an open elective of its IDE group.
+OPEN_SLOT_PREFIX = "IDE-"
+OPEN_SLOTS_USED = "OPEN_ELECTIVE_SLOTS_USED"  # why an open slot over the student's open elective slots left stays empty
+
+
+def open_slot(slot: str) -> bool:
+    return slot.startswith(OPEN_SLOT_PREFIX)
+
+
+def open_slots_kept(req: "Requirements", kg, profile) -> tuple[list[str], list[str]]:
+    """The programme's open elective slots still ahead, split into those the student's open elective slots left can
+    fill (earliest semester first) and those that are over it. `remaining_open_electives` counts what is left to take."""
+    ahead = sorted((s for s in req.slots if open_slot(s)),
+                   key=lambda s: (kg.courses[req.slots[s][0]].semester or 0, s))
+    keep = transcript_rules.open_elective_limit(profile)
+    return ahead[:keep], ahead[keep:]
 
 
 class RulesInfeasible(RuntimeError):
@@ -66,6 +83,7 @@ class Requirements:
     slots: dict[str, list[str]] = field(default_factory=dict)  # slot still ahead and not yet used -> its options
     backlog_cores: list[str] = field(default_factory=list)  # compulsory, semester already passed, not completed
     missed_slots: list[str] = field(default_factory=list)  # slot whose semester passed with no course taken
+    sizes: dict[str, int] = field(default_factory=dict)  # a slot needing more than one course -> how many are left
 
     @property
     def courses(self) -> set[str]:
@@ -85,9 +103,22 @@ def requirements(profile: StudentProfile, kg: KnowledgeGraph) -> Requirements:
             continue
         if cur <= c.semester <= last:
             r.cores.append(c.code)
-        elif c.semester < cur:
-            r.backlog_cores.append(c.code)
+        elif c.semester < cur and c.code not in profile.courses_not_on_record:
+            r.backlog_cores.append(c.code)  # a course the record cannot show is not a failed one
+    sizes = getattr(kg, "slot_sizes", {})
     for slot, opts in sorted(kg.slots().items()):
+        size = sizes.get(slot, 1)
+        if size > 1:  # a group over several semesters (R049): what is still to take, in the semesters still ahead
+            left = size - sum(1 for o in opts if o in done)
+            terms = [kg.courses[o].semester for o in opts if kg.courses[o].semester is not None]
+            if left <= 0 or not terms:
+                continue
+            if any(cur <= t <= last for t in terms):
+                r.slots[slot] = opts
+                r.sizes[slot] = left
+            elif max(terms) < cur:
+                r.missed_slots.append(slot)
+            continue
         if any(o in done for o in opts):
             continue
         sem = kg.courses[opts[0]].semester
@@ -98,6 +129,16 @@ def requirements(profile: StudentProfile, kg: KnowledgeGraph) -> Requirements:
         elif sem < cur:
             r.missed_slots.append(slot)
     return r
+
+
+def open_slots_ahead(profile: StudentProfile, kg: KnowledgeGraph) -> int | None:
+    """How many of the programme's open (IDE-) slots are still ahead of a student, or None when the catalogue holds
+    no curriculum for their programme (then there is nothing to count). `requirements` is read at call time, so the
+    app's per-programme view (programmes.install) applies."""
+    req = requirements(profile, kg)
+    if not (req.cores or req.slots or req.backlog_cores or req.missed_slots):
+        return None
+    return sum(1 for s in req.slots if open_slot(s))
 
 
 def semesters(profile: StudentProfile) -> list[int]:
@@ -154,6 +195,24 @@ def unmet_targets(goal: Goal, states: dict[str, SkillKTState], profile: StudentP
     return sorted(
         t for t in goal.targets if not states[t].proficiency_demonstrated and t not in profile.locked_out_nodes
     )
+
+
+def goal_skills(goal: Goal, kg: KnowledgeGraph, states: dict[str, SkillKTState], profile: StudentProfile
+                ) -> dict[str, float]:
+    """The course topics a goal still asks for, with their weights. Its own targets (unmet), and for each external
+    target (kg.ext_goal_targets: what the goal needs beyond the syllabus) the course topic it is the copy of
+    (x_<topic> is the external copy of <topic>) and the course topics it requires first. A topic the student has
+    shown or rejected does not count."""
+    out = {t: goal.weights.get(t, 1.0) for t in unmet_targets(goal, states, profile)}
+    for ext, w in getattr(kg, "ext_goal_targets", {}).get(goal.id, {}).items():
+        same = ext[2:] if ext.startswith("x_") else ext
+        linked = [same] if same in kg.micro else []
+        linked += [p for p in (getattr(kg, "ext_skills", {}).get(ext) or {}).get("requires", []) if p in kg.micro]
+        for t in linked:
+            state = states.get(t)
+            if t not in out and t not in profile.locked_out_nodes and not (state and state.proficiency_demonstrated):
+                out[t] = w
+    return out
 
 
 def candidates(
@@ -268,12 +327,40 @@ class _Model:
                 self.blocked[c] = why
             elif c in cands:
                 m.Add(sum(x[c, s] for s in sems) == 1).OnlyEnforceIf(group(f"PROGRAMME_CORE_{c}"))
+        _, self.over_open = open_slots_kept(req, registration.home, profile)
         for slot, opts in req.slots.items():  # exactly one course in every elective slot still ahead
+            if slot in self.over_open:  # no open elective slot left for it: its options count against the cap below
+                continue
             live = [c for c in opts if c in cands and not blocked(c, profile, kg, registration=registration)]
             if not live and opts:
                 self.blocked[slot] = blocked(opts[0], profile, kg, registration=registration) or "no option can be planned"
-            if live:
-                m.Add(sum(x[c, s] for c in live for s in sems) == 1).OnlyEnforceIf(group(f"PROGRAMME_SLOT_{slot}"))
+            if live:  # one course, or for a larger group (R049) as many as it still needs
+                m.Add(sum(x[c, s] for c in live for s in sems) == req.sizes.get(slot, 1)).OnlyEnforceIf(
+                    group(f"PROGRAMME_SLOT_{slot}"))
+        self.tracks: dict[str, dict[str, list[str]]] = {}
+        self.track_y: dict[str, dict[str, cp_model.IntVar]] = {}
+        for slot, tracks in getattr(registration.home, "slot_tracks", {}).items():
+            # One track per group (R049): a course can be planned only in the chosen track, and a course already
+            # completed fixes the track. The objective picks the track whose courses serve the goal most.
+            opts = [c for cs in tracks.values() for c in cs]
+            done_here = [c for c in opts if c in profile.completed_courses]
+            if not any(c in cands for c in opts) and not done_here:
+                continue
+            self.tracks[slot] = tracks
+            g = group(f"ONE_TRACK_{slot}")
+            y = {t: m.NewBoolVar(f"track_{slot}_{t}") for t in tracks}
+            m.Add(sum(y.values()) <= 1).OnlyEnforceIf(g)
+            for c in dict.fromkeys(opts):
+                inside = [y[t] for t, cs in tracks.items() if c in cs]
+                if c in cands:
+                    for s in sems:
+                        m.Add(x[c, s] <= sum(inside)).OnlyEnforceIf(g)
+                elif c in done_here:
+                    m.Add(sum(inside) >= 1).OnlyEnforceIf(g)
+            need = req.sizes.get(slot, getattr(registration.home, "slot_sizes", {}).get(slot, 1))
+            for t, cs in tracks.items():  # a chosen track carries the group's courses (so its bonus below is earned)
+                m.Add(sum(x[c, s] for c in cs if c in cands for s in sems) >= need * y[t])
+            self.track_y[slot] = y
 
         # Registration lock: once the current semester's courses are registered they cannot change until it ends.
         # A hard constraint, not a group, so no relaxation can drop it; a request for this semester just fails.
@@ -341,7 +428,10 @@ class _Model:
         if profile.max_remaining_credits is not None:  # a student or admin ceiling on all credits left to plan
             total = sum(round(kg.courses[c].credits * 10) * x[c, s] for c in cands for s in sems)
             m.Add(total <= floor(profile.max_remaining_credits * 10 + 1e-9)).OnlyEnforceIf(group("REMAINING_CREDITS"))
-        electives = [c for c in cands if registration.open_elective(kg.courses[c]) and c not in own]
+        # every open elective counts: an extra one, and one filling the programme's own open (IDE) slots
+        # (a course registered this semester is already taken: it does not use a slot that is left)
+        electives = [c for c in cands if registration.open_elective(kg.courses[c]) and c not in reg
+                     and (c not in own or open_slot(registration.home.courses[c].elective_slot or ""))]
         m.Add(sum(x[c, s] for c in electives for s in sems) <= transcript_rules.open_elective_limit(profile)).OnlyEnforceIf(
             group("OPEN_ELECTIVE_SLOTS")
         )
@@ -352,7 +442,9 @@ class _Model:
         for slot, cs in sorted(slots.items()):  # one course per DE slot, counting one the student already completed
             used = sum(1 for k in profile.completed_courses if k in registration.home.courses
                        and not registration.foreign(kg.courses[k]) and kg.courses[k].elective_slot == slot)
-            m.Add(sum(x[c, s] for c in cs for s in sems) <= max(0, 1 - used)).OnlyEnforceIf(group(f"ONE_PER_SLOT_{slot}"))
+            size = getattr(registration.home, "slot_sizes", {}).get(slot, 1)
+            m.Add(sum(x[c, s] for c in cs for s in sems) <= max(0, size - used)).OnlyEnforceIf(
+                group(f"ONE_PER_SLOT_{slot}"))
         for a, b, source in registration.mutexes():
             if a in cands and b in cands:
                 g = group(source.rule_id if source else f"MUTEX_{a}_{b}")
@@ -365,18 +457,29 @@ class _Model:
             else:
                 m.AddBoolOr([]).OnlyEnforceIf(g)  # impossible on its own: course or semester not plannable
 
-        unmet = set(unmet_targets(goal, states, profile))
+        wanted = goal_skills(goal, kg, states, profile)  # the goal's targets and its external targets' course topics
         value = {}
         for c in cands:
-            v = sum(goal.weights.get(k, 1.0) * d for k, d in kg.courses[c].teaches.items() if k in unmet)
+            v = sum(wanted[k] * d for k, d in kg.courses[c].teaches.items() if k in wanted)
             v += 1.0 if c in goal.courses else 0.0
             value[c] = int(round(v * SCALE))
         self.value = value
+        self.goal_name = goal.name
         n = len(sems)
         # most coverage first; then earlier semesters; ties broken by course code order
-        m.Maximize(
-            sum((value[c] * (n + 1) * 10 - (s - sems[0]) * 10 - i) * x[c, s] for i, c in enumerate(cands) for s in sems)
-        )
+        objective = sum((value[c] * (n + 1) * 10 - (s - sems[0]) * 10 - i) * x[c, s]
+                        for i, c in enumerate(cands) for s in sems)
+        # The track that serves the goal best comes first: its bonus outweighs every course's value together, so extra
+        # courses never push the student into another track. No goal signal in any track: no bonus, first complete one.
+        bound = sum(abs(value[c]) * (n + 1) * 10 + len(cands) + n * 10 for c in cands) + 1
+        self.best_track: dict[str, str] = {}
+        for slot, y in self.track_y.items():
+            score = {t: sum(value.get(c, 0) for c in cs if c in value) for t, cs in self.tracks[slot].items()}
+            best = max(score, key=lambda t: score[t])
+            if score[best] > 0:
+                self.best_track[slot] = best
+                objective += bound * y[best]
+        m.Maximize(objective)
 
     def solve(self, active: list[str], first: bool = False) -> tuple[bool, cp_model.CpSolver]:
         """first=True stops at the first feasible plan: enough to tell feasible from not (the MUS search)."""
@@ -491,11 +594,24 @@ def _programme_report(model: _Model, plan, excluded, dropped, profile, kg) -> di
     slots = {}
     for slot, opts in req.slots.items():
         pick = [c for c in opts if c in placed]
-        if pick:
+        if len(pick) > 1:  # a group taking several courses: each pick and why
+            fits = [c for c in pick if model.value.get(c, 0) > 0]
+            slots[slot] = {"course": (fits or pick)[0], "courses": pick, "goal_fit": fits,
+                           "pick": "goal fit" if fits else "no goal signal: first options"}
+            mine = [c for c in opts if c in profile.completed_courses] + pick
+            track = next((t for t, cs in model.tracks.get(slot, {}).items() if set(mine) <= set(cs)), None)
+            if track:
+                slots[slot]["track"] = track
+                slots[slot]["pick"] = (f"goal fit: the {track} track serves {model.goal_name}" if fits
+                                       else f"no goal signal: the first complete track, {track}")
+        elif pick:
             fits = model.value.get(pick[0], 0) > 0
             slots[slot] = {"course": pick[0], "pick": "goal fit" if fits else "no goal signal: first option"}
         elif all(o in profile.locked_out_nodes for o in opts):
             not_placed[slot] = "ALL_OPTIONS_REJECTED"
+        elif slot in model.over_open:
+            left = transcript_rules.open_elective_limit(profile)
+            not_placed[slot] = f"{OPEN_SLOTS_USED}: {left} open elective slot{'s' if left != 1 else ''} left"
         elif slot in model.blocked:
             not_placed[slot] = model.blocked[slot]
         elif f"PROGRAMME_SLOT_{slot}" in dropped:

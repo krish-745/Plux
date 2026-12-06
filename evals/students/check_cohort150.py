@@ -8,6 +8,7 @@ goal event whose target differs from the goal held at that point, a twin differs
 """
 from __future__ import annotations
 
+import json
 import re
 import subprocess
 import sys
@@ -122,7 +123,7 @@ def ok(cond, msg):
 
 
 def load(d):
-    return {p.stem: yaml.safe_load(p.read_text(encoding="utf-8")) for p in sorted(d.glob("*.yaml"))}
+    return {p.stem: yaml.safe_load(p.read_text(encoding="utf-8")) for p in sorted(d.glob("*.yaml")) if p.name != "distress_chat.yaml"}  # T185 gold, not a student
 
 
 def flat(o, path=""):
@@ -165,8 +166,10 @@ def main():
         text = yaml.safe_dump(v)
         ok(not REAL_CODE.findall(text), f"{sid}: real-shaped course code {REAL_CODE.findall(text)}")
 
-    # 3. course codes exist in the generator's catalogue copy
+    # 3. course codes exist in the generator's catalogue copy, or in a programme file the generator reads
     known = {c for t in (G.COMMON_Y1, G.CSE_CORE) for s in t.values() for c, _, _ in s}
+    for prog in (HERE.parent.parent / "kg").glob("*/*/program.json"):
+        known |= {c for codes in json.loads(prog.read_text())["semesters"].values() for c in codes}
     for sid, v in vis.items():
         for c in v["courses_completed"] + v["constraints"].get("courses_unavailable_this_term", []):
             ok(c["code"] in known, f"{sid}: unknown course alias {c['code']}")

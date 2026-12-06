@@ -62,6 +62,14 @@ export const BOOKS: Book[] = [
   { id: 'goal', title: 'Backend engineer', kind: 'goal', code: 'Goal', order: ['Recursion', 'Hashing', 'Scheduling', 'Rate limiting', 'Caching'] },
 ]
 export const KIND_WORD = { course: 'Course', goal: 'Goal', mix: 'Mix' } as const
+/** Live: the student's own books (this semester's courses from /plan/semester, each in the order of the topics it feeds,
+ *  and their goal's route from /model). Set once by hydrate, in place, so every reader of BOOKS files into the real books. */
+export let booksLive = false
+export function setLiveBooks(books: Book[]) {
+  if (!books.length) return
+  BOOKS.splice(0, BOOKS.length, ...books)
+  booksLive = true
+}
 
 /** A mix's order: its books' orders, merged, each skill once, in the order the books were picked (NB-03). */
 export function mixOrder(of: BookId[], books: Book[]) {

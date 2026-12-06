@@ -88,3 +88,22 @@
 .ps-chip.more { color: var(--faint); background: none; }
 .ps-chip.exam { color: var(--brand-amber); background: color-mix(in oklab, var(--brand-amber) 14%, var(--ground)); font-weight: 600; }
 .ps-preview { margin: 0 0 10px; font-size: var(--t-caption); color: var(--faint); max-width: 70ch; }
+/* live chips: a few that read whole, two lines of name, each with its card's art or the class-recap emblem */
+.ps-seg .ps-seg-t b { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1.2; }
+.ps-seg > .ps-kind { flex: none; width: 30px; height: 30px; object-fit: contain; filter: drop-shadow(0 3px 4px rgb(0 0 0 / 0.4)); }
+.ps-seg.ps-more { justify-content: center; background: none; box-shadow: inset 0 0 0 1.5px rgb(var(--paper-rgb) / 0.14); }
+.ps-seg.ps-more b { color: var(--text); }
+.ps-seg > .ps-kind { width: 26px; height: 26px; }
+.ps-seg { padding: 0 9px; gap: 7px; }
+.ps-seg.ps-more { padding: 0 6px; }
+.ps-seg.ps-more .ps-seg-t { align-items: center; }
+/* live chips: room for a whole topic name on up to three lines, its state under it */
+.ps-bar.live { height: 80px; }
+.ps-bar.live .ps-seg .ps-seg-t b { -webkit-line-clamp: 3; }
+/* courses with no syllabus in yet: one compact line each, under the term's rows */
+.ps-bare { display: flex; flex-direction: column; gap: 2px; margin-top: 18px; }
+.ps-bare-row { display: flex; align-items: baseline; gap: 10px; width: fit-content; padding: 6px 12px; margin-left: -12px; border: 0; border-radius: var(--r-md); background: none; color: var(--soft); font: inherit; font-size: var(--t-small); text-align: left; cursor: pointer; transition: background-color var(--m-hover) var(--m-out); }
+@media (hover: hover) and (pointer: fine) { .ps-bare-row:hover { background: var(--tile-hover); } }
+.ps-bare-row i { align-self: center; width: 6px; height: 6px; border-radius: 50%; background: var(--faint); }
+.ps-bare-row b { font-weight: 600; color: var(--soft); }
+.ps-bare-note { font-size: var(--t-caption); color: var(--faint); }

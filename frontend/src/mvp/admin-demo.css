@@ -1,0 +1,40 @@
+/* Admin, decision 3 and 1a (AdminDemo.tsx): the demo cards, the picked student and the case controls. Admin's own
+   tokens and parts (mv-table, mv-flags, adm-tabs, pill) do the rest. */
+.adm-demo-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.adm-demo-card { position: relative; display: flex; align-items: stretch; border-radius: var(--r-card); background: var(--row); border: 0.5px solid var(--row-line); transition: background-color 150ms ease, border-color 150ms ease; }
+.adm-demo-card.on { border-color: rgb(var(--paper-rgb) / 0.35); background: rgb(var(--paper-rgb) / 0.08); }
+.adm-demo-pick { all: unset; box-sizing: border-box; flex: 1; display: grid; gap: 4px; padding: 14px 16px; cursor: pointer; border-radius: var(--r-card); }
+.adm-demo-pick b { font-size: var(--t-title); font-variant-numeric: tabular-nums; }
+.adm-demo-pick span { color: var(--soft); font-size: var(--t-small); line-height: 1.35; text-wrap: pretty; }
+.adm-demo-pick:focus-visible, .adm-demo-open:focus-visible { outline: 2px solid var(--brand-amber, #d8a25e); outline-offset: 2px; }
+.adm-demo-open { align-self: flex-start; display: grid; place-items: center; width: 36px; height: 36px; margin: 10px 10px 0 0; border-radius: var(--r-sm); color: var(--soft); transition: background-color 150ms ease, color 150ms ease; }
+.adm-demo-open svg { rotate: -45deg; }
+@media (hover: hover) { .adm-demo-open:hover { background: rgb(var(--paper-rgb) / 0.1); color: var(--text); } }
+
+.adm-stu { padding-top: 4px; }
+.adm-stu-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; }
+.adm-stu-body { display: grid; gap: 10px; }
+.adm-think { display: flex; align-items: center; gap: 10px; color: var(--soft); }
+.adm-think i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; animation: adm-think 1.1s ease-in-out infinite; }
+@keyframes adm-think { 50% { opacity: 0.25; } }
+@media (prefers-reduced-motion: reduce) { .adm-think i { animation: none; } }
+.adm-tabs button.adm-tab { border: 0; background: none; font: inherit; font-size: var(--t-small); font-weight: 650; cursor: pointer; }
+.adm-tabs button.adm-tab.on { background: rgb(var(--paper-rgb) / 0.1); }
+
+.adm-case-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.adm-case { display: grid; align-content: start; gap: 8px; padding: 14px 16px; border-radius: var(--r-card); background: var(--row); border: 0.5px solid var(--row-line); }
+.adm-case-n { color: var(--faint); font-size: var(--t-caption); font-weight: 650; }
+.adm-case-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.adm-case input, .adm-case select { min-width: 0; max-width: 100%; padding: 7px 10px; border-radius: 10px; border: 1px solid var(--row-line); background: var(--ground); color: var(--text); font: inherit; font-size: 14px; font-variant-numeric: tabular-nums; }
+.adm-case input[type='number'] { width: 90px; }
+.adm-case input:focus-visible, .adm-case select:focus-visible { outline: 2px solid var(--brand-amber, #d8a25e); outline-offset: 2px; }
+.adm-case-why { color: var(--soft); }
+.adm-out { display: grid; gap: 8px; padding: 16px; border-radius: var(--r-card); background: rgb(var(--paper-rgb) / 0.06); border: 0.5px solid var(--row-line); }
+.adm-out p { margin: 0; }
+.adm-diff { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-variant-numeric: tabular-nums; }
+.adm-log { color: var(--text); }
+.adm-edits td small { color: var(--faint); }
+.adm-case > button, .adm-case > select { justify-self: start; }
+.adm-case > select, .adm-case-row select { width: 100%; }
+.adm-case-row select[aria-label='Semester'] { width: auto; }
+.adm-case-row:has(select[aria-label='Goal']) { flex-wrap: wrap; }

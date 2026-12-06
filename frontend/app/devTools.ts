@@ -1,5 +1,6 @@
 'use client'
 import { useEffect, useState } from 'react'
+import { hideUnbuilt } from '@/base/demoFlags'
 
 /* One dev-only switch for the overlays (Agentation, the riffs pager). Kept per browser; the toggle lives in DevFeedback. */
 const KEY = 'funda.dev.overlays'
@@ -54,7 +55,7 @@ export function setDevScenarios(on: boolean) {
 export function useDevScenarios(): boolean {
   const [on, setOn] = useState(false)
   useEffect(() => {
-    const sync = () => setOn(process.env.NODE_ENV === 'development' && readScenarios())
+    const sync = () => setOn(process.env.NODE_ENV === 'development' && !hideUnbuilt && readScenarios())
     sync()
     window.addEventListener(SC_EVENT, sync)
     return () => window.removeEventListener(SC_EVENT, sync)

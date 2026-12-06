@@ -1,6 +1,6 @@
 # Feature contract feed
 
-Base: `9e518116`
+Base: `7622ecb5`
 
 ## 1. Counts
 
@@ -312,7 +312,6 @@ Base: `9e518116`
 | GET | /api/admin/digest/scenario/{scenario_id} | — | — |
 | GET | /api/admin/digest/student/{sid} | — | — |
 | GET | /api/admin/edits | — | — |
-| GET | /api/admin/engine2/shadow | — | R-025; R-246 |
 | GET | /api/admin/feed | — | — |
 | GET | /api/admin/feedback | — | — |
 | GET | /api/admin/flags | — | R-134 |
@@ -339,19 +338,19 @@ Base: `9e518116`
 | GET | /api/admin/status | — | — |
 | GET | /api/admin/students | — | — |
 | GET | /api/admin/students/{sid}/conversation | — | — |
+| GET | /api/admin/students/{sid}/turns | — | — |
+| GET | /api/admin/students/{sid}/turns/{turn_id}/calls/{call_id} | — | — |
 | GET | /api/admin/time/personas | — | — |
 | GET | /api/admin/time/presets | — | R-053 |
 | GET | /api/admin/time/scenarios | — | — |
 | GET | /api/admin/time/scenarios/{sid} | — | — |
-| GET | /api/engine2/{sid}/evidence | — | R-233; R-248 |
 | GET | /api/engine2/{sid}/fit-band | — | R-022 |
-| GET | /api/engine2/{sid}/levels | — | R-023; R-024 |
-| GET | /api/engine2/{sid}/next | — | R-136; R-249 |
 | GET | /api/engine2/{sid}/plan-or-blocked | — | — |
-| GET | /api/engine2/{sid}/state | — | R-247; R-250 |
 | GET | /api/goals | — | — |
 | GET | /api/ground/events | — | R-235; R-260 |
 | GET | /api/health | — | — |
+| GET | /api/howtos | — | — |
+| GET | /api/howtos/{guide_id} | — | — |
 | GET | /api/models | — | R-046 |
 | GET | /api/onboarding/options | — | — |
 | GET | /api/onboarding/{draft_id} | — | — |
@@ -364,6 +363,8 @@ Base: `9e518116`
 | GET | /api/students/{sid}/changes/{version} | — | R-007; R-189; R-254 |
 | GET | /api/students/{sid}/changes/{version}/explanation | — | R-014 |
 | GET | /api/students/{sid}/conversation | — | — |
+| GET | /api/students/{sid}/gaps | — | — |
+| GET | /api/students/{sid}/habits | — | — |
 | GET | /api/students/{sid}/history | — | R-189 |
 | GET | /api/students/{sid}/memory | — | R-300 |
 | GET | /api/students/{sid}/memory/export | — | R-305 |
@@ -389,8 +390,14 @@ Base: `9e518116`
 | GET | /api/students/{sid}/today | — | R-227 |
 | GET | /api/threads/{tid} | — | — |
 | GET | /api/topics/{skill_id}/past-papers | — | R-165; R-191; R-199 |
+| GET | /engine2/shadow | — | — |
+| GET | /engine2/{sid}/evidence | — | — |
+| GET | /engine2/{sid}/levels | — | — |
+| GET | /engine2/{sid}/next | — | — |
+| GET | /engine2/{sid}/state | — | — |
 | PATCH | /api/admin/edit/course/{code} | request: CourseEdit | R-007 |
 | PATCH | /api/admin/edit/question/{qid} | request: QuestionEdit | — |
+| PATCH | /api/admin/edit/record/{sid} | request: RecordEdit | — |
 | PATCH | /api/admin/edit/student/{sid} | request: ProfileEdit | R-007 |
 | PATCH | /api/admin/students/{sid}/memory/{memory_id} | request: MemoryEdit | — |
 | PATCH | /api/onboarding/{draft_id} | request: Step | — |
@@ -400,6 +407,7 @@ Base: `9e518116`
 | POST | /api/admin/course-changes/draft | request: DraftIn | — |
 | POST | /api/admin/course-changes/preview | request: ChangeSet | — |
 | POST | /api/admin/course-changes/replay | — | — |
+| POST | /api/admin/course-changes/unmapped/{topic_id}/review | — | — |
 | POST | /api/admin/course-changes/{change_id}/revert | — | — |
 | POST | /api/admin/edit/score | request: ScoreIn | R-007 |
 | POST | /api/admin/flags/{question_id}/clear | — | — |
@@ -431,9 +439,11 @@ Base: `9e518116`
 | POST | /api/professor/turn/stream | request: TurnReq | R-042 |
 | POST | /api/sim/{sid}/week | request: Sim | — |
 | POST | /api/students/{sid}/blocks/{topic}/answers | request: BlockAnswers | — |
+| POST | /api/students/{sid}/board-tap | request: BoardTap | — |
 | POST | /api/students/{sid}/changes/{version}/feedback | request: Verdict | — |
 | POST | /api/students/{sid}/clock/advance | request: Advance | R-036 |
 | POST | /api/students/{sid}/goal | request: GoalReq | R-007 |
+| POST | /api/students/{sid}/habits/opt-in | request: OptIn | — |
 | POST | /api/students/{sid}/memory | request: MemoryIn | R-263; R-301 |
 | POST | /api/students/{sid}/memory/forget-all | — | R-304; R-305 |
 | POST | /api/students/{sid}/memory/pause | request: OnOff | R-305 |
@@ -507,12 +517,16 @@ Base: `9e518116`
 | GET | /api/admin/status |
 | GET | /api/admin/students |
 | GET | /api/admin/students/{sid}/conversation |
+| GET | /api/admin/students/{sid}/turns |
+| GET | /api/admin/students/{sid}/turns/{turn_id}/calls/{call_id} |
 | GET | /api/admin/time/personas |
 | GET | /api/admin/time/scenarios |
 | GET | /api/admin/time/scenarios/{sid} |
 | GET | /api/engine2/{sid}/plan-or-blocked |
 | GET | /api/goals |
 | GET | /api/health |
+| GET | /api/howtos |
+| GET | /api/howtos/{guide_id} |
 | GET | /api/onboarding/options |
 | GET | /api/onboarding/{draft_id} |
 | GET | /api/onboarding/{draft_id}/say |
@@ -522,6 +536,8 @@ Base: `9e518116`
 | GET | /api/students |
 | GET | /api/students/{sid}/blocks/{topic} |
 | GET | /api/students/{sid}/conversation |
+| GET | /api/students/{sid}/gaps |
+| GET | /api/students/{sid}/habits |
 | GET | /api/students/{sid}/model |
 | GET | /api/students/{sid}/options |
 | GET | /api/students/{sid}/plan-log |
@@ -534,13 +550,20 @@ Base: `9e518116`
 | GET | /api/students/{sid}/speech/say |
 | GET | /api/students/{sid}/speech/tts |
 | GET | /api/threads/{tid} |
+| GET | /engine2/shadow |
+| GET | /engine2/{sid}/evidence |
+| GET | /engine2/{sid}/levels |
+| GET | /engine2/{sid}/next |
+| GET | /engine2/{sid}/state |
 | PATCH | /api/admin/edit/question/{qid} |
+| PATCH | /api/admin/edit/record/{sid} |
 | PATCH | /api/admin/students/{sid}/memory/{memory_id} |
 | PATCH | /api/onboarding/{draft_id} |
 | POST | /api/admin/course-changes/apply |
 | POST | /api/admin/course-changes/draft |
 | POST | /api/admin/course-changes/preview |
 | POST | /api/admin/course-changes/replay |
+| POST | /api/admin/course-changes/unmapped/{topic_id}/review |
 | POST | /api/admin/course-changes/{change_id}/revert |
 | POST | /api/admin/flags/{question_id}/clear |
 | POST | /api/admin/lab/assess |
@@ -558,7 +581,9 @@ Base: `9e518116`
 | POST | /api/plux/turn |
 | POST | /api/sim/{sid}/week |
 | POST | /api/students/{sid}/blocks/{topic}/answers |
+| POST | /api/students/{sid}/board-tap |
 | POST | /api/students/{sid}/changes/{version}/feedback |
+| POST | /api/students/{sid}/habits/opt-in |
 | POST | /api/students/{sid}/memory/{memory_id}/pin |
 | POST | /api/students/{sid}/memory/{memory_id}/reject |
 | POST | /api/students/{sid}/nudges/{nid}/{status} |
@@ -715,7 +740,7 @@ Base: `9e518116`
 | R-230 | not built | — | — | no route by nature; data check sheet |
 | R-235 | not built | GET /api/ground/events; POST /api/ground | — | Graph-first ranking and fallback log served; recall bar unverified |
 | R-240 | not built | — | — | No served route implements this; unverified |
-| R-247 | not built | GET /api/engine2/{sid}/state | — | state route served; Q-UNIT and unit hashing unverified |
+| R-247 | not built | GET /api/engine2/{sid}/state | GET /api/engine2/{sid}/state | state route served; Q-UNIT and unit hashing unverified |
 | R-262 | not built | POST /api/ground | — | word-only fallback field exists; retrieval bars unverified |
 | R-264 | not built | — | — | no route by nature; bank pipeline unverified |
 | R-265 | not built | — | — | no route by nature; unverified |
@@ -736,8 +761,9 @@ Base: `9e518116`
 | R-ID | Status | Routes | Routes not in OpenAPI | Note |
 | --- | --- | --- | --- | --- |
 | R-013 | not built | — | — | no route by nature; evals not confirmed |
-| R-023 | not built | GET /api/engine2/{sid}/levels | — | levels route served; 2-item gate unverified |
-| R-025 | shadow | GET /api/admin/engine2/shadow | — | fast-K rule in shadow; shipping rule unverified |
+| R-023 | not built | GET /api/engine2/{sid}/levels | GET /api/engine2/{sid}/levels | levels route served; 2-item gate unverified |
+| R-024 | built | GET /api/engine2/{sid}/levels | GET /api/engine2/{sid}/levels | level names and card copy unverified |
+| R-025 | shadow | GET /api/admin/engine2/shadow | GET /api/admin/engine2/shadow | fast-K rule in shadow; shipping rule unverified |
 | R-029 | not built | — | — | no route found; clock advance exists, trigger unverified |
 | R-030 | not built | — | — | no route found; event fields unverified |
 | R-031 | not built | — | — | proposed: POST /api/students/{sid}/blocks/{topic}/answers |
@@ -747,7 +773,7 @@ Base: `9e518116`
 | R-048 | not built | — | — | no route found; resume logic unverified |
 | R-106 | not built | — | — | Blueprint routing not served; unverified |
 | R-122 | not built | — | — | No served route implements this; unverified |
-| R-136 | shadow | GET /api/engine2/{sid}/next | — | Shadow picker only; intent targets unverified |
+| R-136 | shadow | GET /api/engine2/{sid}/next | GET /api/engine2/{sid}/next | Shadow picker only; intent targets unverified |
 | R-137 | not built | — | — | No served route implements this; unverified |
 | R-138 | not built | — | — | No served route implements this; unverified |
 | R-141 | not built | — | — | No served route implements this; unverified |
@@ -772,14 +798,14 @@ Base: `9e518116`
 | R-225 | later | — | — | P2; not scheduled |
 | R-231 | not built | — | — | explain_path back not served; unverified |
 | R-232 | not built | — | — | No served route implements this; unverified |
-| R-233 | not built | GET /api/engine2/{sid}/evidence | — | Evidence route served; per-skill weights unverified |
+| R-233 | not built | GET /api/engine2/{sid}/evidence | GET /api/engine2/{sid}/evidence | Evidence route served; per-skill weights unverified |
 | R-234 | not built | — | — | No served route implements this; unverified |
 | R-243 | not built | — | — | No served route implements this; unverified |
 | R-244 | not built | POST /api/students/{sid}/outside/{skill} | — | Outside tick served; plan step and proof rule unverified |
-| R-246 | shadow | GET /api/admin/engine2/shadow | — | shadow verdicts served; switch and e12 arm d not built |
-| R-248 | not built | GET /api/engine2/{sid}/evidence | — | evidence route served; weight factors unverified |
-| R-249 | not built | GET /api/engine2/{sid}/next | — | picker route is shadow-tagged; filters and tie-break unverified |
-| R-250 | not built | GET /api/engine2/{sid}/state | — | state carries calibration; nightly batch and percentile unverified |
+| R-246 | shadow | GET /api/admin/engine2/shadow | GET /api/admin/engine2/shadow | shadow verdicts served; switch and e12 arm d not built |
+| R-248 | not built | GET /api/engine2/{sid}/evidence | GET /api/engine2/{sid}/evidence | evidence route served; weight factors unverified |
+| R-249 | not built | GET /api/engine2/{sid}/next | GET /api/engine2/{sid}/next | picker route is shadow-tagged; filters and tie-break unverified |
+| R-250 | not built | GET /api/engine2/{sid}/state | GET /api/engine2/{sid}/state | state carries calibration; nightly batch and percentile unverified |
 | R-251 | not built | — | — | no FSRS route on the base; unverified |
 | R-252 | not built | — | — | no trigger log route on the base; unverified |
 | R-254 | not built | GET /api/students/{sid}/changes/{version} | — | change cards served; factor naming unverified |

@@ -67,10 +67,14 @@ export default function DevStudent() {
     load(id)
   }, [open, load])
 
+  /* Switch the whole app: save the id, and reload so the page on screen reads as them too. A ?sid= in the URL beats
+     the saved id (api/client.ts sid()), so it is rewritten to the new one rather than left pointing at the old. */
   const use = (id: string) => {
     try { localStorage.setItem('funda.sid', id) } catch {}
     setSid(id)
-    load(id)
+    const u = new URL(window.location.href)
+    if (u.searchParams.has('sid')) { u.searchParams.set('sid', id); window.location.replace(u.toString()) }
+    else window.location.reload()
   }
 
   const save = async () => {
