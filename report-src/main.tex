@@ -4,6 +4,7 @@
 \documentclass[10pt,a4paper,twocolumn]{article}
 \usepackage[margin=17mm,top=19mm,bottom=19mm,columnsep=7mm,headsep=6mm]{geometry}
 \usepackage{plux-doc}
+\usepackage{pdfpages}
 \usepackage{pgfplots}\pgfplotsset{compat=1.18}
 \usepackage{algorithm}
 \usepackage[noend]{algpseudocode}
@@ -28,6 +29,7 @@
 % ---------------- front matter (not counted) ----------------
 \onecolumn
 \pagenumbering{roman}
+\includepdf[pages=1,pagecommand={\thispagestyle{empty}}]{../report/cover/r7/cover-final.pdf}
 \thispagestyle{empty}
 \begin{tikzpicture}[remember picture,overlay]
   \fill[fsPaper] (current page.north west) rectangle ([yshift=-118mm]current page.north east);

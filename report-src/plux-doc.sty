@@ -18,7 +18,7 @@
 \RequirePackage[most]{tcolorbox}
 \RequirePackage[font=normalsize,labelfont={bf,color=fsInk},textfont={color=fsInk2},justification=centering,skip=5pt]{caption}
 \RequirePackage[hidelinks]{hyperref}
-\usetikzlibrary{arrows.meta,positioning,calc}
+\usetikzlibrary{arrows.meta,positioning,calc,shadows.blur}
 
 % ---------------- type: Allo cuts ----------------
 % Text 420 (body), Label 640 (bold, heads), Display 720 (section numbers,
@@ -49,81 +49,131 @@
 % ---------------- colour ----------------
 \input{figstyle}
 \definecolor{plxPage}{HTML}{FBFAF7}
-\colorlet{plxText}{fsInk}
+\definecolor{plxInk}{HTML}{16171A}\definecolor{plxInk2}{HTML}{5A5D63}
+\definecolor{plxRule}{HTML}{E2DDD3}\definecolor{plxAcc}{HTML}{C2611A}
+\definecolor{plxAccD}{HTML}{EDA461}\definecolor{plxHead}{HTML}{1C1D16}
+\definecolor{plxCallout}{HTML}{F4EDE3}\definecolor{plxHeadInk}{HTML}{F4F1EC}
+\colorlet{plxText}{plxInk}
 \AtBeginDocument{\pagecolor{plxPage}\color{plxText}}
 
 % ---------------- running head ----------------
 \newcommand{\plxdocname}{Plux}
 \newcommand{\plxdoc}[1]{\renewcommand{\plxdocname}{#1}}
+\AtBeginDocument{\providecommand{\teamcode}{IIT\_5709}}
+\newcommand{\plx@secmark}{}
+\newcommand{\plxfoot}{\begin{tikzpicture}[remember picture,overlay]
+  \node[anchor=south west,inner sep=0pt] at (current page.south west) {\includegraphics[width=210mm,height=9.6mm]{sys/foot}};
+  \node[anchor=south east,inner sep=0pt,font=\plxLabel,text=plxInk] at ([xshift=-17mm,yshift=10.6mm]current page.south east) {\thepage};
+\end{tikzpicture}}
 \pagestyle{fancy}\fancyhf{}
-\renewcommand{\headrulewidth}{0pt}
-\fancyhead[L]{\plxNote\color{fsInk2}\textbf{Plux}\enspace\plxdocname}
-\fancyhead[R]{\plxNote\color{fsInk2}\thepage}
-\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\plxNote\color{fsInk2}\thepage}}
+\renewcommand{\headrulewidth}{0.2mm}
+\renewcommand{\headrule}{{\color{plxRule}\hrule height\headrulewidth}}
+\fancyhead[L]{\plxLabel\color{plxInk}\plx@secmark}
+\fancyhead[R]{\plxNote\color{plxInk2}\plxdocname\enspace\textperiodcentered\enspace Team \teamcode}
+\fancyfoot[C]{\plxfoot}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\plxfoot}}
+\renewcommand{\sectionmark}[1]{\gdef\plx@secmark{{\color{plxAcc}\thesection}\enspace #1}}
 
 % ---------------- headings ----------------
-% Section: big Display number in the decide blue, title in Label, then a
-% hairline. Subsection: Label in ink. Paragraph: run-in Label.
-\titleformat{\section}[block]
-  {\plxDisplay\fontsize{16.5}{19.5}\selectfont\color{fsInk}\raggedright\hyphenpenalty=10000}
-  {\color{fsDecide}\thesection}{0.45em}{}
-  [\vspace{2pt}{\color{fsRule}\titlerule[0.6pt]}]
-\titleformat{name=\section,numberless}[block]
-  {\plxDisplay\fontsize{16.5}{19.5}\selectfont\color{fsInk}\raggedright\hyphenpenalty=10000}{}{0pt}{}
-  [\vspace{2pt}{\color{fsRule}\titlerule[0.6pt]}]
-\titleformat{\subsection}{\plxLabel\fontsize{12}{14.5}\selectfont\color{fsInk}\raggedright\hyphenpenalty=10000}{\color{fsDecide}\thesubsection}{0.55em}{}
-\titleformat{\paragraph}[runin]{\plxLabel\color{fsInk}}{}{0pt}{}[.\enspace]
-% A head never sits alone at the foot of a page or column.
-\RequirePackage{needspace,etoolbox}
-\pretocmd{\section}{\needspace{4\baselineskip}}{}{}
-\titlespacing*{\section}{0pt}{16pt plus 2pt minus 2pt}{5pt}
-\titlespacing*{\subsection}{0pt}{11pt plus 1pt minus 1pt}{2.5pt}
+% Section: the frozen dark head (DESIGN.md s6), full width, bleeding to both
+% page edges, with the section's torn animal panel (img/sys/head-<key>.png):
+% kicker, title, one-line lede from heads.tex. Subsection: claim rows (s9),
+% the key number from claims.tex on the heading row, hairline below.
+\RequirePackage{needspace,etoolbox,cuted}
+\setlength\stripsep{0pt}
+% cuted v2.0 swaps #1 and ##1 in \check@floats, so a strip on a page with a
+% column float at its top crashes (\advance on a float box). Corrected copy:
+\def\check@floats#1{\begingroup\global#1\z@
+  \def\@elt##1{\setbox\@tempboxa\vbox{\copy ##1\vskip\floatsep}\global\advance#1 by\ht\@tempboxa}%
+  \ifx\@toplist\@empty\else\@toplist\fi\ifx\@botlist\@empty\else\@botlist\fi\endgroup}
+\newcommand{\hl}[1]{{\color{plxAccD}#1}}
+\newcommand{\sechead}[2]{\expandafter\gdef\csname plx@lede@\detokenize{#1}\endcsname{#2}}
+\newcommand{\secimg}[2]{\expandafter\gdef\csname plx@img@\detokenize{#1}\endcsname{#2}}
+\newcommand{\claim}[3]{\expandafter\gdef\csname plx@claim@\detokenize{#1}\endcsname{{#2}{#3}}}
+\newcommand{\plx@kicker}{Section}
+\newcommand{\plxkicker}[1]{\renewcommand{\plx@kicker}{#1}}
+\newlength{\plx@lm}
+\newcommand{\plx@band}[2]{% #1 number text, #2 title
+  \setlength{\plx@lm}{\dimexpr1in+\hoffset+\oddsidemargin\relax}%
+  \ifcsname plx@img@\detokenize{#2}\endcsname\edef\plx@i{\csname plx@img@\detokenize{#2}\endcsname}\else\def\plx@i{adapt}\fi
+  \noindent\makebox[\textwidth][l]{\hspace*{-\plx@lm}\begin{tikzpicture}[inner sep=0pt]
+    \node[anchor=north west] at (0,0) {\includegraphics[width=210mm,height=31mm]{sys/head-\plx@i}};
+    \node[anchor=base west,font=\plxLabel,text=plxAccD] at (17mm,-9.6mm) {\plx@kicker\if\relax\detokenize{#1}\relax\else\ #1\fi};
+    \node[anchor=base west,font=\plxLabel\fontsize{24}{24}\selectfont,text=plxHeadInk] at (16.6mm,-18.8mm) {#2};
+    \ifcsname plx@lede@\detokenize{#2}\endcsname
+    \node[anchor=base west,font=\plxLabel\fontsize{14}{14}\selectfont,text=plxHeadInk] at (17mm,-26.2mm) {\csname plx@lede@\detokenize{#2}\endcsname};\fi
+  \end{tikzpicture}}\par}
+\titleformat{\section}[block]{}{}{0pt}{\@gobble}
+\titleformat{name=\section,numberless}[block]{}{}{0pt}{\@gobble}
+\titlespacing*{\section}{0pt}{0pt}{0pt}
+\let\plx@oldsection\section
+\newcommand{\plx@sechead}[2]{% #1 star?, #2 title
+  \if@twocolumn
+    \begin{strip}\vspace*{2mm}\plx@band{#1}{#2}\vspace*{6mm}\end{strip}%
+  \else
+    \ifdim\pagetotal>0pt\vspace{6mm}\fi\needspace{60mm}\plx@band{#1}{#2}\vspace{5mm}%
+  \fi}
+\renewcommand{\section}{\@ifstar{\plx@ssec}{\plx@sec}}
+\newcommand{\plx@sec}[2][]{\plx@oldsection{#2}\plx@sechead{\thesection}{#2}\@afterheading}
+\newcommand{\plx@ssec}[1]{\plx@oldsection*{#1}\gdef\plx@secmark{#1}\plx@sechead{}{#1}\@afterheading}
+\newcommand{\plx@sub}[1]{\ifcsname plx@claim@\detokenize{#1}\endcsname
+    \expandafter\expandafter\expandafter\plx@claimrow\csname plx@claim@\detokenize{#1}\endcsname{#1}%
+  \else\parbox[b]{\linewidth}{\raggedright{\color{plxAcc}\thesubsection}\enspace#1}\fi
+  \par\vspace{1.2mm}{\color{plxRule}\hrule height 0.2mm}}
+\newcommand{\plx@claimrow}[3]{% number, label, title
+  \parbox[b]{\dimexpr\linewidth-31mm}{\raggedright{\color{plxAcc}\thesubsection}\enspace#3}\hfill
+  \parbox[b]{30mm}{\raggedleft{\plxDisplay\fontsize{16}{17}\selectfont\color{plxInk}#1}\\[-0.4mm]{\plxNote\normalsize\color{plxInk2}#2}}}
+\titleformat{\subsection}[block]{\plxLabel\fontsize{12.5}{14.5}\selectfont\color{plxInk}\hyphenpenalty=10000}{}{0pt}{\plx@sub}
+\titleformat{name=\subsection,numberless}[block]{\plxLabel\fontsize{12.5}{14.5}\selectfont\color{plxInk}\raggedright\hyphenpenalty=10000}{}{0pt}{}
+\titleformat{\paragraph}[runin]{\plxLabel\color{plxInk}}{}{0pt}{}[.\enspace]
+\titlespacing*{\subsection}{0pt}{12pt plus 2pt minus 2pt}{4pt}
 \titlespacing*{\paragraph}{0pt}{5pt}{0pt}
 
 % \weight{15\%}{Personalisation}: the quiet line under a section title that
 % names the rubric area it answers.
-\newcommand{\weight}[2]{{\plxNote\color{fsInk2}Rubric: #2, #1\par}\vspace{3pt}}
+\newcommand{\weight}[2]{{\plxNote\color{plxInk2}Rubric: #2, #1 of the score\par}\vspace{2pt}}
 
 % \lede{...}: the answer-first opening of a section, one step up from body.
-\newcommand{\lede}[1]{{\fontsize{11}{14.5}\selectfont\color{fsInk}#1\par}\vspace{4pt}}
+\newcommand{\lede}[1]{{\fontsize{10.5}{13.5}\selectfont\color{plxInk}#1\par}\vspace{3pt}}
 
 % ---------------- boxes ----------------
-\tcbset{plxbase/.style={enhanced,frame hidden,boxrule=0pt,arc=1.6mm,
-  left=3.2mm,right=3.2mm,top=2.4mm,bottom=2.4mm,before skip=6pt,after skip=7pt,
-  fontupper=\color{fsInk}}}
+\tcbset{plxbase/.style={enhanced,frame hidden,boxrule=0pt,arc=1.4mm,
+  left=3mm,right=3mm,top=2.4mm,bottom=2.4mm,before skip=6pt,after skip=7pt,
+  fontupper=\color{plxInk}}}
 % \finding{number}{sentence}: one result with its display number.
-\newtcolorbox{plxfinding}{plxbase,colback=white}
+\newtcolorbox{plxfinding}{plxbase,colback=plxCallout}
 \newcommand{\finding}[2]{\begin{plxfinding}
-  {\plxDisplay\fontsize{18}{20}\selectfont\color{fsDecide}#1}\par\vspace{1pt}
+  {\plxDisplay\fontsize{18}{20}\selectfont\color{plxInk}#1}\par\vspace{1pt}
   #2\end{plxfinding}}
 % \keyrow{n1}{l1}{n2}{l2}{n3}{l3}: three numbers side by side.
-\newcommand{\keyrow}[6]{\begin{tcolorbox}[plxbase,colback=white,left=2mm,right=2mm]
-  \begin{tabularx}{\linewidth}{@{}XXX@{}}
-  {\plxDisplay\fontsize{17}{19}\selectfont\color{fsDecide}#1} &
-  {\plxDisplay\fontsize{17}{19}\selectfont\color{fsDecide}#3} &
-  {\plxDisplay\fontsize{17}{19}\selectfont\color{fsDecide}#5}\\[1pt]
-  \raggedright #2 & \raggedright #4 & \raggedright\arraybackslash #6
-  \end{tabularx}\end{tcolorbox}}
+\newcommand{\keyrow}[6]{\par\vspace{4pt}\noindent
+  \begin{tabularx}{\linewidth}{@{}X@{\hspace{3mm}}X@{\hspace{3mm}}X@{}}
+  {\color{plxRule}\rule{\linewidth}{0.2mm}} & {\color{plxRule}\rule{\linewidth}{0.2mm}} & {\color{plxRule}\rule{\linewidth}{0.2mm}}\\[-1mm]
+  {\plxDisplay\fontsize{20}{22}\selectfont\color{plxAcc}#1} &
+  {\plxDisplay\fontsize{20}{22}\selectfont\color{plxInk}#3} &
+  {\plxDisplay\fontsize{20}{22}\selectfont\color{plxInk}#5}\\[1pt]
+  \raggedright\color{plxInk2}#2 & \raggedright\color{plxInk2}#4 & \raggedright\arraybackslash\color{plxInk2}#6
+  \end{tabularx}\par\vspace{5pt}}
 % \open{...}: what is not measured yet, said once, plainly.
-\newtcolorbox{plxopen}{plxbase,colback=fsPaper}
-\newcommand{\open}[1]{\begin{plxopen}{\plxLabel\color{fsInk2}Not measured yet.}\enspace #1\end{plxopen}}
+\newtcolorbox{plxopen}{plxbase,colback=plxCallout}
+\newcommand{\open}[1]{\begin{plxopen}{\plxLabel\color{plxInk}Not measured yet.}\enspace #1\end{plxopen}}
 % \aside{title}{text}: a worked example or a definition.
-\newtcolorbox{plxaside}[1]{plxbase,colback=fsDecideSoft!35,
-  title={\plxLabel\color{fsDecideInk}#1},coltitle=fsDecideInk,colbacktitle=fsDecideSoft!35,
+\newtcolorbox{plxaside}[1]{plxbase,colback=plxCallout,
+  title={\plxLabel\color{plxInk}#1},coltitle=plxInk,colbacktitle=plxCallout,
   attach title to upper={\par\vspace{2pt}},fonttitle=\plxLabel}
 \newcommand{\aside}[2]{\begin{plxaside}{#1}#2\end{plxaside}}
 
 % ---------------- lists, tables, captions ----------------
 \setlist{leftmargin=1.2em,itemsep=2pt,topsep=3pt,parsep=0pt}
-\setlist[itemize]{label={\color{fsDecide}\raisebox{0.15ex}{\scalebox{0.8}{$\bullet$}}}}
-\setlist[enumerate]{label={\plxLabel\color{fsDecide}\arabic*}}
+\setlist[itemize]{label={\color{plxAcc}\raisebox{0.15ex}{\scalebox{0.8}{$\bullet$}}}}
+\setlist[enumerate]{label={\plxLabel\color{plxAcc}\arabic*}}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
-\newcommand{\thead}[1]{{\plxLabel\color{fsInk2}#1}}
+\newcommand{\thead}[1]{{\plxLabel\color{plxInk2}#1}}
 \captionsetup[table]{position=top,skip=4pt}
 \DeclareCaptionFont{plxcap}{\plxNote}
-\captionsetup{textfont={plxcap,color=fsInk},labelfont={bf,color=fsInk},labelsep=quad}
+\captionsetup{textfont={plxcap,color=plxInk2},labelfont={bf,color=plxInk},labelsep=quad}
 \captionsetup[figure]{skip=6pt}
 \setlength{\textfloatsep}{14pt plus 2pt minus 2pt}
 \setlength{\dbltextfloatsep}{14pt plus 2pt minus 2pt}
@@ -140,26 +190,37 @@
 % \screen{width}{image}{label}: a real UI screenshot in a slightly rounded
 % frame with a hairline, its label underneath. Shots are 16:10.
 \newcommand{\screen}[3]{\begin{tikzpicture}[baseline]
+  \fill[plxPage,rounded corners=1.4mm,blur shadow={shadow xshift=0mm,shadow yshift=-0.7mm,shadow blur radius=1.6mm,shadow opacity=22}] (0,0) rectangle (#1,0.625*#1);
   \begin{scope}
-  \clip[rounded corners=0.6mm] (0,0) rectangle (#1,0.625*#1);
+  \clip[rounded corners=1.4mm] (0,0) rectangle (#1,0.625*#1);
   \node[anchor=north west,inner sep=0pt] at (0,0.625*#1) {\includegraphics[width=#1]{#2}};
   \end{scope}
-  \draw[fsInk!35,line width=0.4pt,rounded corners=0.6mm] (0,0) rectangle (#1,0.625*#1);
   \if\relax\detokenize{#3}\relax\else
-  \node[anchor=north,inner sep=0pt,text width=#1,align=center,font=\plxNote,text=fsInk2] at (0.5*#1,-1.6mm) {#3};\fi
+  \node[anchor=north,inner sep=0pt,text width=#1,align=center,font=\plxNote,text=plxInk2] at (0.5*#1,-2.4mm) {#3};\fi
 \end{tikzpicture}}
 % \screencrop{width}{height}{image}{x-shift}{y-shift}{scale-width}{label}: a
 % detail crop of a shot (shift and scale the image under a fixed frame).
 \newcommand{\screencrop}[7]{\begin{tikzpicture}[baseline]
+  \fill[plxPage,rounded corners=1.4mm,blur shadow={shadow xshift=0mm,shadow yshift=-0.7mm,shadow blur radius=1.6mm,shadow opacity=22}] (0,0) rectangle (#1,#2);
   \begin{scope}
-  \clip[rounded corners=0.6mm] (0,0) rectangle (#1,#2);
+  \clip[rounded corners=1.4mm] (0,0) rectangle (#1,#2);
   \node[anchor=north west,inner sep=0pt] at (#4,#2+#5) {\includegraphics[width=#6]{#3}};
   \end{scope}
-  \draw[fsInk!35,line width=0.4pt,rounded corners=0.6mm] (0,0) rectangle (#1,#2);
   \if\relax\detokenize{#7}\relax\else
-  \node[anchor=north,inner sep=0pt,text width=#1,align=center,font=\plxNote,text=fsInk2] at (0.5*#1,-1.6mm) {#7};\fi
+  \node[anchor=north,inner sep=0pt,text width=#1,align=center,font=\plxNote,text=plxInk2] at (0.5*#1,-2.4mm) {#7};\fi
 \end{tikzpicture}}
 \graphicspath{{img/demo/}{img/}}
+\secimg{The problem and who has it}{problem}\secimg{Data and knowledge base}{data}
+\secimg{Personalisation}{personal}\secimg{Adaptation}{adapt}\secimg{Mastery}{mastery}
+\secimg{Experience and conversation}{experience}\secimg{Engineering}{eng}
+\secimg{Evaluation, iteration and limits}{eval}\secimg{References}{refs}
+\secimg{What we collected}{collect}\secimg{How it is shaped}{shape}\secimg{How we checked it}{check}
+\secimg{Gaps, stated plainly}{gaps}\secimg{Student profiles}{profiles}\secimg{Where each kind of data lives}{where}
+\secimg{Who it is for, and what we heard}{survey}\secimg{The principles behind the screens}{craft}
+\secimg{From hello to a first proof}{today}\secimg{Today, Plan and the trail}{plan}\secimg{Skills as cards}{learn}
+\secimg{Arena, Notebook, You and the Board}{prove}\secimg{A conversation that remembers}{voice}
+\secimg{Change you can see}{adapt}\secimg{The design system}{ux}\secimg{Why it is hard to copy, and how it got here}{front}
+\AtEndPreamble{\InputIfFileExists{heads}{}{}\InputIfFileExists{claims}{}{}}
 
 % \fig{macro}: a figure macro centred at its drawn size (never scaled).
 \newcommand{\fig}[1]{{\centering #1\par}}
