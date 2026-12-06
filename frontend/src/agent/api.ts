@@ -39,6 +39,8 @@ export interface PluxReply {
   deeper?: boolean
   /** A deeper pass's reply cites a note and replaces the first one (`done.improved`). */
   improved?: boolean
+  /** A voiced turn (TurnOpts.voice): one stored line per spoken sentence, played by ref (router.py `say`). */
+  says?: { say: string; ref: string }[]
 }
 
 /** search_notes' result (tools.py: `{notes: [{id, text, pages, sources}]}`) as retrieval rows, best first. */
@@ -158,7 +160,11 @@ export const approveProposal = (id: number) => post<{ status: string; id?: numbe
 /** Not now (POST …/proposals/{id}/decline). */
 export const declineProposal = (id: number) => post<{ status: string }>(`${me()}/proposals/${id}/decline`, { reason: 'something_else' })
 
-type TurnEvent = { type?: string; delta?: string; fallback?: boolean; turn_id?: string | null; lane?: string; cites?: unknown; sources?: unknown; name?: string; kind?: string; data?: unknown; context?: unknown; remembered?: unknown; thread_id?: string | null; result?: unknown; proposal?: unknown; deeper?: boolean; improved?: boolean }
+/** What a finished live turn carries beyond the dock's Turn type: the lane that answered and the passage ids it cited.
+ *  Set only on a turn that finished here (agent.ts runLive); a restored history turn has neither. */
+export type LiveMeta = { lane?: string; cites?: string[] }
+
+type TurnEvent = { type?: string; delta?: string; fallback?: boolean; turn_id?: string | null; lane?: string; cites?: unknown; sources?: unknown; name?: string; kind?: string; data?: unknown; context?: unknown; remembered?: unknown; thread_id?: string | null; result?: unknown; proposal?: unknown; deeper?: boolean; improved?: boolean; say?: string; ref?: string }
 
 /** A `show` event (tools.py): something the reply wants drawn next to its words (lesson, cards, map, choice, …). */
 export interface Show {
@@ -191,6 +197,7 @@ export function parseTurnStream(raw: string, allowEmpty = false): PluxReply {
   const proposals: ProposalCard[] = []
   let proposed = false
   const keep = (p: ProposalCard | null) => { if (p && !proposals.some((x) => x.id === p.id)) proposals.push(p) }
+  const says: { say: string; ref: string }[] = []
   for (const line of raw.split(/\r?\n/)) {
     // A malformed record is ignored; the rest of the stream still counts.
     const event = parseEventLine(line)
@@ -210,6 +217,7 @@ export function parseTurnStream(raw: string, allowEmpty = false): PluxReply {
       if (sh?.kind === 'proposal') keep(proposalIn(sh.data))
       else if (sh) shows.push(sh)
     }
+    if (event.type === 'say' && typeof event.ref === 'string' && typeof event.say === 'string') says.push({ say: event.say, ref: event.ref })
     if (event.type === 'done') (done = event), keep(proposalIn(event.proposal))
   }
   if (!done) throw new Error('Plux stream ended before done')
@@ -218,7 +226,7 @@ export function parseTurnStream(raw: string, allowEmpty = false): PluxReply {
   for (const c of cites) text = text.split(` [${c}]`).join('').split(`[${c}]`).join('')
   text = text.trim()
   if (!text && !allowEmpty) throw new Error('Plux returned no text')
-  return { text, turnId: done?.turn_id ?? undefined, fallback: Boolean(done?.fallback), lane: done?.lane, cites, sources, tools, shows, room: asRoom(done?.context), remembered: asRemembered(done?.remembered), threadId: typeof done?.thread_id === 'string' && done.thread_id ? done.thread_id : undefined, reads, proposals, proposed: proposed || proposals.length > 0, deeper: done?.deeper === true, improved: done?.improved === true }
+  return { text, turnId: done?.turn_id ?? undefined, fallback: Boolean(done?.fallback), lane: done?.lane, cites, sources, tools, shows, room: asRoom(done?.context), remembered: asRemembered(done?.remembered), threadId: typeof done?.thread_id === 'string' && done.thread_id ? done.thread_id : undefined, reads, proposals, proposed: proposed || proposals.length > 0, deeper: done?.deeper === true, improved: done?.improved === true, ...(says.length ? { says } : {}) }
 }
 
 export interface TurnOpts {
@@ -234,6 +242,12 @@ export interface TurnOpts {
   onText?: (soFar: string) => void
   /** The deeper pass for this turn id: the backend searches first and answers again; no text unless it improved. */
   deeperOf?: string
+  /** PRD v2 §3.4: speak the reply (`say` events) and, for a spoken turn, a reflex line first. */
+  voice?: boolean
+  /** How the words arrived: typed, held to talk, or a hands-free call. */
+  mode?: 'type' | 'ptt' | 'call'
+  /** The reflex line's ref, as soon as it arrives (before the reply), so it can play while Plux thinks (R-101). */
+  onReflex?: (ref: string) => void
 }
 
 /** The backend can't be reached: no connection, or a gateway that says so (502/503/504). The sidebar falls back to
@@ -259,7 +273,8 @@ export async function pluxTurn(text: string, opts: TurnOpts = {}): Promise<PluxR
         off_record: Boolean(opts.offRecord),
         page: opts.page ?? { screen: 'talk' },
         lane: 'main',
-        ...(opts.deeperOf ? { deeper_of: opts.deeperOf } : {})
+        ...(opts.deeperOf ? { deeper_of: opts.deeperOf } : {}),
+        ...(opts.voice ? { voice: true, mode: opts.mode ?? 'type' } : {})
       })
     })
   } catch (e) {
@@ -268,7 +283,7 @@ export async function pluxTurn(text: string, opts: TurnOpts = {}): Promise<PluxR
   }
   if ([502, 503, 504].includes(response.status)) throw new Unreachable(`Plux turn failed: ${response.status}`)
   if (!response.ok) throw new Error(`Plux turn failed: ${response.status}`)
-  if (!response.body || !opts.onText) return parseTurnStream(await response.text(), !!opts.deeperOf)
+  if (!response.body || !(opts.onText || opts.onReflex)) return parseTurnStream(await response.text(), !!opts.deeperOf)
   // Read the stream as it comes, handing the words so far to the caller; the whole body is parsed once at the end.
   const reader = response.body.getReader()
   const dec = new TextDecoder()
@@ -287,8 +302,9 @@ export async function pluxTurn(text: string, opts: TurnOpts = {}): Promise<PluxR
       const ev = parseEventLine(l)
       if (ev?.type === 'text') {
         soFar += ev.delta ?? ''
-        opts.onText(soFar)
+        opts.onText?.(soFar)
       }
+      if (ev?.type === 'reflex' && typeof ev.ref === 'string') opts.onReflex?.(ev.ref)
     }
   }
   return parseTurnStream(raw + tail, !!opts.deeperOf)
@@ -310,11 +326,14 @@ export const TURN_MAX = 4000
 
 /** Why hold-to-talk is off in a live call, or null when it can be used. While the config loads, or when it can't be
  *  read, the line stays neutral: it doesn't claim voice is off. */
-export function holdOffLine(cfg: SpeechConfig | 'loading' | 'error'): string | null {
+export function holdOffLine(cfg: SpeechConfig | 'loading' | 'error', canHear = false): string | null {
   if (cfg === 'loading') return 'Checking voice. You can type meanwhile.'
   if (cfg === 'error') return 'Couldn’t check voice just now. Type instead.'
   if (!cfg.enabled) return 'Voice is off on this server. Type instead.'
-  // GAP: speech-to-text runs in the browser (config.stt.device "wasm"), and this build has no STT runtime to load it,
-  // and the server has no audio route to send speech to. Until one lands, a live call can't hear the student.
-  return 'Plux can’t hear speech yet. Type instead.'
+  // Speech to text runs on this device (Parakeet, voice/stt.ts): only a build with SPEECH=parakeet carries it.
+  return canHear ? null : 'This build can’t hear speech. Type instead.'
 }
+
+/** Barge-in (R-102): the stored reply becomes the lines the student heard. Never throws. */
+export const markHeard = (turnId: string, upto: number) =>
+  post<{ stored: boolean }>('/api/plux/heard', { student_id: sid(), turn_id: turnId, upto }).catch(() => null)

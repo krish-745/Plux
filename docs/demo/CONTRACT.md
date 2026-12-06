@@ -123,6 +123,12 @@ After the tech lead's engine merge, 27 route snapshots across the three were ide
 degree, deck, arena, model, pass, profile. Re-run that comparison after this merge, against the same database state.
 Only intended differences may appear, and each one is named.
 
+Merge of `v2-final` (46 commits, 6 Dec evening): 25 of 27 snapshots identical on a copy of the demo database. The named
+difference: C011's goal map gains Quantitative Aptitude (tech-1's "preserve cross-programme goal links", dd5ca32e), so
+`/model` and `/today` count 12 more course topics (223 → 235) and, after a reset, list 47 topics with 2 practising
+(was 46 with 1). C011's plan, week, semester, degree, deck and Arena are unchanged. After the reset the weeks read
+479/42, 300/28 and 480/29, and the history replays 4 Notebook items and 2 Arena rounds each.
+
 ## Tests that must stay green
 
 - Frontend: `pnpm typecheck`; `pnpm test` (onboarding: 72 passed, 2 skipped); `pnpm build` with both judge flags.

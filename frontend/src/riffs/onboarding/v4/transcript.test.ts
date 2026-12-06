@@ -24,6 +24,14 @@ describe('rows', () => {
     rows[2]!.grade = 'DD'
     expect(ready(rows)).toBe(true)
   })
+  it('shows the printed code and sends our list’s code for a matched row', () => {
+    const [m, n] = toEditRows([
+      row({ course_code: 'MEX04', printed_code: 'ME1102', matched: 'title', course_name: 'Engineering Mechanics', credits: 4 }),
+      row({ course_code: 'ZZ9', printed_code: 'ZZ9', matched: 'none', in_catalogue: false })
+    ])
+    expect([m?.printed, m?.code, m?.matched, n?.matched]).toEqual(['ME1102', 'MEX04', true, false])
+    expect(confirmBody([m!]).rows[0]?.course_code).toBe('MEX04')
+  })
   it('sends points and pass or fail, and leaves out no-grade courses', () => {
     const rows = toEditRows([row({ grade_points: 0, grade_raw: 'FF', result: 'fail' }), row({ course_code: 'NS101', credits: 0, grade_points: null, grade_raw: 'PP' })])
     expect(confirmBody(rows)).toEqual({ rows: [{ term: 1, course_code: 'MA101', credits: 6, grade_points: 0, result: 'fail' }] })

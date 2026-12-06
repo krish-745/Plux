@@ -60,3 +60,16 @@ def test_supertonic_audio_is_resampled_to_24k_without_scipy():
     peak = np.argmax(np.abs(np.fft.rfft(y)))  # 1 Hz bins over one second
     assert peak == 440 and 0.9 < np.abs(y).max() < 1.1
     assert len(_resample(np.zeros(0, np.float32), 44100)) == 0
+
+
+def test_each_piece_loses_its_padding_but_keeps_a_short_breath():
+    import numpy as np
+
+    from engines import KEEP_HEAD_S, KEEP_TAIL_S, RATE, trim
+
+    voice = np.full(RATE, 0.3, np.float32)  # 1 s of sound
+    padded = np.concatenate([np.zeros(int(0.35 * RATE), np.float32), voice, np.zeros(int(0.7 * RATE), np.float32)])
+    out = trim(padded)
+    assert abs(len(out) / RATE - (1 + KEEP_HEAD_S + KEEP_TAIL_S)) < 0.01
+    silent = np.zeros(RATE, np.float32)
+    assert len(trim(silent)) == RATE  # nothing to find: left as it is

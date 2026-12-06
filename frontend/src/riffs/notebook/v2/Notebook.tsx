@@ -697,9 +697,10 @@ function OnePage({ book }: { book: Book }) {
   const weak = f.sections.filter((x) => masteryOf(x.skill) !== 'proven')
   const key = (sk: string) => f.sections.find((x) => x.skill === sk)?.blocks.find((b) => b.kind === 'text' || b.kind === 'citation' || b.kind === 'own')
   const misses = f.sections.flatMap((x) => x.blocks).filter((b) => b.kind === 'question')
-  // GAP: download builds the page here from sample PAPER counts; no export route (A-149, T267 B4).
+  // GAP: no export route (A-149, T267 B4), so the page is built here. The paper counts are sample (PAPER), so the file
+  // never carries them, and the screen shows them only in the sample notebook (audit fix, 6 Dec).
   const download = () => {
-    const md = [`# ${book.title}: one page`, '', ...weak.map((x) => `- **${x.skill}**${PAPER[x.skill] ? ` (asked ${PAPER[x.skill]}×)` : ''}: ${key(x.skill)?.text ?? 'nothing kept yet'}`), '', '## Your mistakes', ...misses.map((b) => `- ${b.text} → ${b.right}`)].join('\n')
+    const md = [`# ${book.title}: one page`, '', ...weak.map((x) => `- **${x.skill}**: ${key(x.skill)?.text ?? 'nothing kept yet'}`), '', '## Your mistakes', ...misses.map((b) => `- ${b.text} → ${b.right}`)].join('\n')
     const url = URL.createObjectURL(new Blob([md], { type: 'text/markdown' }))
     const a = document.createElement('a')
     a.href = url
@@ -711,7 +712,7 @@ function OnePage({ book }: { book: Book }) {
     <CheatSheet
       course={book.title}
       exam={book.exam?.split(' in ')[0] ?? 'Next exam'}
-      sections={weak.map((x) => ({ skill: x.skill, line: key(x.skill)?.text ?? 'Nothing kept yet. Make me notes can fill this from class notes.', asked: hideUnbuilt ? undefined : PAPER[x.skill] }))}
+      sections={weak.map((x) => ({ skill: x.skill, line: key(x.skill)?.text ?? 'Nothing kept yet. Make me notes can fill this from class notes.', asked: hideUnbuilt || s.status !== 'sample' ? undefined : PAPER[x.skill] }))}
       misses={misses.map((b) => ({ q: b.text, right: b.right ?? '' }))}
       onDownload={download}
     />

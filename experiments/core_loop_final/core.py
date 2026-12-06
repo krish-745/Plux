@@ -20,6 +20,7 @@ from .behavior import rapid_guess
 from .config import LoopConfig
 from .items import ItemConfig, guess_floor, to_b
 from .mastery import MasteryScore, Signal
+from .mastery_b1pl import B1PLMastery
 from .models import LearnerGlobal, SkillModel, irt_weight
 from .reviews import GOOD, Card, on_review, on_review_confirm
 from .stuck import is_stuck
@@ -55,6 +56,9 @@ class AnswerEvent:
     hint_kinds: tuple[str, ...] = ()
     revealed: bool = False
     active_ms: int | None = None
+    answer_changed: bool = False  # changed the chosen answer before submitting
+    timed: bool = False  # answered inside a timed, mock or mixed set (Advanced proven needs one hard timed pass)
+    resources_before: int | None = None  # lessons opened on the skill since the last answer; None = engine counts
 
 
 @dataclass
@@ -96,8 +100,22 @@ class SkillState:
     episode_attempts: int = 0  # practice answers with a first try this episode (no episode counter existed before)
     stuck: bool = False  # wheel-spinning: see stuck.is_stuck
 
-    def score(self) -> MasteryScore:
-        return MasteryScore.from_dict(self.mastery) if self.mastery else MasteryScore()
+    def score(self) -> MasteryScore | B1PLMastery:
+        """The stored mastery state, in the engine it was made with; a skill with no answers gets B1PL."""
+        return mastery_from(self.mastery)
+
+
+def mastery_from(d: dict | None, engine: str = "b1pl") -> MasteryScore | B1PLMastery:
+    if d:
+        return B1PLMastery.from_dict(d) if d.get("engine") == "b1pl" else MasteryScore.from_dict(d)
+    return B1PLMastery() if engine == "b1pl" else MasteryScore()
+
+
+def level_of(st: SkillState, ms) -> str | None:
+    """None (not proven) | proven | advanced."""
+    if st.status != "proven":
+        return None
+    return "advanced" if getattr(ms, "advanced_at", None) else "proven"
 
 
 @dataclass
@@ -242,14 +260,27 @@ def next_question(st: SkillState, g: LearnerGlobal, items: list[Item], v: Versio
 
 
 # ------------------------------------------------------------------------------------------------ record answer
-def signal_for(e: AnswerEvent, item: Item, first_exposure: bool) -> Signal:
+def skill_band(items: list[Item], v: Versions, icfg: ItemConfig) -> tuple[float | None, float | None]:
+    """(typical b, hard band) of a skill: median and 2/3 quantile of its bank's b."""
+    bs = sorted(item_b(it, v, icfg) for it in items)
+    if not bs:
+        return None, None
+    q = lambda f: bs[min(len(bs) - 1, int(f * (len(bs) - 1) + 0.5))]  # noqa: E731
+    return q(0.5), q(2 / 3)
+
+
+def signal_for(e: AnswerEvent, item: Item, first_exposure: bool, *, b: float | None = None, c: float = 0.0,
+               band: tuple[float | None, float | None] = (None, None),
+               long_formats: tuple[str, ...] = ()) -> Signal:
     return Signal(at=e.at, kind="confirm" if e.mode in (CONFIRM, REVIEW_CONFIRM) else "practice",
                   item_id=item.id, family=item.family, fmt=item.format, n_options=item.n_options,
                   difficulty=float(item.difficulty if item.difficulty is not None else 5.5),
                   first_correct=e.first_correct, final_correct=e.final_correct, attempts=e.attempts,
                   hints_before_first=e.hints_before_first, hint_kinds=tuple(e.hint_kinds), revealed=e.revealed,
                   active_ms=e.active_ms, expected_ms=item.expected_ms, first_exposure=first_exposure,
-                  quiz_score=None)
+                  quiz_score=None, b=b, c=c, b_ref=band[0], b_hard=band[1],
+                  resources_before=e.resources_before or 0, answer_changed=e.answer_changed, timed=e.timed,
+                  long_answer=item.format in long_formats)
 
 
 def _clear_episode(st: SkillState) -> None:
@@ -258,8 +289,9 @@ def _clear_episode(st: SkillState) -> None:
 
 
 def apply_answer(st: SkillState, g: LearnerGlobal, item: Item, e: AnswerEvent, v: Versions, icfg: ItemConfig,
-                 cfg: LoopConfig) -> dict:
-    """Update every model for one answered question. Returns the log row (pre-answer predictions included)."""
+                 cfg: LoopConfig, skill_items: list[Item] | None = None) -> dict:
+    """Update every model for one answered question. Returns the log row (pre-answer predictions included).
+    skill_items: the skill's bank, for B1PL's typical and hard difficulty (None keeps the last ones stored)."""
     if item.skill_id != st.skill_id or e.skill_id != st.skill_id:
         raise ValueError(f"item {item.id} is not on skill {st.skill_id}")
     b, c = item_b(item, v, icfg), item_c(item, icfg)
@@ -293,8 +325,11 @@ def apply_answer(st: SkillState, g: LearnerGlobal, item: Item, e: AnswerEvent, v
         st.card = st.card + [(e.at.isoformat(), fsrs_grade)]
 
     # mastery and status
-    ms = st.score()
-    sig = signal_for(e, item, first_exposure)
+    ms = mastery_from(st.mastery, cfg.mastery_engine)
+    b1pl = isinstance(ms, B1PLMastery)
+    band = skill_band(skill_items, v, icfg) if skill_items else (None, None)
+    sig = signal_for(e, item, first_exposure, b=b, c=c, band=band, long_formats=cfg.long_formats)
+    level_before = level_of(st, ms)
     certified = False
     if e.mode == PRACTICE:
         ms.update(sig)
@@ -320,11 +355,15 @@ def apply_answer(st: SkillState, g: LearnerGlobal, item: Item, e: AnswerEvent, v
         elif st.status == "practising" and ms.wants_confirm():
             st.pending = None  # a failed confirm sends the learner back to practice before another check
     elif e.mode == REVIEW:
+        if b1pl:
+            ms.update(sig)  # B1PL keeps learning after the proof (Advanced proven needs hard and timed passes)
         if st.status == "proven":
             st.retention = on_review(st.retention or "retained", bool(e.first_correct) and not e.revealed)
             if st.retention == "at_risk":
                 st.pending = REVIEW_CONFIRM
     elif e.mode == REVIEW_CONFIRM:
+        if b1pl:
+            ms.update(sig)
         ok = bool(e.first_correct) and e.hints_before_first == 0 and not e.revealed
         st.retention = on_review_confirm(st.retention or "at_risk", ok)
         st.pending = None
@@ -334,6 +373,8 @@ def apply_answer(st: SkillState, g: LearnerGlobal, item: Item, e: AnswerEvent, v
             _clear_episode(st)
     else:
         raise ValueError(f"unknown mode {e.mode}")
+    if b1pl and st.status == "proven" and not ms.advanced_at and ms.advanced_ready():
+        ms.mark_advanced(e.at)
     st.mastery = ms.to_dict()
     st.seen[item.id] = st.seen.get(item.id, 0) + 1
     st.last_at = e.at.isoformat()
@@ -347,6 +388,9 @@ def apply_answer(st: SkillState, g: LearnerGlobal, item: Item, e: AnswerEvent, v
         "theta_before": theta_before, "var_before": var_before, "theta_after": st.model.theta,
         "var_after": st.model.var, "learner_theta_before": g_theta_before, "calib_ok": calib_ok, "rapid_guess": rapid,
         "mastery_score": ms.score(), "certified": certified, "fsrs_grade": fsrs_grade,
+        "mastery_engine": "b1pl" if b1pl else "s2", "level_before": level_before, "level_after": level_of(st, ms),
+        "advanced_score": ms.advanced_score() if b1pl else None, "answer_changed": e.answer_changed,
+        "timed": e.timed, "resources_before": e.resources_before or 0,
         "status_before": status_before, "status_after": st.status, "retention_before": retention_before,
         "retention_after": st.retention, "item_version": v.item_version, "fsrs_version": v.fsrs_version,
         "config": cfg.digest(),
@@ -359,6 +403,10 @@ def view(st: SkillState, v: Versions, now: datetime, cfg: LoopConfig) -> dict:
     return {"learner_id": st.learner_id, "skill_id": st.skill_id, "status": st.status, "retention": st.retention,
             "pending": st.pending, "stage": st.stage, "mastery_score": round(ms.score(), 4),
             "mastery_bar": ms.to_dict()["params"]["bar"], "wants_confirm": ms.wants_confirm(),
+            "mastery_engine": getattr(ms, "engine", "s2"), "level": level_of(st, ms),
+            "advanced_at": getattr(ms, "advanced_at", None),
+            "advanced_score": round(ms.advanced_score(), 4) if isinstance(ms, B1PLMastery)
+            and ms.advanced_score() is not None else None,
             "theta": st.model.theta, "var": st.model.var, "answers": st.model.n,
             "review_due_at": due.isoformat() if due else None,
             "review_due_now": bool(st.status == "proven" and review_due(due, now, cfg)),

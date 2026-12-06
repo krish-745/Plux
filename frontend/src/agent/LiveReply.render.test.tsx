@@ -4,7 +4,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { Turn } from '@/mvp/dock'
-import LiveReply from './LiveReply'
+import LiveReply, { FALLBACK_LINE } from './LiveReply'
 import * as agentStore from './agent'
 
 afterEach(cleanup)
@@ -54,9 +54,10 @@ describe('LiveReply', () => {
   it('draws the words, the links, the choice and the cites with the chat parts', () => {
     const ask = vi.fn()
     const { container } = render(<LiveReply t={done} onAsk={ask} turnId="t1" />)
-    expect(container.querySelector('.cht-said')?.textContent).toContain('Two cards are shaky')
-    expect(screen.getByRole('link', { name: /Open the lesson on the Board/ }).getAttribute('href')).toBe('#board/conv-1')
-    expect(screen.getByRole('link', { name: /See 2 on your plan/ }).getAttribute('href')).toBe('#map')
+    expect(container.querySelector('.cht-md')?.textContent).toContain('Two cards are shaky')
+    // real place hrefs (the old '#board/…' and '#map' did nothing on a /riffs page); a click changes place in-app
+    expect(screen.getByRole('link', { name: /Open the lesson on the Board/ }).getAttribute('href')).toBe('/mvp#board/conv-1')
+    expect(screen.getByRole('link', { name: /See 2 on your plan/ }).getAttribute('href')).toMatch(/^\/riffs\/plan\/v\d+$/)
     fireEvent.click(screen.getByRole('button', { name: 'Sampling' }))
     expect(ask).toHaveBeenCalledWith('Sampling')
     expect(screen.getByText('Signals notes p.12')).toBeTruthy()
@@ -66,7 +67,7 @@ describe('LiveReply', () => {
 
   it('streams without links, cites or tools until it is done, and names an error', () => {
     const { container, rerender } = render(<LiveReply t={{ ...done, state: 'stream', tools: [], shows: [], sources: [], text: 'Warming' }} turnId="t1" />)
-    expect(container.querySelector('.cht-caret-live')).toBeTruthy()
+    expect(container.querySelector('.cht-md.live')).toBeTruthy() // the caret is .cht-md.live's last line ::after (chat.css)
     expect(screen.queryByRole('button', { name: /Save to notebook/ })).toBeNull()
     rerender(<LiveReply t={{ ...done, state: 'error', error: '500', text: '', tools: [], shows: [], sources: [] }} />)
     expect(screen.getByRole('alert').textContent).toContain('couldn’t answer')
@@ -87,5 +88,17 @@ describe('LiveReply', () => {
     render(<LiveReply t={{ ...done, reads: [{ id: 'N1', source: 'DSA notes', where: 'p. 4', kind: 'note', excerpt: 'Heaps keep the min on top.', match: 'close' }] }} turnId="t1" />)
     expect(screen.getByRole('button', { name: /Read 1 passage/ })).toBeTruthy()
     expect(screen.getByRole('button', { name: /Used 2 tools/ })).toBeTruthy()
+  })
+
+  it('labels a stand-in reply, and tags a main-lane answer that cites none of the notes', () => {
+    const { rerender } = render(<LiveReply t={{ ...done, fallback: true }} />)
+    expect(screen.getByText(FALLBACK_LINE)).toBeTruthy()
+    expect(screen.queryByText('Not from your notes')).toBeNull()
+    rerender(<LiveReply t={{ ...done, lane: 'main', cites: [] }} />)
+    expect(screen.getByText('Not from your notes')).toBeTruthy()
+    rerender(<LiveReply t={{ ...done, lane: 'main', cites: ['N1'] }} />)
+    expect(screen.queryByText('Not from your notes')).toBeNull()
+    rerender(<LiveReply t={done} />) // a restored history turn: no cites known, no tag
+    expect(screen.queryByText('Not from your notes')).toBeNull()
   })
 })

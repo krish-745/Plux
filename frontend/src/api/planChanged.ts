@@ -1,16 +1,15 @@
 /**
  * "The plan just changed": an approved proposal (the sidebar's card) tells the place on screen to read its plan again,
- * so the student sees the move at once. Plan and Today listen; nothing else is sent.
+ * so the student sees the move at once. One module carries the event (base/planChanged.ts, `funda:plan-changed`);
+ * this keeps the demo's two names working on top of it.
  */
-const EV = 'funda:plan-changed'
+import { emitPlanChanged, onPlanChanged as onChange } from '@/base/planChanged'
 
 export function planChanged() {
-  if (typeof window !== 'undefined') window.dispatchEvent(new Event(EV))
+  emitPlanChanged({ from: 'proposal' })
 }
 
 /** Calls `fn` on each change; returns the unsubscribe. */
 export function onPlanChanged(fn: () => void): () => void {
-  if (typeof window === 'undefined') return () => {}
-  window.addEventListener(EV, fn)
-  return () => window.removeEventListener(EV, fn)
+  return onChange(() => fn())
 }

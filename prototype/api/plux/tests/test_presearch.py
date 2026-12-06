@@ -86,6 +86,17 @@ def test_an_uncited_reply_is_kept_and_asks_for_a_deeper_pass(agent_on, monkeypat
     assert out.deeper and {"validator": "citation_main", "sentence": "main answer cited no note"} in out.blocked
 
 
+def test_a_talk_turn_asks_for_a_deeper_pass_too_but_a_role_play_never_does(agent_on, monkeypatch):
+    from prototype.api.plux import agent as agent_mod
+
+    stub_search(monkeypatch)
+    talk = TurnIn(student_id="U9", text="explain recursion", context={"page": {"screen": "talk"}})
+    out = run_turn(talk, model=Script({"text": "Recursion is when a function calls itself."}), ledger=MemoryLedger())
+    assert out.deeper  # voice on the Talk screen searches deeper too (6 Dec)
+    tc = type("TC", (), {"staged": []})()
+    assert not agent_mod._wants_deeper(out, tc, "roleplay", "explain recursion")
+
+
 def test_word_match_notes_are_withheld_but_still_ask_for_a_deeper_pass(agent_on, monkeypatch):
     seen = stub_search(monkeypatch, vector=False)
     m = Script({"text": "Recursion is when a function calls itself."})
@@ -227,3 +238,26 @@ def test_the_route_sends_no_words_when_the_deeper_pass_did_not_improve(monkeypat
     events, revised = _run_route(monkeypatch, out)
     assert [e["type"] for e in events] == ["status", "done"] and events[-1]["improved"] is False
     assert revised == []
+
+
+def test_a_spoken_deeper_pass_speaks_only_its_better_answer(monkeypatch):
+    from prototype.api.speech import spoken
+
+    store = {}
+    monkeypatch.setattr(spoken, "put", lambda ref, sid, say, lang=None: store.setdefault(ref, (sid, say)) and ref)
+    monkeypatch.setattr(router, "run_turn", lambda inp: out)
+    monkeypatch.setattr(chat_store, "thread_for", lambda sid, tid: {"id": "t1"})
+    monkeypatch.setattr(chat_store, "revise", lambda *a, **k: None)
+
+    def run():
+        body = router.TurnBody(student_id="U9", text="explain recursion", deeper_of="first1", voice=True, mode="ptt")
+        return [json.loads(l[len("data: "):]) for l in router.events(body)]
+
+    out = agent.TurnOut(turn_id="deep1", lane="main", offered=[], sentences=["Better [n_rec]."], cites=["n_rec"],
+                        sources=NOTE["sources"], improved=True)
+    ev = run()
+    says = [e for e in ev if e["type"] == "say"]
+    assert "reflex" not in [e["type"] for e in ev]  # Plux already spoke the first answer
+    assert says and all(s["ref"].startswith("turn:pfirst1d:") and store[s["ref"]][0] == "U9" for s in says)
+    out = agent.TurnOut(turn_id="deep1", lane="main", offered=[], sentences=["Nothing new."])
+    assert [e["type"] for e in run()] == ["status", "done"]

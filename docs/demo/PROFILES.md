@@ -19,7 +19,7 @@ the people behind it.
 | Courses done | 11 | 20 | 11 |
 | Skills claimed | 21 | 11 | 0 claims on courses; 3 founder skills from the diagnostic |
 | Diagnostic (1 Oct 2026) | 21 topics, e.g. data structures at 80% | 17 topics, e.g. mental arithmetic 92%, combinatorics 87%, binomial 72%, eigenvalues 41% | 3 founder skills: framing a problem 78%, getting users 32%, prioritising 34% |
-| Goal map (/model) | 67 topics: 16 proven, 1 practising, 5 you said so, 45 not started | 46: 4 proven, 1 practising, 12 you said so, 29 not started | 38: 2 practising, 4 you said so, 32 not started |
+| Goal map (/model) | 67 topics: 16 proven, 1 practising, 5 you said so, 45 not started | 47: 4 proven, 2 practising, 12 you said so, 29 not started (Quantitative Aptitude joined the goal map with the v2-final merge, 6 Dec) | 38: 2 practising, 4 you said so, 32 not started |
 | Open electives, credit headroom | 3, 6 | 2, 6 | 3, 3 |
 | Learns by | practice, reading | practice | reading, practice |
 | Two weeks of history | 4 Notebook items, 2 Arena rounds | 4, 2 | 4, 2 |

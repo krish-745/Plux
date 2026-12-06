@@ -39,6 +39,15 @@ class Signal:
     expected_ms: float | None    # per (fmt, difficulty band) median from DEVELOPMENT learners
     first_exposure: bool         # item never shown to this learner before
     quiz_score: float | None     # kind=='quiz': course quiz/grade in 0..1 (no item)
+    # read by the B1PL engine (mastery_b1pl.py); S2 ignores them
+    b: float | None = None       # the item's IRT difficulty, as the picker uses it (calibrated, else from difficulty)
+    c: float = 0.0               # guessing floor
+    b_ref: float | None = None   # the skill's typical item b (median over its bank)
+    b_hard: float | None = None  # the skill's hard band (2/3 quantile of its bank's b)
+    resources_before: int = 0    # lessons/worked examples opened on the skill since the previous answer
+    answer_changed: bool = False  # changed the chosen answer before submitting
+    timed: bool = False          # answered inside a timed, mock or mixed set
+    long_answer: bool = False    # code or long answer (softer retry discount, no time signal)
 
 
 @dataclass

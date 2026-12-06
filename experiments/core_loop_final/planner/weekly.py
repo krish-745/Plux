@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections import defaultdict, deque
 from datetime import date, datetime, time, timedelta
 from math import isfinite
+from statistics import fmean
 from types import SimpleNamespace
 from typing import Literal
 
@@ -18,6 +19,7 @@ from experiments.core_loop_final.planner.semester import SemesterConstraints, mi
 
 QUESTION_MINUTES = 5
 NOTE_MINUTES = 10
+MAX_PRACTICE_QUESTIONS_PER_TOPIC = 5
 
 
 class WorkItem(BaseModel):
@@ -113,6 +115,30 @@ def _dated_work_assessments(options: WeekOptions, week, as_of: date, availabilit
             mandatory=True, due_on=item.due_on, deadline_quality="verified",
         ))
     return result
+
+
+def _reduced_course_priorities(planning_options, assessments, skills_by_course, views, backlog_courses, today):
+    from experiments.core_loop_final.planning_policy import CourseSignal, PlanningPolicyOptions, course_priorities
+
+    policy = PlanningPolicyOptions.model_validate(planning_options or {})
+    supplied = {course.id: course for course in policy.courses}
+    by_course = defaultdict(dict)
+    for assessment in (*assessments, *policy.assessments):
+        by_course[assessment.course_id][assessment.id] = assessment
+    courses = []
+    for course_id, skills in skills_by_course.items():
+        course = supplied.get(course_id, CourseSignal(id=course_id))
+        observed = [views[skill].mastery for skill in skills if views[skill].independent_evidence]
+        course_assessments = {assessment.id: assessment for assessment in course.assessments}
+        course_assessments.update(by_course[course_id])
+        updates = {
+            "assessments": list(course_assessments.values()),
+            "backlog_or_repeat": course.backlog_or_repeat or course_id in backlog_courses,
+        }
+        if observed and course.mastery is None:
+            updates.update(mastery=fmean(observed), mastery_confidence=len(observed) / len(skills))
+        courses.append(course.model_copy(update=updates))
+    return course_priorities(courses, as_of=today)
 
 
 def _fit_work(items, time_left, session, *, optional=False, rejected=()):
@@ -368,10 +394,56 @@ def _fit_study(blocks, time_left, session, cap, dates_for, *, focus=None):
     return selected, deferred
 
 
+def _add_practice_rounds(onboarding, learning, student, at, views, candidates, academic, goal,
+                         time_left, session, academic_cap, academic_dates, all_days):
+    """Use spare capacity across ready topics before giving any topic another question."""
+    topics = [block for block in academic + goal
+              if block["kind"] == "practice" and block.get("mode") == "PRACTICE"]
+    if not topics or min(time_left.available(), session) < QUESTION_MINUTES:
+        return
+    academic_skills = {block["skill_id"] for block in academic}
+    questions, _ = onboarding.eng.kg.study_material(tuple(sorted({block["skill_id"] for block in topics})))
+    used = {block["item_id"] for block in candidates}
+    for _ in range(MAX_PRACTICE_QUESTIONS_PER_TOPIC - 1):
+        next_round = []
+        for block in topics:
+            skill = block["skill_id"]
+            academic_topic = skill in academic_skills
+            dates = academic_dates(block) if academic_topic else all_days
+            if academic_topic and academic_cap < QUESTION_MINUTES:
+                continue
+            if time_left.largest_session(allowed=dates) < QUESTION_MINUTES:
+                continue
+            seen = set(views[skill].seen_items)
+            eligible = {item_id for item_id, _ in questions.get(skill, ())} - used - seen
+            if not eligible:
+                continue
+            choice = learning.pick(student, [skill], at, excluded_item_ids=used, eligible_item_ids=sorted(eligible))
+            if not choice or choice.get("mode") != "practice" or choice.get("item_id") not in eligible:
+                continue
+            minutes, on = time_left.take(QUESTION_MINUTES, allowed=dates)
+            item_id = choice["item_id"]
+            used.add(item_id)
+            extra = {**block, "item_id": item_id, "selection_reason": choice.get("reason")}
+            if on:
+                extra["study_date"] = on.isoformat()
+            if academic_topic:
+                academic.append(extra)
+                academic_cap -= minutes
+            else:
+                goal.append(extra)
+            next_round.append(block)
+        if not next_round:
+            break
+        topics = next_round
+
+
 def _course_queues(candidates, course_order=None, synergy_scores=None, course_weights=None,
-                   focus_batch_minutes: int | None = None, *, by_minutes: bool = False):
+                   focus_batch_minutes: int | None = None, *, by_minutes: bool = False,
+                   prioritize_ready: bool = False, mastery_gap=None):
     synergy_scores = synergy_scores or {}
     course_weights = course_weights or {}
+    mastery_gap = mastery_gap or {}
     courses, goal = defaultdict(deque), []
     for block in candidates:
         if block["serves_academics"]:
@@ -382,7 +454,9 @@ def _course_queues(candidates, course_order=None, synergy_scores=None, course_we
     for queue in courses.values():
         # A block serving both goals breaks ties within its course and reason tier.
         ordered = sorted(queue, key=lambda block: (
+            prioritize_ready and block["reason"] == "prerequisite",
             block["reason"] not in ("prerequisite", "weak_skill"),
+            -mastery_gap.get(block["skill_id"], 0.0),
             -synergy_scores.get(block["skill_id"], synergy_scores.get(block["item_id"], 0.0)),
             not block["serves_goal"], block["skill_id"], block["item_id"],
         ))
@@ -442,7 +516,7 @@ def _build(onboarding, student: str, at: datetime, term_plan: dict | None = None
            week_options: WeekOptions | dict | None = None, spent_minutes: int | None = None,
            today_spent_minutes: int | None = None, session_history=None, preset_override=None,
            planning_options=None, weekly_hours: float | None = None,
-           weekly_budget_minutes: int | None = None) -> dict:
+           weekly_budget_minutes: int | None = None, previous_budget_minutes: int = 0) -> dict:
     """Build a deterministic week.
 
     The optional inputs are the read-only CoreLoop bridge seam. Supplying explicit
@@ -473,6 +547,7 @@ def _build(onboarding, student: str, at: datetime, term_plan: dict | None = None
         budget = weekly_budget_minutes
     else:
         budget = _minutes(profile.hours_per_week if weekly_hours is None else weekly_hours, 60)
+    reduced_budget = learning is not None and budget < previous_budget_minutes
     session = _minutes(profile.session_minutes) if profile.session_minutes is not None else 25
     focus = policy.focus(planning_options, session_history, profile.session_minutes) if policy is not None else None
     if focus is not None:
@@ -669,9 +744,10 @@ def _build(onboarding, student: str, at: datetime, term_plan: dict | None = None
         )
         recalled_ids = {block["item_id"] for block in recall}
         candidates = [block for block in candidates if block["item_id"] not in recalled_ids]
-    optional_blocks, deferred_optional = _fit_work(
-        optional, time_left, session, optional=True, rejected=options.rejected_items,
-    )
+    if not reduced_budget:
+        optional_blocks, deferred_optional = _fit_work(
+            optional, time_left, session, optional=True, rejected=options.rejected_items,
+        )
     discretionary = time_left.available()
     academic_budget = time_left.academic_budget(shares)
     if minor_focus:
@@ -698,11 +774,26 @@ def _build(onboarding, student: str, at: datetime, term_plan: dict | None = None
         policy_options = PlanningPolicyOptions.model_validate(planning_options)
         if policy_options.enable_synergy_scoring:
             synergy_scores = {signal.id: synergy_score(signal) for signal in policy_options.synergy}
+    mastery_gap = {}
+    if reduced_budget:
+        backlog_courses = (term_options.failed_courses.keys() | set(snapshot.summer_repeats)
+                           | set(getattr(profile, "not_passed", ()))) - term_options.passed_courses
+        course_weights = _reduced_course_priorities(
+            planning_options, _dated_work_assessments(options, week, at.date(), availability),
+            skills_by_course, views, backlog_courses, at.date(),
+        )
+        course_order = sorted(course_weights, key=lambda course: (-course_weights[course], course))
+        mastery_gap = {skill: (0.5 - view.mastery) * view.independent_evidence / (view.independent_evidence + 4)
+                       for skill, view in views.items()}
     academic, goal = _course_queues(
         [block for block in candidates if block["kind"] != "review"], course_order, synergy_scores,
         course_weights, focus_batch_minutes=focus.minutes if focus is not None else None,
-        by_minutes=policy is not None,
+        by_minutes=policy is not None, prioritize_ready=reduced_budget, mastery_gap=mastery_gap,
     )
+    if reduced_budget:
+        academic.sort(key=lambda block: block["reason"] == "prerequisite")
+        goal.sort(key=lambda block: (block["reason"] == "prerequisite", -goal_weights.get(block["skill_id"], 0),
+                                     -mastery_gap.get(block["skill_id"], 0.0)))
 
     def academic_dates(block):
         eligible = set()
@@ -741,6 +832,18 @@ def _build(onboarding, student: str, at: datetime, term_plan: dict | None = None
         more_academic, time_left, session, fallback_cap, academic_dates, focus=focus,
     )
     academic_blocks.extend(extra_academic)
+    if learning is not None and policy is None:
+        _add_practice_rounds(
+            onboarding, learning, student, utc(at), views, candidates, academic_blocks, goal_blocks,
+            time_left, session, fallback_cap - sum(block["minutes"] for block in extra_academic),
+            academic_dates, all_days,
+        )
+    if reduced_budget:
+        optional_blocks, deferred_optional = _fit_work(
+            optional, time_left, session, optional=True, rejected=options.rejected_items,
+        )
+        discretionary -= sum(block["minutes"] for block in optional_blocks)
+        academic_budget = min(academic_budget, discretionary)
     for block in academic_blocks:
         deadlines = [course_deadlines[course] for course in block.get("course_ids", ())
                      if course in course_deadlines]
@@ -760,6 +863,7 @@ def _build(onboarding, student: str, at: datetime, term_plan: dict | None = None
         for block in academic_blocks + goal_blocks:
             block["is_synergy"] = block["serves_goal"] and block["serves_academics"]
         split["synergy_pass_minutes"] = synergy_minutes
+    if policy is not None or reduced_budget:
         split["course_priority_weights"] = course_weights
     minutes = sum(block["minutes"] for block in blocks)
     if minutes > max(0, budget - spent) or any(block["minutes"] > session for block in blocks):

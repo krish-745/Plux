@@ -82,6 +82,14 @@ export function forgetUnknownStudent(body: string, loc: Pick<Location, 'pathname
   return true
 }
 
+/* 6 Dec (audit): a student page opened with nobody chosen (no ?sid=…, nothing saved) used to load the dev student
+   S028's plan. Such a page goes to onboarding instead. Not onboarding itself, the admin console, the lab or the Studio,
+   which pick students on purpose. Exported for tests. */
+export function startsWithoutStudent(loc: Pick<Location, 'pathname' | 'hash'>, who: string | null): boolean {
+  if (who || !loc.pathname.startsWith('/riffs/')) return false
+  return !/^\/riffs\/onboarding/.test(loc.pathname) && !loc.hash.startsWith('#admin')
+}
+
 export const get = <T>(path: string) => api<T>(path)
 export const post = <T>(path: string, json?: unknown) => api<T>(path, { method: 'POST', json: json ?? {} })
 

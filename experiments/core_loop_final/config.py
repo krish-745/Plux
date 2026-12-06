@@ -6,7 +6,7 @@ import hashlib
 import json
 from dataclasses import asdict, dataclass, field
 
-ENGINE_VERSION = "core-loop-final-1.1"  # 1.1: IRT only (no LKT opener, no switch)
+ENGINE_VERSION = "core-loop-final-1.2"  # 1.1: IRT only (no LKT opener, no switch); 1.2: B1PL mastery, 2 levels
 
 
 @dataclass(frozen=True)
@@ -33,7 +33,13 @@ class LoopConfig:
     # learner-wide ability used as the prior for a new skill (XES3G5M benchmark LearnerState)
     learner_k_floor: float = 0.1
 
-    # mastery: S2 Signal-Elo, mastery cut 0.70 (score bar 0.75), certify on a fresh unaided confirm
+    # mastery engine for new skills: "b1pl" (mastery_b1pl.py: Proven at tau 0.80, Advanced proven at tau 0.90 on the
+    # hard band + 2 hard unaided + 1 timed; experiments/mastery_bench/results/SUMMARY.md) or "s2" (the old S2
+    # Signal-Elo, bar 0.75). A skill keeps the engine its stored state was made with.
+    mastery_engine: str = "b1pl"
+    # formats whose retries are normal (softer retry discount, no time signal in B1PL)
+    long_formats: tuple[str, ...] = ("open", "code", "long", "essay", "proof", "derivation")
+    # S2 only: mastery cut 0.70 (score bar 0.75), certify on a fresh unaided confirm
     mastery_cut: float = 0.70
 
     # stuck (wheel-spinning) detector: a skill is stuck when practice keeps missing and mastery does not move

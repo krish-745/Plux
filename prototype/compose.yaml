@@ -149,7 +149,7 @@ services:
       context: ../frontend
       args:
         FUNDA_API: http://api:8000
-        SPEECH: ${SPEECH:-none}   # none | parakeet: the Board's speech-to-text assets (frontend/scripts/fetch-speech.sh)
+        SPEECH: ${WEB_SPEECH:-parakeet}   # parakeet (default) | none: speech-to-text assets for the Board and Talk (frontend/scripts/fetch-speech.sh). Its own name: the api reads SPEECH=local
         NEXT_PUBLIC_STRICT_LIVE: ${NEXT_PUBLIC_STRICT_LIVE:-1}
         NEXT_PUBLIC_DEMO_HIDE_UNBUILT: ${NEXT_PUBLIC_DEMO_HIDE_UNBUILT:-1}
     environment:

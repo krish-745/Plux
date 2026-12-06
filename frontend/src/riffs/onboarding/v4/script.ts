@@ -21,10 +21,16 @@ export const PROGRAMMES: Programme[] = [
   { id: 'econ', name: 'BS in Economics', short: 'Economics', covered: false },
   { id: 'other', name: 'Other B.Tech branch', short: 'Other B.Tech', covered: false }
 ]
-export const programme = (id: string | null) => PROGRAMMES.find((p) => p.id === id) ?? null
+/** The offline fallback; Flow draws the live list (api.ts livePrograms) when options load. */
+export const programme = (id: string | null, list: Programme[] = PROGRAMMES) => list.find((p) => p.id === id) ?? null
 
-/** Ids are the backend's goal ids (GET /api/onboarding/options `goals[].id`); Flow checks them against the live list before sending. */
-export interface Goal { id: string; name: string; /** false: Plux gives guidance but can't plan it yet (sharpen). */ mapped: boolean; short: string }
+/** Ids are the backend's goal ids (GET /api/onboarding/options `goals[].id`). The offline fallback: Flow draws the live
+ *  list (api.ts liveGoals) when options load. */
+export interface Goal {
+  id: string; name: string; /** false: Plux gives guidance but can't plan it week by week yet. */ mapped: boolean; short: string
+  /** The server's plan_mode (goal_graphs.plan_scope): 'guidance' needs a sharpen pick or a "keep". Absent on samples. */
+  planMode?: string
+}
 export const GOALS: Goal[] = [
   { id: 'GOAL_SDE', name: 'Software engineer', short: 'software', mapped: true },
   { id: 'GOAL_AI', name: 'AI engineer', short: 'AI', mapped: true },
@@ -34,7 +40,7 @@ export const GOALS: Goal[] = [
   { id: 'GOAL_FOUNDER', name: 'Founder', short: 'founding', mapped: true }
 ]
 export const NOT_SURE = 'not_sure'
-export const goal = (id: string | null) => GOALS.find((g) => g.id === id) ?? null
+export const goal = (id: string | null, list: Goal[] = GOALS) => list.find((g) => g.id === id) ?? null
 
 /** Semester 1 to 8. July to December is odd, so a student in their second year in December is in semester 3. */
 export const isOddTerm = (now = new Date()) => now.getMonth() >= 6

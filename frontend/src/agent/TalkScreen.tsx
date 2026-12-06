@@ -9,8 +9,12 @@ import { dock } from '@/mvp/dock'
 import { mvpDials } from '@/mvp/mvpDialState'
 import SaveToNotebook from '@/base/SaveToNotebook'
 import { agent } from './agent'
+import { goPlace } from '@/base/placeNav'
+import { placeHref } from '@/base/places'
 import VoiceRoom, { ORB_LOOKS, useCall, type CallReply, type Exchange } from './VoiceRoom'
-import { TURN_MAX, holdOffLine, openTalkThread, pluxTurn, speechConfig } from './api'
+import { TURN_MAX, holdOffLine, markHeard, openTalkThread, pluxTurn, speechConfig } from './api'
+import { createTalkVoice, type TalkVoice } from '@/voice/talk'
+import { sid } from '@/api/client'
 
 /** A sample call, worked out from the sample plan. Labelled as a sample on screen. */
 export const TALK: Exchange[] = [
@@ -24,14 +28,38 @@ export const TALK: Exchange[] = [
 const kept: { id: string; text: string; cites: string[] }[] = []
 const hash = (x: string) => { let h = 5381; for (let i = 0; i < x.length; i++) h = ((h * 33) ^ x.charCodeAt(i)) >>> 0; return h.toString(36) }
 
-export async function talkTurn(text: string, thread: Promise<string | null>, signal?: AbortSignal): Promise<CallReply> {
+export async function talkTurn(text: string, thread: Promise<string | null>, signal?: AbortSignal, voice?: TalkVoice | null): Promise<CallReply> {
   const offRecord = dock.offRecord
   // Off the record, the turn names no thread: nothing should tie it to a stored conversation.
   const threadId = offRecord ? undefined : ((await thread) ?? undefined)
-  const reply = await pluxTurn(text, { threadId, offRecord, signal })
+  // A spoken turn (PRD v2 §3.4): the reflex plays while Plux thinks, and the reply comes back as lines to play.
+  const spoken = voice ? { voice: true, mode: 'ptt' as const, onReflex: (ref: string) => voice.reflex(ref) } : {}
+  const reply = await pluxTurn(text, { threadId, offRecord, signal, ...spoken })
   /* NB-01: only a real answer, on the record, can be kept; a stand-in line or an off-the-record turn never is */
   if (!reply.fallback && !offRecord) kept.push({ id: reply.turnId ?? `t${reply.text.length}-${hash(reply.text)}`, text: reply.text, cites: reply.sources.map((x) => x.label) })
-  return { text: reply.text, fallback: reply.fallback, sources: reply.sources }
+  return {
+    text: reply.text,
+    fallback: reply.fallback,
+    sources: reply.sources,
+    turnId: reply.turnId,
+    ask: text,
+    spoken: !!voice,
+    ...(reply.shows?.length ? { shows: reply.shows } : {}),
+    ...(reply.deeper && !offRecord && reply.turnId ? { deeper: true } : {}),
+    ...(reply.says ? { says: reply.says } : {})
+  }
+}
+
+/** The deeper pass for a Talk reply that cited no note (same as the sidebar's, agent.ts deepen): the backend searches
+ *  the notes first and answers again. A spoken question gets its better answer spoken too. Null when nothing better. */
+export async function talkDeeper(first: CallReply, thread: Promise<string | null>, signal: AbortSignal): Promise<CallReply | null> {
+  if (!first.turnId || !first.ask) return null
+  const threadId = (await thread) ?? undefined
+  const r = await pluxTurn(first.ask, { threadId, signal, deeperOf: first.turnId, ...(first.spoken ? { voice: true, mode: 'ptt' as const } : {}) })
+  if (!r.improved || !r.text) return null
+  const k = kept.find((x) => x.id === first.turnId)
+  if (k) Object.assign(k, { text: r.text, cites: r.sources.map((x) => x.label) })
+  return { text: r.text, sources: r.sources, ...(r.shows?.length ? { shows: r.shows } : {}), ...(r.says ? { says: r.says } : {}) }
 }
 
 export default function TalkScreen() {
@@ -44,6 +72,8 @@ export default function TalkScreen() {
   const [ready, setReady] = useState(false)
   const [holdOff, setHoldOff] = useState<string | null>(holdOffLine('loading'))
   const thread = useRef<Promise<string | null>>(Promise.resolve(null))
+  /** The device's voice, once speech to text is known to be on this build (SPEECH=parakeet). */
+  const [voice, setVoice] = useState<TalkVoice | null>(null)
   useEffect(() => {
     kept.length = 0
     let alive = true
@@ -56,15 +86,32 @@ export default function TalkScreen() {
       setLive(ok)
       setReady(true)
     })
+    const tv = createTalkVoice({ sid })
     speech.then(
-      (cfg) => alive && setHoldOff(holdOffLine(cfg)),
+      async (cfg) => {
+        const hears = cfg.enabled ? await tv.canHear() : false
+        if (!alive) return
+        setHoldOff(holdOffLine(cfg, hears))
+        // The model (about 0.66 GB) is usually loaded already (AgentLayer warms it while the page is idle); if not,
+        // it starts now, so it's ready by the first hold.
+        if (hears) {
+          setVoice(tv)
+          void tv.warm().catch(() => {})
+        }
+      },
       () => alive && setHoldOff(holdOffLine('error'))
     )
     return () => {
       alive = false
+      tv.close()
     }
   }, [])
-  const call = useCall(TALK, ['Okay.', 'Achha, okay.', 'Right.'], live ? (text, _step, signal) => talkTurn(text, thread.current, signal) : undefined, { live })
+  const call = useCall(
+    TALK,
+    ['Okay.', 'Achha, okay.', 'Right.'],
+    live ? (text, _step, signal, how) => talkTurn(text, thread.current, signal, how === 'ptt' ? voice : null) : undefined,
+    { live, voice: live ? voice : null, onHeard: (t, upto) => void markHeard(t, upto), onDeepen: (r, signal) => talkDeeper(r, thread.current, signal) }
+  )
   // Once the call starts, its own flag decides what the screen says, so a sample call keeps its label.
   const isLive = call.started ? call.live : live
   const proto = new URLSearchParams(location.search).has('dev') && new URLSearchParams(location.search).get('proto') === 'orb'
@@ -94,7 +141,7 @@ export default function TalkScreen() {
             {isLive && kept.slice(-3).map((k) => (
               <SaveToNotebook key={k.id} item={{ source: `plux-${k.id}`, skill: null, kind: 'citation', author: 'plux', text: k.text, from: 'Plux · in Talk', extra: { cite: k.cites.join(' · '), cites: k.cites } }} />
             ))}
-            <a className="pill small accent" href="#map" onClick={leave}>
+            <a className="pill small accent" href={placeHref('map')} onClick={(e) => { e.preventDefault(); leave(); void goPlace(placeHref('map')) }}>
               Open your plan
             </a>
           </>

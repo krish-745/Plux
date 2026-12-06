@@ -20,6 +20,10 @@ import { Transcript, clock, type Role, type Turn } from '@/base/ds/Arena'
 import { Beam, Voice, useHidden, useReducedMotion } from './fx'
 import { useFollowEnd } from './follow'
 import { JumpRail } from './JumpRail'
+import type { Say, TalkVoice } from '@/voice/talk'
+import type { Show } from './api'
+import { DEEPEN_CAP_MS } from './agent'
+import { Choice, ShowItem } from './LiveReply'
 
 export type Mood = 'ready' | 'listening' | 'thinking' | 'speaking' | 'interrupted' | 'failed'
 export const MOOD_WORD: Record<Mood, string> = { ready: 'Ready', listening: 'Listening', thinking: 'Thinking', speaking: 'Speaking', interrupted: 'Cut off', failed: 'No voice' }
@@ -42,9 +46,22 @@ export interface CallReply {
   /** The model didn't answer: the text is the backend's stand-in line. Shown as that, not as a reply. */
   fallback?: boolean
   sources?: CallSource[]
+  /** The backend's turn id, for barge-in (POST /api/plux/heard). */
+  turnId?: string
+  /** A voiced reply's lines, played by ref (voice/talk.ts). */
+  says?: Say[]
+  /** The reply cites no note, so a deeper notes search may find a better one (`done.deeper`). */
+  deeper?: boolean
+  /** What the reply's tools put on screen: a lesson, cards on the plan, a choice to pick. */
+  shows?: Show[]
+  /** The question this answers and whether it was spoken, for the deeper pass. */
+  ask?: string
+  spoken?: boolean
 }
+/** The deeper notes search under a reply, as the sidebar shows it (LiveReply): running, swapped in, or no better. */
+export type Deep = 'run' | 'done' | 'same' | 'stopped'
 /** A transcript turn, plus what a live reply carried. Transcript ignores the extra fields. */
-export type CallTurn = Turn & { fallback?: boolean; sources?: CallSource[] }
+export type CallTurn = Turn & { fallback?: boolean; sources?: CallSource[]; shows?: Show[] }
 
 /** Labels a stand-in reply wherever the reply shows. */
 export const FALLBACK_LABEL = 'The model didn’t answer, so this is a stand-in reply.'
@@ -124,10 +141,19 @@ const words = (s: string) => s.split(' ')
 export function useCall(
   script: Exchange[],
   reflex: string[] = ['Okay.', 'Achha, okay.', 'Right.'],
-  onSend?: (text: string, step: number, signal: AbortSignal) => Promise<string | CallReply | undefined>,
+  onSend?: (text: string, step: number, signal: AbortSignal, how?: 'type' | 'ptt') => Promise<string | CallReply | undefined>,
   /** `live`: the backend is there, so a failed turn shows an error and never plays a scripted line as Plux's answer.
    *  Read once, at start(): a call that began as the sample stays the sample, and never starts posting mid-call. */
-  opts: { live?: boolean } = {}
+  opts: {
+    live?: boolean
+    /** PRD v2 §3.4: the device can hear (speech to text on this build) and Plux's replies are spoken. Live calls only. */
+    voice?: TalkVoice | null
+    /** Barge-in: how many lines of a turn were heard before the student cut in. */
+    onHeard?: (turnId: string, upto: number) => void
+    /** The deeper pass (POST /api/plux/turn with deeper_of) for a reply that cites no note: null or no text when it
+     *  found nothing better. */
+    onDeepen?: (reply: CallReply, signal: AbortSignal) => Promise<CallReply | null>
+  } = {}
 ) {
   const [mood, setMood] = useState<Mood>('ready')
   const [turns, setTurns] = useState<CallTurn[]>([])
@@ -145,6 +171,8 @@ export function useCall(
      ends it, and the student can keep typing for as many turns as they like. */
   const [liveChat, setLiveChat] = useState(false)
   const timers = useRef<number[]>([])
+  const [deep, setDeep] = useState<Deep | undefined>(undefined)
+  const deepCtl = useRef<AbortController | null>(null)
   const live = useRef({ mood, step, liveChat, backend: isLive })
   live.current = { mood, step, liveChat, backend: isLive }
   const stopAll = () => {
@@ -155,9 +183,50 @@ export function useCall(
     () => () => {
       stopAll()
       inflight.current?.abort()
+      deepCtl.current?.abort()
     },
     []
   )
+  /** Stop searching (or a new question, or End): the first answer stays, as in the sidebar. */
+  function stopDeep(shown: Deep | undefined = 'stopped') {
+    if (!deepCtl.current) return
+    deepCtl.current.abort()
+    deepCtl.current = null
+    setDeep(shown)
+  }
+  /** The reply cited no note: search the notes again while it plays. A cited answer replaces the line once the first
+   *  one has been spoken, and is spoken too; anything else leaves the first answer as it is. */
+  async function deepen(reply: CallReply, spoken: Promise<void>) {
+    const ctl = new AbortController()
+    deepCtl.current = ctl
+    setDeep('run')
+    const cap = window.setTimeout(() => ctl.abort(), DEEPEN_CAP_MS)
+    let better: CallReply | null = null
+    try {
+      better = (await opts.onDeepen!(reply, ctl.signal)) ?? null
+    } catch {
+      better = null
+    } finally {
+      clearTimeout(cap)
+    }
+    if (deepCtl.current !== ctl) return // stopped, or a newer question took over
+    if (ctl.signal.aborted || !better?.text) {
+      deepCtl.current = null
+      return setDeep(ctl.signal.aborted ? undefined : 'same')
+    }
+    await spoken
+    if (deepCtl.current !== ctl) return
+    deepCtl.current = null
+    const swap = { text: better.text, ...(better.sources?.length ? { sources: better.sources } : {}), ...(better.shows?.length ? { shows: better.shows } : {}) }
+    setTurns((ts) => ts.map((x, i) => (i === ts.length - 1 && x.who === 'them' ? { ...x, ...swap } : x)))
+    setDeep('done')
+    if (opts.voice && better.says?.length && live.current.mood !== 'listening' && live.current.mood !== 'thinking') {
+      setMood('speaking')
+      live.current.mood = 'speaking'
+      await opts.voice.speak(undefined, better.says) // its own refs: a cut-in here doesn't trim the stored first answer
+      if (live.current.mood === 'speaking') setMood('ready')
+    }
+  }
   const stamp = () => clock(started ? (Date.now() - started) / 1000 : 0)
 
   function speak(n: number) {
@@ -186,6 +255,9 @@ export function useCall(
   /** Hold to talk. Cutting in while Plux speaks stops it and keeps only what was heard (VOX-03). */
   function press(down: boolean) {
     const s = live.current.mood
+    const v = opts.voice
+    if (down) stopDeep(undefined) // a new question: the last answer stays as it is
+    if (v && (live.current.liveChat || live.current.backend)) return void pressVoice(down, v)
     const mine = script[live.current.step]?.you
     if (down) {
       if (s === 'thinking' || !started || ended || !mine) return
@@ -209,8 +281,42 @@ export function useCall(
     stopAll()
     send(mine!)
   }
-  async function send(text: string) {
+  /** Hold to talk in a live call: the mic records, the clip becomes text on this device, and that text is the turn.
+   *  Cutting in stops Plux's voice and tells the backend how much was heard (VOX-03, R-102). */
+  async function pressVoice(down: boolean, v: TalkVoice) {
+    const s = live.current.mood
+    if (down) {
+      if (s === 'thinking' || !started || ended) return
+      if (s === 'speaking') {
+        const heard = v.stop()
+        if (heard) opts.onHeard?.(heard.turnId, heard.upto)
+        setTurns((ts) => ts.map((x, i) => (i === ts.length - 1 && x.who === 'them' ? { ...x, partial: false, cut: true } : x)))
+      }
+      setMood('listening')
+      live.current.mood = 'listening'
+      try {
+        await v.hold()
+      } catch {
+        setMood('failed')
+      }
+      return
+    }
+    if (s !== 'listening') return
+    setMood('thinking')
+    live.current.mood = 'thinking'
+    let text = ''
+    try {
+      text = await v.release()
+    } catch {
+      text = ''
+    }
+    if (!text) return setMood('ready')
+    void send(text, 'ptt')
+  }
+  async function send(text: string, how: 'type' | 'ptt' = 'type') {
     if (!text.trim() || ended) return
+    stopDeep(undefined)
+    setDeep(undefined)
     setTurns((ts) => {
       const last = ts[ts.length - 1]
       const mine = { who: 'you' as const, text: text.trim(), at: last?.who === 'you' ? last.at : stamp() }
@@ -228,15 +334,27 @@ export function useCall(
       inflight.current?.abort()
       inflight.current = ctl
       try {
-        const got = await sender(text.trim(), n - 1, ctl.signal)
+        const got = await sender(text.trim(), n - 1, ctl.signal, how)
         if (ctl.signal.aborted) return
         const reply: CallReply | undefined = typeof got === 'string' ? (got ? { text: got } : undefined) : got
         if (reply?.text) {
-          const extra = { ...(reply.fallback ? { fallback: true, name: 'Plux (stand-in)' } : {}), ...(reply.sources?.length ? { sources: reply.sources } : {}) }
+          const extra = { ...(reply.fallback ? { fallback: true, name: 'Plux (stand-in)' } : {}), ...(reply.sources?.length ? { sources: reply.sources } : {}), ...(reply.shows?.length ? { shows: reply.shows } : {}) }
           setTurns((ts) => [...ts, { who: 'them', text: reply.text, at: stamp(), ...extra }])
           setLiveChat(true)
           live.current.liveChat = true
+          let spoke = () => {}
+          const spoken = new Promise<void>((r) => (spoke = r))
+          if (reply.deeper && !reply.fallback && opts.onDeepen) void deepen(reply, spoken)
+          if (opts.voice && reply.says?.length) {
+            setMood('speaking')
+            live.current.mood = 'speaking'
+            await opts.voice.speak(reply.turnId, reply.says)
+            if (live.current.mood === 'speaking') setMood('ready')
+            spoke()
+            return
+          }
           setMood('ready')
+          spoke()
           return
         }
       } catch {
@@ -257,14 +375,16 @@ export function useCall(
     )
   }
   function end() {
+    stopDeep(undefined)
     stopAll()
+    opts.voice?.stop()
     inflight.current?.abort()
     inflight.current = null
     setMood('ready')
     setEnded(true)
   }
   const cut = mood === 'ready' && turns[turns.length - 1]?.cut
-  return { mood: (cut ? 'interrupted' : mood) as Mood, turns, started, ended, waiting: !!started && !ended && mood === 'ready' && (liveChat || isLive || !!script[step]?.you), live: isLive, start, press, send, end }
+  return { mood: (cut ? 'interrupted' : mood) as Mood, turns, started, ended, waiting: !!started && !ended && mood === 'ready' && (liveChat || isLive || !!script[step]?.you), live: isLive, start, press, send, end, deep, stopDeep: () => stopDeep() }
 }
 
 /* ---------- The room ---------- */
@@ -350,11 +470,13 @@ export default function VoiceRoom({ title, role, stepOut, them = 'Plux', call, l
           <p className="vr-mood" role="status">
             {MOOD_WORD[mood]}
           </p>
-          <p className="vr-line" aria-live="polite">
+          <p key={shown && call.deep === 'done' ? 'deep' : 'line'} className={cx('vr-line', { 'is-swapped': !!shown && call.deep === 'done' })} aria-live="polite">
             {call.started ? (line?.text ?? '') : (stepOut ?? '')}
           </p>
           {shown?.fallback && <small className="vr-sample">{FALLBACK_LABEL}</small>}
+          {shown && <DeepLine deep={call.deep} onStop={call.stopDeep} />}
           {!!shown?.sources?.length && <Sources sources={shown.sources} />}
+          {!!shown?.shows?.length && <Shows shows={shown.shows} onAsk={call.waiting ? (o) => call.send(o) : undefined} />}
         </div>
 
         {!call.started ? (
@@ -429,6 +551,42 @@ export default function VoiceRoom({ title, role, stepOut, them = 'Plux', call, l
       )}
       {sample && <small className="vr-sample">{sample}</small>}
     </section>
+  )
+}
+
+/** The deeper notes search under the line, in the sidebar's words (LiveReply): a shimmer while it runs, with Stop. */
+function DeepLine({ deep, onStop }: { deep?: Deep; onStop: () => void }) {
+  if (deep === 'run')
+    return (
+      <div className="cht-deep vr-deep" role="status" aria-live="polite">
+        <span className="cht-spin" aria-hidden="true" />
+        <span className="cht-shine">Searching your notes more closely… about 5 seconds</span>
+        <button type="button" className="pill small ghosted" onClick={onStop}>
+          Stop searching
+        </button>
+      </div>
+    )
+  if (deep === 'done') return <small className="vr-sample vr-deep">Updated from your notes.</small>
+  if (deep === 'same') return <small className="vr-sample vr-deep">Nothing more in your notes. This answer stands.</small>
+  return null
+}
+
+/** What the reply's tools put on screen, as the sidebar draws it: a lesson or a place to open, a choice to pick. */
+function Shows({ shows, onAsk }: { shows: Show[]; onAsk?: (o: string) => void }) {
+  const links = shows.filter((s) => s.kind !== 'choice')
+  return (
+    <div className="vr-shows">
+      {shows.filter((s) => s.kind === 'choice').map((s, i) => (
+        <Choice key={i} s={s} onAsk={onAsk} />
+      ))}
+      {links.length > 0 && (
+        <div className="cht-suggest">
+          {links.map((s, i) => (
+            <ShowItem key={i} s={s} />
+          ))}
+        </div>
+      )}
+    </div>
   )
 }
 

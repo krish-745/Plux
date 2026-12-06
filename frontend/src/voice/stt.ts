@@ -93,3 +93,7 @@ export function createStt(): Stt {
     }
   }
 }
+
+/** One model per page: Talk, the Board and the idle warm-up all use this, so the 0.66 GB loads once. */
+let shared: Stt | null = null
+export const sharedStt = () => (shared ??= createStt())

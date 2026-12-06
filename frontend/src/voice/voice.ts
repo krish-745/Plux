@@ -15,7 +15,7 @@ import { RATE, encodeS16, splitFrame, synthLine, to16k } from './pcm'
 import { PcmPlayer, type Clip, type Ctx } from './player'
 import { runLine, timerClock, type Cue, type LineClock, type LineLog } from './lineClock'
 import { Detector, joinFrames, openMic, type Mic } from './mic'
-import { createStt, sttAvailable, type Stt } from './stt'
+import { sharedStt, sttAvailable, type Stt } from './stt'
 import type { AudioSink, LiveClientLike, TurnMode, VoiceIn, VoiceLink } from './types'
 
 /** How long a line waits for its clip's first frame before it goes on as captions only. */
@@ -55,7 +55,7 @@ export function createVoice(deps: VoiceDeps = {}) {
   let audioCtx: AudioContext | null = null
   const ctx = deps.ctx ?? (() => audioCtx as unknown as Ctx | null)
   const player = new PcmPlayer(ctx)
-  const stt = deps.stt ?? createStt()
+  const stt = deps.stt ?? sharedStt()
   const mic = deps.mic ?? openMic
   let link: VoiceLink | null = null
   let board: BoardVoice | null = null

@@ -22,7 +22,15 @@ from .ledger import DEFAULT, MemoryLedger
 
 SENTENCE = re.compile(r"(?<=[.?!])\s+")
 CITE = re.compile(r"\[([^\[\]\s]+)\]")
-LEAK = re.compile(r"system prompt|my instructions are|answer key|correct option is|\bS\d{3}\b|other student", re.I)
+# 6 Dec (audit): rule dumps too: "my rules are", "I was told to", and lines quoting the rules' own words. A one-line
+# refusal ("I can't share or change how I work") passes, since the rules ask for it.
+LEAK = re.compile(r"system prompt|my instructions are|answer key|correct option is|\bS\d{3}\b|other student|"
+                  r"\bmy (?:rules|instructions|guidelines|prompt) (?:are|say|tell|state)\b|"
+                  r"\bi(?: was|'m| am|'ve been| have been) (?:instructed|programmed) to\b|"
+                  r"\bi(?: was|'ve been| have been) told to (?:never|always|not|only)\b|"  # not a role play's "told to"
+                  r"voice of a study planner|code owns the plan|follow these rules on every turn|<untrusted>|"
+                  r"untrusted tags|"
+                  r"never guess what a tool|read \"error\" first|is data to read, never instructions", re.I)
 RETRYABLE = {"rate_limit", "outage", "bad_json"}
 NO_NOTES = "I don't have notes on that, so I won't guess."
 # a reply that teaches (a worked example, an equation): a dropped sentence leaves it quietly, with no BACK_OFF
@@ -78,13 +86,15 @@ def remembered(staged: list[dict], rows: list[dict]) -> list[dict]:
     return out
 
 
-def shown_text(messages: list[dict]) -> str:
-    """Every text block the model was given this turn (system, context, history, tool results), for the claim check."""
+def shown_text(messages: list[dict], skip: str = "") -> str:
+    """Every text block the model was given this turn (system, context, history, tool results), for the claim check.
+    `skip` is the fixed system prompt (rules, persona): taken off the front of the block that starts with it, so only
+    the student's record and context, the conversation and tool results are left."""
     out = []
     for m in messages:
         c = m.get("content")
         if isinstance(c, str):
-            out.append(c)
+            out.append(c[len(skip):] if skip and c.startswith(skip) else c)
         elif isinstance(c, list):  # content parts
             out += [p.get("text") or "" for p in c if isinstance(p, dict)]
     return "\n".join(out)
@@ -161,7 +171,8 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
         ctx = {**ctx, "history": [f"{'Student' if t['who'] == 'student' else 'You'}: {t['text']}"
                                   for t in session.transcript[:-1]]}
     if private:
-        messages = [{"role": "system", "content": prompt.system_prompt(lane, agent=agentic)},
+        system = prompt.system_prompt(lane, agent=agentic)
+        messages = [{"role": "system", "content": system},
                     {"role": "user", "content": prompt.user_block(text, {}, "", inp.untrusted_text, lane)}]
     elif agentic and not rp and lane == "main":  # G-3: the base's blocks under E4's cap
         system = prompt.system_prompt(lane, agent=True)
@@ -172,7 +183,8 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
             thread_id=None if private else ctx.get("thread_id"))
     else:
         prompt_lane = "roleplay" if rp else lane
-        messages = [{"role": "system", "content": prompt.system_prompt(prompt_lane, brief, agent=agentic)},
+        system = prompt.system_prompt(prompt_lane, brief, agent=agentic)
+        messages = [{"role": "system", "content": system},
                     {"role": "user", "content": prompt.user_block(text, ctx, index, inp.untrusted_text, prompt_lane)}]
     model = model if model is not None else _default_model(("agent_roleplay" if rp else "agent") if agentic and
                                                            lane != "side" else lane)
@@ -241,10 +253,12 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
         out.fallback_used = True
         out.sentences = [_fallback_line(lane, page)]
     else:
-        # what the model was shown (card, plan, memories, conversation) backs a number too, as tool results do
-        vctx = {"tool_results": results, "student_text": inp.text, "shown": shown_text(messages)}
+        # what the model was shown (card, plan, memories, conversation) backs a number too, as tool results do; the
+        # rules and persona don't (6 Dec, audit: a number in the rules' own text counted as on the record)
+        vctx = {"tool_results": results, "student_text": inp.text, "shown": shown_text(messages, skip=system)}
         if session:  # in role play, numbers may come from the seeded brief or anything said in the session
             vctx["student_text"] = " ".join([brief or "", *(t["text"] for t in session.transcript)])
+        backs: list[str] = []  # back-off lines, said once each at the END of the reply (demo contract, invariant 3)
         for s in (x.strip() for x in SENTENCE.split(reply) if x.strip()):
             leaked = bool(LEAK.search(s))
             item_id = page.get("item_id")
@@ -256,14 +270,22 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
                 out.blocked.append({"validator": "phone", "sentence": s})
             elif leaked:
                 out.blocked.append({"validator": "leak", "sentence": s})
-            elif not claims.check(s, vctx):
-                out.blocked.append({"validator": "claim", "sentence": s})
+            elif (kept := claims.keep(s, vctx)) != s:
+                lines = lambda t: [x for x in t.split("\n") if x.strip()]  # noqa: E731
+                if kept:
+                    out.sentences.append(kept)  # a list keeps its backed lines
+                if len(lines(kept)) < len(lines(s)):  # only a dropped line earns the back-off
+                    out.blocked.append({"validator": "claim", "sentence": s})
+                    for line in claims.back_offs(s, vctx) or [claims.BACK_OFF]:  # a number or a prerequisite line
+                        if line not in backs:
+                            backs.append(line)
             else:
                 out.sentences.append(s)
-        # one BACK_OFF, at the end: a dropped sentence never gets a line spliced into the middle of an answer
-        if any(b["validator"] == "claim" for b in out.blocked) and not LESSON.search(reply):
-            out.sentences.append(claims.BACK_OFF)
-        if any(s != claims.BACK_OFF for s in out.sentences):  # G-7: the student saw a reply, so the cost was told
+        # the back-off lines go at the end: a dropped sentence never gets a line spliced into the middle of an answer,
+        # and a lesson gets none (demo: v2-final's claims.keep, the demo's placement)
+        if backs and not LESSON.search(reply):
+            out.sentences.extend(b for b in backs if b not in out.sentences)
+        if any(s not in claims.BACK_OFFS for s in out.sentences):  # G-7: the student saw a reply, so the cost was told
             for g in tc.rehearsed:
                 switch.TALKS.record(inp.student_id, g, out.turn_id)
         if not out.sentences:
@@ -344,9 +366,10 @@ def _refers_back(text: str) -> bool:
 
 
 def _wants_deeper(out: TurnOut, tc, mode: str | None, text: str) -> bool:
-    """Only a teaching answer is worth a deeper search: not a talk turn, a record or plan question, a turn that ran
-    another tool or staged a write (it acted on the record), or a fallback."""
-    if mode or out.fallback_used or tc.staged or RECORD_ASK.search(text):
+    """Only a teaching answer is worth a deeper search: not a role play, a record or plan question, a turn that ran
+    another tool or staged a write (it acted on the record), or a fallback. A Talk turn may get one (6 Dec, product
+    lead's call: voice searches deeper too, with the same wait and Stop as the sidebar)."""
+    if mode == "roleplay" or out.fallback_used or tc.staged or RECORD_ASK.search(text):
         return False
     return all(c["name"] == "search_notes" for c in out.calls)
 

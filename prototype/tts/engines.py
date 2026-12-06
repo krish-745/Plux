@@ -157,10 +157,26 @@ class Kokoro:
 ENGINES = {"supertonic": Supertonic, "kokoro": Kokoro}
 
 
+# 6 Dec: Supertonic pads each sentence with about 0.35 s of silence before and 0.7 s after. Talk plays a reply one
+# line per request, so every line break heard as a ~1.1 s stop. Trim each piece to a short, even breath instead.
+TRIM_FLOOR = 0.01  # |sample| below this is silence (float32, full scale 1.0)
+KEEP_HEAD_S, KEEP_TAIL_S = 0.05, 0.12
+
+
+def trim(x: np.ndarray, rate: int = RATE) -> np.ndarray:
+    """The piece without its leading and trailing silence, keeping a short head and tail. All silence stays as is."""
+    loud = np.flatnonzero(np.abs(x) > TRIM_FLOOR)
+    if not loud.size:
+        return x
+    a = max(0, int(loud[0]) - int(KEEP_HEAD_S * rate))
+    b = min(len(x), int(loud[-1]) + 1 + int(KEEP_TAIL_S * rate))
+    return x[a:b]
+
+
 def stream(engine, text: str, voice: str, steps: int) -> Iterator[np.ndarray]:
-    """24 kHz float32, one sentence at a time, with a short pause between sentences."""
+    """24 kHz float32, one sentence at a time, each trimmed of its padding, with a short pause between sentences."""
     gap = np.zeros(int(0.12 * RATE), np.float32)
     for i, s in enumerate(sentences(text)):
         if i:
             yield gap
-        yield engine.speak(s, voice, steps)
+        yield trim(engine.speak(s, voice, steps))

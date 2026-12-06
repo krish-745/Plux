@@ -7,6 +7,7 @@ import PlaceKeep from './PlaceKeep'
 import FallbackBadge from '@/api/FallbackBadge'
 import RiffsMount from './RiffsMount'
 import DemoGate from '@/api/DemoGate'
+import StudentGate from './StudentGate'
 
 export const metadata: Metadata = { title: 'Plux', icons: { icon: '/favicon.svg' } }
 export const viewport: Viewport = { width: 'device-width', initialScale: 1 }
@@ -20,6 +21,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </div>
         <DevFeedback />
         <RiffsMount />
+        <StudentGate />
         <PlaceNav />
         <PlacePeek />
         <FallbackBadge />

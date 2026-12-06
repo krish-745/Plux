@@ -273,6 +273,23 @@ def course_programmes(conn=None) -> dict[str, list[str]]:
     return {r["id"]: list(r["programmes"] or []) for r in rows}
 
 
+def _join_goal_needs(graph: dict, conn) -> None:
+    # A goal and its target can be visible in different programme views.
+    # Each load drops edges with a missing endpoint, so recover them after the merge.
+    goals = [n["id"] for n in graph["nodes"] if n.get("type") == "goal"]
+    leaves = [n["id"] for n in graph["nodes"] if n.get("is_leaf")]
+    have = {(e["from"], e["to"]) for e in graph["edges"] if e["type"] == "needs"}
+    rows = _rows(
+        conn, "SELECT src, dst, w FROM kg_edges WHERE type = 'needs' "
+        "AND src = ANY(%s) AND dst = ANY(%s) ORDER BY src, w DESC, dst", (goals, leaves)
+    )
+    graph["edges"].extend(
+        {"from": row["src"], "to": row["dst"], "type": "needs", "w": round(float(row["w"]), 4)}
+        for row in rows
+        if (row["src"], row["dst"]) not in have
+    )
+
+
 def make_world(program: str = "cse", goals_from: str = "kg", conn=None, also=ALSO):
     """real_run.make_world with the graph and the elective slots from Postgres. Returns (KnowledgeGraph, card leaves).
     `also`: further programmes whose curricula join the graph (Mechanical), each student planned against their own."""
@@ -280,12 +297,18 @@ def make_world(program: str = "cse", goals_from: str = "kg", conn=None, also=ALS
     from experiments.prototype_1_3.graph import KnowledgeGraph
     from prototype.api import goal_graphs
 
+    if conn is None:
+        with db.cursor() as cur:
+            return make_world(program, goals_from, cur.connection, also)
+
     also = tuple(p for p in dict.fromkeys(also) if p != program)
     g = load(program, conn)
     slots = elective_slots(program, conn)
     for p in also:
         g = merge(g, load(p, conn))
         slots = {**elective_slots(p, conn), **slots}
+    if also:
+        _join_goal_needs(g, conn)
     cards = R.load_cards()
     idx = R.GraphIndex(g)
     c2l = R.card_leaves(cards, idx)
