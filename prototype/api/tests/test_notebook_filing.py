@@ -1,4 +1,5 @@
-"""A missed check question lands in the notebook once, under its skill and home book; a lesson line goes the same way."""
+"""A missed check question lands in the notebook once, under its skill and home book; a lesson line goes the
+same way."""
 
 from __future__ import annotations
 
