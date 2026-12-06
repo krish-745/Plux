@@ -201,13 +201,19 @@ export async function hydrate() {
   }
   clockOffset = (await clock) - Date.now()
   noteHit('notebook')
-  await loadMastery() // the dots read the student's own levels, ready before the first draw
-  setLiveBooks(await loadBooks()) // the shelf holds the student's own courses and goal
-  rows.clear()
+  /* The dots read the student's own levels and the shelf their own courses and goal, both ready before the first draw.
+   * Books wait for mastery (the goal's book is built from its route). Either failing (strict mode throws) costs only
+   * its own part: the dots read new, the shelf keeps the books it has, and the notebook still opens with its blocks. */
+  const shelf = loadMastery()
+    .catch(() => noteMiss('notebook: model'))
+    .then(() => loadBooks())
+    .then(setLiveBooks, () => noteMiss('notebook: courses'))
   // One GET for the whole History; if it fails, each block's latest row stands in, so the blocks still show.
-  hist = await historyRows().catch(() => r)
+  const [h, m] = await Promise.all([historyRows().catch(() => r), mixRows().catch(() => []), shelf])
+  rows.clear()
+  hist = h
   found.clear()
-  const mixes = mixBooks(await mixRows().catch(() => []))
+  const mixes = mixBooks(m)
   const { blocks, removed } = split(r)
   const pending = readUnsent().filter((u) => !blocks.some((b) => b.src === u.src))
   set({ ...fresh(), status: 'live', mixes, blocks: [...blocks, ...pending], removed, versions: historyOf(hist, notebookNow()) })

@@ -42,17 +42,20 @@ export default function Cards() {
 
 /** The student's own cards: the lead one large, the next few to pick from, then every card by group, then their packs. */
 function LiveCards() {
-  const [data, setData] = useState<{ cards: SetGroup[]; loose: OwnCard[]; packs: RawPack[]; courses?: Course[] } | null>(null)
+  const [data, setData] = useState<{ cards: SetGroup[]; loose: OwnCard[]; packs: RawPack[] } | null>(null)
   const [pick, setPick] = useState<string | null>(null)
+  const [courses, setCourses] = useState<Course[] | null>(null)
   useEffect(() => {
     const base = `/api/students/${sid()}`
     void Promise.all([
       liveOr(() => get<{ topics?: RawModelTopic[] }>(`${base}/model`), { topics: [] }, 'model'),
       liveOr(() => get<{ packs?: RawPack[] }>(`${base}/packs`), { packs: [] }, 'packs'),
-      /* the week's sessions name their courses: a card-less topic's subject field; a failure keeps the class-card look */
-      get<{ days?: { sessions?: { t: string; card?: string; course?: string | null; course_code?: string | null }[] }[] }>(`${base}/plan/days`).catch(() => null),
-    ]).then(([m, p, wk]) => setData({ ...setCards(m.data.topics), packs: p.data.packs ?? [],
-      courses: (wk?.days ?? []).flatMap((d) => (d.sessions ?? []).filter((x) => x.course || x.course_code).map((x) => ({ code: x.course_code, name: x.course, feeds: [x.t, ...(x.card ? [x.card] : [])] }))) }))
+    ]).then(([m, p]) => setData({ ...setCards(m.data.topics), packs: p.data.packs ?? [] }))
+    /* the week's sessions name their courses: a card-less topic's subject field; a failure keeps the class-card look.
+       Fetched on its own: /plan/days can take 13 s after an API restart, and the cards must not wait for it. */
+    void get<{ days?: { sessions?: { t: string; card?: string; course?: string | null; course_code?: string | null }[] }[] }>(`${base}/plan/days`)
+      .catch(() => null)
+      .then((wk) => setCourses((wk?.days ?? []).flatMap((d) => (d.sessions ?? []).filter((x) => x.course || x.course_code).map((x) => ({ code: x.course_code, name: x.course, feeds: [x.t, ...(x.card ? [x.card] : [])] })))))
   }, [])
   const cards = data?.cards ?? []
   const hero = cards.find((c) => c.id === pick) ?? (leadCard(cards) as SetGroup | undefined)
@@ -64,6 +67,7 @@ function LiveCards() {
     <div className="cards-v2">
       <LoadError what="your cards" />
       <div className="app-stage" aria-hidden="true"><Sky /></div>
+      {!data && <p className="c2-cap" role="status">Loading your cards</p>}
       {data && <>
         <section className="c2-top">
           <div className="c2-hero">
@@ -106,7 +110,7 @@ function LiveCards() {
             <div className="c2-deck c2-tasks">
               {loose.map((c, i) => (
                 <div key={`${c.id}-${i}`} className="c2-own">
-                  <TaskCard t={{ kind: 'recap', title: c.t, family: topicFamily({ topic: c.id, name: c.t }, data?.courses) }} size="deck" w={160} still />
+                  <TaskCard t={{ kind: 'recap', title: c.t, family: topicFamily({ topic: c.id, name: c.t }, courses) }} size="deck" w={160} still />
                   <span>{stateWord(c, PROOF_WORD[c.proof])}{c.group === 'goal' ? ' · for your goal' : ''}</span>
                 </div>
               ))}

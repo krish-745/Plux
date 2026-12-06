@@ -95,6 +95,25 @@ describe('notebook store, loading', () => {
     expect(snapshot().blocks.map((b) => b.id)).toEqual([ID])
     expect(snapshot().versions).toHaveLength(1)
   })
+
+  it('strict mode: a failed /model or /plan/semester still opens the notebook with its blocks (demo, 6 Dec)', async () => {
+    const { setStrictLive } = await import('@/api/client')
+    setStrictLive(true)
+    const four = [1, 2, 3, 4].map((i) => ({ ...ROW, block_id: `3f2b8c1e-1d2a-4c3b-9e8f-0a1b2c3d4e5${i}`, source_id: `own-${i}` }))
+    backend(four, () => json({}))
+    vi.mocked(fetch).mockImplementation(async (url: any) => {
+      const u = String(url)
+      if (u.endsWith('/model') || u.includes('/plan/semester')) return json({ detail: 'x' }, 500)
+      return json(u.endsWith('/mixes') ? [] : four)
+    })
+    try {
+      expect(await nb.hydrate()).toBe(true)
+      expect(snapshot().status).toBe('live')
+      expect(snapshot().blocks).toHaveLength(4)
+    } finally {
+      setStrictLive(false)
+    }
+  })
 })
 
 describe('notebook store, live writes', () => {

@@ -5,13 +5,17 @@ Demo clock: Wed 21 Oct 2026, evening (FUNDA_DEMO_DATE=2026-10-21). Mon 19 and Tu
 
 ## Start (one API, one web)
 1. Postgres up (native, no Docker). Close other APIs first: each API thread keeps a connection; the demo runs one.
-2. API on the integration tip with the real model: LLM key in prototype/.env (never shown on screen), DEMO_HISTORY=1,
-   FUNDA_DEMO_DATE=2026-10-21. Reset once: POST /api/admin/reset (about 3–6 min; with history it replays two weeks).
+2. API: from the repo root, run `scripts/demo/start-api.sh`. The LLM key stays in prototype/.env and is never shown
+   on screen. The script sets every flag the demo needs, including the demo date, the two weeks of history and the
+   live-turn timing (`ROUND_START_CUTOFF_S=20`, `TURN_DEADLINE_S=30`). The Board needs `FUNDA_BOARD_RUNTIME=1` and
+   the deck needs `P1_DAILY_CHALLENGE=1`; the script sets both, and a plain `uvicorn` start without them gives a
+   Board that 404s. Reset once: POST /api/admin/reset (about 3–6 min; with history it replays two weeks).
 3. Web: set `FUNDA_API` to your local API URL before building. Build and start with `next build && next start`. Set `NEXT_PUBLIC_STRICT_LIVE=1` and `NEXT_PUBLIC_DEMO_HIDE_UNBUILT=1` for the production build.
-4. For the live hackathon check, set `ROUND_START_CUTOFF_S=20` and `TURN_DEADLINE_S=30` before starting the API.
-5. Warm-up (required): ask one question on any student ("What is my next step?") and wait for the answer. The first
-   turn after a server start can hit the round cutoff and answer with a stand-in line.
-6. Close chat threads from the warm-up so each demo ask starts fresh (New chat, or reset).
+4. Warm-up (required): first run `scripts/demo/warmup.sh`. It takes about a minute (the first /plan/days after a
+   restart takes about 13 s) and stops with a hint if a flag is off. Then ask one question on any student ("What is
+   my next step?") and wait for the answer. The first turn after a server start can hit the round cutoff and answer
+   with a stand-in line.
+5. Close chat threads from the warm-up so each demo ask starts fresh (New chat, or reset).
 
 ## URLs (student is chosen by ?sid=)
 - Today: /riffs/today/v3?sid=<ID>
