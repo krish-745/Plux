@@ -37,10 +37,20 @@ describe('Today v3 live adapters', () => {
       { on: '2026-12-05', d: 'Sat', date: '5', label: { word: 'Fest', kind: 'event' }, sessions: [] },
     ] }
     const w = weekCards(days)
-    expect(w.todayIdx).toBe(1)
+    expect(w.todayIdx).toBe(4) // Friday, by weekday
     expect(w.cards.map((c) => c.day)).toEqual(['Thu', 'Sat'])
+    expect([w.behind.map((c) => c.day), w.ahead.map((c) => c.day)]).toEqual([['Thu'], ['Sat']])
     expect(w.cards[1]!.title).toBe('Fest')
-    expect(dayLabels(days)).toEqual({ 2: { word: 'Fest', kind: 'event' } })
+    expect(dayLabels(days)).toEqual({ 5: { word: 'Fest', kind: 'event' } })
+    // a rolling week: today is Sunday, the days after it are next week's, in date order, and their labels stay off this week's strip
+    const roll: RawDays = { today: '2026-12-06', days: [
+      { on: '2026-12-06', d: 'Today', date: 'Sun 6', label: null, sessions: [] },
+      { on: '2026-12-07', d: 'Mon', date: '7', label: { word: 'Quiz', kind: 'exam' }, sessions: [{ id: 'b', t: 'Graphs', kind: 'review', m: 10 }] },
+      { on: '2026-12-08', d: 'Tue', date: '8', label: null, sessions: [] },
+    ] }
+    const r = weekCards(roll)
+    expect([r.todayIdx, r.behind.length, r.ahead.map((c) => c.day)]).toEqual([6, 0, ['Mon', 'Tue']])
+    expect(dayLabels(roll)).toEqual({})
     const e = liveExams({ today: '2026-12-04', exams: [{ id: 'b', exam_date: '2026-12-14', course_id: 'CS 210' }, { id: 'a', exam_date: '2026-12-07', course_id: 'CS 201' }, { id: 'old', exam_date: '2026-11-01', course_id: 'X' }] })
     expect(e.map((x) => [x.course, x.inDays])).toEqual([['CS 201', 3], ['CS 210', 10]])
   })

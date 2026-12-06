@@ -119,27 +119,25 @@ def plan_days(w, sid: str) -> dict:
         cursor = next((i for i, d in enumerate(cal["days"]) if d["on"] == cal["today"]), 0)
         # 6 Dec: the targets share the whole weekly budget; when the week's blocks come to less, filling each day to
         # its full target piles them on the first days and leaves the last ones empty. Scale the targets from today on
-        # to what is planned (a little slack so a block still fits), so the week spreads over all its days.
+        # to what is planned (a block that no longer fits anywhere goes on the roomiest day), so the week spreads over all its days.
         ahead = sum(remaining[cursor:])
         planned = sum(b["minutes"] for b in wk["blocks"])
         if ahead and planned < ahead:
-            k = min(1.0, planned * 1.15 / ahead)
+            k = min(1.0, planned / ahead)
             remaining = [r if i < cursor else int(round(r * k)) for i, r in enumerate(remaining)]
         for b in wk["blocks"]:
             need = b["minutes"]
+            # first fit from today: a block goes on the earliest day with room for it, so a long block that skips a
+            # short day leaves that day's room to the small blocks after it (today was coming out empty, 6 Dec)
             fit = next((i for i in range(cursor, len(remaining)) if remaining[i] >= need), None)
-            fell_back = fit is None
-            if fell_back:
-                # a block bigger than any day's room goes on the roomiest day without moving the cursor, so one long
-                # block doesn't push every later block to the week's last day
+            if fit is None:
+                # bigger than any day's room: the roomiest day takes it
                 tail = [(remaining[i], -i) for i in range(cursor, len(remaining)) if remaining[i] > 0]
                 fit = -max(tail)[1] if tail else None
             if fit is None:
                 unscheduled.append(b["topic"])
                 continue
             remaining[fit] -= need
-            if not fell_back:
-                cursor = fit
             placed[cal["days"][fit]["on"]].append(session(b))
     today = cal["today"]
     days = []

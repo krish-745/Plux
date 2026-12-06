@@ -89,18 +89,33 @@ const SESSION_KIND: Record<string, Kind> = { review: 'recall', practice: 'checki
 const ART_BY_KIND: Record<Kind, string> = { step: 'rocket', warm: 'chai', recall: 'loop', recap: 'book', teach: 'pencil', insider: 'megaphone', chocolate: 'bolt', quest: 'flag', checkin: 'exam' }
 
 /** This week's other days as wheel cards: up to two sessions a day, and a Free card for a day with none. Today is the deck's. */
-export function weekCards(raw: RawDays | undefined): { cards: WeekCard[]; todayIdx: number } {
+/**
+ * The week's other days as wheel cards. `todayIdx` is today's weekday (0 = Monday), what the proof strip rings.
+ * `ahead` are the days after today and `behind` the days before it, each in date order: the planner sends a rolling
+ * week (today, then the six days after it, 6 Dec), and a Monday-aligned one still works.
+ */
+export function weekCards(raw: RawDays | undefined): { cards: WeekCard[]; ahead: WeekCard[]; behind: WeekCard[]; todayIdx: number } {
   const days = raw?.days ?? []
-  const cards: WeekCard[] = []
-  let todayIdx = 4
-  days.forEach((d, i) => {
-    const wd = SHORT[(new Date(`${d.on}T12:00:00`).getDay() + 6) % 7]!
-    if (d.on === raw?.today) { todayIdx = i; return }
+  const ahead: WeekCard[] = []
+  const behind: WeekCard[] = []
+  const today = raw?.today
+  const todayIdx = today ? weekdayOf(today) : 4
+  days.forEach((d) => {
+    if (d.on === today) return
+    const into = today && d.on < today ? behind : ahead
+    const wd = SHORT[weekdayOf(d.on)]!
     const ss = d.sessions.slice(0, 2)
-    if (!ss.length) cards.push({ id: `wk-${d.on}-free`, day: wd, kind: 'warm', title: d.label?.word ?? 'Free', art: 'chai' })
-    for (const s of ss) { const kind = SESSION_KIND[s.kind] ?? 'recall'; cards.push({ id: `wk-${d.on}-${s.id}`, day: wd, kind, title: s.t, art: ART_BY_KIND[kind] }) }
+    if (!ss.length) into.push({ id: `wk-${d.on}-free`, day: wd, kind: 'warm', title: d.label?.word ?? 'Free', art: 'chai' })
+    for (const s of ss) { const kind = SESSION_KIND[s.kind] ?? 'recall'; into.push({ id: `wk-${d.on}-${s.id}`, day: wd, kind, title: s.t, art: ART_BY_KIND[kind] }) }
   })
-  return { cards, todayIdx }
+  return { cards: [...behind, ...ahead], ahead, behind, todayIdx }
+}
+const weekdayOf = (on: string) => (new Date(`${on}T12:00:00`).getDay() + 6) % 7
+/** the Monday of the week a date falls in, as an ISO date */
+function mondayOf(on: string) {
+  const d = new Date(`${on}T12:00:00`)
+  d.setDate(d.getDate() - weekdayOf(on))
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 }
 
 /** The proof-days of this week, by weekday index (0 = Monday): days the student passed a check, from the heatmap. */
@@ -123,7 +138,9 @@ export function liveExams(cal: RawCalendar | undefined): { id: string; course: s
 
 /** The calendar's word for each day of the week (0 = Monday): a fest, an exam, a holiday. */
 export function dayLabels(raw: RawDays | undefined): Record<number, { word: string; kind: 'event' | 'exam' | 'holiday' }> {
+  /* keyed by weekday (0 = Monday) for this calendar week's strip; a rolling week's days past Sunday are next week's */
   const out: Record<number, { word: string; kind: 'event' | 'exam' | 'holiday' }> = {}
-  ;(raw?.days ?? []).forEach((d, i) => { if (d.label) out[i] = d.label })
+  const week = raw?.today ? mondayOf(raw.today) : null
+  ;(raw?.days ?? []).forEach((d) => { if (d.label && (!week || mondayOf(d.on) === week)) out[weekdayOf(d.on)] = d.label })
   return out
 }

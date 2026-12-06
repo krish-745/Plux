@@ -43,6 +43,8 @@ import Wheel, { type WheelItem } from './Wheel'
 import Plux from './Plux'
 import Play from './Play'
 import Packs from './Packs'
+import DayList from './List'
+import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/react/segmented-control'
 import { Waiting, Week } from './Rows'
 import { KIND, SCENARIOS, WEEK_CARDS, type Kind, type Scenario } from './data'
 import { PackLayers, cardOf, type SetCard, type TaskKind } from '@/base/cards'
@@ -83,11 +85,9 @@ export function wheelItems(): WheelItem[] {
   /* live: this week's other days from the planner (a day with nothing is a Free card); the days behind you are "planned",
      because the plan doesn't say which of them were kept. The sample keeps its own Friday evening. */
   const on = liveOn(s) && s.live.week.on
-  const order = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
-  const idx = on ? s.live.week.todayIdx : 4
-  const ahead = on ? s.live.week.cards.filter((w) => order.indexOf(w.day) > idx).map((w) => week(w, 'planned'))
+  const ahead = on ? s.live.week.ahead.map((w) => week(w, 'planned'))
     : WEEK_CARDS.filter((w) => w.day === 'Sat' || w.day === 'Sun').map((w) => week(w, 'coming'))
-  const behind = on ? s.live.week.cards.filter((w) => order.indexOf(w.day) <= idx).map((w) => week(w, 'planned'))
+  const behind = on ? s.live.week.behind.map((w) => week(w, 'planned'))
     : WEEK_CARDS.filter((w) => w.day !== 'Sat' && w.day !== 'Sun').map((w) => week(w, s.scenario === 'comeback' ? 'missed' : 'past'))
   return [...day, ...ahead, ...behind]
 }
@@ -118,8 +118,24 @@ function useUrl() {
   return { sc: q.get('sc') as Scenario | null, setSc: (s: Scenario) => (act.scenario(s), set('sc', s)) }
 }
 
+/** Wheel or list: the student's pick, remembered on this browser; ?view=list|wheel opens one directly. */
+type View = 'wheel' | 'list'
+function useView() {
+  const [view, setView] = useState<View>(() => {
+    const q = typeof location === 'undefined' ? null : new URLSearchParams(location.search).get('view')
+    if (q === 'list' || q === 'wheel') return q
+    try { return localStorage.getItem('funda.today.view') === 'list' ? 'list' : 'wheel' } catch { return 'wheel' }
+  })
+  const pick = (v: View) => {
+    setView(v)
+    try { localStorage.setItem('funda.today.view', v) } catch { /* private window: the pick lasts this visit */ }
+  }
+  return [view, pick] as const
+}
+
 function Page({ run }: { run: number }) {
   useTrack(today)
+  const [view, setView] = useView()
   const [spinAt, setSpinAt] = useState({ at: -1e9, k: 1 })
   const cols = useRef<HTMLDivElement>(null)
   const body = useRef<HTMLDivElement>(null)
@@ -133,11 +149,22 @@ function Page({ run }: { run: number }) {
   return (
     <main key={run} className="td-page" data-ready={ready || stage.played ? '' : undefined}>
       <div ref={body} className="td-body-wrap">
-        <section className="td-hero" aria-label="Today’s deck">
-          <Wheel items={wheelItems()} sel={today.sel} onPick={act.pick} spinAt={spinAt} />
-          <Plux rest={restMood()} onSpin={(k) => setSpinAt({ at: performance.now(), k })} />
-          <Arrive at={arrive(0)} className="td-hero-play"><Play /></Arrive>
-        </section>
+        <SegmentedControl className="ui-seg td-view" aria-label="Show today as" value={view} onValueChange={(v) => v && setView(v as View)}>
+          <SegmentedControlIndicator className="ui-seg-ind" />
+          <SegmentedControlItem value="wheel" className="ui-seg-item">Cards</SegmentedControlItem>
+          <SegmentedControlItem value="list" className="ui-seg-item">List</SegmentedControlItem>
+        </SegmentedControl>
+        {view === 'wheel' ? (
+          <section className="td-hero" aria-label="Today’s deck">
+            <Wheel items={wheelItems()} sel={today.sel} onPick={act.pick} spinAt={spinAt} />
+            <Plux rest={restMood()} onSpin={(k) => setSpinAt({ at: performance.now(), k })} />
+            <Arrive at={arrive(0)} className="td-hero-play"><Play /></Arrive>
+          </section>
+        ) : (
+          <section className="td-hero td-hero-list" aria-label="Today’s plan">
+            <DayList><div className="td-hero-play td-plan-play"><Play /></div></DayList>
+          </section>
+        )}
         <div ref={cols} className="td-cols">
           <Arrive at={arrive(1)}><Waiting /></Arrive>
           <Arrive at={arrive(2)}><Week /></Arrive>
