@@ -134,6 +134,8 @@ export interface ProposalCard {
   reason?: string
   status?: string
   only_you?: boolean
+  /** professor.change_reply's mark for a change that applied at once (apply-with-undo): no question left */
+  applied?: boolean
   preview?: { added?: string[]; removed?: string[]; moved?: string[]; week_changes?: number }
   busy?: BusyPreview
 }

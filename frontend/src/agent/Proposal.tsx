@@ -58,9 +58,10 @@ export function proposalWords(p: ProposalCard): { title: string; note?: string }
 type Phase = 'open' | 'applied' | 'declined' | 'refused'
 /* the student's answer per proposal, so a redrawn sidebar keeps it */
 const answered = new Map<number, { phase: Phase; why?: string }>()
+const first = (p: ProposalCard): Phase => (p.applied || p.status === 'applied' ? 'applied' : p.status && p.status !== 'proposed' ? 'refused' : 'open')
 
 export function ProposalCardView({ p }: { p: ProposalCard }) {
-  const [state, setState] = useState(() => answered.get(p.id) ?? { phase: (p.status && p.status !== 'proposed' ? 'refused' : 'open') as Phase })
+  const [state, setState] = useState(() => answered.get(p.id) ?? { phase: first(p) })
   const set = (s: { phase: Phase; why?: string }) => (answered.set(p.id, s), setState(s))
   const { title, note } = proposalWords(p)
   const approve = async () => {
