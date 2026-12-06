@@ -366,10 +366,9 @@ def _refers_back(text: str) -> bool:
 
 
 def _wants_deeper(out: TurnOut, tc, mode: str | None, text: str) -> bool:
-    """Only a teaching answer is worth a deeper search: not a role play, a record or plan question, a turn that ran
-    another tool or staged a write (it acted on the record), or a fallback. A Talk turn may get one (6 Dec, product
-    lead's call: voice searches deeper too, with the same wait and Stop as the sidebar)."""
-    if mode == "roleplay" or out.fallback_used or tc.staged or RECORD_ASK.search(text):
+    """Only a teaching answer is worth a deeper search: not a talk turn, a record or plan question, a turn that ran
+    another tool or staged a write (it acted on the record), or a fallback."""
+    if mode or out.fallback_used or tc.staged or RECORD_ASK.search(text):
         return False
     return all(c["name"] == "search_notes" for c in out.calls)
 

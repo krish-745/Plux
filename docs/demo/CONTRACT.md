@@ -125,7 +125,7 @@ Only intended differences may appear, and each one is named.
 
 ## Tests that must stay green
 
-- Frontend: `pnpm typecheck`; `pnpm test` (onboarding: 72 passed, 2 skipped); `pnpm build` with both judge flags.
+- Frontend: `pnpm typecheck`; `pnpm test` (onboarding: 77 passed, 2 skipped; was 72, v2-final added TranscriptReview and transcript tests); `pnpm build` with both judge flags.
 - Backend: `prototype/api/tests/test_onboarding_v4.py` (5 passed), the demo history tests (`test_demo_history`), the
   busy-day, proposal and kept_free tests on the 7.21 line, and `test_levers_router.py`.
 - Known failures that came from the base branch before this work (not regressions): 3 plux tests, and the NB-07 notebook test.
