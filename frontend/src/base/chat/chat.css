@@ -44,6 +44,28 @@
 .cht-text { margin: 0; font-size: var(--t-body); line-height: 22px; text-wrap: pretty; }
 /* While a line streams it wraps plainly, so words already shown never jump lines; it settles to pretty once done. */
 .cht-text.live { text-wrap: wrap; }
+/* Plux's reply as light markdown (Markdown.tsx): chat-sized, no document headings, code and tables on the tool tint. */
+.cht-md > :first-child { margin-top: 0; }
+.cht-md > :last-child { margin-bottom: 0; }
+.cht-md p, .cht-md ul, .cht-md ol, .cht-md pre, .cht-md blockquote, .cht-md-table, .cht-md .math-block { margin: 0 0 10px; }
+.cht-md ul, .cht-md ol { padding-left: 20px; }
+.cht-md li + li { margin-top: 4px; }
+.cht-md li > ul, .cht-md li > ol { margin: 4px 0 0; }
+.cht-md li::marker { color: var(--faint); }
+.cht-md strong, .cht-md-h { font-weight: 600; color: var(--text); }
+.cht-md-h { margin-top: 14px; }
+.cht-md a { color: inherit; text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: 2px; }
+.cht-md a:hover { text-decoration-color: currentColor; }
+.cht-md code { padding: 1px 5px; border-radius: 4px; background: var(--stock-sunk, rgb(0 0 0 / 0.2)); font: 0.88em/1 var(--mono, ui-monospace, monospace); }
+.cht-md pre { overflow-x: auto; padding: 10px 12px; border-radius: var(--r-sm); background: var(--stock-sunk, rgb(0 0 0 / 0.2)); scrollbar-width: thin; }
+.cht-md pre code { padding: 0; background: none; font-size: 12.5px; line-height: 19px; white-space: pre; }
+.cht-md blockquote { padding-left: 12px; border-left: 2px solid var(--line, rgb(127 127 127 / 0.3)); color: var(--soft); }
+.cht-md hr { margin: 12px 0; border: 0; border-top: 1px solid var(--line, rgb(127 127 127 / 0.3)); }
+.cht-md-table { overflow-x: auto; }
+.cht-md table { border-collapse: collapse; font-size: var(--t-small, 13px); font-variant-numeric: tabular-nums; }
+.cht-md th, .cht-md td { padding: 6px 10px; border-bottom: 1px solid var(--line, rgb(127 127 127 / 0.3)); text-align: left; }
+.cht-md th { font-weight: 600; color: var(--text); }
+.cht-md .math-block { display: block; overflow-x: auto; overflow-y: hidden; }
 
 /* The action bar. Hover never adds or removes it, so nothing below a message moves: the newest reply keeps it once done;
    an earlier reply calls it up with a right-click, floating over the gap under the words (ReplyActions); the student's

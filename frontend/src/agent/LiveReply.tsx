@@ -12,7 +12,7 @@ import { forgetMemory, type LiveMeta, type Remembered, type Show, type Source } 
 import type { Turn } from '@/mvp/dock'
 import Icon from '@/base/Icon'
 import { useTrack } from '@/base/store'
-import { DocRef, MemoryNote, RetrievalGroup, StreamingText, ToolRun, type Doc } from '@/base/chat'
+import { DocRef, MemoryNote, ReplyMarkdown, RetrievalGroup, StreamingText, ToolRun, hasMarkdown, type Doc } from '@/base/chat'
 import type { DocKind } from '@/base/chat/parts/types'
 import { isStored, isUnsent, notebook, saveTurn } from '@/mvp/notebook'
 import { stopDeepen } from './agent'
@@ -27,9 +27,6 @@ const asArray = (v: unknown): unknown[] => (Array.isArray(v) ? v : [])
 const KINDS: readonly DocKind[] = ['pdf', 'note', 'slides', 'page', 'web']
 /** A backend page cite as a chat doc: its kind when we draw it, a web page when it has a link, else a page. */
 export const docOf = (s: Source, i: number): Doc => ({ id: `${i}-${s.label}`, name: s.label, kind: KINDS.find((k) => k === s.kind) ?? (s.url ? 'web' : 'page') })
-
-/** Maths between dollar signs and **bold** need MathText; every other line streams word by word in the chat's own part. */
-const needsMath = (t: string) => /\$|\*\*/.test(t)
 
 /** A link to a place that changes place in-app (goPlace), keeping a real href for a new tab. */
 function PlaceLink({ href, children }: { href: string; children: ReactNode }) {
@@ -108,7 +105,7 @@ export default function LiveReply({ t, onAsk, turnId }: { t: Live; onAsk?: (draf
       <ToolRun names={t.reads ? t.tools.filter((n) => n !== 'search_notes') : t.tools} />
       {t.reads && <RetrievalGroup chunks={t.reads} />}
       {t.text &&
-        (needsMath(t.text) ? <MathText text={t.text} className="cht-text cht-said" /> : <StreamingText text={t.text} live={t.state === 'stream'} />)}
+        (hasMarkdown(t.text) ? <ReplyMarkdown text={t.text} live={t.state === 'stream'} /> : <StreamingText text={t.text} live={t.state === 'stream'} />)}
       {t.deepening === 'run' && (
         <div className="cht-deep" role="status" aria-live="polite">
           <span className="cht-spin" aria-hidden="true" />
