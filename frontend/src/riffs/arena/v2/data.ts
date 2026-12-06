@@ -82,10 +82,12 @@ export const ROOMS: Record<string, Opponent> = {
     push: { Asking: 4, Listening: 4, Numbers: 1, Pitching: 1, Clarity: 2 } },
 }
 
-/** MOD-11 offers per goal: up next, first, also, and only on request (MOD-12 keeps every room askable) */
+/** MOD-11 offers per goal: up next, first, also, and only on request (MOD-12 keeps every room askable). Up next,
+ *  first and also hold the track's own rooms only; another track's rooms (and a course paper not every student sits,
+ *  like the OS mid-sem) wait under On request. */
 export const OFFERS: Record<GoalId, { next: string; first: string[]; also: string[]; ask: string[] }> = {
-  backend: { next: 'oa', first: ['tech', 'trees'], also: ['viva', 'osmid'], ask: ['pitch', 'prof', 'customer', 'market', 'quantpath'] },
-  quant: { next: 'quantpath', first: ['sprint', 'market'], also: ['trees', 'oa'], ask: ['tech', 'customer', 'pitch'] },
+  backend: { next: 'oa', first: ['tech', 'trees'], also: ['viva'], ask: ['osmid', 'pitch', 'prof', 'customer', 'market', 'quantpath'] },
+  quant: { next: 'quantpath', first: ['sprint', 'quanttest', 'market'], also: [], ask: ['trees', 'oa', 'tech', 'customer', 'pitch'] },
   founder: { next: 'customer', first: ['pitch', 'viva'], also: ['prof'], ask: ['market', 'tech', 'oa'] },
 }
 

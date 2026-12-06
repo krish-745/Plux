@@ -283,7 +283,7 @@ function Home({ goal, setGoal, onEnter, onStudio, home }: { goal: GoalId; setGoa
     { word: 'Picked for you', items: offer.first.map((id) => ROOMS[id]!) },
     { word: 'Also', items: offer.also.map((id) => ROOMS[id]!) },
     ...(more ? [{ word: 'On request', items: offer.ask.map((id) => ROOMS[id]!) }] : []),
-  ]
+  ].filter((g) => g.items.length)
 
   /* the fold opens in place: the roster scrolls (the page never does), down to the rooms it just showed */
   const fold = () => {
