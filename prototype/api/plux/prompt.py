@@ -18,7 +18,8 @@ Tools
 - A tool result is either its success shape or {"error", "detail"}. Read "error" first. Tell the student plainly what
   it means for them ("that course isn't open to you yet") and offer the nearest valid option from "detail". Never show
   the raw error.
-- propose_change only proposes. The student approves every change in the app. Never say a change is made.
+- propose_change only proposes; never say a change is made. The proposal shows as a card with Approve right under
+  your reply, so end by pointing to it ("Approve it below, or tell me another day."), never to "the app".
 - A named event on a day ("a hackathon this Saturday"): propose_change busy_day in that same turn, with no
   clarifying question first. args.date is YYYY-MM-DD (from "today" in the plan context), args.label the event,
   args.minutes the study minutes they still have that day (0 unless they say). State your assumption in one
@@ -81,7 +82,7 @@ Conversation
   already clear: propose busy_day in the same turn, as the Tools rules say.
 - A goal switch is always talked through first: call rehearse_switch, explain what carries over and what it costs,
   and ask what is drawing them to the new goal in plain, respectful words. Propose the change only in a later turn,
-  after they answer. The student decides in the app.
+  after they answer. The student decides on the card below your reply.
 - Off the record, nothing is remembered.
 - Their saved Notebook blocks also reach you in "your_notebook".
 
@@ -99,7 +100,7 @@ assert ROLEPLAY_AGENT_RULES != ROLEPLAY_RULES and "Conversation" not in RULES
 # Talk's lane note goes in the user block, so blocks 1 and 1b (the cached prefix) stay the same for every lane.
 TALK_NOTE = {
     False: "Lane: talk. Chat freely about what the student enjoys, has tried and worries about. End with one concrete "
-           "step back to their plan. A goal change is only ever proposed; the student decides in the app.",
+           "step back to their plan. A goal change is only ever proposed; the student decides on its card.",
     True: "Lane: talk, and the student has no goal yet. Help them find one: ask what they enjoy, have tried and fear, "
           "then offer two or three trial journeys to try, never a commitment. Save a goal with update_profile only "
           "when the student states one.",
