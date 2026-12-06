@@ -36,4 +36,7 @@ for key, who in WHO.items():
     if (out / f"head-{key}.png").exists(): continue
     shot(GLOW + b3.panel("build", who, w=46, h=46, x=158, y=-7, rot=7, cx=.1, cy=.14, cw=.78), 210, HEAD_H, out / f"head-{key}.png")
 shot(b3.panel("build", None, w=240, h=20, x=-15, y=-6, rough=10, fray=4), 210, 9.6, out / "foot.png")
+for key in ["problem","data","personal","adapt","mastery","experience","eng","eval","refs"]:
+    if (out / f"panel-{key}.png").exists(): continue
+    shot(b3.panel("build", WHO[key], w=46, h=46, x=3, y=3, rot=7, cx=.1, cy=.14, cw=.78), 52, 52, out / f"panel-{key}.png")
 print("wrote", len(WHO) + 1, "assets to", out)
