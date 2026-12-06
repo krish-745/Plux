@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { backgroundValue, checkAnswerBody, finishLive, goalsValue, packPicks, sharpenValue, teachCode, toCheckItem, type Options } from './api'
-import { GOALS, NOT_SURE, PROGRAMMES } from './script'
+import { backgroundValue, checkAnswerBody, finishLive, goalsValue, liveGoals, livePrograms, packPicks, sharpenValue, teachCode, toCheckItem, type Options } from './api'
+import { GOALS, NOT_SURE, PROGRAMMES, needsSharpen } from './script'
 
 /* The live shapes, trimmed, as GET /api/onboarding/options returned them on 2026-12-05. */
 const OPTS: Options = {
@@ -71,6 +71,24 @@ describe('onboarding v4 adapters make the bodies the live curl run accepted', ()
     expect((backgroundValue(cse, 3, [], null, OPTS, 8.2) as { cgpa?: number }).cgpa).toBe(8.2)
     expect('cgpa' in backgroundValue(cse, 3, [], null, OPTS, null)).toBe(false)
     expect('cgpa' in backgroundValue(cse, 3, [], null, OPTS, 11)).toBe(false)
+  })
+  it('the pickers draw every live goal and programme, the samples only offline', () => {
+    const live: Options = { ...OPTS,
+      goals: [...OPTS.goals, { id: 'GOAL_CIVIL_SERVICES', name: 'Civil services', plan_mode: 'guidance', mapped: false }],
+      programmes: [...OPTS.programmes, { name: 'BS in Economics', covered: false }, { name: 'B.Tech in Chemical Engineering', covered: false }, { name: 'M.Tech', covered: false }] }
+    const goals = liveGoals(live)
+    expect(goals.map((g) => g.id)).toEqual(live.goals.map((g) => g.id))
+    expect(goals.find((g) => g.id === 'GOAL_SDE')).toMatchObject({ short: 'software', mapped: true, planMode: 'weekly' })
+    const civil = goals.find((g) => g.id === 'GOAL_CIVIL_SERVICES')!
+    expect(civil.mapped).toBe(false)
+    expect(needsSharpen(civil)).toBe(true)
+    expect(needsSharpen(goals.find((g) => g.id === 'GOAL_DESIGNER')!)).toBe(false) // outside study is planned
+    const progs = livePrograms(live)
+    expect(progs.map((p) => [p.id, p.short, p.covered])).toEqual([
+      ['cse', 'CSE', true], ['me', 'Mechanical', true], ['aids', 'AI & DS', true], ['econ', 'Economics', false],
+      ['B.Tech in Chemical Engineering', 'Chemical', false], ['M.Tech', 'M.Tech', false]])
+    expect(liveGoals(null)).toBe(GOALS)
+    expect(livePrograms(null)).toBe(PROGRAMMES)
   })
   it('a sample topic finds its live teachable code', () => {
     expect(teachCode('Data Structures', [{ code: 'CSX03', name: 'Data Structure' }])).toBe('CSX03')

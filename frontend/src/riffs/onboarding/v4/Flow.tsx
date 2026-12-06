@@ -35,7 +35,7 @@ import Talk, { type Composer, type Msg } from './Talk'
 import Pass from '@/base/pass/Pass'
 import Diagnostic, { type DiagView } from './Diagnostic'
 import {
-  answerCheck, answerTestout, backgroundValue, checkAnswerBody, finishLive, goalsValue, nextCheck, nextTestout, options as loadOptions, pastCoresLive, rememberStudent, saveStep, saveTeach, teachableLive, teachCode,
+  answerCheck, answerTestout, backgroundValue, checkAnswerBody, draft as readDraft, finishLive, goalsValue, liveGoals, livePrograms, nextCheck, nextTestout, options as loadOptions, pastCoresLive, rememberStudent, saveStep, saveTeach, teachableLive, teachCode,
   sharpenValue, skipCheck, startDraft, toCheckItem, within, type Options, type PastCore
 } from './api'
 
@@ -45,11 +45,11 @@ theme.paletteId = 'Chalkboard'
 import Loader from './Loader'
 import { post } from '@/api/client'
 import { confirmRows, toEditRows, uploadFailed, uploadTranscript, type EditRow, type UploadOut } from './transcript'
-import { Background, Consent, Cores, Goals, Grades, Offer, One, Results, Review, Sharpen, Skip, Teach, Time, Voice } from './Cards'
+import { Background, Consent, Cores, Goals, Grades, Offer, One, Results, Review, SHARPEN_KEEP, Sharpen, Skip, Teach, Time, Voice } from './Cards'
 import { t } from './copy'
 import type { CardFace } from '@/base/pass/badge'
 import {
-  EMPTY, GOALS, NOT_SURE, TEACHABLE, TESTOUT_N, answerLine, describe, feedbackHoldMs, gapOf, goal, isRight, parseCgpa, parseName,
+  EMPTY, GOALS, NOT_SURE, PROGRAMMES, TEACHABLE, needsSharpen, TESTOUT_N, answerLine, describe, feedbackHoldMs, gapOf, goal, isRight, parseCgpa, parseName,
   parseProgramme, pastCores, planGoalOf, programme, rapidDone, rapidQueue, summary, termLabel, testoutProof,
   testoutQueue, type Answer, type Item, type Profile
 } from './script'
@@ -115,12 +115,26 @@ export default function Flow() {
   /* Saves run one at a time, in order: each PATCH rewrites the draft's facts, so two at once can lose a step. The
      check and finish wait for the queue. A failed save is logged, and finishLive's next_step names what's missing. */
   const saving = useRef<Promise<unknown>>(Promise.resolve())
+  /* Every step saved, in order, so finish can send them again to a fresh draft when the first one never started (the
+     backend was down at the start) or a save failed: the answers are never handed off unsaved. */
+  const journal = useRef<{ step: string; value: Record<string, unknown> }[]>([])
+  const unsaved = useRef(false)
   const persist = (step: string, value: Record<string, unknown> | null) => {
+    if (!value) return saving.current
+    journal.current.push({ step, value })
     const draft = draftId.current
-    if (!draft || !value) return saving.current
-    saving.current = saving.current.then(() => saveStep(draft, step, value)).catch((e) => console.warn(`[funda] onboarding ${step}: not saved`, e))
+    if (!draft) {
+      unsaved.current = true
+      return saving.current
+    }
+    saving.current = saving.current.then(() => saveStep(draft, step, value)).catch((e) => {
+      unsaved.current = true
+      console.warn(`[funda] onboarding ${step}: not saved`, e)
+    })
     return saving.current
   }
+  /** The goal and programme pickers' lists: the live ones once options load, the samples until then (or offline). */
+  const lists = useRef({ goals: GOALS, programmes: PROGRAMMES })
   const cards = useRef(new Map<string, () => ReactNode>())
   const listen = useRef<((text: string) => boolean) | null>(null)
   const answerQ = useRef<((pick: string, sure: boolean) => void) | null>(null)
@@ -389,6 +403,21 @@ export default function Flow() {
     }
   }
 
+  /** Before finish: when no draft ever started, or a step didn't save, start a fresh draft and send every answer again,
+   *  in order. Throws when that fails too, so finish says so and offers a retry. A healthy draft is left alone. */
+  async function resave() {
+    if (draftId.current && !unsaved.current) return
+    if (draftId.current) {
+      /* a failed save on a live draft: only a draft that isn't finished yet takes the answers again */
+      const d = await readDraft(draftId.current).catch(() => null)
+      if (d?.student_id) return
+    }
+    const fresh = (await startDraft()).id
+    for (const { step, value } of journal.current) await saveStep(fresh, step, value)
+    draftId.current = fresh
+    unsaved.current = false
+  }
+
   async function conversation(run = runRef.current) {
     if (!draftId.current) {
       try { draftId.current = (await startDraft()).id } catch { /* sample flow remains usable while the API is down */ }
@@ -487,12 +516,16 @@ export default function Flow() {
       await say(t('teachNoneSaid', { lesson_mins: LESSON_MINS }))
     }
 
-    /* the goal, now that they hold something */
+    /* the goal, now that they hold something; the pickers draw the live lists (all of the server's goals) */
+    const opts = await getOpts()
+    alive(run)
+    lists.current = { goals: liveGoals(opts), programmes: livePrograms(opts) }
+    const L = lists.current
     await say(t('goalAsk'))
     const [lead, others] = await ask<[string, string[]]>(
-      (done) => <Goals onDone={(l, o) => done([l, o], [l, ...o].map((g) => goal(g)?.name ?? t('goalNotSure')).join(', '))} />,
+      (done) => <Goals goals={L.goals} onDone={(l, o) => done([l, o], [l, ...o].map((g) => goal(g, L.goals)?.name ?? t('goalNotSure')).join(', '))} />,
       (text) => {
-        const g = GOALS.find((x) => text.toLowerCase().includes(x.short.toLowerCase()) || text.toLowerCase().includes(x.name.toLowerCase()))
+        const g = L.goals.find((x) => text.toLowerCase().includes(x.short.toLowerCase()) || text.toLowerCase().includes(x.name.toLowerCase()))
         if (g) return [g.id, []]
         if (/not sure|no idea|idk|don'?t know/i.test(text)) return [NOT_SURE, []]
         return undefined
@@ -500,18 +533,26 @@ export default function Flow() {
     )
     p.current.lead = lead
     p.current.others = others
-    const opts = await getOpts()
-    alive(run)
     const goalsBody = goalsValue(lead, others, opts)
     await save('goals', goalsBody)
+    const leadGoal = goal(lead, L.goals)
+    /* one honest line for a goal the server can't plan week by week (options `mapped: false`) */
+    if (leadGoal && !leadGoal.mapped) await say(t('goalGuide', { goal: leadGoal.name }))
     if (lead === NOT_SURE || goalsBody.lead === NOT_SURE) {
       await say(t('sharpenAsk'))
-      p.current.planGoal = await ask<string>((done) => <Sharpen onDone={(g) => done(g, goal(g)?.name)} />)
+      p.current.planGoal = await ask<string>((done) => <Sharpen goals={L.goals} onDone={(g) => done(g, goal(g, L.goals)?.name)} />)
       /* a pick the backend can't plan for: an unmapped lead goal is kept as it is ("keep"); only a "not sure" lead
          has nothing to keep (T279 C08: a dropped sharpen made finish refuse) */
       await save('sharpen', sharpenValue(p.current.planGoal, opts) ?? (goalsBody.lead !== NOT_SURE ? { choice: 'keep' } : null))
+    } else if (needsSharpen(leadGoal)) {
+      /* a guidance-only lead (plan_mode 'guidance'): the server needs the sharpen step, so ask it, with Keep as a real
+         answer; without it finish refused with "the goal isn't settled yet" */
+      await say(t('sharpenGuide', { goal: leadGoal!.name }))
+      const pick = await ask<string>((done) => <Sharpen goals={L.goals} keep onDone={(g) => done(g, g === SHARPEN_KEEP ? t('sharpenKeep') : goal(g, L.goals)?.name)} />)
+      p.current.planGoal = pick === SHARPEN_KEEP ? lead : pick
+      await save('sharpen', pick === SHARPEN_KEEP ? { choice: 'keep' } : sharpenValue(pick, opts) ?? { choice: 'keep' })
     }
-    const heading = goal(planGoalOf(p.current))?.name
+    const heading = goal(planGoalOf(p.current), L.goals)?.name
     if (heading) {
       stamp({ heading })
       await use('update_pass', { heading }, { saved: 'heading', shows_on: 'your pass' })
@@ -521,25 +562,28 @@ export default function Flow() {
     /* the degree it has to fit */
     await say(t('progAsk'))
     const [prog, sem] = await ask<[string, number]>(
-      (done) => <Background onDone={(pr, s) => done([pr, s], `${programme(pr)?.short}, semester ${s}`)} />,
+      (done) => <Background programmes={L.programmes} onDone={(pr, s) => done([pr, s], `${programme(pr, L.programmes)?.short}, semester ${s}`)} />,
       (text) => {
-        const pr = parseProgramme(text)
+        const typed = parseProgramme(text)
+        const pr = typed && programme(typed, L.programmes) ? typed : L.programmes.find((x) => text.toLowerCase().includes(x.short.toLowerCase()))?.id ?? typed
         const s = Number(text.match(/\b([1-8])\b/)?.[1])
         return pr && s ? [pr, s] : undefined
       }
     )
     p.current.programme = prog
     p.current.semester = sem
-    const progName = programme(prog)?.name ?? prog
+    const prg = programme(prog, L.programmes)
+    const progName = prg?.name ?? prog
     await save('background', backgroundValue(progName, sem, [], null, opts))
     /* The live earlier cores carry the codes not_passed needs; the sample names stand in when the backend is down. */
     const liveCores: PastCore[] | null = opts ? await within(pastCoresLive(sem, backgroundValue(progName, sem, [], null, opts).programme)) : null
     alive(run)
-    stamp({ line: `${programme(prog)?.short} · Semester ${sem}` })
-    await use('look_up_programme', { programme: programme(prog)?.short ?? prog, semester: sem }, { cores_so_far: liveCores?.length ?? pastCores(prog, sem).length, from: 'the programme’s course list' }, 800)
+    stamp({ line: `${prg?.short} · Semester ${sem}` })
+    await use('look_up_programme', { programme: prg?.short ?? prog, semester: sem }, { cores_so_far: liveCores?.length ?? pastCores(prog, sem).length, from: 'the programme’s course list' }, 800)
     await redescribe()
     if (prog === 'econ') await say(t('progEcon'))
     if (prog === 'other') await say(t('progOther'))
+    else if (prog !== 'econ' && prg && !prg.covered) await say(t('progUncovered', { programme: prg.short }))
     const coresN = liveCores?.length ?? pastCores(prog, sem).length
     if (coresN) {
       await say(t('coresAsk', { cores_n: coresN }))
@@ -639,7 +683,7 @@ export default function Flow() {
     /* finish */
     await say(t('finishAsk', { name }))
     await ask<void>((done) => <One label={t('finishGo')} onClick={() => done(undefined, t('finishGo'))} />)
-    if (draftId.current) {
+    {
       await saving.current
       let made: string | null = null
       /* the plan is built from the saved answers: a failed finish says so and offers a retry, and never lands on
@@ -647,7 +691,8 @@ export default function Flow() {
          is a failure too. From the third try the line says to wait first; the draft lives only in this page, so it stays here. */
       for (let tries = 1; ; tries++) {
         try {
-          const r = await finishLive(draftId.current)
+          await resave()
+          const r = await finishLive(draftId.current!)
           if (!r.student_id) throw new Error('finish returned no student id')
           made = rememberStudent(r)
           break

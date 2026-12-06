@@ -25,6 +25,7 @@ export const DECK = {
   progGo: { moment: 'button', text: 'Save programme' },
   progEcon: { moment: 'plux', text: 'Economics: the published courses are in. Specialisation rules aren’t yet.' },
   progOther: { moment: 'plux', text: 'Your branch gets the shared first year and a full goal plan.' },
+  progUncovered: { moment: 'plux', text: '{programme}: your own courses aren’t in yet. I’ll plan from your goal.' },
   coresAsk: { moment: 'plux', text: 'I ticked {cores_n} earlier core courses as passed. Untick any you haven’t cleared.' },
   coresNone: { moment: 'plux', text: 'First semester, so nothing to tick yet.' },
   coresGo: { moment: 'button', text: 'Looks right' },
@@ -58,6 +59,9 @@ export const DECK = {
   goalAlso: { moment: 'label', text: 'Also' },
   goalNotSure: { moment: 'label', text: 'Not sure yet' },
   goalGo: { moment: 'button', text: 'That’s it' },
+  goalGuide: { moment: 'plux', text: 'I can guide you on {goal}, but can’t plan it week by week yet.' },
+  sharpenGuide: { moment: 'plux', text: 'Pick a goal to plan week by week, or keep {goal} as guidance.' },
+  sharpenKeep: { moment: 'button', text: 'Keep this goal' },
   sharpenAsk: { moment: 'plux', text: '“Not sure” is a real answer. Which should your first plan lean on? Switch any time.' },
 
   /* a strength first, then its test-out (PRD v2 03c §3.1, LOOP-23, QOL-01) */

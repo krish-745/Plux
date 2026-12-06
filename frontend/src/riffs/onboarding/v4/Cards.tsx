@@ -16,7 +16,7 @@ import { GlassSlider } from '@/base/glass'
 import { RollingNumber } from '@/base/motion/RollingNumber'
 import { t } from './copy'
 import { ACCEPT, LETTERS, problem, ready, type EditRow } from './transcript'
-import { HOUR_LABELS, HOURS_MAX, HOURS_MIN, fracHour, hourFrac, snapHour, GOALS, LEARN_BY, NOT_SURE, PROGRAMMES, TEACHABLE, VOICES, isOddTerm, pastCores, resultWords, type SubjectResult } from './script'
+import { HOUR_LABELS, HOURS_MAX, HOURS_MIN, fracHour, hourFrac, snapHour, GOALS, LEARN_BY, NOT_SURE, PROGRAMMES, TEACHABLE, VOICES, isOddTerm, pastCores, resultWords, type Goal, type Programme, type SubjectResult } from './script'
 
 const i = (n: number) => ({ '--i': n }) as CSSProperties
 
@@ -90,7 +90,8 @@ export function Consent({ onDone }: { onDone: () => void }) {
   )
 }
 
-export function Background({ onDone }: { onDone: (programme: string, semester: number) => void }) {
+/** `programmes`: the live list (api.ts livePrograms); the samples when the backend is down. */
+export function Background({ programmes = PROGRAMMES, onDone }: { programmes?: Programme[]; onDone: (programme: string, semester: number) => void }) {
   const [prog, setProg] = useState<string | null>(null)
   const [sem, setSem] = useState<number | null>(null)
   const odd = isOddTerm()
@@ -98,7 +99,7 @@ export function Background({ onDone }: { onDone: (programme: string, semester: n
     <Card label="Programme and semester">
       <span className="v2-card-label">{t('progLabel')}</span>
       <div className="v2-opts">
-        {PROGRAMMES.map((p, n) => (
+        {programmes.map((p, n) => (
           <Pick key={p.id} n={n} on={prog === p.id} onClick={() => setProg(p.id)}>{p.short}</Pick>
         ))}
       </div>
@@ -218,7 +219,8 @@ export function Teach({ onDone }: { onDone: (topic: string | null) => void }) {
   )
 }
 
-export function Goals({ onDone }: { onDone: (lead: string, others: string[]) => void }) {
+/** `goals`: the live list (api.ts liveGoals); the samples when the backend is down. */
+export function Goals({ goals = GOALS, onDone }: { goals?: Goal[]; onDone: (lead: string, others: string[]) => void }) {
   const [picks, setPicks] = useState<string[]>([])
   function tap(id: string) {
     if (id === NOT_SURE) return setPicks((p) => (p[0] === NOT_SURE ? [] : [NOT_SURE]))
@@ -232,7 +234,7 @@ export function Goals({ onDone }: { onDone: (lead: string, others: string[]) => 
     <Card label="Goals">
       <span className="v2-card-label">{t('goalHint', { also_max: 2 })}</span>
       <div className="v2-opts">
-        {GOALS.map((g, n) => {
+        {goals.map((g, n) => {
           const at = picks.indexOf(g.id)
           return (
             <Pick key={g.id} n={n} on={at >= 0} onClick={() => tap(g.id)}>
@@ -241,21 +243,25 @@ export function Goals({ onDone }: { onDone: (lead: string, others: string[]) => 
             </Pick>
           )
         })}
-        <Pick n={GOALS.length} className="v2-unsure" on={picks[0] === NOT_SURE} onClick={() => tap(NOT_SURE)}>{t('goalNotSure')}</Pick>
+        <Pick n={goals.length} className="v2-unsure" on={picks[0] === NOT_SURE} onClick={() => tap(NOT_SURE)}>{t('goalNotSure')}</Pick>
       </div>
       <Go off={!picks.length} onClick={() => onDone(picks[0]!, picks.slice(1))}>{t('goalGo')}</Go>
     </Card>
   )
 }
 
-export function Sharpen({ onDone }: { onDone: (goal: string) => void }) {
+/** The goals the server can plan (not 'guidance'). `keep`: the lead can't be planned week by week, and keeping it as
+ *  guidance is a real answer (the contract's `{choice: 'keep'}`), sent as SHARPEN_KEEP. */
+export const SHARPEN_KEEP = 'keep'
+export function Sharpen({ goals = GOALS, keep, onDone }: { goals?: Goal[]; keep?: boolean; onDone: (goal: string) => void }) {
   return (
     <Card label="First plan">
       <div className="v2-opts">
-        {GOALS.filter((g) => g.mapped).map((g, n) => (
+        {goals.filter((g) => g.planMode ? g.planMode !== 'guidance' : g.mapped).map((g, n) => (
           <Pick key={g.id} n={n} on={false} onClick={() => onDone(g.id)}>{g.name}</Pick>
         ))}
       </div>
+      {keep && <div className="v2-row"><Quiet onClick={() => onDone(SHARPEN_KEEP)}>{t('sharpenKeep')}</Quiet></div>}
     </Card>
   )
 }
