@@ -719,8 +719,9 @@ class _Gate:
 
         if model_phone(s) or LEAK.search(s) or (self.cap is not None and len(self.sent) >= self.cap):
             return
-        if not claims.check(s, {"tool_results": [*self.results, self._board_data()], "student_text": self.student_text,
-                                "shown": self.shown}):
+        s = claims.keep(s, {"tool_results": [*self.results, self._board_data()], "student_text": self.student_text,
+                            "shown": self.shown})
+        if not s:
             return  # on the Board an unbacked sentence is dropped, never replaced by a canned back-off line
         self.turn.emit("text_delta", text=s if not self.sent else " " + s)
         self.sent.append(s)

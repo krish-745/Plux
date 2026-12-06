@@ -692,9 +692,11 @@ def week_days(w, sid: str, plan: dict) -> dict:
         d = date.fromisoformat(on)
         return f"{riff_pages.WEEKDAYS[d.weekday()]} {d.day} {d.strftime('%b')}"
 
-    out: dict = {"today": label(pd["today"]),
-                 "days": [{"day": label(d["on"]), "sessions": [{"t": s["t"][:48], "m": s["m"]} for s in d["sessions"]]}
-                          for d in pd["days"]]}
+    # the totals are the ones the Plan page prints ("44 min" over a day, "4 h 48 of 8 h" for the week), so a reply that
+    # adds a day up says a number the student can see
+    out: dict = {"today": label(pd["today"]), "week_planned_min": pd["minutes"], "week_budget_min": pd["budget_minutes"],
+                 "days": [{"day": label(d["on"]), "min": sum(s["m"] for s in d["sessions"]),
+                           "sessions": [{"t": s["t"][:48], "m": s["m"]} for s in d["sessions"]]} for d in pd["days"]]}
     if pd.get("unscheduled"):
         out["not_placed"] = [u["name"][:48] for u in pd["unscheduled"]][:6]
     return out

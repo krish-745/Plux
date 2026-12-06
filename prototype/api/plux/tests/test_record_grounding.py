@@ -143,3 +143,22 @@ def test_the_agent_still_drops_an_invented_cgpa(agent_on):
     out = run_turn(TurnIn(student_id="U9", text="what's my CGPA?", context={"page": {"screen": "talk"}}),
                    model=Says("Your CGPA is 9.7."), ledger=MemoryLedger())
     assert out.sentences == [claims.BACK_OFF] and out.blocked[0]["validator"] == "claim"
+
+
+# -- a list keeps its backed lines (6 Dec: one unbacked total wiped Tuesday's whole list) -------------------------
+def test_one_unbacked_line_drops_only_that_line_of_a_list():
+    ctx = {"tool_results": [], "student_text": "what's on tuesday?",
+           "shown": '{"day": "Tue 8 Dec", "min": 44, "sessions": [{"t": "Formulating a linear programme", "m": 20}, '
+                    '{"t": "Permutations and combinations", "m": 12}]}'}
+    chunk = ("Coming Tuesday, 8 Dec:\n\n- 20 min: Formulating a linear programme\n- 12 min: Permutations and combinations"
+             "\n- 30 min: Graph theory\n\nThat's 62 minutes total.")
+    kept = claims.keep(chunk, ctx)
+    assert "20 min: Formulating" in kept and "12 min: Permutations" in kept
+    assert "Graph theory" not in kept and "62" not in kept
+    assert claims.keep("Tuesday has 44 minutes planned.", ctx) == "Tuesday has 44 minutes planned."
+
+
+def test_a_single_unbacked_sentence_still_goes():
+    ctx = {"tool_results": [], "student_text": "", "shown": "weekly_hours: 6"}
+    assert claims.keep("You have 9 hours this week.", ctx) == ""
+    assert claims.keep("Line one has 9 hours.\nLine two has 7 hours.", ctx) == ""

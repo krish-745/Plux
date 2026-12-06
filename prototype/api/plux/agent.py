@@ -241,10 +241,14 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
                 out.blocked.append({"validator": "phone", "sentence": s})
             elif leaked:
                 out.blocked.append({"validator": "leak", "sentence": s})
-            elif not claims.check(s, vctx):
-                out.blocked.append({"validator": "claim", "sentence": s})
-                if claims.BACK_OFF not in out.sentences:
-                    out.sentences.append(claims.BACK_OFF)
+            elif (kept := claims.keep(s, vctx)) != s:
+                lines = lambda t: [x for x in t.split("\n") if x.strip()]  # noqa: E731
+                if kept:
+                    out.sentences.append(kept)  # a list keeps its backed lines
+                if len(lines(kept)) < len(lines(s)):  # only a dropped line earns the back-off
+                    out.blocked.append({"validator": "claim", "sentence": s})
+                    if claims.BACK_OFF not in out.sentences:
+                        out.sentences.append(claims.BACK_OFF)
             else:
                 out.sentences.append(s)
         if any(s != claims.BACK_OFF for s in out.sentences):  # G-7: the student saw a reply, so the cost was told

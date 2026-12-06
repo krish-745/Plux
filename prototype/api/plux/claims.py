@@ -93,3 +93,15 @@ def check(sentence: str, context: dict | None = None) -> bool:
     """True keeps the sentence. The evals' PLUX_CLAIM port."""
     context = context or {}
     return prerequisite_ok(sentence) and numbers_ok(sentence, context)
+
+
+def keep(chunk: str, context: dict | None = None) -> str:
+    """What survives the check: the whole chunk, or, for a list or several lines with no full stop between them, the
+    lines that pass (6 Dec: one unbacked total wiped a whole day's list). Empty when nothing passes."""
+    if check(chunk, context):
+        return chunk
+    if "\n" not in chunk:
+        return ""
+    lines = [ln for ln in chunk.split("\n") if not ln.strip() or check(ln, context)]
+    out = "\n".join(lines).strip()
+    return re.sub(r"\n{3,}", "\n\n", out) if re.search(r"\w", out) else ""
