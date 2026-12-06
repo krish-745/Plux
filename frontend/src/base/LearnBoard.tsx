@@ -3376,12 +3376,12 @@ function LessonCatalogue({ hero = false }: { hero?: boolean }) {
   return (
     <section className={cx('mv-cat fade-up', { hero })} style={{ '--i': hero ? 2 : 6 } as CSSProperties} aria-label="All lessons">
       <p className="mv-cat-head">
-        <b>All lessons</b> · {total} in {groups.filter((g) => g.id !== 'goal').length} groups{live.size ? `, ${live.size} written live` : ''}
+        <b>All lessons</b>{!hero && <> · {total} in {groups.filter((g) => g.id !== 'goal').length} groups{live.size ? `, ${live.size} written live` : ''}</>}
       </p>
       <div className="mv-cat-groups" role="group" aria-label="Lesson groups">
         {groups.map((g) => (
           <button key={g.id} type="button" className={cx('mv-cat-g', { on: g.id === open, goal: g.id === 'goal' })} aria-expanded={g.id === open} onClick={() => setOpen(g.id === open ? null : g.id)}>
-            {g.name} <em>{g.lessons.length}</em>
+            {g.name}{!hero && <em>{g.lessons.length}</em>}
           </button>
         ))}
       </div>
