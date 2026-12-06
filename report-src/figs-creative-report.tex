@@ -27,9 +27,9 @@
 % ============ 1. Who decides: layered architecture ============
 \newcommand{\crArch}{\begin{tikzpicture}[x=1cm,y=1cm,fs]\hyphenpenalty=10000 \exhyphenpenalty=10000
 % bands: each has a kicker row on top, then one row of equal cards with equal padding
-\fill[fsModelSoft!30,rounded corners=4mm] (1.0,7.75) rectangle (13.9,10.75);
-\fill[fsDecideSoft!35,rounded corners=4mm] (1.0,4.6) rectangle (13.9,7.6);
-\fill[fsCheckSoft!35,rounded corners=4mm] (1.0,1.45) rectangle (13.9,4.45);
+\fill[fsModelSoft!30,rounded corners=2.2mm] (1.0,7.75) rectangle (13.9,10.75);
+\fill[fsDecideSoft!35,rounded corners=2.2mm] (1.0,4.6) rectangle (13.9,7.6);
+\fill[fsCheckSoft!35,rounded corners=2.2mm] (1.0,1.45) rectangle (13.9,4.45);
 \node[anchor=north west,text=fsInk2] at (1.2,10.7) {\fsKicker{Model proposes}};
 \node[anchor=north west] at (1.2,7.55) {\fsKicker{Code decides}};
 \node[anchor=north west] at (1.2,4.4) {\fsKicker{Verifier checks}};
@@ -75,10 +75,10 @@
 % ============ 2. Solve, then verify: swim-lane ============
 \newcommand{\crPlanner}{\begin{tikzpicture}[x=1cm,y=1cm,fs]\hyphenpenalty=10000 \exhyphenpenalty=10000
 % lanes (bottom-up: verifier, solver, model, student)
-\fill[fsPeopleSoft!45,rounded corners=4mm] (0,8.7) rectangle (17.4,10.6);
-\fill[fsModelSoft!30,rounded corners=4mm] (0,7.1) rectangle (17.4,8.6);
-\fill[fsDecideSoft!35,rounded corners=4mm] (0,1.9) rectangle (17.4,7.0);
-\fill[fsCheckSoft!35,rounded corners=4mm] (0,0) rectangle (17.4,1.8);
+\fill[fsPeopleSoft!45,rounded corners=2.2mm] (0,8.7) rectangle (17.4,10.6);
+\fill[fsModelSoft!30,rounded corners=2.2mm] (0,7.1) rectangle (17.4,8.6);
+\fill[fsDecideSoft!35,rounded corners=2.2mm] (0,1.9) rectangle (17.4,7.0);
+\fill[fsCheckSoft!35,rounded corners=2.2mm] (0,0) rectangle (17.4,1.8);
 \node[anchor=west] at (0.15,9.65) {\fsKicker{Student}};
 \node[anchor=west,text=fsInk2] at (0.15,7.85) {\fsKicker{Model}};
 \node[anchor=west,align=left] at (0.15,5.7) {\fsKicker{Solver}\\\fsNote{code}};
@@ -125,227 +125,114 @@
 
 \end{tikzpicture}}
 
-% ============ 3. Mastery: annotated state machine ============
+% ============ 3. Mastery: the state machine with its numbers ============
+% Facts: sections/5-mastery.tex (Eq. elo, Eq. proof, ladder 1-3-7-14-30-60-120, due at R = 0.9); false proofs
+% 6.7% with the score alone and 2.7% with the full gate (simulation). Needs figs-studio.tex (\stbox).
 \newcommand{\crMastery}{\begin{tikzpicture}[x=1cm,y=1cm,fs]\hyphenpenalty=10000 \exhyphenpenalty=10000
-% states (one row, cards sized to their text)
-\crn{sn}{0}{4.6}{3.0}{2.0}{crb=crGrey}{\textbf{New}\\first estimate from placement}
-\crn{sp}{5.6}{4.6}{3.8}{2.0}{crb=crNavy}{\textbf{Practising}\\questions aimed at a 70\% chance of success}
-\crn{sv}{11.9}{4.6}{5.5}{2.0}{crb=crNavy,fill=crNavy,text=white}{\textbf{Proven}\\one review card; the proof is its first grade, Good}
-\crn{sr}{12.8}{2.2}{4.0}{1.4}{crb=crPine}{\textbf{At risk}\\one more fresh question}
-% main flow
-\draw[crar=crGrey] (3.0,5.6)--(5.6,5.6);
-\node[fs label,anchor=south] at (4.3,5.68) {first answers};
-\draw[crar=crNavy] (9.4,5.6)--(11.9,5.6);
-\node[fill=fsDecide,diamond,minimum size=0.5cm,inner sep=0pt,rounded corners=0.6mm] (gate) at (10.4,5.6) {};
-\node[fs label,anchor=north west] at (10.6,5.45) {gate};
-% miss loop, below the row
-\draw[crar=crGrey,dash pattern=on 3pt off 2pt] (gate.south)--(10.4,4.1)--(8.6,4.1)--(8.6,4.6);
-\node[fs label,anchor=north] at ({(8.6+10.4)/2},4.0) {miss: back to practice};
-% review loop
-\draw[crar=crPine] (13.6,4.6)--(13.6,3.6);
-\draw[crar=crPine] (15.9,3.6)--(15.9,4.6);
-\node[fs label,anchor=east] at (13.5,4.25) {review missed};
-\node[fs label,anchor=west] at (16.0,4.25) {retained};
-\draw[crar=crGrey,dash pattern=on 3pt off 2pt] (12.8,2.9)--(6.4,2.9)--(6.4,4.6);
-\node[anchor=north west,text width=3.8cm,align=left] at ({6.4+0.2},2.8) {second miss: score resets, the card is kept};
-% proof gate card and callouts (top row)
-\node[crb=crNavy,anchor=south west,text width=6.6cm,align=left,minimum width=6.8cm] (pg) at (7.0,7.2) {\textbf{Proof gate, all three:}\\1~~score of 0.75 or more\\2~~two clean passes, two families\\3~~a fresh question, first try, no hint};
-\draw[crleader] (10.4,7.2)--(gate.north);
-\node[anchor=north west,text width=6.3cm,align=left] at (0,9.15) {Taps, module completion, self-reports and grades never open the gate. A score alone falsely proved 6.7\% of skills.};
-\draw[crleader] (6.45,8.45)--(6.95,8.45);
-\node[anchor=north west,text width=3.3cm,align=left] at (14.1,9.15) {In simulation, 2.7\% of skills were proved falsely.};
-\draw[crleader] (15.6,6.6)--(15.6,7.75);
-% ladder
-\node[anchor=south west] at (0,0.55) {\fsKicker{Starting review ladder}\enspace\fsNote{days}};
-\draw[fsCheck,line width=0.9pt] (2.0,0.1)--(15.1,0.1);
-\foreach \d/\xx in {1/2.0,3/5.0,7/7.3,14/9.5,30/11.4,60/13.2,120/15.1}{
- \node[fs dot=fsCheck] at (\xx,0.1) {};
- \node[anchor=north,inner sep=2pt] at (\xx,-0.05) {\fsNum{\d}};}
-\node[anchor=north east,text width=6.8cm,align=left,text=fsInk] at (17.4,1.95) {A review is graded Again if wrong, Hard if right after a hint, Good otherwise.};
+% states
+\stbox{0}{3.6}{2.4}{4.9}{fs card=stGrey}{\textbf{New}\\prior from placement}
+\stbox{3.1}{3.6}{6.6}{4.9}{fs card=fsDecide}{\textbf{Practising}\\aims at $P=0.70$}
+\node[fill=fsDecide,diamond,minimum size=0.55cm,inner sep=0pt] (gate) at (8.9,4.25) {};
+\stbox{10.4}{3.6}{14.0}{4.9}{fs loud=fsDecide}{\textbf{Proven}\\first review: Good}
+\stbox{14.9}{3.6}{17.4}{4.9}{fs card=fsCheck}{\textbf{At risk}\\fresh item}
+\draw[fs flow] (2.4,4.25)--(3.1,4.25);
+\draw[fs flow=fsDecide] (6.6,4.25)--(gate.west);\draw[fs flow=fsDecide] (gate.east)--(10.4,4.25);
+\draw[fs flow=fsCheck] (14.0,4.55)--(14.9,4.55);\node[anchor=south,inner sep=1.5pt] at (14.45,4.6) {miss};
+\draw[fs flow=fsCheck] (14.9,3.95)--(14.0,3.95);\node[anchor=north,inner sep=1.5pt] at (14.45,3.9) {pass};
+% the two ways back, above the row
+\draw[fs back] (gate.north)--(8.9,5.45)--(5.6,5.45)--(5.6,4.9);\node[anchor=south,inner sep=2pt,text=fsInk2] at (7.25,5.47) {miss};
+\draw[fs back] (16.15,4.9)--(16.15,6.0)--(4.2,6.0)--(4.2,4.9);\node[anchor=south,inner sep=2pt,text=fsInk2] at (10.2,6.02) {second miss: the score resets, the card is kept};
+% the numbers under each part
+\node[fs card=stGrey,anchor=north west,text width=5.0cm,align=left] at (0,3.0) {\textbf{Score}\\$s=\sigma(\theta)$\\$\theta\leftarrow\theta+K_n\,w\,\bigl(y-\sigma(\theta-b)\bigr)$};
+\node[fs card=fsDecide,anchor=north,text width=4.6cm,align=left] (gc) at (8.9,3.0) {\textbf{Gate, all three}\\$s\ge0.75,\ n_{\mathrm{eff}}\ge3$\\$C\ge2$ clean passes, $|F|\ge2$\\fresh item, first try, no hint};
+\draw[fs leader] (gc.north)--(gate.south);
+% the review ladder hangs off Proven (log scale)
+\draw[fs flow=fsCheck] (11.8,3.6)--(11.8,1.3);
+\node[anchor=north west,inner sep=0] at (12.05,3.0) {\fsKicker{Review ladder}};
+\node[anchor=north west,inner sep=0,text=fsInk2] at (12.05,2.5) {due when $R=0.9$; days, log scale};
+\draw[fsCheck,line width=0.9pt] (11.8,1.05)--(17.2,1.05);
+\foreach \d in {1,3,7,14,30,60,120}{\pgfmathsetmacro{\lx}{11.8+5.4*ln(\d)/ln(120)}
+ \node[fs dot=fsCheck] at (\lx,1.05) {};\node[anchor=north,inner sep=2pt] at (\lx,0.88) {\fsNum{\d}};}
+% the one number
+\node[anchor=north west,inner sep=0] at (0,0.62) {\fsKicker{False proofs}\enspace score alone \textbf{6.7\%}, full gate \textbf{2.7\%}\enspace\fsNote{simulation}};
 \end{tikzpicture}}
 
-% ============ 4. UX walkthrough: five screens as wireframes ============
-\newcommand{\crbar}[4]{\fill[fsWash,rounded corners=0.5pt] (#1,#2) rectangle (#3,#4);}
-\newcommand{\crchip}[4]{\node[anchor=west,fill=#4,text=#3,rounded corners=2pt,inner sep=2.5pt,font=\normalsize] at (#1,#2) {#4};}
-% \crframe{x0}{title}{n}: frame, title bar and number badge; contents are drawn by the caller inside the same shift.
-\newcommand{\crframe}[3]{\draw[fsRule,fill=white,rounded corners=2.8mm,line width=0.6pt] (0,0) rectangle (3.2,4.6);
- \fill[fsPaper,rounded corners=2.7mm] (0.03,4.0) rectangle (3.17,4.57);\fill[fsPaper] (0.03,4.0) rectangle (3.17,4.3);
- \node[anchor=west,font=\bfseries\normalsize] at (0.15,4.3) {#2};
- \node[crnum] at (2.85,4.3) {#3};}
+% ============ 4. UX: the five places as the real screens, and how a student moves between them ============
+% Screens: img/demo/walkthrough-s037-*.jpg (the demo build). Needs figs-cards.tex (\plIcon).
+\newcommand{\crShot}[2]{\begin{scope}\clip[rounded corners=1.6mm] (#1,2.6) rectangle (#1+3.2,4.65);
+ \node[anchor=south west,inner sep=0] at (#1,2.6) {\includegraphics[trim=140 160 140 0,clip,width=3.2cm]{img/demo/walkthrough-s037-#2.jpg}};\end{scope}}
 \newcommand{\crUX}{\begin{tikzpicture}[x=1cm,y=1cm,fs]\hyphenpenalty=10000 \exhyphenpenalty=10000
-% 1 Today
-\begin{scope}[shift={(0,3.5)}]\crframe{0}{Today}{1}
-\fill[fsDecideSoft!45,rounded corners=2.4mm] (0.2,0.4) rectangle (3.0,3.7);
-\node[anchor=north west,font=\bfseries\normalsize] at (0.3,3.65) {Next step};
-\crbar{0.35}{2.85}{2.6}{3.0}\crbar{0.35}{2.5}{1.9}{2.65}\crbar{0.35}{2.15}{2.3}{2.3}
-\node[rounded rectangle,fill=fsDecide,text=white,minimum width=1.35cm,minimum height=0.6cm,inner sep=2pt,font=\bfseries\normalsize] at (1.05,0.85) {Start};
-\node[anchor=west,font=\normalsize] at (0.35,1.55) {\underline{Why this}};
-\end{scope}
-% 2 Plan
-\begin{scope}[shift={(3.55,3.5)}]\crframe{0}{Plan}{2}
-\foreach \y/\t/\c in {2.85/proven/crPine,1.95/shaky/crGrey,1.05/proven/crPine}{
- \fill[fsPaper,rounded corners=2mm] (0.2,\y) rectangle (3.0,\y+0.75);
- \node[anchor=west,fs pill=\c,inner ysep=0.8mm] at (0.3,\y+0.375) {\t};
- \crbar{1.85}{\y+0.32}{2.8}{\y+0.45}}
-\node[anchor=west,font=\normalsize] at (0.2,0.5) {\underline{Why it changed}};
-\end{scope}
-% 3 Arena
-\begin{scope}[shift={(7.1,3.5)}]\crframe{0}{Arena}{3}
-\fill[fsWash,rounded corners=1mm] (0.2,3.45) rectangle (3.0,3.65);\fill[fsDecide,rounded corners=1mm] (0.2,3.45) rectangle (1.9,3.65);
-\node[anchor=north west] at (0.2,3.4) {timed};
-\crbar{0.2}{2.4}{2.8}{2.55}\crbar{0.2}{2.05}{2.1}{2.2}
-\foreach \y/\s in {1.35/0,0.75/1,0.15/0}{
- \fill[fsPaper,rounded corners=2mm] (0.2,\y) rectangle (3.0,\y+0.5);
- \draw[fsInk2,line width=0.6pt] (0.5,\y+0.25) circle (0.11);
- \ifnum\s=1 \fill[crNavy] (0.5,\y+0.25) circle (0.11);\fill[fsDecideSoft,rounded corners=2mm] (0.2,\y) rectangle (3.0,\y+0.5);\fi
- \crbar{0.85}{\y+0.2}{2.5}{\y+0.32}}
-\end{scope}
-% 4 Notebook
-\begin{scope}[shift={(10.65,3.5)}]\crframe{0}{Notebook}{4}
-\node[anchor=west,fs pill=crGrey,inner ysep=0.8mm] at (0.2,3.5) {syllabus};
-\foreach \y in {2.2,1.2,0.2}{
- \fill[fsPaper,rounded corners=2mm] (0.2,\y) rectangle (3.0,\y+0.85);
- \fill[fsWash,rounded corners=1mm] (0.35,\y+0.2) rectangle (0.8,\y+0.65);
- \crbar{1.0}{\y+0.5}{2.8}{\y+0.62}\crbar{1.0}{\y+0.2}{2.2}{\y+0.32}}
-\end{scope}
-% 5 You
-\begin{scope}[shift={(14.2,3.5)}]\crframe{0}{You}{5}
-\foreach \y/\f in {3.0/2.1,2.2/1.2,1.4/2.6}{
- \crbar{0.2}{\y+0.4}{1.4}{\y+0.52}
- \fill[fsWash,rounded corners=1mm] (0.2,\y) rectangle (3.0,\y+0.25);\fill[fsS1,rounded corners=1mm] (0.2,\y) rectangle (0.2+\f,\y+0.25);}
-\node[anchor=west,fs pill=crGrey,inner ysep=0.6mm,inner xsep=1.2mm] at (0.2,0.55) {Memory};
-\node[anchor=west,fs pill=crGrey,inner ysep=0.6mm,inner xsep=1.2mm] at (1.72,0.55) {Export};
-\end{scope}
-% arrows between frames
-\foreach \i in {0,1,2,3}{\draw[crar=crNavy] ({3.2+\i*3.55},5.8)--({3.55+\i*3.55},5.8);}
-% headlines and decisions
-\foreach \i/\h in {0/{\textbf{One next step} and its reason},1/{\textbf{Route and skills;} each change is explained},2/{\textbf{Timed practice:} where skills are proven},3/{\textbf{What you kept,} filed by syllabus},4/{\textbf{What Plux believes,} and why}}{
- \node[anchor=north west,text width=3.2cm,align=left,inner sep=1pt] at ({\i*3.55},3.35) {\h};}
-\foreach \i/\d in {0/{approve or decline a change},1/{reject or restore a course},2/{answer; the server grades},3/{save a block},4/{pause, export or forget memory}}{
- \draw[crar=crGrey,dash pattern=on 3pt off 2pt] ({\i*3.55+1.6},1.95)--({\i*3.55+1.6},1.6);
- \node[anchor=north west,fs card=fsPeople,text width=2.72cm,inner xsep=2.4mm,inner ysep=2mm,minimum height=1.9cm] at ({\i*3.55},1.55) {\textbf{You decide:} \d};}
-% return arrow
-\draw[crar=crNavy] (15.8,8.3)--(15.8,8.8)--(1.6,8.8)--(1.6,8.15);
-\node[fill=white,inner sep=2pt,text=fsInk] at (8.7,8.8) {a proven skill updates the plan, with a diff};
+\foreach \i/\f in {0/02-today,1/03b-plan-week,2/05a-arena,3/05b-notebook,4/05c-you}{\crShot{\i*3.55}{\f}}
+% moves between places: Start opens Arena; a proof in Arena changes the plan
+\draw[fs flow=fsDecide] (1.6,4.65)--(1.6,5.55)--(9.6,5.55)--(9.6,4.65);
+\node[fill=white,inner sep=2pt] at (3.9,5.55) {Start opens the step};
+\draw[fs flow=fsCheck] (8.4,4.65)--(8.4,5.1)--(4.4,5.1)--(4.4,4.65);
+\node[fill=white,inner sep=2pt] at (6.4,5.1) {a proof updates the plan};
+\draw[fs flow] (10.3,3.62)--(10.65,3.62);
+% name, purpose, and what the student decides there
+\foreach \i/\ic/\n/\h/\d in {0/home/Today/{One next step}/{approve it},1/route/Plan/{Today to degree}/{reject or restore},2/bolt/Arena/{Proof by practice}/{answer it},3/book/Notebook/{What you kept}/{save a block},4/user/You/{What Plux believes}/{pause or forget}}{
+ \node[anchor=north west,inner sep=0,text width=3.2cm,align=left] at ({\i*3.55},2.42) {\plIcon{\ic}{3.6}\enspace\textbf{\n}\\[1pt]\h\\[1pt]{\color{fsPeopleInk}\plIcon[fsPeople]{user}{3}\,\d}};}
 \end{tikzpicture}}
 
-% ============ 5. Human review: double pass, proportional blocks ============
-% Widths are proportional to counts: gated 714 and queue 429 of 1,143 (full bar 17.3 cm).
-\newcommand{\crReview}{\begin{tikzpicture}[x=1cm,y=1cm,fs]\hyphenpenalty=10000 \exhyphenpenalty=10000
-\pgfmathsetmacro{\sc}{17.4/1330}
-% browser window: the review page
-\fill[fsPaper,rounded corners=4mm] (0,10.0) rectangle (17.4,11.0);
-\foreach \i in {0,1,2}{\fill[fsRule] (0.35+\i*0.38,10.7) circle(0.11);}
-\node[anchor=west,font=\ttfamily\normalsize,text=fsInk2] at (1.7,10.7) {review page: one tab per set, one verdict and one handle per item};
-\foreach \i/\t/\c in {0/{links 200}/crNavy,1/{tags 20}/crNavy,2/{drafts 494}/crNavy,3/{queue 429}/crGrey,4/{audit 187}/crPine}{
- \node[anchor=west,fs pill=\c,inner ysep=0.6mm,font=\ttfamily\normalsize] at ({0.3+\i*3.3},10.28) {\t};}
-% headline numbers
-\foreach \i/\n/\t/\c in {0/1{,}330/{items carry a\\human verdict}/crNavy,1/714/{gated: claims\\rest on these}/crNavy,2/429/{review queue,\\not a claim gate}/crGrey,3/187/{audit rows,\\two raters apart}/crPine}{
- \node[anchor=north west] at ({\i*4.4},9.75) {\ifnum\i=0 \fsBig{\n}\else{\fontsize{14}{16}\selectfont\bfseries\n}\fi};
- \node[anchor=north west,align=left] at ({\i*4.4},9.05) {\t};}
-% proportional bar of the 1,330
-\fill[fsSeq4,rounded corners=1mm] (0,7.2) rectangle ({494*\sc-0.03},7.9);
-\fill[fsSeq3,rounded corners=1mm] ({494*\sc},7.2) rectangle ({694*\sc-0.03},7.9);
-\fill[fsSeq2,rounded corners=1mm] ({694*\sc},7.2) rectangle ({714*\sc-0.03},7.9);
-\fill[fsMute,rounded corners=1mm] ({714*\sc},7.2) rectangle ({1143*\sc-0.03},7.9);
-\fill[fsCheckSoft,rounded corners=1mm] ({1143*\sc},7.2) rectangle (17.4,7.9);
-\node[text=white] at ({247*\sc},7.55) {494 drafts};\node[text=fsDecideInk] at ({594*\sc},7.55) {200 links};
-\node[text=fsInk] at ({928*\sc},7.55) {429 queue};\node[text=fsCheckInk] at ({1236*\sc},7.55) {187 audit};
-% done vs open
-\node[anchor=south west] at (0,6.35) {\fsKicker{Still open}\enspace\fsNote{counted from the task notes}};
-\crn{o1}{0}{4.2}{6.0}{2.05}{crbo}{\textbf{54 + 18}\\Plux eval sets and judge-pilot replies: no second reviewer yet}
-\crn{o2}{6.3}{4.2}{4.9}{2.05}{crbo}{\textbf{710 + 23}\\answer keys and figure matches held back}
-\crn{o3}{11.5}{4.2}{5.9}{2.05}{crbf=crPine}{\textbf{145 of 150}\\audit rows agreed by two raters, 96.7\%; kappa 0.000 (one rater marked all correct)}
-% outcomes
-\begin{scope}[yshift=-0.55cm]
-\node[anchor=south west] at (0,3.95) {\fsKicker{Of 494 question drafts}};
-\fill[fsS1,rounded corners=1mm] (0,3.0) rectangle (3.94,3.45);\fill[fsMute,rounded corners=1mm] (3.97,3.0) rectangle (4.85,3.45);
-\node[anchor=north west] at (0,2.95) {406 ship as practice};\node[anchor=south east] at (4.85,3.5) {88 rejected};
-\node[anchor=south west] at (6.3,3.95) {\fsKicker{Prerequisite links judged sensible}\enspace\fsNote{of 50}};
-\foreach \i/\n/\v in {0/CSE/45,1/{AI\&DS}/49,2/Economics/41,3/Mechanical/38}{
- \pgfmathsetmacro{\gx}{6.3+\i*2.7}
- \fill[fsWash,rounded corners=1mm] (\gx,3.0) rectangle (\gx+2.3,3.45);
- \ifnum\v<45 \fill[fsStop,rounded corners=1mm] (\gx,3.0) rectangle ({\gx+2.3*\v/50},3.45);\else\fill[fsMute,rounded corners=1mm] (\gx,3.0) rectangle ({\gx+2.3*\v/50},3.45);\fi
- \draw[fsInk,line width=0.9pt] ({\gx+2.3*45/50},2.92)--({\gx+2.3*45/50},3.47);
- \node[anchor=south west,inner sep=1pt] at (\gx,3.58) {\n~\fsNum{\v}};}
-\node[anchor=north west,text=fsInk2] at (6.3,2.82) {tick = the bar of 45; {\color{fsStop}\textbf{two of four programmes missed it}}};
-\end{scope}
-\end{tikzpicture}}
-% ============ 6. Evidence weighting: layered gauge and funnel ============
-% Bar length = weight in the Beta belief (Table of evidence weights, Eq. prior): priors are pseudo-counts, answers are per-answer weights.
+% ============ 5. Human review: one bar, every detail hangs off its segment ============
+\newcommand{\crReview}{\stReviewBody{0}}
+
+% ============ 6. Evidence weighting (one column) ============
+% Bar length = weight in the Beta belief: priors are pseudo-counts, answers are per-answer weights.
 \newcommand{\crEvidence}{\begin{tikzpicture}[x=1cm,y=1cm,fs]\hyphenpenalty=10000 \exhyphenpenalty=10000
-\def\ox{4.5}\def\sc{1.3}
-% grid
-\foreach \g in {0,1,2,3,4,5}{\draw[fs grid] ({\ox+\g*\sc},6.75)--({\ox+\g*\sc},8.5);\draw[fs grid] ({\ox+\g*\sc},2.35)--({\ox+\g*\sc},5.85);
- \node[anchor=north,text=fsInk2,inner sep=2pt] at ({\ox+\g*\sc},2.35) {\g};}
-% prior zone
-\node[anchor=south west] at (0,8.6) {\fsKicker{Sets the prior only}\enspace\fsNote{pseudo-count}};
-\foreach \y/\t/\v in {8.2/{Cohort mean}/2.0,7.6/{Self-report}/2.0,7.0/{Verified grade}/3.0}{
- \node[anchor=east] at (4.3,\y) {\t};
- \fill[fsMute,rounded corners=1mm] (\ox,\y-0.17) rectangle ({\ox+\v*\sc},\y+0.17);
- \node[fs label,anchor=west,xshift=1.5pt] at ({\ox+\v*\sc},\y) {\v};}
-\node[fs label,anchor=west,text=fsInk2] at (9.35,7.0) {never proves alone};
-% tested zone
-\node[anchor=south west] at (0,6.05) {\fsKicker{Updates the belief}\enspace\fsNote{weight per answer}};
-\foreach \y/\t/\v/\c in {5.55/{Practice tap}/0.3/fsMute,4.95/{Diagnostic question}/1.2/fsSeq2,4.35/{Active exercise}/1.8/fsSeq3,3.75/{Graded project}/3.3/fsS1,3.15/{Examination or mock}/5.0/fsSeq4}{
- \node[anchor=east] at (4.3,\y) {\t};
- \fill[\c,rounded corners=1mm] (\ox,\y-0.17) rectangle ({\ox+\v*\sc},\y+0.17);
- \node[fs label,anchor=west,xshift=1.5pt] at ({\ox+\v*\sc},\y) {\v};}
-\node[fs label,anchor=west,text=fsInk2] at (5.65,5.55) {never proves};
-\node[anchor=east] at (4.3,2.6) {Module completed};
-\node[fs label,anchor=west,xshift=1.5pt] at (\ox,2.6) {0, never proves};
-% note
-\node[anchor=north west,text width=11.6cm,align=left] at (0,1.85) {A course grade weighs 1.5 times a self-report as a prior (3.0 against 2.0), and one examination answer (5.0) outweighs both.};
-% funnel
-\crn{f1}{12.4}{7.45}{5.0}{1.45}{crb=fsPeople}{\textbf{Claims and grades}\\set where a skill starts}
-\crn{f2}{12.8}{5.2}{4.2}{1.45}{crb=crNavy}{\textbf{Tested answers}\\update the Beta belief}
-\crn{f3}{12.8}{2.8}{4.2}{1.6}{crb=crNavy,fill=crNavy,text=white}{\textbf{Fresh, unaided pass}\\proves the skill}
-\draw[crar=crGrey] (14.9,7.45)--(14.9,6.65);\draw[crar=crNavy] (14.9,5.2)--(14.9,4.4);
-\node[anchor=west,fill=white,inner sep=1.5pt] at (15.0,7.05) {prior};
-\node[anchor=west,fill=white,inner sep=1.5pt] at (15.0,4.8) {gate};
+\stEvBars{3.45}{3.6}{0.8}
+\node[anchor=west,inner sep=2pt,text=fsInk2] at (4.8,4.55) {never proves};
+\node[anchor=west,inner sep=2pt,text=fsInk2] at (4.0,2.05) {never proves};
+\fsSource{0}{1.05}{8.4cm}{No weight proves a skill alone. Only a fresh, unaided pass does.}
 \end{tikzpicture}}
 
-% Review page figure: real screenshot of the local review page (sidebar) plus derived numbers.
+% ============ Review page: the human review page, in the design system ============
+% Counts are the real set sizes from the review page's rating files; answer keys show the open 710.
 \newcommand{\figReviewPage}{\begin{tikzpicture}[x=1cm,y=1cm,fs]\hyphenpenalty=10000 \exhyphenpenalty=10000
-\node[anchor=south west,inner sep=0,draw=fsRule,line width=0.6pt,rounded corners=1.5mm] (shot) at (0,0) {\includegraphics[width=4.2cm]{figs/review_sidebar.png}};
-\node[anchor=south west,font=\ttfamily\normalsize,text=fsInk2] at (0,14.75) {the review page, run locally};
-\def\rpx{5.0}
-\node[anchor=north west] at (\rpx,14.9) {\fsBig{7,496}};
-\node[anchor=north west,align=left] at (\rpx+2.7,14.85) {items judged twice,\\one answer set from the person,\\one from the prototype run};
-% proportional strip of the six sets
-\pgfmathsetmacro{\rpun}{12.4/7496}
-\fill[fsS1,draw=white,line width=0.8pt,rounded corners=1mm] (\rpx,12.7) rectangle ({\rpx+6166*\rpun-0.03},13.35);
-\fill[fsSeq3,draw=white,line width=0.8pt,rounded corners=1mm] ({\rpx+6166*\rpun},12.7) rectangle ({\rpx+6595*\rpun-0.03},13.35);
-\fill[fsSeq2,draw=white,line width=0.8pt,rounded corners=1mm] ({\rpx+6595*\rpun},12.7) rectangle ({\rpx+7089*\rpun-0.03},13.35);
-\fill[fsMute,draw=white,line width=0.8pt,rounded corners=1mm] ({\rpx+7089*\rpun},12.7) rectangle ({\rpx+7289*\rpun-0.03},13.35);
-\fill[fsCheck,draw=white,line width=0.8pt,rounded corners=1mm] ({\rpx+7289*\rpun},12.7) rectangle ({\rpx+7476*\rpun-0.03},13.35);
-\fill[fsWash,draw=white,line width=0.8pt,rounded corners=1mm] ({\rpx+7476*\rpun},12.7) rectangle ({\rpx+7496*\rpun},13.35);
-\node[text=white,font=\bfseries\normalsize] at ({\rpx+3083*\rpun},13.02) {6,166 answer keys};
-\node[anchor=north west,text=fsInk2] at (\rpx,12.6) {429 queue, 494 drafts, 200 links, 187 audit, 20 tags};
-% agreement bars
-\node[anchor=south west] at (\rpx,11.2) {\fsKicker{Where the two answer sets agree}};
-\foreach \i/\rn/\ra/\rt/\rc/\rw in {0/{answer keys}/6021/6166/crNavy/6.64,1/{audit rows}/181/187/crPine/6.58,2/{prerequisite links}/173/200/crNavy/5.88,3/{question drafts}/406/494/crNavy/5.59,4/{tag sets}/20/20/crPine/6.8}{
- \pgfmathsetmacro{\yy}{10.6-\i*0.75}
- \node[anchor=east,inner sep=2pt] at (\rpx+3.3,\yy) {\rn};
- \fill[fsWash,rounded corners=1mm] (\rpx+3.4,\yy-0.22) rectangle (\rpx+10.2,\yy+0.22);
- \fill[fsS1,rounded corners=1mm] (\rpx+3.4,\yy-0.22) rectangle (\rpx+3.4+\rw,\yy+0.22);
- \node[anchor=west,inner sep=2pt] at (\rpx+10.3,\yy) {\fsNum{\ra\,/\,\rt}};}
-% formula chips
-\node[anchor=north west,align=left,fs card=fsDecide,inner xsep=2mm,inner ysep=2mm,text width=5.4cm] at (\rpx,7.05) {\textbf{Agreement}\\$p_o=\dfrac{n_{\mathrm{agree}}}{n}$,\; $\kappa=\dfrac{p_o-p_e}{1-p_e}$};
-\node[anchor=north west,align=left,fs card=fsCheck,inner xsep=2mm,inner ysep=2mm,text width=6.2cm] at (\rpx+6.0,7.05) {\textbf{Reading $\kappa$}\\the second set is almost all one label, so $\kappa\approx0$ ($-0.004$ on the keys). Raw agreement is the number to trust.};
-% still open
-\node[anchor=south west] at (\rpx,4.25) {\fsKicker{Still open}};
-\foreach \i/\rn/\rt in {0/710/{answer keys held back},1/23/{figure matches held back},2/1/{goal-pack set blocked: no samples yet},3/2/{held-out Plux sets, sealed}}{
- \pgfmathsetmacro{\rpxx}{\rpx+(mod(\i,2))*6.2}\pgfmathsetmacro{\yy}{3.75-int(\i/2)*1.05}
- \node[anchor=west,font=\bfseries] at (\rpxx,\yy) {{\fontsize{14}{16}\selectfont\rn}};
- \node[anchor=west,text width=4.2cm,align=left] at (\rpxx+1.3,\yy) {\rt};}
-\draw[crar=crNavy] (4.2,13.5) -- (\rpx-0.15,13.5);
-\node[anchor=north west,text=fsInk2,text width=12.2cm,align=left] at (\rpx,1.35) {Source: the rating files of the review page, counted per set. Both answer sets for the 6,166 keys ran on one laptop.};
+\path[fs zone] (0,0) rectangle (8.4,8.75);
+\node[anchor=west,inner sep=0] at (0.3,8.3) {\plIcon{checked-doc}{4}\enspace\textbf{Human review}};
+\node[anchor=east,inner sep=0,text=fsInk2] at (8.1,8.3) {\fsNum{1,330} verdicts};
+\foreach \n/\a/\b/\w [count=\i] in {{Question drafts}/494/494/1,{Prerequisite links}/200/200/1,{Tag sets}/20/20/1,{Audit sheet}/187/187/1,{Skill summaries}/30/30/1,{Goal weights}/25/25/1,{Review queue}/429/429/1,{Answer keys}/{5,456}/{6,166}/0.885}{
+ \pgfmathsetmacro{\yy}{7.95-\i*0.5}
+ \node[anchor=west,inner sep=0] at (0.3,\yy) {\n};
+ \fill[fsWash,rounded corners=0.8mm] (3.75,\yy-0.07) rectangle (6.05,\yy+0.07);
+ \ifdim\w pt<1pt \fill[fsDecide,rounded corners=0.8mm] (3.75,\yy-0.07) rectangle ({3.75+2.3*\w},\yy+0.07);
+ \else \fill[fsCheck,rounded corners=0.8mm] (3.75,\yy-0.07) rectangle (6.05,\yy+0.07);\fi
+ \node[anchor=east,inner sep=0,text=fsInk2] at (8.1,\yy) {\fsNum{\a\,/\,\b}};}
+% the item being labelled
+\path[fs plain,draw=none] (0.2,0.2) rectangle (8.2,3.25);
+\node[anchor=north west,inner sep=0] at (0.45,3.0) {\fsKicker{Answer keys}\enspace\fsNote{item 5,457 of 6,166}};
+\node[anchor=north west,inner sep=0,text width=7.4cm,align=left] at (0.45,2.45) {Convert 101101 from binary to decimal.\\Stored answer: \textbf{45}. Is it right?};
+\foreach \k/\l/\c [count=\i] in {1/Approve/fsCheck,2/Reject/fsStop,0/Unsure/stGrey}{
+ \node[anchor=west,fs pill=\c,inner xsep=1.6mm] at ({0.45+(\i-1)*2.55},0.75) {\fbox{\fsNum{\k}}\,\l};}
 \end{tikzpicture}}
 
+% ============ FSRS-7 and IRT: the log-loss panels from figs-studio.tex, alone ============
+\newcommand{\figFsrsEval}{\begin{tikzpicture}[x=1cm,y=1cm,fs]\hyphenpenalty=10000 \exhyphenpenalty=10000
+\stLLreview{4.4}
+\fsSource{0}{0.05}{8.4cm}{Log loss, five-fold, by student; lower is better. Same day: answers on the learning day also count.}
+\end{tikzpicture}}
+\newcommand{\figIrtEval}{\begin{tikzpicture}[x=1cm,y=1cm,fs]\hyphenpenalty=10000 \exhyphenpenalty=10000
+\stLLquestion{4.4}
+\fsSource{0}{0.05}{8.4cm}{Log loss, five-fold, on 299,566 answers; lower is better.}
+\end{tikzpicture}}
+
+% ============ FSRS nightly weight learning (one column): a timeline with one branch ============
+\newcommand{\figFsrsNightly}{\begin{tikzpicture}[x=1cm,y=1cm,fs]\hyphenpenalty=10000 \exhyphenpenalty=10000
+\draw[fsRule,line width=1.2pt] (0.3,7.2)--(0.3,1.75);
+\foreach \t/\n/\c [count=\i] in {{Answer graded}/{Again, Hard or Good}/fsInk2,{Nightly batch}/{after 03:00 India time}/fsInk2,{1,000 reviews or more}/{else stop}/fsDecide,{Split by id hash}/{75\% fit, 25\% held out}/fsDecide,{Fit 31 of 34 weights}/{inside the official bounds}/fsDecide,{Check on the held-out 25\%}/{beats the live weights; still forgets by day 30}/fsCheck}{
+ \pgfmathsetmacro{\yy}{7.2-(\i-1)*0.95}
+ \node[fs badge=\c] at (0.3,\yy) {\i};
+ \node[anchor=north west,inner sep=0,text width=7.5cm,align=left] at (0.75,\yy+0.2) {\textbf{\t}\\{\color{fsInk2}\n}};}
+\draw[fs flow=fsCheck] (0.3,1.75)--(0.3,0.85);
+\stbox{0}{-0.5}{4.05}{0.85}{fs loud=fsCheck}{\textbf{All pass}\\new version, new due dates}
+\draw[fs back] (0.3,1.4)--(6.25,1.4)--(6.25,0.85);\node[anchor=north east,inner sep=1.5pt,text=fsInk2] at (6.15,1.36) {any fails};
+\stbox{4.35}{-0.5}{8.4}{0.85}{fs plain,dash pattern=on 1.2pt off 1.8pt}{\textbf{Nothing changes}\\retry tomorrow}
+\fsSource{0}{-0.75}{8.4cm}{On public data, tuned weights forgot only 0.023 in a month, so the check refused them.}
+\end{tikzpicture}}
 % Mock of the labelling screen: keys 1 approve, 2 reject, 0 unsure. Illustrative item, wireframe text.
 \newcommand{\figReviewScreen}{\begin{tikzpicture}[x=1cm,y=1cm,fs]\hyphenpenalty=10000 \exhyphenpenalty=10000
-\fill[fsPaper,rounded corners=4mm] (0,0) rectangle (17.4,8.2);
+\fill[fsPaper,rounded corners=2.2mm] (0,0) rectangle (17.4,8.2);
 \foreach \i in {0,1,2}{\fill[fsRule] (0.35+\i*0.38,7.85) circle(0.11);}
 \node[anchor=west,font=\ttfamily\normalsize,text=fsInk2] at (1.7,7.85) {review page, labelling as one rater, answers saved after every click};
 \draw[fs hair] (0,7.4)--(17.4,7.4);
@@ -377,57 +264,4 @@
 \node[anchor=north west,text width=3.7cm,align=left] at (13.4,5.85) {Pressing 1, 2 or 0 saves the answer and moves to the next item.};
 \node[anchor=north west,text width=3.7cm,align=left] at (13.4,4.15) {Each rater sees only their own answers, so the second pass is independent.};
 \node[anchor=north west,text width=3.7cm,align=left,text=fsInk2] at (13.4,2.2) {Illustrative item: the page is mocked, the counts are from our files.};
-\end{tikzpicture}}
-
-% ===== FSRS-7 and IRT evidence figures (numbers from the FSRS-7 and IRT reports of 6 Dec 2026) =====
-\newcommand{\figFsrsEval}{\begin{tikzpicture}[x=1cm,y=1cm,fs]\hyphenpenalty=10000 \exhyphenpenalty=10000
-\node[anchor=south west] at (0,7.0) {\fsKicker{Log loss, five-fold CV}\enspace\fsNote{grouped by student; lower is better}};
-\foreach \i/\n/\v/\c in {0/{Our old review ladder}/0.6450/fsMute,1/{FSRS-6, standard weights}/0.5996/fsMute,2/{FSRS-6, plus same-day answers}/0.5811/fsMute,3/{FSRS-7, standard weights}/0.5687/fsMute,4/{\textbf{FSRS-7, plus same-day answers (shipped)}}/0.5508/fsS1}{
- \pgfmathsetmacro{\yy}{6.2-\i*0.95}\pgfmathsetmacro{\ww}{(\v-0.50)/0.16*5.0}
- \node[anchor=east] at (7.2,\yy) {\n};
- \fill[\c,rounded corners=1mm] (7.4,\yy-0.28) rectangle ({7.4+\ww},\yy+0.28);
- \node[anchor=west,inner sep=2pt] at ({7.4+\ww+0.05},\yy) {\fsNum{\v}};}
-\pgfmathsetmacro{\fx}{7.4+(0.5442-0.50)/0.16*5.0}
-\draw[fsInk2,dash pattern=on 2pt off 1.5pt,line width=0.6pt] (\fx,1.75)--(\fx,6.7);
-\node[anchor=south west,text=fsInk2] at (\fx+0.1,6.55) {flat guess 0.5442};\draw[fsInk2,dash pattern=on 2pt off 1.5pt,line width=0.6pt] (\fx,6.7)--(\fx,6.95);
-\draw[fs axis] (7.4,1.7)--(12.4,1.7);
-\foreach \v in {0.50,0.55,0.60,0.65}{\pgfmathsetmacro{\tx}{7.4+(\v-0.50)/0.16*5.0}\draw[fs axis] (\tx,1.7)--(\tx,1.6);\node[anchor=north,text=fsInk2] at (\tx,1.55) {\v};}
-\node[anchor=north west,align=left,fs card=fsDecide,inner xsep=2.4mm,inner ysep=2mm,text width=8.4cm,minimum height=2.15cm] at (0,0.45) {\textbf{Score and due date}\\$\ell=-\dfrac1n\sum\bigl[y\ln p+(1-y)\ln(1-p)\bigr]$,\; review due when $R(t)=0.90$};
-\node[anchor=north west,align=left,fs card=fsCheck,inner xsep=2.4mm,inner ysep=2mm,text width=3.6cm,minimum height=2.15cm,font=\ttfamily\normalsize] at (9.0,0.45) {\textbf{grade}\\wrong: Again\\hint or slow: Hard\\else: Good};
-\foreach \i/\big/\txt/\c in {0/{\textminus0.031}/{FSRS-7 beats FSRS-6 on standard weights}/fsInk,1/{\textminus0.018}/{same-day answers fed to the model, better in 5 of 5 folds}/fsInk,2/{worst}/{our old fixed ladder, worse even than a flat guess}/fsInk}{
- \pgfmathsetmacro{\yy}{6.55-\i*2.3}
- \node[anchor=west] at (13.35,\yy) {\ifnum\i=0 \fsBig{\big}\else{\fontsize{14}{16}\selectfont\bfseries\big}\fi};
- \node[anchor=north west,text width=3.85cm,align=left] at (13.35,\yy-0.4) {\txt};}
-\end{tikzpicture}}
-
-\newcommand{\figFsrsNightly}{\begin{tikzpicture}[x=1cm,y=1cm,fs]\hyphenpenalty=10000 \exhyphenpenalty=10000
-\crn{a}{0}{5.4}{3.4}{1.9}{crb=crGrey}{\textbf{Answer graded}\\Again, Hard or Good, kept on the card}
-\crn{b}{3.9}{5.4}{3.4}{1.9}{crb=crGrey}{\textbf{Nightly batch}\\once, after 03:00 India time}
-\crn{c}{7.8}{5.4}{3.4}{1.9}{crbf=crNavy}{\textbf{Count reviews}\\at least 1,000, else stop}
-\crn{d}{11.7}{5.4}{5.7}{1.9}{crbf=crNavy}{\textbf{Split by id hash}\\75\% fit the weights, 25\% are held out, never both}
-\draw[crar=fsInk] (a.east)--(b.west);\draw[crar=crNavy] (b.east)--(c.west);\draw[crar=crNavy] (c.east)--(d.west);
-\crn{e}{0}{2.3}{5.0}{2.5}{crbf=crNavy}{\textbf{Fit 31 of 34 weights}\\start from the live weights, pulled towards the standard ones, inside the official bounds}
-\crn{f}{5.5}{2.3}{6.9}{2.5}{crbf=crPine}{\textbf{Three checks, held-out group}\\(1) 1,000 reviews or more\\(2) beats the live weights by 0.002\\(3) recall at 30 days 0.05 below day 1}
-\crn{g}{12.9}{2.3}{4.5}{2.5}{crb=fsCheck}{\textbf{All pass}\\a new numbered version; every card's due date is recomputed}
-\draw[crar=crNavy] (d.south)--++(0,-0.3)-|(e.north);
-\draw[crar=crNavy] (e.east)--(f.west);\draw[crar=crPine] (f.east)--(g.west);
-\crn{h}{5.5}{0.3}{6.9}{1.1}{crbo}{\textbf{Any fails:} nothing changes, retry tomorrow}
-\draw[crar=crGrey,dash pattern=on 3pt off 2pt] (f.south)--(h.north);
-\node[anchor=north west,text=fsInk2,text width=4.4cm,align=left] at (12.9,1.9) {Public data: tuned weights forgot only 0.023 in a month, so check (3) refused them.};
-\end{tikzpicture}}
-\newcommand{\figIrtEval}{\begin{tikzpicture}[x=1cm,y=1cm,fs]\hyphenpenalty=10000 \exhyphenpenalty=10000
-\node[anchor=south west] at (0,7.0) {\fsKicker{Log loss, five-fold CV}\enspace\fsNote{299,566 answers; lower is better}};
-\foreach \i/\n/\v/\c in {0/{\textbf{IRT with learner prior (shipped)}}/0.4291/fsS1,1/{LKT refitted on this data}/0.4306/fsMute,2/{Models that start each skill cold}/0.4385/fsMute,3/{LKT opener, other-dataset weights}/0.4402/fsMute,4/{Question difficulty only}/0.4443/fsMute,5/{Flat pass rate}/0.5395/fsMute}{
- \pgfmathsetmacro{\yy}{6.2-\i*0.8}\pgfmathsetmacro{\ww}{(\v-0.42)/0.14*7}
- \node[anchor=east] at (5.9,\yy) {\n};
- \fill[\c,rounded corners=1mm] (6.1,\yy-0.26) rectangle ({6.1+\ww},\yy+0.26);
- \node[anchor=west,inner sep=2pt] at ({6.1+\ww+0.05},\yy) {\fsNum{\v}};}
-\draw[fs axis] (6.1,1.2)--(13.1,1.2);
-\foreach \v in {0.42,0.46,0.50,0.54}{\pgfmathsetmacro{\tx}{6.1+(\v-0.42)/0.14*7}\draw[fs axis] (\tx,1.2)--(\tx,1.1);\node[anchor=north,text=fsInk2] at (\tx,1.05) {\v};}
-\node[anchor=north west,align=left,fs card=fsDecide,inner xsep=2.4mm,inner ysep=2mm,text width=6.0cm] at (0,0.05) {\textbf{Chance of a right answer}\\$P=g+(1-g)\,\sigma(\theta-b)$, with ability $\theta$ from the student's other skills, difficulty $b$, guess floor $g$};
-\node[anchor=north west,align=left,fs card=fsCheck,inner xsep=2.4mm,inner ysep=2mm,text width=6.4cm,font=\ttfamily\normalsize] at (6.6,0.05) {\textbf{pick next question}\\keep unseen q with\\ $|P(q)-0.70|\le0.20$;\\take the fewest answers,\\else the closest to 0.70};
-\foreach \i/\big/\txt/\c in {0/{\textminus0.011}/{better than the LKT opener in every fold}/fsInk,1/{14}/{of 299,566 answers ever reached the LKT-to-IRT switch}/fsInk,2/{0.4747$\to$0.4378}/{log loss on new questions, whole bank anchored}/fsInk}{
- \pgfmathsetmacro{\yy}{6.55-\i*2.3}
- \node[anchor=west] at (13.6,\yy) {\ifnum\i=0 \fsBig{\big}\else{\fontsize{14}{16}\selectfont\bfseries\big}\fi};
- \node[anchor=north west,text width=3.8cm,align=left] at (13.6,\yy-0.4) {\txt};}
 \end{tikzpicture}}

@@ -23,8 +23,9 @@ one(){ # src macro id   (ONLY=cs- builds just the ids starting with cs-)
     pdftocairo -svg "$tmp/$3.pdf" "$out/$3.svg" && echo "ok   $3"
   else echo "FAIL $3 ($(grep -m1 '^error\|^!' "$tmp/$3.log"))"; fi
 }
-for m in crArch crPlanner crMastery crUX crReview crEvidence figReviewPage figReviewScreen figFsrsEval figFsrsNightly figIrtEval; do one figs-creative-report $m cr-$m; done
-for m in crArch crPlanner crMastery crUX crReview crEvidence; do one figs-cr-eng $m eng-$m; done
+for m in stArch stState stForget stAgree stLogloss; do one figs-studio $m st-$m; done
+for m in crArch crPlanner crMastery crUX crReview crEvidence figReviewPage figReviewScreen figFsrsEval figFsrsNightly figIrtEval; do one figs-cards,figs-studio,figs-creative-report $m cr-$m; done
+for m in crArch crPlanner crMastery crUX crReview crEvidence; do one figs-cards,figs-studio,figs-cr-eng $m eng-$m; done
 for m in figJourney figFlow figMatrix figSemester figWaffles figGoals; do one figs-creative-survey $m cs-$m; done
 for m in figPersona figLandscape figMarket; do one figs-product2 $m pd-$m; done
 for m in alCases alCasesStrip alHoursSlope alHoursDumbbell alWhoDecides alHackathon alGoalBars alGoalWaffle alGoalBridge alProveIt alRetrieval alOcr; do one figs-alpha $m al-$m; done
