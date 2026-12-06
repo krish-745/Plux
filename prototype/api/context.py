@@ -683,7 +683,22 @@ def plan_of(w, sid: str) -> dict:
             "completed_courses": len(w.profile(sid).completed_courses),
             "readiness": {k: r.get(k) for k in ("goal", "proven", "practising", "topics", "has_topic_map")},
             "recent_evidence": [{"topic": e.node_id, "score": round(float(e.raw_score), 2),
-                                 "day": round(float(e.timestamp_days), 1)} for e in reversed(evs)]}
+                                 "day": round(float(e.timestamp_days), 1)} for e in reversed(evs)],
+            "kept_free": _kept_free(w, sid)}
+
+
+def _kept_free(w, sid: str) -> list[dict]:
+    """Days the student keeps free in the next 8 weeks, so the agent names them and doesn't plan study there."""
+    from datetime import timedelta
+
+    from prototype.api import calendar_busy
+
+    try:
+        today = calendar_busy.today_of(w, sid)
+        rows = calendar_busy.busy_days(sid, today, today + timedelta(days=calendar_busy.MAX_AHEAD_DAYS))
+    except Exception:  # noqa: BLE001 - no calendar: the plan block goes on without them
+        return []
+    return [{"on": b["on"], "label": b["label"], "minutes_free": b["minutes_free"]} for b in rows]
 
 
 def _today_words(w, sid: str) -> str | None:

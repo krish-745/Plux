@@ -176,3 +176,27 @@ def test_the_plux_stream_turns_a_busy_day_into_an_open_proposal(client, monkeypa
     assert sum(s["m"] for s in after[day]["sessions"]) == 0
     assert client.get(f"/api/students/{SID}/proposals").json() == []
 
+
+def test_a_kept_free_day_is_named_in_every_week_view(client):
+    """After the student keeps a day free, plan/days, the calendar week, /today's week and the plan context all name
+    it: the label as said, a capitalised word for display, and the minutes kept."""
+    from prototype.api import context
+    from prototype.api.engine import world
+
+    week, day = _busy_target(client)
+    on = day.isoformat()
+    client.post(f"/api/calendar/student/{SID}/busy", json={"date": on, "label": "hackathon"})
+    kept = {"label": "hackathon", "word": "Hackathon", "minutes_free": 0}
+
+    days = {d["on"]: d for d in client.get(f"/api/students/{SID}/plan/days").json()["days"]}
+    assert days[on]["kept_free"] == kept and days[on]["label"] == {"word": "Hackathon", "kind": "event"}
+    assert all(d["kept_free"] is None for o, d in days.items() if o != on)
+    cal = {d["on"]: d for d in client.get(f"/api/calendar/student/{SID}").json()["days"]}
+    assert cal[on]["kept_free"] == kept
+    wk = client.get(f"/api/students/{SID}/plan/week").json()
+    assert {d["on"]: d for d in wk["calendar"]["days"]}[on]["kept_free"] == kept
+    assert {"on": on, "label": "hackathon", "minutes_free": 0} in context.plan_of(world(), SID)["kept_free"]
+
+    client.delete(f"/api/calendar/student/{SID}/busy/{on}")
+    days = {d["on"]: d for d in client.get(f"/api/students/{SID}/plan/days").json()["days"]}
+    assert days[on]["kept_free"] is None and (days[on]["label"] or {}).get("word") != "Hackathon"
