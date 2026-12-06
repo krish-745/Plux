@@ -363,8 +363,9 @@ def _plux_changes(writes: list[dict]) -> tuple[list[tuple[str, dict, str]], list
             if wr.get("change") == "change_goal" and args.get("goal"):
                 mapped.append(("change_goal", {"goal_id": str(args["goal"])}, wr.get("why") or "a goal change"))
             elif wr.get("change") == "busy_day" and args.get("date"):  # a calendar change: calendar_busy
-                mapped.append(("busy_day", {"date": str(args["date"]), "minutes_free": int(args.get("minutes_free") or 0),
-                                            "label": str(args.get("label") or "busy")}, wr.get("why") or "a busy day"))
+                free = max(0, min(600, int(args.get("minutes") or 0)))  # the agent's args.minutes: study time kept
+                mapped.append(("busy_day", {"date": str(args["date"]), "minutes_free": free,
+                                            "label": str(args.get("label") or "busy")[:60]}, wr.get("why") or "a busy day"))
             else:
                 unmapped.append(str(wr.get("change")))
         elif wr.get("kind") == "profile" and (wr.get("fields") or {}).get("hours_per_week") is not None:
