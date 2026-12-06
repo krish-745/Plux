@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { adaptDeck, adaptPacks, adaptTodos, dayLabels, liveExams, liveStep, noStepWords, proofWeek, stepLine, weekCards, type RawDays } from './live'
+import { adaptDeck, adaptPacks, adaptTodos, todoTitle, dayLabels, liveExams, liveStep, noStepWords, proofWeek, stepLine, weekCards, type RawDays } from './live'
 
 describe('Today v3 live adapters', () => {
   it('says where the student is on the step, never its title or reason again', () => {
@@ -57,5 +57,13 @@ describe('Today v3 live adapters', () => {
 
   it('counts this week’s proof days from the heatmap, by weekday', () => {
     expect(proofWeek({ heatmap: [{ day: 10, checks: 2 }, { day: 11, checks: 0 }, { day: 12, checks: 1 }, { day: 5, checks: 3 }] }, 12, 4)).toEqual([2, 4])
+  })
+})
+
+describe('todoTitle: the minutes are said once, in the meta', () => {
+  it('drops a trailing time from the route action', () => {
+    expect(todoTitle('Read: Class Five, Iterating, about 10 minutes')).toBe('Read: Class Five, Iterating')
+    expect(todoTitle('Watch the sorting lecture (about 25 min)')).toBe('Watch the sorting lecture')
+    expect(todoTitle('Join the coding club')).toBe('Join the coding club')
   })
 })
