@@ -18,12 +18,12 @@ import { useSyncExternalStore } from 'react'
 import { feel } from '@/base/theme'
 import { toast } from '@/base/glass'
 import {
-  DOWN, bringBackSave, courseBooks, deleteMixRow, draftRows, editSave, fromRow, historyOf, historyRows, isServerBlock, listOrDown, listRows, makeMixRow, mixBook,
+  DOWN, bringBackSave, deleteMixRow, draftRows, editSave, fromRow, historyOf, historyRows, isServerBlock, listOrDown, listRows, makeMixRow, mixBook,
   mixBooks, mixRows, removeSave, restoreRows, saveRow, searchRows, toSave, versionRows, whyNot,
   type Row, type Save,
 } from './api'
 import {
-  BOOKS, INCOMING, NOTES, OTHER_BOOK, PROPOSALS, START, VERSIONS, afterText, blocksIn, booksFor, draft, fileBook, guessSkill, masteryOf, mixOrder,
+  BOOKS, INCOMING, NOTES, PROPOSALS, START, VERSIONS, afterText, blocksIn, booksFor, draft, fileBook, guessSkill, masteryOf, mixOrder,
   type Blk, type Book, type BookId, type By, type DraftPart, type Version,
 } from './data'
 import { isNotebookLocked } from '@/mvp/notebook-lock'
@@ -39,8 +39,6 @@ export interface NbState {
   props: Record<string, PropState>
   undo: Record<string, { text: string; by: By; skill: string | null }>
   mixes: Book[]
-  /** Live: the student's own courses this term, the shelf's course books (the sample books never show live). */
-  courses: Book[]
   draft: null | { book: BookId; title: string; parts: DraftPart[] }
   /** Blocks the student removed (with their yes): out of the books, kept in History, brought back with one tap. */
   removed: Blk[]
@@ -64,7 +62,6 @@ const fresh = (): NbState => ({
   props: Object.fromEntries(PROPOSALS.map((p) => [p.id, 'open' as PropState])),
   undo: {},
   mixes: [{ id: 'mix-ds-os', title: 'DS and OS', kind: 'mix', code: 'Mix', of: ['ds', 'os'], order: [] }],
-  courses: [],
   draft: null,
   removed: [],
   proposal: null,
@@ -124,12 +121,10 @@ function say(msg: string, undo?: () => void) {
 const sub = (f: () => void) => (subs.add(f), () => subs.delete(f))
 export const useNb = () => useSyncExternalStore(sub, () => state, () => state)
 
-/** The books before mixes: live, the student's own courses and Everything else; otherwise the sample's. */
-const baseBooks = (s: NbState): Book[] => (s.status === 'live' ? [...(s.courses ?? []), OTHER_BOOK] : BOOKS)
-export const allBooks = (s: NbState) => { const base = baseBooks(s); return [...base, ...s.mixes].map((b) => (b.kind === 'mix' ? { ...b, order: mixOrder(b.of ?? [], base) } : b)) }
+export const allBooks = (s: NbState) => [...BOOKS, ...s.mixes].map((b) => (b.kind === 'mix' ? { ...b, order: mixOrder(b.of ?? [], BOOKS) } : b))
 /** The books on the shelf: a course appears only once something is saved to it (NB-10); goals and mixes the student made stay. */
 export const shelfBooks = (s: NbState) => allBooks(s).filter((b) => b.kind !== 'course' || inBook(s, b).length > 0)
-export const bookById = (s: NbState, id: BookId) => allBooks(s).find((b) => b.id === id) ?? baseBooks(s)[0]!
+export const bookById = (s: NbState, id: BookId) => allBooks(s).find((b) => b.id === id) ?? BOOKS[0]!
 export const where = (s: NbState, b: Blk) => booksFor(b, allBooks(s)).filter((k) => k.kind !== 'mix')
 export const filed = (s: NbState, book: Book) => fileBook(book, s.blocks, allBooks(s))
 export const inBook = (s: NbState, book: Book) => blocksIn(book, s.blocks, allBooks(s))
@@ -203,10 +198,9 @@ export async function hydrate() {
   hist = await historyRows().catch(() => r)
   found.clear()
   const mixes = mixBooks(await mixRows().catch(() => []))
-  const courses = await courseBooks().catch(() => [] as Book[])
   const { blocks, removed } = split(r)
   const pending = readUnsent().filter((u) => !blocks.some((b) => b.src === u.src))
-  set({ ...fresh(), status: 'live', mixes, courses, blocks: [...blocks, ...pending], removed, versions: historyOf(hist) })
+  set({ ...fresh(), status: 'live', mixes, blocks: [...blocks, ...pending], removed, versions: historyOf(hist) })
   if (pending.length) armRetry()
   return true
 }

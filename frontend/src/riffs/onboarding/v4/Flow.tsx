@@ -45,11 +45,11 @@ theme.paletteId = 'Chalkboard'
 import Loader from './Loader'
 import { post } from '@/api/client'
 import { confirmRows, toEditRows, uploadFailed, uploadTranscript, type EditRow, type UploadOut } from './transcript'
-import { Background, Consent, Cores, Goals, Grades, Offer, One, Results, Review, SHARPEN_KEEP, Sharpen, Skip, Teach, Time, Voice } from './Cards'
+import { Background, Consent, Cores, Goals, Grades, Offer, One, Results, Review, Sharpen, Skip, Teach, Time, Voice } from './Cards'
 import { t } from './copy'
 import type { CardFace } from '@/base/pass/badge'
 import {
-  EMPTY, GOALS, NOT_SURE, PROGRAMMES, TEACHABLE, needsSharpen, TESTOUT_N, answerLine, describe, feedbackHoldMs, gapOf, goal, isRight, parseCgpa, parseName,
+  EMPTY, GOALS, NOT_SURE, PROGRAMMES, TEACHABLE, TESTOUT_N, answerLine, describe, feedbackHoldMs, gapOf, goal, isRight, parseCgpa, parseName,
   parseProgramme, pastCores, planGoalOf, programme, rapidDone, rapidQueue, summary, termLabel, testoutProof,
   testoutQueue, type Answer, type Item, type Profile
 } from './script'
@@ -535,22 +535,12 @@ export default function Flow() {
     p.current.others = others
     const goalsBody = goalsValue(lead, others, opts)
     await save('goals', goalsBody)
-    const leadGoal = goal(lead, L.goals)
-    /* one honest line for a goal the server can't plan week by week (options `mapped: false`) */
-    if (leadGoal && !leadGoal.mapped) await say(t('goalGuide', { goal: leadGoal.name }))
     if (lead === NOT_SURE || goalsBody.lead === NOT_SURE) {
       await say(t('sharpenAsk'))
       p.current.planGoal = await ask<string>((done) => <Sharpen goals={L.goals} onDone={(g) => done(g, goal(g, L.goals)?.name)} />)
       /* a pick the backend can't plan for: an unmapped lead goal is kept as it is ("keep"); only a "not sure" lead
          has nothing to keep (T279 C08: a dropped sharpen made finish refuse) */
       await save('sharpen', sharpenValue(p.current.planGoal, opts) ?? (goalsBody.lead !== NOT_SURE ? { choice: 'keep' } : null))
-    } else if (needsSharpen(leadGoal)) {
-      /* a guidance-only lead (plan_mode 'guidance'): the server needs the sharpen step, so ask it, with Keep as a real
-         answer; without it finish refused with "the goal isn't settled yet" */
-      await say(t('sharpenGuide', { goal: leadGoal!.name }))
-      const pick = await ask<string>((done) => <Sharpen goals={L.goals} keep onDone={(g) => done(g, g === SHARPEN_KEEP ? t('sharpenKeep') : goal(g, L.goals)?.name)} />)
-      p.current.planGoal = pick === SHARPEN_KEEP ? lead : pick
-      await save('sharpen', pick === SHARPEN_KEEP ? { choice: 'keep' } : sharpenValue(pick, opts) ?? { choice: 'keep' })
     }
     const heading = goal(planGoalOf(p.current), L.goals)?.name
     if (heading) {

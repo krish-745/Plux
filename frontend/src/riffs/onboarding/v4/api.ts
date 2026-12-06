@@ -27,15 +27,15 @@ export const options = (q: { semester?: number; programme?: string } = {}) => {
 export const within = <T,>(load: Promise<T>, ms = 4000): Promise<T | null> =>
   Promise.race([load.catch(() => null), new Promise<null>((res) => setTimeout(() => res(null), ms))])
 
-/** The goal picker's list: every live goal (GET /options `goals`, in the server's order), with the sample's short
- *  word where it has one. The samples only when options didn't load. */
+/** The goal picker's list: the six goals onboarding was designed with (script.ts GOALS, product call), keeping only those
+ *  the server still offers, with its plan_mode. The audit's all-nine list was reverted (6 Dec). The samples offline. */
 export function liveGoals(opts: Options | null): Goal[] {
   if (!opts?.goals?.length) return GOALS
-  return opts.goals.map((g) => {
-    const known = GOALS.find((x) => x.id === g.id)
-    return { id: g.id, name: g.name, short: known?.short ?? g.name.toLowerCase(), planMode: g.plan_mode,
-      mapped: g.mapped ?? (g.plan_mode !== undefined ? g.plan_mode !== 'guidance' : known?.mapped ?? true) }
+  const kept = GOALS.flatMap((x) => {
+    const g = opts.goals.find((o) => o.id === x.id)
+    return g ? [{ ...x, planMode: g.plan_mode }] : []
   })
+  return kept.length ? kept : GOALS
 }
 
 /** The programme picker's list: every live programme, keeping the sample's id and short name where the names match (the

@@ -168,15 +168,6 @@ export function historyOf(rows: Row[], now = Date.now()): LiveVersion[] {
     .reverse()
 }
 
-/** The student's own courses this term as books (GET /plan/semester: code, name, and the first topics each teaches by
- *  name). Empty when the call fails or the term lists none; the shelf then holds only Everything else. */
-export async function courseBooks(student = sid()): Promise<Book[]> {
-  const r = await get<{ semesters?: { current?: boolean; courses?: { code: string; name?: string; feeds?: string[] }[] }[] }>(`/api/students/${encodeURIComponent(student)}/plan/semester`)
-  const sems = Array.isArray(r?.semesters) ? r.semesters : []
-  const cur = sems.find((x) => x?.current) ?? sems[0]
-  return (Array.isArray(cur?.courses) ? cur.courses : []).filter((c) => typeof c?.code === 'string')
-    .map((c) => ({ id: c.code, title: c.name || c.code, kind: 'course' as const, code: c.code, order: Array.isArray(c.feeds) ? c.feeds.filter((x) => typeof x === 'string') : [] }))
-}
 export const listRows = (student = sid()) => get<Row[]>(`/api/students/${encodeURIComponent(student)}/notebook`)
 export const saveRow = (body: Save, student = sid()) => post<Row>(`/api/students/${encodeURIComponent(student)}/notebook`, body)
 export const versionRows = (blockId: string, student = sid()) => get<Row[]>(`/api/students/${encodeURIComponent(student)}/notebook/${encodeURIComponent(blockId)}/versions`)

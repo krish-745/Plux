@@ -6,7 +6,7 @@ import { afterEach, expect, it } from 'vitest'
 import Sheets from './Sheets'
 import { plan } from './state'
 
-afterEach(() => { cleanup(); plan.live = null; plan.sheet = null })
+afterEach(() => { cleanup(); plan.live = null; plan.sheet = null; plan.settled = false })
 
 const base = { log: { live: false, entries: [] }, goals: { live: false }, exams: { live: false, list: [] }, degree: { live: false }, semester: {}, past: {} }
 
@@ -15,6 +15,7 @@ it('History survives the plan-log going live and back to sample with the same ve
   const onErr = (e: ErrorEvent) => errors.push(e.error)
   window.addEventListener('error', onErr)
   plan.sheet = { k: 'history', v: 1 }
+  plan.settled = true // the sample shows once the first load settled with nothing live (audit fix, 6 Dec)
   render(<Sheets />)
   expect(await screen.findAllByText(/You set your goal/)).not.toHaveLength(0)
   const entries = [{ version: 1, origin: 'system', who: 'First plan', what: 'Your first plan', status: 'applied', can_put_back: false, why_not: 'Your first plan.' }]

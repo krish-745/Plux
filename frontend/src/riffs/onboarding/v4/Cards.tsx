@@ -227,10 +227,8 @@ export function Goals({ goals = GOALS, onDone }: { goals?: Goal[]; onDone: (lead
   )
 }
 
-/** The goals the server can plan (not 'guidance'). `keep`: the lead can't be planned week by week, and keeping it as
- *  guidance is a real answer (the contract's `{choice: 'keep'}`), sent as SHARPEN_KEEP. */
-export const SHARPEN_KEEP = 'keep'
-export function Sharpen({ goals = GOALS, keep, onDone }: { goals?: Goal[]; keep?: boolean; onDone: (goal: string) => void }) {
+/** The goals the server can plan (not 'guidance'). */
+export function Sharpen({ goals = GOALS, onDone }: { goals?: Goal[]; onDone: (goal: string) => void }) {
   return (
     <Card label="First plan">
       <div className="v2-opts">
@@ -238,7 +236,6 @@ export function Sharpen({ goals = GOALS, keep, onDone }: { goals?: Goal[]; keep?
           <Pick key={g.id} n={n} on={false} onClick={() => onDone(g.id)}>{g.name}</Pick>
         ))}
       </div>
-      {keep && <div className="v2-row"><Quiet onClick={() => onDone(SHARPEN_KEEP)}>{t('sharpenKeep')}</Quiet></div>}
     </Card>
   )
 }

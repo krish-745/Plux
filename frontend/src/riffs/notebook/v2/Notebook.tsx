@@ -56,7 +56,7 @@ import {
   BlockView, CheatSheet, Cite, DiffProposal, DraftNotes, MasteryDot, NotebookContents, NotebookEmpty, NotebookLog, VersionHistory,
   type LogItem,
 } from '@/base/ds/Notebook'
-import { INCOMING, KIND_WORD, OTHER_BOOK, PAPER, PROPOSALS, afterText, blocksIn, masteryOf, type Blk, type Book } from './data'
+import { INCOMING, KIND_WORD, PAPER, PROPOSALS, afterText, blocksIn, masteryOf, type Blk, type Book } from './data'
 import {
   accept, acceptNotes, allBooks, bookById, bringBack, byNewest, canEdit, canRemove, capture, decline, declineNotes,
   discardUnsent, dueIn, editBlock, filed, flushUnsent, hydrate, makeMix, makeNotes, newIn, noClassNotes, ready,
@@ -262,9 +262,9 @@ function Home({ lit, onOpen }: { lit: Book | null; onOpen: (id: string, blk?: st
         <p>{plural(s.blocks.length, 'thing')}, filed into your notebooks by syllabus</p>
         {s.status === 'loading' && <p className="nbr-key" role="status">Opening your notebook</p>}
         {s.status === 'sample' && <p className="nbr-key" role="status">Couldn’t reach the server, so this is a sample notebook.</p>}
-        {s.status === 'live' && <p className="nbr-key" role="note">{s.courses.length ? 'Your books are this term’s courses. Saves that fit none sit in Everything else.' : 'Your courses didn’t load, so every save sits in Everything else.'}</p>}
+        {s.status === 'live' && <p className="nbr-key" role="note">The books, skills and dots on the shelf are a preview. What you keep below is real.</p>}
       </header>
-      <Capture home={lit ? (lit.kind === 'mix' ? lit.of![0]! : lit.id) : s.status === 'live' ? OTHER_BOOK.id : 'ds'} label={lit ? `Add a line to ${lit.title}` : undefined} />
+      <Capture home={lit ? (lit.kind === 'mix' ? lit.of![0]! : lit.id) : 'ds'} label={lit ? `Add a line to ${lit.title}` : undefined} />
       <Download />
       {fresh.length > 0 && (
         <p className="nbr-fresh ui-status" data-state="done" role="status">

@@ -41,8 +41,6 @@ export const GOALS: Goal[] = [
 ]
 export const NOT_SURE = 'not_sure'
 export const goal = (id: string | null, list: Goal[] = GOALS) => list.find((g) => g.id === id) ?? null
-/** The server can't plan this goal week by week (backend _lead_mapped): the sharpen step must settle it. */
-export const needsSharpen = (g: Goal | null) => g?.planMode === 'guidance'
 
 /** Semester 1 to 8. July to December is odd, so a student in their second year in December is in semester 3. */
 export const isOddTerm = (now = new Date()) => now.getMonth() >= 6

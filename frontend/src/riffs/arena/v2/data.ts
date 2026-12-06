@@ -89,11 +89,12 @@ export const ROOMS: Record<string, Opponent> = {
 
 /** MOD-11 offers per goal: up next, first, also, and only on request (MOD-12 keeps every room askable) */
 export type Offer = { next: string; first: string[]; also: string[]; ask: string[] }
-/* the live rooms (rapid fire, the GATE mock, the Quant online test) sit on the tracks they test (audit fix, 6 Dec) */
+/* the GATE mock and the Quant online test sit on the tracks they test (audit fix, 6 Dec); rapid fire stays off the
+   tracks (reverted, product call) */
 export const OFFERS: Record<GoalId, Offer> = {
-  backend: { next: 'oa', first: ['tech', 'trees'], also: ['viva', 'osmid', 'rapid'], ask: ['gate', 'pitch', 'prof', 'customer', 'market', 'quantpath'] },
-  quant: { next: 'quantpath', first: ['sprint', 'market'], also: ['quanttest', 'rapid', 'trees', 'oa'], ask: ['tech', 'customer', 'pitch'] },
-  founder: { next: 'customer', first: ['pitch', 'viva'], also: ['prof'], ask: ['market', 'tech', 'oa', 'rapid'] },
+  backend: { next: 'oa', first: ['tech', 'trees'], also: ['viva', 'osmid'], ask: ['gate', 'pitch', 'prof', 'customer', 'market', 'quantpath'] },
+  quant: { next: 'quantpath', first: ['sprint', 'market'], also: ['quanttest', 'trees', 'oa'], ask: ['tech', 'customer', 'pitch'] },
+  founder: { next: 'customer', first: ['pitch', 'viva'], also: ['prof'], ask: ['market', 'tech', 'oa'] },
 }
 /** the goal ids each track was written for (prototype/api/arena.py GOALS); any other goal on a track is only its nearest */
 export const OWN_GOALS: Record<GoalId, string[]> = {

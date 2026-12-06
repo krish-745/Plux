@@ -66,10 +66,6 @@ export const BOOKS: Book[] = [
 ]
 export const KIND_WORD = { course: 'Course', goal: 'Goal', mix: 'Mix' } as const
 
-/** Live: the student's own courses are the books (store.courses), and this one holds whatever none of them does (a save
- *  from elsewhere, a topic past a course's first six), so no live block ever drops off the shelf (audit fix, 6 Dec). */
-export const OTHER_BOOK: Book = { id: 'other', title: 'Everything else', kind: 'course', code: 'Other', order: [] }
-
 /** A mix's order: its books' orders, merged, each skill once, in the order the books were picked (NB-03). */
 export function mixOrder(of: BookId[], books: Book[]) {
   const seen = new Set<string>()
@@ -164,13 +160,6 @@ export const START: Blk[] = [
 
 /** NB-03: a book's sections in its order, with Loose last. Code only. */
 export function fileBook(book: Book, blocks: Blk[], books: Book[]) {
-  if (book.id === OTHER_BOOK.id) {
-    /* placed = what a course book files: a section by its skill, or its Loose (its home, a skill the sample doesn't know) */
-    const courses = books.filter((k) => k.kind === 'course' && k.id !== OTHER_BOOK.id)
-    const placed = (b: Blk) => courses.some((k) => (!!b.skill && k.order.includes(b.skill)) || (b.home === k.id && (!b.skill || !skillOf(b.skill))))
-    const loose = blocks.filter((b) => !placed(b)).sort((a, b) => b.at - a.at)
-    return { order: [] as string[], sections: [] as { skill: string; blocks: Blk[] }[], loose, count: loose.length }
-  }
   const order = book.kind === 'mix' ? mixOrder(book.of ?? [], books) : book.order
   const inOrder = new Set(order)
   const sections = order.map((skill) => ({ skill, blocks: blocks.filter((b) => b.skill === skill).sort((a, b) => b.at - a.at) }))

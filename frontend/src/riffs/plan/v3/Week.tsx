@@ -5,7 +5,7 @@
  * free, the fest, Monday's quiz), and Saturday's clash said where it happens. The courses sit in one row underneath;
  * pointing at one lights its blocks across the week. Then what the week leaves out, and why.
  */
-import { useState, type CSSProperties, type FormEvent, type ReactNode } from 'react'
+import { useState, type CSSProperties, type ReactNode } from 'react'
 import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/react/popover'
 import Icon from '@/base/Icon'
 import { useTrack } from '@/base/store'
@@ -16,7 +16,7 @@ import { SkillCoin, cardOf, kindArt, type TaskKind } from '@/base/cards'
 import { BUDGET, COURSES, COURSE_TINT, stop, VERSIONS, type Sess } from './data'
 import { act, days, fmtMin, liveWeek, plan, sampleView, weekMinutes } from './state'
 import { ApiError } from '@/api/client'
-import { addSlot, approvePlanProposal, declinePlanProposal, reloadPlan } from './api'
+import { approvePlanProposal, declinePlanProposal, reloadPlan } from './api'
 import { Ask, Head, NotLoaded, OutsideSteps } from './parts'
 import './week.css'
 
@@ -199,52 +199,6 @@ function Block({ s, day, k, px, clash, dim }: { s: Sess; day: number; k: number;
   )
 }
 
-/** The planner places sessions at clock times only inside the student's own free times, away from their classes
- *  (calendar_student.allocate_sessions). Without either it still deals the week across the days, untimed: say why, and
- *  let the student add the missing time right here (no other screen adds one yet). */
-const NEEDS: Record<string, { why: string; kind: 'free' | 'class'; add: string }> = {
-  availability_needed: { why: 'Sessions have no times yet: the plan doesn’t know when you’re free.', kind: 'free', add: 'Add a free time' },
-  classes_needed: { why: 'Sessions have no times yet: the plan doesn’t know your class times.', kind: 'class', add: 'Add a class time' },
-}
-const WEEKDAY = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
-const toMin = (t: string) => { const [h, m] = t.split(':').map(Number); return (h ?? 0) * 60 + (m ?? 0) }
-function NeedsTimes() {
-  useTrack(plan)
-  const need = NEEDS[liveWeek(plan)?.days.schedule_status ?? '']
-  const [open, setOpen] = useState(false)
-  const [day, setDay] = useState(0)
-  const [from, setFrom] = useState('19:00')
-  const [to, setTo] = useState('21:00')
-  const [course, setCourse] = useState('')
-  const [busy, setBusy] = useState(false)
-  if (!need) return null
-  const ok = toMin(to) > toMin(from)
-  const save = (ev: FormEvent) => {
-    ev.preventDefault()
-    if (!ok || busy) return
-    setBusy(true)
-    addSlot({ kind: need.kind, weekday: day, start_minute: toMin(from), end_minute: toMin(to), ...(need.kind === 'class' && course.trim() ? { course_id: course.trim() } : {}) })
-      .then(() => { toast(`${WEEKDAY[day]}, ${from} to ${to} saved`); setOpen(false); return reloadPlan() })
-      .catch((e) => toast('Couldn’t save that time', { description: e instanceof ApiError && e.status < 500 ? 'Check the times and try again.' : 'The server didn’t answer. Try again.' }))
-      .finally(() => setBusy(false))
-  }
-  return (
-    <div className="pl-ask pl-week-note">
-      <p className="pl-ask-q">{need.why}</p>
-      {open ? (
-        <form className="pls-row wrap" onSubmit={save}>
-          <label className="pls-faint">Day <select value={day} onChange={(e) => setDay(Number(e.target.value))} aria-label="Day">{WEEKDAY.map((w, i) => <option key={w} value={i}>{w}</option>)}</select></label>
-          <label className="pls-faint">From <input type="time" value={from} onChange={(e) => setFrom(e.target.value)} aria-label="From" /></label>
-          <label className="pls-faint">To <input type="time" value={to} onChange={(e) => setTo(e.target.value)} aria-label="To" /></label>
-          {need.kind === 'class' && <label className="pls-faint">Course <input value={course} onChange={(e) => setCourse(e.target.value)} placeholder="CS201" aria-label="Course code, if you know it" maxLength={32} /></label>}
-          <button type="submit" className="pill small accent" disabled={!ok || busy}>Save</button>
-          <button type="button" className="pill small ghosted" onClick={() => setOpen(false)}>Cancel</button>
-        </form>
-      ) : <button type="button" className="pill small" onClick={() => setOpen(true)}>{need.add}</button>}
-    </div>
-  )
-}
-
 function Shape() {
   useTrack(plan)
   const ds = days()
@@ -325,7 +279,6 @@ export default function WeekDist() {
         <LeftOut />
       </Head>
       <section className="pw-decide" aria-label="To decide this week">
-        <NeedsTimes />
         <Proposal />
         <Clash />
       </section>

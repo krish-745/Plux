@@ -59,9 +59,6 @@ export const DECK = {
   goalAlso: { moment: 'label', text: 'Also' },
   goalNotSure: { moment: 'label', text: 'Not sure yet' },
   goalGo: { moment: 'button', text: 'That’s it' },
-  goalGuide: { moment: 'plux', text: 'I can guide you on {goal}, but can’t plan it week by week yet.' },
-  sharpenGuide: { moment: 'plux', text: 'Pick a goal to plan week by week, or keep {goal} as guidance.' },
-  sharpenKeep: { moment: 'button', text: 'Keep this goal' },
   sharpenAsk: { moment: 'plux', text: '“Not sure” is a real answer. Which should your first plan lean on? Switch any time.' },
 
   /* a strength first, then its test-out (PRD v2 03c §3.1, LOOP-23, QOL-01) */

@@ -104,12 +104,6 @@ export function TrailCard({ id, w = 72, here, label = true, style, className }: 
   )
 }
 const initials = (t: string) => t.split(/[\s/-]+/).filter((x) => /^[A-Za-z0-9]/.test(x)).slice(0, 2).map((x) => x[0]!.toUpperCase()).join('') || '?'
-/** The card has its own drawn creature (not the plain initials tile). The live trail waits for every card on it to have
- *  one (lead, 6 Dec: the live trail drew topics as blank cards). */
-export const hasArt = (c: LiveCardData): boolean => {
-  const s = findSkill(c.id)
-  return !!s && !!cardOf(s).art
-}
 /** A card of the student's own (a topic from their plan or model): the same face, its name and proof word. Not always a journey skill, so it opens nothing. */
 export function LiveCard({ c, w = 72, here, label = true, style, className }: { c: LiveCardData; w?: number; here?: boolean; label?: boolean; style?: CSSProperties; className?: string }) {
   const skill: Skill = findSkill(c.id) ?? { id: c.id, t: c.t, art: 'bolt', weight: 'core', proof: FACE[c.state], ev: '', courses: [] }
