@@ -281,6 +281,20 @@ describe('notebook store, live writes', () => {
   })
 })
 
+describe('notebook store, Make me notes (live)', () => {
+  it('drafts by topic id and files each line under its topic name', async () => {
+    const draftOut = { status: 'proposed', missing_skill_ids: ['carbon_tax'], blocks: [{ kind: 'citation', author: 'verbatim', skill_id: 'cap_and_trade', source_id: 's1', content: { text: 'Permits are traded.', passage_id: 'p1', citation: 'HSX49 notes · p. 3' } }] }
+    const calls = backend([], () => json(draftOut))
+    await nb.hydrate()
+    const data = await import('./data')
+    data.setLiveBooks([{ id: 'HSX49', title: 'Envi. Economics', kind: 'course', code: 'HSX 49', order: ['Cap-and-trade permit markets', 'Carbon tax'], ids: ['cap_and_trade', 'carbon_tax'] }])
+    nb.makeNotes(data.BOOKS[0]!)
+    await vi.waitFor(() => expect(snapshot().draft).toBeTruthy())
+    expect(calls.find((c) => c.url.endsWith('/notebook/draft'))!.body).toEqual({ skill_ids: ['cap_and_trade', 'carbon_tax'] })
+    expect(snapshot().draft!.parts.map((p) => [p.skill, p.lines.map((l) => l.text)])).toEqual([['Cap-and-trade permit markets', ['Permits are traded.']]])
+  })
+})
+
 describe('notebook store, edit by asking (NB-05, NB-10)', () => {
   const AVL = { ...ROW, block_id: '4f2b8c1e-1d2a-4c3b-9e8f-0a1b2c3d4e5f', kind: 'text', author: 'verbatim', skill_id: 'AVL rotations', content: { kind: 'text', text: 'An AVL tree rebalances with rotations. Rotations are kind of tricky and there are four of them which is a lot to remember. Left-left needs a right rotation.', from: 'Board', home: 'ds' } }
   const live = (rows: any[]) => backend(rows, (body) => json({ ...AVL, ...body, version: 2 }))

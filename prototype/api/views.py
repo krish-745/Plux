@@ -326,6 +326,8 @@ def semester(w: World, sid: str) -> dict:
                 "type": course.course_type if course else kc.get("course_type"),
                 "slot": course.elective_slot if course else None,
                 "feeds": [topic_name(t) for t in list((course.teaches if course else {}).keys())[:6]],
+                # the same topics by id, in the same order: Make me notes drafts by id (notebook/draft)
+                "feed_ids": list((course.teaches if course else {}).keys())[:6],
                 "compulsory": c in plan.get("programme", {}).get("required", []),
             })
         sems.append({"semester": int(s), "courses": rows, "credits": sum(r["credits"] or 0 for r in rows),

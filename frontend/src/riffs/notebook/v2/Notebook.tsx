@@ -462,9 +462,11 @@ function Reader({ book, focus, onBack }: { book: Book; focus?: string; onBack: (
                 <input className="ui-input" value={find} onChange={(e) => setFind(e.target.value)} placeholder="Find" aria-label={`Find in ${book.title}`} />
               </label>
             )}
-            <button type="button" className="pill small ghosted nbr-ask" disabled={!!s.draft || noNotes} onClick={() => makeNotes(book)}>
-              <MascotIcon size={18} /> Make me notes
-            </button>
+            {!noNotes && (
+              <button type="button" className="pill small ghosted nbr-ask" disabled={!!s.draft} onClick={() => makeNotes(book)}>
+                <MascotIcon size={18} /> Make me notes
+              </button>
+            )}
           </div>
         </div>
       )}
@@ -483,9 +485,11 @@ function Reader({ book, focus, onBack }: { book: Book; focus?: string; onBack: (
             scene="tray"
             title={`Nothing in ${book.title} yet`}
             action={
-              <button type="button" className="pill small nbr-ask" disabled={!!s.draft || noNotes} onClick={() => makeNotes(book)}>
-                <MascotIcon size={18} /> Make me notes
-              </button>
+              noNotes ? undefined : (
+                <button type="button" className="pill small nbr-ask" disabled={!!s.draft} onClick={() => makeNotes(book)}>
+                  <MascotIcon size={18} /> Make me notes
+                </button>
+              )
             }
           >
             Save a line or a scene from the Board, a mistake from a check, or an answer from the dock. Each has a Save button where it shows up. Or type a line in the box below.
