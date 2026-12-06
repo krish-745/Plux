@@ -65,3 +65,16 @@ def test_a_students_own_windows_still_need_classes():
     out = C.allocate_sessions(week, [{"minutes": 60}] * 7, _blocks([10]),
                               [{"id": "mine", "kind": "free", "weekday": 2, "start_minute": 600, "end_minute": 700}])
     assert out["status"] == "classes_needed" and out["reasons"]["t0"]
+
+
+def test_now_and_free_windows_for_the_evening_strip():
+    from prototype.api.riff_pages import DEMO_EVENING, free_windows, now_minute
+
+    assert now_minute(3.0) == (DEMO_EVENING, "demo_evening")
+    assert now_minute(3.5) == (720, "clock")
+    slots = C.default_windows(5)  # 19:00-20:30 every day
+    on = "2026-10-21"
+    assert free_windows(slots, on, []) == [{"from": "19:00", "minutes": 90}]
+    # a 65-minute session from 19:00 leaves 25 minutes from 20:05; from now (19:40) nothing earlier counts
+    assert free_windows(slots, on, [(1140, 1205)], after=1180) == [{"from": "20:05", "minutes": 25}]
+    assert free_windows(slots, on, [(1140, 1230)]) == []
