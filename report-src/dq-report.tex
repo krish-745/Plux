@@ -1,0 +1,180 @@
+% Data quality report, v5: two-column, house style of main.tex. Content from the latest report (numbers in dq5-numbers.tex).
+% Build from report-src: tectonic --outdir build/dq5 dq5-2col.tex
+% Figures: dq5-figs/*.pdf from evals/dq/build_report_v5_figs.py (Allo, vector).
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[margin=17mm,top=19mm,bottom=19mm,columnsep=7mm,headsep=6mm]{geometry}
+\usepackage{plux-doc}
+\usepackage{booktabs}
+\usepackage{etoolbox}
+\plxdoc{Data quality report}
+\input{figs-dq-old}
+\input{dq5-numbers.tex}
+\newcommand{\HumanGated}{714}
+\definecolor{dqAcc}{HTML}{3A5F94}\definecolor{dqInk}{HTML}{1E1E1E}\definecolor{dqBlue}{HTML}{3A5F94}
+\definecolor{dqTint}{HTML}{F4F1EC}
+\setlength{\tabcolsep}{3pt}
+\newcommand{\takeaway}[1]{\par\smallskip\noindent{\color{dqAcc}\textbf{Takeaway.} #1}\par}
+\newcommand{\lead}[1]{\textbf{#1}}
+\newcommand{\dqfig}[2]{\includegraphics[width=#2]{dq5-figs/#1.pdf}}
+
+\begin{document}
+\twocolumn[{%
+{\raggedright{\LARGE\bfseries\color{dqInk} Data Quality Report}\par
+\vspace{3pt}{\large\color{dqBlue} How the accuracy and completeness of the data and knowledge base were checked\ifdefempty{\TeamCode}{}{\ \textperiodcentered\ Team \TeamCode}}\par
+\vspace{6pt}{\color{dqAcc}\rule{\textwidth}{0.8pt}}\par\vspace{6pt}
+\noindent\begin{minipage}[t]{0.485\textwidth}\raggedright \textbf{Abstract.}\enspace
+We checked the data behind the learning buddy: the course catalogue, the skill graph, the study notes, the question bank
+and the student profiles. We ran \NMetrics\ tests, and each one can fail. Of the \NQuestions\ answer keys, \KeysIndPct\,\% have an
+independent check, by code, a second solver or a person. People reviewed every sampled prerequisite link and skill tag.
+They also read \HumanReviewed\ questions that had no other check and found \WrongKeys\ wrong keys. A stratified human audit
+of skill items found 97.9\,\% correct. Results are grouped by the level of the data they check: courses, topics, skills, notes,
+questions and student profiles.\par\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}\fcolorbox{dqAcc!40}{dqTint}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+\textbf{\color{dqAcc}What this means for Plux}\par\vspace{2pt}
+\textbf{1.}\enspace Students can trust the answer keys. \KeysInd\ of \QAll\ keys (\KeysIndPct\,\%) have an independent check, and the \WrongKeys\ wrong ones found by a reviewer are fixed before they count.\par
+\textbf{2.}\enspace The prerequisite order is sound. People confirmed all \EdgeTot\ sampled links, so Plux can plan study order from the graph.\par
+\textbf{3.}\enspace Notes and tests are thinner in places. The Founder and Design graphs have almost no study notes, no course records learning objectives, and reworded-copy detection is weak. We state these gaps as they are.
+\end{minipage}}\end{minipage}}
+\vspace{8pt}
+\centering
+\resizebox{\textwidth}{!}{\dqChecks}
+\captionof{figure}{Most of the \NMetrics\ tests pass, and the weak spots are easy to see. Each bar is the share of items that passed, with the count beside it. The embedding-gate test, the \NMetrics th, is in Section~\ref{sec:dup}.}\label{fig:status}
+\vspace{4pt}}]
+
+\section{Scope and approach}
+The data has five parts: a course catalogue and skill graph for \NGraphs\ graphs, \NNotes\ study notes, a bank of \NQuestions\ practice questions, and \NProfiles\ synthetic student profiles. We asked two things of it. First, is it \emph{accurate}? Do the answer keys, prerequisite links and skill tags hold up when someone else checks them? Second, is it \emph{complete}? Does each programme and career goal have the notes, practice and edge cases a student needs?
+
+\lead{Method.} Where we sampled, a script drew the sample from a fixed seed. We give a Wilson 95\,\% interval for the link and tag samples. Where a model made the judgement, we say so.
+
+\lead{Standard.} We use the accuracy, completeness and consistency dimensions of ISO/IEC 25012. Figure~\ref{fig:status} gives every result with its count, grouped by level.
+
+\lead{How to read the results.} A bar is the share of items that passed. A short bar is not always a fault. Some checks, such as reworded-copy detection, are hard by design. We show them so that the weak spots are visible.
+
+\section{Volume and depth}
+We chose a small number of programmes and built each one all the way down. Each programme has three levels: courses (L1), topics (L2) and skills (L3). Both links are many-to-many. A topic can sit in more than one course, and a skill can sit under more than one topic. Across all graphs that is \NCourses\ courses, \NTopics\ topics and \NSkills\ skills. Notes teach the skills, and practice questions at several difficulty bands test them.
+
+\lead{Reading the figure.} Figure~\ref{fig:depth} sets the depth against the ranges in the brief, which the brief calls indicative. Our counts sit above the ranges at every level, because the data covers several programmes and not one.
+
+\lead{Reading the table.} Table~\ref{tab:volume} shows where the volume sits: CS and AI hold 10,020 of the \NQuestions\ questions, and the Founder graph has no study notes. For a student, this means a CS and AI learner meets far more practice than a Founder learner.
+
+\begin{figure*}[t]\centering
+\resizebox{0.9\textwidth}{!}{\dqStack}
+\caption{The data is built in three levels, and notes and questions teach and test the skills. The grey text under each level gives the brief's indicative range for comparison.}\label{fig:depth}
+\end{figure*}
+
+\begin{table}[t]\centering
+\caption{CS and AI hold most of the questions, and Founder has no notes. The common core graph serves every programme.}\label{tab:volume}
+\begin{tabular}{@{}l r r r r r@{}}
+\toprule
+Graph & L1 & L2 & L3 & Notes & Qs \\
+\midrule
+CS and AI & 318 & 502 & 1,820 & 2,069 & 10,020 \\
+Common core & 87 & 98 & 412 & 1,785 & 3,131 \\
+Mechanical & 47 & 270 & 1,019 & 2,706 & 1,477 \\
+Economics & 52 & 284 & 1,091 & 596 & 1,136 \\
+Design & 25 & 21 & 83 & 5 & 620 \\
+Founder & 37 & 19 & 72 & 0 & 542 \\
+Civil services & 26 & 41 & 80 & 37 & 221 \\
+\midrule
+\textbf{Total} & \textbf{\NCourses} & \textbf{\NTopics} & \textbf{\NSkills} & \textbf{\NNotes} & \textbf{\NQuestions} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\takeaway{The depth is real, but it is uneven: two graphs lean on practice questions alone.}
+
+\section{People in the loop}\label{sec:human}
+Code checks cover only part of the picture, so people review the data at several points. \lead{Gated items.} \HumanGated\ items had to pass a person before they went in: 494 question drafts, \EdgeTot\ prerequisite links and \TagTot\ skill tag sets. Of the 494 drafts, 406 were approved and 88 rejected. \lead{Review queue.} A separate queue holds 429 more items: 170 figures, 119 studio assets, 85 key clashes, 47 dated items and 8 key fixes. In all, 1,143 items were reviewed by people (Figure~\ref{fig:human}).
+
+\begin{figure}[t]\centering
+\dqfig{human}{\columnwidth}
+\caption{People reviewed 1,143 items, and what they confirmed was mostly right. Top: items reviewed. Bottom: share found correct. Brown is gated items, blue is the review queue.}\label{fig:human}
+\end{figure}
+
+\lead{How to read Figure~\ref{fig:human}.} The top half counts the items people reviewed. The bottom half shows how many of them were right. Both halves matter, because a large review means little if it never finds a fault.
+
+\lead{Answer keys.} A reviewer read \HumanReviewed\ questions that had no independent check. They confirmed \HumanChecked\ keys (\HumanPct\,\% of all questions) and found \WrongKeys\ wrong ones. For a student, each of those fixes is one fewer question marked wrongly.
+
+\lead{Skill items.} A stratified human audit of sampled course-skill and goal-skill pairs, weighted by stratum size, found 97.9\,\% correct (interval 93.2 to 99.4\,\%). Two raters agreed on 145 of 150 items (96.7\,\%).
+
+\lead{A limit.} Kappa is zero because the second rater marked every item correct, so it tells us nothing about agreement.
+
+\lead{Student voices.} The profiles come from people too. \Interviews\ student interviews in two rounds and a survey of \SurveyUsed\ consenting students (\SurveyGot\ responses, \SurveyOut\ excluded for lack of consent, counts below 5 suppressed) shaped the personas, survey groups and edge cases.
+\takeaway{People confirmed almost every key and link they saw, and they caught \WrongKeys\ wrong keys that code had missed.}
+
+\section{Checks by level}
+Every layer of the data can be wrong in its own way, so we check each layer on its own terms, from the top down. A missing course note is a completeness problem. A wrong prerequisite link is an accuracy problem. A wrong answer key is both, and it costs trust. The text below says how each level is checked and what it tells us. The counts are in Figure~\ref{fig:status}.
+
+\lead{What a check means for a student.} If a link fails, the plan may teach topics in the wrong order. If a note is missing, the buddy has less to teach from. If a key fails, a correct answer may be marked wrong.
+
+\subsection{Courses and topics (L1, L2)}
+We check the core course lists of the four programmes, \CoreN\ course slots in all, for the fields a study plan reads: credits, a topic tree, study notes and learning objectives. Every slot records its credits. The topic tree is recorded for \CoreTopicPct\,\% of slots, and study notes exist for \CoreNotes\ of \CoreAll\ core courses. No slot records learning objectives yet.
+\takeaway{Credits and topics are in place, but learning objectives are missing everywhere.}
+
+\subsection{Skills (L3)}
+Skills carry the prerequisite links that decide the order of study. We drew 50 random direct links for each programme and judged whether the target skill is needed to learn the source. \EdgeOk\ of \EdgeTot\ were sensible (interval \EdgeLo\ to \EdgeHi\,\%). We also checked \TagTot\ past-paper and derived questions for whether their skill tags fit. \TagOk\ were right (interval \TagLo\ to \TagHi\,\%), a small sample that we treat as a spot check. A model made the first pass on both samples, and two reviewers then checked every item independently and agreed. The stratified audit in Section~\ref{sec:human} found 97.9\,\% correct.
+
+A query for a skill in plain words returns the right skill in the top five \SkillRFive\,\% of the time, against \BaseSkillRFive\,\% for word matching alone. On 42 queries that gap is too small to call (Figure~\ref{fig:dumb}).
+\takeaway{Prerequisite links and tags hold up, and skill search works about as well with words as with embeddings.}
+
+\subsection{Notes and sources}\label{sec:notes}
+Each note records the page it came from. Of the \CitedChecked\ notes whose source document has a known page count, \CitedOk\ cite a page inside that range. On \OcrPages\ gold pages of scanned notes, mean word-level F1 is \OcrFscore. The right note is in the top five search results \NoteRFive\,\% of the time, against \BaseNoteRFive\,\% for word matching alone. 
+
+\lead{A limit.} A model drafted part of these gold sets, and one question moves a search score by 2.4 points, so the retrieval figures are estimates.
+
+\lead{How to read Figure~\ref{fig:dumb}.} Each row compares two search methods on the same items. The filled dot is embedding search and the open dot is word matching. Embedding search is better where the dot sits further right, which holds for skills and notes. Reworded copies are the one row where word matching wins.
+
+\begin{figure}[t]\centering
+\resizebox{\columnwidth}{!}{\dqDumbbell}
+\caption{Embedding search finds skills and notes better than word matching, and catches fewer reworded copies. Same test items for both methods.}\label{fig:dumb}
+\end{figure}
+\takeaway{Notes cite real pages almost always, and embedding search finds the right note far more often than word matching.}
+
+\subsection{Questions}\label{sec:dup}
+Two independent solvers, working blind, agree with the stored key on \GThreePass\ of \GThreeTot\ items (\GThreePct\,\%). For generated items the key is recomputed by code, and \KeysRecorded\ code receipts show \KeysMismatch\ mismatches. Of \PyqKeysTot\ objective past-paper questions, \PyqKeysOk\ have a verified key. A reviewer then read the questions that had no independent check, and in total \KeysInd\ of \QAll\ keys (\KeysIndPct\,\%) have one, by code, a second solver or a person. The reviewer also found \WrongKeys\ wrong keys, which we do not count until they are corrected.
+
+\lead{Duplicates.} Questions are also checked against each other. \ExactItems\ of \QAll\ prompts, in \ExactGroups\ groups, have an exact duplicate. A student could meet the same question twice.
+
+\lead{Reworded copies.} We planted 10 reworded copies of real questions to test the check. The embedding-based gate catches 1 of the 10, because rewordings sit close to many different questions in embedding space.
+
+\lead{Word-level match.} It catches \WlCaught\ of 10, but it also flags \WlFlag\ of \WlPairs\ same-unit pairs, many of them sub-parts that share one stem. We use it as a review queue, and since its threshold was chosen on these ten items, the result is an estimate.
+
+\lead{Hints and answers.} \HintOk\ questions carry a hint and \AnsOk\ carry a stored answer. Across the seven career goals, \UnitsOk\ of \UnitsTot\ units have at least three machine-checked practice items.
+\takeaway{Answer keys are well covered, and catching reworded copies is the weak spot.}
+
+\subsection{Student profiles}
+The data holds \NProfiles\ synthetic student profiles across \NBranches\ branches and years one to five (Figure~\ref{fig:waffle}). They include the four student types in the brief's appendix: a non-CS student switching to software (\AppSwitch\ profiles), higher studies and research (\AppResearch), civil services (\AppCivil) and a startup (\AppStartup), counted among the \ProfBase\ profiles the coverage check runs on.
+
+\begin{figure}[t]\centering
+\dqfig{waffle}{\columnwidth}
+\caption{Each square is one student profile: \ProfBase\ are in the coverage check and \ProfAdded\ are variants of them.}\label{fig:waffle}
+\end{figure}
+
+\lead{Hidden truth.} Grades, CGPA and claims are generated from a hidden mastery truth, with CGPA as the credit-weighted mean of the grades shown, so the correct answer for every profile is known. Every fact carries a source, a strength and a date.
+
+\lead{What accuracy means here.} The profiles are synthetic and no real student record is stored, so accuracy means internal consistency. A separate check recomputes semester and cumulative averages and academic standing from the course rows with its own code, and it passes on all 31 transcript profiles.
+
+\lead{Consistency.} A check over all \NProfiles\ profiles finds \ProfErrors\ errors: ids are unique, every CGPA equals the credit-weighted mean of its grades, and every course code exists in the catalogue. A held-out set of 30 profiles, built from a second seed, is kept apart and never used for tuning.
+
+\lead{Coverage list.} Coverage is measured against a list of \NCovered\ requirements plus \NElsewhere\ more. The list is drawn from the brief's appendix, our eight personas, the survey groups, every career goal at beginner, intermediate and strong level, and the named edge cases: backlogs, changing goals, interest against evidence, and students near an eligibility cut-off.
+
+\lead{How a requirement passes.} Each requirement is a selector over the profile files. It counts as covered when at least one profile matches, and fails when none does. A receipt lists the matching profile identifiers and a hash of every file, so a reviewer can rerun the check. The two remaining requirements are covered outside the profile files.
+
+\lead{Depth of coverage.} Of the \Req\ requirements that profiles cover, \Two\ are matched by two or more profiles, and the rest are single-profile cases such as the eight personas. The other \ProfAdded\ profiles are variants derived from the checked ones.
+
+\lead{Edge-case tags.} Rule-derived tags over all \NProfiles\ profiles count \GoalChgAll\ with a goal change (\GoalChgBase\ in the checked set), \BacklogAll\ with a backlog (\BacklogBase) and \NearCutAll\ near an eligibility cut-off (\NearCutBase).
+\takeaway{Profiles are consistent and cover every named requirement, but only \Two\ of \Req\ requirements are tested by more than one profile.}
+
+\section{Gaps and limits}
+We list what the checks do not show, so the results are not read as more than they are.
+
+\lead{Missing material.} No course records learning objectives, so a plan cannot yet say what a student should be able to do after a course. The Founder graph has no study notes and the Design graph has five. Students on those paths learn from practice questions alone.
+
+\lead{Weak detection.} The embedding gate catches 1 of 10 reworded copies, and the word-level match catches \WlCaught\ of 10 with many false flags. A student may still meet a question that is a rewording of another. We read the flagged pairs by hand.
+
+\lead{Small samples.} The skill-tag sample has only \TagTot\ items, so its interval runs from \TagLo\ to \TagHi\,\%. The search tests use 42 queries, and one query moves a score by 2.4 points. We treat these figures as estimates.
+
+\lead{Model help.} A model drafted part of the gold sets and made the first pass on the link and tag samples. People then checked every sampled item. The two raters agreed, but the kappa figure says nothing here.
+
+\lead{Synthetic students.} Accuracy for profiles means internal consistency, because no real student record is stored. Only \Two\ of \Req\ requirements are matched by more than one profile.
+
+\lead{What this means for Plux.} Plux can plan study order from the graph. It says where notes are thin.\end{document}
