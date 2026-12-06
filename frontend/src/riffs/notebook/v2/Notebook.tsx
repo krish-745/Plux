@@ -60,7 +60,7 @@ import { BOOKS, booksLive, INCOMING, KIND_WORD, PAPER, PROPOSALS, afterText, blo
 import { nextStep } from './mastery'
 import {
   accept, acceptNotes, allBooks, bookById, bringBack, byNewest, canEdit, canRemove, capture, decline, declineNotes,
-  discardUnsent, dueIn, editBlock, filed, flushUnsent, hydrate, makeMix, makeNotes, newIn, noClassNotes, ready,
+  discardUnsent, dueIn, editBlock, filed, flushUnsent, hydrate, canMakeNotes, checkNotes, makeMix, makeNotes, newIn, noClassNotes, ready,
   receive, receiveTurn, removeBlock, reset, restore, revert, search, seen, setOpenBook, shelfBooks, useNb, where,
   type NbState,
 } from './store'
@@ -128,6 +128,8 @@ function Page() {
   const s = useNb()
   const locked = useNotebookLocked()
   useEffect(() => void hydrate(), [])
+  /* once the shelf is live, ask which books have class notes, so Make me notes shows only where it can draft */
+  useEffect(() => void (s.status === 'live' && checkNotes()), [s.status])
   useEffect(() => watchDock(), [])
   const [open, setOpen] = useState<Open | null>(null)
   const [lit, setLit] = useState<string | null>(null)
@@ -429,7 +431,9 @@ function Reader({ book, focus, onBack }: { book: Book; focus?: string; onBack: (
   useEffect(() => () => seen(book), [book])
   /* a dock request edits the notebook that is open, and no other */
   useEffect(() => (setOpenBook(book.id), () => setOpenBook(null)), [book.id])
-  const noNotes = noClassNotes(s, book)
+  const noNotes = noClassNotes(s, book) && s.draft?.book !== book.id
+  /* Make me notes shows only where the load-time check found class notes (a draft for this book keeps it) */
+  const canDraft = canMakeNotes(s, book) || s.draft?.book === book.id
   const removedHere = blocksIn(book, s.removed, allBooks(s))
   const rewrite = PROPOSALS.find((p) => p.kind === 'rewrite' && s.props[p.id] === 'open' && f.sections.some((x) => x.blocks.some((b) => b.id === p.target)))
   const waitsUnder = rewrite ? s.blocks.find((b) => b.id === rewrite.target)?.skill : null
@@ -462,7 +466,7 @@ function Reader({ book, focus, onBack }: { book: Book; focus?: string; onBack: (
                 <input className="ui-input" value={find} onChange={(e) => setFind(e.target.value)} placeholder="Find" aria-label={`Find in ${book.title}`} />
               </label>
             )}
-            {!noNotes && (
+            {canDraft && (
               <button type="button" className="pill small ghosted nbr-ask" disabled={!!s.draft} onClick={() => makeNotes(book)}>
                 <MascotIcon size={18} /> Make me notes
               </button>
@@ -485,7 +489,7 @@ function Reader({ book, focus, onBack }: { book: Book; focus?: string; onBack: (
             scene="tray"
             title={`Nothing in ${book.title} yet`}
             action={
-              noNotes ? undefined : (
+              !canDraft ? undefined : (
                 <button type="button" className="pill small nbr-ask" disabled={!!s.draft} onClick={() => makeNotes(book)}>
                   <MascotIcon size={18} /> Make me notes
                 </button>
