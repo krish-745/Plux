@@ -31,9 +31,21 @@ it('Goals show the live goals, and the sample ones when the planner did not answ
   plan.live = { ...base, goals: { live: true, goals: [{ id: 'ds', name: 'Data scientist', lead: true, own: true, ready: 40, proven: 2, of: 5, mapped: true, plan_mode: 'x' }] } } as never
   render(<Sheets />)
   expect(await screen.findAllByText('Data scientist')).not.toHaveLength(0)
-  expect(screen.getByText('2/5 proven')).toBeTruthy()
+  expect(screen.getByText('2/5 skills proven')).toBeTruthy()
   await rAct(async () => { plan.live = null })
   expect(screen.queryByText('Data scientist')).toBeNull()
+})
+
+it('A founder goal planned outside the courses shows its count once outside skills are in of, and the break-out when sent', async () => {
+  plan.sheet = { k: 'goals' }
+  plan.live = { ...base, goals: { live: true, goals: [
+    { id: 'f', name: 'Product or founder', lead: true, own: true, ready: 3, proven: 2, of: 67, mapped: true, plan_mode: 'outside', outside_proven: 2, outside_of: 54 },
+    { id: 'c', name: 'Civil services', lead: false, own: false, ready: 0, proven: 0, of: 0, mapped: true, plan_mode: 'outside' },
+  ] } } as never
+  render(<Sheets />)
+  expect(await screen.findByText('2/67 skills proven')).toBeTruthy()
+  expect(screen.getByText('54 of these sit outside your courses, 2 proven.')).toBeTruthy()
+  expect(screen.getByText(/Planned as outside steps/)).toBeTruthy()
 })
 
 it('Exams list the calendar’s dates when live, and say so when there are none', async () => {

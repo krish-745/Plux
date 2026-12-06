@@ -9,7 +9,9 @@ export type RawDay = { on: string; d: string; date: string; label: { word: strin
 export type RawPlanDays = { version?: number; today?: string; budget_minutes?: number; minutes?: number; exam_week?: boolean; schedule_status?: string; days?: RawDay[]; unscheduled?: { topic: string; name: string }[] }
 export type RawTerm = { n: string; term: number; state: 'done' | 'now' | 'ahead'; spi: number | null; credits: number; courses: { code: string; t: string; kind: 'Compulsory' | 'Elective' | 'Slot' }[] }
 export type RawDegree = { cpi?: number | null; target?: { cpi: number | null; cpi_source?: string | null; credits?: number }; credits_done?: number; credits_planned_ahead?: number; current_semester?: number; terms?: RawTerm[] }
-export type RawGoal = { id: string; name: string; lead: boolean; own: boolean; ready: number; proven: number; of: number; mapped: boolean; plan_mode: string }
+/** One goal from GET /goals/overview. `proven`/`of` count skills and already include the ones outside the student's
+ *  courses, which `outside_proven`/`outside_of` break out (optional: older servers don't send them). */
+export type RawGoal = { id: string; name: string; lead: boolean; own: boolean; ready: number; proven: number; of: number; mapped: boolean; plan_mode: string; outside_proven?: number; outside_of?: number }
 export type RawGoals = { goal_id?: string; goals?: RawGoal[] }
 export type RawLogEntry = {
   version: number; day?: number | null; who?: string; origin?: string; kind?: string; what?: string; why?: string; effects?: string[]
