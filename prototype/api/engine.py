@@ -12,6 +12,7 @@ in explain.py, through the LiteLLM wrapper.
 from __future__ import annotations
 
 import json
+import logging
 import os
 import random
 import re
@@ -41,6 +42,7 @@ from prototype.api.config import get_p1_settings
 BELIEF_VARIANT = "V7_floor_decay"  # the variant tech-2's full runs use
 PROOF_TRUST = {"machine-checked", "person-checked", "calibrated"}
 DEMO = ("S028", "S026", "S013")  # software engineer, AI engineer, designer (no topic map)
+log = logging.getLogger(__name__)
 MIN_WEEKLY_HOURS, MAX_WEEKLY_HOURS = 1, 40
 
 
@@ -344,6 +346,26 @@ class World:
             raise RuntimeError(f"completed courses did not map to the graph for {lost[:5]}...: build "
                                "experiments/prototype_1_3/data/real/course_alias.json (python -m "
                                "experiments.prototype_1_3.course_alias) and rebuild the image")
+        self.extra_unplanned = []
+        self._extra_ids = set()
+        try:
+            # a narrowed seed (P1_STUDENTS) stays narrowed: the extras join only the full seed
+            extra_profiles = [] if s.students else json.loads(s.extra_profiles.read_text(encoding="utf-8"))
+        except FileNotFoundError:
+            log.info("Extra profiles file missing: %s", s.extra_profiles)
+            extra_profiles = []
+        yaml_ids = set(R.student_ids(root))
+        for raw in extra_profiles:
+            sid = raw["id"]
+            if sid in yaml_ids or sid in self.raw:
+                continue
+            self.raw[sid] = raw
+            self.profiles[sid] = R.profile_dict(raw, self.kg, self.c2l)
+            self._extra_ids.add(sid)
+            if raw["semester"] > 1 and raw["courses_completed"] and not self.profiles[sid]["completed_courses"]:
+                self.extra_unplanned.append(sid)
+                log.warning("Extra profile %s has no mapped completed courses", sid)
+        self.seed_ids = sorted(self.raw, key=lambda x: (DEMO.index(x) if x in DEMO else len(DEMO), x))
         self._event_id = 0
         self.resetting = False
         if not self._has_students():
@@ -458,7 +480,18 @@ class World:
             self.store.seed_academic_record(sid, transcript_entries(
                 self.profiles[sid]["completed_courses"], self.raw[sid]["courses_completed"], aliases
             ))
-            self.buddy.initial_plan(sid)
+            try:
+                result = self.buddy.initial_plan(sid)
+                if sid in self._extra_ids and "error" in result:
+                    if sid not in self.extra_unplanned:
+                        self.extra_unplanned.append(sid)
+                    log.warning("Extra profile %s did not plan: %s", sid, result["error"])
+            except Exception:
+                if sid not in self._extra_ids:
+                    raise
+                if sid not in self.extra_unplanned:
+                    self.extra_unplanned.append(sid)
+                log.exception("Extra profile %s did not plan", sid)
 
     def clock(self, sid: str) -> float:
         with db.cursor() as cur:
