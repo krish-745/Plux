@@ -12,7 +12,8 @@ import { useEffect, useRef, useState } from 'react'
 import { ApiError } from '@/api/client'
 import { deskError, fetchLoopDesk, loopAnswer, loopFinish, loopHint, loopNext, rightIndex, type LoopAsk, type LoopDesk, type LoopGiven, type LoopResult } from './arenaApi'
 
-export type LoopLog = { ok: boolean; hints: number; shown: boolean; topic: string; mode: string }
+/** One answered question. `question` and `answer` let the end page say which question it was (6 Dec, demo). */
+export type LoopLog = { ok: boolean; hints: number; shown: boolean; topic: string; mode: string; question?: string; answer?: string | null }
 
 /** Seconds on the question itself: the tab being hidden or the window away from it does not count. */
 export function useActiveSeconds(resetKey: unknown) {
@@ -130,6 +131,11 @@ export function useLoopDesk(room: string, desk: LoopDesk) {
   }
   const type = (s: string) => { if (!res && !busy) setGiven(s) }
 
+  /** The right answer in words: the option's own text for a pick-one question, else what the server said. */
+  const said = (r: LoopResult) => {
+    const i = fmt === 'mcq' ? rightIndex(r.answer, options) : -1
+    return i >= 0 ? options[i]! : r.answer ?? null
+  }
   async function check() {
     const attempt = q?.attempt_id
     if (!attempt || busy || !canCheck) return
@@ -142,7 +148,7 @@ export function useLoopDesk(room: string, desk: LoopDesk) {
         if (typeof given === 'number') setTried((t) => [...t, given])
       } else {
         setRes(r)
-        setLog((l) => [...l, { ok: r.correct === true && !retried, hints: rung, shown: false, topic: r.topic, mode: r.mode }])
+        setLog((l) => [...l, { ok: r.correct === true && !retried, hints: rung, shown: false, topic: r.topic, mode: r.mode, question: q?.question?.text, answer: said(r) }])
         setAttempts((a) => [...a, attempt])
       }
       setGiven(null)
@@ -161,7 +167,7 @@ export function useLoopDesk(room: string, desk: LoopDesk) {
       const r = await loopAnswer(attempt, null, seconds(), true)
       setRes(r)
       setRung(3)
-      setLog((l) => [...l, { ok: false, hints: rung, shown: true, topic: r.topic, mode: r.mode }])
+      setLog((l) => [...l, { ok: false, hints: rung, shown: true, topic: r.topic, mode: r.mode, question: q?.question?.text, answer: said(r) }])
       setAttempts((a) => [...a, attempt])
     } catch (e) {
       setErr(deskError(e, 'shown'))
