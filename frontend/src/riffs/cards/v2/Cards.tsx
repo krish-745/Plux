@@ -11,7 +11,7 @@ import Sky from '@/base/Sky'
 import { Pack, PackLayers, PROOFS, PROOF_WORD, SkillCard, TaskCard, skill, type Proof, type Task, type Tier } from '@/base/cards'
 import { get, liveOr, sid, strictLive } from '@/api/client'
 import LoadError from '@/api/LoadError'
-import { GROUP_WORD, leadCard, setCards, type OwnCard, type RawModelTopic, type RawPack, type SetGroup } from './live'
+import { GROUP_WORD, leadCard, setCards, stateWord, type OwnCard, type RawModelTopic, type RawPack, type SetGroup } from './live'
 import '@/base/base.css'
 import '@/base/ui.css'
 import '@/base/look-ascii.css'
@@ -54,7 +54,7 @@ function LiveCards() {
   const cards = data?.cards ?? []
   const hero = cards.find((c) => c.id === pick) ?? (leadCard(cards) as SetGroup | undefined)
   const loose = data?.loose ?? []
-  const row = cards.filter((c) => c.group !== 'other').slice(0, 6)
+  const row = cards.filter((c) => c.group !== 'other').slice(0, 7)
   const proven = cards.filter((c) => c.proof === 'proven' || c.proof === 'advanced').length
   const groups = (['goal', 'outside', 'other'] as const).map((g) => ({ g, list: cards.filter((c) => c.group === g) })).filter((x) => x.list.length)
   return (
@@ -70,12 +70,12 @@ function LiveCards() {
             </> : <p className="c2-cap">No cards yet. They come with your first plan.</p>}
           </div>
           <div>
-            <h2>Your skill cards <span>{proven} of {cards.length} proven</span></h2>
+            <h2>Your skill cards <span>{proven} of {cards.length} proven{row.length < cards.length ? ` · ${row.length} for your goal here, every card below` : ''}</span></h2>
             {row.length > 0 && <div className="c2-row">
-              {row.map((c) => (
-                <button key={c.id} type="button" className="c2-pick" aria-pressed={hero?.id === c.id} onClick={() => setPick(c.id)}>
+              {row.map((c, i) => (
+                <button key={`${c.id}-${i}`} type="button" className="c2-pick" aria-pressed={hero?.id === c.id} onClick={() => setPick(c.id)}>
                   <SkillCard c={c.card} proof={c.proof} size="deck" w={104} still={hero?.id !== c.id} detail={c.detail} />
-                  <span>{PROOF_WORD[c.proof]}</span>
+                  <span>{stateWord(c, PROOF_WORD[c.proof])}</span>
                 </button>
               ))}
             </div>}
@@ -87,10 +87,10 @@ function LiveCards() {
           <section key={g} className="c2-sec">
             <h2>{GROUP_WORD[g]} <span>{list.length} {list.length === 1 ? 'card' : 'cards'}</span></h2>
             <div className="c2-deck">
-              {list.map((c) => (
-                <div key={c.id} className="c2-own">
+              {list.map((c, i) => (
+                <div key={`${c.id}-${i}`} className="c2-own">
                   <SkillCard c={c.card} proof={c.proof} size="deck" w={200} still detail={c.detail} />
-                  <span><b>{c.topics.length === 1 && c.topics[0]!.t !== c.t ? c.topics[0]!.t : c.t}</b>{PROOF_WORD[c.proof]}{c.topics.length > 1 ? ` · ${c.topics.length} topics` : ''}{g === 'outside' ? ' · outside your courses' : ''}</span>
+                  <span><b>{c.topics.length === 1 && c.topics[0]!.t !== c.t ? c.topics[0]!.t : c.t}</b>{stateWord(c, PROOF_WORD[c.proof])}{c.topics.length > 1 ? ` · ${c.topics.length} topics` : ''}{g === 'outside' ? ' · outside your courses' : ''}</span>
                 </div>
               ))}
             </div>
@@ -99,10 +99,15 @@ function LiveCards() {
 
         {loose.length > 0 && (
           <section className="c2-sec">
-            <h2>{cards.length ? 'Not on a card yet' : 'Your topics'} <span>{loose.length} {loose.length === 1 ? 'topic' : 'topics'} from your plan that no skill card covers yet. Each still counts toward your plan.</span></h2>
-            <ul className="c2-loose">
-              {loose.map((c) => <li key={c.id}><b>{c.t}</b><span>{PROOF_WORD[c.proof]}{c.group === 'goal' ? ' · for your goal' : ''}</span></li>)}
-            </ul>
+            <h2>{cards.length ? 'Not on a card yet' : 'Your topics'} <span>{loose.length} {loose.length === 1 ? 'topic' : 'topics'} from your courses that no skill card covers yet, as class cards. Each still counts toward your plan.</span></h2>
+            <div className="c2-deck c2-tasks">
+              {loose.map((c, i) => (
+                <div key={`${c.id}-${i}`} className="c2-own">
+                  <TaskCard t={{ kind: 'recap', title: c.t }} size="deck" w={160} still />
+                  <span>{stateWord(c, PROOF_WORD[c.proof])}{c.group === 'goal' ? ' · for your goal' : ''}</span>
+                </div>
+              ))}
+            </div>
           </section>
         )}
 

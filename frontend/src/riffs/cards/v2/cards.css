@@ -24,3 +24,4 @@
 .c2-loose { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px 28px; margin: 0; padding: 0; list-style: none; }
 .c2-loose li { display: grid; gap: 2px; font-size: 13px; line-height: 1.35; color: var(--faint); }
 .c2-loose b { font-weight: 560; color: var(--soft); text-wrap: pretty; }
+.c2-deck.c2-tasks { grid-template-columns: repeat(6, 160px); gap: 32px 40px; }
