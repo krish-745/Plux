@@ -212,7 +212,7 @@ def testout_apply(draft_id: str) -> dict:
         raise HTTPException(409, "only a walk-through student's replay goes on a record; a new student's goes at finish")
     ts = _testout(facts)
     asked = ts.get("asked") or []
-    if not ts.get("done") or not asked:
+    if not asked or not (ts.get("done") or len(asked) >= TESTOUT_N):  # the page stops after the last answer
         raise HTTPException(409, "finish the test-out first")
     w = world()
     if sid not in set(w.student_ids):

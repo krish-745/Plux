@@ -1,6 +1,7 @@
 // The onboarding replay with its live "Prove it", in a real browser, for each walk-through student.
 // It replays the student's answers, answers the three test-out questions from docs/demo/prove-it-answers.md
-// (pressing the option's letter), and checks the replay lands on that student's Today.
+// (pressing the option's letter), checks Plux says the result is on the student's record, and that the replay
+// lands on that student's Today. It changes the students' records (once per course): reset afterwards.
 // Usage: node scripts/demo/onboarding_prove.mjs <web base> <out dir> [N01 C011 S037]
 // Needs @playwright/test from frontend/node_modules and Chrome.
 import { createRequire } from 'node:module'
@@ -48,12 +49,13 @@ for (const sid of sids) {
   await p.screenshot({ path: `${out}/${sid}-proven.png` })
   const said = (await p.evaluate(() => document.body.innerText)).replace(/\s+/g, ' ')
   const proven = /proven/i.test(said)
+  const onRecord = /on your record now/i.test(said)
   await p.waitForURL(/\/riffs\/today\//, { timeout: 120000 }).catch(() => {})
   await p.waitForTimeout(5000)
   await p.screenshot({ path: `${out}/${sid}-today.png` })
-  const ok = proven && p.url().includes(`/riffs/today/`) && !errs.length
+  const ok = proven && onRecord && p.url().includes(`/riffs/today/`) && !errs.length
   if (!ok) failed++
-  console.log(JSON.stringify({ sid, picks: seen.join(''), proven, landed: p.url().replace(base, ''), errors: errs }))
+  console.log(JSON.stringify({ sid, picks: seen.join(''), proven, onRecord, landed: p.url().replace(base, ''), errors: errs }))
   await p.context().close()
 }
 await b.close()
