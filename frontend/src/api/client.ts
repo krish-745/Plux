@@ -3,7 +3,8 @@
  * Same origin: next.config.ts rewrites /api/* to the backend (FUNDA_API, default 127.0.0.1:8000). No outside calls.
  */
 
-/** Seeded dev student (matches /api/admin/students default). 'demo' is not a student and 404s. */
+/** Seeded dev student (matches /api/admin/students default), for the dev and admin tools. 'demo' is not a student and
+ *  404s. Nobody lands on it from /: with no chosen student, / opens onboarding (app/page.tsx). */
 export const DEFAULT_SID = 'S028'
 
 /** The student id: ?sid=… in the URL, else the last one used, else the dev default. GAP: no real sign-in yet. */
