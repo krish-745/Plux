@@ -129,3 +129,8 @@
 .pl-proof.proven { color: var(--c-pis); }
 .pl-proof.review_due { color: var(--brand-amber); }
 .pl-proof.practising { color: var(--text); }
+/* strict live: the wait before the student's plan arrives (never the sample) */
+.pl-wait { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 60vh; font-size: var(--t-small); color: var(--faint); }
+.pl-wait-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--brand-amber); animation: pl-wait 1.2s var(--m-out) infinite alternate; }
+@keyframes pl-wait { from { opacity: 0.25; scale: 0.8; } to { opacity: 1; scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .pl-wait-dot { animation: none; } }

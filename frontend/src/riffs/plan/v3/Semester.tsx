@@ -60,7 +60,9 @@ const fmtDate = (iso: string) => dayOf(iso).toLocaleDateString('en-GB', { day: '
 /** a topic's short name for a chip: no brackets, nothing after a colon or the first comma */
 export const shortTopic = (n: string) => n.replace(/\s*\([^)]*\)/g, '').split(/[:;]|,\s/)[0]!.trim() || n
 /** how many topic chips a course row shows; the rest go under "+N more" */
-const CHIPS = 4
+const CHIPS = 3
+/** the "+N more" chip's width, as a share of a topic chip's */
+const MORE_W = 0.5
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 function LiveSemester() {
   const lv = plan.live!
@@ -74,8 +76,7 @@ function LiveSemester() {
   const weeks = tl?.weeks ?? SEM.weeks
   const wAt = (w: number) => Math.max(0, Math.min(1, (w - 1) / weeks))
   const wPos = (w: number) => `${wAt(w) * 100}%`
-  const teach = tl?.spans?.find((x) => x.kind === 'teaching')
-  const t0 = 1, t1 = teach?.end_week ?? weeks
+  const t0 = 1
   /* months on the ruler: the first of each month inside the term, placed by its week */
   const start = tl?.term_start ? dayOf(tl.term_start) : null
   const months: [string, number][] = []
@@ -113,7 +114,8 @@ function LiveSemester() {
             .sort((a, b) => b.w - a.w || a.k - b.k).slice(0, CHIPS).map((x) => x.k))
           const shown = feeds.filter((_, k) => pick.has(k))
           const more = feeds.length - shown.length
-          const span = (t1 - t0 + 1) / Math.max(1, shown.length + (more ? 1 : 0))
+          /* chips share the whole term lane (the bar runs past the teaching weeks), so three of them read about 22 characters a line */
+          const span = weeks / Math.max(1, shown.length + (more ? MORE_W : 0))
           const tint = ['var(--c-pis)', 'var(--c-lav)', 'var(--c-blue)', 'var(--brand-amber)'][ci % 4]
           return (
             <div key={c.code} className="ps-grid ps-row" style={{ '--pl-tint': tint } as CSSProperties} onClick={() => act.open({ k: 'course', code: c.code })}>
@@ -122,7 +124,7 @@ function LiveSemester() {
                 {fan.length > 0 && <span className="ps-fan" aria-hidden="true">{fan.slice(0, 3).map((id) => <Creature key={id} skill={id} s={34} />)}{fan.length > 3 && <em>+{fan.length - 3}</em>}</span>}
                 <span className="ps-sub">{feeds.length ? <Tally n={proven} of={Math.min(feeds.length, 8)}>{proven} of {feeds.length} proven</Tally> : 'No syllabus yet'}</span>
               </button>
-              <div className="ps-lane"><div className="ps-bar">
+              <div className="ps-lane"><div className="ps-bar live">
                 {feeds.length ? <>{shown.map((f, k) => {
                   const a = t0 + k * span
                   const state: ProofState = f.t?.state ?? 'not_started'
@@ -136,10 +138,11 @@ function LiveSemester() {
                 })}
                 {more > 0 && (() => {
                   const a = t0 + shown.length * span
+                  const w = span * MORE_W
                   return (
                     <button type="button" className="ps-seg ps-more" data-p="not_started" onClick={(e) => { e.stopPropagation(); act.open({ k: 'course', code: c.code }) }}
-                      style={{ left: wPos(a), width: `calc(${(wAt(a + span) - wAt(a)) * 100}% - 4px)`, '--ps-a': wAt(a) } as CSSProperties}>
-                      <span className="ps-seg-t"><b>+{more} more</b><span>{more === 1 ? 'topic' : 'topics'} in this course</span></span>
+                      style={{ left: wPos(a), width: `calc(${(wAt(a + w) - wAt(a)) * 100}% - 4px)`, '--ps-a': wAt(a) } as CSSProperties}>
+                      <span className="ps-seg-t"><b>+{more}</b><span>more</span></span>
                     </button>
                   )
                 })()}</> : <span className="ps-none">Its topics can’t be placed until the syllabus is loaded.</span>}

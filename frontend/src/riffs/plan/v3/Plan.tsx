@@ -69,6 +69,7 @@ import { loadPlan } from './api'
 import { live } from '@/base/placeKeep'
 import OfflineNotice from '@/api/OfflineNotice'
 import LoadError from '@/api/LoadError'
+import { strictLive } from '@/api/client'
 
 /** the rail's row pitch: one distance per row */
 const ROW = 58
@@ -222,10 +223,17 @@ function Page() {
   )
 }
 
+/** A live build never draws the sample while the student's plan loads: a quiet wait; a failed load gets <LoadError>'s retry. */
+function PlanWait() {
+  return <div className="pl-wait" role="status" aria-live="polite"><span className="pl-wait-dot" aria-hidden="true" />Loading your plan</div>
+}
+
 export default function Plan() {
   useTrack(plan, mvpDials)
   const url = useUrl()
   const first = useRef(true)
+  /* the distance a deep link asked for (?d=semester); Semester joins the trail only once the live term has loaded */
+  const want = useRef<Dist | null>(url.d)
   if (first.current) {
     first.current = false
     if (url.sc) act.scenario(url.sc)
@@ -236,7 +244,12 @@ export default function Plan() {
   useEffect(() => {
     let alive = true
     /* strict live mode: loadPlan rejects (api/client.ts), and <LoadError> below speaks for it */
-    void loadPlan().then((live) => { if (alive) applyLive(live) }).catch(() => {})
+    void loadPlan().then((live) => {
+      if (!alive) return
+      applyLive(live)
+      if (want.current && dists().some((d) => d.id === want.current)) plan.dist = want.current
+      want.current = null
+    }).catch(() => {})
     return () => { alive = false }
   }, [tries])
   useEffect(() => {
@@ -279,7 +292,7 @@ export default function Plan() {
     <Mvp.Provider value>
       <div className="app-stage" aria-hidden="true"><Sky /></div>
       <Surface top={<TopBar screen="map" />} look={mvpDials.surfaceLook}>
-        <Page />
+        {strictLive() && !plan.live ? <PlanWait /> : <Page />}
       </Surface>
       <AgentLayer look={mvpDials.surfaceLook} setLook={(l) => (mvpDials.surfaceLook = l)} />
       <PackLayers />

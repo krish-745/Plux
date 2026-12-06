@@ -70,7 +70,7 @@ export default function DegreeDist() {
                 <span className="pd-spi" aria-hidden="true">
                   {t.spi && known ? <><b>{t.spi.toFixed(1)}</b><span>SPI</span></> : t.spi ? <span>SPI not given</span>
                     : t.state === 'done' ? <><span className="pd-missing">Not recorded</span><span>Add this SPI on You</span></>
-                    : t.state === 'now' ? (known && plan.live?.degree.live ? <><b>{plan.cgpa!.toFixed(1)}</b><span>CGPA so far</span></> : <span>Grades not out yet</span>)
+                    : t.state === 'now' ? (known && plan.live?.degree.live ? <><b>{plan.cgpa!.toFixed(1)}</b><span>CGPA</span></> : <span>Grades not out yet</span>)
                     : known && need ? <><b className="need">{need.toFixed(2)}</b><span>needed</span></> : <span>Ahead</span>}
                 </span>
                 {cards.length > 0 && (
