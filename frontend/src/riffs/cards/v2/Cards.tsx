@@ -3,11 +3,15 @@
  * Cards v2: the whole card system on one page, built from the design system's parts (src/base/cards).
  * One collectible (the skill card), the things to do (task cards, paper, a frame per kind), the reward (a sealed Plux pack that
  * tears open). Each has art of its own, so no icon means two things.
- * Sample data; nothing here talks to a backend.
+ * Sample data, except in strict live mode (the demo build): there the page shows the student's own cards from
+ * GET /model and their packs from GET /packs (LiveCards below), in the same layout.
  */
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Sky from '@/base/Sky'
-import { Pack, PackLayers, PROOFS, PROOF_WORD, SkillCard, TaskCard, skill, type Proof, type Task, type Tier } from '@/base/cards'
+import { Pack, PackLayers, PROOFS, PROOF_WORD, SkillCard, TaskCard, detailOf, skill, type Proof, type Task, type Tier } from '@/base/cards'
+import { get, liveOr, sid, strictLive } from '@/api/client'
+import LoadError from '@/api/LoadError'
+import { GROUP_WORD, leadCard, ownCards, type OwnCard, type RawModelTopic, type RawPack } from './live'
 import '@/base/base.css'
 import '@/base/ui.css'
 import '@/base/look-ascii.css'
@@ -33,6 +37,80 @@ const PACKS: { tier: Tier; done: number; need: number; card: string; proof: Proo
 ]
 
 export default function Cards() {
+  return strictLive() ? <LiveCards /> : <SampleCards />
+}
+
+/** The student's own cards: the lead one large, the next few to pick from, then every card by group, then their packs. */
+function LiveCards() {
+  const [data, setData] = useState<{ cards: OwnCard[]; packs: RawPack[] } | null>(null)
+  const [pick, setPick] = useState<string | null>(null)
+  useEffect(() => {
+    const base = `/api/students/${sid()}`
+    void Promise.all([
+      liveOr(() => get<{ topics?: RawModelTopic[] }>(`${base}/model`), { topics: [] }, 'model'),
+      liveOr(() => get<{ packs?: RawPack[] }>(`${base}/packs`), { packs: [] }, 'packs'),
+    ]).then(([m, p]) => setData({ cards: ownCards(m.data.topics), packs: p.data.packs ?? [] }))
+  }, [])
+  const cards = data?.cards ?? []
+  const hero = cards.find((c) => c.id === pick) ?? leadCard(cards)
+  const row = cards.filter((c) => c.group !== 'other').slice(0, 6)
+  const proven = cards.filter((c) => c.proof === 'proven' || c.proof === 'advanced').length
+  const groups = (['goal', 'outside', 'other'] as const).map((g) => ({ g, list: cards.filter((c) => c.group === g) })).filter((x) => x.list.length)
+  return (
+    <div className="cards-v2">
+      <LoadError what="your cards" />
+      <div className="app-stage" aria-hidden="true"><Sky /></div>
+      {data && <>
+        <section className="c2-top">
+          <div className="c2-hero">
+            {hero ? <>
+              <SkillCard key={hero.id} c={hero.card} proof={hero.proof} w={320} detail={detailOf(hero.skill)} />
+              <p className="c2-cap">{hero.group === 'outside' ? 'Outside your courses. ' : ''}Click the card to turn it over</p>
+            </> : <p className="c2-cap">No cards yet. They come with your first plan.</p>}
+          </div>
+          <div>
+            <h2>Your skill cards <span>{proven} of {cards.length} proven</span></h2>
+            {row.length > 0 && <div className="c2-row">
+              {row.map((c) => (
+                <button key={c.id} type="button" className="c2-pick" aria-pressed={hero?.id === c.id} onClick={() => setPick(c.id)}>
+                  <SkillCard c={c.card} proof={c.proof} size="deck" w={104} still={hero?.id !== c.id} detail={detailOf(c.skill)} />
+                  <span>{PROOF_WORD[c.proof]}</span>
+                </button>
+              ))}
+            </div>}
+            <p className="c2-note">A card is proven by a check, never by saying so. Its creature belongs to this skill alone.</p>
+          </div>
+        </section>
+
+        {groups.map(({ g, list }) => (
+          <section key={g} className="c2-sec">
+            <h2>{GROUP_WORD[g]} <span>{list.length} {list.length === 1 ? 'card' : 'cards'}</span></h2>
+            <div className="c2-deck">
+              {list.map((c) => (
+                <div key={c.id} className="c2-own">
+                  <SkillCard c={c.card} proof={c.proof} size="deck" w={200} still detail={detailOf(c.skill)} />
+                  <span>{c.card.name === c.t ? '' : `${c.t} · `}{PROOF_WORD[c.proof]}{g === 'outside' ? ' · outside your courses' : ''}</span>
+                </div>
+              ))}
+            </div>
+          </section>
+        ))}
+
+        {hero && data.packs.length > 0 && (
+          <section className="c2-sec">
+            <h2>Packs <span>charge on proof-days; drag across the top to tear a ready one open</span></h2>
+            <div className="c2-packs">
+              {data.packs.map((p) => <Pack key={p.tier} tier={p.tier} done={p.have ?? 0} need={p.need ?? 1} card={hero.card} proof={hero.proof} h={220} />)}
+            </div>
+          </section>
+        )}
+      </>}
+      <PackLayers />
+    </div>
+  )
+}
+
+function SampleCards() {
   const [proof, setProof] = useState<Proof>('proven')
   const c = skill('recursion')
   return (
