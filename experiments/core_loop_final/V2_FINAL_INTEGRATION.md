@@ -104,6 +104,27 @@ The host keeps everything that is not a learning decision: auth, students and pr
 
 ## 4. The steps
 
+### Map: every part of the core loop, and the step that brings it in
+
+The folder comes across whole in step 1, so all of this code is on `v2-final` after step 1. The table shows the step
+where each part starts being used by the app.
+
+| Part of the core loop | File(s) | Live from |
+| --- | --- | --- |
+| IRT question picking (practice, confirm, review, review confirm) | `core.py`, `models.py`, `items.py` | Step 4 |
+| Nightly item difficulty calibration and FSRS-7 refit | `nightly.py`, `items.py`, `fsrs7.py`, `fsrs/` | Step 3 |
+| Mastery from how the student answers: S2 Signal-Elo (right or wrong, hints and their kind, retries, reveals, time, difficulty, repeated misses, forgetting) plus the unaided confirm question | `mastery.py`, `core.py` | Step 4, with every signal passed (step 4.1) |
+| Reviews and forgetting (FSRS-7, 90% recall, two-strike lapse) | `reviews.py`, `fsrs7.py` | Step 4 |
+| Student behaviour: rapid guesses | `behavior.py` | Step 4 (needs `active_ms`, and expected times from step 3.5) |
+| Student behaviour: summary (totals, per topic, repeatedly missed, pace to proof) | `summary.py`, `CoreLoop.behaviour` | Step 6.6 |
+| Stuck (wheel-spinning) | `stuck.py` | Step 6.5 |
+| Resource recommender: when and which, with the shown, opened, completed and dismissed log | `resources.py`, `catalogue.py` | Step 6 |
+| Which topic next (due reviews first, prerequisites, a stuck topic set aside) | `CoreLoop.next_skill` | Step 4.2 |
+| Week plan and the academics/goal split | `planner/`, `goal_split/`, `planning_policy.py` | Step 7 |
+| Exam timetable and revision plan | `revision.py` | Step 8.1 |
+| Semester plan and degree rules | `degree_rules/`, `planner/semester.py` | Step 8.2 |
+| Offline tools, not part of the app | `sim.py`, `rapid_check.py`, `fsrs7_tune.py`, `router.py` (reference only) | Not mounted |
+
 Do them in order. Steps 1 to 4 make the loop the live engine. Steps 5 to 8 move the other jobs across and delete the
 old code. Each step has a check, so do not start the next step until it passes.
 
@@ -231,6 +252,32 @@ the seconds. Skip answers that were shown or held, as `answer()` does. In `block
 questions with `loop.next_question` instead of B's choice. This is worse: the loop cannot react between questions,
 and confirm questions never happen inside a block, so nothing reaches "proven" unless the confirm goes through the
 `/next` route. Use it only as a bridge.
+
+### Step 4.1. Pass every signal the mastery rule reads
+
+The PS asks that mastery come from how the student answers, not only whether the answer was right. The loop reads all
+of that from `AnswerEvent`, but the `v2-final` adapter fills it only partly. `answer()` (about line 452) always sends
+`attempts=1`, `revealed=False`, no `hint_kinds`, and no final answer after a retry. As a result, the mastery rule never
+sees retries, reveals, or whether a hint was a nudge or a worked step. Fix it:
+
+| `AnswerEvent` field | Fill it from |
+| --- | --- |
+| `hints_before_first` | The hint count stored on `cl_attempt` (already done) |
+| `hint_kinds` | The kind of each hint shown, `"nudge"` (first hint) or `"step"` (second, worked step). Store the kinds on `cl_attempt` in `attempt_hint` (about line 422), not only the count |
+| `attempts`, `final_correct` | Let the page retry after a wrong first try, and record the first and final results |
+| `revealed` | `True` when the student asked to see the answer. Today `answer()` skips a shown answer entirely, so the loop never learns the student gave up. Record it with `first_correct=False`, `revealed=True` instead |
+| `active_ms` | The seconds the page sends (already done). The page should count time on the question only, not idle time |
+
+**Check:** a test that sends one answer with a step hint, a retry and a reveal through the HTTP routes, and finds each
+in `cl_answer_log`.
+
+### Step 4.2. Let the loop choose the next topic in a session
+
+When a block's topic is proven or nothing is left to ask, ask `loop.next_skill(sid, ordered_skills, prerequisites,
+now)` which topic comes next. `ordered_skills` is the week plan's order. The loop puts due reviews first, skips topics
+whose prerequisites are not ready, and sets a stuck topic aside for later that day.
+
+### Step 4.3. Turn off the old engine's proof
 
 **Then turn off B's proof.** `overlay()` already makes the loop's verdict win on every topic the loop has seen. Once
 all answers reach the loop, it has seen every topic that was practised. Topics that B proved before the switch are
@@ -412,8 +459,8 @@ turning a flag off needs no migration.
 
 - [ ] Steps 1 to 3: the image builds, the new folder is live, its suite and `prototype/api/tests` pass on `v2-final`,
       and admin status shows no error.
-- [ ] Step 4: every practice answer from the web app reaches `record_answer`, confirm questions appear, and the
-      dashboard's proven topics come from the loop.
+- [ ] Step 4: every practice answer from the web app reaches `record_answer` with all its signals (hint kinds,
+      retries, reveals, time), confirm questions appear, and the dashboard's proven topics come from the loop.
 - [ ] Step 5: engine2's picker and proof, B's proof and review ladder, top-level `engine/`, the dead engines and the
       d017 flag are gone.
 - [ ] Step 6: resources come with questions and answers, actions are logged, and stuck and behaviour are visible.
