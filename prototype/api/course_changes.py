@@ -632,9 +632,17 @@ class _Run:
     def _warn_load(self, cid: str, sem: int) -> None:
         """A move can make every student's plan for that semester impossible: warn when the semester's weekly contact
         hours (L + T + P of its Core courses, this one included) pass the ordinance cap, so the page says so before
-        Apply and not after minutes of failed re-plans."""
-        from experiments.prototype_1_3 import ordinance
+        Apply and not after minutes of failed re-plans. The cap is the verified rule row (seed/rules
+        contact_hours_max_sem, as the planner reads it); with no verified row there is no warning."""
+        from experiments.prototype_1_3.rules import REAL_RULES
 
+        rule = REAL_RULES["academic_rules"].scalar("contact_hours_max_sem")
+        try:
+            cap = float(rule.row["value"]) if rule else None
+        except (KeyError, TypeError, ValueError):
+            cap = None
+        if cap is None:
+            return
         mine = self.one("SELECT programmes FROM kg_courses WHERE id = %s", (cid,))["programmes"] or []
 
         def hours(ltpc: str | None) -> int:
@@ -648,9 +656,9 @@ class _Run:
             rows = self.all("SELECT ltpc FROM kg_courses WHERE semester = %s AND course_type = 'Core' "
                             "AND %s = ANY(programmes)", (sem, prog))
             total = max(total, sum(hours(r["ltpc"]) for r in rows))
-        if total > ordinance.MAX_CONTACT_HOURS_PER_SEM:
+        if total > cap:
             self.warnings.append(f"Semester {sem} would have {total} contact hours a week with {cid}; the cap is "
-                                 f"{ordinance.MAX_CONTACT_HOURS_PER_SEM:g}. Students' plans for that semester are likely "
+                                 f"{cap:g}. Students' plans for that semester are likely "
                                  "to fail to re-plan (the old plan stays), and Apply can take several minutes.")
 
     def requires(self, op: Requires) -> None:
