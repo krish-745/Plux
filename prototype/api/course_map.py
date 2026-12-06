@@ -79,7 +79,10 @@ def _load_seed(model: str) -> int:
             return 0
         n = 0
         with gzip.open(path, "rt", encoding="utf-8") as f:
-            if f.readline().strip() != f"# {model}":
+            # the header may name the provider route (openrouter/openai/text-embedding-3-large@768); the same model by any
+            # route gives the same vectors, so compare the way kg_vectors keys do (model_key drops the route)
+            head = f.readline().strip().removeprefix("#").strip()
+            if head.rsplit("/", 1)[-1] != model.rsplit("/", 1)[-1]:
                 log.warning("course mapping: %s is not for %s; ignored", path.name, model)
                 return 0
             for line in f:

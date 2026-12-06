@@ -929,8 +929,10 @@ GOAL_WORDS = {
     "GOAL_FOUNDER": r"product|pm|apm|product manager|founder|start[- ]?up|entrepreneur\w*|business|own (company|venture)",
     "GOAL_AI": r"ai|ml|machine learning|data scien\w*|deep learning|llm|data analyst",
     "GOAL_DESIGNER": r"design\w*|ux|ui|ui/ux|figma|visual",
-    "GOAL_HIGHER_STUDIES": r"higher stud\w*|masters|ms|m\.?tech|phd|gre|gate|research|abroad",
-    "GOAL_FINANCE": r"finance|financial|consult\w*|mba|banking|investment|ib|cfa|quant",
+    "GOAL_HIGHER_STUDIES": r"higher stud\w*|masters|ms|m\.?tech|phd|gre|research|abroad",
+    "GOAL_FINANCE": r"finance|financial|consult\w*|mba|banking|investment|ib|cfa",
+    "GOAL_QUANT": r"quant|quantitative|trading|trader|hft|quant research",  # "quant" names this goal only
+    "GOAL_GATE_CS": r"gate|gate cs|gate exam",  # "gate" names this goal only (ids here are the engine's GOAL_*)
     "GOAL_CIVIL_SERVICES": r"civil services?|upsc|ias|ips|ifs|government|govt|cse exam",
 }
 

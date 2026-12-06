@@ -85,6 +85,7 @@ from prototype.api.plux.router import router as plux_router
 from prototype.api.plux.agent import TurnIn, TurnOut, run_turn
 from prototype.api.engine2 import events_v2, levels_router, levers_router, loop_router
 from prototype.api.engine2.router import router as engine2_router
+from prototype.api.config import get_door_settings
 from prototype.api.llm import budget as llm_budget
 from prototype.api.llm import get_llm, note_off, preflight
 from prototype.api.modeldoor import effort_override
@@ -336,7 +337,11 @@ def _plux_reply(body: TurnReq, sid: str) -> dict:
     intent = "side_question" if out.lane == "side" else ("roleplay" if out.mode == "roleplay" else "open_question")
     r = {"thread_id": thread_id, "turn_id": body.client_turn_id or out.turn_id, "kind": "words",
          "intent": intent, "text": " ".join(out.sentences), "actions": _plux_show_actions(out.shows),
-         "cites": out.cites, "sources": out.sources, "resume": out.resume_beat, "done": True, "source": "agent",
+         "cites": out.cites, "sources": out.sources, "resume": out.resume_beat, "done": True,
+         # the client can tell a canned or offline reply from a real one: "fallback" for the stand-in sentence,
+         # "fake" when LLM_FAKE is on, else "agent" (as digest.py reports source "template")
+         "source": "fallback" if out.fallback_used else ("fake" if get_door_settings().llm_fake else "agent"),
+         "fake": bool(get_door_settings().llm_fake),
          "detail": {"calls": out.calls, "shows": out.shows}, "fallback": out.fallback_used,
          "roleplay": out.roleplay, "latency_ms": out.ms, "auto_ok": True, "context": out.context,
          "memory_saved": None, "proposal": None, "effort": None, "thinking": None, "route": None,
