@@ -512,9 +512,10 @@ function LiveCardsSheet() {
   const deck = set.faces
   const n = (x: Filter) => deck.filter((c) => inFilter(c.state, x)).length
   const groups = [
-    { k: 'goal', t: 'For your goal', ids: deck.filter((c) => !c.task && c.forGoal && inFilter(c.state, f)) },
-    { k: 'other', t: 'Your other skill cards', ids: deck.filter((c) => !c.task && !c.forGoal && inFilter(c.state, f)) },
-    { k: 'course', t: 'Course topics with no card yet', ids: deck.filter((c) => c.task && inFilter(c.state, f)) },
+    { k: 'goal', t: 'For your goal', ids: deck.filter((c) => c.group === 'goal' && inFilter(c.state, f)) },
+    { k: 'outside', t: 'Outside your courses', ids: deck.filter((c) => c.group === 'outside' && inFilter(c.state, f)) },
+    { k: 'other', t: 'Your other skill cards', ids: deck.filter((c) => c.group === 'other' && inFilter(c.state, f)) },
+    { k: 'course', t: 'Course topics with no card yet', ids: deck.filter((c) => c.group === 'course' && inFilter(c.state, f)) },
   ].filter((g) => g.ids.length)
   return (
     <>
@@ -527,7 +528,7 @@ function LiveCardsSheet() {
       <p className="pls-faint">{set.proven} of {set.cards} cards proven{set.loose ? `, and ${set.loose} course topics that feed no card yet` : ''}. A card is proven by a check, never by saying so.</p>
       {groups.length ? groups.map((g) => (
         <section key={g.k} className="pls-sec">
-          <H aside={`${g.ids.length} ${g.ids.length === 1 ? 'card' : 'cards'}`}>{g.t}</H>
+          <H aside={g.k === 'course' ? `${g.ids.length} ${g.ids.length === 1 ? 'course' : 'courses'}` : `${g.ids.length} ${g.ids.length === 1 ? 'card' : 'cards'}`}>{g.t}</H>
           <div key={f} className="pls-deck lu-deal">{g.ids.map((c) => <LiveCard key={c.id} c={c} w={96} sub={faceSub(c)} detail={c.detail} />)}</div>
         </section>
       )) : <p className="pls-note">None right now.</p>}

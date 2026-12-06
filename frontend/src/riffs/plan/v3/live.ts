@@ -82,7 +82,7 @@ export function liveTrail(blocks: RawBlock[] | undefined, topics: RawTopic[] | u
 
 /** Every topic card the model holds for the student, as the deck draws them. */
 /** One face in Every card: a skill card holding the topics that feed it, or a course's topics that feed no card (a class-recap face). */
-export type DeckFace = LiveCardData & { n: number; proven: number; detail?: Detail }
+export type DeckFace = LiveCardData & { n: number; proven: number; detail?: Detail; group: 'goal' | 'outside' | 'other' | 'course' }
 /**
  * The student's cards, grouped the way the Cards page groups them (setCards): one face per skill card, its topics
  * counted on it; topics with no card gathered by their course (from /plan/semester feeds) under a task face, never a blank one.
@@ -92,7 +92,7 @@ export function liveSetDeck(topics: RawTopic[] | undefined, courses?: { name: st
   const { cards, loose } = setCards(topics as RawModelTopic[] | undefined)
   const isProven = (s: ProofState) => s === 'proven'
   const faces: DeckFace[] = cards.map((c) => ({
-    id: c.id, card: c.id, t: c.t, state: c.state, forGoal: c.group === 'goal', n: c.topics.length,
+    id: c.id, card: c.id, t: c.t, state: c.state, forGoal: c.group === 'goal', group: c.group, n: c.topics.length,
     proven: c.topics.filter((x) => isProven(x.state)).length, detail: c.detail,
   }))
   const course = new Map<string, string>()
@@ -104,7 +104,7 @@ export function liveSetDeck(topics: RawTopic[] | undefined, courses?: { name: st
   }
   for (const [k, list] of by) {
     const best = list.reduce((a, b) => (RANK[b.state] > RANK[a.state] ? b : a))
-    faces.push({ id: `course-${k}`, t: k, task: 'recap', state: best.state, forGoal: list.some((x) => x.group === 'goal'), n: list.length, proven: list.filter((x) => isProven(x.state)).length })
+    faces.push({ id: `course-${k}`, t: k, task: 'recap', group: 'course', state: best.state, forGoal: list.some((x) => x.group === 'goal'), n: list.length, proven: list.filter((x) => isProven(x.state)).length })
   }
   return { faces, cards: cards.length, proven: cards.filter((c) => c.proof === 'proven' || c.proof === 'advanced').length, loose: loose.length }
 }
