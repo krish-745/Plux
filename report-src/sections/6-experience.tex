@@ -55,7 +55,7 @@ a word and a value, so it never depends on colour alone (Figure~\ref{fig:glyphs}
 
 \begin{figure*}[!t]
 \fig{\cdKinds}
-\caption{Skill cards and task cards, as the app draws them.}
+\caption{The two kinds of card, as the app draws them: one per skill, one per next task.}
 \label{fig:cardkinds}
 \end{figure*}
 
@@ -71,7 +71,7 @@ a word and a value, so it never depends on colour alone (Figure~\ref{fig:glyphs}
 \label{fig:ladder}
 \end{figure*}
 
-\begin{figure}[!t]
+\begin{figure}[!tb]
 \fig{\cdGlyphs}
 \caption{Proof marks: a shape, a word and a value for each state.}
 \label{fig:glyphs}
@@ -107,11 +107,23 @@ answer, wrongly declined none and came back to the plan all 20 times.
 text and text to speech run inside the deployment, on CPU; only the text of the
 turn goes to the model provider.
 
-\begin{figure}[!t]\centering
-\screen{84mm}{walkthrough-s037-05e-board}{The Board: Plux teaches out loud}
-\caption{Voice runs inside the deployment; only text reaches the model.}
+\begin{figure}[!tb]\centering
+\screen{84mm}{walkthrough-s037-05e-board}{}
+\caption{The Board teaches out loud; speech runs inside the deployment and only text reaches the model.}
 \label{fig:voice}
 \end{figure}
+
+\begin{figure}[!tb]\centering
+\fig{\stArch}
+\caption{The model proposes, code decides, a verifier checks.}
+\label{fig:whodecides}
+\end{figure}
+
+\begin{figure*}[!t]
+\fig{\figSysVtwo}
+\caption{One Compose project on one host; only the model call leaves.}
+\label{fig:system}
+\end{figure*}
 
 \subsection{Memory across sessions}
 Plux remembers five kinds of thing: the profile, the append-only evidence history, plan

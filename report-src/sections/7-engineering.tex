@@ -6,11 +6,7 @@
 door is the only way out to a model. When that door is shut, Plux still plans,
 grades and shows the next step; only the wording is lost.}
 
-\begin{figure*}[!t]
-\fig{\figSysVtwo}
-\caption{One Compose project on one host; only the model call leaves.}
-\label{fig:system}
-\end{figure*}
+
 
 \subsection{Architecture and core models}
 \texttt{docker compose up} starts the whole system on linux/amd64 with no GPU
@@ -43,13 +39,9 @@ model before the student answers. In a free-text plan request the model makes
 three calls, each checked by code; with no model configured it makes none, and
 the plan is the same.
 
-\begin{figure}[!t]
-\fig{\stArch}
-\caption{The model proposes, code decides, a verifier checks.}
-\label{fig:whodecides}
-\end{figure}
 
-\begin{table}[!t]
+
+\begin{table}[!tb]
 \caption{What the model does and what code decides.}
 \label{tab:split}
 \begin{tabularx}{\columnwidth}{@{}Y Y@{}}

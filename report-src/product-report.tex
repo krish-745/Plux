@@ -2,7 +2,8 @@
 % Build: tectonic product-report.tex (from report-src/). Same house style as main.tex.
 \documentclass[10pt,a4paper]{article}
 \usepackage[margin=20mm,top=21mm,bottom=20mm,headsep=6mm]{geometry}
-\usepackage{plux-doc}\usepackage{float}
+\usepackage{plux-doc}
+\usepackage[section]{placeins}\usepackage{float}
 \plxdoc{Product and UX design}
 \input{figs-cards}
 \input{figs-studio}
@@ -41,7 +42,7 @@ or name. 21 of 30 had dropped or cut a study plan, and 17 of those restarted it.
 12 of 30 had already abandoned a planner app. Then an anonymous survey of 92
 students sized what we heard (Figures~\ref{fig:p-journey} and~\ref{fig:p-waffles}).
 
-\begin{figure}[H]\centering
+\begin{figure}[!htb]\centering
 \begin{minipage}[t]{84mm}\fig{\figJourney}\captionof{figure}{Plans break at three points in a semester.}\label{fig:p-journey}\end{minipage}\hfill
 \begin{minipage}[t]{84mm}\fig{\figWaffles}\captionof{figure}{Eight in ten already study with an AI chat tool.}\label{fig:p-waffles}\end{minipage}
 \end{figure}
@@ -82,7 +83,7 @@ in line by line. Before any plan, the student can prove that strength on the spo
 with three live questions. Three right, and they hold a proof before they have told
 Plux a single plan.
 
-\begin{figure}[H]\centering
+\begin{figure}[!htb]\centering
 \shotC{walkthrough-s037-01a-onboarding-start}{Plux asks one thing at a time}{walkthrough-s037-01b-onboarding-replay}{The story becomes a pass}{walkthrough-s037-01c-onboarding-landed-top}{Landing on Today with a first check}
 \caption{Onboarding: in a few minutes the student has a plan and a first proof to earn.}
 \end{figure}
@@ -90,7 +91,7 @@ Plux a single plan.
 Those three answers go on the student's record as tested evidence. They move the
 estimate and re-plan, but never count as proof on their own (Figure~\ref{fig:p-prove}).
 
-\begin{figure}[H]\centering
+\begin{figure}[!htb]\centering
 \begin{minipage}[c]{84mm}\fig{\alProveIt}\end{minipage}\hfill
 \begin{minipage}[c]{80mm}\captionof{figure}{Three onboarding answers lift the estimate by 0.09 to 0.13 and re-plan. N01's ``double and triple integrals'' goes from 0.662 to 0.762, and their week swaps two sessions.}\label{fig:p-prove}\end{minipage}
 \end{figure}
@@ -100,7 +101,7 @@ estimate and re-plan, but never count as proof on their own (Figure~\ref{fig:p-p
 it takes, and a one-line reason. \emph{Plan} answers ``what's ahead?'' at five
 scales: today on the trail, the week, the semester, the degree and the goals.
 
-\begin{figure}[H]\centering
+\begin{figure}[!htb]\centering
 \shotB{walkthrough-s037-02-today-top}{Today: one check, its time and why}{walkthrough-s037-03a-plan-today-top}{The trail: today's step among the skills it leads to}
 \caption{Today and the trail.}
 \end{figure}
@@ -110,12 +111,12 @@ gave: 8 h of 8 h for S037. Orange tiles are the student's courses, lavender tile
 are reviews, and a strip under the week says what it leaves out and why (``no free
 time for 9 topics'').
 
-\begin{figure}[H]\centering
+\begin{figure}[!htb]\centering
 \shotA{walkthrough-s037-03b-plan-week-top}{This week on the trail: 480 of 480 minutes, day by day}
 \caption{The week fills the student's own hours and names what it leaves out.}
 \end{figure}
 
-\begin{figure}[H]\centering
+\begin{figure}[!htb]\centering
 \shotC{walkthrough-s037-03c-plan-semester-top}{Semester: real course codes and credits}{walkthrough-s037-03d-plan-degree-top}{Degree: eight semesters to the goal}{walkthrough-s037-03e-plan-goals}{Goals side by side, with evidence}
 \caption{The semester, the degree and the goals. Every course is a code from the knowledge base.}
 \end{figure}
@@ -125,7 +126,7 @@ how many of its topics the student has already proven. A student who wonders ``w
 if I switched?'' sees the cost before deciding, and only the student can change a
 goal. Each goal map is the student's own (Figure~\ref{fig:p-goalmap}).
 
-\begin{figure}[H]\centering
+\begin{figure}[!htb]\centering
 \begin{minipage}[c]{84mm}\fig{\alGoalWaffle}\end{minipage}\hfill
 \begin{minipage}[c]{80mm}\captionof{figure}{Three goal maps, one square per topic: proven, practising, \emph{you said so}, not started. N01's software goal has 67 topics, 16 already proven from their record.}\label{fig:p-goalmap}\end{minipage}
 \end{figure}
@@ -136,12 +137,12 @@ the skill is and where it stands; its back says what it stands on and what it
 unlocks. Task cards say what to do next. The cards are drawn from the app's own
 styles.
 
-\begin{figure}[H]
+\begin{figure}[!htb]
 \fig{\cdKinds}
 \caption{Skill cards and task cards, as the app draws them.}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[!htb]
 \fig{\cdAnatomy}
 \caption{A skill card, front and back.}
 \end{figure}
@@ -149,12 +150,12 @@ styles.
 A card climbs a proof ladder and can slip back down when a review is missed. Each
 state has a shape, a word and a value, so it never depends on colour alone.
 
-\begin{figure}[H]
+\begin{figure}[!htb]
 \fig{\cdLadderLoop}
 \caption{The proof ladder, with the way back down.}
 \end{figure}
 
-\begin{figure}[H]\centering
+\begin{figure}[!htb]\centering
 \begin{minipage}[c]{84mm}\fig{\cdGlyphs}\end{minipage}\hfill
 \begin{minipage}[c]{83mm}\screen{83mm}{walkthrough-s037-03f-plan-every-card}{Every card: filter by proven, in progress, shaky, not started}\end{minipage}
 \caption{Proof marks, and the place where a student sees every card at once.}
@@ -166,7 +167,7 @@ goal, where proof is earned. \emph{Notebook} answers ``what did I keep?'': saved
 lines, mistakes and notes, filed by syllabus. \emph{You} answers ``what does Plux
 think of me?'': the student's pass, with each line shown or hidden by the student.
 
-\begin{figure}[H]\centering
+\begin{figure}[!htb]\centering
 \shotC{walkthrough-s037-05a-arena}{Arena: who do you want to face?}{walkthrough-s037-05b-notebook-top}{Notebook: what you kept}{walkthrough-s037-05c-you-top}{You: your pass}
 \caption{Proof, memory and identity each have their own place.}
 \end{figure}
@@ -175,8 +176,8 @@ The \emph{Board} teaches out loud. Speech to text and text to speech run inside 
 deployment on CPU; only the text of the turn reaches the model. Voice off, or a
 failed voice service, leaves everything working in text.
 
-\begin{figure}[H]\centering
-\shotB{walkthrough-s037-05e-board-top}{The Board: Plux teaches out loud}{walkthrough-s037-05d-cards-top}{The card collection}
+\begin{figure}[!htb]\centering
+\shotB{walkthrough-s037-05e-board-top}{The Board teaches out loud}{walkthrough-s037-05d-cards-top}{The card collection}
 \caption{The Board and the cards a student has earned.}
 \end{figure}
 
@@ -191,12 +192,12 @@ Saturday 24 October kept free, 1 h 8 of study moved to Friday and Sunday. S037 t
 Approve. ``Done. Your plan has moved.'' After a reload, Saturday is marked \emph{kept
 free} with a Hackathon chip, and the week still holds 8 h of 8 h.
 
-\begin{figure}[H]\centering
+\begin{figure}[!htb]\centering
 \shotC{walkthrough-s037-04b-typed-top}{Asked once, in plain words}{walkthrough-s037-04c-reply}{The proposal card: Approve or Not now}{walkthrough-s037-04e-week-after-top}{The week after: Saturday kept free}
 \caption{The live agent moment, on the real model. Nothing moved until the student approved.}
 \end{figure}
 
-\begin{figure}[H]\centering
+\begin{figure}[!htb]\centering
 \begin{minipage}[c]{84mm}\fig{\alHackathon}\end{minipage}\hfill
 \begin{minipage}[c]{80mm}\captionof{figure}{What the card did: the week keeps all 480 minutes. The model only proposed a \texttt{busy\_day} change; code computed the new week; the student's tap applied it.}\end{minipage}
 \end{figure}
@@ -222,19 +223,19 @@ students and recorded the screens before and after. 21 of 24 re-plan from the
 student's own data; 3 are refused, with the rule named, and the plan does not change
 (Figure~\ref{fig:p-cases}).
 
-\begin{figure}[H]\centering
+\begin{figure}[!htb]\centering
 \begin{minipage}[c]{84mm}\fig{\alCasesStrip}\end{minipage}\hfill
 \begin{minipage}[c]{84mm}\fig{\alHoursDumbbell}\end{minipage}
 \caption{Left: 21 of 24 case changes re-plan; 3 are refused. Right: cut the hours and the week keeps the same share of them.}
 \label{fig:p-cases}
 \end{figure}
 
-\begin{figure}[H]\centering
+\begin{figure}[!htb]\centering
 \shotB{case-proofs-art-N01-c3-before}{N01 before: CGPA 7.4, just under the minor's 7.5}{case-proofs-art-N01-c3-after}{After: CGPA 7.6, a minor course joins semester 4}
 \caption{A CGPA crosses the minor line, and the degree view re-plans.}
 \end{figure}
 
-\begin{figure}[H]\centering
+\begin{figure}[!htb]\centering
 \shotB{case-proofs-art-C011-c1-before}{C011 before: 5 h a week, 300 min planned}{case-proofs-art-C011-c1-after}{After: 2 h a week, 119 min, nothing silently dropped}
 \caption{Fewer hours shrink the week in proportion.}
 \end{figure}
@@ -243,7 +244,7 @@ student's own data; 3 are refused, with the rule named, and the plan does not ch
 shows each student's plan, week and standing; an edit there, or straight in the
 database viewer, triggers re-processing, so the student's next screen reflects it.
 
-\begin{figure}[H]\centering
+\begin{figure}[!htb]\centering
 \shotB{walkthrough-s037-06b-admin-hours-4-top}{The admin page: students, catalogue, course changes, agent turns, edit log}{walkthrough-s037-06d-week-after-hours-top}{S037's week after an admin sets 4 h a week}
 \caption{An admin edit reaches the student's week on the next request.}
 \end{figure}
@@ -253,7 +254,7 @@ The look is matte and soft, in the app's own colours, and colour has one meaning
 everywhere (Table~\ref{tab:p-roles}). The same tokens draw the app, the figures in
 our reports and this document.
 
-\begin{table}[H]
+\begin{table}[!htb]
 \caption{Colour roles, used the same way on screen and in print.}
 \label{tab:p-roles}
 \begin{tabularx}{\textwidth}{@{}L{0.18\textwidth} L{0.08\textwidth} Y@{}}

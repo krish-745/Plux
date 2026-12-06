@@ -14,7 +14,7 @@ base holds 4,987 notes and 17,147 questions (bank v62). Every source was
 retrieved between 9 November and 3 December 2026, so the base is current as of
 3 December 2026.
 
-\begin{table}[!t]
+\begin{table}[!tb]
 \caption{Coverage by programme. Programmes share courses, and the catalogue includes electives.}
 \label{tab:coverage}
 \begin{tabularx}{\columnwidth}{@{}Y rrr@{}}
@@ -36,7 +36,7 @@ lives. Each skill is defined once, in the course that first teaches it. Later
 courses point to it, so proof earned in one course counts in every course that
 uses the skill (Figure~\ref{fig:schema}).
 
-\begin{figure}[!t]\centering
+\begin{figure}[!tb]\centering
 \begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize,
   nd/.style={fs card=#1,minimum width=21mm,minimum height=8.5mm,align=center,inner xsep=1.2mm,inner ysep=1mm},
   ed/.style={fs flow},lab/.style={font=\plxNote,text=fsInk2,fill=plxPage,inner sep=1pt}]
@@ -46,15 +46,15 @@ uses the skill (Figure~\ref{fig:schema}).
 \node[nd=fsCheck]  (s) at (31,0)  {\textbf{Skill}\\mastery here};
 \node[nd=fsPeople] (q) at (0,8) {\textbf{Question}};
 \node[nd=fsModel]  (n) at (0,-8) {\textbf{Note}};
-\node[nd=fsCheck] (h) at (62,0) {\textbf{Source}\\SHA-256, date};
+\node[nd=fsCheck] (h) at (0,-24) {\textbf{Source}\\SHA-256, date};
 \draw[ed] (r) -- node[lab,above]{limit} (c);
 \draw[ed] (c) -- node[lab,right]{part of} (t);
 \draw[ed] (t) -- node[lab,right]{part of} (s);
-\draw[ed] (s.south) to[out=-60,in=-120,looseness=6] node[lab,below]{requires} (s.south east);
+\draw[ed] (s.20) to[out=0,in=0,looseness=2.2] node[lab,right]{requires} (s.-20);
 \draw[ed] (q) -- node[lab,above,sloped]{tests} (s);
 \draw[ed] (n) -- node[lab,below,sloped]{covers} (s);
-\draw[ed,dashed] (q.north) to[out=60,in=150] node[lab,above,pos=0.7]{from} (h.north west);
-\draw[ed,dashed] (n.south) to[out=-30,in=-120] node[lab,below,pos=0.5]{from} (h.south);
+\draw[ed,dashed] (q.west) -- ++(-4,0) |- (h.west);
+\draw[ed,dashed] (n) -- node[lab,right]{from} (h);
 \end{tikzpicture}
 \caption{Mastery lives on skills; every question and note names its source file.}
 \label{fig:schema}
@@ -85,7 +85,7 @@ release gates check each item (Table~\ref{tab:gates}). Gate G3 is the useful
 one: two solvers that never see the key answer each item. When both disagree with
 the stored key, the item goes to a person. Twelve did.
 
-\begin{table}[!t]
+\begin{table}[!tb]
 \caption{Release gates for question bank v62. Failed items are never served.}
 \label{tab:gates}
 \begin{tabularx}{\columnwidth}{@{}l Y rr@{}}
@@ -108,7 +108,7 @@ People check what the gates cannot. Two reviewers each judge a sample on the
 review page (Figure~\ref{fig:reviewpage}), blind to each other, and the
 disagreements go to a third pass (Figure~\ref{fig:review}).
 
-\begin{figure}[!t]
+\begin{figure}[!tb]
 \fig{\figReviewPage}
 \caption{The review page: two blind passes, then the disagreements.}
 \label{fig:reviewpage}
@@ -116,7 +116,7 @@ disagreements go to a third pass (Figure~\ref{fig:review}).
 
 \begin{figure*}[!t]
 \fig{\crReview}
-\caption{What two blind human passes found in the question bank.}
+\caption{1,330 questions carry a human verdict from two blind passes; our claims rest on the 714 gated.}
 \label{fig:review}
 \end{figure*}
 
@@ -133,7 +133,7 @@ and grade, and the student confirms each row before it counts
 clean PDFs and from phone photos. It breaks on heavy blur and on very small
 images, and those rows wait for the student.
 
-\begin{figure}[!t]
+\begin{figure}[!tb]
 \fig{\alOcr}
 \caption{Transcripts read 100\% right from PDFs and phone photos.}
 \label{fig:ocr}

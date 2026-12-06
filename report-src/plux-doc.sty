@@ -38,8 +38,9 @@
 \let\scriptsize\normalsize \let\tiny\normalsize
 \linespread{1.15}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{4.5pt plus 1pt}
+\setlength{\parskip}{4.5pt plus 0.5pt}
 \setlength{\emergencystretch}{2.5em}
+\frenchspacing % one space after a full stop; narrow columns otherwise open rivers
 \tolerance=1600
 \clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
 \setlength{\tabcolsep}{4pt}
@@ -64,24 +65,27 @@
 % Section: big Display number in the decide blue, title in Label, then a
 % hairline. Subsection: Label in ink. Paragraph: run-in Label.
 \titleformat{\section}[block]
-  {\plxLabel\fontsize{15}{18}\selectfont\color{fsInk}}
-  {\plxDisplay\color{fsDecide}\thesection}{0.5em}{}
+  {\plxDisplay\fontsize{16.5}{19.5}\selectfont\color{fsInk}\raggedright\hyphenpenalty=10000}
+  {\color{fsDecide}\thesection}{0.45em}{}
   [\vspace{2pt}{\color{fsRule}\titlerule[0.6pt]}]
 \titleformat{name=\section,numberless}[block]
-  {\plxLabel\fontsize{15}{18}\selectfont\color{fsInk}}{}{0pt}{}
+  {\plxDisplay\fontsize{16.5}{19.5}\selectfont\color{fsInk}\raggedright\hyphenpenalty=10000}{}{0pt}{}
   [\vspace{2pt}{\color{fsRule}\titlerule[0.6pt]}]
-\titleformat{\subsection}{\plxLabel\fontsize{11.5}{14}\selectfont\color{fsInk}}{\color{fsDecide}\thesubsection}{0.55em}{}
+\titleformat{\subsection}{\plxLabel\fontsize{12}{14.5}\selectfont\color{fsInk}\raggedright\hyphenpenalty=10000}{\color{fsDecide}\thesubsection}{0.55em}{}
 \titleformat{\paragraph}[runin]{\plxLabel\color{fsInk}}{}{0pt}{}[.\enspace]
-\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
-\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{3pt}
-\titlespacing*{\paragraph}{0pt}{4pt}{0pt}
+% A head never sits alone at the foot of a page or column.
+\RequirePackage{needspace,etoolbox}
+\pretocmd{\section}{\needspace{4\baselineskip}}{}{}
+\titlespacing*{\section}{0pt}{16pt plus 2pt minus 2pt}{5pt}
+\titlespacing*{\subsection}{0pt}{11pt plus 1pt minus 1pt}{2.5pt}
+\titlespacing*{\paragraph}{0pt}{5pt}{0pt}
 
 % \weight{15\%}{Personalisation}: the quiet line under a section title that
 % names the rubric area it answers.
-\newcommand{\weight}[2]{{\plxNote\color{fsInk2}Rubric: #2, #1\par}\vspace{2pt}}
+\newcommand{\weight}[2]{{\plxNote\color{fsInk2}Rubric: #2, #1\par}\vspace{3pt}}
 
 % \lede{...}: the answer-first opening of a section, one step up from body.
-\newcommand{\lede}[1]{{\fontsize{11.5}{15}\selectfont\color{fsInk}#1\par}\vspace{3pt}}
+\newcommand{\lede}[1]{{\fontsize{11}{14.5}\selectfont\color{fsInk}#1\par}\vspace{4pt}}
 
 % ---------------- boxes ----------------
 \tcbset{plxbase/.style={enhanced,frame hidden,boxrule=0pt,arc=1.6mm,
@@ -119,10 +123,13 @@
 \newcommand{\thead}[1]{{\plxLabel\color{fsInk2}#1}}
 \captionsetup[table]{position=top,skip=4pt}
 \DeclareCaptionFont{plxcap}{\plxNote}
-\captionsetup{textfont={plxcap,color=fsInk}}
-\setlength{\textfloatsep}{12pt plus 3pt minus 2pt}
-\setlength{\dbltextfloatsep}{12pt plus 3pt minus 2pt}
-\setlength{\floatsep}{10pt plus 2pt}
+\captionsetup{textfont={plxcap,color=fsInk},labelfont={bf,color=fsInk},labelsep=quad}
+\captionsetup[figure]{skip=6pt}
+\setlength{\textfloatsep}{14pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{14pt plus 2pt minus 2pt}
+\setlength{\floatsep}{12pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
 \setlength{\abovecaptionskip}{5pt}
 % Floats stay near their text: allow full top areas and dense float pages.
 \renewcommand{\topfraction}{0.92}\renewcommand{\dbltopfraction}{0.92}

@@ -243,13 +243,13 @@
 % ---------- 4. The cards a student holds: skills they own, tasks they do ----------
 % facts: cards/SkillCard.tsx and TaskCard.tsx headers; deck from riffs/cards/v2/Cards.tsx
 \newcommand{\cdKinds}{\begin{tikzpicture}[x=1cm,y=1cm,fs]
- \node[anchor=north west,inner sep=0] at (0,10.35) {\fsKicker{Skill cards: what the student owns}};
+ \node[anchor=north west,inner sep=0] at (0,10.35) {\fsKicker{Skill cards}\enspace\fsNote{what the student owns}};
  \cdDeck{0}{5.3}{3.2}{2}{Arrays}{skills-n_arrays.png}{chalk-n_arrays.png}
  \cdDeck{3.55}{5.3}{3.2}{4}{Graphs}{skills-n_graphs.png}{chalk-n_graphs.png}
  \cdDeck{7.1}{5.3}{3.2}{5}{Recursion}{skills-n_recursion.png}{chalk-n_recursion.png}
  \foreach \x/\w in {1.6/In progress,5.15/Proven,8.7/Advanced}{\node[anchor=north,inner sep=0,text=fsInk2] at (\x,5.15) {\w};}
  \node[anchor=north west,inner sep=0,text width=6.5cm,align=left] at (10.9,9.75) {\textbf{One card per skill,} because a skill can be tested and a course can only be finished.\\[6pt]Dark stock; the colour is the skill's family. Proof changes how the card is built, never its colour.\\[6pt]\textbf{A task is never a skill.} It shows the skill it serves as a small creature, and never wears foil.};
- \node[anchor=north west,inner sep=0] at (0,4.45) {\fsKicker{Task cards: what the student does next}};
+ \node[anchor=north west,inner sep=0] at (0,4.45) {\fsKicker{Task cards}\enspace\fsNote{what the student does next}};
  \cdTask{0}{-0.6}{3.2}{ktStep}{Your step}{Five timed array questions}{kinds_step.png}{0}
  \cdTask{3.55}{-0.6}{3.2}{ktRecall}{Recall}{Graphs, for CS 210}{kinds_recall.png}{0}
  \cdTask{7.1}{-0.6}{3.2}{ktTeach}{Teach it back}{Hashing}{kinds_teach.png}{1}

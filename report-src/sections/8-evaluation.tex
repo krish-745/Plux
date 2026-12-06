@@ -1,12 +1,6 @@
 % 8: Evaluation, iteration and limits.
 \section{Evaluation, iteration and limits}
 \label{sec:eval}
-\lede{Every claim in this report has a test that could have failed. Our
-evaluation process uses three kinds of test, and they cover different risks:
-simulation with known truth catches confident mistakes, metamorphic tests catch
-plans that move the wrong way, and scripted conversations with the real model
-catch invented facts and leaks.}
-
 \begin{table*}[!t]
 \caption{Recorded results. Each comes from a dated file in the submission.}
 \label{tab:results}
@@ -26,8 +20,15 @@ Engineering & Same state, same plan; route snapshots across an engine merge & id
 \bottomrule
 \end{tabularx}
 \end{table*}
+\lede{Every claim in this report has a test that could have failed. Our
+evaluation process uses three kinds of test, and they cover different risks:
+simulation with known truth catches confident mistakes, metamorphic tests catch
+plans that move the wrong way, and scripted conversations with the real model
+catch invented facts and leaks.}
 
-\begin{figure}[!t]
+
+
+\begin{figure}[!tb]\centering
 \fig{\alRetrieval}
 \caption{The right note is found for 80 of 86 questions; 59 of 60 off-topic ones are turned away.}
 \label{fig:retrieval}
@@ -38,7 +39,7 @@ We built in short loops: build, measure, change. Each change below was forced by
 a number (Table~\ref{tab:changes}). Most of them made Plux stricter or simpler,
 not cleverer.
 
-\begin{table}[!t]
+\begin{table}[!tb]\centering
 \caption{Decisions a measurement changed.}
 \label{tab:changes}
 \begin{tabularx}{\columnwidth}{@{}Y Y@{}}

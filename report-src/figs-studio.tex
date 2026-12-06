@@ -117,8 +117,6 @@
 % #1 = 1 adds the statistics (intervals, kappa) for the stats sheet. Counts: review page files, per set.
 \newcommand{\stReviewBody}[1]{\begin{tikzpicture}[x=1cm,y=1cm,fs]\hyphenpenalty=10000 \exhyphenpenalty=10000
 \pgfmathsetmacro{\u}{17.4/1330}
-\node[anchor=base west,inner sep=0] at (0,6.95) {\fsBig{1,330}};
-\node[anchor=base west,inner sep=0] at (2.6,6.95) {items carry a human verdict};
 % brackets over the three groups
 \foreach \a/\b/\t in {0/714/{\textbf{714 gated:} our claims rest on these},714/1143/{\textbf{429 in the queue}},1143/1330/{\textbf{187 audit}}}{
  \draw[fsInk2!70,line width=0.6pt] ({\a*\u+0.06},5.4)--({\a*\u+0.06},5.55)--({\b*\u-0.06},5.55)--({\b*\u-0.06},5.4);

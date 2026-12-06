@@ -28,7 +28,7 @@ a strength they name with three live questions (Figure~\ref{fig:proveit}). The
 answers go on their record as tested evidence and move the estimate; they never
 count as proof on their own.
 
-\begin{figure}[!t]
+\begin{figure}[!tb]
 \fig{\alProveIt}
 \caption{Three onboarding answers lift the estimate by 0.09 to 0.13, and re-plan.}
 \label{fig:proveit}
@@ -80,7 +80,7 @@ authored 1 to 10 and are recalibrated each night from first tries. On DBE-KT22 t
 tuned model scores a log loss of 0.4291, against 0.4402 for the knowledge-tracing
 opener we used before (Figure~\ref{fig:logloss}).
 
-\begin{figure}[!t]
+\begin{figure}[!tb]
 \fig{\stLogloss}
 \caption{Lower is better: the shipped models against the alternatives, on real answers.}
 \label{fig:logloss}
@@ -106,7 +106,7 @@ plainly what the public data shows: on DBE-KT22, where students forget little, a
 flat guess scores 0.5442 and FSRS-7 0.5508. FSRS earns its place on longer gaps
 than that dataset holds, which is why the refit has a guard.
 
-\begin{figure}[!t]
+\begin{figure}[!tb]
 \fig{\figFsrsNightly}
 \caption{Each night the review weights may change, but only behind three checks.}
 \label{fig:nightly}
@@ -123,7 +123,7 @@ Grading is code: multiple choice, numeric and short exact answers are checked
 against a key that neither the client nor the model sees before the student
 answers.
 
-\begin{figure}[!t]
+\begin{figure}[!tb]
 \fig{\stAgree}
 \caption{How often the two answer sets agree, with 95\% intervals.}
 \label{fig:agree}
