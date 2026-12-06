@@ -5,7 +5,7 @@
 \usepackage{plux-doc}
 \usepackage{pdfpages}\usepackage{multicol}\usepackage{adjustbox}
 \plxdoc{Data and knowledge base}
-\makeatletter\renewcommand{\plx@sec}[2][]{\end{multicols}\needspace{55mm}\vspace{2mm}\plx@oldsection{#2}\plx@band{\thesection}{#2}\vspace{4mm}\begin{multicols}{2}\@afterheading}\makeatother
+\makeatletter\renewcommand{\plx@sec}[2][]{\plx@oldsection{#2}\par\needspace{28mm}\vspace{7pt}{\plxLabel\fontsize{15}{17}\selectfont\color{plxAcc}\thesection\enspace\color{plxInk}#2\par}\ifcsname plx@lede@\detokenize{#2}\endcsname\vspace{1pt}{\plxNote\color{plxInk2}\csname plx@lede@\detokenize{#2}\endcsname\par}\fi\vspace{-2pt}{\color{plxInk2!35}\rule{\columnwidth}{0.4pt}}\par\vspace{4pt}\@afterheading}\makeatother
 \input{figs-cards}
 \input{figs-studio}
 \input{figs-creative-report}
@@ -115,7 +115,7 @@ that first teaches it, and later courses point to it. Questions and notes link
 only to leaf skills, with weights that sum to at most one.
 
 \par\vspace{2mm}\begingroup\makeatletter\def\@captype{figure}\setlength{\textwidth}{\columnwidth}\centering
-\begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize,
+\resizebox{\columnwidth}{!}{\begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize,
   nd/.style={fs card=#1,minimum width=26mm,minimum height=9mm,align=center,inner xsep=1.4mm,inner ysep=1mm},
   ed/.style={fs flow},lab/.style={font=\plxNote,text=fsInk2,fill=plxPage,inner sep=1pt}]
 \fill[fsPaper,rounded corners=2.2mm] (-16,-15) rectangle (16,17);
@@ -136,7 +136,7 @@ only to leaf skills, with weights that sum to at most one.
 \draw[ed] (n.east) -- node[lab,below,sloped]{covers} (s.south west);
 \draw[ed] (g.west) -- node[lab,above,sloped]{needs} (s.north east);
 \draw[ed,dashed] (0,-15) |- node[lab,pos=0.75,below]{every item names its source} (h.west);
-\end{tikzpicture}
+\end{tikzpicture}}
 \caption{The graph. Mastery lives on skills; every question and note names its source row.}
 \label{fig:d-schema}
 \endgroup\par\vspace{2mm}
