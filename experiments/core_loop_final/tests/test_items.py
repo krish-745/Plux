@@ -17,16 +17,21 @@ from experiments.core_loop_final.items import (
 )
 
 try:
-    from experiments.prototype_2 import calibrate as p2_calibrate
-    from experiments.prototype_2 import item_params as p2_item_params
-    from experiments.prototype_2.config import Config as P2Config
+    from experiments.core_loop_final.planner import item_params as p2_item_params
+    from experiments.core_loop_final.planner.config import Config as P2Config
 
     P2Config(guess_odds_by_format={})  # the reference this package was vendored from (research branch version)
     HAVE_P2 = True
-except Exception:  # pragma: no cover - depends on the environment
+except ImportError:  # pragma: no cover - depends on the environment
     HAVE_P2 = False
 
+try:
+    from experiments.core_loop_final.planner import calibrate as p2_calibrate
+except ImportError:  # calibrate is not vendored; its parity test skips
+    p2_calibrate = None
+
 needs_p2 = pytest.mark.skipif(not HAVE_P2, reason="prototype_2 reference not present (parity runs on research branch)")
+needs_p2_calibrate = pytest.mark.skipif(p2_calibrate is None, reason="planner calibrate is not vendored")
 
 FORMATS = [("mcq", 2), ("mcq", 3), ("mcq", 4), ("mcq", 5), ("mcq", None), ("msq", None), ("numeric", None),
            ("open", None)]
@@ -65,6 +70,7 @@ def test_guess_floor_values():
 
 
 @needs_p2
+@needs_p2_calibrate
 def test_item_update_matches_prototype_2_on_random_cases():
     rng = random.Random(20261205)
     ours_cfg, theirs_cfg = ItemConfig(), P2Config()
@@ -111,8 +117,13 @@ def _answers(n, y, theta=0.0):
     return [Answer(theta=theta, var=0.1, y=y, w=1.0, a=1.0, c=0.0) for _ in range(n)]
 
 
-def test_nine_answers_stay_unchanged_and_pending():
+def test_tuned_calibration_settings():
     cfg = ItemConfig()
+    assert (cfg.item_var0, cfg.min_n, cfg.item_max_shift) == (4.0, 3, 3.0)  # IRT_REPORT.md, tuned on DBE-KT22
+
+
+def test_below_min_n_answers_stay_unchanged_and_pending():
+    cfg = ItemConfig(min_n=10)
     current = {"q1": (0.5, 1.0, 0)}
     seeds = {"q1": 0.0}
     new_map, pending = calibrate_bank(current, seeds, {"q1": _answers(9, 1.0)}, cfg)
@@ -120,8 +131,8 @@ def test_nine_answers_stay_unchanged_and_pending():
     assert pending == {"q1"}
 
 
-def test_ten_answers_move_and_are_not_pending():
-    cfg = ItemConfig()
+def test_min_n_answers_move_and_are_not_pending():
+    cfg = ItemConfig(min_n=10)
     current = {"q1": (0.5, 1.0, 0)}
     seeds = {"q1": 0.0}
     new_map, pending = calibrate_bank(current, seeds, {"q1": _answers(10, 1.0)}, cfg)
@@ -132,13 +143,16 @@ def test_ten_answers_move_and_are_not_pending():
     assert pending == set()
 
 
-def test_items_without_answers_keep_values():
+def test_items_without_answers_keep_var_and_n_and_move_only_with_the_anchor():
     cfg = ItemConfig()
-    current = {"q1": (0.5, 1.0, 0), "q2": (-0.2, 0.4, 12)}
-    seeds = {"q1": 0.0, "q2": 0.0}
+    current = {"q1": (0.5, 1.0, 0), "q2": (-0.2, 0.4, 12), "q3": (0.7, 1.0, 1)}  # q3 is below min_n: untouched
+    seeds = {"q1": 0.0, "q2": 0.0, "q3": 0.0}
     new_map, pending = calibrate_bank(current, seeds, {"q1": _answers(10, 0.0)}, cfg)
-    assert new_map["q2"] == (-0.2, 0.4, 12)
+    assert new_map["q2"][1:] == (0.4, 12) and new_map["q3"] == (0.7, 1.0, 1)
     assert pending == set()
+    shift = new_map["q2"][0] - (-0.2)
+    assert sum(new_map[q][0] - seeds[q] for q in ("q1", "q2")) == pytest.approx(0.0, abs=1e-12)
+    assert shift != 0.0
 
 
 def test_easy_answered_item_gets_lower_b_than_hard_answered_item():
@@ -150,7 +164,17 @@ def test_easy_answered_item_gets_lower_b_than_hard_answered_item():
     assert new_map["easy"][0] < new_map["hard"][0]
 
 
-def test_anchoring_keeps_mean_offset_zero_over_updated_items():
+def test_a_lone_update_is_not_put_back_on_its_seed():
+    """The DBE-KT22 finding (IRT_REPORT.md): anchoring only tonight's updates reset a lone update to its seed."""
+    cfg = ItemConfig()
+    current = {"q1": (0.0, 1.0, 20), "q2": (0.0, 1.0, 20)}
+    seeds = {"q1": 0.0, "q2": 0.0}
+    new_map, _ = calibrate_bank(current, seeds, {"q1": _answers(30, 0.0)}, cfg)  # everyone got q1 wrong
+    assert new_map["q1"][0] > 0.5  # harder than its seed
+    assert new_map["q1"][0] > new_map["q2"][0]
+
+
+def test_anchoring_keeps_mean_offset_zero_over_the_calibrated_bank():
     cfg = ItemConfig()
     current = {"q1": (0.3, 1.0, 0), "q2": (-0.4, 0.8, 0), "q3": (1.0, 1.0, 0)}
     seeds = {"q1": 0.0, "q2": -0.5, "q3": 1.5}
@@ -162,7 +186,7 @@ def test_anchoring_keeps_mean_offset_zero_over_updated_items():
 
 
 def test_pending_answers_accumulate_across_nights():
-    cfg = ItemConfig()
+    cfg = ItemConfig(min_n=10)
     seeds = {"q1": 0.0}
     state = {"q1": (0.0, 1.0, 0)}
     # Night 1: 6 answers, caller keeps them buffered.

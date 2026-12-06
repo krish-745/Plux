@@ -449,6 +449,25 @@ def _only_served(items: list[str], ids: list[str]) -> None:
         raise HTTPException(403, "that question was not served in this room")
 
 
+@router.get("/practice/{room}/loop")
+def practice_loop(sid: str, room: str) -> dict:
+    """The one-question-at-a-time desk: the core loop's own routes carry the questions, the hints and the answers
+    (POST /blocks/{topic}/next?room=, /attempts/{id}/hint, /attempts/{id}/answer). This says how long a sitting is,
+    which topic of the room the loop would ask on next, and the room's topics. With P1_PRACTISE=blocks or the core
+    loop off it answers 409, and the browser plays the fixed desk (GET /practice/{room})."""
+    from prototype.api import core_loop_runtime as cl
+    from prototype.api.explain import topic_name
+
+    w = world()
+    _sid(sid)
+    cfg = _practice(room, sid)
+    if not cl.loop_desk():
+        raise HTTPException(409, "this desk is the fixed set of questions (P1_PRACTISE=blocks)")
+    topics = cfg["skills"]
+    return {"room": room, "title": TITLES[room], "loop": True, "n": cfg["n"],
+            "topics": [{"topic": t, "name": topic_name(t)} for t in topics], "next_topic": cl.room_next(w, sid, topics)}
+
+
 @router.get("/practice/{room}")
 def practice_set(sid: str, room: str) -> dict:
     _sid(sid)
@@ -473,6 +492,47 @@ def practice_check(sid: str, room: str, body: Pick) -> dict:
             cur.execute("INSERT INTO p1_shown (student_id, question_id, day) VALUES (%s,%s,%s) ON CONFLICT DO NOTHING",
                         (sid, kg_read.question_id(body.item_id), world().clock(sid)))
     return out
+
+
+class LoopFinish(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    attempts: list[str] = Field(max_length=20)
+
+
+@router.post("/practice/{room}/finish-loop")
+def practice_finish_loop(sid: str, room: str, body: LoopFinish) -> dict:
+    """Record a sitting at the loop desk. The server reads what happened from the attempts themselves (answered,
+    the first try, the hints before it, a reveal), so the browser cannot claim more than it did. Same run record as
+    the fixed desk, so the Arena levels and the solo rate work as before. Sent twice, it is one run."""
+    from uuid import uuid5, NAMESPACE_URL
+
+    _sid(sid)
+    _practice(room, sid)
+    with db.cursor() as cur:
+        cur.execute("SELECT attempt_id, resource_id, hints, hints_at_first, tries, first_correct, shown, result FROM cl_attempt "
+                    "WHERE learner_id=%s AND attempt_id = ANY(%s) AND answered_at IS NOT NULL AND room=%s",
+                    (sid, body.attempts, room))
+        found = {r["attempt_id"]: r for r in cur.fetchall()}
+    rows = []
+    for a in body.attempts:
+        r = found.get(a)
+        res = (r or {}).get("result") or {}
+        if r is None or res.get("stale"):
+            continue
+        hints = r["hints_at_first"] if r["tries"] else r["hints"]
+        shown = bool(res.get("shown"))
+        ok = bool(res.get("first_correct")) and not shown
+        rows.append({"item_id": r["resource_id"], "correct": ok, "hints": hints, "shown": shown})
+    if not rows:
+        raise HTTPException(409, "none of those questions was answered at this desk")
+    alone = sum(1 for r in rows if r["correct"] and not r["hints"])
+    head = f"{alone} of {len(rows)} alone." + (" Hints cost nothing." if alone < len(rows) else " No nudges needed.")
+    run_id = uuid5(NAMESPACE_URL, f"loop-desk:{sid}:{room}:{','.join(sorted(a for a in body.attempts if a in found))}")
+    rid = record_run(sid, room=room, kind="practice", state="practice", headline=head, score=alone, of=len(rows), run_id=run_id,
+                     detail={"alone": alone, "tried": len(rows), "items": [r["item_id"] for r in rows], "loop": True,
+                             "tries": [{"correct": r["correct"], "hints": r["hints"], "shown": r["shown"]} for r in rows]})
+    return {"run_id": rid, "alone": alone, "tried": len(rows), "solo": _solo(_runs(sid)),
+            "results": [{"item_id": r["item_id"], "correct": r["correct"], "shown": r["shown"], "hints": r["hints"]} for r in rows]}
 
 
 @router.post("/practice/{room}/finish")

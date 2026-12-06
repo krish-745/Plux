@@ -395,6 +395,42 @@ export const finishDesk = (room: string, tries: DeskTry[]) =>
   post<{ alone: number; tried: number; solo: { alone: number; tried: number } }>(`${desk(room)}/finish`, {
     tries: tries.map((t) => ({ item_id: t.item_id, response: t.shown ? null : t.response, shown: t.shown, hints: Math.max(0, Math.min(3, t.hints)) }))
   })
+/* The desk on the core loop (P1_PRACTISE unset): one question at a time through the loop's own routes. */
+export type LoopMode = 'practice' | 'confirm' | 'review' | 'review_confirm'
+export interface LoopDesk { room: string; title: string; loop: true; n: number; topics: Array<{ topic: string; name: string }>; next_topic: string | null }
+/** What the student gave: a pick (mcq), picks (msq), or a typed number (numeric). */
+export type LoopGiven = number | number[] | string | null
+export interface LoopQuestion { item_id: string; text: string; stem: string | null; options: string[] | null; format?: string; source?: string; sources?: Array<{ label?: string }> }
+export interface LoopAsk { attempt_id: string | null; topic: string; mode: LoopMode; reason: string | null; hints: number; tries: number; retry: boolean; question: LoopQuestion | null }
+export interface LoopResult {
+  attempt_id: string; topic: string; mode: LoopMode
+  correct: boolean | null; retry: boolean; final: boolean; shown: boolean; recorded: boolean; certified: boolean
+  answer?: string | null; solution?: string | null; hints?: number
+  state?: { status: string; mastery_score: number } | null
+  proven_now?: Array<{ id: string; name: string }>
+}
+/** The loop desk, or null when this desk is the fixed set (the server says 409 under P1_PRACTISE=blocks, or any miss). */
+export const fetchLoopDesk = (room: string) => get<LoopDesk>(`${desk(room)}/loop`)
+export const loopNext = (room: string, topic: string) => post<LoopAsk>(`${base()}/blocks/${encodeURIComponent(topic)}/next?room=${encodeURIComponent(room)}`)
+export const loopHint = (attempt: string, rung: 1 | 2) => post<{ rung: number; text: string | null }>(`${base()}/attempts/${encodeURIComponent(attempt)}/hint`, { rung })
+/** One answer; `shown` is "Show me" (a give-up, recorded as one). `seconds` is time on this question only. */
+export const loopAnswer = (attempt: string, response: LoopGiven, seconds: number, shown = false) =>
+  post<LoopResult>(`${base()}/attempts/${encodeURIComponent(attempt)}/answer`, { response: shown ? null : response, seconds: Math.max(0, Math.round(seconds * 10) / 10), shown })
+export const loopFinish = (room: string, attempts: string[]) => post<{ alone: number; tried: number; solo: { alone: number; tried: number } }>(`${desk(room)}/finish-loop`, { attempts })
+/** The index of the right option from the server's answer text ("B. text" or the option itself); -1 when unknown. */
+export function rightIndex(answer: string | null | undefined, options: string[]): number {
+  if (!answer) return -1
+  const m = /^([A-H])\. /.exec(answer)
+  if (m) return m[1]!.charCodeAt(0) - 65
+  return options.findIndex((o) => o.trim() === answer.trim())
+}
+/** What the desk says about the kind of question the loop picked. */
+export const LOOP_MODE_LINE: Record<LoopMode, string> = {
+  practice: 'Practice · hints are free',
+  confirm: 'One check question to confirm this topic · no hints',
+  review: 'A review: this topic is due to come back',
+  review_confirm: 'One check question to keep this topic · no hints'
+}
 export const deskHint = (item_id: string, rung: 1 | 2) => post<{ rung: number; text: string }>(`/api/items/${encodeURIComponent(item_id)}/hint`, { rung, student_id: sid() })
 
 /** A desk question as the practice room plays it: the key stays on the server (right -1) until a check comes back. */

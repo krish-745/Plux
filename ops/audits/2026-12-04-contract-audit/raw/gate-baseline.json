@@ -1514,6 +1514,158 @@
     }
    }
   },
+  "/api/students/{sid}/exams": {
+   "put": {
+    "tags": [
+     "core-loop"
+    ],
+    "summary": "Save Exams",
+    "description": "Replace the exam timetable (and the target grade, when sent). A time without a zone is the academic calendar's\nlocal time. Every exam must be on a course the knowledge graph has topics for.",
+    "operationId": "save_exams_api_students__sid__exams_put",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ExamTimetableIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Save Exams Api Students  Sid  Exams Put"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "tags": [
+     "core-loop"
+    ],
+    "summary": "Get Exams",
+    "operationId": "get_exams_api_students__sid__exams_get",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Get Exams Api Students  Sid  Exams Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/students/{sid}/revision-plan": {
+   "post": {
+    "tags": [
+     "core-loop"
+    ],
+    "summary": "Revision Plan",
+    "description": "The day-by-day revision plan for the saved exams, from the skill states, the target grade and the study time.\nRead-only.",
+    "operationId": "revision_plan_api_students__sid__revision_plan_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RevisionPlanIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Revision Plan Api Students  Sid  Revision Plan Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/api/students/{sid}/blocks/{topic}/next": {
    "post": {
     "tags": [
@@ -1539,6 +1691,22 @@
       "schema": {
        "type": "string",
        "title": "Topic"
+      }
+     },
+     {
+      "name": "room",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Room"
       }
      }
     ],
@@ -1638,7 +1806,7 @@
      "core-loop"
     ],
     "summary": "Answer",
-    "description": "Grade on the server and record the answer once. The same answer sent again returns the first result; a\ndifferent one for an answered question is a 409.",
+    "description": "Grade on the server and record the answer once, with every signal the mastery rule reads: the first and the\nfinal result and the number of tries (a wrong first try in practice may be retried once), the hints before the\nfirst try and their kinds, a reveal (\"show me\" is recorded as a give-up with the first try missed), and the\ntime on the first try. The same answer sent again returns the first result; a different one for an answered\nquestion is a 409.",
     "operationId": "answer_api_students__sid__attempts__attempt_id__answer_post",
     "parameters": [
      {
@@ -8193,6 +8361,60 @@
     }
    }
   },
+  "/api/students/{sid}/arena/practice/{room}/loop": {
+   "get": {
+    "tags": [
+     "arena"
+    ],
+    "summary": "Practice Loop",
+    "description": "The one-question-at-a-time desk: the core loop's own routes carry the questions, the hints and the answers\n(POST /blocks/{topic}/next?room=, /attempts/{id}/hint, /attempts/{id}/answer). This says how long a sitting is,\nwhich topic of the room the loop would ask on next, and the room's topics. With P1_PRACTISE=blocks or the core\nloop off it answers 409, and the browser plays the fixed desk (GET /practice/{room}).",
+    "operationId": "practice_loop_api_students__sid__arena_practice__room__loop_get",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     },
+     {
+      "name": "room",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Room"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Practice Loop Api Students  Sid  Arena Practice  Room  Loop Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/api/students/{sid}/arena/practice/{room}": {
    "get": {
     "tags": [
@@ -8293,6 +8515,70 @@
          "type": "object",
          "additionalProperties": true,
          "title": "Response Practice Check Api Students  Sid  Arena Practice  Room  Check Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/students/{sid}/arena/practice/{room}/finish-loop": {
+   "post": {
+    "tags": [
+     "arena"
+    ],
+    "summary": "Practice Finish Loop",
+    "description": "Record a sitting at the loop desk. The server reads what happened from the attempts themselves (answered,\nthe first try, the hints before it, a reveal), so the browser cannot claim more than it did. Same run record as\nthe fixed desk, so the Arena levels and the solo rate work as before. Sent twice, it is one run.",
+    "operationId": "practice_finish_loop_api_students__sid__arena_practice__room__finish_loop_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     },
+     {
+      "name": "room",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Room"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LoopFinish"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Practice Finish Loop Api Students  Sid  Arena Practice  Room  Finish Loop Post"
         }
        }
       }
@@ -8703,6 +8989,171 @@
          "type": "object",
          "additionalProperties": true,
          "title": "Response Sprint Finish Api Students  Sid  Arena Sprint  Run  Finish Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/students/{sid}/arena/market": {
+   "post": {
+    "tags": [
+     "arena"
+    ],
+    "summary": "Market Start",
+    "description": "A new market: three hidden dice and a seed, kept server-side. An unfinished run is dropped, as the sprint does.",
+    "operationId": "market_start_api_students__sid__arena_market_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Market Start Api Students  Sid  Arena Market Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/students/{sid}/arena/market/{run}/quote": {
+   "post": {
+    "tags": [
+     "arena"
+    ],
+    "summary": "Market Quote",
+    "description": "One round: the engine fills the two-sided quote against its traders. Returns this round's fills and the next state.",
+    "operationId": "market_quote_api_students__sid__arena_market__run__quote_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     },
+     {
+      "name": "run",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Run"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MarketQuote"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Market Quote Api Students  Sid  Arena Market  Run  Quote Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/students/{sid}/arena/market/{run}/finish": {
+   "post": {
+    "tags": [
+     "arena"
+    ],
+    "summary": "Market Finish",
+    "description": "Score by code from the engine's own metrics, record it, and only now reveal the dice and the true value.",
+    "operationId": "market_finish_api_students__sid__arena_market__run__finish_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     },
+     {
+      "name": "run",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Run"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Market Finish Api Students  Sid  Arena Market  Run  Finish Post"
         }
        }
       }
@@ -11353,7 +11804,7 @@
   "/api/students/{sid}/topics/{topic}/check/answers": {
    "post": {
     "summary": "Topic Check Answers",
-    "description": "Grade a topic check on the server, as a block's answers are graded (same key, same grader). It shows the\nstudent where they stand and writes no evidence.",
+    "description": "Grade a topic check on the server, as a block's answers are graded (same key, same grader). It shows the\nstudent where they stand; the planner's evidence log is untouched, and each answer also goes to the core loop\n(once, however often the same request is sent).",
     "operationId": "topic_check_answers_api_students__sid__topics__topic__check_answers_post",
     "parameters": [
      {
@@ -14925,6 +15376,7 @@
     "properties": {
      "file": {
       "type": "string",
+      "format": "binary",
       "contentMediaType": "application/octet-stream",
       "title": "File"
      },
@@ -15753,6 +16205,74 @@
     "title": "DraftIn",
     "description": "What an admin knows about a new course: its details and its syllabus page."
    },
+   "ExamIn": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "maxLength": 80,
+      "minLength": 1,
+      "title": "Id"
+     },
+     "course_id": {
+      "type": "string",
+      "maxLength": 40,
+      "minLength": 1,
+      "title": "Course Id"
+     },
+     "starts_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Starts At"
+     },
+     "ends_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Ends At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "course_id",
+     "starts_at",
+     "ends_at"
+    ],
+    "title": "ExamIn"
+   },
+   "ExamTimetableIn": {
+    "properties": {
+     "exams": {
+      "items": {
+       "$ref": "#/components/schemas/ExamIn"
+      },
+      "type": "array",
+      "maxItems": 40,
+      "minItems": 1,
+      "title": "Exams"
+     },
+     "target_grade": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "A",
+         "B",
+         "C"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Target Grade"
+     }
+    },
+    "type": "object",
+    "required": [
+     "exams"
+    ],
+    "title": "ExamTimetableIn"
+   },
    "FastForward": {
     "properties": {
      "days": {
@@ -16297,6 +16817,54 @@
     },
     "type": "object",
     "title": "LiveIn"
+   },
+   "LoopFinish": {
+    "properties": {
+     "attempts": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "maxItems": 20,
+      "title": "Attempts"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "attempts"
+    ],
+    "title": "LoopFinish"
+   },
+   "MarketQuote": {
+    "properties": {
+     "bid": {
+      "type": "integer",
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "title": "Bid"
+     },
+     "ask": {
+      "type": "integer",
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "title": "Ask"
+     },
+     "size": {
+      "type": "integer",
+      "maximum": 5.0,
+      "minimum": 1.0,
+      "title": "Size",
+      "default": 1
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "bid",
+     "ask"
+    ],
+    "title": "MarketQuote"
    },
    "MemoryEdit": {
     "properties": {
@@ -17550,6 +18118,59 @@
     ],
     "title": "RestoreRequest"
    },
+   "RevisionPlanIn": {
+    "properties": {
+     "target_grade": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "A",
+         "B",
+         "C"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Target Grade"
+     },
+     "available_minutes_by_date": {
+      "anyOf": [
+       {
+        "additionalProperties": {
+         "type": "integer",
+         "maximum": 1440.0,
+         "minimum": 0.0
+        },
+        "propertyNames": {
+         "format": "date"
+        },
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Available Minutes By Date"
+     },
+     "at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "At"
+     }
+    },
+    "type": "object",
+    "title": "RevisionPlanIn"
+   },
    "ScenarioIn": {
     "properties": {
      "students": {
@@ -18577,6 +19198,17 @@
        }
       ],
       "title": "Session Id"
+     },
+     "thread_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Thread Id"
      },
      "lane": {
       "anyOf": [

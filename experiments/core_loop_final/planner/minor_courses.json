@@ -1,0 +1,770 @@
+{
+  "CBX100": {
+    "contact_hours": 6.0,
+    "credits": 4.5,
+    "curriculum_page": 5,
+    "existing_alias": false,
+    "ltp": [
+      3.0,
+      0.0,
+      3.0
+    ],
+    "semester": 3,
+    "title": "Heat Transfer"
+  },
+  "CBX101": {
+    "contact_hours": 5.0,
+    "credits": 3.5,
+    "curriculum_page": 5,
+    "existing_alias": false,
+    "ltp": [
+      2.0,
+      0.0,
+      3.0
+    ],
+    "semester": 4,
+    "title": "Mechanical Operations"
+  },
+  "CBX102": {
+    "contact_hours": 3.0,
+    "credits": 3,
+    "curriculum_page": 5,
+    "existing_alias": false,
+    "ltp": [
+      3.0,
+      0.0,
+      0.0
+    ],
+    "semester": 4,
+    "title": "Mass Transfer-I"
+  },
+  "CBX103": {
+    "contact_hours": 3.0,
+    "credits": 3,
+    "curriculum_page": 5,
+    "existing_alias": false,
+    "ltp": [
+      3.0,
+      0.0,
+      0.0
+    ],
+    "semester": 4,
+    "title": "Chemical Reaction Engineering-I"
+  },
+  "CBX104": {
+    "contact_hours": 3.0,
+    "credits": 3,
+    "curriculum_page": 5,
+    "existing_alias": false,
+    "ltp": [
+      3.0,
+      0.0,
+      0.0
+    ],
+    "semester": 5,
+    "title": "Chemical Process Technology"
+  },
+  "CEX100": {
+    "contact_hours": 4.0,
+    "credits": 4,
+    "curriculum_page": 10,
+    "existing_alias": false,
+    "ltp": [
+      3.0,
+      1.0,
+      0.0
+    ],
+    "semester": 3,
+    "title": "Structural Mechanics"
+  },
+  "CEX101": {
+    "contact_hours": 5.0,
+    "credits": 4,
+    "curriculum_page": 10,
+    "existing_alias": false,
+    "ltp": [
+      3.0,
+      0.0,
+      2.0
+    ],
+    "semester": 4,
+    "title": "Civil Engineering Materials"
+  },
+  "CEX102": {
+    "contact_hours": 6.0,
+    "credits": 5,
+    "curriculum_page": 10,
+    "existing_alias": false,
+    "ltp": [
+      3.0,
+      1.0,
+      2.0
+    ],
+    "semester": 5,
+    "title": "Transportation Engineering-I"
+  },
+  "CEX103": {
+    "contact_hours": 3.0,
+    "credits": 3,
+    "curriculum_page": 10,
+    "existing_alias": false,
+    "ltp": [
+      1.0,
+      2.0,
+      0.0
+    ],
+    "semester": 6,
+    "title": "Infrastructure Drawing and Estimation"
+  },
+  "CSX06": {
+    "contact_hours": 6.0,
+    "credits": 4.5,
+    "curriculum_page": 25,
+    "existing_alias": true,
+    "ltp": [
+      3.0,
+      0.0,
+      3.0
+    ],
+    "semester": 3,
+    "title": "Algorithm"
+  },
+  "CSX08": {
+    "contact_hours": 4.0,
+    "credits": 3,
+    "curriculum_page": 20,
+    "existing_alias": true,
+    "ltp": [
+      2.0,
+      0.0,
+      2.0
+    ],
+    "semester": 3,
+    "title": "Artificial Intelligence Concepts"
+  },
+  "CSX12": {
+    "contact_hours": 5.0,
+    "credits": 4,
+    "curriculum_page": 20,
+    "existing_alias": true,
+    "ltp": [
+      3.0,
+      0.0,
+      2.0
+    ],
+    "semester": 4,
+    "title": "Database and Warehousing"
+  },
+  "CSX19": {
+    "contact_hours": 6.0,
+    "credits": 4.5,
+    "curriculum_page": 25,
+    "existing_alias": true,
+    "ltp": [
+      3.0,
+      0.0,
+      3.0
+    ],
+    "semester": 5,
+    "title": "Operating System"
+  },
+  "CSX21": {
+    "contact_hours": 6.0,
+    "credits": 4.5,
+    "curriculum_page": 20,
+    "existing_alias": true,
+    "ltp": [
+      3.0,
+      0.0,
+      3.0
+    ],
+    "semester": 5,
+    "title": "Machine Learning"
+  },
+  "CSX25": {
+    "contact_hours": 5.0,
+    "credits": 4,
+    "curriculum_page": 25,
+    "existing_alias": true,
+    "ltp": [
+      3.0,
+      0.0,
+      2.0
+    ],
+    "semester": 6,
+    "title": "Cyber Security"
+  },
+  "CSX26": {
+    "contact_hours": 6.0,
+    "credits": 4.5,
+    "curriculum_page": 20,
+    "existing_alias": true,
+    "ltp": [
+      3.0,
+      0.0,
+      3.0
+    ],
+    "semester": 6,
+    "title": "Deep Learning"
+  },
+  "ECX100": {
+    "contact_hours": 4.0,
+    "credits": 4,
+    "curriculum_page": 30,
+    "existing_alias": false,
+    "ltp": [
+      3.0,
+      1.0,
+      0.0
+    ],
+    "semester": 3,
+    "title": "Signals and Systems"
+  },
+  "ECX101": {
+    "contact_hours": 5.0,
+    "credits": 4,
+    "curriculum_page": 30,
+    "existing_alias": false,
+    "ltp": [
+      3.0,
+      0.0,
+      2.0
+    ],
+    "semester": 4,
+    "title": "Digital Electronics"
+  },
+  "ECX102": {
+    "contact_hours": 5.0,
+    "credits": 4,
+    "curriculum_page": 30,
+    "existing_alias": false,
+    "ltp": [
+      3.0,
+      0.0,
+      2.0
+    ],
+    "semester": 5,
+    "title": "Analog Communication"
+  },
+  "ECX103": {
+    "contact_hours": 5.0,
+    "credits": 4,
+    "curriculum_page": 30,
+    "existing_alias": false,
+    "ltp": [
+      3.0,
+      0.0,
+      2.0
+    ],
+    "semester": 6,
+    "title": "Digital Communication"
+  },
+  "EPX100": {
+    "contact_hours": 4.0,
+    "credits": 4,
+    "curriculum_page": 58,
+    "existing_alias": false,
+    "ltp": [
+      3.0,
+      1.0,
+      0.0
+    ],
+    "semester": 3,
+    "title": "Quantum Physics"
+  },
+  "EPX101": {
+    "contact_hours": 6.0,
+    "credits": 4.5,
+    "curriculum_page": 59,
+    "existing_alias": false,
+    "ltp": [
+      3.0,
+      0.0,
+      3.0
+    ],
+    "semester": 3,
+    "title": "Optics and Lasers"
+  },
+  "EPX102": {
+    "contact_hours": 4.0,
+    "credits": 4,
+    "curriculum_page": 58,
+    "existing_alias": false,
+    "ltp": [
+      3.0,
+      1.0,
+      0.0
+    ],
+    "semester": 4,
+    "title": "Electromagnetism"
+  },
+  "EPX103": {
+    "contact_hours": 3.0,
+    "credits": 3,
+    "curriculum_page": 60,
+    "existing_alias": false,
+    "ltp": [
+      2.0,
+      1.0,
+      0.0
+    ],
+    "semester": 4,
+    "title": "Introductory Statistical Mechanics"
+  },
+  "EPX104": {
+    "contact_hours": 5.0,
+    "credits": 3.5,
+    "curriculum_page": 60,
+    "existing_alias": false,
+    "ltp": [
+      2.0,
+      0.0,
+      3.0
+    ],
+    "semester": 5,
+    "title": "Computational Techniques"
+  },
+  "EPX105": {
+    "contact_hours": 6.0,
+    "credits": 5,
+    "curriculum_page": 58,
+    "existing_alias": false,
+    "ltp": [
+      3.0,
+      1.0,
+      2.0
+    ],
+    "semester": 5,
+    "title": "Solid State Physics"
+  },
+  "EPX106": {
+    "contact_hours": 4.0,
+    "credits": 3,
+    "curriculum_page": 59,
+    "existing_alias": false,
+    "ltp": [
+      2.0,
+      0.0,
+      2.0
+    ],
+    "semester": 5,
+    "title": "Instrumentation Techniques"
+  },
+  "HSX100": {
+    "contact_hours": 4.0,
+    "credits": 4,
+    "curriculum_page": 40,
+    "existing_alias": false,
+    "ltp": [
+      3.0,
+      1.0,
+      0.0
+    ],
+    "semester": 6,
+    "title": "Environmental Economics",
+    "title_source_page": 36
+  },
+  "HSX18": {
+    "contact_hours": 3.0,
+    "credits": 3,
+    "curriculum_page": 40,
+    "existing_alias": true,
+    "ltp": [
+      2.0,
+      1.0,
+      0.0
+    ],
+    "semester": 4,
+    "title": "People Management"
+  },
+  "HSX35": {
+    "contact_hours": 4.0,
+    "credits": 4,
+    "curriculum_page": 40,
+    "existing_alias": true,
+    "ltp": [
+      3.0,
+      1.0,
+      0.0
+    ],
+    "semester": 3,
+    "title": "Mathematical Statistics"
+  },
+  "HSX43": {
+    "contact_hours": 4.0,
+    "credits": 4,
+    "curriculum_page": 40,
+    "existing_alias": true,
+    "ltp": [
+      3.0,
+      1.0,
+      0.0
+    ],
+    "semester": 4,
+    "title": "Econometrics-I"
+  },
+  "HSX44": {
+    "contact_hours": 6.0,
+    "credits": 5,
+    "curriculum_page": 40,
+    "existing_alias": true,
+    "ltp": [
+      3.0,
+      1.0,
+      2.0
+    ],
+    "semester": 5,
+    "title": "Econometrics-II"
+  },
+  "HSX45": {
+    "contact_hours": 4.0,
+    "credits": 4,
+    "curriculum_page": 40,
+    "existing_alias": true,
+    "ltp": [
+      3.0,
+      1.0,
+      0.0
+    ],
+    "semester": 5,
+    "title": "Mathematical Economics"
+  },
+  "HSX51": {
+    "contact_hours": 4.0,
+    "credits": 4,
+    "curriculum_page": 40,
+    "existing_alias": true,
+    "ltp": [
+      3.0,
+      1.0,
+      0.0
+    ],
+    "semester": 6,
+    "title": "Indian Financial System"
+  },
+  "HSX58": {
+    "contact_hours": 4.0,
+    "credits": 4,
+    "curriculum_page": 40,
+    "existing_alias": true,
+    "ltp": [
+      3.0,
+      1.0,
+      0.0
+    ],
+    "semester": 7,
+    "title": "Financial Analytics"
+  },
+  "HSX61": {
+    "contact_hours": 4.0,
+    "credits": 4,
+    "curriculum_page": 40,
+    "existing_alias": true,
+    "ltp": [
+      3.0,
+      1.0,
+      0.0
+    ],
+    "semester": 7,
+    "title": "Corporate Finance"
+  },
+  "MEX12": {
+    "contact_hours": 4.0,
+    "credits": 4,
+    "curriculum_page": 48,
+    "existing_alias": true,
+    "ltp": [
+      3.0,
+      1.0,
+      0.0
+    ],
+    "semester": 3,
+    "title": "Thermodynamics"
+  },
+  "MEX18": {
+    "contact_hours": 6.0,
+    "credits": 5,
+    "curriculum_page": 48,
+    "existing_alias": true,
+    "ltp": [
+      3.0,
+      1.0,
+      2.0
+    ],
+    "semester": 4,
+    "title": "Heat and Mass Transfer"
+  },
+  "MEX25": {
+    "contact_hours": 4.0,
+    "credits": 2.5,
+    "curriculum_page": 48,
+    "existing_alias": true,
+    "ltp": [
+      1.0,
+      0.0,
+      3.0
+    ],
+    "semester": 5,
+    "title": "Engineering Software Laboratory"
+  },
+  "MEX31": {
+    "contact_hours": 6,
+    "credits": 5,
+    "curriculum_page": 49,
+    "existing_alias": true,
+    "ltp": [
+      3,
+      1,
+      2
+    ],
+    "semester": 6,
+    "title": "Applied Thermodynamics and Turbomachinery"
+  },
+  "MMX100": {
+    "contact_hours": 3.0,
+    "credits": 3,
+    "curriculum_page": 53,
+    "existing_alias": false,
+    "ltp": [
+      3.0,
+      0.0,
+      0.0
+    ],
+    "semester": 3,
+    "title": "Introduction to Metallurgical and Materials Engineering"
+  },
+  "MMX101": {
+    "contact_hours": 6.0,
+    "credits": 4.5,
+    "curriculum_page": 53,
+    "existing_alias": false,
+    "ltp": [
+      3.0,
+      0.0,
+      3.0
+    ],
+    "semester": 4,
+    "title": "Techniques of Materials Characterization"
+  },
+  "MMX102": {
+    "contact_hours": 3.0,
+    "credits": 3,
+    "curriculum_page": 53,
+    "existing_alias": false,
+    "ltp": [
+      3.0,
+      0.0,
+      0.0
+    ],
+    "semester": 5,
+    "title": "Engineering Polymers"
+  },
+  "MMX103": {
+    "contact_hours": 3.0,
+    "credits": 3,
+    "curriculum_page": 53,
+    "existing_alias": false,
+    "ltp": [
+      3.0,
+      0.0,
+      0.0
+    ],
+    "semester": 6,
+    "title": "Functional Materials"
+  },
+  "MMX104": {
+    "contact_hours": 3.0,
+    "credits": 3,
+    "curriculum_page": 53,
+    "existing_alias": false,
+    "ltp": [
+      3.0,
+      0.0,
+      0.0
+    ],
+    "semester": 7,
+    "title": "Semiconductor Materials and Devices"
+  },
+  "PHX05": {
+    "contact_hours": 3.0,
+    "credits": 3,
+    "curriculum_page": 59,
+    "existing_alias": true,
+    "ltp": [
+      3.0,
+      0.0,
+      0.0
+    ],
+    "semester": 4,
+    "title": "Fuel Cell Fundamentals"
+  },
+  "PHX06": {
+    "contact_hours": 3.0,
+    "credits": 3,
+    "curriculum_page": 59,
+    "existing_alias": true,
+    "ltp": [
+      3.0,
+      0.0,
+      0.0
+    ],
+    "semester": 5,
+    "title": "Energy Materials Processing"
+  },
+  "PHX100": {
+    "contact_hours": 3.0,
+    "credits": 3,
+    "curriculum_page": 59,
+    "existing_alias": false,
+    "ltp": [
+      3.0,
+      0.0,
+      0.0
+    ],
+    "semester": 3,
+    "title": "Energy Storage Fundamentals"
+  },
+  "PHX101": {
+    "contact_hours": 3.0,
+    "credits": 3,
+    "curriculum_page": 58,
+    "existing_alias": false,
+    "ltp": [
+      3.0,
+      0.0,
+      0.0
+    ],
+    "semester": 6,
+    "title": "Engineering Optics"
+  },
+  "PHX102": {
+    "contact_hours": 4.0,
+    "credits": 4,
+    "curriculum_page": 59,
+    "existing_alias": false,
+    "ltp": [
+      3.0,
+      1.0,
+      0.0
+    ],
+    "semester": 6,
+    "title": "Power Sources for Electric Vehicles"
+  },
+  "PHX103": {
+    "contact_hours": 3.0,
+    "credits": 3,
+    "curriculum_page": 58,
+    "existing_alias": false,
+    "ltp": [
+      3.0,
+      0.0,
+      0.0
+    ],
+    "semester": 6,
+    "title": "Laser Physics"
+  },
+  "PHX104": {
+    "contact_hours": 3.0,
+    "credits": 3,
+    "curriculum_page": 59,
+    "existing_alias": false,
+    "ltp": [
+      3.0,
+      0.0,
+      0.0
+    ],
+    "semester": 6,
+    "title": "Electron Microscopy"
+  },
+  "PHX105": {
+    "contact_hours": 3.0,
+    "credits": 3,
+    "curriculum_page": 60,
+    "existing_alias": false,
+    "ltp": [
+      2.0,
+      1.0,
+      0.0
+    ],
+    "semester": 6,
+    "title": "Quantum Computation"
+  },
+  "PHX106": {
+    "contact_hours": 3.0,
+    "credits": 3,
+    "curriculum_page": 58,
+    "existing_alias": false,
+    "ltp": [
+      2.0,
+      1.0,
+      0.0
+    ],
+    "semester": 6,
+    "title": "Device Modeling and Design"
+  },
+  "PHX107": {
+    "contact_hours": 3.0,
+    "credits": 3,
+    "curriculum_page": 58,
+    "existing_alias": false,
+    "ltp": [
+      3.0,
+      0.0,
+      0.0
+    ],
+    "semester": 7,
+    "title": "Science and Technology of Nanomaterials"
+  },
+  "PHX108": {
+    "contact_hours": 3.0,
+    "credits": 3,
+    "curriculum_page": 58,
+    "existing_alias": false,
+    "ltp": [
+      3.0,
+      0.0,
+      0.0
+    ],
+    "semester": 7,
+    "title": "Optical Quantum Communication"
+  },
+  "PHX109": {
+    "contact_hours": 3.0,
+    "credits": 3,
+    "curriculum_page": 58,
+    "existing_alias": false,
+    "ltp": [
+      3.0,
+      0.0,
+      0.0
+    ],
+    "semester": 7,
+    "title": "Photovoltaics: Concepts and Applications"
+  },
+  "PHX110": {
+    "contact_hours": 3.0,
+    "credits": 3,
+    "curriculum_page": 59,
+    "existing_alias": false,
+    "ltp": [
+      3.0,
+      0.0,
+      0.0
+    ],
+    "semester": 8,
+    "title": "Thin Film Technology"
+  },
+  "PHX111": {
+    "contact_hours": 3.0,
+    "credits": 3,
+    "curriculum_page": 59,
+    "existing_alias": false,
+    "ltp": [
+      3.0,
+      0.0,
+      0.0
+    ],
+    "semester": 8,
+    "title": "Emerging Technologies in Photonics"
+  }
+}

@@ -17,7 +17,7 @@ from pydantic import BaseModel, Field
 
 from experiments.prototype_1_3.orchestrator import PlanInvalid
 
-from prototype.api import db, grading, kg_read, onboarding
+from prototype.api import core_loop_runtime, db, grading, kg_read, onboarding
 from prototype.api.engine import world
 from prototype.api.engine2 import fit_band, rapid_fire as RF
 from prototype.api.explain import topic_name
@@ -172,6 +172,9 @@ def rapid_answer(sid: str, body: Answer) -> dict:
             cur.execute("INSERT INTO p1_rapid_fire (student_id, seq, item_id, micro, correct, dont_know, seconds) "
                         "VALUES (%s,%s,%s,%s,%s,%s,%s)",
                         (sid, len(rows), body.item_id, d.item.micro, correct, body.dont_know, body.seconds))
+        # the loop learns from every rapid-fire answer too (once: the key is this answer's place in the check)
+        core_loop_runtime.bridge(w, sid, d.item.micro, kg_read.question_id(body.item_id), source="rapid_fire",
+                                 key=str(len(rows)), correct=correct, seconds=body.seconds)
         answers = answers + [(d.item, correct, body.dont_know)]
         rows = rows + [{"seconds": body.seconds}]
         nxt = RF.decide(cands, answers, sid)

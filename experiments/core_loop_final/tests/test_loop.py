@@ -10,7 +10,7 @@ from experiments.core_loop_final import nightly
 from experiments.core_loop_final.config import LoopConfig
 from experiments.core_loop_final.core import AnswerEvent, Item
 from experiments.core_loop_final.engine import CoreLoop
-from experiments.core_loop_final.models import LKT_FEATURES, load_lkt_weights
+from experiments.core_loop_final.items import ItemConfig
 from experiments.core_loop_final.store import MemoryStore
 
 T0 = datetime(2026, 12, 1, 9, tzinfo=UTC)
@@ -38,13 +38,13 @@ def loop():
     return lp
 
 
-def test_lkt_opens_and_both_models_are_logged(loop):
+def test_irt_picks_from_the_first_answer_and_is_logged(loop):
     d = loop.next_question("A", "s", T0)
-    assert d.mode == "practice" and d.model == "lkt" and 0 < d.p < 1
+    assert d.mode == "practice" and d.model == "irt" and 0 < d.p < 1
     loop.record_answer(AnswerEvent("e1", "A", "s", d.item_id, T0, d.mode, True, True))
     row = loop.store.log[0]
-    assert 0 < row["p_lkt"] < 1 and 0 < row["p_irt"] < 1 and len(row["x_lkt"]) == len(LKT_FEATURES)
-    assert row["stage"] == "lkt" and row["calib_ok"]
+    assert row["p_irt"] == pytest.approx(d.p) and row["stage"] == "irt" and row["calib_ok"]
+    assert not {"p_lkt", "x_lkt", "lkt_version", "gate_version"} & set(row)
 
 
 def test_learner_prior_new_skill_starts_at_learner_ability(loop):
@@ -135,23 +135,26 @@ def test_duplicate_event_is_ignored(loop):
     assert out["duplicate"] and len(loop.store.log) == 1 and loop.store.learners["A"].n == 1
 
 
-def test_switch_to_irt_needs_gate_and_readiness():
-    st = MemoryStore()
-    lp = CoreLoop(st)
-    items = bank("s", n_practice=40)
-    lp.register_items(items)
-    st._ensure(lp.icfg)
-    st.adopt_items({it.id: (it.difficulty and (it.difficulty - 5.5) / 1.5, 0.2, 30, True, 0) for it in items}, {})
-    lp = CoreLoop(st)
-    for n in range(8):
-        answer(lp, "A", "s", T0 + timedelta(minutes=n), n % 3 != 0, n)
-    assert lp.next_question("A", "s", T0 + timedelta(hours=1)).model == "lkt"  # gate still closed
-    st.adopt_gate(True, {})
-    lp = CoreLoop(st)
-    assert lp.next_question("A", "s", T0 + timedelta(hours=1)).model == "irt"
-    st.adopt_gate(False, {})
-    lp = CoreLoop(st)
-    assert lp.next_question("A", "s", T0 + timedelta(hours=2)).model == "lkt"  # gate closed again: back to LKT
+def test_irt_picks_every_question_with_no_switch(loop):
+    """No calibrated question and no nightly evidence needed: IRT picks from the first answer to the last."""
+    models = {answer(loop, "A", "s", T0 + timedelta(minutes=n), n % 3 != 0, n)[0].model for n in range(10)}
+    assert models == {"irt"}
+
+
+def test_a_skill_saved_in_the_lkt_stage_moves_to_irt(loop):
+    answer(loop, "A", "s", T0, True, 0)
+    loop.store.skills[("A", "s")]["stage"] = "lkt"  # a row written before the IRT-only engine
+    assert loop.next_question("A", "s", T0 + timedelta(minutes=1)).model == "irt"
+    assert loop.store.skills[("A", "s")]["stage"] == "irt"
+
+
+def test_harder_question_gets_lower_chance_from_the_first_answer(loop):
+    """The pick is IRT's: same learner, same skill, a higher authored difficulty means a lower predicted chance."""
+    from experiments.core_loop_final import core
+    st, g = core.SkillState("A", "s"), loop.store.lock_learner("A")
+    easy, hard = (Item("x", "s", "f", "numeric", None, d) for d in (2, 9))
+    assert core.predict(st, g, easy, loop.v, loop.icfg, loop.cfg) > core.predict(st, g, hard, loop.v, loop.icfg,
+                                                                                    loop.cfg)
 
 
 def test_next_skill_prefers_due_reviews_then_prerequisites(loop):
@@ -192,43 +195,17 @@ def test_nightly_calibrates_and_versions_items():
     params = store.item_versions[-1]["params"]
     cal = {k: v for k, v in params.items() if v[3]}
     assert len(store.item_versions) > 2 and len(cal) >= 5
-    assert all(v[2] >= 10 for v in cal.values())
+    assert all(v[2] >= ItemConfig().min_n for v in cal.values())
     hard = [v[0] for k, v in cal.items() if store.items[k].difficulty >= 8]
     easy = [v[0] for k, v in cal.items() if store.items[k].difficulty <= 3]
     if hard and easy:
         assert sum(hard) / len(hard) > sum(easy) / len(easy)
 
 
-def test_gate_opens_only_with_enough_pairs_and_better_irt():
+def test_nightly_runs_calibration_and_fsrs_only():
     store = MemoryStore()
     CoreLoop(store)
-    now = T0
-    rows = [{"p_lkt": 0.5, "p_irt": 0.8 if y else 0.2, "first_correct": y, "item_calibrated": True, "at": now}
-            for y in [True, False] * 100]
-    store.log.extend(rows)
-    assert nightly.gate(store, now, LoopConfig())["irt_allowed"] is False  # 200 < 500 pairs
-    store.log.extend(rows * 2)
-    out = nightly.gate(store, now, LoopConfig())
-    assert out["irt_allowed"] is True and out["action"] == "adopted"
-    assert store.load_versions(CoreLoop(store).icfg).irt_allowed
-
-
-def test_lkt_refit_adopts_only_when_better_on_held_out():
-    store = MemoryStore()
-    CoreLoop(store)
-    rng = random.Random(1)
-    true_w = [0.5, -1.0, 0.8, -0.6, 0.3, 0.1, -0.1, 0.05, 0.2]
-    for i in range(8000):
-        x = [1.0, rng.gauss(0, 1), math.log1p(rng.randint(0, 9)), math.log1p(rng.randint(0, 9)), rng.uniform(-2, 2),
-             math.log1p(rng.randint(0, 99)), math.log1p(rng.randint(0, 99)), rng.uniform(-5, 5),
-             float(rng.random() < .2)]
-        p = 1 / (1 + math.exp(-sum(a * b for a, b in zip(x, true_w, strict=False))))
-        store.log.append({"learner_id": f"L{i % 400}", "x_lkt": x, "first_correct": rng.random() < p, "c": 0.0})
-    out = nightly.refit_lkt(store, LoopConfig())
-    assert out["action"] == "adopted" and out["held_out_logloss"] < out["current_logloss"]
-    out2 = nightly.refit_lkt(store, LoopConfig())
-    assert out2["action"] == "kept"  # same data again: no gain beyond the margin
-    assert store.lkt[-1]["weights"] != tuple(load_lkt_weights())
+    assert set(nightly.run_all(store, T0)) == {"calibrate_items", "refit_fsrs"}
 
 
 def test_fsrs_refit_waits_for_enough_reviews(loop):
@@ -251,7 +228,9 @@ def test_card_from_first_answer_when_configured():
     answer(lp, "A", "s", T0 - timedelta(days=1), False, "pre")
     prove(lp, "A", "s", T0)
     card = lp.store.load_skill("A", "s").card
-    assert card[0][1] == 1 and len(card) == 2  # Again the day before, then today's first answer
+    assert card[0][1] == 1  # the Again the day before
+    today = card[1:]  # every answer today counts, same-day ones included (FSRS-7)
+    assert len(today) >= 2 and all(datetime.fromisoformat(a).date() == T0.date() for a, _ in today)
 
 
 def test_review_waits_for_the_start_of_the_next_day(loop):
