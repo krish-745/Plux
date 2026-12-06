@@ -62,3 +62,10 @@ def test_an_open_elective_registered_this_semester_does_not_use_a_slot_left():
     assert "OE3001" in res.semesters[3] and not any(c.startswith("OE") for s in (4, 5, 7) for c in res.semesters[s])
     plan = {"semesters": {str(s): cs for s, cs in res.semesters.items()}, "programme": res.programme}
     assert verify_plan(plan, profile, kg, states, {}) == []
+
+
+def test_an_assumed_slot_count_seeds_from_the_programme_open_slots_ahead():
+    kg, profile, _ = _world(2)
+    assert macro.open_slots_ahead(profile, kg) == 3  # IDE-I, IDE-II, IDE-III; HSS-I is not an open slot
+    other = profile.model_copy(update={"programme": "B.Tech Chemical Engineering"})
+    assert macro.open_slots_ahead(other, kg) is None  # no curriculum for it: the profile's own number stands

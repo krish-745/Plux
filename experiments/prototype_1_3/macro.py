@@ -131,6 +131,16 @@ def requirements(profile: StudentProfile, kg: KnowledgeGraph) -> Requirements:
     return r
 
 
+def open_slots_ahead(profile: StudentProfile, kg: KnowledgeGraph) -> int | None:
+    """How many of the programme's open (IDE-) slots are still ahead of a student, or None when the catalogue holds
+    no curriculum for their programme (then there is nothing to count). `requirements` is read at call time, so the
+    app's per-programme view (programmes.install) applies."""
+    req = requirements(profile, kg)
+    if not (req.cores or req.slots or req.backlog_cores or req.missed_slots):
+        return None
+    return sum(1 for s in req.slots if open_slot(s))
+
+
 def semesters(profile: StudentProfile) -> list[int]:
     return list(range(profile.current_semester, profile.last_semester + 1))
 
