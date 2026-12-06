@@ -4442,12 +4442,12 @@
           {
             "id": "mips_arithmetic_memory",
             "name": "Arithmetic, load and store instructions",
-            "home_course": "CSX16"
+            "home_course": "CSX07"
           },
           {
             "id": "mips_branches_procedures",
             "name": "Branches, loops and procedure calls with the stack",
-            "home_course": "CSX16"
+            "home_course": "CSX07"
           },
           {
             "id": "addressing_modes",
@@ -6989,7 +6989,7 @@
           {
             "id": "io_subsystem_design",
             "name": "I/O subsystems and device characteristics",
-            "home_course": "CSX16"
+            "home_course": "CSX19"
           },
           {
             "id": "os_objectives",
@@ -7203,12 +7203,12 @@
           {
             "id": "cache_basics",
             "name": "Cache hits, misses, block size and cache size",
-            "home_course": "CSX16"
+            "home_course": "CSX19"
           },
           {
             "id": "amat",
             "name": "Average memory access time",
-            "home_course": "CSX16"
+            "home_course": "CSX19"
           },
           {
             "id": "logical_physical_addresses",
@@ -8933,17 +8933,17 @@
           {
             "id": "transforms_2d",
             "name": "2D translation, rotation, scaling and composition",
-            "home_course": "CSX24"
+            "home_course": "CSX28"
           },
           {
             "id": "transforms_3d",
             "name": "3D transformations",
-            "home_course": "CSX24"
+            "home_course": "CSX28"
           },
           {
             "id": "homogeneous_coordinates",
             "name": "Homogeneous coordinates",
-            "home_course": "CSX24"
+            "home_course": "CSX28"
           },
           {
             "id": "image_convolution",
@@ -10711,7 +10711,7 @@
           {
             "id": "compiler_vs_interpreter",
             "name": "Interpreters vs. compilers and the role of translation",
-            "home_course": "CSX22"
+            "home_course": "CSX36"
           },
           {
             "id": "pl_history_evolution",
@@ -13625,17 +13625,17 @@
           {
             "id": "client_server_p2p",
             "name": "Client-server and peer-to-peer architectures",
-            "home_course": "CSX62"
+            "home_course": "CSX52"
           },
           {
             "id": "middleware_distributed_objects",
             "name": "Middleware and distributed object systems",
-            "home_course": "CSX62"
+            "home_course": "CSX52"
           },
           {
             "id": "failure_timing_models",
             "name": "Synchronous vs. asynchronous models and fault models",
-            "home_course": "CSX62"
+            "home_course": "CSX52"
           },
           {
             "id": "cloud_economics_tco",
@@ -13697,22 +13697,22 @@
           {
             "id": "consensus_paxos_raft",
             "name": "Distributed consensus: FLP, Paxos and Raft",
-            "home_course": "CSX62"
+            "home_course": "CSX52"
           },
           {
             "id": "leader_election",
             "name": "Leader election: bully and ring algorithms",
-            "home_course": "CSX62"
+            "home_course": "CSX52"
           },
           {
             "id": "logical_clocks",
             "name": "Time ordering: Lamport and vector clocks",
-            "home_course": "CSX62"
+            "home_course": "CSX52"
           },
           {
             "id": "distributed_mutual_exclusion",
             "name": "Distributed mutual exclusion: Ricart-Agrawala, token ring",
-            "home_course": "CSX62"
+            "home_course": "CSX52"
           }
         ],
         "sections": [
@@ -13750,12 +13750,12 @@
           {
             "id": "containers_docker",
             "name": "Containers with Docker",
-            "home_course": "CSX62"
+            "home_course": "CSX52"
           },
           {
             "id": "kubernetes_orchestration",
             "name": "Container orchestration with Kubernetes",
-            "home_course": "CSX62"
+            "home_course": "CSX52"
           },
           {
             "id": "public_cloud_services",
@@ -13785,7 +13785,7 @@
           {
             "id": "mapreduce",
             "name": "MapReduce",
-            "home_course": "CSX62"
+            "home_course": "CSX52"
           },
           {
             "id": "cassandra",
@@ -14254,17 +14254,17 @@
           {
             "id": "logical_clocks",
             "name": "Time ordering: Lamport and vector clocks",
-            "home_course": "CSX62"
+            "home_course": "CSX52"
           },
           {
             "id": "clock_synchronization",
             "name": "Physical clock synchronisation: Cristian, Berkeley, NTP",
-            "home_course": "CSX62"
+            "home_course": "CSX55"
           },
           {
             "id": "distributed_snapshots",
             "name": "Distributed snapshots: Chandy-Lamport",
-            "home_course": "CSX62"
+            "home_course": "CSX55"
           },
           {
             "id": "edge_data_centers",
@@ -14298,12 +14298,12 @@
           {
             "id": "containers_docker",
             "name": "Containers with Docker",
-            "home_course": "CSX62"
+            "home_course": "CSX52"
           },
           {
             "id": "kubernetes_orchestration",
             "name": "Container orchestration with Kubernetes",
-            "home_course": "CSX62"
+            "home_course": "CSX52"
           },
           {
             "id": "edge_storage_kv",
@@ -14313,7 +14313,7 @@
           {
             "id": "kafka",
             "name": "Distributed logs and publish-subscribe streaming (Kafka)",
-            "home_course": "CSX62"
+            "home_course": "CSX55"
           },
           {
             "id": "edge_pipelines_mqtt_kafka",
