@@ -96,6 +96,33 @@ describe('the loop desk (#arena/practice/trees)', () => {
     expect(posts.at(-1)).toEqual({ url: '/arena/practice/trees/finish-loop', body: { attempts: ['a1', 'a2'] } })
   })
 
+  it('takes a typed number and a pick-several answer as typed', async () => {
+    let n = 0
+    const calls = server({
+      'GET .*/arena/practice/trees/loop$': () => json({ ...DESK, n: 2 }),
+      'POST .*/blocks/bst/next': () => {
+        n += 1
+        return json({ attempt_id: `m${n}`, topic: 'bst', mode: 'practice', reason: null, hints: 0, tries: 0, retry: false,
+          question: n === 1 ? { item_id: 'q1', text: 'How many nodes?', stem: null, options: null, format: 'numeric', source: 'Tutorial' }
+            : { item_id: 'q2', text: 'Which are balanced?', stem: null, options: ['AVL', 'Red-black', 'Linked list'], format: 'msq', source: 'Tutorial' } })
+      },
+      'POST .*/attempts/m\\d/answer$': () => json({ attempt_id: 'x', topic: 'bst', mode: 'practice', correct: true, retry: false, final: true, shown: false, recorded: true, certified: false, answer: '7', solution: 'Count them.' }),
+      'POST .*/finish-loop$': () => json({ alone: 2, tried: 2, solo: { alone: 2, tried: 2 } })
+    })
+    go('arena/practice/trees')
+    mvp(<ArenaScreen />)
+    await screen.findByText('How many nodes?')
+    fireEvent.change(screen.getByLabelText('Your answer'), { target: { value: '7' } })
+    await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Check' })))
+    await act(async () => fireEvent.click(await screen.findByRole('button', { name: 'Next question' })))
+    await screen.findByText('Which are balanced?')
+    fireEvent.click(screen.getByRole('checkbox', { name: /AVL/ }))
+    fireEvent.click(screen.getByRole('checkbox', { name: /Red-black/ }))
+    await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Check' })))
+    const answers = calls.filter((c) => /\/answer$/.test(c.url)).map((c) => (c.body as { response: unknown }).response)
+    expect(answers).toEqual(['7', [0, 1]])
+  })
+
   it('says so when nothing is left to ask, and posts no sitting', async () => {
     const calls = server({
       'GET .*/arena/practice/trees/loop$': () => json({ ...DESK, next_topic: 'bst' }),

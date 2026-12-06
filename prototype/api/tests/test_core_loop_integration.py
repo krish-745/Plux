@@ -17,6 +17,14 @@ def _log(event_id: str) -> dict | None:
         return cur.fetchone()
 
 
+def _log_like(prefix: str) -> dict | None:
+    from prototype.api import db
+
+    with db.cursor() as cur:
+        cur.execute("SELECT * FROM cl_answer_log WHERE event_id LIKE %s", (prefix + ":d%",))
+        return cur.fetchone()
+
+
 def _count(prefix: str, sid: str | None = None) -> int:
     from prototype.api import db
 
@@ -203,9 +211,9 @@ def test_a_bridged_answer_lands_once_however_often_it_is_sent(client):
     cl.bridge(w, sid, topic, qids[1], source="unit", key="k2", correct=None, shown=True)
     cl.bridge(w, sid, topic, qids[2], source="unit", key="k3", correct=None)  # ungradable: nothing
     assert _count("bridge:unit:", sid) == 2
-    ev = _log(f"bridge:unit:{sid}:{topic}::{qids[0]}:k1")
+    ev = _log_like(f"bridge:unit:{sid}:{topic}::{qids[0]}:k1")
     assert ev["first_correct"] is True and ev["hints"] == 1 and ev["active_ms"] == 12000 and ev["mode"] == "practice"
-    rv = _log(f"bridge:unit:{sid}:{topic}::{qids[1]}:k2")
+    rv = _log_like(f"bridge:unit:{sid}:{topic}::{qids[1]}:k2")
     assert rv["revealed"] is True and rv["first_correct"] is False
 
 
@@ -234,11 +242,14 @@ def test_rapid_fire_mock_topic_check_and_deck_answers_each_reach_the_loop_once(c
     m = client.get("/api/students/S028/mock").json()
     assert m["ready"], m.get("why")
     answers = [{"item_id": q["item_id"], "response": _right(q["item_id"]), "seconds": 40} for q in m["questions"]]
-    for _ in range(2):
-        assert client.post("/api/students/S028/mock/answers", json={"answers": answers, "seconds": 300}).status_code == 200
     from prototype.api import mock
 
     served = mock.build(w, "S028")["questions"]
+    assert client.post("/api/students/S028/mock/answers", json={"answers": answers, "seconds": 300}).status_code == 200
+    once = _count("bridge:mock:", "S028")
+    # the same request again: the served mock moves on after a sitting (400), or is graded again; either way, once
+    client.post("/api/students/S028/mock/answers", json={"answers": answers, "seconds": 300})
+    assert _count("bridge:mock:", "S028") == once
     expect = len([1 for q in served if _in_bank(q["topic"], q["item_id"])])
     assert _count("bridge:mock:", "S028") == expect
 
@@ -309,3 +320,22 @@ def test_exam_routes_save_read_back_and_plan_a_revision(client):
     assert plan.json()["target_grade_source"] == "saved"
     nothing = client.post("/api/students/S999/revision-plan", json={})
     assert nothing.status_code == 404
+
+
+def test_the_plan_desk_asks_through_the_loop_on_the_plan_s_own_topics(client):
+    client.post("/api/admin/reset")
+    sid, topic = _student_with_bank(client)
+    URL = f"/api/students/{sid}/arena"
+    desk = client.get(f"{URL}/practice/plan/loop").json()
+    assert desk["loop"] is True and topic in {t["topic"] for t in desk["topics"]}, "the plan desk's topics are the plan's"
+    first = desk["next_topic"]
+    assert first in {t["topic"] for t in desk["topics"]}
+    nx = _next(client, sid, first, room="plan")
+    assert nx["question"] is not None
+    out = client.post(f"/api/students/{sid}/attempts/{nx['attempt_id']}/answer",
+                      json={"response": _right(nx["question"]["item_id"]), "seconds": 12}).json()
+    assert out["recorded"]
+    fin = client.post(f"{URL}/practice/plan/finish-loop", json={"attempts": [nx["attempt_id"]]})
+    assert fin.status_code == 200 and fin.json()["tried"] == 1
+    other = client.post(f"{URL}/practice/trees/finish-loop", json={"attempts": [nx["attempt_id"]]})
+    assert other.status_code == 409, "an attempt belongs to the desk that asked it"

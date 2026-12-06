@@ -17,7 +17,13 @@ How it is wired (docs: experiments/core_loop_final/README.md and the integration
 - Reviews: CoreLoop's due reviews join the week's `reviews_due`.
 - Nightly: `core_loop_nightly` (item calibration, FSRS-7 refit; run_if_due, once per night) on the job queue, daily key.
 
+- Evidence from the host's other routes: rapid fire, the mock, the topic check and the daily deck grade as before and
+  also call bridge(), which records the answer on the loop once (stable event id).
+- Exams: PUT/GET /api/students/{sid}/exams and POST .../revision-plan wrap CoreLoop's exam timetable and revision plan.
+
 P1_LEARNING_ENGINE=d017 turns all of this off (rollback): no overlay, the practice routes answer 409.
+P1_PRACTISE=blocks sends the Arena practice desks back to their fixed set of questions (graded, no evidence to the loop
+from the desk itself); the bridges and the loop routes stay on.
 """
 
 from __future__ import annotations
@@ -32,6 +38,7 @@ from contextlib import contextmanager
 from datetime import UTC, date, datetime, time, timedelta
 from typing import Annotated, Literal
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from fastapi import APIRouter, HTTPException
 from psycopg.types.json import Jsonb
@@ -189,8 +196,12 @@ def bank_items(w) -> list[Item]:
             fam = _family_of(stems, i.question_id)
             cid = f"{topic}{SEP}{i.question_id}"
             mapping[cid] = i.item_id
+            # the time a student should need: only where the graph has one (from the marks or the format's median), not
+            # its placeholder; it turns on the loop's slow and rapid-guess signals for this question
+            res = w.kg.resources.get(i.item_id)
+            expected = res.minutes * 60_000.0 if res and res.time_basis != "default" and res.minutes > 0 else None
             out.append(Item(cid, topic, fam, fmt, len(opts) if fmt in ("mcq", "msq") else None,
-                            row.get("difficulty"), "holdout" if fam in hold else "practice", None))
+                            row.get("difficulty"), "holdout" if fam in hold else "practice", expected))
     with _bank_lock:
         _resource.clear()
         _resource.update(mapping)
@@ -307,8 +318,10 @@ def nightly(key: str, payload: dict) -> dict:
         out = jobs_nightly.run_if_due(PgStore(conn))  # takes its own lock and writes a marker row
     finally:
         conn.close()
-    nxt = date.today() + timedelta(days=1)
-    secs = (datetime.combine(nxt, time(LoopConfig().nightly_hour, 0)) - datetime.now()).total_seconds()
+    cfg = LoopConfig()  # the next run: nightly_hour tomorrow, in nightly_tz (the loop's own night boundary)
+    tz = ZoneInfo(cfg.nightly_tz)
+    nxt = datetime.now(tz).date() + timedelta(days=1)
+    secs = (datetime.combine(nxt, time(cfg.nightly_hour, 0), tzinfo=tz) - datetime.now(tz)).total_seconds()
     jobs.enqueue(NIGHTLY, nxt.isoformat(), delay_s=max(60.0, secs))
     return out
 
@@ -381,6 +394,7 @@ def bridge(w, sid: str, topic: str, question_id: str, *, source: str, key: str, 
 
         item_id = f"{topic}{SEP}{question_id}"
         now = now_for(w, sid)
+        key = f"{key}:d{math.floor(w.clock(sid))}"  # a retake on another student day is a new answer
         with _loop() as (loop, conn):
             conn.execute("SELECT pg_advisory_xact_lock(hashtext(%s))", (f"cl:{sid}",))
             it = conn.execute("SELECT active FROM cl_item WHERE item_id=%s", (item_id,)).fetchone()
