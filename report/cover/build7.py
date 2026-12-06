@@ -17,6 +17,8 @@ DRAW = ["first_version", "framing_a_problem", "getting_users", "visual_hierarchy
         "unit_economics", "case_study", "q_mental_arithmetic", "networks", "probability", "prototyping", "metrics", "scheduling",
         "search_trees", "statistics", "timed_sets", "recursion", "laws_of_ux", "q_estimation", "wireframing"]
 GROUND = "#0f100d"
+# the card families' hues, very faint, so the wall carries a little colour without competing with the hero
+HUES = ["rgb(127 167 224 / .13)", "rgb(229 143 168 / .12)", "rgb(95 184 166 / .12)", "rgb(217 180 74 / .12)", "rgb(169 143 216 / .13)", "rgb(224 138 60 / .12)", "rgb(143 211 166 / .11)"]
 
 def wall(hero, hero_at=(2, 1), cols=4, rows=5, top=40, tile=42, gap=4.4):
     left = (210 - cols * tile - (cols - 1) * gap) / 2
@@ -27,26 +29,33 @@ def wall(hero, hero_at=(2, 1), cols=4, rows=5, top=40, tile=42, gap=4.4):
             if (r, c) == hero_at:
                 hx, hy = x, y
                 continue
-            s += (f'<div class="a" style="left:{x:.1f}mm;top:{y:.1f}mm;width:{tile}mm;height:{tile}mm;border-radius:2.6mm;background:#181915;'
+            hue = HUES[i % len(HUES)]
+            s += (f'<div class="a" style="left:{x:.1f}mm;top:{y:.1f}mm;width:{tile}mm;height:{tile}mm;border-radius:2.6mm;'
+                  f'background:radial-gradient(90% 90% at 50% 100%,{hue},transparent 75%),#181915;'
                   f'box-shadow:inset 0 0 0 .25mm rgb(255 255 255 / .045)"><img src="{chalk(DRAW[i % len(DRAW)])}" style="width:100%;height:100%;opacity:.34" alt=""></div>')
             i += 1
     cx, cy = hx + tile / 2, hy + tile / 2
-    glow = f'<div class="a" style="inset:0;z-index:2;background:radial-gradient(52mm 46mm at {cx:.0f}mm {cy:.0f}mm,rgb(216 162 94 / .34),transparent 75%)"></div>'
+    glow = f'<div class="a" style="inset:0;z-index:2;background:radial-gradient(66mm 58mm at {cx:.0f}mm {cy:.0f}mm,rgb(216 162 94 / .40),transparent 75%)"></div>'
     w = 76
     return s + glow + f'<img class="a" src="{R(hero)}" style="left:{cx - w / 2:.1f}mm;top:{cy - w * 1.31 / 2:.1f}mm;width:{w}mm;transform:rotate(-3deg);z-index:5" alt="">'
 
-def glass(h=118):
-    """A deep frosted foot: blur rises out of the wall with no edge, tinted dark, warmed faintly by the hero's glow."""
-    m = "linear-gradient(180deg,transparent,#000 38%)"
-    return (f'<div class="a" style="left:0;right:0;bottom:0;height:{h}mm;z-index:8;backdrop-filter:blur(3.2mm) saturate(.7);-webkit-backdrop-filter:blur(3.2mm) saturate(.7);'
-            f'-webkit-mask-image:{m};mask-image:{m};background:linear-gradient(180deg,rgb(15 16 13 / .1),rgb(15 16 13 / .62) 46%,rgb(15 16 13 / .94) 82%)"></div>'
-            f'<div class="a" style="left:0;right:0;bottom:0;height:{h}mm;z-index:9;pointer-events:none;'
-            f'background:radial-gradient(70% 55% at 30% 100%,rgb(216 162 94 / .10),transparent 70%)"></div>')
+def glass(h=96):
+    """A progressive glass foot: stacked blur layers, each stronger and masked lower, so the blur ramps up with no edge;
+    a light dark tint under the type, warmed faintly by the hero's glow."""
+    layers = ""
+    for i, (blur, a0, a1) in enumerate([(0.4, 0, 30), (0.9, 15, 50), (1.8, 35, 70), (3.2, 55, 100)]):
+        m = f"linear-gradient(180deg,transparent {a0}%,#000 {a1}%)"
+        layers += (f'<div class="a" style="left:0;right:0;bottom:0;height:{h}mm;z-index:{8 + i};backdrop-filter:blur({blur}mm);-webkit-backdrop-filter:blur({blur}mm);'
+                   f'-webkit-mask-image:{m};mask-image:{m}"></div>')
+    tint = (f'<div class="a" style="left:0;right:0;bottom:0;height:{h}mm;z-index:12;pointer-events:none;'
+            f'background:linear-gradient(180deg,rgb(15 16 13 / 0),rgb(15 16 13 / .28) 45%,rgb(15 16 13 / .72)),'
+            f'radial-gradient(60% 70% at 18% 100%,rgb(216 162 94 / .20),transparent 70%),radial-gradient(55% 60% at 92% 100%,rgb(127 167 224 / .16),transparent 70%)"></div>')
+    return layers + tint
 
 def foot():
-    return (f'<img class="a" src="{IMG["mark"]}" style="left:16mm;bottom:22mm;width:44mm;z-index:12" alt="">'
-            f'<div class="a cap" style="left:16.6mm;bottom:15mm;z-index:12">End-term report</div>'
-            + b4.code(9, right=16, bottom=15).replace('class="code" style="', 'class="code" style="z-index:12;', 1))
+    return (f'<img class="a" src="{IMG["mark"]}" style="left:16mm;bottom:22mm;width:44mm;z-index:14" alt="">'
+            f'<div class="a cap" style="left:16.6mm;bottom:15mm;z-index:14">End-term report</div>'
+            + b4.code(9, right=16, bottom=15).replace('class="code" style="', 'class="code" style="z-index:14;', 1))
 
 COPY = [("Chalk, until you prove it.", "card-pitching-advanced"),
         ("Every skill starts as a sketch.", "card-mock_rounds-advanced"),
