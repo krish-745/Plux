@@ -12,7 +12,7 @@ import { forgetMemory, type LiveMeta, type Remembered, type Show, type Source } 
 import type { Turn } from '@/mvp/dock'
 import Icon from '@/base/Icon'
 import { useTrack } from '@/base/store'
-import { DocRef, MemoryNote, ReplyMarkdown, RetrievalGroup, StreamingText, ToolRun, hasMarkdown, type Doc } from '@/base/chat'
+import { DocRef, MemoryNote, ReplyMarkdown, RetrievalGroup, ToolRun, type Doc } from '@/base/chat'
 import type { DocKind } from '@/base/chat/parts/types'
 import { isStored, isUnsent, notebook, saveTurn } from '@/mvp/notebook'
 import { stopDeepen } from './agent'
@@ -105,7 +105,7 @@ export default function LiveReply({ t, onAsk, turnId }: { t: Live; onAsk?: (draf
       <ToolRun names={t.reads ? t.tools.filter((n) => n !== 'search_notes') : t.tools} />
       {t.reads && <RetrievalGroup chunks={t.reads} />}
       {t.text &&
-        (hasMarkdown(t.text) ? <ReplyMarkdown text={t.text} live={t.state === 'stream'} /> : <StreamingText text={t.text} live={t.state === 'stream'} />)}
+        <ReplyMarkdown text={t.text} live={t.state === 'stream'} />}
       {t.deepening === 'run' && (
         <div className="cht-deep" role="status" aria-live="polite">
           <span className="cht-spin" aria-hidden="true" />

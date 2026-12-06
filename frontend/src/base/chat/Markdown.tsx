@@ -1,7 +1,7 @@
 'use client'
 /**
  * Plux's reply as light markdown: paragraphs, lists, bold, italics, code, links and tables (react-markdown with
- * remark-gfm, so no raw HTML ever renders), and maths between dollar signs drawn by the KaTeX we already bundle.
+ * remark-gfm; HTML is never rendered, and tag-shaped text like vector<int> shows as written), and maths between dollar signs drawn by the KaTeX we already bundle.
  * Maths keeps MathText's Pandoc rule ($30 stays money): each maths segment is swapped for an inline code span holding a
  * marker before parsing, so markdown never touches the TeX, and the code renderer turns the marker back into KaTeX.
  * Images are dropped: a model-written image URL would be an outbound request (PS section 5).
@@ -18,19 +18,19 @@ const MARK = '⁣m' // invisible separator + m: never in a real reply
 
 type Maths = { tex: string; display: boolean }[]
 
+/** LaTeX's own delimiters, \[ … \] (display) and \( … \) (inline), which models also write. */
+const LATEX = /\\\[([\s\S]+?)\\\]|\\\((.+?)\\\)/g
+
 /** Code (fenced or inline) is left alone; in the rest, each maths segment becomes `⁣m<n>`. */
 export function protectMaths(text: string): { md: string; maths: Maths } {
   const maths: Maths = []
+  const mark = (_: string, block?: string, inline?: string) => {
+    maths.push({ tex: (block ?? inline)!, display: block !== undefined })
+    return '`' + MARK + (maths.length - 1) + '`'
+  }
   const md = text
     .split(/(```[\s\S]*?(?:```|$)|`[^`\n]*`)/g)
-    .map((part, i) =>
-      i % 2
-        ? part
-        : part.replace(SEGMENT, (_, block?: string, inline?: string) => {
-            maths.push({ tex: (block ?? inline)!, display: block !== undefined })
-            return '`' + MARK + (maths.length - 1) + '`'
-          })
-    )
+    .map((part, i) => (i % 2 ? part : part.replace(LATEX, mark).replace(SEGMENT, mark)))
     .join('')
   return { md, maths }
 }
@@ -86,12 +86,9 @@ export default function ReplyMarkdown({ text: raw, live = false, className }: { 
   )
   return (
     <div className={cx('cht-text cht-md', className, { live })}>
-      <ReactMarkdown remarkPlugins={[remarkGfm]} skipHtml disallowedElements={['img']} components={components}>
+      <ReactMarkdown remarkPlugins={[remarkGfm]} disallowedElements={['img']} components={components}>
         {md}
       </ReactMarkdown>
     </div>
   )
 }
-
-/** Plain one-line text keeps the word-by-word stream; anything with markdown or maths goes through ReplyMarkdown. */
-export const hasMarkdown = (t: string) => /[$*_`#>|~[\n]|^\s*\d+[.)]\s/m.test(t)

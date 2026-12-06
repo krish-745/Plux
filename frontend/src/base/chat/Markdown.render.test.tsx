@@ -2,7 +2,7 @@
 /* Plux's reply as light markdown: structure shows, maths draws, money stays money, raw HTML and images never render. */
 import { cleanup, render } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
-import ReplyMarkdown, { closeOpen, hasMarkdown, protectMaths } from './Markdown'
+import ReplyMarkdown, { closeOpen, protectMaths } from './Markdown'
 
 afterEach(cleanup)
 
@@ -55,9 +55,19 @@ describe('ReplyMarkdown', () => {
     expect(draw('this is **bol', true).textContent).not.toContain('*')
   })
 
-  it('plain one-liners skip markdown so they keep the word stream', () => {
-    expect(hasMarkdown('Redo convolution first.')).toBe(false)
-    expect(hasMarkdown('- a\n- b')).toBe(true)
-    expect(hasMarkdown('Solve $x$')).toBe(true)
+  it('keeps tag-shaped text like vector<int> as written', () => {
+    expect(draw('Use vector<int> v and List<T>').textContent).toContain('vector<int> v and List<T>')
+  })
+
+  it('a single newline stays a line break', () => {
+    const p = draw('Step one: x\nStep two: y').querySelector('p')!
+    expect(p.textContent).toBe('Step one: x\nStep two: y')
+    expect(p.closest('.cht-md')).not.toBeNull() // .cht-md p is white-space: pre-line (chat.css)
+  })
+
+  it('draws LaTeX delimiters \\( \\) and \\[ \\] too', () => {
+    const c = draw('So \\(x^2\\) and \\[\\frac{a}{b}\\]')
+    expect(c.querySelectorAll('.katex')).toHaveLength(2)
+    expect(c.querySelector('.math-block .katex')).not.toBeNull()
   })
 })
