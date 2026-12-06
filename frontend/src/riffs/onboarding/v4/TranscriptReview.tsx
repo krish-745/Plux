@@ -4,7 +4,7 @@
  *
  * One card per course: its title and the code printed on the transcript, then semester, credits and grade as
  * labelled fields, then what needs checking. A row matched to our course list keeps our code (sent on Confirm)
- * and shows the printed one; an unmatched row's code stays editable. Styles: transcript.css, fields from ui.css.
+ * and shows the printed one; an unmatched or flagged row's code stays editable (a wrong match can be fixed). Styles: transcript.css, fields from ui.css.
  */
 import { LETTERS, problem, type EditRow } from './transcript'
 import './transcript.css'
@@ -27,7 +27,7 @@ export function TranscriptReview({ rows, onEdit, onDrop }: {
             <div className="tr-head">
               <b className="tr-title">{r.name || r.printed || 'Course'}</b>
               <button type="button" className="pill ghosted matte tr-drop" aria-label={`Drop ${r.printed || r.name || 'this row'}`} onClick={() => onDrop(r.id)}>Drop</button>
-              {r.matched
+              {r.matched && !flagged
                 ? <span className="tr-code">{r.printed}</span>
                 : (
                   <label className="tr-field tr-code-field">

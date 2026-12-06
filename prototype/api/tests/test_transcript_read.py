@@ -101,7 +101,7 @@ def test_vision_rows_checked_against_catalogue(monkeypatch):
     assert call["messages"][1]["content"][1]["image_url"]["url"].startswith("data:image/jpeg;base64,")
     cs101, ma101, unknown = r.rows
     assert cs101.credits == 4 and cs101.confidence == "low"  # the list's credits, and the model's 9 is flagged
-    assert "says 9 credits" in cs101.notes[0]
+    assert any("says 9 credits" in n for n in cs101.notes)
     assert ma101.course_code == "MA101" and ma101.confidence == "low" and ma101.result == "pass"
     assert not unknown.in_catalogue and unknown.notes[0].startswith("Not in our course list")
     assert r.terms_found == [1, 2] and r.missing_terms == [3]
@@ -232,7 +232,10 @@ def test_title_forms_and_shared_titles():
 def test_a_code_in_our_list_never_renames_what_was_printed_silently():
     # The old sample list had MA101 as Discrete Mathematics: a printed "MA101 Calculus" came back green as that.
     (row,) = tr.check_rows([_row(course_code="MA101", course_name="Calculus", credits=4)], CAT)
-    assert row.printed_code == "MA101" and row.matched == "code"
+    assert row.printed_code == "MA101" and row.matched == "code" and row.confidence == "low"
+    assert row.notes == ["Printed as Calculus, our list has Discrete Mathematics. Right course?"]
+    (same,) = tr.check_rows([_row(course_code="MA101", course_name="DISCRETE MATHEMATICS", credits=4)], CAT)
+    assert same.confidence == "high" and same.notes == []
 
 
 def test_reader_runs_off_the_record(monkeypatch):

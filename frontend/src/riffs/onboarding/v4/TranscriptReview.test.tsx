@@ -31,6 +31,11 @@ describe('TranscriptReview', () => {
     expect(el.querySelector('[data-low]')).toBeNull()
   })
 
+  it('keeps the code editable on a flagged match, so a wrong match can be fixed', () => {
+    const el = draw(toEditRows([api({ confidence: 'low', notes: ['Matched by name to Engineering Mechanics. Right course?'] })]))
+    expect(el.querySelector<HTMLInputElement>('.tr-code-field input')?.value).toBe('MEX04')
+  })
+
   it('flags an unmatched row with its note and an editable code, and Confirm waits for a grade', () => {
     const rows = toEditRows([api({ course_code: 'ZZ9', printed_code: 'ZZ9', matched: 'none', in_catalogue: false, course_name: 'Made Up', confidence: 'low', notes: ['Not in our course list. Fix the code or drop it'], grade_points: 7.5, grade_raw: '7.5' })])
     const edits: Partial<EditRow>[] = []

@@ -199,6 +199,9 @@ def check_rows(raw_rows: list[dict], catalogue: dict[str, dict]) -> list[Row]:
                 notes.append(f"Read as {printed}, matched to {name}. Right course?")
             elif how == "near":
                 notes.append(f"Matched by name to {name}. Right course?")
+            elif matched == "code" and printed_name and norm_title(printed_name) != norm_title(name):
+                # the code is ours but the printed name isn't: say so instead of swapping the name in quietly
+                notes.append(f"Printed as {printed_name}, our list has {name}. Right course?")
             if read_credits is not None and read_credits != credits:
                 notes.append(f"Transcript says {read_credits:g} credits, our list says {credits:g}. Fix if needed")
         else:
