@@ -10,7 +10,7 @@ with contextlib.redirect_stdout(io.StringIO()):
     import build3 as b3
 out = here.parent.parent / "report-src" / "img" / "sys"; out.mkdir(parents=True, exist_ok=True)
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-HEAD_H = 31  # mm, the frozen H1 head tightened for print
+HEAD_H = 40  # mm, the frozen H1 head, extended per the lead (6 Dec)
 
 # section key -> the animal in its torn panel
 WHO = {"problem": "framing_a_problem", "data": "databases", "personal": "picking_a_segment", "adapt": "mock_rounds",
@@ -34,7 +34,7 @@ GLOW = ('<div class="a" style="inset:0;background:#1c1d16"></div>'
         '<div class="a" style="inset:0;background:radial-gradient(60% 120% at 90% 0%,rgb(216 162 94 / .16),transparent 70%)"></div>')
 for key, who in WHO.items():
     if (out / f"head-{key}.png").exists(): continue
-    shot(GLOW + b3.panel("build", who, w=46, h=46, x=158, y=-7, rot=7, cx=.1, cy=.14, cw=.78), 210, HEAD_H, out / f"head-{key}.png")
+    shot(GLOW + b3.panel("build", who, w=54, h=54, x=152, y=-8, rot=7, cx=.1, cy=.14, cw=.78), 210, HEAD_H, out / f"head-{key}.png")
 shot(b3.panel("build", None, w=240, h=20, x=-15, y=-6, rough=10, fray=4), 210, 9.6, out / "foot.png")
 for key in ["problem","data","personal","adapt","mastery","experience","eng","eval","refs"]:
     if (out / f"panel-{key}.png").exists(): continue
