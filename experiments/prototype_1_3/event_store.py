@@ -124,7 +124,8 @@ class Store:
         if diagnostic.proves(profile.diagnostic_strong.get(topic)):
             # a strong-source diagnostic at the live proof bar is a real check: the topic starts proven. Course grades
             # and self-claims never get here. CoreLoop carries this host proof (cl_carry) once it first asks.
-            state = state.model_copy(update={"proficiency_demonstrated": True})
+            state = state.model_copy(update={"proficiency_demonstrated": True,
+                                             "proof_source": diagnostic.DIAGNOSTIC_PROOF})
         return state
 
     # ---- academic record ----

@@ -51,7 +51,9 @@ def test_the_bar_is_the_live_one():
 
 
 def test_every_student_strong_diagnostic_at_the_bar_proves_and_nothing_else_does(world):
+    from experiments.prototype_1_3 import kt_variants as V
     from experiments.prototype_1_3.schemas import StudentProfile
+    from prototype.api.engine import BELIEF_VARIANT
 
     _, _, store = world
     proven_somewhere = weak_somewhere = 0
@@ -62,6 +64,10 @@ def test_every_student_strong_diagnostic_at_the_bar_proves_and_nothing_else_does
             st = store.topic_prior(prof, leaf)
             assert st.proficiency_demonstrated == diagnostic.proves(score), (sid, leaf, score)
             assert st.assessments_taken == 0  # never shown as earned live
+            # the API's planning projection (V7 floor decay re-runs the proof gates) keeps a diagnostic proof
+            with V.installed(V.VARIANTS[BELIEF_VARIANT]):
+                kept = diagnostic.project(st, 30.0, store.calib).proficiency_demonstrated
+            assert kept == diagnostic.proves(score), (sid, leaf, score)
             proven_somewhere += st.proficiency_demonstrated
             weak_somewhere += not st.proficiency_demonstrated
         # without the diagnostic, grades and claims alone never prove a topic

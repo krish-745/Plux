@@ -86,6 +86,10 @@ class SkillKTState(BaseModel):
     conformal_ci_90: tuple[float, float] = (0.0, 1.0)
     routine_unlocked: bool = False
     proficiency_demonstrated: bool = False
+    # "diagnostic": proven at seed by a strong-source diagnostic at the live bar (diagnostic.DIAGNOSTIC_PROOF). The
+    # proof rules see no passed items for it, so the planning projection keeps it (diagnostic.project) until live
+    # evidence re-decides the topic (the stored flag goes false, or CoreLoop's verdict takes over)
+    proof_source: str | None = None
     # used by the D017 rules (settings.py); the baseline rules ignore them
     elo_theta: float = 0.0  # online Elo ability on the logit scale
     # confident_elo: the uncertainty (variance) of elo_theta; shrinks with each eligible answer. A row saved before this field
