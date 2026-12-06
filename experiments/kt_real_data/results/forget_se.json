@@ -1,0 +1,570 @@
+{
+ "summary": {
+  "Skills 1-5 (7 to 11 quiz answers each): the main test": {
+   "completed": {
+    "pairs": 840,
+    "proven": 600,
+    "coverage": 0.7142857142857143,
+    "pass_if_proven": 0.605,
+    "pass_if_unproven": 0.55,
+    "false_proof": 0.395,
+    "missed_masters": 0.2666666666666667,
+    "lift_within_skill": 0.09988413547237078,
+    "answers_to_proof_median": 10.0,
+    "false_proof_ci": [
+     0.3593444368545827,
+     0.43271571330722347
+    ],
+    "lift_ci": [
+     0.03057168900862585,
+     0.1736437240614565
+    ]
+   },
+   "mean_70": {
+    "pairs": 840,
+    "proven": 471,
+    "coverage": 0.5607142857142857,
+    "pass_if_proven": 0.6242038216560509,
+    "pass_if_unproven": 0.5447154471544715,
+    "false_proof": 0.37579617834394907,
+    "missed_masters": 0.406060606060606,
+    "lift_within_skill": 0.07041922895977797,
+    "answers_to_proof_median": 4.0,
+    "false_proof_ci": [
+     0.3340329755383935,
+     0.41860591232406796
+    ],
+    "lift_ci": [
+     0.0055206835808799815,
+     0.13326887735238438
+    ]
+   },
+   "three_in_a_row": {
+    "pairs": 840,
+    "proven": 491,
+    "coverage": 0.5845238095238096,
+    "pass_if_proven": 0.6232179226069247,
+    "pass_if_unproven": 0.5415472779369628,
+    "false_proof": 0.37678207739307534,
+    "missed_masters": 0.38181818181818183,
+    "lift_within_skill": 0.08266336607714282,
+    "answers_to_proof_median": 4.0,
+    "false_proof_ci": [
+     0.3366804649965683,
+     0.4170042585717406
+    ],
+    "lift_ci": [
+     0.022350183496412025,
+     0.14583705638530856
+    ]
+   },
+   "structural_3of3": {
+    "pairs": 840,
+    "proven": 491,
+    "coverage": 0.5845238095238096,
+    "pass_if_proven": 0.6232179226069247,
+    "pass_if_unproven": 0.5415472779369628,
+    "false_proof": 0.37678207739307534,
+    "missed_masters": 0.38181818181818183,
+    "lift_within_skill": 0.08266336607714282,
+    "answers_to_proof_median": 4.0,
+    "false_proof_ci": [
+     0.334075359119246,
+     0.41735886334883265
+    ],
+    "lift_ci": [
+     0.02146872630075992,
+     0.14545924974247162
+    ]
+   },
+   "bkt_095": {
+    "pairs": 840,
+    "proven": 128,
+    "coverage": 0.1523809523809524,
+    "pass_if_proven": 0.671875,
+    "pass_if_unproven": 0.574438202247191,
+    "false_proof": 0.328125,
+    "missed_masters": 0.8262626262626263,
+    "lift_within_skill": 0.11642079805904279,
+    "answers_to_proof_median": 7.0,
+    "false_proof_ci": [
+     0.25348561959995264,
+     0.4098550645966778
+    ],
+    "lift_ci": [
+     0.04133530553708044,
+     0.19491952287005326
+    ]
+   },
+   "s1_beta": {
+    "pairs": 840,
+    "proven": 23,
+    "coverage": 0.02738095238095238,
+    "pass_if_proven": 0.5652173913043478,
+    "pass_if_unproven": 0.5899632802937577,
+    "false_proof": 0.4347826086956522,
+    "missed_masters": 0.9737373737373738,
+    "lift_within_skill": 0.24776994573014782,
+    "answers_to_proof_median": 6.0,
+    "false_proof_ci": [
+     0.23076923076923073,
+     0.6470588235294117
+    ],
+    "lift_ci": [
+     0.08493112762771646,
+     0.41801973641865553
+    ]
+   },
+   "s4_grid": {
+    "pairs": 840,
+    "proven": 168,
+    "coverage": 0.2,
+    "pass_if_proven": 0.5952380952380952,
+    "pass_if_unproven": 0.5877976190476191,
+    "false_proof": 0.40476190476190477,
+    "missed_masters": 0.797979797979798,
+    "lift_within_skill": 0.047110254651348306,
+    "answers_to_proof_median": 5.0,
+    "false_proof_ci": [
+     0.33132341867469883,
+     0.4755244755244755
+    ],
+    "lift_ci": [
+     -0.02654746517196346,
+     0.11873366450772085
+    ]
+   },
+   "s2_bar0.75_rw": {
+    "pairs": 840,
+    "proven": 265,
+    "coverage": 0.31547619047619047,
+    "pass_if_proven": 0.5962264150943396,
+    "pass_if_unproven": 0.5860869565217391,
+    "false_proof": 0.4037735849056604,
+    "missed_masters": 0.6808080808080808,
+    "lift_within_skill": 0.046194222589707706,
+    "answers_to_proof_median": 5.0,
+    "false_proof_ci": [
+     0.3443223443223443,
+     0.46270476883873307
+    ],
+    "lift_ci": [
+     -0.0206342189443377,
+     0.11257526277789934
+    ]
+   },
+   "s2_bar0.80_rw": {
+    "pairs": 840,
+    "proven": 150,
+    "coverage": 0.17857142857142858,
+    "pass_if_proven": 0.6066666666666667,
+    "pass_if_unproven": 0.5855072463768116,
+    "false_proof": 0.3933333333333333,
+    "missed_masters": 0.8161616161616162,
+    "lift_within_skill": 0.07277302278732697,
+    "answers_to_proof_median": 5.0,
+    "false_proof_ci": [
+     0.3133231292517007,
+     0.4701602282704126
+    ],
+    "lift_ci": [
+     -0.004369634254631974,
+     0.15378902715268025
+    ]
+   },
+   "s2_bar0.75": {
+    "pairs": 840,
+    "proven": 223,
+    "coverage": 0.2654761904761905,
+    "pass_if_proven": 0.5829596412556054,
+    "pass_if_unproven": 0.5915721231766613,
+    "false_proof": 0.4170403587443946,
+    "missed_masters": 0.7373737373737373,
+    "lift_within_skill": 0.0826048499672633,
+    "answers_to_proof_median": 5.0,
+    "false_proof_ci": [
+     0.3559206170550848,
+     0.4764150943396226
+    ],
+    "lift_ci": [
+     0.01811576135858325,
+     0.14908721358466262
+    ]
+   },
+   "s2_bar0.80": {
+    "pairs": 840,
+    "proven": 127,
+    "coverage": 0.15119047619047618,
+    "pass_if_proven": 0.5354330708661418,
+    "pass_if_unproven": 0.5988779803646563,
+    "false_proof": 0.4645669291338582,
+    "missed_masters": 0.8626262626262626,
+    "lift_within_skill": 0.06932513729010466,
+    "answers_to_proof_median": 5.0,
+    "false_proof_ci": [
+     0.3813369592714394,
+     0.5535714285714286
+    ],
+    "lift_ci": [
+     -0.009099066628432146,
+     0.15115105304268772
+    ]
+   },
+   "s2_bar0.85": {
+    "pairs": 840,
+    "proven": 64,
+    "coverage": 0.0761904761904762,
+    "pass_if_proven": 0.5,
+    "pass_if_unproven": 0.5966494845360825,
+    "false_proof": 0.5,
+    "missed_masters": 0.9353535353535354,
+    "lift_within_skill": 0.091807291930936,
+    "answers_to_proof_median": 5.0,
+    "false_proof_ci": [
+     0.37735849056603776,
+     0.6154109589041095
+    ],
+    "lift_ci": [
+     -0.006964383322576443,
+     0.1920881037940611
+    ]
+   },
+   "s2_bar0.80_no_time": {
+    "pairs": 840,
+    "proven": 154,
+    "coverage": 0.18333333333333332,
+    "pass_if_proven": 0.577922077922078,
+    "pass_if_unproven": 0.5918367346938775,
+    "false_proof": 0.42207792207792205,
+    "missed_masters": 0.8202020202020202,
+    "lift_within_skill": 0.08887639220113372,
+    "answers_to_proof_median": 5.0,
+    "false_proof_ci": [
+     0.34755989448192354,
+     0.5
+    ],
+    "lift_ci": [
+     0.011568636506959717,
+     0.1624680652811048
+    ]
+   },
+   "s2_bar0.80_no_difficulty": {
+    "pairs": 840,
+    "proven": 109,
+    "coverage": 0.12976190476190477,
+    "pass_if_proven": 0.5412844036697247,
+    "pass_if_unproven": 0.5964432284541724,
+    "false_proof": 0.45871559633027525,
+    "missed_masters": 0.8808080808080808,
+    "lift_within_skill": 0.05244047252544264,
+    "answers_to_proof_median": 5.0,
+    "false_proof_ci": [
+     0.37254901960784315,
+     0.5569620253164558
+    ],
+    "lift_ci": [
+     -0.04086136183535612,
+     0.13968452681425564
+    ]
+   }
+  },
+  "All 10 skills (skills 6-10 have 2 answers, so most rules cannot prove them)": {
+   "completed": {
+    "pairs": 1670,
+    "proven": 1332,
+    "coverage": 0.7976047904191617,
+    "pass_if_proven": 0.49174174174174173,
+    "pass_if_unproven": 0.5029585798816568,
+    "false_proof": 0.5082582582582582,
+    "missed_masters": 0.20606060606060606,
+    "lift_within_skill": 0.036664700364390776,
+    "answers_to_proof_median": 2.0,
+    "false_proof_ci": [
+     0.4781249709295565,
+     0.5382843231497018
+    ],
+    "lift_ci": [
+     -0.017975153274340447,
+     0.09788151116385348
+    ]
+   },
+   "mean_70": {
+    "pairs": 1670,
+    "proven": 471,
+    "coverage": 0.2820359281437126,
+    "pass_if_proven": 0.6242038216560509,
+    "pass_if_unproven": 0.44286905754795663,
+    "false_proof": 0.37579617834394907,
+    "missed_masters": 0.6436363636363636,
+    "lift_within_skill": 0.07041922895977797,
+    "answers_to_proof_median": 4.0,
+    "false_proof_ci": [
+     0.3340329755383935,
+     0.41860591232406796
+    ],
+    "lift_ci": [
+     0.0055206835808799815,
+     0.13326887735238438
+    ]
+   },
+   "three_in_a_row": {
+    "pairs": 1670,
+    "proven": 491,
+    "coverage": 0.2940119760479042,
+    "pass_if_proven": 0.6232179226069247,
+    "pass_if_unproven": 0.4402035623409669,
+    "false_proof": 0.37678207739307534,
+    "missed_masters": 0.6290909090909091,
+    "lift_within_skill": 0.08266336607714282,
+    "answers_to_proof_median": 4.0,
+    "false_proof_ci": [
+     0.3366804649965683,
+     0.4170042585717406
+    ],
+    "lift_ci": [
+     0.022350183496412025,
+     0.14583705638530856
+    ]
+   },
+   "structural_3of3": {
+    "pairs": 1670,
+    "proven": 491,
+    "coverage": 0.2940119760479042,
+    "pass_if_proven": 0.6232179226069247,
+    "pass_if_unproven": 0.4402035623409669,
+    "false_proof": 0.37678207739307534,
+    "missed_masters": 0.6290909090909091,
+    "lift_within_skill": 0.08266336607714282,
+    "answers_to_proof_median": 4.0,
+    "false_proof_ci": [
+     0.334075359119246,
+     0.41735886334883265
+    ],
+    "lift_ci": [
+     0.02146872630075992,
+     0.14545924974247162
+    ]
+   },
+   "bkt_095": {
+    "pairs": 1670,
+    "proven": 128,
+    "coverage": 0.07664670658682635,
+    "pass_if_proven": 0.671875,
+    "pass_if_unproven": 0.4792477302204929,
+    "false_proof": 0.328125,
+    "missed_masters": 0.8957575757575758,
+    "lift_within_skill": 0.11642079805904279,
+    "answers_to_proof_median": 7.0,
+    "false_proof_ci": [
+     0.25348561959995264,
+     0.4098550645966778
+    ],
+    "lift_ci": [
+     0.04133530553708044,
+     0.19491952287005326
+    ]
+   },
+   "s1_beta": {
+    "pairs": 1670,
+    "proven": 23,
+    "coverage": 0.013772455089820359,
+    "pass_if_proven": 0.5652173913043478,
+    "pass_if_unproven": 0.4930176077717061,
+    "false_proof": 0.4347826086956522,
+    "missed_masters": 0.9842424242424243,
+    "lift_within_skill": 0.24776994573014782,
+    "answers_to_proof_median": 6.0,
+    "false_proof_ci": [
+     0.23076923076923073,
+     0.6470588235294117
+    ],
+    "lift_ci": [
+     0.08493112762771646,
+     0.41801973641865553
+    ]
+   },
+   "s4_grid": {
+    "pairs": 1670,
+    "proven": 168,
+    "coverage": 0.10059880239520957,
+    "pass_if_proven": 0.5952380952380952,
+    "pass_if_unproven": 0.4826897470039947,
+    "false_proof": 0.40476190476190477,
+    "missed_masters": 0.8787878787878788,
+    "lift_within_skill": 0.047110254651348306,
+    "answers_to_proof_median": 5.0,
+    "false_proof_ci": [
+     0.33132341867469883,
+     0.4755244755244755
+    ],
+    "lift_ci": [
+     -0.02654746517196346,
+     0.11873366450772085
+    ]
+   },
+   "s2_bar0.75_rw": {
+    "pairs": 1670,
+    "proven": 265,
+    "coverage": 0.15868263473053892,
+    "pass_if_proven": 0.5962264150943396,
+    "pass_if_unproven": 0.47473309608540926,
+    "false_proof": 0.4037735849056604,
+    "missed_masters": 0.8084848484848485,
+    "lift_within_skill": 0.046194222589707706,
+    "answers_to_proof_median": 5.0,
+    "false_proof_ci": [
+     0.3443223443223443,
+     0.46270476883873307
+    ],
+    "lift_ci": [
+     -0.0206342189443377,
+     0.11257526277789934
+    ]
+   },
+   "s2_bar0.80_rw": {
+    "pairs": 1670,
+    "proven": 150,
+    "coverage": 0.08982035928143713,
+    "pass_if_proven": 0.6066666666666667,
+    "pass_if_unproven": 0.48289473684210527,
+    "false_proof": 0.3933333333333333,
+    "missed_masters": 0.8896969696969697,
+    "lift_within_skill": 0.07277302278732697,
+    "answers_to_proof_median": 5.0,
+    "false_proof_ci": [
+     0.3133231292517007,
+     0.4701602282704126
+    ],
+    "lift_ci": [
+     -0.004369634254631974,
+     0.15378902715268025
+    ]
+   },
+   "s2_bar0.75": {
+    "pairs": 1670,
+    "proven": 223,
+    "coverage": 0.13353293413173653,
+    "pass_if_proven": 0.5829596412556054,
+    "pass_if_unproven": 0.48030407740152037,
+    "false_proof": 0.4170403587443946,
+    "missed_masters": 0.8424242424242424,
+    "lift_within_skill": 0.0826048499672633,
+    "answers_to_proof_median": 5.0,
+    "false_proof_ci": [
+     0.3559206170550848,
+     0.4764150943396226
+    ],
+    "lift_ci": [
+     0.01811576135858325,
+     0.14908721358466262
+    ]
+   },
+   "s2_bar0.80": {
+    "pairs": 1670,
+    "proven": 127,
+    "coverage": 0.07604790419161676,
+    "pass_if_proven": 0.5354330708661418,
+    "pass_if_unproven": 0.49060272197018795,
+    "false_proof": 0.4645669291338582,
+    "missed_masters": 0.9175757575757576,
+    "lift_within_skill": 0.06932513729010466,
+    "answers_to_proof_median": 5.0,
+    "false_proof_ci": [
+     0.3813369592714394,
+     0.5535714285714286
+    ],
+    "lift_ci": [
+     -0.009099066628432146,
+     0.15115105304268772
+    ]
+   },
+   "s2_bar0.85": {
+    "pairs": 1670,
+    "proven": 64,
+    "coverage": 0.03832335329341317,
+    "pass_if_proven": 0.5,
+    "pass_if_unproven": 0.4937733499377335,
+    "false_proof": 0.5,
+    "missed_masters": 0.9612121212121212,
+    "lift_within_skill": 0.091807291930936,
+    "answers_to_proof_median": 5.0,
+    "false_proof_ci": [
+     0.37735849056603776,
+     0.6154109589041095
+    ],
+    "lift_ci": [
+     -0.006964383322576443,
+     0.1920881037940611
+    ]
+   },
+   "s2_bar0.80_no_time": {
+    "pairs": 1670,
+    "proven": 154,
+    "coverage": 0.09221556886227544,
+    "pass_if_proven": 0.577922077922078,
+    "pass_if_unproven": 0.48548812664907653,
+    "false_proof": 0.42207792207792205,
+    "missed_masters": 0.8921212121212121,
+    "lift_within_skill": 0.08887639220113372,
+    "answers_to_proof_median": 5.0,
+    "false_proof_ci": [
+     0.34755989448192354,
+     0.5
+    ],
+    "lift_ci": [
+     0.011568636506959717,
+     0.1624680652811048
+    ]
+   },
+   "s2_bar0.80_no_difficulty": {
+    "pairs": 1670,
+    "proven": 109,
+    "coverage": 0.06526946107784432,
+    "pass_if_proven": 0.5412844036697247,
+    "pass_if_unproven": 0.4907110826393338,
+    "false_proof": 0.45871559633027525,
+    "missed_masters": 0.9284848484848485,
+    "lift_within_skill": 0.05244047252544264,
+    "answers_to_proof_median": 5.0,
+    "false_proof_ci": [
+     0.37254901960784315,
+     0.5569620253164558
+    ],
+    "lift_ci": [
+     -0.04086136183535612,
+     0.13968452681425564
+    ]
+   }
+  }
+ },
+ "auc": {
+  "mean_score": 0.5671420529179959,
+  "last3_mean": 0.5577969600300244,
+  "s2_score": 0.5515106023644211,
+  "s2_score_rw": 0.5608932257459186
+ },
+ "pass_rates": {
+  "1": 0.13690476190476192,
+  "2": 0.6845238095238095,
+  "3": 0.6309523809523809,
+  "4": 0.7678571428571429,
+  "5": 0.7261904761904762,
+  "6": 0.5060240963855421,
+  "7": 0.18787878787878787,
+  "8": 0.5654761904761905,
+  "9": 0.6325301204819277,
+  "10": 0.09090909090909091
+ },
+ "sha256": "febb1c33948851ef7fe0d9cf98c7d37030bbdadc3376a512fd6e1c744cf70fa2",
+ "sanity": {
+  "r_student_quiz_vs_exam": 0.07788679117953241,
+  "r_skill_quiz_vs_exam": {
+   "1": 0.13583343556149005,
+   "2": 0.03079281887771028,
+   "3": 0.17655323025495495,
+   "4": 0.2033051228295292,
+   "5": 0.023473097304759535
+  },
+  "mean_r_between_exam_skills": 0.0806356374043572
+ }
+}

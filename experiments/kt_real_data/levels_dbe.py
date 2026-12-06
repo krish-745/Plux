@@ -1,0 +1,158 @@
+"""Two mastery levels on one B1PL posterior: Proven and Advanced proven (DBE-KT22).
+
+Proven: B1PL (bayes1pl.py) at tau 0.80 with calibrated difficulty, plus the clean answers and the unaided confirm.
+Advanced: once proven, the same posterior is confident (tau) that the student gets a HARD question of the skill
+(the top third of its questions by difficulty) right with probability >= 0.70, and 2 different hard questions were
+right unaided. In the app one of them must also be timed, mock or mixed (v2-final's Advanced rule); DBE has no timed
+answers, so that part is off here.
+
+Check: what students did next on hard questions of the skill (first tries on new questions):
+- advanced: next 3 hard answers after reaching Advanced;
+- proven, not Advanced at that point: next 3 hard answers after the proof, for streams not yet Advanced then;
+- v2-final's rule without the posterior: proven + 2 different hard rights unaided.
+
+Run: .venv/bin/python -m experiments.kt_real_data.levels_dbe [--workers 5]
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import time
+from collections import defaultdict
+from multiprocessing import Pool
+from pathlib import Path
+
+import numpy as np
+
+from . import bayes1pl as B
+from . import data as D
+from . import mastery_rules as MR
+from .predict import answers_of, by_student, item_params
+
+OUT = Path(__file__).parent / "results"
+TAUS = (0.80, 0.90)
+HARD_PCT = 200 / 3  # hard band = top third of the skill's questions
+_D: D.Data | None = None
+
+
+def _init():
+    global _D
+    _D = D.load()
+
+
+def job(split: str) -> dict:
+    d = _D
+    train, test = D.splits(d)[split]
+    b_cal, _, c_of = item_params(d, train)
+    exp_s = B.learned_times(d, train, B.PARAMS["min_time_n"])
+    qs_of = defaultdict(set)
+    for e in d.events:
+        qs_of[e.skill].add(e.question)
+    b_ref = {sk: float(np.median([b_cal[q] for q in qs])) for sk, qs in qs_of.items()}
+    b_hard = {sk: float(np.percentile([b_cal[q] for q in qs], HARD_PCT)) for sk, qs in qs_of.items()}
+    out = []  # (tau, kind, hits, n) for next-3-hard outcomes
+    counts = defaultdict(int)
+    for _sid, evs in by_student(d.events, test).items():
+        per = defaultdict(list)
+        for ans in answers_of(evs):
+            for e in ans:
+                per[e.skill].append(e)
+        for sk, seq in per.items():
+            for tau in TAUS:
+                m = B.Bayes1PL(b_ref[sk], {"tau": tau}, b_hard=b_hard[sk])
+                armed, proven_at, adv_at, v2_at = False, -1, -1, -1
+                for i, e in enumerate(seq):
+                    a = B.Answer(at=e.at, item_id=e.question, b=b_cal[e.question], c=c_of[e.question],
+                                 first_correct=bool(e.y), final_correct=bool(e.y), n_hints=1 if e.hint else 0,
+                                 seconds=e.seconds, expected_seconds=exp_s.get(e.question))
+                    if proven_at < 0:
+                        if armed:
+                            armed = False
+                            if m.on_confirm(a):
+                                proven_at = i
+                        else:
+                            m.update(a)
+                        armed = proven_at < 0 and m.wants_confirm()
+                        if proven_at < 0:
+                            continue
+                    else:
+                        m.update(a)
+                    if adv_at < 0 and m.advanced_ready(need_timed=False):
+                        adv_at = i
+                    if v2_at < 0 and len(m.hard_items) >= 2:
+                        v2_at = i
+                if proven_at < 0:
+                    continue
+                counts[(tau, "proven")] += 1
+                def hard_after(k, seq=seq, cut=b_hard[sk]):
+                    return [x.y for x in seq[k + 1:] if b_cal[x.question] >= cut][:MR.NEXT_K]
+                if adv_at >= 0:
+                    counts[(tau, "advanced")] += 1
+                    counts[(tau, "answers_to_advanced")] += adv_at + 1
+                    h = hard_after(adv_at)
+                    out.append((tau, "advanced", sum(h), len(h)))
+                h = hard_after(proven_at)
+                if adv_at < 0 or adv_at > proven_at:
+                    out.append((tau, "proven_not_advanced", sum(h), len(h)))
+                if v2_at >= 0:
+                    h = hard_after(v2_at)
+                    out.append((tau, "v2_rule", sum(h), len(h)))
+                    counts[(tau, "v2_rule")] += 1
+    return {"out": out, "counts": dict(counts)}
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--workers", type=int, default=5)
+    a = ap.parse_args(argv)
+    t0 = time.time()
+    with Pool(a.workers, initializer=_init) as pool:
+        res = list(pool.imap_unordered(job, MR.CV))
+    out = [r for x in res for r in x["out"]]
+    counts = defaultdict(int)
+    for x in res:
+        for k, v in x["counts"].items():
+            counts[k] += v
+    L = ["# Proven and Advanced proven on one B1PL posterior, DBE-KT22 (generated by levels_dbe.py)", "",
+         "Hard question = top third of the skill's questions by calibrated difficulty. Next hard = share right of the "
+         "next 3 first tries on hard questions of the skill. DBE has no timed answers, so Advanced here skips the "
+         "timed requirement.", "",
+         "**Not a usable test of Advanced.** DBE skills have a median of 2 questions each, so the hardest third of a "
+         "skill's questions is usually one question, and Advanced and Proven are measured on the same few items. "
+         "Advanced is no better than Proven here, and nothing in this table should be used to set or drop the Advanced "
+         "rule. It needs data with many graded questions per skill, including timed ones.", "",
+         "| tau | level | streams | next hard answers | next hard right [95% CI] |", "|---|---|---|---|---|"]
+    js = {}
+    rng = np.random.default_rng(20261206)
+    for tau in TAUS:
+        for kind, label in (("proven_not_advanced", "Proven, not (yet) Advanced"),
+                            ("v2_rule", "v2-final rule: proven + 2 hard rights (no posterior)"),
+                            ("advanced", "Advanced proven (B1PL on hard questions + 2 hard rights)")):
+            rs = [(h, n) for t, k, h, n in out if t == tau and k == kind and n > 0]
+            hits, tot = sum(h for h, _ in rs), sum(n for _, n in rs)
+            if rs:
+                arr = np.array(rs, float)
+                idx = rng.integers(0, len(arr), (2000, len(arr)))
+                bs = arr[idx, 0].sum(1) / np.maximum(arr[idx, 1].sum(1), 1)
+                lo, hi = np.percentile(bs, [2.5, 97.5])
+            else:
+                lo = hi = float("nan")
+            n_streams = counts[(tau, "advanced" if kind == "advanced" else "v2_rule" if kind == "v2_rule"
+                                else "proven")]
+            rate = hits / tot if tot else float("nan")
+            L.append(f"| {tau} | {label} | {n_streams} | {tot} | {rate:.3f} [{lo:.3f}, {hi:.3f}] |")
+            js[f"{tau}:{kind}"] = {"streams": n_streams, "next_hard": tot, "rate": rate, "ci": [lo, hi]}
+        adv = counts[(tau, "advanced")]
+        L.append(f"| {tau} | share of proven streams reaching Advanced | {adv} of {counts[(tau, 'proven')]} | | "
+                 f"{adv / max(1, counts[(tau, 'proven')]):.1%}, mean answers to Advanced "
+                 f"{counts[(tau, 'answers_to_advanced')] / max(1, adv):.1f} |")
+    OUT.mkdir(exist_ok=True)
+    (OUT / "LEVELS.md").write_text("\n".join(L) + "\n")
+    (OUT / "levels.json").write_text(json.dumps(js, indent=1, default=float))
+    print("\n".join(L[4:]))
+    print("done", round((time.time() - t0) / 60, 1), "min")
+
+
+if __name__ == "__main__":
+    main()
