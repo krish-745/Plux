@@ -672,6 +672,73 @@ def named_specs():
     ]
 
 
+# ---------------------------------------------------------------- the walk-through students (FUNDA_DEMO_STUDENTS)
+
+DEMO_AS_OF = "2026-10-01"  # on or before the demo date (FUNDA_DEMO_DATE, 21 Oct 2026)
+
+
+def dated_by(obj, latest=DEMO_AS_OF):
+    """Every as_of in a profile on or before `latest`."""
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if k == "as_of" and isinstance(v, str) and v > latest:
+                obj[k] = latest
+            else:
+                dated_by(v, latest)
+    elif isinstance(obj, list):
+        for v in obj:
+            dated_by(v, latest)
+    return obj
+
+
+def spi(rows):
+    return sum(r["grade_point"] * r["credits"] for r in rows) / sum(r["credits"] for r in rows)
+
+
+def add_terms(vis, terms, current):
+    """Graded rows for past semesters the profile has none for (terms: {semester: [(code, title, credits)]}), stored
+    like the other transcript rows. Each semester's SPI moves at most 0.5 from the one before, and the credit-weighted
+    mean stays on the stated CGPA."""
+    rows = vis["courses_completed"]
+    graded = [r for r in rows if r.get("grade_point") is not None]
+    last = max(r["semester"] for r in graded)
+    prev = spi([r for r in graded if r["semester"] == last])
+    total = sum(r["credits"] for r in graded) + sum(cr for t in terms.values() for _, _, cr in t)
+    for s in sorted(terms):
+        courses = terms[s]
+        later = sum(cr for k, t in terms.items() if k >= s for _, _, cr in t)
+        need = (vis["cgpa"]["value"] * total - sum(r["grade_point"] * r["credits"] for r in graded)) / later
+        target = min(prev + 0.5, max(prev - 0.5, need))
+        base, credits = int(target), sum(cr for _, _, cr in courses)
+        best = min(range(1 << len(courses)), key=lambda m: (
+            abs(sum((base + (m >> i & 1)) * cr for i, (_, _, cr) in enumerate(courses)) / credits - target),
+            bin(m).count("1"), m))
+        new = [{"code": code, "title": title, "credits": cr, "semester": s, "grade_point": base + (best >> i & 1),
+                "source": "transcript", "strength": "strong", "as_of": semester_end(current, s)}
+               for i, (code, title, cr) in enumerate(courses)]
+        rows.extend(new)
+        graded.extend(new)
+        prev = spi(new)
+
+
+# The onboarding diagnostic each walk-through student took (card, score_pct), stored like every other diagnostic.
+DEMO_DIAGNOSTIC = {
+    "N01": [("arrays", 80), ("recursion", 41), ("timed_sets", 38)],
+    "S037": [("framing_a_problem", 78), ("getting_users", 32), ("prioritising", 34)],
+}
+# The answer key agrees with that diagnostic (check.py: a diagnostic sits within 0.2 of the hidden mastery).
+DEMO_MASTERY = {"S037": {"framing_a_problem": 0.8}}
+
+
+def pin_demo(sid, vis, hid):
+    """A walk-through student: their onboarding diagnostic, and every date on or before the demo date."""
+    hid["mastery"].update(DEMO_MASTERY.get(sid, {}))
+    if sid in DEMO_DIAGNOSTIC:
+        vis["diagnostic"] = [{"card": card, "score_pct": pct, "source": "diagnostic", "strength": "strong",
+                              "as_of": DEMO_AS_OF} for card, pct in DEMO_DIAGNOSTIC[sid]]
+    dated_by(vis)
+
+
 # ---------------------------------------------------------------- main
 
 def build(sid, spec, rng):
@@ -748,12 +815,16 @@ def main():
     for i, spec in enumerate(specs, 1):
         sid = f"S{i:03d}"
         vis, hid = build(sid, spec, random.Random(f"{SEED}-{sid}"))
+        if sid in DEMO_DIAGNOSTIC:
+            pin_demo(sid, vis, hid)
         dump(HERE / "profiles" / f"{sid}.yaml", vis)
         dump(HERE / "hidden" / f"{sid}.yaml", hid)
 
     for sid, ref, spec in named_specs():
         spec["derived_from"] = ref
         vis, hid = build(sid, spec, random.Random(f"{SEED}-{sid}"))
+        if sid in DEMO_DIAGNOSTIC:
+            pin_demo(sid, vis, hid)
         dump(HERE / "named" / f"{sid}.yaml", vis)
         dump(HERE / "hidden" / f"{sid}.yaml", hid)
     print("wrote 60 profiles + 3 named, with hidden answer keys")

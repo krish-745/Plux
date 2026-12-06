@@ -524,7 +524,9 @@ def outside_cards(w: World, sid: str, p, now: float) -> list[dict]:
         pct = round(100 * sum(d["score"] for d in c["diag"]) / len(c["diag"])) if c["diag"] else None
         known = [x for x in c["said"] if x is not None]
         word = claim_word(max(known)) if known else None
-        gap = bool(c["diag"] and c["said"] and state != "proven" and not c["live"])
+        # claimed, and the diagnostic came in below the bar (one at the bar proves its skills, so no gap to show)
+        gap = bool(c["diag"] and c["said"] and state != "proven" and not c["live"]
+                   and not any(d["proves"] for d in c["diag"]))
         source = ("your checks" if c["live"] else claim_gap_label(word, as_of, pct) if gap else
                   diagnostic_label(as_of) if c["diag"] else "you said" if c["claimed"] else None)
         how = "checked outside your courses" if c["live"] or not c["diag"] else "proven by your diagnostic"

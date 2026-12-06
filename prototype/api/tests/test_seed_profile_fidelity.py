@@ -54,7 +54,7 @@ def test_no_phantom_backlogs_for_any_student(world):
 
 
 def test_branch_courses_outside_the_record_count_as_completed_without_a_grade(world):
-    raw, p = _profile(world, "C011")
+    raw, p = _profile(world, "C009")  # BS Economics, semester 6: semesters 3 to 5 not on the record
     assert raw["courses_outside_kb"] > 0
     filled = set(p["courses_not_on_record"]) - R.NOT_YET_ON_STUDENT_RECORDS
     assert filled and len(filled) <= raw["courses_outside_kb"]
