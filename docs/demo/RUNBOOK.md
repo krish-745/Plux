@@ -47,7 +47,7 @@ The [side-by-side proof](case-proofs/index.html) covers N01, C011 and S037. Use 
 | 5 | Low quiz score | All three | Plan → This week for N01 and C011. Cards shows S037's changed topics. |
 | 6 | High quiz score | All three | Compare This week before and after the correct answers. The verified run submitted 15, 14 and 26 correct answers for N01, C011 and S037 respectively. |
 | 7 | Change the student goal | All three | Plan → Goals. Check the named goal and switch to This week for its study blocks. |
-| 8 | Try an infeasible edit | All three | Admin → A limit the plan can’t meet. Enter 0, press Try it and read the rule and closest plan. Additional API refusals leave the plan unchanged. |
+| 8 | Try an infeasible edit | All three | Admin → Students and cases → pick the student, then case 8, A limit the plan can’t meet. Enter 0, press Try it and read the rule and closest plan beside it. Additional API refusals leave the plan unchanged. |
 
 ## If something goes wrong
 - A place shows "Loading your …" for long or "didn't load": the API is down or busy; Retry, or restart the API.

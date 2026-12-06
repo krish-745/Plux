@@ -14,7 +14,7 @@ import { useTrack } from '@/base/store'
 import { add, dayLabel, history, log, resetAll } from './log'
 import { AdminClock, EvalLab, JudgePresets, ProofRule, QuestionBank } from './AdminParts'
 import { resetLab } from './evalLab'
-import { BackendStatus, LiveFlags, LiveRowStats, LiveTag, LiveTimeMachine, RecentCalls, resetBackend } from './AdminLive'
+import { BackendStatus, LiveFlags, LiveRowStats, LiveTag, LiveTimeMachine, RecentCalls } from './AdminLive'
 import { liveStudents, type AdminStudents } from './adminApi'
 import { sid } from '@/api/client'
 import { hideUnbuilt } from '@/base/demoFlags'
@@ -23,19 +23,21 @@ import { LiveCatalogue, LiveEvalBars, LiveJudgePresets, LiveProofRule } from './
 import AdminCourses from './AdminCourses'
 import AdminTurns from './AdminTurns'
 import AdminEdits from './AdminEdits'
-import { InTheDemo, StudentPanel } from './AdminDemo'
+import { DemoRail, StudentPanel, appHref } from './AdminDemo'
 import { loadDemoIds } from './adminDemoApi'
 import { DEMO_STUDENTS } from '@/api/demoStudents'
 
+/* The demo's own work first (the cases, the catalogue moves, what the agent did, the log of every edit); the tools a
+   person running the demo seldom needs sit after them, quieter. Ids are the #admin/<id> routes and stay put. */
 const TABS = [
-  { id: 'students', t: 'Students and clock' },
-  { id: 'presets', t: 'Judge presets' },
-  { id: 'catalogue', t: 'Catalogue and bank' },
-  { id: 'courses', t: 'Course changes' },
-  { id: 'turns', t: 'Agent turns' },
-  { id: 'edits', t: 'Edit log' },
-  { id: 'system', t: 'System' },
-  { id: 'evals', t: 'Eval lab' }
+  { id: 'students', t: 'Students and cases', main: true },
+  { id: 'courses', t: 'Course changes', main: true },
+  { id: 'turns', t: 'Agent turns', main: true },
+  { id: 'edits', t: 'Edit log', main: true },
+  { id: 'presets', t: 'Judge presets', main: false },
+  { id: 'catalogue', t: 'Catalogue and bank', main: false },
+  { id: 'system', t: 'System', main: false },
+  { id: 'evals', t: 'Eval lab', main: false }
 ] as const
 type Tab = (typeof TABS)[number]['id']
 /** The demo build drops the tabs that hold only sample data (the judge presets run on sample personas; the catalogue tab is the sample bank). */
@@ -120,9 +122,9 @@ export default function AdminScreen() {
   const [liveSid, setLiveSid] = useState(() => sid())
   const [edit, setEdit] = useState<Row | null>(null)
   const [saved, setSaved] = useState('')
-  const [sure, setSure] = useState(false)
-  const [resetLine, setResetLine] = useState('')
   const tab = useTab()
+  const isLive = !!liveStudentData?.students.some((x) => x.id === liveSid) && !isPersona(liveSid)
+  const labelOf = (id: string) => normalCase(liveStudentData?.students.find((x) => x.id === id)?.label ?? '')
 
   const [demoIds, setDemoIds] = useState<string[]>([...DEMO_STUDENTS])
   useEffect(() => { void loadDemoIds().then(setDemoIds) }, [])
@@ -165,20 +167,28 @@ export default function AdminScreen() {
     <main className="mv-admin" data-req="ADM">
       <LoadError what="the admin console" />
       <header className="mv-a-head">
-        <div>
+        <div className="adm-title">
           {!hideUnbuilt && <small>Admin · sample parts are marked</small>}
           <h1>Plux admin</h1>
           <LiveTag />
         </div>
-        <a className="pill small" href="#today">
-          Open the student view
-        </a>
-      </header>
-      <nav className="adm-tabs" aria-label="Admin">
-        {SHOWN.map((t) => (
-          <a key={t.id} href={`#admin/${t.id}`} className={cx('adm-tab', { on: tab === t.id })} aria-current={tab === t.id ? 'page' : undefined}>
-            {t.t}
+        {isLive ? (
+          <a className="pill small" href={appHref(liveSid)} target="_blank" rel="noopener">
+            Open {liveSid}’s app <Icon name="arrow" size={14} className="adm-out-arrow" />
           </a>
+        ) : (
+          <a className="pill small" href="#today">Open the student view</a>
+        )}
+      </header>
+      <nav className="adm-nav" aria-label="Admin">
+        {[true, false].map((main) => (
+          <div key={String(main)} className={cx('adm-tabs', !main && 'quiet')}>
+            {SHOWN.filter((t) => t.main === main).map((t) => (
+              <a key={t.id} href={`#admin/${t.id}`} className={cx('adm-tab', { on: tab === t.id })} aria-current={tab === t.id ? 'page' : undefined}>
+                {t.t}
+              </a>
+            ))}
+          </div>
         ))}
       </nav>
       {tab === 'presets' && (hideUnbuilt ? <LiveJudgePresets key={liveSid} sid={liveSid} /> : <JudgePresets />)}
@@ -213,12 +223,76 @@ export default function AdminScreen() {
       )}
 
       {tab === 'students' && (
-      <>
-      {/* decision 3: the demo students first, the picked student under them, then every student in the Appendix */}
-      <InTheDemo cards={demoIds.map((id) => { const x = liveStudentData?.students.find((s) => s.id === id); return { id, label: normalCase(x?.label ?? '') } })} sel={liveSid} onPick={select} />
-      {liveStudentData?.students.some((x) => x.id === liveSid) && <StudentPanel key={liveSid} sid={liveSid} />}
-      <section data-req="ADM-03">
-        <h2>Appendix (All)</h2>
+      <div className="adm-room">
+        <DemoRail
+          cards={demoIds.map((id) => ({ id, label: labelOf(id) }))}
+          others={(liveStudentData?.students ?? []).filter((x) => !demoIds.includes(x.id)).map((x) => ({ id: x.id, label: normalCase(x.label) }))}
+          sel={liveSid}
+          onPick={select}
+          onReset={() => { resetAll(); resetLab(); setRows(CATALOGUE); setSaved('') }}
+        />
+        <div className="adm-main">
+          {isLive ? <StudentPanel key={liveSid} sid={liveSid} label={labelOf(liveSid)} /> : (
+            <p className="muted">{liveStudentData ? 'Pick a student on the left to run the cases on them.' : 'Reading the students…'}</p>
+          )}
+
+          <div className="adm-folds">
+          <details className="adm-more" data-req="ADM-04">
+            <summary>Time machine <span className="adm-sum-note">move {isLive ? liveSid : 'the student'} forward in time</span></summary>
+        {!hideUnbuilt && (
+          <p className="muted">
+          It is {dayLabel(log.today)} for the selected student{log.today ? `, ${log.today} days ahead of the real date` : ''}. Move forward with a simulated student, then inject what happened.
+        </p>
+        )}
+        {!hideUnbuilt && <>
+        <p className="adm-sample" role="note">Sample: the clock, the jump and the injected events below change the sample personas in this browser only.</p>
+        <AdminClock />
+        <div className="mv-row">
+          <button
+            className="pill small"
+            onClick={() => {
+              log.today = Math.max(log.today, SEM_END)
+              add({ tier: 3, title: 'Checkpoint: end of Sem 5', why: 'Time to look at both journeys side by side and choose how they share your week.', source: 'Institute calendar', state: 'proposed', href: '#fork' })
+              toast.success('Jumped to the end of Sem 5', { description: 'The checkpoint is on Home.', action: { label: 'See it', onAction: () => (location.hash = 'today') } })
+            }}
+          >
+            Jump to semester end
+          </button>
+        </div>
+        <div className="mv-row">
+          {EVENTS().map((e) => (
+            <button key={e.id} className="pill small" onClick={() => fire(e)}>
+              <Icon name="bolt" size={14} /> {e.t}
+            </button>
+          ))}
+        </div>
+        </>}
+        {/* Only a live student from the list: never a stale or default id the admin didn't see. key: a new student starts clean. */}
+        {liveStudentData?.students.some((x) => x.id === liveSid) && !isPersona(liveSid)
+          ? <LiveTimeMachine key={liveSid} sid={liveSid} />
+          : <p className="muted">Select a live student above to run the backend’s time machine.</p>}
+          </details>
+
+          <details className="adm-more">
+            <summary>Flags from students</summary>
+            {!hideUnbuilt && (
+              flagged.length === 0 ? (
+                <p className="muted">Nothing yet. Flags from the Board and objections from You land here.</p>
+              ) : (
+                <ul className="mv-flags">
+                  {flagged.map((f) => (
+                    <li key={f.id}>
+                      <b>{f.what}</b> <small>{f.detail ? `${f.detail} · ` : ''}{NAMES[f.persona]} · {dayLabel(f.day)}</small>
+                    </li>
+                  ))}
+                </ul>
+              )
+            )}
+            <LiveFlags />
+          </details>
+
+          <details className="adm-more" data-req="ADM-03">
+            <summary>Every student <span className="adm-sum-note">readiness and plan changes</span></summary>
         <table className="mv-table plain">
           <thead>
             <tr>
@@ -267,43 +341,10 @@ export default function AdminScreen() {
           </ul>
         </details>
         )}
-      </section>
-
-      <section data-req="ADM-04">
-        <h2>Time machine</h2>
-        <p className="muted">
-          It is {dayLabel(log.today)} for the selected student{log.today ? `, ${log.today} days ahead of the real date` : ''}. Move forward with a simulated student, then inject what happened.
-        </p>
-        {!hideUnbuilt && <>
-        <p className="adm-sample" role="note">Sample: the clock, the jump and the injected events below change the sample personas in this browser only.</p>
-        <AdminClock />
-        <div className="mv-row">
-          <button
-            className="pill small"
-            onClick={() => {
-              log.today = Math.max(log.today, SEM_END)
-              add({ tier: 3, title: 'Checkpoint: end of Sem 5', why: 'Time to look at both journeys side by side and choose how they share your week.', source: 'Institute calendar', state: 'proposed', href: '#fork' })
-              toast.success('Jumped to the end of Sem 5', { description: 'The checkpoint is on Home.', action: { label: 'See it', onAction: () => (location.hash = 'today') } })
-            }}
-          >
-            Jump to semester end
-          </button>
+          </details>
+          </div>
         </div>
-        <div className="mv-row">
-          {EVENTS().map((e) => (
-            <button key={e.id} className="pill small" onClick={() => fire(e)}>
-              <Icon name="bolt" size={14} /> {e.t}
-            </button>
-          ))}
-        </div>
-        </>}
-        {/* Only a live student from the list: never a stale or default id the admin didn't see. key: a new student starts clean. */}
-        {liveStudentData?.students.some((x) => x.id === liveSid) && !isPersona(liveSid)
-          ? <LiveTimeMachine key={liveSid} sid={liveSid} />
-          : <p className="muted">Select a live student above to run the backend’s time machine.</p>}
-      </section>
-
-      </>
+      </div>
       )}
       {tab === 'catalogue' && (
       <>
@@ -376,63 +417,6 @@ export default function AdminScreen() {
       )}
 
       {hideUnbuilt ? <LiveCatalogue /> : <QuestionBank />}
-      </>
-      )}
-      {tab === 'students' && (
-      <>
-      {!hideUnbuilt && (
-      <section>
-        <h2>Flagged and contested (sample)</h2>
-        {flagged.length === 0 ? (
-          <p className="muted">Nothing yet. Flags from the Board and objections from You land here.</p>
-        ) : (
-          <ul className="mv-flags">
-            {flagged.map((f) => (
-              <li key={f.id}>
-                <b>{f.what}</b> <small>{f.detail ? `${f.detail} · ` : ''}{NAMES[f.persona]} · {dayLabel(f.day)}</small>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-      )}
-
-      <LiveFlags />
-
-      <section data-req="ADM-05">
-        <h2>Reset</h2>
-        <p className="muted">Puts every student, card, point and change back to the seed. Use it before a demo.</p>
-        {sure ? (
-          <div className="mv-row">
-            <button
-              className="pill small accent"
-              onClick={() => {
-                resetAll()
-                resetLab()
-                setRows(CATALOGUE)
-                setSure(false)
-                setSaved('')
-                setResetLine('The sample data in this browser is back to the seed. Resetting the backend…')
-                void resetBackend().then((r) => {
-                  setResetLine(`The sample data in this browser is back to the seed. ${r.line}`)
-                  if (r.ok) toast.success('Backend reset to the seed')
-                  else toast.error('The backend did not reset', { description: r.line })
-                })
-              }}
-            >
-              Yes, reset everything
-            </button>
-            <button className="pill small" onClick={() => setSure(false)}>
-              Cancel
-            </button>
-          </div>
-        ) : (
-          <button className="pill small" onClick={() => setSure(true)}>
-            Reset to seed
-          </button>
-        )}
-        {resetLine && <p className="mv-ok" role="status">{resetLine}</p>}
-      </section>
       </>
       )}
     </main>
