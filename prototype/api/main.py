@@ -632,7 +632,9 @@ def pass_front(sid: str) -> dict:
         r = cur.fetchone()
     p = ((r or {}).get("reveal") or {}).get("pass")
     if p is None:
-        raise HTTPException(404, "no pass was written for this student")
+        # A known student who never onboarded (the seeded ones) has an empty pass, not a 404: in the demo build a 404
+        # here put a load error on the You page. An unknown student still 404s in _sid above.
+        return {"intro": "", "tags": [], "teach": None}
     return p
 
 
