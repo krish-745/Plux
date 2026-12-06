@@ -57,3 +57,10 @@ def test_generator_files_are_committed_where_locators_point():
         if r['locator'].startswith('prototype/seed_data/generators/'):
             out = subprocess.run(['git', 'ls-files', r['locator']], cwd=ROOT, capture_output=True, text=True).stdout
             assert out.strip(), r['source_id']
+
+
+def test_no_invented_urls_or_duplicate_sources():
+    assert not [r['source_id'] for r in ROWS if r['locator'] in ('https://youtube.com/video',)]
+    hashes = [r['sha256'] for r in ROWS if r['kind'] == 'external']  # the two UPSC MCQ families legitimately share one key file
+    assert len(hashes) == len(set(hashes)), 'two external rows share one hash: probably the same source twice'
+    assert all(r['section_or_page'].strip() for r in ROWS)

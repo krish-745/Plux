@@ -201,7 +201,7 @@ def main(out=OUT):
             sid = 'SRC-EXT-mit-ocw-' + ocw_key(*o)
         elif oa:
             sid = 'SRC-EXT-mit-ocw-' + ocw_key(*oa[:3])
-        add(sid, title=(f'MIT OCW {oa[0].replace("-", ".")} {oa[3]}, {oa[1].title()} {oa[2]}' if oa else re.split(r'\.? (?:CC|GNU|Apache|BSD|OGL|Open)|, (?:CC|GNU|Apache|BSD)', attribution or '')[0].strip()[:110] or g), kind='external', locator='https://' + g if '/' in g or '.' in g else g,
+        add(sid, title=(f'MIT OCW {oa[0].replace("-", ".")} {oa[3]}, {oa[1].title()} {oa[2]}' if oa else re.split(r'\.? (?:CC|GNU|Apache|BSD|OGL|Open)|, (?:CC|GNU|Apache|BSD)', attribution or '')[0].strip()[:110] or g), kind='external', locator='https://www.youtube.com/' if g.startswith('youtube.com/') else ('https://' + g if '/' in g or '.' in g else g),
             licence=lic(licence) if licence else SITE_LICENCE.get(next((k for k in SITE_LICENCE if g.split('/')[0].endswith(k)), ''), 'not stated'), retrieved_basis='seed packaged (no scrape record found)',
             access='non-commercial licence; check before reuse' if nc else 'open licence, redistributable',
             section_or_page=(attribution or '')[:160],
@@ -240,6 +240,9 @@ def main(out=OUT):
             parts = e['archive_path'].split('/'); item = parts[4] if len(parts) > 5 else (e.get('label') or att)
             sid = 'SRC-EXT-' + slug(item, 60)
             oa = ocw_from_att(att)
+            wb = item.startswith('Wikibooks - ') and 'https://en.wikibooks.org/wiki/' + item[len('Wikibooks - '):].replace(' ', '_')
+            if wb:
+                sid = 'SRC-EXT-' + slug(wb[len('https://'):].replace('/', '-'), 60)
             if 'Grinstead' in att:  # same book as the chance.dartmouth.edu resource row
                 sid = 'SRC-EXT-chance-dartmouth-edu'; item = 'chance.dartmouth.edu'; att = att + ' chance.dartmouth.edu'
             if oa:
@@ -247,7 +250,7 @@ def main(out=OUT):
             m = re.search(r'((?:github\.com|gitlab\.com)/[\w.-]+/[\w.-]+|[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:org|com|edu|in|gov|uk|net)(?:/[\w.-]+)?)', att)
             zp = os.path.join(os.path.dirname(EXT), e['archive'])
             day = __import__('time').strftime('%Y-%m-%d', __import__('time').localtime(os.path.getmtime(zp))) if os.path.exists(zp) else ''
-            add(sid, title=item, kind='external', locator=('https://' + m.group(1)) if m else ('https://ocw.mit.edu/' if oa else att[:120]), licence=lic(e.get('licence_id')),
+            add(sid, title=item, kind='external', locator=wb or (('https://' + m.group(1)) if m else ('https://ocw.mit.edu/' if oa else att[:120])), licence=lic(e.get('licence_id')),
                 access='non-commercial licence; check before reuse' if e.get('nc') else 'open licence, redistributable',
                 retrieved=day, retrieved_basis='archive file date (More Data V2 collection)', section_or_page=att[:160],
                 sha256_basis='SHA-256 of the sorted SHA-256 keys of the files used')
@@ -416,6 +419,8 @@ def main(out=OUT):
     for sid, s in sorted(S.items()):
         if s['keys'] and not s['sha256']:
             s['sha256'] = manifest_hash(s['keys'])
+        if s['kind'] == 'external' and not s['section_or_page']:
+            s['section_or_page'] = 'link only; no text in the seed' if s['licence'] == 'link_only' else 'pages and posts from this source used in the seed'
         if s['dates'] and not s['retrieved']:
             ds = sorted(set(s['dates'])); s['retrieved'] = ds[0] if len(ds) == 1 else f'{ds[0]}..{ds[-1]}'
         if not s['retrieved']:

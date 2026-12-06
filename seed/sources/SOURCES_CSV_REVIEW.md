@@ -4,11 +4,11 @@ Built by `seed/sources/build_data_sources.py` (`python -I seed/sources/build_dat
 
 **Rule:** a source gets a row only if a row in `seed_data/` (or the academic rules those rows rely on) points to it.
 
-## Included (514 sources)
+## Included (508 sources)
 
 | Kind | Sources | What it is | How it is traced |
 | --- | --- | --- | --- |
-| external | 390 | MIT OCW courses (one row per course and term), NPTEL, GitHub repos, Wikibooks, Wikipedia, Stack Exchange, LibreTexts, books, PRS, World Bank WDI | `kg_resources`, `documents`, `kg_notes`, `kg_courses` with a URL, resolved by hash or URL to the scrape manifest and `items.d`; else grouped by site or course |
+| external | 384 | MIT OCW courses (one row per course and term), NPTEL, GitHub repos, Wikibooks, Wikipedia, Stack Exchange, LibreTexts, books, PRS, World Bank WDI | `kg_resources`, `documents`, `kg_notes`, `kg_courses` with a URL, resolved by hash or URL to the scrape manifest and `items.d`; else grouped by site or course |
 | institute | 44 | Notes, assignments, tutorials, exam papers, labs, course catalogue (one row per programme graph and type) and the rules documents (curricula, NPTEL circulars) | `documents`, `kg_notes`, `kg_question_sources`, `kg_questions`, `kg_courses`, `seed/rules/sources.csv` |
 | generated | 76 | Code-written question families, the skill graph, the 768-d embeddings | question ids `g_<family>_n`, shipped graph and vector files; generator code is in `prototype/seed_data/generators/` |
 | authored | 4 | `SRC-RULES-O` (the current regulations, one document approved by the competent authority), two hand-written UPSC MCQ families, team-written study notes | `data/knowledge_base/academic_rules.md`, `kg/upsc/keys.json`, `kg/packs/notes` |
