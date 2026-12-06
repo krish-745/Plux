@@ -73,9 +73,10 @@ def _say_events(sid: str, turn_id: str | None, sentences: list[str]) -> Iterator
 def events(body: TurnBody) -> Iterator[str]:
     deep = bool(body.deeper_of) and body.lane != "side" and not body.off_record
     # off the record nothing is stored, so nothing is spoken by reference: captions only
-    voice = body.voice and not body.off_record and not deep
+    # a deeper pass on a spoken turn speaks its better answer too, under its own refs (no reflex: Plux already spoke)
+    voice = body.voice and not body.off_record
     yield _ev("status", line="Searching your notes" if deep else "Thinking")
-    if voice and body.mode != "type" and body.text.strip():
+    if voice and not deep and body.mode != "type" and body.text.strip():
         yield _ev("reflex", ref=reflex_ref(body.text))
     ctx = {"page": body.page, "btw": body.lane == "side", "end": body.end, "off_record": body.off_record}
     if "goal" in body.page:  # null means "no goal yet": the talk lane's front door (YAP-01)
@@ -97,7 +98,7 @@ def events(body: TurnBody) -> Iterator[str]:
         yield _ev("done", turn_id=None, lane=body.lane or "main", cites=[], sources=[], fallback=True, **_source(True))
         return
     if deep:  # never a second student turn; the stored reply changes only once the student has the better one
-        yield from _deep_events(out)
+        yield from _deep_events(out, body.student_id if voice else None, body.deeper_of)
         if thread and out.improved:  # after the last yield: a Stop closes the stream and this never runs
             chat_store.revise(thread["id"], body.deeper_of, " ".join(out.sentences), cites=out.cites,
                               sources=out.sources)
@@ -122,14 +123,16 @@ def events(body: TurnBody) -> Iterator[str]:
               thread_id=str(ctx["thread_id"]) if ctx.get("thread_id") else None, deeper=out.deeper)
 
 
-def _deep_events(out) -> Iterator[str]:
+def _deep_events(out, voice_sid: str | None = None, first: str | None = None) -> Iterator[str]:
     """The deeper pass's stream: its words only when they cite a note (`improved`); else no text, and the dock keeps
-    the first reply."""
+    the first reply. On a spoken turn (`voice_sid`), the better answer's say lines too, stored as `turn:p<first>d:<n>`."""
     if out.improved:
         for c in out.calls:
             yield _ev("tool", name=c["name"], result=c["result"])
         for s in out.sentences:
             yield _ev("text", delta=s + " ")
+        if voice_sid and first:
+            yield from _say_events(voice_sid, f"{first}d", out.sentences)
     yield _ev("done", turn_id=out.turn_id, lane=out.lane, cites=out.cites if out.improved else [],
               sources=out.sources if out.improved else [], fallback=out.fallback_used, **_source(out.fallback_used), improved=out.improved,
               deeper=False)
