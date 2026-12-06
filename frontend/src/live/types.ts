@@ -57,7 +57,7 @@ export interface LiveBeat { name: BeatName; commands: Command[] }
 
 export type TurnMode = 'type' | 'ptt' | 'call'
 export type ClientMsg =
-  | { type: 'turn'; text: string; conversation_id: string | null; voice: boolean; mode: TurnMode; /** Answer in chat only: never opens or switches a lesson. */ aside?: boolean }
+  | { type: 'turn'; text: string; conversation_id: string | null; voice: boolean; mode: TurnMode; /** Answer in chat only: never opens or switches a lesson. */ aside?: boolean; /** The card the student opened: the server teaches it rather than guessing from the text. */ skill_id?: string }
   | { type: 'answer'; session_id: string; beat: number; response: unknown }
   | { type: 'interrupt'; seq: number; spoken_upto_ms: number }
   | { type: 'ping' }

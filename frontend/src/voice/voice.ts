@@ -371,8 +371,7 @@ export function createVoice(deps: VoiceDeps = {}) {
   async function pressStart() {
     ensureCtx()
     if (!state.sttUp) {
-      // Talk with no speech to text on this build: the Board's toast says so, and the mic lets go at once.
-      state.problem = 'Speech isn’t on in this build. Type instead: press /.'
+      // No speech to text on this build: the mic lets go quietly; the Board hides Talk and Space opens typing.
       if (board) board.listening = false
       return
     }

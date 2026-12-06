@@ -380,8 +380,7 @@ def has_lesson(skill: str) -> bool:
     return skill in stock_scenes() or SCENES.get(scene_key(skill)) is not None
 
 
-def lesson_for(skill: str) -> tuple[CompiledScene, str] | None:
-    """Cache first (made ahead), then stock, then the code-built explain lesson: a known card is never chat only."""
+def _own_lesson(skill: str) -> tuple[CompiledScene, str] | None:
     scene = cached(skill)
     if scene is not None:
         return scene, "cache"
@@ -389,6 +388,46 @@ def lesson_for(skill: str) -> tuple[CompiledScene, str] | None:
         return stock_scenes()[skill], "stock"
     scene = explain_lesson(skill)
     return (scene, "explain") if scene is not None else None
+
+
+def part_skills(topic: str) -> list[str]:
+    """The skills `part_of` a group topic (the *_l2_* ids a student's model and plan carry), in id order."""
+    try:
+        from prototype.api import db
+
+        with db.cursor() as cur:
+            cur.execute("SELECT e.src FROM kg_edges e JOIN kg_nodes n ON n.id = e.src AND n.kind = 'skill' "
+                        "WHERE e.type = 'part_of' AND e.dst = %s ORDER BY e.src", (topic,))
+            return [r["src"] for r in cur.fetchall()]
+    except Exception:  # noqa: BLE001
+        log.warning("board live part_of lookup failed", exc_info=True)
+        return []
+
+
+def resolve_skill(skill: str) -> str:
+    """A group topic with no lesson of its own stands for the skill lesson_for would teach from it."""
+    if _own_lesson(skill) is not None:
+        return skill
+    parts = part_skills(skill)
+    return next((p for p in parts if has_lesson(p)), None) or next((p for p in parts if explain_lesson(p) is not None), skill)
+
+
+def lesson_for(skill: str) -> tuple[CompiledScene, str] | None:
+    """Cache first (made ahead), then stock, then the code-built explain lesson: a known card is never chat only.
+    A group topic (no lesson of its own) teaches one of its skills: a made-ahead or stock one first, else the first
+    that explains."""
+    own = _own_lesson(skill)
+    if own is not None:
+        return own
+    parts = part_skills(skill)
+    for part in parts:
+        if has_lesson(part):
+            return _own_lesson(part)
+    for part in parts:
+        scene = explain_lesson(part)
+        if scene is not None:
+            return scene, "explain"
+    return None
 
 
 def drawable() -> dict[str, bool]:
@@ -763,6 +802,7 @@ class TurnReq(BaseModel):
     voice: bool = False
     mode: Literal["type", "ptt", "call"] = "type"
     aside: bool = False  # a side question or chat: Plux answers in chat only and never opens or switches a lesson
+    skill_id: str | None = Field(default=None, max_length=120, pattern=r"^[A-Za-z0-9_:.\-]+$")  # a card opened by name
 
 
 class Turn:
@@ -845,8 +885,10 @@ class Turn:
                 agent_f = pool.submit(self._agent, req.text, page, history)
             else:
                 agent_f = pool.submit(self._agent, req.text, page, history)
+                if req.skill_id:  # the student opened this card: teach it, don't guess from the words
+                    self._lesson(req.skill_id, "card")
                 named = next((k for k in keyword_skills(req.text) if has_lesson(k)), None)
-                if named:  # the student's words name a lesson outright: no need to wait for ground()
+                if named and not self.picked:  # the student's words name a lesson outright: no need to wait for ground()
                     self._lesson(named, "named")
                 pick_f = pool.submit(self._ground_pick, ground_f, gtext)  # never holds the reply back
             out = agent_f.result()
@@ -967,6 +1009,7 @@ class Turn:
             if self.picked:
                 return
             self.picked = True
+        skill = resolve_skill(skill)
         board = self.conv.board
         if board and board["skill"] == skill:
             live: Lesson | None = LESSONS.get(board["session_id"])
@@ -1222,7 +1265,7 @@ def mount_live(app: FastAPI, *, proposer: Proposer | None = None) -> None:
                 elif kind == "turn":
                     clock = lev.Clock()
                     try:
-                        keys = ("text", "conversation_id", "voice", "mode")
+                        keys = ("text", "conversation_id", "voice", "mode", "aside", "skill_id")
                         req = TurnReq.model_validate({k: msg[k] for k in keys if msg.get(k) is not None})
                     except Exception:  # noqa: BLE001
                         chan.emit(None, "error", code="bad_turn", message="A turn needs text.")

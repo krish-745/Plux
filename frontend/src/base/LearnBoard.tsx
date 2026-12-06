@@ -1621,14 +1621,18 @@ function createBoard(mvp = false, showTour = true) {
       return
     }
     if (inField(e) || S.browsing) return
+    /* No speech to text on this build: Space and v open typing instead of a mic that can't hear. */
+    const ears = voice.state.sttUp
     if (e.code === 'Space') {
       e.preventDefault()
-      S.listening = true
+      if (ears) S.listening = true
+      else openTyping()
     } else if (e.key === '/') {
       e.preventDefault()
       openTyping()
     } else if (e.key === 'v') {
-      S.listening = !S.listening
+      if (ears) S.listening = !S.listening
+      else openTyping()
     }
   }
   function onKeyUp(e: KeyboardEvent) {
@@ -2528,9 +2532,11 @@ export default function LearnBoard({ card }: { card?: string }) {
                   <Icon name="close" bold size={26} />
                 </span>
               </button>
-              <button className="tool" aria-label="Talk" data-tip="Talk, or hold Space" onClick={() => (S.listening = !S.listening)}>
-                <Icon name="mic" bold size={26} />
-              </button>
+              {V.sttUp && (
+                <button className="tool" aria-label="Talk" data-tip="Talk, or hold Space" onClick={() => (S.listening = !S.listening)}>
+                  <Icon name="mic" bold size={26} />
+                </button>
+              )}
               <span className={cx('end', { on: phase === 'lesson' || (S.typing && !!S.draft) })}>
                 {phase === 'lesson' && (
                   <button className={cx('tool', { off: S.typing && !!S.draft })} aria-label={S.paused ? 'Resume' : 'Pause'} data-tip={S.paused ? 'Resume' : 'Pause'} onClick={() => (S.paused = !S.paused)}>
