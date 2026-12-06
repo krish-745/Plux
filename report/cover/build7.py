@@ -113,4 +113,8 @@ pages = [(n, name, f'<section class="pg">{pg}</section>') for n, (name, pg) in P
 for kind, items in (("cover", covers), ("page", pages)):
     for n, name, pg in items:
         (out / f"{kind}-{n}.html").write_text(f'<!doctype html><html><head><meta charset="utf-8"><style>{css}body{{margin:0}}</style></head><body>{pg}{b4.FIT}</body></html>')
+# FROZEN cover (product lead's pick, 6 Dec): copy 1's line on copy 2's hero card
+FINAL = (f'<section class="cover" style="background:{GROUND}"><div class="a h" style="left:16mm;top:15mm;font-size:12mm;z-index:12">Chalk, until you prove it.</div>'
+         f'{wall("card-mock_rounds-advanced")}{glass()}{foot()}</section>')
+(out / "cover-final.html").write_text(f'<!doctype html><html><head><meta charset="utf-8"><style>{css}body{{margin:0}}@page{{size:210mm 297mm;margin:0}}</style></head><body>{FINAL}{b4.FIT}</body></html>')
 print("ok")
