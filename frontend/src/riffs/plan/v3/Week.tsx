@@ -5,7 +5,7 @@
  * free, the fest, Monday's quiz), and Saturday's clash said where it happens. The courses sit in one row underneath;
  * pointing at one lights its blocks across the week. Then what the week leaves out, and why.
  */
-import { useState, type CSSProperties } from 'react'
+import { useState, type CSSProperties, type ReactNode } from 'react'
 import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/react/popover'
 import Icon from '@/base/Icon'
 import { useTrack } from '@/base/store'
@@ -14,10 +14,10 @@ import { cx } from '@/base/cx'
 import { findSkill } from '@/base/journey'
 import { SkillCoin, cardOf, kindArt, type TaskKind } from '@/base/cards'
 import { BUDGET, COURSES, COURSE_TINT, stop, VERSIONS, type Sess } from './data'
-import { act, days, fmtMin, liveWeek, plan, weekMinutes } from './state'
+import { act, days, fmtMin, liveWeek, plan, sampleView, weekMinutes } from './state'
 import { ApiError } from '@/api/client'
 import { approvePlanProposal, declinePlanProposal, reloadPlan } from './api'
-import { Ask, Head } from './parts'
+import { Ask, Head, NotLoaded, OutsideSteps } from './parts'
 import './week.css'
 
 /** px per minute of a session: 5 min is a one-line block, 30 min stands tall */
@@ -53,6 +53,7 @@ const KIND: Record<Sess['kind'], string> = { review: 'Review', practice: 'Practi
 
 function Budget() {
   useTrack(plan)
+  if (plan.live?.week.minutes == null && !liveWeek(plan) && !sampleView()) return null
   // live only when /plan/week answered (adaptWeek leaves these undefined otherwise), so offline keeps the sample
   const m = plan.live?.week.minutes ?? weekMinutes()
   const budget = plan.live?.week.budget_minutes ?? BUDGET.min
@@ -97,6 +98,7 @@ function LiveProposal() {
 function Proposal() {
   useTrack(plan)
   if (liveWeek(plan)) return <LiveProposal />
+  if (!sampleView()) return null
   if (plan.scenario === 'exam') {
     return (
       <div className="pl-ask pl-week-note">
@@ -144,17 +146,17 @@ function Clash() {
 /** What the live week leaves out, from the planner's own lists. */
 function liveLeft() {
   const w = plan.live!
-  const out: typeof LEFT = []
+  const out: Left[] = []
   const later = w.days.unscheduled ?? []
   if (later.length) out.push({ icon: 'clock', t: 'Left for later', body: `${later.slice(0, 3).map((x) => x.name).join(', ')}${later.length > 3 ? ` and ${later.length - 3} more` : ''} wait for next week. This one is full.` })
   if (w.week.noMaterial) out.push({ icon: 'book', t: 'No material yet', body: `${w.week.noMaterial} topics have no notes or papers yet, so they get no sessions.` })
-  if (w.week.outside.length) out.push({ icon: 'rocket', t: 'Outside your courses', body: `${w.week.outside.length} steps sit outside your courses. A person checks those, not a quiz.` })
+  if (w.week.outside.length) out.push({ icon: 'rocket', t: 'Outside your courses', body: `${w.week.outside.length === 1 ? '1 step sits' : `${w.week.outside.length} steps sit`} outside your courses. A person checks those, not a quiz.`, list: <OutsideSteps steps={w.week.outside} /> })
   return out
 }
 
 function LeftOut() {
   useTrack(plan)
-  const left = liveWeek(plan) ? liveLeft() : LEFT
+  const left = liveWeek(plan) ? liveLeft() : sampleView() ? LEFT : []
   if (!left.length) return null
   return (
     <Popover>
@@ -164,6 +166,7 @@ function LeftOut() {
           <div key={l.t} className="pw-left">
             <span className="pl-left-h"><Icon name={l.icon} size={15} />{l.t}</span>
             <p className="pl-note">{l.body}</p>
+            {l.list}
           </div>
         ))}
       </PopoverContent>
@@ -200,6 +203,7 @@ function Shape() {
   useTrack(plan)
   const ds = days()
   const [hi, setHi] = useState<string | null>(null)
+  if (!liveWeek(plan) && !sampleView()) return <NotLoaded what="your week" />
   const lw = liveWeek(plan)
   const budgetMin = lw?.days.budget_minutes ?? plan.live?.week.budget_minutes ?? BUDGET.min
   const share = budgetMin / 7
@@ -261,7 +265,8 @@ function Shape() {
   )
 }
 
-const LEFT: { icon: string; t: string; body: string }[] = [
+type Left = { icon: string; t: string; body: string; list?: ReactNode }
+const LEFT: Left[] = [
   { icon: 'clock', t: 'Left for later', body: 'Heaps’ second set moves to next week. Five hours is full.' },
   { icon: 'book', t: 'No material yet', body: 'CS 215 has no notes or papers uploaded, so it gets no sessions.' },
   { icon: 'rocket', t: 'Outside your courses', body: 'Your deployed project: 2 hours on Sunday. A person checks it, not a quiz.' },

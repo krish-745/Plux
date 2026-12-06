@@ -53,3 +53,33 @@ it('Terms show the degree’s live terms', async () => {
   expect(await screen.findByText('Sem 9')).toBeTruthy()
   expect(screen.getByText('Zed course')).toBeTruthy()
 })
+
+/* audit fix (6 Dec): no sample beside live data or while loading; the sample shows only once the load settled with nothing live */
+it('Goals say Loading while the first load is out, and the sample only when the backend is away', async () => {
+  plan.sheet = { k: 'goals' }
+  plan.settled = false
+  render(<Sheets />)
+  expect(await screen.findByText(/Loading your goals/)).toBeTruthy()
+  await rAct(async () => { plan.live = { ...base, live: true } as never; plan.settled = true })
+  expect(await screen.findByText(/Your goals didn’t load/)).toBeTruthy()
+  await rAct(async () => { plan.live = null })
+  expect((await screen.findAllByText(/Make it my lead|Your lead/)).length).toBeGreaterThan(0)
+  plan.settled = false
+})
+
+it('a guidance goal lists its starting links, and the outside lead lists its steps with Open', async () => {
+  plan.sheet = { k: 'goals' }
+  plan.live = {
+    ...base, live: true,
+    week: { outside: [{ skill: 'pitch_deck', name: 'Pitch deck', resources: [{ title: 'YC', url: 'https://example.org/deck' }] }] },
+    goals: { live: true, scopes: [{ id: 'GOAL_HIGHER_STUDIES', resources: [{ title: 'ETS GRE preparation', url: 'https://example.org/gre' }] }], goals: [
+      { id: 'GOAL_FOUNDER', name: 'Founder', lead: true, own: true, ready: 0, proven: 0, of: 0, mapped: true, plan_mode: 'outside' },
+      { id: 'GOAL_HIGHER_STUDIES', name: 'Higher studies', lead: false, own: true, ready: 0, proven: 0, of: 0, mapped: false, plan_mode: 'guidance' },
+    ] },
+  } as never
+  render(<Sheets />)
+  expect(await screen.findByText('Pitch deck')).toBeTruthy()
+  expect(screen.getByText('ETS GRE preparation')).toBeTruthy()
+  const opens = screen.getAllByText('Open').map((a) => a.getAttribute('href'))
+  expect(opens).toEqual(expect.arrayContaining(['https://example.org/deck', 'https://example.org/gre']))
+})

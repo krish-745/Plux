@@ -6,7 +6,8 @@ import { goPlace } from '@/base/placeNav'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import type { Sess } from './data'
-import { days, plan } from './state'
+import { days, liveWeek, plan, sampleView } from './state'
+import { NotLoaded } from './parts'
 
 const WORD: Record<Sess['kind'], string> = { review: 'Review', practice: 'Practice', new: 'New', revision: 'Revision' }
 const board = (card?: string) => void goPlace(`/mvp#board${card ? `/${encodeURIComponent(card)}` : ''}`)
@@ -27,6 +28,7 @@ export default function PlanList() {
   useTrack(plan)
   const ds = days()
   const first = ds[0] // today only: the week has its own page (This week)
+  if (!first && !liveWeek(plan) && !sampleView()) return <div className="pl-plan"><NotLoaded what="today’s sessions" /></div>
   return (
     <div className="pl-plan" aria-label="Your plan as a list">
       {first && (

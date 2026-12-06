@@ -11,7 +11,7 @@ const live = (over: Partial<LivePlan>): LivePlan => ({
   ...over,
 } as unknown as LivePlan)
 
-afterEach(() => { plan.live = null; plan.cgpa = 7.73 })
+afterEach(() => { plan.live = null; plan.cgpa = 7.73; plan.settled = false })
 
 describe('Plan v3 live adapters', () => {
   it('keeps a free day free and maps sessions as the screen draws them', () => {
@@ -50,6 +50,10 @@ describe('Plan v3 live adapters', () => {
 
 describe('Plan v3 store with live answers', () => {
   it('shows the live week, and the sample only when the planner did not answer', () => {
+    /* audit fix (6 Dec): while the first load is out, no sample days */
+    plan.settled = false
+    expect(days()).toHaveLength(0)
+    plan.settled = true
     expect(days()).toHaveLength(7)
     applyLive(live({ days: { live: true, days: [{ on: '2026-12-04', d: 'Today', date: 'Fri 4', label: null, busy: null, sessions: [] }] } as never }))
     expect(days()).toHaveLength(1)

@@ -14,13 +14,12 @@ import { goPlace } from '@/base/placeNav'
 import { cx } from '@/base/cx'
 import SaveToNotebook from '@/base/SaveToNotebook'
 import { NOW, PROOF_WORD, SHARED, SKIPS, STEP, stop, TIMES } from './data'
-import { act, plan, sampleOnly, SAMPLE_WHY } from './state'
-import { hideUnbuilt } from '@/base/demoFlags'
+import { act, plan, sampleOnly, sampleView, SAMPLE_WHY } from './state'
 import { reloadStep } from './api'
 
 /** The Board, on a card's lesson (#board/<card>), as Today's Start opens it. */
 const board = (card?: string) => void goPlace(`/mvp#board${card ? `/${encodeURIComponent(card)}` : ''}`)
-import { curveV, faceH, Head, LiveCard, TrailCard, useWidth, type Pt } from './parts'
+import { curveV, faceH, Head, LiveCard, NotLoaded, TrailCard, useWidth, type Pt } from './parts'
 import { liveTrail } from './live'
 import PlanList from './List'
 import './today.css'
@@ -184,7 +183,7 @@ export function LiveTrail() {
   const walkedRef = useRef<SVGPathElement>(null)
   const penRef = useRef<SVGCircleElement>(null)
   usePen(walkedRef, penRef)
-  if (!n) return null
+  if (!n) return <p className="pl-faint" role="status">No cards on this week’s plan yet.</p>
   return (
     <div ref={ref} className="pl-canvas pl-today-trail" style={{ height: h }}>
       <svg width={w} height={h} aria-hidden="true">
@@ -254,6 +253,7 @@ function Tonight() {
   useTrack(plan)
   const lv = plan.live?.today.live ? plan.live.today : null
   if (lv) return <LiveTonight step={lv.step} />
+  if (!sampleView()) return <aside className="pl-tonight" aria-label="Tonight"><NotLoaded what="your next step" /></aside>
   const st = STEP[plan.mins]
   const over = plan.mins - FREE.mins
   return (
@@ -324,21 +324,23 @@ function useView() {
 export default function TodayDist() {
   useTrack(plan)
   const [view, setView] = useView()
-  // live: where the plan is now is its next open step (the model's first topic is the most proven one, not this); offline the sample shows
+  // live: where the plan is now is its next open step (the model's first topic is the most proven one, not this); the
+  // sample shows only when the backend is away, never while loading or beside live answers (audit fix, 6 Dec)
   const liveTopic = plan.live?.today.live ? (plan.live.today.step?.topic_name ?? null) : null
+  const sub = plan.live?.today.live ? (liveTopic ? <>Your next step is <b>{liveTopic}</b>.</> : <>Nothing is open today.</>)
+    : sampleView() ? <>You’re at <b>Recursion</b>, and Search trees stands on it.</> : <NotLoaded what="your next step" />
+  /* the sample trail only offline; live, the trail of sample cards stays off (lead, 6 Dec) */
+  const trail = sampleView() ? <Trail /> : plan.live?.week.live ? null : <NotLoaded what="your trail" />
   return (
     <>
-      {view === 'trail' && plan.live?.today.live && !hideUnbuilt && <p className="pl-faint" role="note"><b>Preview.</b> The trail of cards is a sample path, not your own cards. Your real next step is the one beside it; Start opens it on Today.</p>}
-      <Head title="Today on your trail" sub={plan.live?.today.live ? (liveTopic ? <>Your next step is <b>{liveTopic}</b>.</> : <>Nothing is open today.</>) : <>You’re at <b>Recursion</b>, and Search trees stands on it.</>} />
+      <Head title="Today on your trail" sub={sub} />
       <SegmentedControl className="ui-seg pl-view" aria-label="Show today as" value={view} onValueChange={(v) => v && setView(v as View)}>
         <SegmentedControlIndicator className="ui-seg-ind" />
         <SegmentedControlItem value="trail" className="ui-seg-item">Trail</SegmentedControlItem>
         <SegmentedControlItem value="list" className="ui-seg-item">List</SegmentedControlItem>
       </SegmentedControl>
       <div className="pl-today">
-        {/* The sample trail with its art, as before (lead, 6 Dec): the live trail (LiveTrail) drew the student's topics as
-            big blank cards, so it stays off until each topic has its card. */}
-        {view === 'list' ? <PlanList /> : !(hideUnbuilt && plan.live?.today.live) && <Trail />}
+        {view === 'list' ? <PlanList /> : trail}
         <Tonight />
       </div>
     </>

@@ -55,7 +55,7 @@ import Surface from '@/agent/Surface'
 import AgentLayer from '@/agent/AgentLayer'
 import { DISTS as ALL_DISTS, EXAMS, FORECAST, SCENARIOS, STOPS, type Dist, type Scenario } from './data'
 import { hideUnbuilt } from '@/base/demoFlags'
-import { act, applyLive, plan } from './state'
+import { act, applyLive, plan, sampleView } from './state'
 /* demo build: the Semester view is a labelled sample layout, so it is left off the trail */
 /** the demo build hides the semester only while its live term has not loaded (the live term draws in Semester.tsx) */
 const dists = () => (hideUnbuilt && !plan.live?.semester.semesters?.length ? ALL_DISTS.filter((d) => d.id !== 'semester') : ALL_DISTS)
@@ -64,7 +64,7 @@ import WeekDist from './Week'
 import SemesterDist from './Semester'
 import DegreeDist from './Degree'
 import Sheets from './Sheets'
-import { loadPlan } from './api'
+import { loadPlan, reloadPlan } from './api'
 import { live } from '@/base/placeKeep'
 import OfflineNotice from '@/api/OfflineNotice'
 import LoadError from '@/api/LoadError'
@@ -83,9 +83,11 @@ const OFF = [
 /** each off-trail item carries its one live fact, so the rail reads before you open anything */
 function offFact(k: (typeof OFF)[number]['k']) {
   const lv = plan.live
+  /* a sample number only in the sample view (backend away); loading or a part that didn't answer shows none */
+  const sample = sampleView()
   if (k === 'goals') {
     const lead = lv?.goals.live ? lv.goals.goals?.find((g) => g.lead) : null
-    return lv?.goals.live ? (lead ? <span className="pl-offb-n amber">{lead.ready}%</span> : null) : <span className="pl-offb-n amber">{FORECAST.ready}%</span>
+    return lv?.goals.live ? (lead ? <span className="pl-offb-n amber">{lead.ready}%</span> : null) : sample ? <span className="pl-offb-n amber">{FORECAST.ready}%</span> : null
   }
   if (k === 'exams') {
     if (lv?.exams.live) {
@@ -93,14 +95,14 @@ function offFact(k: (typeof OFF)[number]['k']) {
       const soon = lv.exams.list.map((e) => Math.round((new Date(`${e.exam_date}T12:00:00`).getTime() - t0) / 86400000)).filter((n) => n >= 0).sort((x, y) => x - y)[0]
       return soon != null ? <span className="pl-offb-n lav">{soon}d</span> : null
     }
-    const next = EXAMS.find((e) => e.inDays != null)
+    const next = sample ? EXAMS.find((e) => e.inDays != null) : undefined
     return next ? <span className="pl-offb-n lav">{next.inDays}d</span> : null
   }
   if (k === 'cards') {
     if (lv?.model.live) return <span className="pl-offb-n">{lv.model.topics?.filter((c) => c.state === 'proven').length ?? 0}/{lv.model.topics?.length ?? 0}</span>
-    return <span className="pl-offb-n">{STOPS.filter((c) => c.state === 'proven').length}/{STOPS.length}</span>
+    return sample ? <span className="pl-offb-n">{STOPS.filter((c) => c.state === 'proven').length}/{STOPS.length}</span> : null
   }
-  const waiting = lv?.proposals.live ? lv.proposals.list.length > 0 : plan.proposal === 'proposed'
+  const waiting = lv?.proposals.live ? lv.proposals.list.length > 0 : sample && plan.proposal === 'proposed'
   return waiting ? <span className="pl-offb-n dot" aria-label="1 change waiting" /> : null
 }
 
@@ -109,7 +111,7 @@ const SHORT_MONTH = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Se
 /** The small date under each distance: the calendar's own days when the planner answered, else the sample's. */
 function whenOf(d: (typeof ALL_DISTS)[number]): string {
   const days = plan.live?.days.live ? plan.live.days.days : null
-  if (!days?.length) return d.when
+  if (!days?.length) return sampleView() ? d.when : ''
   const at = (iso: string) => new Date(`${iso}T12:00:00`)
   const today = at(plan.live!.days.today ?? days[0]!.on)
   const sem = plan.live!.degree.current_semester
@@ -235,9 +237,15 @@ export default function Plan() {
   useEffect(() => {
     let alive = true
     /* strict live mode: loadPlan rejects (api/client.ts), and <LoadError> below speaks for it */
-    void loadPlan().then((live) => { if (alive) applyLive(live) }).catch(() => {})
+    void loadPlan().then((live) => { if (alive) applyLive(live) }).catch(() => {}).finally(() => { plan.settled = true })
     return () => { alive = false }
   }, [tries])
+  /* a change made elsewhere (Plux's chat, Today, another page) says so with funda:plan-changed: read the plan again */
+  useEffect(() => {
+    const on = () => void reloadPlan().catch(() => {})
+    window.addEventListener('funda:plan-changed', on)
+    return () => window.removeEventListener('funda:plan-changed', on)
+  }, [])
   useEffect(() => {
     const d = document.documentElement.dataset
     d.edition = 'mvp'

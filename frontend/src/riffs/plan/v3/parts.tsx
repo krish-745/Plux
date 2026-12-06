@@ -8,8 +8,10 @@ import { SkillCard, SkillCoin, cardOf, detailOf, proofOf } from '@/base/cards'
 import { findSkill, type Proof as JProof, type Skill } from '@/base/journey'
 import { cx } from '@/base/cx'
 import { FACE, PROOF_WORD, stop } from './data'
-import { act } from './state'
+import { act, plan } from './state'
 import type { LiveCardData } from './live'
+import { useTrack } from '@/base/store'
+import { reloadPlan, type OutsideStep } from './api'
 
 export type Pt = { x: number; y: number }
 
@@ -147,5 +149,35 @@ export function Ask({ q, why, yes, no, done, onUndo }: { q: string; why: string;
         <div className="pl-ask-acts">{yes}{no}</div>
       </>}
     </div>
+  )
+}
+
+/** A part of the plan that has no live answer, in place of a sample: loading until the first load settles, then that it
+ *  didn't load, with a retry. `what` is lower case ("your week"). */
+export function NotLoaded({ what }: { what: string }) {
+  useTrack(plan)
+  if (!plan.settled) return <p className="pl-faint" role="status">Loading {what}.</p>
+  return (
+    <p className="pl-faint" role="status">
+      {what.charAt(0).toUpperCase() + what.slice(1)} didn’t load.{' '}
+      <button type="button" className="pl-link" onClick={() => void reloadPlan().catch(() => {})}>Try again</button>
+    </p>
+  )
+}
+
+/** The week's outside steps by name, each with its first learning link to open (a new tab, outside Funda). */
+export function OutsideSteps({ steps }: { steps: OutsideStep[] }) {
+  return (
+    <ul className="pls-list pl-outside">
+      {steps.map((st) => {
+        const r = st.resources?.find((x) => !!x.url)
+        return (
+          <li key={st.skill} className="pls-row between">
+            <span className="pls-col"><b>{st.name ?? st.skill}</b>{(st.checked || st.claimed || st.done) && <span className="pls-faint">{st.checked ? 'Checked' : 'Done, you said'}</span>}</span>
+            {r ? <a className="pl-link" href={r.url} target="_blank" rel="noopener noreferrer" title={r.title}>Open</a> : <span className="pls-faint">No link yet</span>}
+          </li>
+        )
+      })}
+    </ul>
   )
 }
