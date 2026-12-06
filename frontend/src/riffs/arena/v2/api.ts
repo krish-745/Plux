@@ -29,6 +29,7 @@ export interface ApiHome {
   goal_id: string | null
   levels: Record<string, ApiLevel>
   played: ApiRun[]
+  clock?: number
   ghost: ApiGhost | null
   upcoming: { course_id: string | null; name: string | null; date: string; days: number } | null
   solo: { alone: number; tried: number }
@@ -95,12 +96,12 @@ export function whenWord(iso: string, now = Date.now()): string {
 }
 
 /** The record as the kit's cells: each run is the card it was played against, its title as the run named it. */
-export function playedOf(runs: ApiRun[]): PlayedMatch[] {
+export function playedOf(runs: ApiRun[], clock?: number): PlayedMatch[] {
   return runs.filter((r) => r.state !== 'live').map((r) => {
     const studio = STUDIO.find((s) => s.id === r.room)
     const o = ROOMS[r.room]
     const face = o ? { art: o.art, tint: o.tint, title: r.title } : studio ? { art: studio.art, tint: studio.tint, title: r.title } : { art: 'exam', tint: 'paper' as const, title: r.title }
-    return { id: r.id, o: face, when: whenWord(r.at), state: r.state as PlayedState, headline: r.headline }
+    return { id: r.id, o: face, when: whenWord(r.at, clock), state: r.state as PlayedState, headline: r.headline }
   })
 }
 
