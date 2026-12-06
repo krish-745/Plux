@@ -828,7 +828,44 @@ class _Blocked(Exception):
     """A goal change a rule refused; carries the blocked answer to the goal route."""
 
 
-def _ui_change(sid: str, kind: str, payload: dict) -> dict:
+CREDITS_NOT_WIRED = ("Saving a credits limit is not wired: seed/rules has no published minimum for remaining credits "
+                     "or elective slots (T033 rows not published). Preview it with /api/engine2/{sid}/levers/credits.")
+
+
+@app.post("/api/students/{sid}/levers/{kind}", response_model=dict)
+def student_lever(sid: str, kind: str, body: levers_router.LeverBody) -> dict | JSONResponse:
+    """T130: the Adobe levers saved for the student (change log, undo). Restored after the 4 Dec merge a31d2a77 dropped
+    it; /api/engine2/{sid}/levers/{kind} stays the throwaway-copy preview."""
+    w = world()
+    sid = _sid(sid)
+    with w.lock:
+        if kind == "study_time":
+            _, _, hours = levers_router.study_hours(w, sid, body)
+            return _ui_change(sid, "set_hours", {"hours_per_week": hours}, readback=True)
+        if kind == "goal":
+            try:
+                out = _ui_change(sid, "change_goal", {"goal_id": levers_router.goal_id(w, body)}, readback=True)
+            except _Blocked as refused:  # no valid plan meets that goal: the blocked answer, the plan stays
+                return levers_router.refusal_response({"error": "blocked", "detail": refused.args[0]["detail"]})
+            if isinstance(out, dict) and out.get("changed"):  # goals memories learned before ask "Still true?"
+                from prototype.api import memory_store
+
+                memory_store.goal_changed(sid)
+            return out
+        if kind == "offering":
+            course, term = levers_router.placement(w, body)
+            return _ui_change(sid, "set_placement", {"course": course, "semester": term}, readback=True)
+        if kind == "skill_score":
+            skill, score, count = levers_router.assessment(w, body)
+            return _ui_change(sid, "record_assessment", {"skill": skill, "score": score, "count": count}, readback=True)
+        if kind == "credits":
+            return levers_router.refusal_response(levers_router.blocked_answer("missing_source", CREDITS_NOT_WIRED, None))
+        if kind == "exam_date":
+            return _ui_change(sid, "set_exam_date", {"exam_date": levers_router.exam_date(body)}, readback=True)
+        raise HTTPException(404, f"unknown lever {kind}")
+
+
+def _ui_change(sid: str, kind: str, payload: dict, *, readback: bool = False) -> dict | JSONResponse:
     """A direct tap on a plan screen (Part 4 §4.7.1 case 3): the tap is the decision, so it applies at once, with Undo
     where an inverse exists. Every change gets a change-log row."""
     from prototype.api import control
@@ -842,13 +879,19 @@ def _ui_change(sid: str, kind: str, payload: dict) -> dict:
     if not out.get("valid"):
         if kind == "change_goal" and out.get("error") == "blocked":  # the goal route's structured refusal (409)
             raise _Blocked(out)
+        if readback and "error" in out:  # a saved lever's refusal: the shared blocked answer (T130)
+            return levers_router.refusal_response({"error": out["error"], "detail": out["detail"]})
+        if readback:  # the candidate failed verification (PlanInvalid): nothing was saved
+            return levers_router.refusal_response(levers_router.blocked_answer(
+                "plan_invalid", str(out.get("blocked_by") or "The proposed plan failed verification.")[:300], None))
         raise HTTPException(422, out.get("blocked_by") or "that change isn't allowed")
+    saved = {"plan": w.verified_readback(sid, out["version"])} if readback else {}  # the persisted plan, re-verified
     origin = "student_ui"
     if out.get("triggers") == ["INIT"]:
         kind, origin = "init", "system"
     ctl, _ = control.decide(kind, origin)
     planlog.record(w, sid, out, origin=origin, kind=kind, control=ctl, before=before, payload=payload)
-    return {**reasons.scrub(out), "control": ctl, "undo": {"version": out["version"]} if out.get("changed")
+    return {**reasons.scrub(out), **saved, "control": ctl, "undo": {"version": out["version"]} if out.get("changed")
             and ctl == "apply_undo" else None,
             "change": views.change_card(w, sid, out["version"]) if out.get("changed") else None}
 
