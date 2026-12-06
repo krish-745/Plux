@@ -124,8 +124,8 @@ def test_a_scripted_agent_turn_proposes_busy_day(client, monkeypatch):
             seen.append((sorted(offered), "\n".join(str(m.get("content")) for m in messages)))
             return {"tool": "propose_change", "args": {
                 "kind": "busy_day", "why": "a hackathon that day",
-                "args": {"card": None, "minutes": None, "steps": None, "goal": None, "date": day.isoformat(),
-                         "minutes_free": 0, "label": "hackathon"}}}
+                "args": {"card": None, "minutes": 0, "steps": None, "goal": None, "date": day.isoformat(),
+                         "label": "hackathon"}}}
 
     monkeypatch.setattr(agent, "_default_model", lambda lane: Script())
     r = client.post("/api/professor/turn", json={"student_id": SID, "text": "I have a hackathon this Saturday, move "

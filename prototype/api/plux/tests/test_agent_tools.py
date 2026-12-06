@@ -682,3 +682,10 @@ def test_a_side_answer_stands_only_on_notes_searched_this_turn(on, monkeypatch):
 
     bare = turn("/btw what is a heap", model=Script({"text": "A heap is a tree."}))
     assert any(b["validator"] == "citation" for b in bare.blocked)
+
+
+def test_a_proposal_reply_points_to_the_card_below_not_the_app():
+    """The chat shows each proposal inline with Approve, so the rules send the student there, never to "the app"."""
+    for text in (prompt.RULES, prompt.AGENT_RULES, *prompt.TALK_NOTE.values()):
+        assert "in the app" not in text
+    assert "Approve it below" in prompt.RULES
