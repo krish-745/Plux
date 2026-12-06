@@ -90,6 +90,49 @@ def test_seed_matches_the_json():
         assert got == n, f"{table}: seeds hold {got}, kg/ JSON has {n}: re-export common, then cs (build.py --load --reset --export-seed)"
 
 
+def test_software_engineer_seed_has_the_course_skill_links():
+    goal_id = "goal_software_engineer"
+    goals = json.loads((REPO / "kg" / "cs" / "goals.json").read_text(encoding="utf-8"))
+    goal = next(row for row in goals if row["id"] == goal_id)
+    source = {row["skill"]: row["w"] for row in goal["skills"]}
+    edges = [row for row in section("cs", "kg_edges")
+             if row["src"] == goal_id and row["type"] == "needs"]
+    assert len(goal["skills"]) == len(source) == len(edges) == 283
+    assert {row["dst"]: row["w"] for row in edges} == source
+    expected = dict.fromkeys((
+        "conditional_probability_bayes",
+        "confidence_intervals",
+        "data_science_process",
+        "dav_case_studies",
+        "dav_dbscan",
+        "dav_decision_trees",
+        "dav_hierarchical",
+        "dav_kmeans",
+        "dav_knn",
+        "dav_missing_values",
+        "dav_preprocessing_tasks",
+        "distributions_outliers",
+        "ds_dbscan",
+        "ds_decision_trees",
+        "ds_kmeans",
+        "ds_knn",
+        "ds_linear_regression",
+        "ds_naive_bayes",
+        "ds_pca",
+        "expectation_variance",
+        "hypotheses_errors",
+        "matplotlib_plots",
+        "numpy_arrays",
+        "probability_axioms",
+        "scikit_learn_workflow",
+        "simulating_distributions",
+    ), 0.2)
+    expected.update(python_basics=0.7, data_cleaning_pandas=0.4,
+                    ds_model_evaluation=0.4, pandas_dataframes=0.4)
+    assert {skill: source[skill] for skill in expected} == expected
+    assert goal["review"]["status"] == "proposed"
+
+
 def test_seed_has_slots_and_ltpc():
     """The planner reads elective slots and L-T-P-C from Postgres (kb/migrations/009), not program.json."""
     def slot_set(graph):
