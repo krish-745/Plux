@@ -45,7 +45,7 @@ import Play from './Play'
 import Packs from './Packs'
 import { Waiting, Week } from './Rows'
 import { KIND, SCENARIOS, WEEK_CARDS, type Kind, type Scenario } from './data'
-import { PackLayers, cardOf, type SetCard, type TaskKind } from '@/base/cards'
+import { PackLayers, SET, cardOf, type SetCard, type TaskKind } from '@/base/cards'
 import { findSkill, persona } from '@/base/journey'
 import { act, applyLive, cardDone, dayDone, dealt, liveOn, stepNone, stepOf, today } from './state'
 import { loadToday } from './api'
@@ -60,6 +60,8 @@ import { useSnap } from './snap'
 /** The wheel's cards, the one at the top first: the step (the warm-up on a comeback), then the deck in its order. */
 /** The skill a card names ("Graphs, for CS 210", "CS 201: Search trees"), as its card in the set, so its creature can show. */
 function skillIn(title: string, topic?: string): SetCard | undefined {
+  /* live: the topic's own card from /model, or none. The sample persona's skills never stand in for a real student's. */
+  if (liveOn(today)) { const id = topic ? today.live.cards?.[topic] : undefined; return id ? SET.find((k) => k.id === id) : undefined }
   const known = topic ? findSkill(topic) : undefined
   if (known) return cardOf(known)
   const t = title.toLowerCase()
@@ -79,7 +81,7 @@ export function wheelItems(): WheelItem[] {
   /* round the loop: today (its first card on top), the weekend ahead, then Monday to Thursday behind you, so Sunday
      meets Monday at the seam. Back after nine days, the days behind you were missed, not proven. */
   const week = (w: (typeof WEEK_CARDS)[number], when: WheelItem['when']): WheelItem =>
-    ({ id: w.id, word: KIND[w.kind].word, title: w.title, kind: w.kind, skill: skillIn(w.title), done: when === 'past', when, day: w.day })
+    ({ id: w.id, word: KIND[w.kind].word, title: w.title, kind: w.kind, skill: skillIn(w.title, w.topic), done: when === 'past', when, day: w.day })
   /* live: this week's other days from the planner (a day with nothing is a Free card); the days behind you are "planned",
      because the plan doesn't say which of them were kept. The sample keeps its own Friday evening. */
   const on = liveOn(s) && s.live.week.on

@@ -52,7 +52,7 @@ export async function loadToday(minutes = 30, sample: { step: Step; cards: Card[
   missed.clear() // a new page load starts with a clean slate: the notice only speaks for this page's calls
   const student = sid()
   const base = `/api/students/${student}`
-  const [today, nudges, proposals, options, deck, todos, packs, days, rewards, calendar, planLog] = await Promise.all([
+  const [today, nudges, proposals, options, deck, todos, packs, days, rewards, calendar, planLog, model] = await Promise.all([
     liveOr(() => get<TodayResponse>(`${base}/today?minutes=${minutes}`), {}, 'today'),
     liveOr(() => get<Nudge[]>(`${base}/nudges`), [], 'nudges'),
     liveOr(() => get<Proposal[]>(`${base}/proposals`), [], 'proposals'),
@@ -64,6 +64,7 @@ export async function loadToday(minutes = 30, sample: { step: Step; cards: Card[
     liveOr(() => get<{ streak?: { this_week?: { proof_days: number; target: number } }; stop_line?: { budget_minutes?: number } }>(`${base}/rewards`), {}, 'rewards'),
     liveOr(() => get<RawCalendar & { reminders?: { kind?: string; message?: string }[] }>(`/api/calendar/student/${student}`), {}, 'calendar'),
     liveOr(() => get<{ entries?: PlanLogRow[] }>(`${base}/plan-log`), { entries: [] }, 'plan-log'),
+    liveOr(() => get<{ topics?: { topic: string; card?: string | null }[] }>(`${base}/model`), { topics: [] }, 'model'),
   ])
   return {
     today: today.data, data: adaptToday(today.data, sample), nudges: nudges.data, proposals: proposals.data, options: options.data,
@@ -76,6 +77,8 @@ export async function loadToday(minutes = 30, sample: { step: Step; cards: Card[
     rewards: rewards.data.streak?.this_week ? { ...rewards.data.streak.this_week, stopMin: rewards.data.stop_line?.budget_minutes ?? 30 } : null,
     calendar: { exams: liveExams(calendar.data), reminders: calendar.data.reminders ?? [], days: calendar.data.days ?? [], on: calendar.live },
     log: planLog.data.entries ?? [],
+    /** topic id → the skill card it feeds (/model `card`), so a live card shows its own skill, never the sample persona's */
+    cards: Object.fromEntries((model.data.topics ?? []).filter((t) => t.card).map((t) => [t.topic, t.card as string])) as Record<string, string>,
     live: today.live || nudges.live || proposals.live || options.live || deck.live || todos.live || packs.live || days.live,
   }
 }

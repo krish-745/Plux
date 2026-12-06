@@ -120,7 +120,7 @@ export function weekCards(raw: RawDays | undefined): { cards: WeekCard[]; todayI
     if (d.on === raw?.today) { todayIdx = i; return }
     const ss = d.sessions.slice(0, 2)
     if (!ss.length) cards.push({ id: `wk-${d.on}-free`, day: wd, kind: 'warm', title: d.label?.word ?? 'Free', art: 'chai' })
-    for (const s of ss) { const kind = SESSION_KIND[s.kind] ?? 'recall'; cards.push({ id: `wk-${d.on}-${s.id}`, day: wd, kind, title: s.t, art: ART_BY_KIND[kind] }) }
+    for (const s of ss) { const kind = SESSION_KIND[s.kind] ?? 'recall'; cards.push({ id: `wk-${d.on}-${s.id}`, day: wd, kind, title: s.t, art: ART_BY_KIND[kind], topic: s.card }) }
   })
   return { cards, todayIdx }
 }

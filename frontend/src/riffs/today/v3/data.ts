@@ -64,7 +64,7 @@ export const EXAM_DECK: Card[] = [
 /** This week's other days, round the wheel with today: Monday to Thursday behind you, the weekend ahead. Sunday meets
  * Monday at the wheel's seam, so the loop reads as the week going round. Sample cards on the same course. */
 export type WeekDay = 'Mon' | 'Tue' | 'Wed' | 'Thu' | 'Fri' | 'Sat' | 'Sun'
-export interface WeekCard { id: string; day: WeekDay; kind: Kind; title: string; art: string }
+export interface WeekCard { id: string; day: WeekDay; kind: Kind; title: string; art: string; topic?: string }
 export const WEEK_CARDS: WeekCard[] = [
   { id: 'wk-mon-1', day: 'Mon', kind: 'recap', title: 'CS 201: Arrays', art: 'stack' },
   { id: 'wk-mon-2', day: 'Mon', kind: 'recall', title: 'Recursion', art: 'loop' },
