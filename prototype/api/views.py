@@ -147,7 +147,7 @@ DEMO_PERSONA = {"GOAL_SDE": "sde", "GOAL_AI": "sde", "GOAL_QUANT": "quant", "GOA
 
 
 def demo_students(w: World) -> list[dict]:
-    """config.DEMO_STUDENTS that exist in this world, in order, with what a picker needs. No names: synthetic ids."""
+    """config.DEMO_STUDENTS that exist in this world, in order, with what a picker needs. Ids only, no names."""
     from prototype.api.config import DEMO_STUDENTS
 
     out = []
