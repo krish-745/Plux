@@ -35,6 +35,7 @@ from prototype.api import (
     challenges,
     goal_mocks,
     notebook,
+    notebook_filing,
     outside_work,
     rewards,
     riff_pages,
@@ -288,6 +289,7 @@ def _sid(sid: str) -> str:
 
 
 app.include_router(notebook.router, dependencies=[Depends(_sid)])  # T167 Notebook
+app.include_router(notebook_filing.router, dependencies=[Depends(_sid)])  # misses and lesson lines, filed once
 app.include_router(riff_pages.router, dependencies=[Depends(_sid)])  # Plan v1 and Today v2 riff read models
 
 
@@ -447,8 +449,12 @@ def demo_students() -> dict:
 
 
 @app.get("/api/students")
-def students() -> list[dict]:
+def students(readiness: bool = False) -> list[dict]:
+    """The student list (admin, onboarding picker, the pass front): profile fields only, so it answers at once.
+    Goal readiness replays every student's evidence; it comes with ?readiness=1, or per student on /model."""
     w = world()
+    if not readiness:
+        return [views.student_card(w, s) for s in w.student_ids]
     return [{**views.student_card(w, s), "readiness": views.readiness(w, s)} for s in w.student_ids]
 
 
@@ -604,6 +610,8 @@ def submit(sid: str, topic: str, body: BlockAnswers) -> dict:
         if correct is not None:
             graded.append({"item": it, "correct": correct, "attempts": 1 + a.hints,
                            "minutes": round(a.seconds / 60.0, 2)})
+        if correct is False:  # a miss goes into the notebook under this block's skill
+            notebook_filing.file_miss(w, sid, a.item_id, topic, a.response, f"A block on {explain.topic_name(topic)}")
     out = w.submit_block(sid, topic, graded)
     planlog.record(w, sid, out, origin="evidence", kind="evidence", control="log_only")  # Part 4 §4.7.3
     try:
@@ -640,10 +648,38 @@ def pass_front(sid: str) -> dict:
     if p is None and r is None and world().is_seed(sid):  # a seed student never onboarded: lines from the profile
         from prototype.api import onboarding_v4
 
-        return onboarding_v4.pass_from_profile(world(), sid)
+        p = onboarding_v4.pass_from_profile(world(), sid)
     if p is None:
         raise HTTPException(404, "no pass was written for this student")
-    return p
+    return {**p, "could_teach": p.get("teach"), **_pass_cards(world(), sid)}
+
+
+PASS_INTERESTS = 6
+_PROVEN = ("proven", "review_due")
+
+
+def _pass_cards(w, sid: str) -> dict:
+    """The pass's cards, from the student's model. `interests`: the cards of topics they claimed at onboarding (never
+    how they like to learn), strongest claim first. `teach`: their strongest proven card, else null. `could_teach`
+    keeps the subject they said at onboarding they could teach."""
+    from prototype.api import card_ids
+
+    names = {c["id"]: c["name"] for c in card_ids.cards()}
+    try:
+        topics = views.model(w, sid)["topics"]
+    except KeyError:  # no plan yet, so no model to read
+        return {"interests": [], "teach": None}
+    rows = [x for x in topics if x.get("card") in names]
+    claimed = [x for x in rows if x.get("claimed_level") is not None or x.get("evidence_source") == "you said"]
+    claimed.sort(key=lambda x: (-(x.get("claimed_level") or 0), names[x["card"]]))
+    interests = [{"card": c, "name": names[c]} for c in dict.fromkeys(x["card"] for x in claimed)][:PASS_INTERESTS]
+    proven = sorted((x for x in rows if x.get("state") in _PROVEN),
+                    key=lambda x: (-((x.get("bar") or {}).get("value") or 0), x["state"] != "proven",
+                                   not x.get("for_goal"), names[x["card"]]))
+    best = proven[0] if proven else None
+    teach = {"card": best["card"], "name": names[best["card"]], "topic": names[best["card"]], "proven": True,
+             "evidence": (best.get("progress") or {}).get("evidence")} if best else None
+    return {"interests": interests, "teach": teach}
 
 
 CHECK_SIZE = 3  # a 60-second check: a few short questions
