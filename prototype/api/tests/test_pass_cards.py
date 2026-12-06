@@ -1,4 +1,5 @@
-"""GET /pass: interests are the cards a student claimed at onboarding; teach is their strongest proven card, else null."""
+"""GET /pass: interests are the cards a student claimed at onboarding; teach is their strongest proven card,
+else null."""
 
 from __future__ import annotations
 

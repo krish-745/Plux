@@ -23,7 +23,7 @@ NOTES_K = 4  # passages per search: the Professor's search tool asks for 4 too (
 ERRORS = ("not_found", "blocked", "unsupported", "gated", "timeout", "refused")
 # llm_v2_c §10 plus the notebook kinds (Q-NB-TOOL)
 KINDS = ("add_review", "pin_first", "defer", "set_minutes", "set_steps_done", "change_goal",
-         "notebook_add", "notebook_move", "notebook_edit")
+         "notebook_add", "notebook_move", "notebook_edit", "busy_day")
 MODALITIES = ("M3", "M4", "M5", "M6", "M7", "M8", "M9", "M11", "M20", "M21", "M22")
 
 S, I, N = "string", "integer", "null"
@@ -40,11 +40,16 @@ TOOLS: list[dict] = [
         "hours_per_week": {"type": [I, N], "minimum": 0, "maximum": 60}},
        "Save goal, programme, semesters done or weekly hours the student stated.", "update_profile"),
     _o({"kind": {"type": S, "enum": list(KINDS)},
-        "args": {"type": "object", "additionalProperties": False, "required": ["card", "minutes", "steps", "goal"],
+        "args": {"type": "object", "additionalProperties": False,
+                 "required": ["card", "minutes", "steps", "goal", "date", "minutes_free", "label"],
                  "properties": {"card": {"type": [S, N]}, "minutes": {"type": [I, N]}, "steps": {"type": [I, N]},
-                                "goal": {"type": [S, N]}}},
+                                "goal": {"type": [S, N]},
+                                "date": {"type": [S, N], "pattern": r"^\d{4}-\d{2}-\d{2}$"},
+                                "minutes_free": {"type": [I, N], "minimum": 0, "maximum": 600},
+                                "label": {"type": [S, N], "maxLength": 60}}},
         "why": {"type": S, "maxLength": 200}},
-       "Propose a plan change. The student approves it in the app.", "propose_change"),
+       "Propose a plan change. The student approves it in the app. busy_day: keep args.date free for args.label "
+       "(minutes_free 0 unless they have some time); its study moves to nearby days.", "propose_change"),
     _o({"kind": {"type": S, "enum": ["placement", "prove_it", "review", "test_out"]}, "card": {"type": [S, N]}},
        "Start a check; its question shows as stored and the turn ends.", "start_check"),
     _o({"query": {"type": S, "maxLength": 300}, "card": {"type": [S, N]},
@@ -216,7 +221,36 @@ def _update_profile(a: dict, c: Ctx) -> dict:
     return {"saved": saved, "missing": [k for k in ("goal", "programme", "semesters_done") if a[k] is None]}
 
 
+BUSY_AHEAD_DAYS = 56  # calendar_busy.MAX_AHEAD_DAYS: the next 8 weeks
+
+
+def _busy_day(a: dict, c: Ctx) -> dict | None:
+    """busy_day's own checks: a real date, not past, at most 8 weeks out (the student's calendar today)."""
+    from datetime import date
+
+    args = a["args"] or {}
+    try:
+        on = date.fromisoformat(str(args.get("date") or ""))
+    except ValueError:
+        return error("blocked", rule_text="busy_day needs args.date as YYYY-MM-DD", nearest=None)
+    try:
+        from prototype.api import calendar_busy, engine
+
+        today = calendar_busy.today_of(engine.world(), c.student_id)
+    except Exception:  # noqa: BLE001 - no calendar here (unit tests): the date check waits for the proposal
+        log.info("plux busy_day: no calendar for %s", c.student_id)
+        return None
+    if on < today:
+        return error("blocked", rule_text=f"{on.isoformat()} has already passed (today is {today.isoformat()})",
+                     nearest=None)
+    if (on - today).days > BUSY_AHEAD_DAYS:
+        return error("blocked", rule_text="only days in the next 8 weeks can be kept free", nearest=None)
+    return None
+
+
 def _propose_change(a: dict, c: Ctx) -> dict:
+    if a["kind"] == "busy_day" and (bad := _busy_day(a, c)):
+        return bad
     card = (a["args"] or {}).get("card")
     if card and not kgdata.known(card):
         return error("not_found", what="card", id=card)

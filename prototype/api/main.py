@@ -36,6 +36,7 @@ from prototype.api import (
     goal_mocks,
     notebook,
     notebook_filing,
+    calendar_busy,
     outside_work,
     rewards,
     riff_pages,
@@ -290,6 +291,7 @@ def _sid(sid: str) -> str:
 
 app.include_router(notebook.router, dependencies=[Depends(_sid)])  # T167 Notebook
 app.include_router(notebook_filing.router, dependencies=[Depends(_sid)])  # misses and lesson lines, filed once
+app.include_router(calendar_busy.router)  # a student's own busy days ("move my plan around Saturday")
 app.include_router(riff_pages.router, dependencies=[Depends(_sid)])  # Plan v1 and Today v2 riff read models
 
 
@@ -360,6 +362,9 @@ def _plux_changes(writes: list[dict]) -> tuple[list[tuple[str, dict, str]], list
             args = wr.get("args") or {}
             if wr.get("change") == "change_goal" and args.get("goal"):
                 mapped.append(("change_goal", {"goal_id": str(args["goal"])}, wr.get("why") or "a goal change"))
+            elif wr.get("change") == "busy_day" and args.get("date"):  # a calendar change: calendar_busy
+                mapped.append(("busy_day", {"date": str(args["date"]), "minutes_free": int(args.get("minutes_free") or 0),
+                                            "label": str(args.get("label") or "busy")}, wr.get("why") or "a busy day"))
             else:
                 unmapped.append(str(wr.get("change")))
         elif wr.get("kind") == "profile" and (wr.get("fields") or {}).get("hours_per_week") is not None:

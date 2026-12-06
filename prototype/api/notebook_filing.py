@@ -54,8 +54,8 @@ def file_once(sid: str, *, source_id: str, skill_id: str | None, kind: str, cont
         old = cur.fetchone()
         if old is not None:
             return "already", old
-        cur.execute("INSERT INTO p1_notebook_versions (student_id, block_id, version, kind, source_id, skill_id, author, "
-                    f"content) VALUES (%s, %s, 1, %s, %s, %s, 'verbatim', %s) RETURNING {notebook._COLUMNS}",
+        cur.execute("INSERT INTO p1_notebook_versions (student_id, block_id, version, kind, source_id, skill_id, "
+                    f"author, content) VALUES (%s, %s, 1, %s, %s, %s, 'verbatim', %s) RETURNING {notebook._COLUMNS}",
                     (sid, uuid4(), kind, source_id, skill_id, Jsonb(content)))
         return "saved", cur.fetchone()
 

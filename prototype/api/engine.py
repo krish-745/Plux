@@ -809,7 +809,8 @@ class World:
     COPY_TABLES = ("p1_clock", "p1_explanations", "p1_change_feedback", "p1_flag_events", "p1_events", "p1_shown",
                    "p1_turns", "p1_memory", "p1_flags", "p1_sessions", "p1_threads", "p1_session_notes",
                    "p1_memory_log", "p1_memory_tombstones", "p1_instructions", "p1_vectors", "p1_proposals",
-                   "p1_plan_meta", "p1_nudges", "p1_tool_calls", "p1_spoken", "p1_voice_pending", "p1_goal_mock", "p1_calendar_settings", "p1_calendar_exams", "p1_calendar_slots")
+                   "p1_plan_meta", "p1_nudges", "p1_tool_calls", "p1_spoken", "p1_voice_pending", "p1_goal_mock", "p1_calendar_settings", "p1_calendar_exams", "p1_calendar_slots",
+                   "p1_calendar_busy")
     INVERSE = {"set_hours": "set_hours", "change_goal": "change_goal", "reject_course": "restore_course",
                "choose_option": "clear_option"}
     TIERS = {"reject_course": 2, "choose_option": 2, "set_hours": 2, "change_goal": 3, "restore_course": 2,
