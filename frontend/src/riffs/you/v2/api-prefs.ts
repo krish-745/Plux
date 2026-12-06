@@ -97,7 +97,18 @@ export async function resetHabitsK(): Promise<boolean> {
 /** the front of the pass: name, course line, goal, semester, hours and the intro from GET /api/students and the student's
  *  'in-their-words' memory, this week's proof-days from rewards. Tags, the intro and what you can teach are what
  *  onboarding's finish saved: GET /api/students/{sid}/pass (the sample stays when a student has none). */
-interface PassApi { intro: string; tags: string[]; teach: { code: string; topic: string } | null }
+/** `interests`: the cards they're into (claimed at onboarding); `teach`: their strongest proven card, else null (7.21). */
+interface PassApi { intro: string; tags: string[]; interests?: { card: string; name: string }[]; teach: { card?: string; name?: string; code?: string; topic: string; proven?: boolean; evidence?: string } | null }
+/** The pass's Into and Can teach as the server says them: interests by name (four at most), and the teach card with
+ *  its art, or an empty teach (no line) when the server says null. Exported for tests. */
+export function servedPass(p: Pick<PassApi, 'interests' | 'teach'>) {
+  const t = p.teach
+  return {
+    tags: (p.interests ?? []).map((x) => x.name).filter(Boolean).slice(0, 4),
+    teach: t?.card ? { topic: t.name ?? t.topic, proven: !!t.proven, label: t.proven ? 'Strongest · proven' : 'On your word', art: `/assets/cards/skills/${t.card}.webp` } : { topic: '', proven: false },
+    note: t?.card ? (t.proven ? 'proven by a check' : 'on your word') : '',
+  }
+}
 /** GET /pass, where a 404 (no pass written: a seeded student) is null rather than an error. Exported for tests. */
 export function passOrNone<T>(load: () => Promise<T>): Promise<T | null> {
   return load().catch((e: unknown) => {
@@ -192,12 +203,21 @@ export async function loadPass() {
   /* a seeded student never went through onboarding, so no pass was written (404): that is an answer, not a failed call.
      The pass then shows what the profile above already gave (goal, programme, year, term, hours). */
   const p = await liveOr(() => passOrNone(() => get<PassApi>(`/api/students/${encodeURIComponent(sid())}/pass`)), null, 'you: pass lines')
+  /* the server's own answer for Into and Can teach (7.21): interests are topics, never how they learn (tags), and a
+     null teach means there's no Can teach line at all */
+  let served = false
   if (p.data) {
     if (p.data.intro) you.over.intro = shortIntro(p.data.intro, me?.programme ?? null, me?.goal ?? null)
-    if (p.data.tags.length) you.over.tags = p.data.tags
-    if (p.data.teach) you.over.teach = { topic: p.data.teach.topic, proven: false }
+    if (Array.isArray(p.data.interests)) {
+      served = true
+      const v = servedPass(p.data)
+      you.over.tags = v.tags
+      if (v.teach.art) await preloadArt(v.teach.art)
+      you.teachNote = v.note
+      you.over.teach = v.teach
+    } else if (p.data.teach) you.over.teach = { topic: p.data.teach.topic, proven: false }
   }
-  if (you.live) await passCards()
+  if (you.live && !served) await passCards()
   const r = await loadRewards()
   if (r && r.week.thisWeek != null) you.over.days = { kept: r.week.thisWeek, target: r.week.target ?? 4 }
 }

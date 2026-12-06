@@ -33,7 +33,7 @@ export interface ApiHome {
   upcoming: { course_id: string | null; name: string | null; date: string; days: number } | null
   solo: { alone: number; tried: number }
   /** the student's track, in the server's order (prototype/api/arena.py): the roster's rooms */
-  rooms?: { id: string; name: string; minutes: number; kind: string }[]
+  rooms?: { id: string; name: string; minutes: number; kind: string; skills?: string[]; why?: string | null; upcoming?: ApiHome['upcoming'] }[]
   /** the student's own cards (GET /model, by card id), for why a room is picked; filled by loadCards */
   cards?: Record<string, CardEv>
   /** the student's own goal name and this semester's course names (GET /plan/semester); filled by loadSemester */
@@ -62,6 +62,8 @@ export async function loadCards(): Promise<Record<string, CardEv>> {
   }
   return out
 }
+/** A room's skill cards: the server's (GET /arena rooms[].skills, 7.21), else this build's map. */
+export const roomSkills = (home: Pick<ApiHome, 'rooms'> | null | undefined, id: string): string[] => home?.rooms?.find((r) => r.id === id)?.skills ?? ROOM_SKILLS[id] ?? []
 /** Why a room is on the student's roster, in one short line: the weakest of its cards that the student has. */
 export function roomWhy(id: string, cards: Record<string, CardEv>, name: (card: string) => string): string | null {
   const mine = (ROOM_SKILLS[id] ?? []).filter((c) => cards[c])
