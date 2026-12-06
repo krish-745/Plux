@@ -632,6 +632,10 @@ def pass_front(sid: str) -> dict:
         cur.execute("SELECT reveal FROM p1_onboarding WHERE student_id = %s", (sid,))
         r = cur.fetchone()
     p = ((r or {}).get("reveal") or {}).get("pass")
+    if p is None and r is None and world().is_seed(sid):  # a seed student never onboarded: lines from the profile
+        from prototype.api import onboarding_v4
+
+        return onboarding_v4.pass_from_profile(world(), sid)
     if p is None:
         raise HTTPException(404, "no pass was written for this student")
     return p
