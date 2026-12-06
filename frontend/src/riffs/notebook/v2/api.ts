@@ -264,6 +264,16 @@ export const isRemoved = (r: Pick<Row, 'content'>) => r.content?.removed === tru
  * Keep one block in the student's notebook (POST /notebook). The same source twice keeps one block. A source whose
  * block was removed comes back as the next version of that block, not as a second block.
  */
+/** A lesson's "save this line" (POST notebook/line, 7.21): the server files it once under its skill and home book. */
+export async function keepLine(line: { source_id: string; skill_id: string | null; text: string; from?: string }, student = sid()): Promise<Kept> {
+  try {
+    const r = await post<{ state: 'saved' | 'already'; block: { block_id: string } }>(`/api/students/${encodeURIComponent(student)}/notebook/line`,
+      { source_id: line.source_id, skill_id: line.skill_id, text: line.text, ...(line.from ? { from: line.from } : {}) })
+    return { state: r.state, blockId: r.block.block_id }
+  } catch (e) {
+    return unreachable(e) ? { state: 'offline' } : { state: 'refused', why: whyNot(e) }
+  }
+}
 export async function keepRow(body: Save, student = sid()): Promise<Kept> {
   try {
     const all = await listOrDown(student)

@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { fromRow, type Row } from '@/riffs/notebook/v1/api'
 import { trayItems, trayUndo } from './tray'
-import { capture, recordEdit, isStored, isUnsent, mistakeFor, notebook, resetNotebook, retryUnsent, saveItemMistake, saveLine, saveMistake, saveScene, saveTypedMistake, saveSide, saveTurn, toBody, unkeep } from './notebook'
+import { capture, recordEdit, isStored, isUnsent, mistakeFor, notebook, resetNotebook, retryUnsent, saveItemMistake, saveLessonLine, saveLine, saveMistake, saveScene, saveTypedMistake, saveSide, saveTurn, toBody, unkeep } from './notebook'
 
 /** A tiny stand-in for /api/students/{sid}/notebook: lists, saves and deletes rows. */
 function server() {
@@ -162,5 +162,21 @@ describe('the changes tray lists Notebook saves and edits with Undo (NAV-03)', (
     await settle(); await settle(); await settle()
     expect(s.rows.at(-1)!.content!.text).toBe('old words')
     expect(trayItems().find((x) => x.id === it.id)!.state).toBe('undone')
+  })
+})
+
+describe('a Board lesson line goes to POST notebook/line (7.21)', () => {
+  it('posts its source, skill and words to notebook/line, and counts as saved once the server files it', async () => {
+    const calls: { url: string; body: Record<string, unknown> }[] = []
+    vi.stubGlobal('fetch', vi.fn(async (url: string, init?: RequestInit) => {
+      const body = init?.body ? JSON.parse(String(init.body)) : {}
+      calls.push({ url, body })
+      return new Response(JSON.stringify({ state: 'saved', block: { block_id: '00000000-0000-4000-8000-000000000001' } }), { status: 200, headers: { 'content-type': 'application/json' } })
+    }))
+    saveLessonLine('board-amortized', 'Pay a little more now so the rare big step is covered.', 'amortized_analysis')
+    for (let i = 0; i < 5; i++) await settle()
+    const line = calls.find((c) => c.url.endsWith('/notebook/line'))
+    expect(line?.body).toMatchObject({ source_id: 'board-amortized', skill_id: 'amortized_analysis', text: 'Pay a little more now so the rare big step is covered.' })
+    expect(isStored('board-amortized')).toBe(true)
   })
 })

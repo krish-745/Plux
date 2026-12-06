@@ -48,7 +48,7 @@ import { SkillCoin, cardOf, familyArt, kindArt, topicFamily, type Course, type F
 import { SET, type SetCard } from '@/base/cards/set'
 import { boardHref } from '@/live/href'
 import { gradeSayBack } from '@/scenes/validate'
-import { SOURCES, acceptNotes, declineNotes, draftNotes, isSaved, isStored, isUnsent, makeNotes, notebook, notes, saveLine, saveScene, saveSide } from '@/mvp/notebook'
+import { SOURCES, acceptNotes, declineNotes, draftNotes, isSaved, isStored, isUnsent, makeNotes, notebook, notes, saveLessonLine, saveScene, saveSide } from '@/mvp/notebook'
 import { CHALK, collect, lifetime, tierOf } from '@/mvp/economy'
 import '@/mvp/board-clean.css'
 import { useTrack } from './store'
@@ -1850,7 +1850,7 @@ export default function LearnBoard({ card }: { card?: string }) {
     const kept = mvp ? isStored(src) : S.saved.has(key)
     const unsent = mvp && isUnsent(src)
     return (
-      <button className={cx(mvp ? 'pill small ghosted mv-save' : 'save', { on: kept })} onClick={() => (b.save(key, text), mvp && saveLine(src, text, BOARD_SKILL))}>
+      <button className={cx(mvp ? 'pill small ghosted mv-save' : 'save', { on: kept })} onClick={() => (b.save(key, text), mvp && saveLessonLine(src, text, own && card && !stockFor(card) ? skillOf(card) : BOARD_SKILL))}>
         <Icon name={kept ? 'check' : 'plus'} size={13} /> {kept ? 'Saved' : unsent ? 'Not saved yet' : 'Save to notes'}
       </button>
     )
