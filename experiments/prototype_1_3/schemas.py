@@ -117,6 +117,10 @@ class StudentProfile(BaseModel):
     weeks_to_target: int | None = None  # negative means the student's goal target date has passed
     completed_courses: dict[str, float | None] = {}  # course code -> grade in [0, 1], or unknown
     simulated_completed_courses: list[str] = []  # completions created by the admin lab
+    # courses the seed record cannot show: branch cores the profile counts in `courses_outside_kb` (completed, grade
+    # unknown, so they also sit in completed_courses with no grade) and courses added to the graph after the record
+    # was made (realdata.NOT_YET_ON_STUDENT_RECORDS: not completed, but never a backlog either)
+    courses_not_on_record: list[str] = []
     credits_done_by_term: dict[int, float] = {}  # earned credits documented in the academic record
     self_declared_skills: dict[str, float] = {}  # micro id -> claimed level in [0, 1]
     remaining_open_electives: int = 2

@@ -1,0 +1,70 @@
+"""The seed reads what each visible profile says, for every student of a kind (PS section 4: no hand-tuned personas).
+
+Builds only the graph from the test database (no World, no reset), so it runs in seconds."""
+
+from __future__ import annotations
+
+import os
+from pathlib import Path
+
+import psycopg
+import pytest
+
+from experiments.prototype_1_3 import realdata as R
+
+ROOT = Path(__file__).resolve().parents[3]
+STUDENTS = ROOT / "evals" / "students"
+
+
+@pytest.fixture(scope="module")
+def world():
+    try:
+        with psycopg.connect(os.environ["DATABASE_URL"], connect_timeout=3) as c:
+            if not c.execute("SELECT to_regclass('kg_courses')").fetchone()[0]:
+                pytest.skip("the test database has no graph yet: run the API test suite once")
+    except psycopg.OperationalError:
+        pytest.skip("Postgres not running")
+    from prototype.api import pg_graph, programmes
+
+    programmes.install()
+    return pg_graph.make_world()
+
+
+def _profile(world, sid):
+    kg, c2l = world
+    raw = R.read_visible_student(sid, STUDENTS)
+    return raw, R.profile_dict(raw, kg, c2l)
+
+
+def _backlogs(world, p):
+    from experiments.prototype_1_3 import macro
+    from experiments.prototype_1_3.schemas import StudentProfile
+
+    return macro.requirements(StudentProfile(**p), world[0]).backlog_cores
+
+
+def test_no_phantom_backlogs_for_any_student(world):
+    """A past core is a backlog only when the record shows it failed (fix 6: courses_outside_kb, unshared
+    transcripts and courses added to the graph after the records were made are not failures)."""
+    aliases = R.load_aliases()
+    for sid in R.student_ids(STUDENTS):
+        raw, p = _profile(world, sid)
+        real = {aliases.get(c, c) for c in raw.get("backlogs") or []}
+        assert set(_backlogs(world, p)) <= real, sid
+
+
+def test_branch_courses_outside_the_record_count_as_completed_without_a_grade(world):
+    raw, p = _profile(world, "C011")
+    assert raw["courses_outside_kb"] > 0
+    filled = set(p["courses_not_on_record"]) - R.NOT_YET_ON_STUDENT_RECORDS
+    assert filled and len(filled) <= raw["courses_outside_kb"]
+    assert all(p["completed_courses"][c] is None for c in filled)  # no grade invented
+    assert "IKX01" in p["courses_not_on_record"] and "IKX01" not in p["completed_courses"]
+    assert _backlogs(world, p) == []
+
+
+def test_a_real_failed_course_stays_a_backlog(world):
+    raw, p = _profile(world, "S010")
+    assert "MEX04" in (raw.get("backlogs") or [])
+    assert "MEX04" in _backlogs(world, p)
+    assert "MEX04" not in p.get("courses_not_on_record", [])

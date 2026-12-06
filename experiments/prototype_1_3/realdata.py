@@ -85,8 +85,10 @@ COURSE_TYPE = {"Core": "Core", "DE": "Open_Elective", "IDE": "Open_Elective", "M
 # - IKX01 joined the first year in that graph, after stream 2 made the synthetic students, so none has it on record.
 #   As an 8.4(a) prerequisite it would block every third-year course for every student. It stays a compulsory course
 #   (a backlog where its semester has passed) but does not gate the third year until the students are regenerated.
+# - CSX64 (capstone, semester 6), CSX65 (summer internship) and CSX66 (project I, semester 7) are cores of the graph
+#   that the generator's CSE catalogue (evals/students/generate.py CSE_CORE) never had, so no record can show them.
 SUMMER_COURSES = {"CSX65"}
-NOT_YET_ON_STUDENT_RECORDS = {"IKX01"}
+NOT_YET_ON_STUDENT_RECORDS = {"IKX01", "CSX64", "CSX65", "CSX66"}
 
 
 class GraphIndex:
@@ -499,7 +501,7 @@ def profile_dict(p: dict, kg: KnowledgeGraph, c2l: dict[str, list[str]], aliases
     cg = p["cgpa"]["value"]
     raw_goal = p["goal"].get("type")
     hours = c["hours_per_week"]["value"]
-    return dict(
+    out = dict(
         student_id=p["id"],
         programme=p["programme"]["name"],
         year=p["year"],
@@ -515,6 +517,43 @@ def profile_dict(p: dict, kg: KnowledgeGraph, c2l: dict[str, list[str]], aliases
         current_semester=p["semester"],
         last_semester=8,
     )
+    done_elsewhere, unknown = _not_on_record(p, out, kg)
+    if done_elsewhere or unknown:
+        out["courses_not_on_record"] = sorted(done_elsewhere | unknown)
+        for code in done_elsewhere:
+            out["completed_courses"][code] = UNKNOWN_GRADE
+    return out
+
+
+def _not_on_record(p: dict, out: dict, kg: KnowledgeGraph) -> tuple[set[str], set[str]]:
+    """Compulsory courses whose semester has passed but which the seed record cannot show, so they are not backlogs:
+    (completed with no grade, not completed).
+
+    1. Branch courses outside the graph when the profile was made. The generator wrote only the shared first year
+       for a non-CSE student and counted each later branch course in `courses_outside_kb` (completed, grade not
+       given). The graph now holds those programmes, so without this their past cores read as failed. They are
+       counted as completed with no grade, earliest semester first, never more than `courses_outside_kb`, and never
+       a course the record lists (a failed course there stays a backlog).
+    2. NOT_YET_ON_STUDENT_RECORDS: joined the graph after the records were made. Not completed, not a backlog.
+    3. No transcript shared: the record is unknown, not failed. Not completed, not a backlog (the app asks for it).
+    """
+    from experiments.prototype_1_3 import macro
+    from experiments.prototype_1_3.schemas import StudentProfile
+
+    req = macro.requirements(StudentProfile(**out), kg)  # the module attribute: programmes.install scopes it
+    if not req.backlog_cores:
+        return set(), set()
+    if p.get("transcript_shared") is False and not p.get("courses_completed"):
+        return set(), {c for c in req.backlog_cores if c not in set(p.get("backlogs") or [])}
+    on_record = {x["code"] for x in p.get("courses_completed", [])} | set(p.get("backlogs") or [])
+    aliases = load_aliases()
+    on_record |= {aliases.get(c, c) for c in on_record}
+    late = sorted((kg.courses[c].semester, c) for c in req.backlog_cores
+                  if c not in on_record and c not in NOT_YET_ON_STUDENT_RECORDS
+                  and (kg.courses[c].semester or 0) > O.FIRST_YEAR_LAST_SEM)
+    budget = int(p.get("courses_outside_kb") or 0)
+    done_elsewhere = {c for _, c in late[:budget]}
+    return done_elsewhere, {c for c in req.backlog_cores if c in NOT_YET_ON_STUDENT_RECORDS and c not in on_record}
 
 
 def leaf_truth(h: dict, c2l: dict[str, list[str]], all_leaves: list[str], seed: int = 0) -> dict[str, float]:

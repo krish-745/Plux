@@ -85,8 +85,8 @@ def requirements(profile: StudentProfile, kg: KnowledgeGraph) -> Requirements:
             continue
         if cur <= c.semester <= last:
             r.cores.append(c.code)
-        elif c.semester < cur:
-            r.backlog_cores.append(c.code)
+        elif c.semester < cur and c.code not in profile.courses_not_on_record:
+            r.backlog_cores.append(c.code)  # a course the record cannot show is not a failed one
     for slot, opts in sorted(kg.slots().items()):
         if any(o in done for o in opts):
             continue

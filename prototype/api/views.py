@@ -384,7 +384,8 @@ def model(w: World, sid: str) -> dict:
             "goal_topics_untouched": sum(1 for t in g.targets if t in states and states[t].assessments_taken == 0
                                          and t not in p.self_declared_skills),
             "completed_courses": [{"code": c, "grade": round(gp, 2) if gp is not None else None,
-                                   **({"simulated": True} if c in p.simulated_completed_courses else {})}
+                                   **({"simulated": True} if c in p.simulated_completed_courses else {}),
+                                   **({"not_on_record": True} if c in p.courses_not_on_record else {})}
                                   for c, gp in sorted(p.completed_courses.items())]}
 
 
