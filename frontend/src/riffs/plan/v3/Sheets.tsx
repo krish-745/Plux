@@ -151,7 +151,7 @@ function LiveCourseSheet({ code }: { code: string }) {
       {meta}
       <section className="pls-sec">
         <H aside={`${proven} of ${feeds.length} proven`}>Topics, in syllabus order</H>
-        <ul className="pls-asked">
+        <ul className="pls-asked two">
           {feeds.map((f) => <li key={f.n}><b className="pls-asked-t">{f.n}</b><Proof s={f.s} /></li>)}
         </ul>
       </section>

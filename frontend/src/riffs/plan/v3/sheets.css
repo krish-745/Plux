@@ -223,3 +223,4 @@ span.pls-yours { padding-right: 8px; font-size: var(--t-caption); }
 .pls-row.wrap label { display: inline-flex; align-items: center; gap: 8px; }
 .pls-row.wrap select, .pls-row.wrap input[type='date'] { height: 34px; padding: 0 10px; border: 0; border-radius: var(--r-sm); background: rgb(var(--paper-rgb) / 0.07); box-shadow: inset 0 0 0 1px rgb(var(--paper-rgb) / 0.12); color: var(--text); font: inherit; font-size: var(--t-small); color-scheme: dark; }
 .pls-row.wrap select:focus-visible, .pls-row.wrap input[type='date']:focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 1px; }
+.pls-asked.two li { grid-template-columns: minmax(0, 1fr) auto; }
