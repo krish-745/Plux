@@ -132,9 +132,9 @@ def test_a_new_student_goes_from_first_answer_to_proof_to_a_due_review(client):
     due = __import__("datetime").datetime.fromisoformat(v["review_due_at"])
     assert abs(host.next_review_day - cl._clock_days(w, sid, due)) < 0.01, "the planner shows the FSRS date"
 
-    # the review becomes due on that date
+    # the review becomes due on that date (the loop checks reviews once a day, so from the next calendar day)
     assert topic not in [r["topic"] for r in client.get(f"/api/students/{sid}/learning").json()["reviews_due"]]
-    w.set_clock(sid, cl._clock_days(w, sid, due) + 0.5)
+    w.set_clock(sid, cl._clock_days(w, sid, due) + 1.5)
     try:
         learning = client.get(f"/api/students/{sid}/learning").json()
         assert topic in [r["topic"] for r in learning["reviews_due"]]
