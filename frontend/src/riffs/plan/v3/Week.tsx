@@ -66,15 +66,28 @@ const KIND_LEGEND: Record<Sess['kind'], string> = { new: 'New in your courses', 
 
 function Budget() {
   useTrack(plan)
-  // live only when /plan/week answered (adaptWeek leaves these undefined otherwise), so offline keeps the sample
-  const m = plan.live?.week.minutes ?? weekMinutes()
-  const budget = plan.live?.week.budget_minutes ?? BUDGET.min
-  const v = Math.min(1, m / budget)
+  const calendar = liveWeek(plan)?.days
+  const scheduled = calendar ? calendar.minutes ?? weekMinutes() : undefined
+  const planned = calendar?.planned_minutes ?? plan.live?.week.minutes ?? scheduled ?? weekMinutes()
+  const budget = calendar?.budget_minutes ?? plan.live?.week.budget_minutes ?? BUDGET.min
+  const v = budget > 0 ? Math.min(1, planned / budget) : 0
   return (
-    <div className="ui-progress ui-meter pl-budget" data-tone={m > budget ? 'warn' : undefined} style={{ '--meter-value': `${v * 100}%` } as CSSProperties}>
+    <div className="ui-progress ui-meter pl-budget" data-tone={planned > budget ? 'warn' : undefined} style={{ '--meter-value': `${v * 100}%` } as CSSProperties}>
       <span className="ui-progress-label">Planned this week</span>
-      <span className="ui-progress-value">{fmtMin(m)} of {fmtMin(budget)}</span>
+      <span className="ui-progress-value">{fmtMin(planned)} of {fmtMin(budget)}</span>
       <div className="ui-progress-track"><div className="ui-progress-ind" /></div>
+      {scheduled !== undefined && (
+        <>
+          <span className="ui-progress-label">Scheduled on calendar</span>
+          <span className="ui-progress-value">{fmtMin(scheduled)}</span>
+          {planned > scheduled && (
+            <>
+              <span className="ui-progress-label">Still to schedule</span>
+              <span className="ui-progress-value">{fmtMin(planned - scheduled)}</span>
+            </>
+          )}
+        </>
+      )}
     </div>
   )
 }
@@ -159,7 +172,7 @@ function liveLeft() {
   const w = plan.live!
   const out: typeof LEFT = []
   const later = w.days.unscheduled ?? []
-  if (later.length) out.push({ icon: 'clock', t: 'Left for later', body: `${later.slice(0, 3).map((x) => x.name).join(', ')}${later.length > 3 ? ` and ${later.length - 3} more` : ''} wait for next week. This one is full.` })
+  if (later.length) out.push({ icon: 'clock', t: 'Still to schedule', body: `${later.slice(0, 3).map((x) => x.name).join(', ')}${later.length > 3 ? ` and ${later.length - 3} more` : ''} are in your plan without a calendar slot.` })
   if (w.week.noMaterial) out.push({ icon: 'book', t: 'No material yet', body: `${w.week.noMaterial} topics have no notes or papers yet, so they get no sessions.` })
   if (w.week.outside.length) out.push({ icon: 'rocket', t: 'Outside your courses', body: `${w.week.outside.length} steps sit outside your courses. A person checks those, not a quiz.` })
   return out
@@ -221,15 +234,12 @@ function Shape() {
   const px = scaleFor(ds)
   const floor = floorFor(ds, px)
   const mins = (code: string) => ds.reduce((a, d) => a + d.sessions.filter((s) => s.course === code).reduce((b, s) => b + s.m, 0), 0)
-  /* live: the legend is the blocks' own kinds (their emblems), plus what the week planned but had no free time for, so it adds up to the plan */
-  const placed = raw.reduce((a, d) => a + d.sessions.reduce((b, s) => b + s.m, 0), 0)
-  const planned = plan.live?.week.minutes ?? placed
   const kindMins = (k: Sess['kind']) => raw.reduce((a, d) => a + d.sessions.filter((s) => s.kind === k).reduce((b, s) => b + s.m, 0), 0)
-  const unplaced = (lw?.days.unscheduled ?? []).length
-  const legend = lw ? [
-    ...(['new', 'review', 'practice', 'revision'] as const).filter((k) => kindMins(k) > 0).map((k) => ({ k, t: KIND_LEGEND[k], m: kindMins(k), art: kindArt(TASK[k]) })),
-    ...(planned - placed > 0 ? [{ k: 'none', t: unplaced ? `No free time for ${unplaced} ${unplaced === 1 ? 'topic' : 'topics'}` : 'No free time left', m: planned - placed, art: '' }] : []),
-  ] : []
+  const legend = lw
+    ? (['new', 'review', 'practice', 'revision'] as const)
+      .filter((k) => kindMins(k) > 0)
+      .map((k) => ({ k, t: KIND_LEGEND[k], m: kindMins(k), art: kindArt(TASK[k]) }))
+    : []
   const courses = lw
     ? []
     : [...COURSES.map((c) => ({ code: c.code, t: c.t, lead: c.topics.find((x) => x.card)?.card })), ...(ds.some((d) => d.sessions.some((s) => s.course === 'Goal')) ? [{ code: 'Goal', t: 'Your goal', lead: 'timed' as string | undefined }] : [])]
@@ -272,9 +282,9 @@ function Shape() {
       </div>
       <div className="pw-courses" onMouseLeave={() => setHi(null)}>
         {legend.map((c) => (
-          <button key={c.k} type="button" className={cx('pw-course', hi === c.k && 'on', c.k === 'none' && 'gap')}
-            onMouseEnter={() => setHi(c.k === 'none' ? null : c.k)} onFocus={() => setHi(c.k === 'none' ? null : c.k)} onBlur={() => setHi(null)}>
-            <i aria-hidden="true">{c.art ? <img className="pw-leg-emb" src={c.art} alt="" /> : <Icon name="clock" size={15} />}</i><b>{c.t}</b><span>{fmtMin(c.m)}</span>
+          <button key={c.k} type="button" className={cx('pw-course', hi === c.k && 'on')}
+            onMouseEnter={() => setHi(c.k)} onFocus={() => setHi(c.k)} onBlur={() => setHi(null)}>
+            <i aria-hidden="true"><img className="pw-leg-emb" src={c.art} alt="" /></i><b>{c.t}</b><span>{fmtMin(c.m)}</span>
           </button>
         ))}
         {courses.map((c) => {

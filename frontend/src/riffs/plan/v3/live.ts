@@ -9,7 +9,7 @@ import { setCards, type RawModelTopic } from '@/riffs/cards/v2/live'
 
 export type RawSession = { id: string; t: string; course: string; m: number; kind: SessKind; at?: string; card?: string; card_id?: string | null }
 export type RawDay = { on: string; d: string; date: string; label: { word: string; kind: 'event' | 'exam' | 'holiday' } | null; busy: string | RawBusy | null; kept_free?: RawBusy | null; sessions: RawSession[]; free_windows?: { from: string; minutes: number }[] }
-export type RawPlanDays = { now?: string; version?: number; today?: string; budget_minutes?: number; minutes?: number; exam_week?: boolean; schedule_status?: string; days?: RawDay[]; unscheduled?: { topic: string; name: string }[] }
+export type RawPlanDays = { now?: string; version?: number; today?: string; budget_minutes?: number; minutes?: number; planned_minutes?: number; exam_week?: boolean; schedule_status?: string; days?: RawDay[]; unscheduled?: { topic: string; name: string }[] }
 export type RawTerm = { n: string; term: number; state: 'done' | 'now' | 'ahead'; spi: number | null; credits: number; courses: { code: string; t: string; kind: 'Compulsory' | 'Elective' | 'Slot' }[] }
 export type RawDegree = { cpi?: number | null; target?: { cpi: number | null; cpi_source?: string | null; credits?: number }; credits_done?: number; credits_planned_ahead?: number; current_semester?: number; terms?: RawTerm[] }
 /** One goal from GET /goals/overview. `proven`/`of` count skills and already include the ones outside the student's
