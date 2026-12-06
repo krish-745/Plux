@@ -74,9 +74,11 @@ def last_answer(w, sid: str, topic: str, need: int) -> dict | None:
 
 
 def annotate(w, sid: str, step: dict | None) -> dict | None:
-    """Add checks_needed and last_answer to a Today step (a week block view). Additive."""
-    if not step:
+    """Add checks_needed and last_answer to a Today step (a week block view), in place. Additive; a step with no topic
+    is left as it is."""
+    if not step or not step.get("topic"):
         return step
     state = w.states(sid).get(step["topic"])
     need = checks_needed(w, sid, step["topic"], state)
-    return {**step, "checks_needed": need, "last_answer": last_answer(w, sid, step["topic"], need)}
+    step.update(checks_needed=need, last_answer=last_answer(w, sid, step["topic"], need))
+    return step
