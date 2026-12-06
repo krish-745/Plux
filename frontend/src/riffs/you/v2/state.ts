@@ -49,18 +49,24 @@ export const you = proxy({
   /** the student's current semester and weekly hours, from GET /api/students (live only) */
   semester: null as number | null,
   hours: null as number | null,
+  /** live: where the seal line's card comes from ("from your diagnostic, 1 Nov 2026 · 92%", "you said intermediate") */
+  teachNote: '' as string,
 })
+/** the word a line goes by: live, the seal line is the student's strongest proven card, or the card they claimed */
+export const wordOf = (k: Field, w: string): string => (k === 'teach' && you.live && you.over.teach?.label ? you.over.teach.label.split(' · ')[0]! : w)
 
 /** no sample line in live mode: a field the server doesn't know stays empty (and off the pass) */
 const BLANK: Required<CardFace> = { name: '', line: '', intro: '', tags: [], teach: { topic: '', proven: false }, heading: '', term: '', days: { kept: 0, target: 4 } }
 /** the pass's lines: the sample (backend down), or live: only what the server filled in */
 export const full = (): Required<CardFace> => ({ ...(you.live ? BLANK : FULL), ...you.over })
 
-/** does the pass have this line to show? Live, tags and "can teach" have no route yet, and an empty line is hidden */
+/** does the pass have this line to show? Live, an empty line is hidden: "Into" and the seal line show once the
+ *  student's own cards fill them (loadPass: /model's proven and claimed cards, /pass's tags) */
 export function has(k: Field): boolean {
   if (!you.live) return true
   const v = full()[k]
-  if (k === 'tags' || k === 'teach') return false
+  if (k === 'tags') return !!you.over.tags?.length
+  if (k === 'teach') return !!you.over.teach?.topic
   if (k === 'days') return you.over.days != null
   return typeof v === 'string' ? v !== '' : true
 }

@@ -15,13 +15,27 @@ export interface CardFace {
   /** What they're into, at most three, printed as plain words. */
   tags?: string[]
   /** What they say they can teach: an amber ring while claimed, filled once proven. */
-  teach?: { topic: string; proven: boolean }
+  teach?: { topic: string; proven: boolean; label?: string; art?: string }
   /** Where they're heading, already in display words. */
   heading?: string
   /** "2026–27 · odd sem" */
   term?: string
   /** Proof-days kept this week, of the target; drawn as a strip. */
   days?: { kept: number; target: number }
+}
+
+/** A skill's art for the seal, loaded once; the card draws it only after it has loaded (preloadArt). */
+const ARTS = new Map<string, HTMLImageElement>()
+export function preloadArt(src: string): Promise<void> {
+  if (typeof Image === 'undefined') return Promise.resolve()
+  const had = ARTS.get(src)
+  if (had?.complete) return Promise.resolve()
+  return new Promise((done) => {
+    const img = had ?? new Image()
+    img.onload = () => done()
+    img.onerror = () => (ARTS.delete(src), done())
+    if (!had) { img.src = src; ARTS.set(src, img) }
+  })
 }
 
 export const W = 640
@@ -324,11 +338,26 @@ export function front(f: CardFace, chalk = PAPER) {
 
   /* can teach: the seal, the topic beside it */
   const sy = 712
-  seal(x, 44 + 36, sy, 36, f.teach ? (f.teach.proven ? 'proven' : 'claimed') : 'none')
+  const art = f.teach?.art ? ARTS.get(f.teach.art) : undefined
+  if (art?.complete && art.naturalWidth) {
+    /* the skill's own art in the seal, its ring of ticks round it */
+    x.save()
+    x.beginPath()
+    x.arc(44 + 36, sy, 30, 0, Math.PI * 2)
+    x.clip()
+    const k = Math.max(60 / art.naturalWidth, 60 / art.naturalHeight)
+    x.drawImage(art, 44 + 36 - (art.naturalWidth * k) / 2, sy - (art.naturalHeight * k) / 2, art.naturalWidth * k, art.naturalHeight * k)
+    x.restore()
+    x.strokeStyle = AMBER
+    x.lineWidth = 2.5
+    x.beginPath()
+    x.arc(44 + 36, sy, 33, 0, Math.PI * 2)
+    x.stroke()
+  } else seal(x, 44 + 36, sy, 36, f.teach ? (f.teach.proven ? 'proven' : 'claimed') : 'none')
   if (f.teach) {
     x.fillStyle = MUTE
     x.font = `600 17px ${F.ui}`
-    x.fillText(f.teach.proven ? 'Proven · can teach' : 'Can teach', 134, sy - 8)
+    x.fillText(f.teach.label ?? (f.teach.proven ? 'Proven · can teach' : 'Can teach'), 134, sy - 8)
     x.fillStyle = PAPER
     let size = 30
     x.font = `700 ${size}px ${F.head}`

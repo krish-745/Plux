@@ -12,6 +12,8 @@ import { dispute, record, resetHabits, undispute } from './record'
 import { live, you } from './state'
 import { loadHabits, loadRewards, more, underTest } from './api-more'
 import { EFFORTS, LANGS, TONES } from './data'
+import { SET } from '@/base/cards/set'
+import { preloadArt } from '@/base/pass/badge'
 
 const U = () => `/api/students/${encodeURIComponent(sid())}/you`
 
@@ -103,6 +105,32 @@ export function passOrNone<T>(load: () => Promise<T>): Promise<T | null> {
     throw e
   })
 }
+type ModelTopic = { topic: string; name: string; state: string; card?: string | null; evidence_source?: string | null; diagnostic_pct?: number | null; claimed_level?: number | null; claim_level?: string | null }
+const cardName = (id: string) => SET.find((k) => k.id === id)?.name
+/** The pass's card lines from the student's own model (GET /model): the seal is their strongest proven card (a
+ *  diagnostic counts, highest score first), else the card they rated themselves highest on, on their word; "Into" is
+ *  the cards they have put a hand up for (claimed or tested), most topics first, then onboarding's tags. A teach line
+ *  onboarding saved (/pass) wins over both. */
+async function passCards() {
+  const m = await liveOr(() => get<{ topics?: ModelTopic[] }>(`/api/students/${encodeURIComponent(sid())}/model`), { topics: [] }, 'you: cards')
+  const ts = (m.data.topics ?? []).filter((t) => t.card && cardName(t.card))
+  const proven = ts.filter((t) => t.state === 'proven').sort((a, b) => (b.diagnostic_pct ?? 0) - (a.diagnostic_pct ?? 0))
+  const claimed = ts.filter((t) => t.state === 'you_said_so').sort((a, b) => (b.claimed_level ?? 0) - (a.claimed_level ?? 0))
+  const top = proven[0] ?? claimed[0]
+  if (top && !you.over.teach) {
+    const art = `/assets/cards/skills/${top.card}.webp`
+    await preloadArt(art)
+    you.teachNote = proven[0]
+      ? [top.evidence_source, top.diagnostic_pct != null ? `${top.diagnostic_pct}%` : ''].filter(Boolean).join(' · ')
+      : top.claim_level ? `you said ${top.claim_level}` : 'you said so'
+    you.over.teach = { topic: cardName(top.card!)!, proven: !!proven[0], label: proven[0] ? 'Strongest · proven' : 'On your word', art }
+  }
+  const count = new Map<string, number>()
+  for (const t of ts) if (t.state !== 'not_started' || t.evidence_source) count.set(t.card!, (count.get(t.card!) ?? 0) + 1)
+  const into = [...count].sort((a, b) => b[1] - a[1]).map(([id]) => cardName(id)!)
+  const tags = [...new Set([...into, ...(you.over.tags ?? [])])]
+  if (tags.length) you.over.tags = tags.slice(0, 4)
+}
 interface CardApi { id: string; name: string | null; programme: string | null; year: number | null; semester?: number | null; weekly_hours?: number | null; goal: string | null }
 export async function loadPass() {
   if (underTest()) return
@@ -139,6 +167,7 @@ export async function loadPass() {
     if (p.data.tags.length) you.over.tags = p.data.tags
     if (p.data.teach) you.over.teach = { topic: p.data.teach.topic, proven: false }
   }
+  if (you.live) await passCards()
   const r = await loadRewards()
   if (r && r.week.thisWeek != null) you.over.days = { kept: r.week.thisWeek, target: r.week.target ?? 4 }
 }
