@@ -14,7 +14,7 @@
 import { get, post, sid } from '@/api/client'
 import type { MockQ } from '@/mvp/arena'
 import type { Axis, Opponent, PlayedMatch, PlayedState } from '@/base/arena'
-import { LEVELS, ROOMS, STUDIO, WHY, type GoalId } from './data'
+import { LEVELS, ROOMS, ROOM_SKILLS, STUDIO, WHY, type GoalId } from './data'
 
 const base = () => `/api/students/${encodeURIComponent(sid())}/arena`
 
@@ -33,6 +33,34 @@ export interface ApiHome {
   solo: { alone: number; tried: number }
   /** the student's track, in the server's order (prototype/api/arena.py): the roster's rooms */
   rooms?: { id: string; name: string; minutes: number; kind: string }[]
+  /** the student's own cards (GET /model, by card id), for why a room is picked; filled by loadCards */
+  cards?: Record<string, CardEv>
+}
+/** One of the student's skill cards, from their topics on /model: how many, how many proven, the best diagnostic score. */
+export interface CardEv { n: number; proven: number; claimed: number; pct: number | null }
+type ModelTopic = { card?: string | null; state: string; diagnostic_pct?: number | null }
+export async function loadCards(): Promise<Record<string, CardEv>> {
+  const m = await get<{ topics?: ModelTopic[] }>(`/api/students/${encodeURIComponent(sid())}/model`)
+  const out: Record<string, CardEv> = {}
+  for (const t of m.topics ?? []) {
+    if (!t.card) continue
+    const c = (out[t.card] ??= { n: 0, proven: 0, claimed: 0, pct: null })
+    c.n++
+    if (t.state === 'proven') c.proven++
+    if (t.state === 'you_said_so') c.claimed++
+    if (t.diagnostic_pct != null) c.pct = Math.max(c.pct ?? 0, t.diagnostic_pct)
+  }
+  return out
+}
+/** Why a room is on the student's roster, in one short line: the weakest of its cards that the student has. */
+export function roomWhy(id: string, cards: Record<string, CardEv>, name: (card: string) => string): string | null {
+  const mine = (ROOM_SKILLS[id] ?? []).filter((c) => cards[c])
+  if (!mine.length) return null
+  const rank = (c: CardEv) => (c.proven ? 3 : c.pct != null ? 2 : c.claimed ? 1 : 0)
+  const k = [...mine].sort((a, b) => rank(cards[a]!) - rank(cards[b]!) || cards[b]!.n - cards[a]!.n)[0]!
+  const c = cards[k]!
+  const said = c.proven ? `proven${c.pct != null ? `, ${c.pct}%` : ''}` : c.pct != null ? `diagnostic ${c.pct}%` : c.claimed ? 'on your word, not proven' : 'not started'
+  return `${name(k)} · ${said}`
 }
 export interface ApiQuestion { item_id: string; text: string; stem: string | null; options: string[]; skill: string; source: string }
 export interface ApiCheck { item_id: string; correct: boolean | null; shown: boolean; answer: string | null; answer_index: number; solution: string | null }

@@ -49,6 +49,7 @@ import { ENTER, Entering, type EnteringPhase } from '@/base/Entering'
 import { GlassDropdownMenu, GlassDropdownMenuContent, GlassDropdownMenuItem, GlassDropdownMenuTrigger, GlassPills, Toaster, toast } from '@/base/glass'
 import { SideSheet } from '@/base/Sheet'
 import { SkillCoin, skill } from '@/base/cards'
+import { SET } from '@/base/cards/set'
 import { live } from '@/base/placeKeep'
 import { hideUnbuilt } from '@/base/demoFlags'
 import { useDials } from '@/base/dials'
@@ -70,7 +71,7 @@ import CanvasRoom from './studio/Canvas'
 import PadRoom from './studio/Pad'
 import PitchRoom from './studio/Pitch'
 import { GOALS, OFFERS, ROOMS, ROOM_SKILLS, STUDIO, type GoalId } from './data'
-import { axesLive, loadHome, playedOf, type ApiHome } from './api'
+import { axesLive, loadCards, loadHome, playedOf, roomWhy, type ApiHome, type CardEv } from './api'
 import { Loading, Notice, fresh } from './Wait'
 
 /** where each room opens in /mvp; the three /mvp doesn't have yet say so */
@@ -87,10 +88,20 @@ const builtOffer = (o: (typeof OFFERS)[GoalId]): (typeof OFFERS)[GoalId] => {
 }
 /** The track's own rooms (GET /arena `rooms`, in the server's order) as the roster: the first is up next, two are picked
  *  for you, two more also, the rest on request. Rooms this build can't open are left off in the demo build. */
-const trackOffer = (rooms: NonNullable<ApiHome['rooms']>): (typeof OFFERS)[GoalId] | null => {
+const trackOffer = (rooms: NonNullable<ApiHome['rooms']>, cards: Record<string, CardEv>): (typeof OFFERS)[GoalId] | null => {
   const ids = rooms.map((r) => r.id).filter((id) => ROOMS[id] && (!hideUnbuilt || ROUTE[id]))
-  return ids.length ? { next: ids[0]!, first: ids.slice(1, 3), also: ids.slice(3, 5), ask: ids.slice(5) } : null
+  if (!ids.length) return null
+  /* picked: the rooms that work the student's own cards, the most of their topics first; the rest of the track is "also",
+     then on request */
+  const weight = (id: string) => (ROOM_SKILLS[id] ?? []).reduce((n, c) => n + (cards[c]?.n ?? 0), 0)
+  const rest = ids.slice(1)
+  const mine = rest.filter((id) => weight(id) > 0).sort((a, b) => weight(b) - weight(a))
+  const other = rest.filter((id) => weight(id) === 0)
+  const first = mine.slice(0, 2)
+  const also = [...mine.slice(2), ...other].slice(0, 2)
+  return { next: ids[0]!, first, also, ask: rest.filter((id) => !first.includes(id) && !also.includes(id)) }
 }
+const cardName = (id: string) => SET.find((k) => k.id === id)?.name ?? id
 const STUDIO_ROUTE: Record<string, string> = { game: 'arena/studio/game', sheet: 'arena/studio/sheet', canvas: 'arena/studio/canvas', pad: 'arena/studio/pad', talk: 'arena/studio/talk' }
 
 /** the bell, in ms: how long the ring is set (the slide waits on it) before Go */
@@ -253,7 +264,7 @@ function Jumbotron({ o, played: PLAYED, track, onOpen }: { o: Opponent; played: 
           <div className="ar1-tron-screen">
             <small>Counted</small>
             <b className="ar1-tron-num is-amber">{counted}</b>
-            <span className="ar1-tron-meta">of {PLAYED.length} toward proof</span>
+            <span className="ar1-tron-meta">{PLAYED.length ? `of ${PLAYED.length} toward proof` : 'Win a round to count it'}</span>
           </div>
         </div>
       </div>
@@ -283,7 +294,7 @@ function Jumbotron({ o, played: PLAYED, track, onOpen }: { o: Opponent; played: 
 function Home({ goal, setGoal, onEnter, onStudio, home }: { goal: GoalId; setGoal: (g: GoalId) => void; onEnter: (id: string, from: Element) => void; onStudio: (id: string) => void; home: ApiHome }) {
   /* NEXT_PUBLIC_DEMO_HIDE_UNBUILT=1: rooms with no backend (no route) are left off the roster */
   /* live: the student's own track from the server; another goal picked from the menu shows that track's usual rooms */
-  const offer = (goal === home.goal && home.rooms?.length ? trackOffer(home.rooms) : null) ?? (hideUnbuilt ? builtOffer(OFFERS[goal]) : OFFERS[goal])
+  const offer = (goal === home.goal && home.rooms?.length ? trackOffer(home.rooms, home.cards ?? {}) : null) ?? (hideUnbuilt ? builtOffer(OFFERS[goal]) : OFFERS[goal])
   const track = [offer.next, ...offer.first, ...offer.also, ...offer.ask].map((id) => ROOMS[id]!).filter(Boolean)
   const [pick, setPick] = useState(offer.next)
   const [more, setMore] = useState(false)
@@ -344,7 +355,7 @@ function Home({ goal, setGoal, onEnter, onStudio, home }: { goal: GoalId; setGoa
             <div className="ar1-sub">For <GoalMenu goal={goal} setGoal={setGoal} /> {home.goal === null && home.goal_id && <><span className="ar1-dot" aria-hidden="true">·</span> Arena has no track for your goal yet, so this is the backend one </>}{up && <><span className="ar1-dot" aria-hidden="true">·</span> {up.name ? `your ${up.name} exam` : 'your next exam'} in {up.days} days</>}</div>
           </header>
           <div className="ar1-roster">
-            <Roster groups={groups} sel={pick} onPick={pick_} axes={(r) => axesLive(goal, r, home.levels)} more={offer.ask.length ? { n: offer.ask.length, open: more, onToggle: fold } : undefined} />
+            <Roster groups={groups} sel={pick} onPick={pick_} why={(r) => (goal === home.goal ? roomWhy(r.id, home.cards ?? {}, cardName) ?? r.who : undefined)} axes={(r) => axesLive(goal, r, home.levels)} more={offer.ask.length ? { n: offer.ask.length, open: more, onToggle: fold } : undefined} />
           </div>
           {/* the Studio: five workspaces, one cell each, the line of what's in it a hover away */}
           <nav className="ar1-studio" aria-labelledby="ar1-studio">
@@ -411,7 +422,7 @@ export default function Arena() {
   const room = hash.startsWith('arena/')
   const read = () => {
     setFailed(false)
-    loadHome().then((h) => { noteHit('arena record'); fresh.levels = null; setHome(h) }).catch(() => { noteMiss('arena record'); setFailed(true) })
+    Promise.all([loadHome(), loadCards().catch(() => ({}))]).then(([h, cards]) => { noteHit('arena record'); fresh.levels = null; setHome({ ...h, cards }) }).catch(() => { noteMiss('arena record'); setFailed(true) })
   }
   useEffect(read, [room])
   const goal: GoalId = pickedGoal ?? home?.goal ?? 'backend'
