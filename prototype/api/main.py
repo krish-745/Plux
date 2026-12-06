@@ -85,6 +85,7 @@ from prototype.api.engine import world
 from prototype.api.ground import router as ground_router
 from prototype.api.plux.router import router as plux_router
 from prototype.api.plux.agent import TurnIn, TurnOut, run_turn
+from prototype.api.plux import changes as plux_changes
 from prototype.api.engine2 import events_v2, levels_router, levers_router, loop_router
 from prototype.api.engine2.router import router as engine2_router
 from prototype.api.config import get_door_settings
@@ -353,25 +354,7 @@ def _plux_reply(body: TurnReq, sid: str) -> dict:
     return _plux_change(r, out, sid, body.text)
 
 
-# The agent's staged plan changes, as the plan engine's change kinds. The other agent kinds (add_review, pin_first,
-# defer, set_minutes, set_steps_done, notebook_*) have no engine change yet: they stay in detail, with no card.
-def _plux_changes(writes: list[dict]) -> tuple[list[tuple[str, dict, str]], list[str]]:
-    mapped, unmapped = [], []
-    for wr in writes:
-        if wr.get("kind") == "change":
-            args = wr.get("args") or {}
-            if wr.get("change") == "change_goal" and args.get("goal"):
-                mapped.append(("change_goal", {"goal_id": str(args["goal"])}, wr.get("why") or "a goal change"))
-            elif wr.get("change") == "busy_day" and args.get("date"):  # a calendar change: calendar_busy
-                free = max(0, min(600, int(args.get("minutes") or 0)))  # the agent's args.minutes: study time kept
-                mapped.append(("busy_day", {"date": str(args["date"]), "minutes_free": free,
-                                            "label": str(args.get("label") or "busy")[:60]}, wr.get("why") or "a busy day"))
-            else:
-                unmapped.append(str(wr.get("change")))
-        elif wr.get("kind") == "profile" and (wr.get("fields") or {}).get("hours_per_week") is not None:
-            h = float(wr["fields"]["hours_per_week"])
-            mapped.append(("set_hours", {"hours_per_week": h}, f"plan for {h:g} hours a week"))
-    return mapped, unmapped
+_plux_changes = plux_changes.staged  # the agent's staged plan changes as engine kinds (plux/changes.py)
 
 
 def _plux_change(r: dict, out, sid: str, text: str) -> dict:
@@ -380,21 +363,15 @@ def _plux_change(r: dict, out, sid: str, text: str) -> dict:
     `actions` (Accept, Reject, Tell me more; or Undo once applied) and `proposal` are the Professor's, and the tap
     reaches /api/students/{sid}/proposals/{id}/approve. A change the engine refuses says why, with no chips. One card
     per turn, as in the Professor."""
-    from types import SimpleNamespace
-
     mapped, unmapped = _plux_changes(out.writes)
     if unmapped:
         r["detail"]["unmapped_changes"] = unmapped
     if not mapped or out.fallback_used:
         return r
-    kind, payload, reason = mapped[0]
-    t = SimpleNamespace(sid=sid, thread={"id": r["thread_id"]}, text=text, untrusted=False, modality="text",
-                        intent="plan_request")
-    try:
-        c = professor.change_reply(world(), t, kind, payload, reason)
-    except Exception:  # noqa: BLE001 - the reply still stands without its card
-        log.exception("plux cutover change failed")
+    made = plux_changes.cards(sid, r["thread_id"], text, out.writes, limit=1)
+    if not made:
         return r
+    c = made[0]
     r.update(kind=c["kind"], text=c["text"], intent=c["intent"], actions=c["actions"],
              proposal=c.get("proposal"), source="agent")
     r["detail"]["change"] = c.get("detail")

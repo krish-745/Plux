@@ -11,7 +11,7 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 from prototype.api.modeldoor.door import call_meta
 
-from . import chat_store
+from . import changes, chat_store
 from .agent import TurnIn, run_turn
 
 router = APIRouter(prefix="/api/plux", tags=["plux"])
@@ -57,7 +57,14 @@ def events(body: TurnBody) -> Iterator[str]:
         yield _ev("tool", name=c["name"], result=c["result"])
     for s in out.shows:
         yield _ev("show", kind=s["kind"], data=s["data"])
-    for s in out.sentences:
+    refused = []
+    if not (out.fallback_used or out.guard or out.roleplay):  # a staged change becomes a proposal row and its card
+        for c in changes.cards(body.student_id, ctx.get("thread_id"), body.text, out.writes):
+            if c.get("proposal"):
+                yield _ev("show", kind="proposal", data=c["proposal"])
+            else:  # the engine refused it: say why, after the agent's words
+                refused.append(c["text"])
+    for s in [*out.sentences, *refused]:
         yield _ev("text", delta=s + " ")
     if out.lane == "side":
         yield _ev("resume")

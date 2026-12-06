@@ -136,3 +136,43 @@ def test_a_scripted_agent_turn_proposes_busy_day(client, monkeypatch):
     assert r["proposal"] and r["proposal"]["kind"] == "busy_day" and r["proposal"]["busy"]["on"] == day.isoformat()
     assert {a["type"] for a in r["actions"]} >= {"approve_proposal", "decline_proposal"}
     main.proposals.decline(world(), SID, int(r["proposal"]["id"]))
+
+
+def test_the_plux_stream_turns_a_busy_day_into_an_open_proposal(client, monkeypatch):
+    """POST /api/plux/turn (the chat the web app uses): the agent's propose_change busy_day becomes one open proposal
+    row, a `show` event of kind proposal carries its card before the words, and approving it empties that day."""
+    import json
+
+    from prototype.api.plux import agent
+
+    monkeypatch.setenv("PLUX_AGENT_TOOLS", "1")
+    week, _ = _busy_target(client)
+    later = [d for d in week["days"] if d["on"] > week["today"] and d["sessions"]]
+    day = next((d for d in later if d["d"] == "Sat"), later[0])["on"]
+
+    class Script:
+        def next(self, offered, messages):
+            if any(m.get("role") == "tool" for m in messages):
+                return {"text": "I'll keep that day free for the hackathon and move its study to nearby days. "
+                                "Approve it below, or tell me another day."}
+            return {"tool": "propose_change", "args": {
+                "kind": "busy_day", "why": "a hackathon that day",
+                "args": {"card": None, "minutes": 0, "steps": None, "goal": None, "date": day, "label": "hackathon"}}}
+
+    monkeypatch.setattr(agent, "_default_model", lambda lane: Script())
+    assert client.get(f"/api/students/{SID}/proposals").json() == []
+    raw = client.post("/api/plux/turn", json={"student_id": SID, "text": "I have a hackathon on Saturday"}).text
+    evs = [json.loads(line[6:]) for line in raw.splitlines() if line.startswith("data: ")]
+    shown = [e for e in evs if e["type"] == "show" and e["kind"] == "proposal"]
+    texts = [i for i, e in enumerate(evs) if e["type"] == "text"]
+    assert len(shown) == 1 and texts and evs.index(shown[0]) < texts[0], [e["type"] for e in evs]
+    open_ = client.get(f"/api/students/{SID}/proposals").json()
+    assert [p["id"] for p in open_] == [shown[0]["data"]["id"]]
+    assert open_[0]["kind"] == "busy_day" and open_[0]["busy"]["on"] == day
+
+    r = client.post(f"/api/students/{SID}/proposals/{open_[0]['id']}/approve").json()
+    assert r["status"] == "applied"
+    after = {d["on"]: d for d in client.get(f"/api/students/{SID}/plan/days").json()["days"]}
+    assert sum(s["m"] for s in after[day]["sessions"]) == 0
+    assert client.get(f"/api/students/{SID}/proposals").json() == []
+
