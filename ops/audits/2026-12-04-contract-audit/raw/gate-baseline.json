@@ -9006,6 +9006,171 @@
     }
    }
   },
+  "/api/students/{sid}/arena/market": {
+   "post": {
+    "tags": [
+     "arena"
+    ],
+    "summary": "Market Start",
+    "description": "A new market: three hidden dice and a seed, kept server-side. An unfinished run is dropped, as the sprint does.",
+    "operationId": "market_start_api_students__sid__arena_market_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Market Start Api Students  Sid  Arena Market Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/students/{sid}/arena/market/{run}/quote": {
+   "post": {
+    "tags": [
+     "arena"
+    ],
+    "summary": "Market Quote",
+    "description": "One round: the engine fills the two-sided quote against its traders. Returns this round's fills and the next state.",
+    "operationId": "market_quote_api_students__sid__arena_market__run__quote_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     },
+     {
+      "name": "run",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Run"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MarketQuote"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Market Quote Api Students  Sid  Arena Market  Run  Quote Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/students/{sid}/arena/market/{run}/finish": {
+   "post": {
+    "tags": [
+     "arena"
+    ],
+    "summary": "Market Finish",
+    "description": "Score by code from the engine's own metrics, record it, and only now reveal the dice and the true value.",
+    "operationId": "market_finish_api_students__sid__arena_market__run__finish_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     },
+     {
+      "name": "run",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Run"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Market Finish Api Students  Sid  Arena Market  Run  Finish Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/api/students/{sid}/arena/studio/{ws}/handin": {
    "post": {
     "tags": [
@@ -16670,6 +16835,36 @@
      "attempts"
     ],
     "title": "LoopFinish"
+   },
+   "MarketQuote": {
+    "properties": {
+     "bid": {
+      "type": "integer",
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "title": "Bid"
+     },
+     "ask": {
+      "type": "integer",
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "title": "Ask"
+     },
+     "size": {
+      "type": "integer",
+      "maximum": 5.0,
+      "minimum": 1.0,
+      "title": "Size",
+      "default": 1
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "bid",
+     "ask"
+    ],
+    "title": "MarketQuote"
    },
    "MemoryEdit": {
     "properties": {
