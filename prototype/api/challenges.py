@@ -146,7 +146,7 @@ def _public_cards(cards):
 
 def _daily_view(cur, w, sid, row):
     results = row["results"]
-    cards = []
+    cards, reason = [], None
     if row["stopped"]:
         status = "stopped"
     elif w.profile(sid).goal_id != row["goal_id"]:
@@ -155,10 +155,13 @@ def _daily_view(cur, w, sid, row):
         cards = _visible_cards(cur, w, sid, row)
         if len(cards) < MIN_CARDS:
             status, cards = "insufficient_cards", []
+            # Designer, Founder, Civil Services have no graded targets in the kg (outside-study goals): say so, not just "short"
+            goal = w.kg.goals.get(w.profile(sid).goal_id)
+            reason = "goal_has_no_graded_topics" if goal is None or not goal.targets else "too_few_graded_questions"
         else:
             status = "complete" if all(c["question_id"] in results for c in cards) else "ready"
     return {
-        "day": row["day"], "status": status, "cards": _public_cards(cards),
+        "day": row["day"], "status": status, "reason": reason, "cards": _public_cards(cards),
         "progress": {"answered": len(results), "correct": sum(r["correct"] for r in results.values()),
                      "total": len(cards) if cards else len(row["cards"])},
         "results": list(results.values()),
