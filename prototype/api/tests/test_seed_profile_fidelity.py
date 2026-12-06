@@ -123,3 +123,18 @@ def test_every_profile_with_a_mapped_diagnostic_gets_a_prior(world):
         raw, p = _profile(world, sid)
         mapped = [d for d in raw.get("diagnostic") or [] if c2l.get(d["card"]) and d.get("score_pct") is not None]
         assert bool(mapped) == bool(p["prior_diagnostic"]), sid
+
+
+def test_learning_preference_reaches_the_planner(world):
+    """Fix 3: resource_style maps to preferred_modalities for every student, and the planner orders by it."""
+    kg, _ = world
+    seen = set()
+    for sid in R.student_ids(STUDENTS):
+        raw, p = _profile(world, sid)
+        assert p["preferred_modalities"] == R.modalities(raw.get("preferences")), sid
+        assert set(p["preferred_modalities"]) <= set(R.MODALITIES)
+        seen.add(tuple(p["preferred_modalities"]))
+    assert len(seen) >= 4  # not everyone on the old ["short_video"] default
+    skill = next(s for s, rs in kg.learning.items() if {r.role for r in rs} >= {"teach", "video", "practice"})
+    first = {m: kg.learn_from(skill, [m])[0].role for m in R.MODALITIES}
+    assert first == {"short_video": "video", "reading": "teach", "practice": "practice"}

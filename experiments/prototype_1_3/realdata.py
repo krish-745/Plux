@@ -47,6 +47,30 @@ CLAIM_LEVEL = {
     "intermediate": 0.55,
     "advanced": 0.85,
 }  # midpoints of the generator's 0.35 / 0.70 cut-offs
+# The profile's resource_style -> the planner's modalities (StudentProfile.preferred_modalities). The planner knows
+# short_video (videos first in a topic's resources), reading (a text that teaches first) and practice (practice first).
+MODALITIES = ("short_video", "reading", "practice")
+RESOURCE_STYLE_MODALITIES = {
+    "video_only": ["short_video"],
+    "text_first": ["reading"],
+    "maths_first": ["reading"],
+    "code_first": ["practice", "reading"],
+    "maths_plus_code": ["reading", "practice"],
+    "ai_generated_practice": ["practice"],
+}
+DEFAULT_MODALITIES = ["short_video"]  # StudentProfile's own default, for a profile that names no style
+
+
+def modalities(prefs: dict | None) -> list[str]:
+    """A profile's learning preference as the planner's modalities. A language barrier on videos drops video."""
+    prefs = prefs or {}
+    style = (prefs.get("resource_style") or {}).get("value")
+    out = list(RESOURCE_STYLE_MODALITIES.get(style, DEFAULT_MODALITIES))
+    if (prefs.get("video_language_barrier") or {}).get("value") is True:
+        out = [m for m in out if m != "short_video"] or ["reading"]
+    return out
+
+
 # Harness goal type -> planner goal ID.
 TYPE_GOAL = {
     "sde": "GOAL_SDE",
@@ -556,6 +580,7 @@ def profile_dict(p: dict, kg: KnowledgeGraph, c2l: dict[str, list[str]], aliases
         remaining_open_electives=int(c["open_elective_slots_left"]["value"]),
         next_sem_credit_headroom=int(c["credit_headroom_next_sem"]["value"]),
         weekly_hours_available=float(hours) if hours is not None else 8.0,
+        preferred_modalities=modalities(p.get("preferences")),
         current_semester=p["semester"],
         last_semester=8,
     )

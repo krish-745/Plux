@@ -239,6 +239,7 @@ class ProfileEdit(BaseModel):
     current_semester: int | None = None  # 6.4: move straight to a semester; passed semesters' courses count as done
     remaining_open_electives: int | None = None  # 6.4: Adobe case 2, fewer elective slots left
     self_declared_skills: dict[str, float] | None = None
+    preferred_modalities: list[str] | None = None  # how she learns: short_video, reading, practice (first leads)
 
 
 def _known(w: World, sid: str) -> None:
@@ -271,6 +272,12 @@ def _profile_problem(w: World, sid: str, changes: dict) -> str | None:
             return f"Not a topic in the catalogue: {', '.join(bad[:5])}."
         if any(not 0 <= v <= 1 for v in sk.values()):
             return "A claimed level is between 0 and 1."
+    mods = changes.get("preferred_modalities")
+    if mods is not None:
+        from experiments.prototype_1_3 import realdata as R
+
+        if not mods or len(set(mods)) != len(mods) or any(m not in R.MODALITIES for m in mods):
+            return f"Learning preference is one or more of {', '.join(R.MODALITIES)}, each once."
     old = w.profile(sid)
     if all(getattr(old, k) == v for k, v in changes.items()):
         return "That is already how the profile is. Nothing changed."
