@@ -18,5 +18,6 @@
 .c2-deck { display: grid; grid-template-columns: repeat(5, 200px); gap: 40px 28px; }
 .c2-packs { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 56px 72px; min-height: 420px; }
 .c2-again { margin-left: auto; align-self: center; }
-.c2-own { display: grid; justify-items: center; gap: 12px; }
-.c2-own > span { font-size: 12px; color: var(--faint); text-align: center; }
+.c2-own { display: grid; justify-items: center; align-content: start; gap: 12px; }
+.c2-own > span { display: grid; gap: 2px; max-width: 200px; font-size: 12px; line-height: 1.35; color: var(--faint); text-align: center; text-wrap: pretty; }
+.c2-own > span b { font-weight: 600; color: var(--soft); }

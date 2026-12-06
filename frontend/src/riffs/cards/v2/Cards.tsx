@@ -89,7 +89,7 @@ function LiveCards() {
               {list.map((c) => (
                 <div key={c.id} className="c2-own">
                   <SkillCard c={c.card} proof={c.proof} size="deck" w={200} still detail={detailOf(c.skill)} />
-                  <span>{c.card.name === c.t ? '' : `${c.t} · `}{PROOF_WORD[c.proof]}{g === 'outside' ? ' · outside your courses' : ''}</span>
+                  <span><b>{c.t}</b>{PROOF_WORD[c.proof]}{g === 'outside' ? ' · outside your courses' : ''}</span>
                 </div>
               ))}
             </div>
