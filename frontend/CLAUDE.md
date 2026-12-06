@@ -1,4 +1,4 @@
-# Funda frontend: notes for agents
+# Plux frontend: notes for agents
 
 The product's UI prototype. Next.js 16 App Router, React 19, TypeScript strict, pnpm. The decision is D011
 (`ops/decisions/`). The repo-wide rules in the root `CLAUDE.md` apply here too.
@@ -23,7 +23,7 @@ Style: 2 spaces, single quotes, no semicolons.
 | `src/riffs/` | **The current screens.** The pinned entries in `src/riffs/versions.ts` are what we go ahead with (onboarding `/riffs/onboarding/v4`, Today `/riffs/today/v2`, Plan, Notebook, Arena, You). Show and screenshot these, not the `/mvp` hash screens |
 | `src/base/` | Shared components, tokens and the older `/mvp` hash screens (`#welcome`, `#today`, …), which the pinned riffs replace |
 | `src/base/*.css` | All styling: `base.css`, `transitions.css`, `bencho.css`, and `dialkit.css` (vendored, see below) |
-| `src/funda/` | Funda's avatar: `FundaAvatar.tsx` draws the engine on a canvas, `register.ts` swaps in Funda's head and face, `FundaLab.tsx` is the lab |
+| `src/funda/` | Plux's avatar: `FundaAvatar.tsx` draws the engine on a canvas, `register.ts` swaps in Plux's head and face, `FundaLab.tsx` is the lab |
 | `src/mvp/` | What `/mvp` adds, behind `useMvp()`: the change log (`log.ts`), the next-step rule (`next.ts`), the institute calendar, the dock's sample replies (`professor.ts`), the Fork and Admin screens |
 | `src/studio/` | Dev only (`?dev` on `/mvp`): the switcher (bottom left), the Studio (`#studio`: design system, experiments, cards, design plan) and the briefs for views PRD v2 still needs (`#todo/<id>`, from `plan.ts`) |
 | `src/base/ui.css` | ui-sdk parts in Plux's look. ui-sdk (`@ui-sdk/react`, pinned) ships behaviour only; style its parts here by `data-slot` and state attributes, from base.css tokens |
@@ -79,7 +79,7 @@ of a design. The list is `src/riffs/versions.ts`; the last entry is the latest.
 ## The bot engine: the most important rule
 
 **The engine's numeric constants are measurements taken off a reference video, not settings.** Gaze angles, eye
-sizes, timings, curves: don't round them or swap in tidier values. The motion is tuned to them. Funda changes only
+sizes, timings, curves: don't round them or swap in tidier values. The motion is tuned to them. Plux changes only
 the head shape and the resting face, in `src/funda/register.ts`.
 
 The verified traps are in [docs/measurements.md](docs/measurements.md). Read it before touching a number in

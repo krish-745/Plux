@@ -46,7 +46,7 @@ describe('every screen renders', () => {
     render(<TopBar screen="today" />)
     expect(screen.getByRole('navigation', { name: 'Sections' })).toBeTruthy()
   })
-  it('Avatar lab lists the states Funda plays', () => {
+  it('Avatar lab lists the states Plux plays', () => {
     render(<FundaLab />)
     expect(screen.getByText('States')).toBeTruthy()
   })

@@ -530,7 +530,7 @@ Nothing here is agreed. Each one is a default the owner in the table can overrul
 | 9 | Measure 30 turns (p50, p95), then set the bar | The 1.5 s source isn't checked. Stream 2 adds the latency eval. The rubric scores latency (Engineering, 10%) |
 | 10 | Escalated. Grade on the server; the browser only draws, and gets no `secret` part during an attempt | A leak check can't trust the browser. Port cost: 8 components. Needs the tech lead and the product lead. Decide first between two goals: only the server writes evidence (A), or no answer reaches the browser (B), which also means server-side layout ([part 2 §3](ProfessorTurn_v1_wiring.md#3-question-10-where-answers-are-checked-is-wider-than-partsecret)) |
 
-**Six more questions came from wiring the prototype** (part 2 §8): next-step order, hints in On your own, who picks the rung, Funda proposing tier 3 changes, the retired D016/D018 citations, and port or Node service.
+**Six more questions came from wiring the prototype** (part 2 §8): next-step order, hints in On your own, who picks the rung, Plux proposing tier 3 changes, the retired D016/D018 citations, and port or Node service.
 
 ---
 

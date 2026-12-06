@@ -1,4 +1,4 @@
-// From Liquid Glass UI (MIT, © 2026 Bilal Abdullah Gürşen, github.com/bilalgursen/liquid-glass; see frontend/LICENSE). Adapted for Funda.
+// From Liquid Glass UI (MIT, © 2026 Bilal Abdullah Gürşen, github.com/bilalgursen/liquid-glass; see frontend/LICENSE). Adapted for Plux.
 // glass-wave-renderer — the WebGL2 renderer of the wave that Sweep turns a page behind: the lens, the progressive blur, the colour on the front and on the edges, the particles.
 //
 // Not ours: taken whole from Distortion Waves 0.1.0 by Jakub Antalik (libraries.dev/waves),

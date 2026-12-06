@@ -246,10 +246,10 @@ STEP_QUESTIONS = {
     "who": "What should we call you?",
     "background": "Which programme and semester are you in, and which earlier core courses did you not pass?",
     "goals": "What do you want to become?",
-    "sharpen": "Funda can't plan that goal yet. Which of these should we plan?",
+    "sharpen": "Plux can't plan that goal yet. Which of these should we plan?",
     "claims": "Which of these subjects do you already know, and how well?",
     "time": "How many hours a week, how long a sitting, and how do you like to learn?",
-    "voice": "How should Funda talk to you?",
+    "voice": "How should Plux talk to you?",
 }
 
 

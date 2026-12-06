@@ -1,4 +1,4 @@
-// From Liquid Glass UI (MIT, © 2026 Bilal Abdullah Gürşen, github.com/bilalgursen/liquid-glass; see frontend/LICENSE). Adapted for Funda.
+// From Liquid Glass UI (MIT, © 2026 Bilal Abdullah Gürşen, github.com/bilalgursen/liquid-glass; see frontend/LICENSE). Adapted for Plux.
 // Springs and the rest → pressed lens morph, ported from the hero slider engine.
 
 export type Spring = { x: number; v: number }

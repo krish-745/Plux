@@ -1,6 +1,6 @@
 'use client'
 /*
- * Funda's motion for a number or a short label that changes in place: the glass kit's letter motion (each new
+ * Plux's motion for a number or a short label that changes in place: the glass kit's letter motion (each new
  * character comes out of a blur and the dark, glass-layer.tsx), applied only to the characters that changed. A timer
  * going 4:10 to 4:09 moves one digit; "3d" to "Today" re-forms the word. Nothing plays on the first paint, and under
  * reduced motion the kit's CSS turns it into a plain swap. The whole value is read once by assistive tech.

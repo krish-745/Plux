@@ -1,5 +1,5 @@
 'use client'
-/* What base.html's main.ts loaded, in the same order: Funda's face first, then tokens, fonts, styles and the theme. */
+/* What base.html's main.ts loaded, in the same order: Plux's face first, then tokens, fonts, styles and the theme. */
 import { PLACES, placeHref } from './places'
 import { ONBOARDING_HREF } from '@/api/client'
 import { goPlace } from './placeNav'

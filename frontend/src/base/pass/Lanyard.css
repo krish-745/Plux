@@ -11,7 +11,7 @@
   height: 100%;
 }
 
-/* Funda: roam (see Lanyard.jsx): a window-sized layer above the page that lets the pointer through except over the card */
+/* Plux: roam (see Lanyard.jsx): a window-sized layer above the page that lets the pointer through except over the card */
 .lanyard-roam {
   position: fixed;
   inset: 0;

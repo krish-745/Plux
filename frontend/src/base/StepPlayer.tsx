@@ -144,16 +144,16 @@ type StepPlayerProps = {
     pace?: number
     /* how far back the ripple runs, 0..100 */
     wake?: number
-    /* Funda's addition: the step and how full it is, when something else knows */
+    /* Plux's addition: the step and how full it is, when something else knows */
     at?: number
     fill?: number
     playing?: boolean
     names?: string[]
-    /* Funda: lets the student move between steps; arrows come out on hover */
+    /* Plux: lets the student move between steps; arrows come out on hover */
     jumps?: boolean
-    /* Funda: the furthest step they may jump to */
+    /* Plux: the furthest step they may jump to */
     limit?: number
-    /* Funda: the round button opens the chapters instead of pausing. True while they are open. */
+    /* Plux: the round button opens the chapters instead of pausing. True while they are open. */
     chapters?: boolean
   } & { onToggle?: () => void; onJump?: (i: number) => void; onChapters?: () => void; children?: ReactNode }
 

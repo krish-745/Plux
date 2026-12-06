@@ -58,12 +58,12 @@ depends_on: "loop"
 **Streak.**
 - **PTS-09** A day counts when the student passes at least one check or holds one review. Five minutes is enough.
 - **PTS-10** Multipliers: 3 days ×1.2, 7 days ×1.3, 14 days ×1.5. [prototype]
-- **PTS-11** [new] The streak freezes by itself on institute exam days and holidays, because Funda knows the calendar. The student also gets one rest day a week.
+- **PTS-11** [new] The streak freezes by itself on institute exam days and holidays, because Plux knows the calendar. The student also gets one rest day a week.
 - **PTS-12** A broken streak is stated once, without drama. The heatmap and the longest run remain.
 
 **PTS-13** **The real scoreboard** is the readiness ring. Points and streaks sit on top of it.
 
-**PTS-14** **Paying.** The only thing a student spends in Funda is time. Nothing is sold. Why: why.md, §8.2.
+**PTS-14** **Paying.** The only thing a student spends in Plux is time. Nothing is sold. Why: why.md, §8.2.
 
 ### 8.3 Pace and support
 
@@ -72,20 +72,20 @@ depends_on: "loop"
 | ID | Dial | Applies to | Values | Meaning |
 | --- | --- | --- | --- | --- |
 | PACE-02 | **Pace** | A branch or sprint | Steady, Sprint | Sprint is deadline-driven: core cards only, "why" chapters trimmed, more past papers, ends in a cheat sheet (later). Steps skipped in a sprint are remembered and return in steady pace |
-| PACE-03 | **Support** | A step | Guided, Free | Guided: the Board teaches, then checks. Free: Funda names the source, the student learns elsewhere and returns to prove it |
+| PACE-03 | **Support** | A step | Guided, Free | Guided: the Board teaches, then checks. Free: Plux names the source, the student learns elsewhere and returns to prove it |
 
 **PACE-04** **Session intent is derived from the card:** a new card is learning, a practising card is practice, a card with a review due is revision.
 
-**PACE-05** Funda sets the default for both dials (guided when the student is below level or struggling; sprint when the calendar says so) and the student can flip either at any time.
+**PACE-05** Plux sets the default for both dials (guided when the student is below level or struggling; sprint when the calendar says so) and the student can flip either at any time.
 
 ### 8.4 Outside steps
 
-An outside step is a plan step done away from Funda: a section of an online course, a past paper on paper, a lab visit, a club meeting, a conversation with a faculty member, the incubation cell.
+An outside step is a plan step done away from Plux: a section of an online course, a past paper on paper, a lab visit, a club meeting, a conversation with a faculty member, the incubation cell.
 
-- **OUT-01** It names exactly what to do and where, from the knowledge base. Links open in the student's browser; Funda itself fetches nothing.
+- **OUT-01** It names exactly what to do and where, from the knowledge base. Links open in the student's browser; Plux itself fetches nothing.
 - **OUT-02** It appears in Coming up with a due date.
 - **OUT-03** Ticking it records weak evidence ("You said so").
-- **OUT-04** On return, Funda offers a two-minute check. Passing it turns the tick into proof.
+- **OUT-04** On return, Plux offers a two-minute check. Passing it turns the tick into proof.
 - **OUT-05** For steps with no checkable content (a meeting, a visit), the Professor asks one question, "what did you learn?", and records the answer as a memory.
 
 **OUT-06** This is also our to-do list. A student does not maintain a separate one; the plan's outside steps are the to-dos, and the Professor adds them from conversation ("I have a meeting at ten" becomes a constraint on today's plan).
@@ -175,7 +175,7 @@ The prototype's ten-step onboarding is the base. Four gaps to close: it offers o
 
 The academic calendar is seed data, and it drives the product's rhythm.
 
-| ID | Phase | Home's top slot | What Funda does |
+| ID | Phase | Home's top slot | What Plux does |
 | --- | --- | --- | --- |
 | CAL-01 | Registration | Choose your courses | Proposes courses and electives by code, valid against all rules |
 | CAL-02 | Teaching weeks | The next step | Steady pace |
@@ -184,7 +184,7 @@ The academic calendar is seed data, and it drives the product's rhythm.
 | CAL-05 | Results | Enter your grades | Updates the trunk; handles a backlog |
 | CAL-06 | Semester end | The checkpoint | The Fork; drafts next semester |
 
-**CAL-07** **CGPA and skills in one budget.** The weekly hours are one budget split between the trunk and the journeys. The student sets a CGPA floor; the trunk's share is sized to protect it. Each course token carries a value tag: **feeds your goal** (go deeper here; it is worth more to you than its credits) or **degree requirement**. Electives are where one choice serves both, and Funda's elective recommendations say which cards each elective feeds.
+**CAL-07** **CGPA and skills in one budget.** The weekly hours are one budget split between the trunk and the journeys. The student sets a CGPA floor; the trunk's share is sized to protect it. Each course token carries a value tag: **feeds your goal** (go deeper here; it is worth more to you than its credits) or **degree requirement**. Electives are where one choice serves both, and Plux's elective recommendations say which cards each elective feeds.
 
 ---
 

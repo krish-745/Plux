@@ -69,6 +69,7 @@ def test_a_planner_failure_serves_the_old_week(client, monkeypatch):
         raise RuntimeError("planner down")
 
     monkeypatch.setattr(core_loop_planner, "week_for", boom)
+    core_loop_planner.forget()  # the 20 s read cache would serve the week planned a moment ago
     wk = _week(client, sid)
     assert wk["source"] == "p1_3" and wk["blocks"]
 

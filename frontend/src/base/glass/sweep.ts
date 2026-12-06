@@ -1,5 +1,5 @@
 /*
- * Funda's page turn. It used to be Liquid Glass's sweep (a wave or a ring); since 5 Dec it is the toast's lean
+ * Plux's page turn. It used to be Liquid Glass's sweep (a wave or a ring); since 5 Dec it is the toast's lean
  * everywhere: the page leans in towards what was pressed and softens in the toast's wide ring, and the change lands
  * as it lets go (glass-gather.ts).
  *

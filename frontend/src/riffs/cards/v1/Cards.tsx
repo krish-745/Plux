@@ -2,7 +2,7 @@
 /**
  * Cards v1: the skill card for the cards rethink (5 Dec).
  * The moment: a proven skill's creature climbs out over the top of its card as you tilt it.
- * Front: Pokémon anatomy on Funda's stock (big art window with shard foil, the creature on its own layer, the name on a plate in
+ * Front: Pokémon anatomy on Plux's stock (big art window with shard foil, the creature on its own layer, the name on a plate in
  * front of it, level as three bars, the checks where the attacks sit, three fixed slots). Back: the Board's chalkboard, the same
  * creature in chalk and the card's record in chalk hand. Proof is the rarity, and each rung changes the build, not just the shine.
  * Sample data; nothing here talks to a backend.

@@ -1,4 +1,4 @@
-// Funda's control layer, from Liquid Glass UI (MIT, see frontend/LICENSE). Glass goes on what you press and on what
+// Plux's control layer, from Liquid Glass UI (MIT, see frontend/LICENSE). Glass goes on what you press and on what
 // floats over the page for a moment: buttons, toasts, switches, checkboxes, sliders, tabs, menus, badges and dialogs.
 // The cards, panes and Board you work on stay matte card stock (taste.md); GlassCard is for a pane that floats.
 // The kit carries its own styles, so a page that only imports a part (a riff, the chat layer) still draws it right.

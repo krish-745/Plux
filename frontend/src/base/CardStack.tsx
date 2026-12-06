@@ -231,7 +231,7 @@ const VIEW_AT = "perspective(2000px) translate(0px, 0px) rotate(0deg) rotateY(18
 
 
 export interface CardStackHandle {
-  /* Funda: picking the same card from the tabs puts it on top without the flight. */
+  /* Plux: picking the same card from the tabs puts it on top without the flight. */
   top(id: number): void;
 }
 
@@ -245,11 +245,11 @@ export interface CardStackProps<T> {
   scatter?: number;
   /* the card's corner, px; the card in view keeps the same roundness, scaled */
   corner?: number;
-  /* Funda: the block is measured at one size and drawn at this one. */
+  /* Plux: the block is measured at one size and drawn at this one. */
   scale?: number;
   face: (card: T, big: boolean) => ReactNode;
   onOpen?: (card: T) => void;
-  /* Funda /mvp: someone else shows the card in view (the holo layer); the stack only says which card and where it sits */
+  /* Plux /mvp: someone else shows the card in view (the holo layer); the stack only says which card and where it sits */
   takeover?: (card: T, from: HTMLElement, rot: number) => void;
   ref?: Ref<CardStackHandle | null>;
 }

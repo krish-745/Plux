@@ -98,7 +98,7 @@ export default function LandingScreen() {
       </div>
 
       <header className="land-nav">
-        <a className="mark" href="#landing" aria-label="Funda home">
+        <a className="mark" href="#landing" aria-label="Plux home">
           <Logo />
         </a>
         <div className="land-right">
@@ -175,7 +175,7 @@ export default function LandingScreen() {
             ))}
           </ol>
           <article className="mv-change mv-loop-change" data-tier="2">
-            <span className="mv-tier">Plan change · {undone ? 'you undid it' : 'done by Funda'}</span>
+            <span className="mv-tier">Plan change · {undone ? 'you undid it' : 'done by Plux'}</span>
             <b>{undone ? 'Databases is back in Sem 6' : 'I moved Databases up to Sem 5'}</b>
             <p>{undone ? 'Your call. I’ll ask again only if the evidence changes.' : 'You said backend at a product company, and backend rounds test SQL early.'}</p>
             <div className="mv-acts">
@@ -251,7 +251,7 @@ export default function LandingScreen() {
                 <h4>
                   {card.n}
                   <br />
-                  Funda
+                  Plux
                 </h4>
                 <small>{card.line}</small>
                 <div className="dk-art">

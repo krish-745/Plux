@@ -5,7 +5,7 @@
  * page behind recedes and dims, and once the pull has gathered 560px the card flies up on a spring, carrying the
  * push's speed, and opens the place. Letting go early (or scrolling back) drains the spring home.
  *
- * Differences from the original, all on purpose: touch is left out (Funda is desktop only), "go" is ours (a place
+ * Differences from the original, all on purpose: touch is left out (Plux is desktop only), "go" is ours (a place
  * change, not a route push), and the page can scroll in the window or in the agent sidebar's inner scroller.
  * Physics and constants live in physics.ts, unchanged.
  */

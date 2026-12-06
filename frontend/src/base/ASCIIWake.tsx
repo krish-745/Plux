@@ -2,7 +2,7 @@ import { useEffect, useImperativeHandle, useRef, type Ref } from 'react'
 
 /**
  * ASCII wake, from Bencho (MIT, bencho.dev/licence), ported from React to Vue and back to React.
- * Funda's addition is `source`: hand it a live canvas and the field takes that picture's shape,
+ * Plux's addition is `source`: hand it a live canvas and the field takes that picture's shape,
  * frame by frame, in place of the cube. The block size is a prop for the same reason.
  */
 
@@ -125,11 +125,11 @@ type WakeProps = {
     source?: (() => HTMLCanvasElement | null | undefined) | undefined
     /* how much bigger than its layout size the block is drawn */
     zoom?: number
-    /* Funda: how long the wake waits after the hand arrives, ms */
+    /* Plux: how long the wake waits after the hand arrives, ms */
     lag?: number
-    /* Funda: the wake's speed against the hand's. 0.5 is half speed. */
+    /* Plux: the wake's speed against the hand's. 0.5 is half speed. */
     follow?: number
-    /* Funda: how long the dots take to grow in and shrink away, ms */
+    /* Plux: how long the dots take to grow in and shrink away, ms */
     fadeIn?: number
     fadeOut?: number
   }
@@ -173,17 +173,17 @@ function wake(P: () => Required<Omit<WakeProps, 'source'>> & Pick<WakeProps, 'so
     raf: 0,
     ratio: 1,
     beat: 0,
-    /* Funda: the hand's path, replayed by the wake on a slower clock */
+    /* Plux: the hand's path, replayed by the wake on a slower clock */
     path: [] as { x: number; y: number; t: number }[],
     written: 0,
     played: 0,
     stamped: 0,
-    /* Funda: how much of the field is showing, 0 to 1, and which way it's heading */
+    /* Plux: how much of the field is showing, 0 to 1, and which way it's heading */
     shown: 0,
     leaving: false
   }
 
-  /* Funda: reads the live picture into the mask. Light parts of it make full dots and its dark visor the smallest ones, so the face stays readable and the wake can still write across it. */
+  /* Plux: reads the live picture into the mask. Light parts of it make full dots and its dark visor the smallest ones, so the face stays readable and the wake can still write across it. */
   let small: CanvasRenderingContext2D | null = null
   function sample() {
     const s = st
@@ -393,7 +393,7 @@ function wake(P: () => Required<Omit<WakeProps, 'source'>> & Pick<WakeProps, 'so
         s.tick = 0
         s.deal++
       }
-      /* Funda: a live picture keeps moving, so the mask follows it, every third frame */
+      /* Plux: a live picture keeps moving, so the mask follows it, every third frame */
       if (P().source && ++s.beat % 3 === 0) sample()
       paint()
       const still = !P().source && !s.path.length && warm === 0 && !s.rings.length && Math.abs((s.inside ? 1 : 0) - s.near) < 0.004
@@ -431,7 +431,7 @@ function wake(P: () => Required<Omit<WakeProps, 'source'>> & Pick<WakeProps, 'so
     s.inside = true
   }
 
-  /* Funda: with a lag or a slower follow, the pointer only writes down where it went, and the
+  /* Plux: with a lag or a slower follow, the pointer only writes down where it went, and the
      loop walks that path later. Time the hand spends resting isn't written down, so the wake
      finishes the line it was given and then waits, rather than pausing halfway along it. */
   function move(e: PointerEvent) {
@@ -483,7 +483,7 @@ function wake(P: () => Required<Omit<WakeProps, 'source'>> & Pick<WakeProps, 'so
     st.path.length = 0
     run()
   }
-  /* Funda: the block is on its way out. The dots shrink to nothing while its owner fades it. */
+  /* Plux: the block is on its way out. The dots shrink to nothing while its owner fades it. */
   function release() {
     st.leaving = true
     st.inside = false

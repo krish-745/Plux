@@ -162,7 +162,7 @@ async def lifespan(app: FastAPI):
     tracing.flush()
 
 
-app = FastAPI(title="Funda prototype 1.1", lifespan=lifespan)
+app = FastAPI(title="Plux prototype 1.1", lifespan=lifespan)
 app.include_router(calendar_routes.router)
 app.include_router(calendar_routes.admin_router)
 app.include_router(academic_record.router)  # T198 academic record (Plan: degree view, CGPA runway)

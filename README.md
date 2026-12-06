@@ -1,4 +1,4 @@
-# Funda
+# Plux
 
 An academic buddy that assesses a student, plans their courses, and adapts the plan as they show mastery.
 

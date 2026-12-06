@@ -63,7 +63,7 @@ Each wing's brief uses the brain's four ambition levels: **Floor** (the MVP), **
 | WNG-09 | Floor | Each of the PS's six signals and each event in section 8.5 produces a versioned change with its reason. "Not possible" always comes with the best valid option |
 | WNG-10 | Contender | Sprints opened from the calendar, with skipped steps restored afterwards. The struggle protocol. Admin edits re-plan |
 | WNG-11 | Winner | The Fork with a forecast. Changes disturb as little of the plan as possible. A multi-semester run in the time machine |
-| WNG-12 | Beyond | Funda learns each student's pace. The Professor does work between sessions and leaves it on the desk |
+| WNG-12 | Beyond | Plux learns each student's pace. The Professor does work between sessions and leaves it on the desk |
 
 ### 9.5 Mastery
 

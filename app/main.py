@@ -8,7 +8,7 @@ from fastapi import FastAPI, Request
 
 from app import tracing
 
-app = FastAPI(title="Funda planner", version="0.1.0")
+app = FastAPI(title="Plux planner", version="0.1.0")
 
 UNTRACED = {"/health"}
 

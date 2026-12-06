@@ -25,7 +25,7 @@ def main():
              and any(part in path for part in ("/arena/mental-maths", "/mock", "/studio/"))}
     full["info"]["description"] = (
         "For GRE Quant use GRE_QUANT as goal. GET the blueprint, POST the attempt, PUT current-section answers, "
-        "POST advance to end section one and POST submit to finish. GRE difficulty bands are Funda's estimates. "
+        "POST advance to end section one and POST submit to finish. GRE difficulty bands are Plux's estimates. "
         "A finished mock may include wrong_items with "
         "item_id and teaching_sources. Arena M21 uses GET for summary/state, POST to start and POST action with "
         "a zero-based step and option index (null skips). For M5, pass the returned page to turn_url. For Studio "

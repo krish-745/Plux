@@ -1,5 +1,5 @@
 'use client'
-// From Liquid Glass UI (MIT, © 2026 Bilal Abdullah Gürşen, github.com/bilalgursen/liquid-glass; see frontend/LICENSE). Adapted for Funda.
+// From Liquid Glass UI (MIT, © 2026 Bilal Abdullah Gürşen, github.com/bilalgursen/liquid-glass; see frontend/LICENSE). Adapted for Plux.
 
 // GlassPopup — the gooey popup, as a building block. A surface (a select's list, a menu, a
 // popover) and the control that opens it are one body of liquid glass: the surface swells out of

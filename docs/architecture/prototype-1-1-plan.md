@@ -136,7 +136,7 @@ Built in `prototype/web` (stream 2). Stream 1's `frontend/` is untracked and bel
 
 Route `/start` (Next App Router), linked from the home page as "I'm new". The student picker stays as "Demo students".
 
-1. **Meet** – what Funda does, 18+ and consent to store answers.
+1. **Meet** – what Plux does, 18+ and consent to store answers.
 2. **Who** – display name only. No roll number.
 3. **Background** – programme, year, semester. Then "We assumed you passed these N core courses", with a checkbox for each. Unticking marks a backlog.
 4. **Goals** – up to 3, or "Not sure". Unmapped goals show "We can't plan this one in depth yet" plus the nearest mapped goal.

@@ -11,7 +11,13 @@ def _topic_with_bank(client, sid):
     families and a fresh question to confirm)."""
     from prototype.api import db
 
-    topics = [b["topic"] for b in client.get(f"/api/students/{sid}/plan/week").json()["blocks"]]
+    try:
+        r = client.get(f"/api/students/{sid}/plan/week")
+    except KeyError:  # a seeded student without a saved plan
+        return None
+    if r.status_code != 200:
+        return None
+    topics = [b["topic"] for b in r.json()["blocks"]]
     with db.cursor() as cur:
         cur.execute("SELECT skill_id, count(DISTINCT family) AS f FROM cl_item WHERE active AND skill_id = ANY(%s)"
                     " GROUP BY skill_id ORDER BY f DESC, skill_id LIMIT 1", (topics,))

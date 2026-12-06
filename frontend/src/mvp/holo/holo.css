@@ -1,4 +1,4 @@
-/* Holo card and the open-card layer. Ported from the team's own card-pack demo (NOTICE.md) and tuned to Funda.
+/* Holo card and the open-card layer. Ported from the team's own card-pack demo (NOTICE.md) and tuned to Plux.
    The script writes four numbers on .hc: --px and --py (where the light sits, 0..100), --hyp (how far the card is
    turned, 0..1) and --foil (how far in the foil is, 0..1). Every layer that follows the light is an oversized child
    moved by `transform`, so a tilt moves layers instead of repainting gradients. */
@@ -9,7 +9,7 @@
   --hyp: 0;
   --foil: 0;
   --hc-edge: color-mix(in srgb, var(--ground) 70%, #000);
-  /* the foil in Funda's warm colours: amber, chalk yellow, paper, clay and pistachio, not a rainbow */
+  /* the foil in Plux's warm colours: amber, chalk yellow, paper, clay and pistachio, not a rainbow */
   --hc-sheen: repeating-linear-gradient(110deg, #f2b37a 0%, #f9f2ae 5%, #fff8ec 10%, #e9a8a0 15%, #c9d9a8 20%, #f2b37a 25%);
   /* sparse specks of glitter: thresholded noise, drawn inline so nothing is fetched */
   --hc-glitter: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.8' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 14 0 0 0 -8.6'/></filter><rect width='160' height='160' filter='url(%23g)'/></svg>");

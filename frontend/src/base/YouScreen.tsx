@@ -83,7 +83,7 @@ export default function YouScreen() {
               <h4>
                 Riya’s
                 <br />
-                Funda
+                Plux
               </h4>
             )}
             <small>{persona().aim}</small>

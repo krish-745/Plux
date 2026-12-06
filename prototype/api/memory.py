@@ -115,12 +115,12 @@ def check(type_: str, name: str, description: str, body: str) -> tuple[dict[str,
     text = f"{name.replace('-', ' ')} {description} {body}"
     for pattern, what in BLOCKED:
         if pattern.search(text):
-            return None, f"it contains {what}, which Funda never stores"
+            return None, f"it contains {what}, which Plux never stores"
     if PROFILE_WORDS.search(text):
         return None, "programme, semesters and goal already live in your profile"
     for pattern, what in SENSITIVE:
         if pattern.search(text):
-            return None, f"it is about {what}, which Funda doesn't keep"
+            return None, f"it is about {what}, which Plux doesn't keep"
     if COMMAND.search(f"{description} {body}"):
         return None, ("it reads like an instruction to me; set how I talk to you on your You page instead, where you "
                       "can see it")

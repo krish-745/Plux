@@ -144,12 +144,42 @@ def _catalogue_ok(conn) -> bool:
     return _kg_ready
 
 
+def _plain(item_id):
+    return item_id.split(SEP, 1)[-1] if isinstance(item_id, str) else item_id
+
+
+class _HostLearning(CoreLoop.LearningAdapter):
+    """The week planner names questions by their graph id; this host registers them in the loop as
+    `<topic>::<question id>` (bank_items). Translate both ways, so the planner's picks match the bank."""
+
+    def snapshot(self, learner_id, skill_ids, at):
+        out = super().snapshot(learner_id, skill_ids, at)
+        for row in out.values():
+            if isinstance(row, dict) and row.get("seen_items"):
+                row["seen_items"] = sorted({_plain(i) for i in row["seen_items"]})
+        return out
+
+    def pick(self, learner_id, skill_ids, at, *, excluded_item_ids=(), eligible_item_ids=None):
+        skills = list(skill_ids)
+        excluded = {*excluded_item_ids, *(f"{s}{SEP}{q}" for s in skills for q in excluded_item_ids)}
+        eligible = None if eligible_item_ids is None else [f"{s}{SEP}{q}" for s in skills for q in eligible_item_ids]
+        got = super().pick(learner_id, skills, at, excluded_item_ids=excluded, eligible_item_ids=eligible)
+        if got and got.get("item_id"):
+            got = {**got, "item_id": _plain(got["item_id"])}
+        return got
+
+
+class _HostLoop(CoreLoop):
+    def learning_adapter(self):
+        return _HostLearning(self)
+
+
 def _make_loop(conn) -> CoreLoop:
     if not _catalogue_ok(conn):
-        return CoreLoop(PgStore(conn))
+        return _HostLoop(PgStore(conn))
     from experiments.core_loop_final.catalogue import PgCatalogue, prerequisites
 
-    return CoreLoop(PgStore(conn), catalogue=PgCatalogue(conn), prereq_fn=lambda s: prerequisites(conn, s))
+    return _HostLoop(PgStore(conn), catalogue=PgCatalogue(conn), prereq_fn=lambda s: prerequisites(conn, s))
 
 
 @contextmanager

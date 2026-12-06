@@ -1,4 +1,4 @@
-// From Liquid Glass UI (MIT, © 2026 Bilal Abdullah Gürşen, github.com/bilalgursen/liquid-glass; see frontend/LICENSE). Adapted for Funda.
+// From Liquid Glass UI (MIT, © 2026 Bilal Abdullah Gürşen, github.com/bilalgursen/liquid-glass; see frontend/LICENSE). Adapted for Plux.
 // Theme colors shared by every canvas glass control; light/dark match the hero slider.
 export type GlassThemeName = 'light' | 'dark'
 
@@ -27,7 +27,7 @@ export const glassTokens: Record<GlassThemeName, GlassTokens> = {
     textMuted: '#6e6e75',
     well: 'rgba(0, 0, 0, 0.055)',
   },
-  // Funda: our ground, and a track a step up from it. The accent is read from the page (onPage).
+  // Plux: our ground, and a track a step up from it. The accent is read from the page (onPage).
   dark: {
     surface: '#1e1e1e',
     track: '#3a3936',
@@ -47,7 +47,7 @@ export function hexToRgb(hex: string): [number, number, number] {
   return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255]
 }
 
-/** Funda: the accent and ground come from the page's own tokens (--accent, --ground), so a look or a theme carries over. */
+/** Plux: the accent and ground come from the page's own tokens (--accent, --ground), so a look or a theme carries over. */
 const hexOf = new Map<string, string>()
 function toHex(css: string) {
   if (!css) return ''

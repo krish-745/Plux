@@ -763,7 +763,7 @@ const Lanyard = ({
     applyRef.current?.();
   });
 
-  /* Funda: a controlled turn. The page can turn the card to its back (and back again) with the same spin a tap gives. */
+  /* Plux: a controlled turn. The page can turn the card to its back (and back again) with the same spin a tap gives. */
   useEffect(() => {
     if (typeof turned === 'boolean') turnRef.current?.(turned);
   }, [turned]);
@@ -785,7 +785,7 @@ const Lanyard = ({
     const canvas = renderer.domElement;
     canvas.className = 'lanyard-canvas';
     canvas.setAttribute('aria-hidden', 'true');
-    /* Funda: roam paints on a layer the size of the window, so the card can be pulled anywhere on the page and is never
+    /* Plux: roam paints on a layer the size of the window, so the card can be pulled anywhere on the page and is never
        cut at its column's edge. The column still frames it (where it hangs, how big); the layer only takes the pointer
        while it's over the card, so the page under it clicks as before. */
     const roam = !!settingsRef.current.roam;

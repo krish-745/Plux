@@ -3,13 +3,13 @@ _Research notes by tech-2, saved 2026-11-12. Text kept as written; only the tabl
 
 ## How to read this
 
-These are one person's research notes, not an agreed design. Under "No inherited spec" (CLAUDE.md), nothing below is a Funda feature until the team agrees it. Where the notes differ from what the team has already agreed, the dated decision wins until someone proposes a change (D008):
+These are one person's research notes, not an agreed design. Under "No inherited spec" (CLAUDE.md), nothing below is a Plux feature until the team agrees it. Where the notes differ from what the team has already agreed, the dated decision wins until someone proposes a change (D008):
 
 | These notes say | The team has | Where |
 | --- | --- | --- |
 | Store state in SQLite, graph in NetworkX | Postgres with Apache AGE | D005, D009 |
 | 2–3 programmes, e.g. Chemical and Mechanical; 20–30 skills, 100–300 micro-topics | CSE and AIDS graphs, about 1,500 leaf skills each | `kg/` on `wbs/4.1-skill-graph`, D004 |
-| Store only metadata and links; not a content app | Same, but Funda teaches enough to get over the first hill of a skill | `docs/product.md` ("Not a content library") |
+| Store only metadata and links; not a content app | Same, but Plux teaches enough to get over the first hill of a skill | `docs/product.md` ("Not a content library") |
 | Dual gate: P(L) ≥ 0.85, N ≥ 3, LCB₂₅ ≥ 0.70 | The bar sits on the card; leaf evidence rolls up | D010 (proposed) |
 | Doubt-session quotes | The team's own notes on that session | `docs/product/why.md`; `docs/PS.md` beats both |
 

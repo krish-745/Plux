@@ -34,7 +34,7 @@ Why: why.md, §5.1.
 | Product or founder | Customer interviews; Metrics; Framing a problem [prototype previews: Customer interviews, Metrics, Pitching] |
 | Designer | Visual hierarchy; Colour and contrast; Wireframing (one screen of a campus app redrawn) |
 
-**EXP-06** After a trial hand Funda has three honest signals about fit: how quickly the student proved the cards, whether they came back to that journey unprompted, and one tap from the student ("more of this", "fine", "not for me").
+**EXP-06** After a trial hand Plux has three honest signals about fit: how quickly the student proved the cards, whether they came back to that journey unprompted, and one tap from the student ("more of this", "fine", "not for me").
 
 ### 5.4 Shared cards first
 
@@ -64,9 +64,9 @@ At a checkpoint the student sees one row per journey:
 
 **FORK-07** Choices: **Commit to one**, **Lead with one and keep one on the side** (side journey capped at about a fifth of free hours), **Keep exploring** until the next checkpoint, or **Stash one**.
 
-**FORK-08** Whatever they choose becomes a change card with its full effect, and the trunk follows: Funda proposes next semester's electives, by code, to match.
+**FORK-08** Whatever they choose becomes a change card with its full effect, and the trunk follows: Plux proposes next semester's electives, by code, to match.
 
-**FORK-09** When interest and evidence disagree, the same screen is the PS's required conversation. Example: *"You spend most of your free hours on design, and you prove backend cards twice as fast."* The student gets three paths: close the gap (with a forecast), shift to a neighbouring goal (keeping the cards already proven), or keep both with a split. Funda recommends one and never chooses for them.
+**FORK-09** When interest and evidence disagree, the same screen is the PS's required conversation. Example: *"You spend most of your free hours on design, and you prove backend cards twice as fast."* The student gets three paths: close the gap (with a forecast), shift to a neighbouring goal (keeping the cards already proven), or keep both with a split. Plux recommends one and never chooses for them.
 
 ### 5.7 Committing
 

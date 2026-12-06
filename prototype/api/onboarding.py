@@ -307,7 +307,7 @@ def _value(step: str, raw: dict, facts: dict, w: World) -> tuple[dict, str]:
         if step == "consent":
             v = Consent(**raw)
             if not (v.adult and v.store_answers):
-                raise HTTPException(422, "Funda is for students 18 and over who agree to keep their answers")
+                raise HTTPException(422, "Plux is for students 18 and over who agree to keep their answers")
             return v.model_dump(), "you_said"
         if step == "who":
             return {"name": Who(**raw).name}, "you_said"
@@ -340,7 +340,7 @@ def _value(step: str, raw: dict, facts: dict, w: World) -> tuple[dict, str]:
             if v.choice == "keep" and g.get("lead") not in (None, "not_sure"):
                 return {"choice": "keep", "plan_goal": g["lead"]}, "you_said"
             if v.choice not in mapped:
-                raise HTTPException(422, "pick one of the goals Funda can plan")
+                raise HTTPException(422, "pick one of the goals Plux can plan")
             return {"choice": v.choice, "plan_goal": v.choice}, "you_said"
         if step == "claims":
             v = Claims(**raw)
@@ -380,7 +380,7 @@ def _offered(step: str, value: dict, facts: dict, w: World) -> list[dict] | None
 
         if step == "consent":
             return [{"group": "Agreed to", "options": [{"id": "adult", "name": "I'm 18 or over"},
-                                                       {"id": "store_answers", "name": "Funda may keep my answers"}]}]
+                                                       {"id": "store_answers", "name": "Plux may keep my answers"}]}]
         if step == "background":
             return [{"group": "Programme", "options": [{"id": value["programme"], "name": value["programme"]}]},
                     {"group": "Semester", "options": [{"id": str(n), "name": str(n)} for n in range(1, 9)]},
@@ -390,7 +390,7 @@ def _offered(step: str, value: dict, facts: dict, w: World) -> list[dict] | None
             return [{"group": "Goals", "options": [{"id": g.id, "name": g.name} for g in w.kg.goals.values()]
                      + [{"id": "not_sure", "name": "Not sure yet"}]}]
         if step == "sharpen":
-            return [{"group": "Goals Funda can plan", "options": [{"id": g.id, "name": g.name}
+            return [{"group": "Goals Plux can plan", "options": [{"id": g.id, "name": g.name}
                                                                   for g in w.kg.goals.values() if g.targets]}]
         if step == "claims":
             return [{"group": "Subjects", "options": [{"id": s["code"], "name": s["name"]}

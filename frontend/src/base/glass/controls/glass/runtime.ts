@@ -1,4 +1,4 @@
-// From Liquid Glass UI (MIT, © 2026 Bilal Abdullah Gürşen, github.com/bilalgursen/liquid-glass; see frontend/LICENSE). Adapted for Funda.
+// From Liquid Glass UI (MIT, © 2026 Bilal Abdullah Gürşen, github.com/bilalgursen/liquid-glass; see frontend/LICENSE). Adapted for Plux.
 // One shared WebGL2 renderer (three.js WebGPURenderer, WebGL backend + TSL) draws
 // every glass control and copies the result into each control's own <canvas>, so a
 // page full of controls never runs into the browser's GPU context limit.
@@ -302,7 +302,7 @@ function themeOf(el: HTMLElement): GlassThemeName {
   // The nearest data-theme wins; otherwise a Tailwind/shadcn-style class="dark" on <html>.
   const scoped = el.closest('[data-theme]')?.getAttribute('data-theme')
   if (scoped) return scoped === 'dark' ? 'dark' : 'light'
-  // Funda: the app is dark, always.
+  // Plux: the app is dark, always.
   return 'dark'
 }
 

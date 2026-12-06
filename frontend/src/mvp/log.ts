@@ -1,7 +1,7 @@
 /**
- * The plan's change log: every change Funda makes or proposes, with its reason and source (CHG, HOME-02, PLAN-06).
+ * The plan's change log: every change Plux makes or proposes, with its reason and source (CHG, HOME-02, PLAN-06).
  * Home shows the open ones as change cards, Plan lists all of them as history, the Fork and the admin's time
- * machine add to it. Also the things a student records against Funda: flags, objections and corrections.
+ * machine add to it. Also the things a student records against Plux: flags, objections and corrections.
  * Sample data only. Nothing here calls a model.
  */
 import { proxy } from 'valtio/vanilla'
@@ -10,7 +10,7 @@ import { prefs } from './prefs'
 import { resetEvidence } from './evidence'
 
 export type Tier = 1 | 2 | 3
-/** applied: Funda did it and it can be undone. proposed: waits for Approve or Not this. */
+/** applied: Plux did it and it can be undone. proposed: waits for Approve or Not this. */
 export type ChangeState = 'applied' | 'approved' | 'proposed' | 'undone' | 'declined'
 export interface Change {
   id: string

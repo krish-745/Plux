@@ -1,4 +1,4 @@
-// From Liquid Glass UI (MIT, © 2026 Bilal Abdullah Gürşen, github.com/bilalgursen/liquid-glass; see frontend/LICENSE). Adapted for Funda.
+// From Liquid Glass UI (MIT, © 2026 Bilal Abdullah Gürşen, github.com/bilalgursen/liquid-glass; see frontend/LICENSE). Adapted for Plux.
 // dom-snapshot — paints a DOM subtree into a Canvas2D context at its on-screen position.
 //
 // A WebGL lens cannot read the page's pixels, so glass that bends the page needs the
@@ -187,7 +187,7 @@ function imageCopy(src: string) {
     if (copies.size > 200) copies.clear()
     image = new Image()
     image.decoding = 'async'
-    // Funda: no outbound calls (PS section 5). Another origin's picture is never fetched; it stays an empty, unloaded image and is skipped.
+    // Plux: no outbound calls (PS section 5). Another origin's picture is never fetched; it stays an empty, unloaded image and is skipped.
     if (isSameOrigin(src)) image.src = src
     copies.set(src, image)
   }

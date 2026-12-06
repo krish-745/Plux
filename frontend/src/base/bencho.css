@@ -1,4 +1,4 @@
-/* Bencho blocks (MIT, bencho.dev/licence). Their tokens map to Funda's on each block's own root, so nothing leaks out. */
+/* Bencho blocks (MIT, bencho.dev/licence). Their tokens map to Plux's on each block's own root, so nothing leaks out. */
 .stk { --card: var(--raised); --fill-slab: var(--raised); --font-num: var(--ui); --ink-4: var(--faint); --pane-edge: var(--line); }
 .tst { --fill-on: var(--ground); --fill-slab: var(--paper); --font-ui: var(--ui); --pane-edge: var(--line); --signal: var(--accent); }
 .tlt { --surface-2: var(--raised); }

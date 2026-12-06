@@ -259,7 +259,7 @@ export default function TopBar({ screen }: { screen: string }) {
   return (
     <>
       <header className={cx('top', { 'no-m': home })}>
-        <a href={mvp ? placeHref('today') : '#today'} className="mark" aria-label="Funda home">
+        <a href={mvp ? placeHref('today') : '#today'} className="mark" aria-label="Plux home">
           {/* /mvp: the vector mark, no drift. On Today the big professor is the mascot, so the mark is the braced word;
               everywhere else the mascot slides in beside the word. A DialKit override still wins. */}
           {mvp ? <Logo variant={logo.override === 'auto' ? (home ? 'braced' : 'lockup') : undefined} /> : <Logo live />}

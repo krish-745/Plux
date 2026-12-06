@@ -1,15 +1,15 @@
-# Funda: architecture overview (v1)
+# Plux: architecture overview (v1)
 
 > **For everyone:** product, design, frontend, backend, data/KG, and whoever presents the demo. Read the one-picture diagram first, then the student's journey. The engineering detail is in [architecture_deep_v1.md](architecture_deep_v1.md).
 > **Status:** proposed, 12 Nov 2026; the tech lead signs off. Where this disagrees with a dated decision in `ops/decisions/`, the decision wins.
-> **Scope:** every box here is part of **Funda product V1**. "Plan 1, plan 2…" are versions of one student's plan inside that release, not new releases of Funda.
+> **Scope:** every box here is part of **Plux product V1**. "Plan 1, plan 2…" are versions of one student's plan inside that release, not new releases of Plux.
 > **Status labels:** `EXISTS (branch)` = code seen on that branch on 12 Nov (not on main yet); `TO BUILD` = required V1 work; `PILOT` = kept only if it beats the baseline on the gold set; `OPEN` = waiting on a call (OQ-n in [part 4 §16](deep/4-contracts-ops-build.md#16-open-items-for-sign-off)).
 
 ## A. The whole app in one picture
 
 ```mermaid
 flowchart TB
-    PERSON["1. Student or Admin"] --> UI["2. Funda website<br/>Next.js + React + TypeScript (D011)"]
+    PERSON["1. Student or Admin"] --> UI["2. Plux website<br/>Next.js + React + TypeScript (D011)"]
     UI --> API["3. FastAPI backend (app/)<br/>receives requests, coordinates work"]
     API --> KNOW["4A. Knowledge<br/>courses, skills, notes, questions"]
     API --> LEARN["4B. Professor turn<br/>lessons, checks, conversation"]
@@ -133,7 +133,7 @@ flowchart TD
     VERIFY -->|"Blocked"| ALT["Name the blocker + best valid option"]
 ```
 
-**Example:** a minor needs a higher CGPA than the student has, so Funda says **"not possible yet"** and offers a permitted route. The LLM can't override rules. A skill-to-skill `requires` edge is advice; it is **not** an official course prerequisite.
+**Example:** a minor needs a higher CGPA than the student has, so Plux says **"not possible yet"** and offers a permitted route. The LLM can't override rules. A skill-to-skill `requires` edge is advice; it is **not** an official course prerequisite.
 
 ## F. How a quiz or a schedule change updates the plan (inside V1)
 
@@ -148,15 +148,15 @@ flowchart LR
 ```
 
 ```text
-Funda Product V1 (one release)
+Plux Product V1 (one release)
     Student plan #1  -- weaker quiz -->  proposed plan #2
     Student approves ----------------->  active plan #2
     Fewer study hours ---------------->  proposed plan #3
     Student approves ----------------->  active plan #3
-These are versions of the STUDENT'S PLAN, not Funda V2/V3.
+These are versions of the STUDENT'S PLAN, not Plux V2/V3.
 ```
 
-Evidence updates mastery straight away. A change to courses or goals is proposed, or applied with Undo, depending on the autonomy tier (D009). If a rule change makes the plan invalid, Funda says so and shows safe options. Events are D009's 11 (`evidence_recorded`, `hours_changed`, `kb_changed`, …). Detail: [part 3 §9](deep/3-learning-planning-adaptation.md#9-adaptation-and-plan-versions-all-inside-product-v1).
+Evidence updates mastery straight away. A change to courses or goals is proposed, or applied with Undo, depending on the autonomy tier (D009). If a rule change makes the plan invalid, Plux says so and shows safe options. Events are D009's 11 (`evidence_recorded`, `hours_changed`, `kb_changed`, …). Detail: [part 3 §9](deep/3-learning-planning-adaptation.md#9-adaptation-and-plan-versions-all-inside-product-v1).
 
 ## G. How the Professor answers a question (RAG)
 
@@ -224,7 +224,7 @@ flowchart TB
 | **Desk** | "What do I do in 5/10/30 minutes?" | `next_step` + up to 3 change cards | part 3 §7, §9 |
 | **Plan** | "Which skills and courses lead to my goal?" | Graph + rules + plan versions | parts 2, 3 |
 | **Board** | "Teach me, let me try, check me." | Professor turn + questions + grader | part 3 §8 |
-| **You** | "What does Funda know about me?" | Sourced, editable Facts; test-out | part 3 §6 |
+| **You** | "What does Plux know about me?" | Sourced, editable Facts; test-out | part 3 §6 |
 | **Fork** | "Which journey should lead?" | `fork` / `forecast` | part 3 §7 |
 | **Admin** | "What changes if I edit this?" | Impact preview + re-check | part 4 §14 |
 
@@ -246,11 +246,11 @@ flowchart TB
 
 ## K. A 90-second explanation for teammates
 
-> "Funda is a website, a backend and one database. The website is Next.js. The backend is FastAPI: every action goes through it. The database is PostgreSQL. Inside it, a graph connects courses, topics and skills, and vector and text search find the right notes and past-paper questions.
+> "Plux is a website, a backend and one database. The website is Next.js. The backend is FastAPI: every action goes through it. The database is PostgreSQL. Inside it, a graph connects courses, topics and skills, and vector and text search find the right notes and past-paper questions.
 >
-> We already have the offline scripts that read course material and build a reviewed skill graph. Now we load it into the database and connect it to the app. When a student joins, Funda asks their goal, checks a few skills and finds what's missing. The planner picks a path that obeys the institute's real rules, and the Desk shows one next step.
+> We already have the offline scripts that read course material and build a reviewed skill graph. Now we load it into the database and connect it to the app. When a student joins, Plux asks their goal, checks a few skills and finds what's missing. The planner picks a path that obeys the institute's real rules, and the Desk shows one next step.
 >
-> On the Board, the Professor teaches from approved notes through LiteLLM. The model never decides whether an answer is right or a course is allowed; our grading and rule-checking code does. Each check adds evidence. When evidence or time changes, Funda proposes a better plan, and the student approves it and sees why.
+> On the Board, the Professor teaches from approved notes through LiteLLM. The model never decides whether an answer is right or a course is allowed; our grading and rule-checking code does. Each check adds evidence. When evidence or time changes, Plux proposes a better plan, and the student approves it and sees why.
 >
 > All of it, from onboarding to teaching, proof, changing plans and admin edits, is **our first product version**."
 

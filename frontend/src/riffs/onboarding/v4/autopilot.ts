@@ -56,7 +56,7 @@ export function pilotAnswers(row: PilotRow): Record<string, Logged> {
     teach: PROVE[row.id] ? { v: PROVE[row.id], said: PROVE[row.id] } : { v: null, said: t('teachNone') },
     teachOffer: { v: true, said: t('teachGo') },
     goals: { v: [lead, []], said: leadName },
-    // only asked when the goal isn't one Funda can plan; the first plannable goal stands in
+    // only asked when the goal isn't one Plux can plan; the first plannable goal stands in
     sharpen: { v: goal(lead)?.mapped ? lead : 'GOAL_SDE', said: goal(goal(lead)?.mapped ? lead : 'GOAL_SDE')?.name },
     background: { v: [prog, sem], said: `${programme(prog)?.short}, semester ${sem}` },
     cores: { v: [], said: t('coresGo') },

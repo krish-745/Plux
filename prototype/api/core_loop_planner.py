@@ -304,7 +304,11 @@ def serve(w, sid: str, stored: dict | None) -> dict:
     if not enabled():
         return stored
     try:
-        return week_for(w, sid, stored=stored)
+        week = week_for(w, sid, stored=stored)
+        if not week.get("blocks") and stored.get("blocks"):  # never a blank week on screen: the saved one, logged
+            log.warning("core loop week planner returned no blocks for a student; serving the saved week")
+            return stored
+        return week
     except Exception:  # noqa: BLE001  (a page never breaks: the old week, and a warning)
         log.warning("core loop week planner failed for a student; serving the saved week", exc_info=True)
         return stored

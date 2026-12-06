@@ -35,7 +35,7 @@ describe('onboarding v4 adapters make the bodies the live curl run accepted', ()
     expect(goalsValue('software engineer', ['GOAL_AI', 'nope'], OPTS)).toEqual({ lead: 'GOAL_SDE', others: ['GOAL_AI'] })
     expect(goalsValue('nope', [], OPTS).lead).toBe(NOT_SURE)
   })
-  it('sharpen only sends a goal Funda can plan', () => {
+  it('sharpen only sends a goal Plux can plan', () => {
     expect(sharpenValue('GOAL_AI', OPTS)).toEqual({ choice: 'GOAL_AI' })
     expect(sharpenValue('GOAL_HIGHER_STUDIES', OPTS)).toBeNull()
   })

@@ -21,7 +21,7 @@
   <rect width="1600" height="1120" fill="#f8fafc"/>
 
   <!-- Title -->
-  <text x="40" y="44" class="H">Funda backend: what runs, and what is being built</text>
+  <text x="40" y="44" class="H">Plux backend: what runs, and what is being built</text>
   <text x="40" y="68" class="s">Frozen v1.0, 1 Dec 2026 · base branch wbs/6.4-unified-backend · details: docs/backend/ARCHITECTURE.md, PLAN.md, DECISIONS.md</text>
 
   <!-- Clients -->

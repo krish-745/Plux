@@ -202,10 +202,10 @@ export const act = {
   },
   book() {
     try {
-      const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'BEGIN:VEVENT', 'SUMMARY:Funda: 10 minutes', 'DTSTART:20261202T150000Z', 'DURATION:PT10M', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n')
+      const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'BEGIN:VEVENT', 'SUMMARY:Plux: 10 minutes', 'DTSTART:20261202T150000Z', 'DURATION:PT10M', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n')
       const a = document.createElement('a')
       a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }))
-      a.download = 'funda-next.ics'
+      a.download = 'plux-next.ics'
       a.click()
     } catch { /* fine */ }
     set((s) => ({ booked: true, log: note(s, 'Next: tomorrow after dinner, 10 minutes. Calendar file saved', 'Calendar') }))
