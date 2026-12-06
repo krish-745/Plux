@@ -5,7 +5,9 @@ Any model failure (timeout, 429 after two retries, outage, bad JSON twice, the d
 no error text reaches the student, and the turn's staged writes are dropped (R-012)."""
 from __future__ import annotations
 
+import concurrent.futures
 import json
+import os
 import re
 import time
 import uuid
@@ -33,6 +35,7 @@ class TurnIn:
     lane: str | None = None                       # the dock's hint: main or side only
     untrusted_text: str | None = None             # notes, uploads, OCR, pasted text: data, never instructions
     session_id: str | None = None
+    deep: bool = False                            # the deeper pass: search first (forced), read-only tools (6 Dec)
 
 
 @dataclass
@@ -56,6 +59,8 @@ class TurnOut:
     mode: str | None = None                               # T201: the one agent's add-on, roleplay or talk
     context: dict | None = None                           # T201 (G-3): blocks and sizes of the agent's call
     remembered: list[dict] = field(default_factory=list)  # memories this turn saved: {id, text}, for the sidebar
+    deeper: bool = False                                  # 6 Dec: the reply cites no note, so the dock searches deeper
+    improved: bool = False                                # a deep turn whose reply cites a note: it replaces the first
     ms: int = 0
 
 
@@ -139,6 +144,11 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
     tc = tools.Ctx(inp.student_id, lane, untrusted, page, mems, text=inp.text, goal=ctx.get("goal") or page.get("goal"),
                    turn_id=out.turn_id, session=session, ledger=ledger)
     text = re.sub(r"^\s*/btw\s*", "", inp.text, flags=re.I)
+    fast = None  # 6 Dec (04c §1, 04h §4): code searches the notes before the model on a main turn
+    if agentic and not rp and lane == "main" and not private and not inp.deep and presearch_on() and not _ack(text):
+        fast = _POOL.submit(_presearch, inp.student_id, text, ctx.get("thread_id"))
+    if inp.deep and lane == "main" and not rp:  # read-only: nothing the first turn did is staged twice
+        offered = out.offered = sorted(set(offered) & DEEP_TOOLS)
     mem_index = [] if private else ledger.index(inp.student_id, mems)
     index = "\n".join(mem_index)
     brief = None
@@ -155,7 +165,8 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
         system = prompt.system_prompt(lane, agent=True)
         messages, out.context = agent_context.messages(
             inp.student_id, text, page, list(ctx.get("history") or []), mem_index, system, offered,
-            inp.untrusted_text, instruction=prompt.talk_note(ctx) if mode == "talk" else "",
+            inp.untrusted_text, instruction=prompt.DEEP_NOTE if inp.deep else
+            (prompt.talk_note(ctx) if mode == "talk" else ""),
             thread_id=None if private else ctx.get("thread_id"))
     else:
         prompt_lane = "roleplay" if rp else lane
@@ -164,6 +175,7 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
     model = model if model is not None else _default_model(("agent_roleplay" if rp else "agent") if agentic and
                                                            lane != "side" else lane)
     reply, failed, retries, results = None, False, 0, []
+    handed, withheld = _hand_over(fast, messages, results, out, tc)
     closed = None  # end_roleplay's result, when the model ended the role play this turn
 
     why = ""  # 6 Dec: why the turn fell back, kept in llm_fallbacks (note_fallback) so a canned reply can be traced
@@ -176,7 +188,8 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
             failed, why = True, "rounds" if rounds >= calls.MAX_ROUNDS else "round_cutoff"
             break
         try:
-            step = model.next(offered, messages)
+            force = {"force": "search_notes"} if inp.deep and not rounds and "search_notes" in offered else {}
+            step = model.next(offered, messages, **force)
         except Exception as e:  # noqa: BLE001 - the student never sees this
             kind = _kind(e)
             left = calls.TURN_DEADLINE_S - (time.monotonic() - started)
@@ -261,6 +274,10 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
             out.blocked.append({"validator": "citation", "sentence": "side answer had no note citation"})
             out.sentences = [NO_NOTES]
             cites, sources = [], []
+        if lane == "main" and not rp and not cites and (handed or (withheld and not _searched(out))):
+            out.blocked.append({"validator": "citation_main", "sentence": "main answer cited no note"})
+            out.deeper = not inp.deep  # kept, never swapped for a canned line; the dock may search deeper
+        out.improved = bool(inp.deep and cites)
         staged = list(tc.staged)
         out.writes = ledger.commit(tc.staged)
         out.remembered = remembered(staged, out.writes)
@@ -280,6 +297,80 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
             out.roleplay = {**session.public(), "grade": grade}
     out.ms = int((time.monotonic() - started) * 1000)
     return out
+
+
+DEEP_TOOLS = {"search_notes", "recall", "show_cards", "explain_path", "attach_figure"}
+ACKS = {"ok", "okay", "k", "thanks", "thank you", "thx", "yes", "no", "yep", "nope", "cool", "great", "hi", "hello", "bye"}
+REFERS_BACK = re.compile(r"\b(that|this|it|again|why|simpler|more|another|example|elaborate|explain)\b", re.I)
+_POOL = concurrent.futures.ThreadPoolExecutor(max_workers=4, thread_name_prefix="plux-presearch")
+
+
+def presearch_on() -> bool:
+    return os.environ.get("PLUX_PRESEARCH", "1").strip().lower() not in ("0", "false", "off", "no")
+
+
+def presearch_wait() -> float:
+    try:
+        return float(os.environ.get("PRESEARCH_WAIT_S", "1.2"))  # 04h §4: ground() inside 1.2 s
+    except ValueError:
+        return 1.2
+
+
+def _ack(text: str) -> bool:
+    return text.strip().lower().strip(".!? ") in ACKS
+
+
+def _query(text: str, last_reply: str) -> str:
+    """The search words: the student's own; a short or referring-back follow-up ("explain that again") also carries
+    the start of Plux's last reply, so the search finds the topic the student means."""
+    if last_reply and len(text.split()) <= 6 and REFERS_BACK.search(text):
+        return f"{text} {last_reply[:200]}"
+    return text
+
+
+def _presearch(student_id: str, text: str, thread_id: str | None) -> dict:
+    """The fast pass (runs in a thread, beside the context build): one embedding and one kb search, as search_notes
+    runs them. `vector` False means the notes came from word match (no cosine floor), so they are not handed over."""
+    from prototype.api import retrieval_port, vectors
+
+    from . import chat_store
+
+    last = chat_store.last_reply(thread_id) if thread_id and REFERS_BACK.search(text) else ""
+    q = _query(text, last)
+    vec, _mode = vectors.message_vector(student_id, q)
+    notes = retrieval_port.passages(tools._profile(student_id), q, tools.NOTES_K, qvec=vec if vec else False)
+    return {"query": q, "notes": notes, "vector": bool(vec)}
+
+
+def _hand_over(fast, messages: list[dict], results: list, out: TurnOut, tc) -> tuple[bool, bool]:
+    """Join the fast pass (at most presearch_wait()) and hand its notes to the model as a search_notes exchange, the
+    same shape the loop writes, so cites, sources and the claim check read them as any search. Returns (handed,
+    withheld): withheld means word-match notes existed but had no cosine floor, so the model didn't get them."""
+    if fast is None:
+        return False, False
+    try:
+        got = fast.result(timeout=presearch_wait())
+    except Exception:  # noqa: BLE001 - slow or failed: the turn goes on without notes, as today
+        return False, False
+    notes = got.get("notes") or []
+    if not notes:
+        return False, False
+    if not got.get("vector"):
+        return False, True
+    for n in notes:
+        tc.passages.setdefault(str(n["id"]), n)
+    args = {"query": got["query"], "card": None, "where": None}
+    result = {"notes": notes, "untrusted": True}
+    results.append(result)
+    out.calls.append({"name": "search_notes", "args": args, "result": result})
+    messages.append({"role": "assistant", "content": None, "tool_calls": [
+        {"id": "call_presearch", "type": "function", "function": {"name": "search_notes", "arguments": json.dumps(args)}}]})
+    messages.append({"role": "tool", "tool_call_id": "call_presearch", "content": json.dumps(result, ensure_ascii=False)})
+    return True, False
+
+
+def _searched(out: TurnOut) -> bool:
+    return any(c["name"] == "search_notes" for c in out.calls)
 
 
 def _note(out: TurnOut, why: str) -> None:

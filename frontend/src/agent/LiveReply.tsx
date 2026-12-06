@@ -13,6 +13,7 @@ import { useTrack } from '@/base/store'
 import { DocRef, MemoryNote, RetrievalGroup, StreamingText, ToolRun, type Doc } from '@/base/chat'
 import type { DocKind } from '@/base/chat/parts/types'
 import { isStored, isUnsent, notebook, saveTurn } from '@/mvp/notebook'
+import { stopDeepen } from './agent'
 
 type Live = Extract<Turn, { kind: 'live' }>
 
@@ -91,6 +92,17 @@ export default function LiveReply({ t, onAsk, turnId }: { t: Live; onAsk?: (draf
       {t.reads && <RetrievalGroup chunks={t.reads} />}
       {t.text &&
         (needsMath(t.text) ? <MathText text={t.text} className="cht-text cht-said" /> : <StreamingText text={t.text} live={t.state === 'stream'} />)}
+      {t.deepening === 'run' && (
+        <div className="cht-deep" role="status" aria-live="polite">
+          <span className="cht-spin" aria-hidden="true" />
+          <span className="cht-shine">Searching your notes more closely… about 5 seconds</span>
+          <button type="button" className="pill small ghosted" onClick={() => turnId && stopDeepen(turnId)}>
+            Stop searching
+          </button>
+        </div>
+      )}
+      {t.deepening === 'done' && <p className="cht-faint">Updated from your notes.</p>}
+      {t.deepening === 'same' && <p className="cht-faint">Nothing more in your notes. This answer stands.</p>}
       {t.state === 'error' && (
         <p className="cht-text" role="alert">
           <span title={t.error}>Plux couldn’t answer just now. Ask again in a moment.</span>

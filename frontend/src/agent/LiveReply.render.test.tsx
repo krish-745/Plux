@@ -5,6 +5,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { Turn } from '@/mvp/dock'
 import LiveReply from './LiveReply'
+import * as agentStore from './agent'
 
 afterEach(cleanup)
 
@@ -24,6 +25,23 @@ const done: Live = {
 }
 
 describe('LiveReply', () => {
+  it('a deeper notes search shows its wait as a status line with Stop searching', () => {
+    const stop = vi.spyOn(agentStore, 'stopDeepen').mockImplementation(() => {})
+    render(<LiveReply t={{ ...done, deepening: 'run' }} turnId="t1" />)
+    expect(screen.getByRole('status').textContent).toContain('Searching your notes more closely')
+    fireEvent.click(screen.getByRole('button', { name: 'Stop searching' }))
+    expect(stop).toHaveBeenCalledWith('t1')
+    stop.mockRestore()
+  })
+
+  it('after the search it says what happened in one quiet line', () => {
+    const { rerender } = render(<LiveReply t={{ ...done, deepening: 'done' }} turnId="t1" />)
+    expect(screen.getByText('Updated from your notes.')).toBeTruthy()
+    rerender(<LiveReply t={{ ...done, deepening: 'same' }} turnId="t1" />)
+    expect(screen.getByText('Nothing more in your notes. This answer stands.')).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Stop searching' })).toBeNull()
+  })
+
   it('shows the tools as a design-system box with the shared labels', () => {
     const { container } = render(<LiveReply t={done} turnId="t1" />)
     expect(container.querySelector('.fa-tool')).toBeNull()

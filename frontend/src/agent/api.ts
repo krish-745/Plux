@@ -31,6 +31,10 @@ export interface PluxReply {
   threadId?: string
   /** What `search_notes` read, as the chat's retrieval rows; undefined when the turn didn't search. */
   reads?: Chunk[]
+  /** The reply cites no note, so a deeper search may find a better one (`done.deeper`). */
+  deeper?: boolean
+  /** A deeper pass's reply cites a note and replaces the first one (`done.improved`). */
+  improved?: boolean
 }
 
 /** search_notes' result (tools.py: `{notes: [{id, text, pages, sources}]}`) as retrieval rows, best first. */
@@ -113,7 +117,7 @@ export const listMemories = () => get<{ paused?: boolean; active: ApiMemoryRow[]
 /** Forget one memory (main.py DELETE /api/students/{sid}/memory/{id}). */
 export const forgetMemory = (id: number) => api<{ ok: boolean }>(`/api/students/${encodeURIComponent(sid())}/memory/${id}`, { method: 'DELETE' })
 
-type TurnEvent = { type?: string; delta?: string; fallback?: boolean; turn_id?: string | null; lane?: string; cites?: unknown; sources?: unknown; name?: string; kind?: string; data?: unknown; context?: unknown; remembered?: unknown; thread_id?: string | null; result?: unknown }
+type TurnEvent = { type?: string; delta?: string; fallback?: boolean; turn_id?: string | null; lane?: string; cites?: unknown; sources?: unknown; name?: string; kind?: string; data?: unknown; context?: unknown; remembered?: unknown; thread_id?: string | null; result?: unknown; deeper?: boolean; improved?: boolean }
 
 /** A `show` event (tools.py): something the reply wants drawn next to its words (lesson, cards, map, choice, …). */
 export interface Show {
@@ -137,7 +141,7 @@ const isSource = (s: unknown): s is Source => !!s && typeof s === 'object' && ty
 /** Reads the `data:` lines of POST /api/plux/turn (router.py): text deltas, then one `done`. Cited ids come out of
  *  the shown text, because the sources show as chips under it. Throws when no text came back, or when the stream
  *  was cut before `done` (a part reply must never show as a whole one). */
-export function parseTurnStream(raw: string): PluxReply {
+export function parseTurnStream(raw: string, allowEmpty = false): PluxReply {
   let text = ''
   let done: TurnEvent | null = null
   const tools: string[] = []
@@ -161,8 +165,8 @@ export function parseTurnStream(raw: string): PluxReply {
   const sources = Array.isArray(done?.sources) ? done.sources.filter(isSource) : []
   for (const c of cites) text = text.split(` [${c}]`).join('').split(`[${c}]`).join('')
   text = text.trim()
-  if (!text) throw new Error('Plux returned no text')
-  return { text, turnId: done?.turn_id ?? undefined, fallback: Boolean(done?.fallback), lane: done?.lane, cites, sources, tools, shows, room: asRoom(done?.context), remembered: asRemembered(done?.remembered), threadId: typeof done?.thread_id === 'string' && done.thread_id ? done.thread_id : undefined, reads }
+  if (!text && !allowEmpty) throw new Error('Plux returned no text')
+  return { text, turnId: done?.turn_id ?? undefined, fallback: Boolean(done?.fallback), lane: done?.lane, cites, sources, tools, shows, room: asRoom(done?.context), remembered: asRemembered(done?.remembered), threadId: typeof done?.thread_id === 'string' && done.thread_id ? done.thread_id : undefined, reads, deeper: done?.deeper === true, improved: done?.improved === true }
 }
 
 export interface TurnOpts {
@@ -176,6 +180,8 @@ export interface TurnOpts {
   page?: Record<string, unknown>
   /** Called with the words so far each time a text event arrives (the sidebar streams them). */
   onText?: (soFar: string) => void
+  /** The deeper pass for this turn id: the backend searches first and answers again; no text unless it improved. */
+  deeperOf?: string
 }
 
 /** The backend can't be reached: no connection, or a gateway that says so (502/503/504). The sidebar falls back to
@@ -200,7 +206,8 @@ export async function pluxTurn(text: string, opts: TurnOpts = {}): Promise<PluxR
         thread_id: opts.threadId,
         off_record: Boolean(opts.offRecord),
         page: opts.page ?? { screen: 'talk' },
-        lane: 'main'
+        lane: 'main',
+        ...(opts.deeperOf ? { deeper_of: opts.deeperOf } : {})
       })
     })
   } catch (e) {
@@ -209,7 +216,7 @@ export async function pluxTurn(text: string, opts: TurnOpts = {}): Promise<PluxR
   }
   if ([502, 503, 504].includes(response.status)) throw new Unreachable(`Plux turn failed: ${response.status}`)
   if (!response.ok) throw new Error(`Plux turn failed: ${response.status}`)
-  if (!response.body || !opts.onText) return parseTurnStream(await response.text())
+  if (!response.body || !opts.onText) return parseTurnStream(await response.text(), !!opts.deeperOf)
   // Read the stream as it comes, handing the words so far to the caller; the whole body is parsed once at the end.
   const reader = response.body.getReader()
   const dec = new TextDecoder()
@@ -232,7 +239,7 @@ export async function pluxTurn(text: string, opts: TurnOpts = {}): Promise<PluxR
       }
     }
   }
-  return parseTurnStream(raw + tail)
+  return parseTurnStream(raw + tail, !!opts.deeperOf)
 }
 
 /** Open-or-resume (threads.open_or_resume): returns the student's open dock thread, opening one if none is open. */
