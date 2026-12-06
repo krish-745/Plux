@@ -13,17 +13,24 @@ const live = new Map<string, Mastery>()
 let goalRoute: string[] = []
 export const goalTopics = () => goalRoute
 export const liveMastery = (id: string): Mastery | undefined => live.get(id)
+/* The server files a block under a topic id and a home book id (notebook_filing.home_for, 7.21); the shelf's
+ * books order topics by name and call the goal 'goal'. These two read a server block into the shelf's terms. */
+const names = new Map<string, string>()
+let goalHome: string | null = null
+export const topicName = (id: string): string => names.get(id) ?? id
+export const shelfHome = (home: string | undefined): string | undefined => (home && home === goalHome ? 'goal' : home)
 
 /** Load once per notebook open; an unreachable server leaves the map as it was. */
 export async function loadMastery(): Promise<void> {
   const r = await liveOr(() => get<{ topics?: { topic: string; name?: string; state: string; for_goal?: boolean; goal_level?: number }[] }>(`/api/students/${encodeURIComponent(sid())}/model`), { topics: [] }, 'notebook: model')
   if (!r.live) return
   live.clear()
+  names.clear()
   goalRoute = (r.data.topics ?? []).filter((t) => t.for_goal && t.name).sort((a, b) => (b.goal_level ?? 0) - (a.goal_level ?? 0)).slice(0, 8).map((t) => t.name!)
   for (const t of r.data.topics ?? []) {
     const m = OF[t.state] ?? 'new'
     live.set(t.topic, m)
-    if (t.name) live.set(t.name, m)
+    if (t.name) (live.set(t.name, m), names.set(t.topic, t.name))
   }
 }
 
@@ -42,7 +49,7 @@ export function spineTitle(t: string, max = 18): string {
   const abbr = `${w[0]!.slice(0, w[0]!.length > 5 ? 4 : w[0]!.length)}. ${w[1] ?? ''}`.trim()
   return abbr.length <= max + 1 ? abbr : w[0]!
 }
-type Semester = { goal?: string; semesters?: { semester: number; courses: { code: string; name: string; feeds?: string[] }[] }[] }
+type Semester = { goal?: string; goal_id?: string; semesters?: { semester: number; courses: { code: string; name: string; feeds?: string[] }[] }[] }
 /** The student's books: this semester's courses (code, name, the topics each feeds, in order) and their goal's route. */
 /** the student's next step (GET /today), so an empty notebook points at their own next thing, not a generic line */
 let step: { topic: string; name: string } | null = null
@@ -55,6 +62,7 @@ export async function loadBooks(): Promise<Book[]> {
   ])
   step = t.live && t.data.step?.topic ? { topic: t.data.step.topic, name: t.data.step.topic_name ?? t.data.step.topic } : null
   if (!r.live) return []
+  goalHome = r.data.goal_id ?? null
   const now = r.data.semesters?.[0]?.courses ?? []
   /* a course with no syllabus topics has nothing to file under; the shelf holds five courses and the goal (it is sized for six) */
   const books: Book[] = now.filter((c) => c.feeds?.length).slice(0, 5).map((c) => ({ id: c.code, title: spineTitle(c.name), kind: 'course', code: c.code.replace(/^([A-Z]+)(\d+)$/, '$1 $2'), order: c.feeds ?? [] }))
