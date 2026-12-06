@@ -11,6 +11,7 @@ import Icon from '@/base/Icon'
 import { useTrack } from '@/base/store'
 import { toast } from '@/base/glass'
 import { goPlace } from '@/base/placeNav'
+import { boardPlace } from '@/live/href'
 import { cx } from '@/base/cx'
 import SaveToNotebook from '@/base/SaveToNotebook'
 import { NOW, PROOF_WORD, SHARED, SKIPS, STEP, stop, TIMES } from './data'
@@ -18,7 +19,8 @@ import { act, plan, sampleOnly, SAMPLE_WHY } from './state'
 import { reloadStep } from './api'
 
 /** The Board, on a card's lesson (#board/<card>), as Today's Start opens it. */
-const board = (card?: string) => void goPlace(`/mvp#board${card ? `/${encodeURIComponent(card)}` : ''}`)
+/* only a topic the Board draws a lesson for opens the Board; any other practises in the Arena (live/href boardPlace) */
+const board = (card?: string) => void goPlace(boardPlace(card))
 import { curveV, faceH, Head, LiveCard, TrailCard, useWidth, type Pt } from './parts'
 import { liveCardTrail, type LiveCardData, type RawOutside, type RawTopic } from './live'
 import PlanList from './List'

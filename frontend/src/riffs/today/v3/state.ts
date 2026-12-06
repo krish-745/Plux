@@ -2,6 +2,7 @@
  * Today riff v1: one small valtio store. Every rule is a pure function of it (tested in state.test.ts), and every
  * change the student makes can be taken back.
  */
+import { boardCard, boardPlace } from '@/live/href'
 import { proxy } from 'valtio/vanilla'
 import { activeSkills, findSkill, type Skill } from '@/base/journey'
 import type { LiveToday } from './api'
@@ -107,8 +108,9 @@ export function packSkill(s: Liveable & Pick<TodayState, 'min' | 'alt' | 'why'>,
   return known ?? { id: id ?? 'pack', t, art: 'stack', weight: 'core', proof: 'practising', ev: '', courses: [] }
 }
 
-/** The Board for a topic, the way /mvp's Today opened it (#board/<card>); no topic opens the Board's own list. */
-export const boardHref = (topic?: string) => `/mvp#board${topic ? `/${encodeURIComponent(topic)}` : ''}`
+/** The Board for a topic, only when the Board draws a lesson for it (live/href boardPlace); else the Arena. */
+export const boardHref = (topic?: string) => boardPlace(topic)
+export const onBoard = (topic?: string) => !!boardCard(topic)
 
 /* ── actions ── */
 export const act = {

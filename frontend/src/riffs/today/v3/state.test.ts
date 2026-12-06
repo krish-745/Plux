@@ -58,6 +58,10 @@ describe('Today riff v2 live pack and board', () => {
     const live = { reached: true, today: { step: { topic: 'graphs', topic_name: 'Graphs', minutes: 10 } }, deck: { cards: [] } } as never
     const sk = packSkill({ ...today, live, scenario: 'normal' })
     expect(sk?.id).toBe('graphs')
-    expect(boardHref('graphs')).toBe('/mvp#board/graphs')
+    // 6 Dec: only a topic the Board draws a lesson for opens it; any other practises in the Arena
+    expect(boardHref('graphs')).toBe('/mvp#arena')
+    expect(boardHref('bst')).toBe('/mvp#board/bst')
+    expect(boardHref('recursion_call_stack')).toBe('/mvp#board/recursion')
+    expect(boardHref()).toBe('/mvp#board')
   })
 })

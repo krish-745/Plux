@@ -3,13 +3,15 @@
  * its minutes and a Start. Only today: the other days are on This week. The trail stays; a toggle on Today switches between the two.
  */
 import { goPlace } from '@/base/placeNav'
+import { boardPlace } from '@/live/href'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import type { Sess } from './data'
 import { days, plan } from './state'
 
 const WORD: Record<Sess['kind'], string> = { review: 'Review', practice: 'Practice', new: 'New', revision: 'Revision' }
-const board = (card?: string) => void goPlace(`/mvp#board${card ? `/${encodeURIComponent(card)}` : ''}`)
+/* only a topic the Board draws a lesson for opens the Board; any other practises in the Arena (live/href boardPlace) */
+const board = (card?: string) => void goPlace(boardPlace(card))
 const mins = (ss: Sess[]) => ss.reduce((a, s) => a + s.m, 0)
 
 function Row({ s, start }: { s: Sess; start?: boolean }) {

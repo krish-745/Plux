@@ -54,7 +54,7 @@ import { CHALK, collect, lifetime, tierOf } from '@/mvp/economy'
 import '@/mvp/board-clean.css'
 import { useTrack } from './store'
 import { MOCK_LESSONS } from '@/live/mock'
-import { LiveLesson, SKILL_OF, cardOf as cardOfSkill, TOPIC_OF, applyCommand, emptyBoard, responseFor, skillOf, type LiveBoardState } from '@/live/adapter'
+import { CARD_OF, LiveLesson, SKILL_OF, cardOf as cardOfSkill, TOPIC_OF, applyCommand, emptyBoard, responseFor, skillOf, type LiveBoardState } from '@/live/adapter'
 import { LiveClient, bases, liveScenes, studentFor } from '@/live/client'
 import LiveStage from '@/live/LiveStage'
 import StageFit from '@/scenes/StageFit'
@@ -2027,6 +2027,12 @@ export default function LearnBoard({ card }: { card?: string }) {
   const closedForCheck = S.stage === 'ask' && (S.sCheck || S.sVar)
   useEffect(() => {
     if (!card) return
+    /* 6 Dec (product lead): a chosen student's Board opens only the drawn lessons it lists. A topic drawn as one of
+       them opens that card; any other topic (no lesson here) goes back to the list. */
+    if (chosenSid() && strictLive() && !devGenerator() && !SKILL_OF[card] && !stockFor(card)) {
+      location.hash = CARD_OF[card] ? `#board/${CARD_OF[card]}` : '#board'
+      return
+    }
     let live = true
     /* Dev only (?dev&gen=slow|fail|live): stands in for the backend's scene writer, so the waiting and fallback states
        can be seen. No network; the frontend never calls a model. */

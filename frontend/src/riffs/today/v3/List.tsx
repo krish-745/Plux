@@ -10,7 +10,7 @@ import { useTrack } from '@/base/store'
 import { goPlace } from '@/base/placeNav'
 import { KIND } from './data'
 import type { RawDay } from './live'
-import { boardHref, dealt, liveOn, stepNone, stepOf, today } from './state'
+import { boardHref, dealt, liveOn, onBoard, stepNone, stepOf, today } from './state'
 
 type Item = { id: string; t: string; m?: number; word: string; topic?: string; done?: boolean }
 
@@ -40,7 +40,7 @@ function Row({ x, start }: { x: Item; start?: boolean }) {
       <span className="td-li-t">{x.t}</span>
       {x.m != null && <span className="td-li-m">{x.m} min</span>}
       {start && (x.done ? <span className="td-li-done"><Icon name="check" size={14} />Done</span>
-        : <button type="button" className="pill small ghosted td-li-go" onClick={() => void goPlace(boardHref(x.topic))} aria-label={`Start ${x.t}`}>Start</button>)}
+        : <button type="button" className="pill small ghosted td-li-go" onClick={() => void goPlace(boardHref(x.topic))} aria-label={`${onBoard(x.topic) ? 'Start' : 'Practise'} ${x.t}`}>{onBoard(x.topic) ? 'Start' : 'Practise'}</button>)}
     </li>
   )
 }

@@ -9,6 +9,7 @@
  *
  * Every rule is in deck.ts. These only draw it.
  */
+import { boardHref } from '@/live/href'
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent } from 'react'
 import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
@@ -457,7 +458,7 @@ function TodoCard({ t }: { t: Todo }) {
       ) : t.state === 'accepted' ? (
         <div className="b-card-acts start">
           {/* TODO-03: the return check is what turns outside work into evidence */}
-          <a className="pill small accent" href={t.skill ? `#board/${t.skill}` : '#you'} onClick={() => checkTodo(t.id)}>
+          <a className="pill small accent" href={t.skill ? boardHref(t.skill) : '#you'} onClick={() => checkTodo(t.id)}>
             {t.skill ? 'Did it: 2-minute check' : 'Did it: two lines'}
           </a>
           <button className="b-quiet" onClick={() => setWhy(!why)} aria-expanded={why}>
