@@ -253,12 +253,21 @@ def _profile_problem(w: World, sid: str, changes: dict) -> str | None:
     if not changes:
         return ("Nothing to change: send at least one of goal_id, weekly_hours_available, year, current_semester, "
                 "remaining_open_electives, self_declared_skills, preferred_modalities, cgpa.")
+    from prototype.api.engine import MAX_WEEKLY_HOURS, MIN_WEEKLY_HOURS
+
     hrs = changes.get("weekly_hours_available")
-    if hrs is not None and not (math.isfinite(hrs) and 0 < hrs <= 80):
-        return "Weekly hours must be above 0 and at most 80."
+    if hrs is not None and not (math.isfinite(hrs) and MIN_WEEKLY_HOURS <= hrs <= MAX_WEEKLY_HOURS):
+        # the student's own route clamps to the same range (engine.MIN_WEEKLY_HOURS..MAX_WEEKLY_HOURS)
+        return f"Weekly hours must be between {MIN_WEEKLY_HOURS} and {MAX_WEEKLY_HOURS}."
     cg = changes.get("cgpa")
     if cg is not None and not (math.isfinite(cg) and 0 <= cg <= 10):
         return "CGPA must be between 0 and 10."
+    sem = changes.get("current_semester")
+    if sem is not None and sem > w.profile(sid).current_semester + 1:
+        # a forward move marks the passed semesters' planned courses done (simulated): one semester per edit, so each
+        # step plans from what the last one left (3 -> 8 in one edit skipped four re-plans)
+        return (f"Move forward one semester at a time: {sid} is in semester {w.profile(sid).current_semester}, "
+                f"so the next is {w.profile(sid).current_semester + 1}.")
     if "year" in changes and not 1 <= changes["year"] <= (w.profile(sid).last_semester + 1) // 2:
         return f"Year must be between 1 and {(w.profile(sid).last_semester + 1) // 2}."
     if "current_semester" in changes and not 1 <= changes["current_semester"] <= w.profile(sid).last_semester:
