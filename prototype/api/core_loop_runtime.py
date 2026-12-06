@@ -810,7 +810,12 @@ def answer(sid: str, attempt_id: str, body: AttemptAnswer) -> dict:
                      attempts=row["tries"] + 1, hints=row["hints"], dont_know=False, shown=shown)
     replan = None
     if result["recorded"]:
-        # The planner keeps its own evidence log (minutes, pacing); proof comes from CoreLoop through the overlay.
+        from prototype.api import core_loop_planner
+
+        # The core loop's week planner re-plans once for this answer (the attempt id is the event id; a retry does
+        # not plan twice). Off or failed, the next week read plans for the new answer.
+        core_loop_planner.replan_after_answer(w, sid, attempt_id, row["skill_id"], row["item_id"], body.seconds)
+        # The host's planner keeps its own evidence log (minutes, pacing); proof comes from CoreLoop through the overlay.
         try:
             it = {"id": row["resource_id"], "activity": "quiz_item", "minutes": max(1, round(body.seconds / 60))}
             if hasattr(w.store, "forget_cached"):

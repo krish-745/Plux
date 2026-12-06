@@ -202,7 +202,7 @@ def study_day(w: World, sim: SimStudent, d: int, rng: random.Random) -> dict:
             _, plan = w.latest(sid)
             done = views.answered_this_week(w, sid)
             pick = None
-            blocks, _ = w.calendar_blocks(sid, plan["week"])
+            blocks, _ = w.calendar_blocks(sid, w.week_of(sid, plan))
             for b in blocks:
                 todo = [it for it in b["items"] if it["activity"] in ACTIVITY_SIGNAL
                         and not views.is_done(it["id"], done) and it["id"] not in skipped]

@@ -554,6 +554,13 @@ class World:
         from prototype.api.calendar_student import frozen_days
         return frozen_days(self, sid, first, last)
 
+    def week_of(self, sid: str, plan: dict) -> dict:
+        """The week the app serves for this saved plan: the core loop planner's (core_loop_planner), or the plan's own
+        week under P1_WEEK_PLANNER=p1_3 or when the planner fails."""
+        from prototype.api import core_loop_planner
+
+        return core_loop_planner.serve(self, sid, plan.get("week", {}))
+
     def calendar_blocks(self, sid: str, week: dict, context: dict | None = None) -> tuple[list[dict], list[str]]:
         from prototype.api import calendar_student
         from experiments.prototype_1_3.micro import bridge
@@ -851,7 +858,7 @@ class World:
         with self.lock:
             v0, plan = self.latest(sid)
             rng = random.Random(f"{sid}-{v0}-{quality}-{seed}")
-            blocks, _ = self.calendar_blocks(sid, plan["week"])
+            blocks, _ = self.calendar_blocks(sid, self.week_of(sid, plan))
             items = [(b["micro"], it) for b in blocks for it in b["items"]
                      if it["activity"] in ACTIVITY_SIGNAL]
             outs, block, cur = [], [], None

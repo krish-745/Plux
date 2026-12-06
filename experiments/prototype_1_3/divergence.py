@@ -165,7 +165,7 @@ def details(
     if b and b.get("goal"):
         other = kg.goals[b["goal"]]
         p2 = profile.model_copy(update={"goal_id": other.id})
-        m = macro.solve_macro(p2, other, kg, states, rules=rules)
+        m = macro.solve_semester(p2, other, kg, states, rules=rules)
         would = {c for cs in m.semesters.values() for c in cs}
         out["B_pivot"] = {
             "goal": other.id,

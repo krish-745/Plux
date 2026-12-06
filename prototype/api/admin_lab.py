@@ -72,7 +72,7 @@ def _plan_violations(w: World, sid: str, plan: dict) -> list[str]:
     if plan.get("goal_id") != profile.goal_id or not {"semesters", "week"} <= plan.keys():
         return ["Stored plan is incomplete or belongs to another goal."]
     # World installs programme dispatch on this module at startup.
-    return verify.verify_plan(plan, profile, w.kg, w.states(sid), w.buddy.rules)
+    return verify.check_plan(plan, profile, w.kg, w.states(sid), w.buddy.rules)
 
 
 @router.get("/first-week")

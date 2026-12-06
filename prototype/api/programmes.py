@@ -144,6 +144,23 @@ def install() -> None:
     micro.build_week = build_week
     macro.requirements = requirements
     macro.solve_macro = solve_macro
-    verify.verify_plan = verify_plan
-    orchestrator.verify_plan = verify_plan
+
+    from prototype.api import core_loop_semester
+
+    cs = core_loop_semester.solve_macro
+
+    @functools.wraps(cs)
+    def core_loop_solve(profile, goal, kg, *a, **kw):  # the same programme view for the core loop's degree rules
+        return cs(profile, goal, registered_view(kg, profile), *a, **kw)
+
+    cv = core_loop_semester.verify_plan
+
+    @functools.wraps(cv)
+    def core_loop_verify(plan, profile, kg, states, rules):  # every saved plan is checked by the core loop's rules
+        return cv(plan, profile, registered_view(kg, profile), states, rules)
+
+    macro.SEMESTER_SOLVER = core_loop_solve
+    verify.verify_plan = verify_plan  # the old checks, used only with P1_SEMESTER_PLANNER=p1_3
+    verify.PLAN_VERIFIER = core_loop_verify
+    orchestrator.verify_plan = verify.check_plan
     _installed = True

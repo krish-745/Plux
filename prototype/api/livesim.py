@@ -113,7 +113,7 @@ def _one_week(w: World, sid: str, quality: str, seed: str) -> dict:
     rng = random.Random(seed)
     start = w.clock(sid)
     v0, plan = w.latest(sid)
-    blocks, _ = w.calendar_blocks(sid, plan.get("week", {}))
+    blocks, _ = w.calendar_blocks(sid, w.week_of(sid, plan))
     from prototype.api import calendar_student
     calendar_week = calendar_student.week(w, sid, at_clock=start, aligned=False)
     targets = calendar_student.day_budgets(calendar_week, int(w.profile(sid).weekly_hours_available * 60))

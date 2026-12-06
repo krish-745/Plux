@@ -246,7 +246,7 @@ def week(w: World, sid: str, rolling: bool = False) -> dict:
 
     from prototype.api import calendar_student
     v, plan = w.latest(sid)
-    wk = plan.get("week", {})
+    wk = w.week_of(sid, plan)
     profile = w.profile(sid)
     graphs = retrieve.graphs_for(profile)  # R1 hook (A3)
     calendar_week = calendar_student.week(w, sid, aligned=not rolling)
@@ -275,6 +275,8 @@ def week(w: World, sid: str, rolling: bool = False) -> dict:
         "no_material_count": len(wk.get("no_material") or []),
         "deferred": list(dict.fromkeys([*(wk.get("deferred") or []), *calendar_deferred])),
         "outside": outside_steps,
+        "source": wk.get("source", "p1_3"),
+        **({k: wk[k] for k in ("split", "scenarios", "preset", "held") if k in wk} if wk.get("source") == "core_loop" else {}),
         **({"assessment_formats": formats} if (formats := assessment_formats(profile.goal_id, sid)) else {}),
     }
 
