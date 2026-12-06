@@ -1,0 +1,292 @@
+% Alpha figures: what Plux does that the current figures don't show yet. Needs figstyle.tex.
+% Units mm (x=1mm,y=1mm). Full width 174 mm, one column 84 mm. All text 10 pt. Every number is from a committed file,
+% named in the "% facts:" line above each figure (branch origin/v2-final-demo unless said).
+\usetikzlibrary{shapes.misc}
+
+% ============ A1. Adobe's eight cases on the three walk-through students (full width) ============
+% facts: docs/demo/CONTRACT.md section 4 (API before -> after, 6 Dec), docs/demo/PROFILES.md
+% \alCell{x}{y}{ok=1 or refused=0}{text}
+\newcommand{\alCell}[4]{%
+ \ifnum#3=1
+  \fill[fsCheckSoft,rounded corners=2.4mm] (#1,#2-4.8) rectangle ++(45,9.6);
+  \fill[fsCheck] (#1+3.4,#2) circle(1.1);
+ \else
+  \fill[fsStopSoft,rounded corners=2.4mm] (#1,#2-4.8) rectangle ++(45,9.6);
+  \draw[fsStop,line width=0.9pt] (#1+2.4,#2-1)--(#1+4.4,#2+1) (#1+2.4,#2+1)--(#1+4.4,#2-1);
+ \fi
+ \node[anchor=west,inner sep=0pt,text width=38.5mm,align=left] at (#1+6,#2) {#4};}
+\newcommand{\alCases}{\begin{tikzpicture}[x=1mm,y=1mm,fs]
+\node[anchor=south west,inner sep=0pt] at (0,94) {\fsKicker{Adobe's case}};
+\foreach \x/\n/\t in {36/N01/Mechanical → software,82.5/C011/Economics → quant,129/S037/CSE → founder}{%
+ \node[anchor=south west,inner sep=0pt] at (\x,98.4) {\textbf{\n}};
+ \node[anchor=south west,inner sep=0pt,text=fsInk2] at (\x,94) {\t};}
+\foreach \y/\n/\c in {86/1/Weekly hours cut,75/2/No electives left,64/3/CGPA crosses 7.5,53/4/A course moves term,42/5/Quiz answered wrong,31/6/Quiz answered right,20/7/Goal changes,9/8/An impossible edit}{%
+ \node[fs badge=fsDecide,minimum size=4mm] at (2,\y) {\n};
+ \node[anchor=west,inner sep=0pt,text width=29mm,align=left] at (5.5,\y) {\c};}
+\alCell{36}{86}{1}{8 → 4 h; 479 → 240 min}
+\alCell{82.5}{86}{1}{5 → 2 h; 300 → 119 min}
+\alCell{129}{86}{1}{8 → 4 h; 480 → 240 min}
+\alCell{36}{75}{1}{Electives leave Sem 4, 5, 7}
+\alCell{82.5}{75}{1}{Sem 7: 2 electives out, 1 in}
+\alCell{129}{75}{1}{Electives leave Sem 4, 5, 7}
+\alCell{36}{64}{1}{7.4 → 7.6; a minor course joins}
+\alCell{82.5}{64}{1}{7.91 → 7.3; Sem 6 to 8 change}
+\alCell{129}{64}{1}{6.94 → 7.6; standing only}
+\alCell{36}{53}{1}{MEX39 to Sem 8; Sem 7 re-plans}
+\alCell{82.5}{53}{1}{CBX03 Sem 7 → 8}
+\alCell{129}{53}{1}{CSX29 to Sem 7; Sem 6 re-plans}
+\alCell{36}{42}{1}{1 wrong; week changes}
+\alCell{82.5}{42}{1}{1 wrong; week changes}
+\alCell{129}{42}{1}{8 wrong; week changes, new card}
+\alCell{36}{31}{1}{15 of 15 right; week changes}
+\alCell{82.5}{31}{1}{14 of 14 right; week changes}
+\alCell{129}{31}{1}{26 of 26 right; week changes}
+\alCell{36}{20}{1}{SDE → AI; 3 sessions swap}
+\alCell{82.5}{20}{1}{Quant → finance; 27 → 25 sessions}
+\alCell{129}{20}{1}{Founder → SDE; 29 → 38 sessions}
+\alCell{36}{9}{0}{Refused: MEX31 is compulsory}
+\alCell{82.5}{9}{0}{Refused: HSX48 is compulsory}
+\alCell{129}{9}{0}{Refused: CSX19 is compulsory}
+\fill[fsCheck] (2,-2) circle(1.1);\node[anchor=west,inner sep=0pt] at (4.5,-2) {re-planned, change logged};
+\draw[fsStop,line width=0.9pt] (52,-3)--(54,-1) (52,-1)--(54,-3);\node[anchor=west,inner sep=0pt] at (56,-2) {refused with the blocking rule (422 or 409); the plan is unchanged};
+\fsSource{0}{-6}{172mm}{One database reset per case. API before → after on the demo state of 21 Oct 2026 (docs/demo/CONTRACT.md).}
+\end{tikzpicture}}
+
+% ============ A2. The same 24 pairs as a compact strip (one column) ============
+% facts: docs/demo/CONTRACT.md section 4
+\newcommand{\alCasesStrip}{\begin{tikzpicture}[x=1mm,y=1mm,fs]
+\node[anchor=south,inner sep=0pt] at (38,64) {\textbf{N01}};\node[anchor=south,inner sep=0pt] at (48,64) {\textbf{C011}};\node[anchor=south,inner sep=0pt] at (58,64) {\textbf{S037}};
+\node[anchor=south west,inner sep=0pt] at (65,64) {\textbf{What moves}};
+\foreach \y/\c/\m in {58/Hours cut/the week,51/No electives/terms,44/CGPA crosses 7.5/the minor,37/Course moved/terms,30/Quiz wrong/the week,23/Quiz right/the week,16/Goal changes/the plan}{%
+ \draw[fs hair] (0,\y-3.5)--(84,\y-3.5);
+ \node[anchor=west,inner sep=0pt] at (0,\y) {\c};
+ \foreach \x in {38,48,58}{\fill[fsCheck] (\x,\y) circle(1.5);}
+ \node[anchor=west,inner sep=0pt,text=fsInk2] at (65,\y) {\m};}
+\node[anchor=west,inner sep=0pt] at (0,9) {Impossible edit};
+\foreach \x in {38,48,58}{\draw[fsStop,line width=1pt] (\x-1.4,7.6)--(\x+1.4,10.4) (\x-1.4,10.4)--(\x+1.4,7.6);}
+\node[anchor=west,inner sep=0pt,text=fsStop] at (65,9) {refused};
+\draw[fs hair] (0,5.5)--(84,5.5);
+\node[anchor=north west,inner sep=0pt,text width=84mm,align=left] at (0,3) {\textbf{21 of 24} re-plan; the other \textbf{3} are refused with the rule named and the plan unchanged.};
+\end{tikzpicture}}
+
+% ============ B1. Case 1 as a slope chart: the week follows the hours (full width, two panels) ============
+% facts: docs/demo/CONTRACT.md section 4, case 1 (minutes and sessions before -> after)
+% \alSlope{x0}{label}{v1}{v2}{ymax}{name}{labelside y-nudge left}{right}
+\newcommand{\alSlopeLine}[7]{% x0, before, after, ymax, name, nudgeL, nudgeR  (panel height 50)
+ \pgfmathsetmacro{\ya}{#2/#4*50}\pgfmathsetmacro{\yb}{#3/#4*50}
+ \draw[fs line=fsS1] (#1+18,\ya)--(#1+58,\yb);
+ \node[fs dot=fsS1] at (#1+18,\ya) {};\node[fs dot=fsS1] at (#1+58,\yb) {};
+ \node[anchor=east,inner sep=0pt] at (#1+15.5,\ya+#6) {#5 \textbf{\fsNum{#2}}};
+ \node[anchor=west,inner sep=0pt] at (#1+60.5,\yb+#7) {\textbf{\fsNum{#3}}};}
+\newcommand{\alHoursSlope}{\begin{tikzpicture}[x=1mm,y=1mm,fs]
+\foreach \x/\t in {0/Study minutes in the week,92/Study sessions in the week}{%
+ \node[anchor=south west,inner sep=0pt] at (\x,60) {\fsKicker{\t}};
+ \draw[fs axis] (\x+18,0)--(\x+18,52);\draw[fs axis] (\x+58,0)--(\x+58,52);
+ \node[anchor=north,inner sep=0pt,text=fsInk2] at (\x+18,-2) {Before};
+ \node[anchor=north,inner sep=0pt,text=fsInk2] at (\x+58,-2) {After the cut};}
+\alSlopeLine{0}{480}{240}{500}{S037}{2.2}{0}
+\alSlopeLine{0}{479}{240}{500}{N01}{-2.2}{0}
+\alSlopeLine{0}{300}{119}{500}{C011}{0}{0}
+\node[anchor=west,inner sep=0pt,text=fsInk2] at (69.5,24) {N01, S037};
+\node[anchor=west,inner sep=0pt,text=fsInk2] at (69.5,11.9) {C011};
+\alSlopeLine{92}{42}{24}{50}{N01}{0}{1.2}
+\alSlopeLine{92}{29}{21}{50}{S037}{0.6}{0}
+\alSlopeLine{92}{27}{18}{50}{C011}{-0.6}{-1.2}
+\fsSource{0}{-8}{172mm}{Adobe case 1: N01 and S037 cut 8 → 4 hours a week, C011 cuts 5 → 2. API before → after on the demo state (docs/demo/CONTRACT.md).}
+\end{tikzpicture}}
+
+% ============ B2. Case 1 as a dumbbell against the hours ratio (one column) ============
+% facts: docs/demo/CONTRACT.md case 1; ratios 240/479 = 0.50, 119/300 = 0.40, 240/480 = 0.50; hours 4/8 = 0.50, 2/5 = 0.40
+\newcommand{\alHoursDumbbell}{\begin{tikzpicture}[x=1mm,y=1mm,fs]
+% scale: 0..500 min over 60 mm, from x=22
+\foreach \v in {0,100,200,300,400,500}{\pgfmathsetmacro{\xx}{22+\v*0.12}\draw[fs grid] (\xx,4)--(\xx,40);\node[anchor=north,inner sep=0pt,text=fsInk2] at (\xx,2.5) {\fsNum{\v}};}
+\node[anchor=north,inner sep=0pt,text=fsInk2] at (52,-2.5) {minutes in the week};
+\foreach \y/\n/\a/\b/\h in {34/N01/479/240/8 → 4 h,22/C011/300/119/5 → 2 h,10/S037/480/240/8 → 4 h}{%
+ \pgfmathsetmacro{\xa}{22+\a*0.12}\pgfmathsetmacro{\xb}{22+\b*0.12}
+ \draw[fsS1,line width=1.4pt] (\xb,\y)--(\xa,\y);
+ \draw[fsS1,line width=0.9pt,fill=white] (\xa,\y) circle(1.3);\fill[fsS1] (\xb,\y) circle(1.4);
+ \node[anchor=west,inner sep=0pt] at (0,\y+1.9) {\textbf{\n}};
+ \node[anchor=west,inner sep=0pt,text=fsInk2] at (0,\y-2.1) {\h};
+ \node[anchor=south,inner sep=0pt] at (\xb,\y+2.2) {\fsNum{\b}};
+ \node[anchor=south,inner sep=0pt,text=fsInk2] at (\xa,\y+2.2) {\fsNum{\a}};}
+\fsSource{0}{-8}{84mm}{Hollow: before. Solid: after. Each week keeps the share of the hours: 240 of 479 for 4 of 8 hours, 119 of 300 for 2 of 5 (case 1, docs/demo/CONTRACT.md).}
+\end{tikzpicture}}
+
+% ============ C. Prove it: three answers move the estimate, not the proof (one column) ============
+% facts: docs/demo/CONTRACT.md section 5 (scripts/demo/prove_effect.py on the clean state)
+\newcommand{\alProveIt}{\begin{tikzpicture}[x=1mm,y=1mm,fs]
+% scale 0.60..0.85 over 60 mm from x=22 -> 240 mm per unit
+\foreach \v/\l in {0.60/0.60,0.65/0.65,0.70/0.70,0.75/0.75,0.80/0.80,0.85/0.85}{\pgfmathsetmacro{\xx}{22+(\v-0.6)*240}\draw[fs grid] (\xx,4)--(\xx,47);\node[anchor=north,inner sep=0pt,text=fsInk2] at (\xx,2.5) {\fsNum{\l}};}
+\node[anchor=north,inner sep=0pt,text=fsInk2] at (52,-2.5) {belief that the topic is known};
+\foreach \y/\n/\t/\a/\b in {38/N01/Double and triple integrals/0.662/0.762,25/C011/Binomial distribution/0.658/0.791,12/C011/Random variables/0.704/0.791}{%
+ \pgfmathsetmacro{\xa}{22+(\a-0.6)*240}\pgfmathsetmacro{\xb}{22+(\b-0.6)*240}
+ \draw[fsS1,line width=1.4pt,-{Stealth[length=3.6pt,width=3.2pt]}] (\xa+1.3,\y)--(\xb-1.5,\y);
+ \draw[fsS1,line width=0.9pt,fill=white] (\xa,\y) circle(1.3);\fill[fsS1] (\xb,\y) circle(1.4);
+ \node[anchor=south west,fill=white,inner sep=0.6pt] at (21.4,\y+3.6) {\textbf{\n}\enspace\t};
+ \node[anchor=east,inner sep=0pt,text=fsInk2] at (\xa-2,\y) {\fsNum{\a}};
+ \node[anchor=west,inner sep=0pt] at (\xb+2,\y) {\textbf{\fsNum{\b}}};}
+\fsSource{0}{-8}{84mm}{Three live answers at onboarding, written as check evidence: they move the estimate and re-plan, and never count as practice proof. S037's questions sit outside its goal map, so no topic moves (docs/demo/CONTRACT.md, section 5).}
+\end{tikzpicture}}
+
+% ============ D1. Three goal maps by proof state (full width) ============
+% facts: docs/demo/PROFILES.md "Goal map (/model)": N01 67 = 16 proven, 1 practising, 5 you said so, 45 not started;
+% C011 46 = 4, 1, 12, 29; S037 38 = 0, 2, 4, 32
+% \alStack{y}{name}{line2}{proven}{practising}{said}{not}{total}  scale 1.6 mm per topic from x=40
+\newcommand{\alStack}[8]{%
+ \pgfmathsetmacro{\xa}{40+#4*1.6}\pgfmathsetmacro{\xb}{\xa+#5*1.6}\pgfmathsetmacro{\xc}{\xb+#6*1.6}\pgfmathsetmacro{\xd}{\xc+#7*1.6}
+ \begin{scope}\clip[rounded corners=1.6mm] (40,#1-3) rectangle (\xd,#1+3);
+ \ifnum#4>0 \fill[fsSeq4] (40,#1-3) rectangle (\xa,#1+3);\fi
+ \fill[fsSeq2] (\xa,#1-3) rectangle (\xb,#1+3);
+ \fill[fsS2] (\xb,#1-3) rectangle (\xc,#1+3);
+ \fill[fsWash] (\xc,#1-3) rectangle (\xd,#1+3);
+ \foreach \e in {\xa,\xb,\xc}{\draw[white,line width=1pt] (\e,#1-3)--(\e,#1+3);}\end{scope}
+ \node[anchor=west,inner sep=0pt] at (0,#1+1.9) {\textbf{#2}};
+ \node[anchor=west,inner sep=0pt,text=fsInk2] at (0,#1-2.2) {#3};
+ \node[anchor=west,inner sep=0pt] at (\xd+2,#1) {\textbf{\fsNum{#8}} topics};}
+\newcommand{\alGoalBars}{\begin{tikzpicture}[x=1mm,y=1mm,fs]
+% legend once, above, in segment order
+\fill[fsSeq4,rounded corners=0.9mm] (40,47) rectangle ++(3.4,3.4);\node[anchor=west,inner sep=0pt] at (44.6,48.7) {proven};
+\fill[fsSeq2,rounded corners=0.9mm] (62,47) rectangle ++(3.4,3.4);\node[anchor=west,inner sep=0pt] at (66.6,48.7) {practising};
+\fill[fsS2,rounded corners=0.9mm] (88,47) rectangle ++(3.4,3.4);\node[anchor=west,inner sep=0pt] at (92.6,48.7) {you said so};
+\fill[fsWash,rounded corners=0.9mm] (118,47) rectangle ++(3.4,3.4);\node[anchor=west,inner sep=0pt] at (122.6,48.7) {not started};
+\alStack{36}{N01}{software goal}{16}{1}{5}{45}{67}
+\alStack{22}{C011}{quant goal}{4}{1}{12}{29}{46}
+\alStack{8}{S037}{founder goal}{0}{2}{4}{32}{38}
+\node[anchor=south west,inner sep=0pt,text=fsInk2] at (40,39.6) {16 proven};
+\node[anchor=south west,inner sep=0pt,text=fsInk2] at (52.8,25.6) {12 you said so};
+\fsSource{0}{1}{172mm}{Each goal has its own map, so the three are different lengths. Claims sit apart until a test proves them. Demo state, 21 Oct 2026 (docs/demo/PROFILES.md).}
+\end{tikzpicture}}
+
+% ============ D2. The same three maps as unit waffles: one square per topic (full width) ============
+% facts: docs/demo/PROFILES.md, as D1
+% \alWaffle{x}{ytop}{name}{proven}{practising}{said}{total}
+\newcommand{\alWaffle}[7]{%
+ \node[anchor=south west,inner sep=0pt] at (#1,#2+2) {\textbf{#3}\enspace\fsNote{#7 topics}};
+ \pgfmathtruncatemacro{\pa}{#4}\pgfmathtruncatemacro{\pb}{#4+#5}\pgfmathtruncatemacro{\pc}{#4+#5+#6}\pgfmathtruncatemacro{\last}{#7-1}
+ \foreach \i in {0,...,\last}{\pgfmathtruncatemacro{\r}{int(\i/10)}\pgfmathtruncatemacro{\c}{mod(\i,10)}%
+  \ifnum\i<\pa \def\col{fsSeq4}\else\ifnum\i<\pb \def\col{fsSeq2}\else\ifnum\i<\pc \def\col{fsS2}\else\def\col{fsWash}\fi\fi\fi
+  \fill[\col,rounded corners=0.9mm] (#1+\c*4.2,#2-\r*4.2-3.6) rectangle ++(3.6,3.6);}}
+\newcommand{\alGoalWaffle}{\begin{tikzpicture}[x=1mm,y=1mm,fs]
+\alWaffle{0}{40}{N01}{16}{1}{5}{67}
+\alWaffle{60}{40}{C011}{4}{1}{12}{46}
+\alWaffle{120}{40}{S037}{0}{2}{4}{38}
+\fill[fsSeq4,rounded corners=0.9mm] (0,-1) rectangle ++(3.4,3.4);\node[anchor=west,inner sep=0pt] at (4.6,0.7) {proven};
+\fill[fsSeq2,rounded corners=0.9mm] (24,-1) rectangle ++(3.4,3.4);\node[anchor=west,inner sep=0pt] at (28.6,0.7) {practising};
+\fill[fsS2,rounded corners=0.9mm] (52,-1) rectangle ++(3.4,3.4);\node[anchor=west,inner sep=0pt] at (56.6,0.7) {you said so};
+\fill[fsWash,rounded corners=0.9mm] (84,-1) rectangle ++(3.4,3.4);\node[anchor=west,inner sep=0pt] at (88.6,0.7) {not started};
+\fsSource{0}{-4}{172mm}{One square is one topic on the student's goal map. Demo state, 21 Oct 2026 (docs/demo/PROFILES.md).}
+\end{tikzpicture}}
+
+% ============ D3. One goal map as a build-up waterfall (one column) ============
+% facts: docs/demo/PROFILES.md: N01 67 = 45 not started + 5 you said so + 1 practising + 16 proven
+\newcommand{\alGoalBridge}{\begin{tikzpicture}[x=1mm,y=1mm,fs]
+% 0.6 mm per topic; columns 11 mm wide, step 15 mm from x=6
+\foreach \i/\lab/\a/\b/\col in {0/Not started/0/45/fsWash,1/You said so/45/50/fsS2,2/Practising/50/51/fsSeq2,3/Proven/51/67/fsSeq4}{%
+ \pgfmathsetmacro{\x}{4+\i*16}\pgfmathsetmacro{\ya}{6+\a*0.6}\pgfmathsetmacro{\yb}{6+\b*0.6}\pgfmathtruncatemacro{\n}{\b-\a}
+ \fill[\col,rounded corners=1mm] (\x,\ya) rectangle (\x+12,\yb);
+ \node[anchor=south,inner sep=0pt] at (\x+6,\yb+1.2) {\textbf{\fsNum{\n}}};
+ \node[anchor=north,inner sep=0pt,text width=15mm,align=center] at (\x+6,4.5) {\lab};
+ \ifnum\i<3 \draw[fs hair] (\x+12,\yb)--(\x+16,\yb);\fi}
+\fill[fsDecideInk,rounded corners=1mm] (68,6) rectangle (80,6+67*0.6);
+\node[anchor=south,inner sep=0pt] at (74,6+67*0.6+1.2) {\textbf{67}};
+\node[anchor=north,inner sep=0pt] at (74,4.5) {N01's map};
+\draw[fs axis] (2,6)--(82,6);
+\fsSource{0}{-6}{84mm}{N01, software goal, demo state 21 Oct 2026 (docs/demo/PROFILES.md).}
+\end{tikzpicture}}
+
+% ============ E. Who decides, feature by feature (full width) ============
+% facts: docs/LLM_VS_DETERMINISTIC.md (14 rows; "planning from free text costs 3 ... With no model: 0")
+% \alWho{y}{feature}{model=1/0}{who}{check}
+\newcommand{\alWho}[5]{%
+ \ifnum#3=1
+  \node[fs pill=fsModel,minimum width=26mm,inner ysep=0.9mm,align=center] at (78,#1) {#4};
+ \else
+  \node[fs pill=fsDecide,minimum width=26mm,inner ysep=0.9mm,align=center] at (78,#1) {#4};
+ \fi
+ \node[anchor=west,inner sep=0pt] at (0,#1) {#2};
+ \node[anchor=west,inner sep=0pt,text=fsInk2] at (96,#1) {#5};}
+\newcommand{\alWhoDecides}{\begin{tikzpicture}[x=1mm,y=1mm,fs]
+\node[anchor=south west,inner sep=0pt] at (0,90.5) {\fsKicker{Step}};
+\node[anchor=south,inner sep=0pt] at (78,90.5) {\fsKicker{Who does it}};
+\node[anchor=south west,inner sep=0pt] at (96,90.5) {\fsKicker{The check on it}};
+\draw[fs hair] (0,89)--(174,89);
+\alWho{85}{Read a goal from free text}{1}{model}{goal and skill ids from the graph; else a question}
+\alWho{79}{Read the student's rules}{1}{model}{fixed kinds and fields; else a question}
+\alWho{73}{Stop an unknown course code}{0}{code}{checked against the catalogue, never echoed}
+\alWho{67}{Tag courses to skills}{1}{model, offline}{picks only from a shortlist; never per request}
+\alWho{61}{Estimate mastery}{0}{code}{unit tests; claims never count}
+\alWho{55}{Prune candidate courses}{0}{code}{each prune carries a reason}
+\alWho{49}{Choose courses and terms}{0}{CP-SAT}{the independent validator}
+\alWho{43}{Same input, same plan}{0}{code}{byte-identical across processes}
+\alWho{37}{Explain why no plan exists}{0}{QuickXPlain}{minimal set of clashing rules}
+\alWho{31}{Check a plan}{0}{validator}{shares no code with the planner}
+\alWho{25}{Re-plan after new evidence}{0}{code}{replan and diff tests}
+\alWho{19}{Word the plan}{1}{model}{only facts given; else a template}
+\alWho{13}{Word why it can't be done}{1}{model}{only facts given; else a template}
+\alWho{7}{Closed world on every output}{0}{code}{an unknown code stops the reply}
+\draw[fs hair] (0,3.5)--(174,3.5);
+\node[anchor=north west,inner sep=0pt,text width=174mm,align=left] at (0,1) {\textbf{5 of 14 steps use a model, and code checks all 5.} A plan from free text costs 3 model calls (goal, rules, wording), with at most one retry each. With no model set it costs 0, and every step still runs.};
+\end{tikzpicture}}
+
+% ============ F. The live agent moment: a hackathon moves the week (full width) ============
+% facts: docs/demo/CONTRACT.md section 3 (S037, real model): card text, Approve reply, Sat 24 kept free,
+% 1 h 8 of study moves to Fri 23 and Sun 25, after: Fri 1 h 42, Sun 1 h 39, week stays 480 of 480 min
+\newcommand{\alHackathon}{\begin{tikzpicture}[x=1mm,y=1mm,fs]
+\node[fs badge=fsPeople] at (2,55) {1};
+\node[fs card=fsPeople,anchor=north west,text width=42mm] at (6,59) {\textbf{Student}\\I have a hackathon this Saturday, can you move my plan around it?};
+\node[fs badge=fsDecide] at (60,55) {2};
+\node[fs loud=fsDecide,anchor=north west,text width=44mm] at (64,59) {\textbf{Proposal card}\\Sat 24 Oct kept free for Hackathon. 1 h 8 of study moves to Fri 23 and Sun 25.};
+\node[fs badge=fsPeople] at (122,55) {3};
+\node[fs card=fsPeople,anchor=north west,text width=38mm] at (126,59) {\textbf{Approve}\\Done. Your plan has moved.};
+\draw[fs flow=fsInk2] (55,48)--(62,48);\draw[fs flow=fsInk2] (117,48)--(124,48);
+% week after
+\node[anchor=south west,inner sep=0pt] at (0,30) {\fsKicker{The week after}\enspace\fsNote{study per day}};
+% bars: Fri 102, Sat 0 (68 before), Sun 99 ; scale 0.18 mm/min
+\foreach \x/\d/\v in {40/Fri 23/102,100/Sun 25/99}{%
+ \fill[fsS1,rounded corners=1mm] (\x,6) rectangle (\x+24,6+\v*0.18);
+ \node[anchor=south,inner sep=0pt] at (\x+12,6+\v*0.18+1.2) {\textbf{1 h \pgfmathparse{int(\v-60)}\pgfmathresult}};
+ \node[anchor=north,inner sep=0pt] at (\x+12,4.6) {\d};}
+\draw[fsInk2!60,dash pattern=on 2pt off 1.5pt,line width=0.6pt,rounded corners=1mm] (70,6) rectangle (94,6+68*0.18);
+\node[anchor=center,inner sep=0pt,text=fsInk2] at (82,6+34*0.18) {was 1 h 8};
+\node[anchor=north,inner sep=0pt] at (82,4.6) {Sat 24};
+\node[fs pill=fsPeople] at (82,23) {Kept free · Hackathon};
+\draw[fs back=fsS1] (70.5,15)--(64.5,17);\draw[fs back=fsS1] (93.5,15)--(99.5,17);
+\draw[fs axis] (36,6)--(128,6);
+\node[anchor=west,inner sep=0pt,text width=40mm,align=left] at (134,16) {\fsBig{8 h of 8 h}\\the week total holds at 480 min};
+\fsSource{0}{-2}{172mm}{S037 on the real model, one ask in a fresh chat (docs/demo/CONTRACT.md, section 3). How the 68 minutes split between Friday and Sunday is not recorded; the bars show the days after the move.}
+\end{tikzpicture}}
+
+% ============ G. Retrieval by programme, against the bar (one column) ============
+% facts: evals/retrieval_port/README.md: right item in top 3, 69 of 86 (bar 72): common 12/12, cs 21/22, me 13/16,
+% econ 7/10, design 9/13, founder 7/13; off-topic rows answered 1 of 60 (bar 0)
+\newcommand{\alRetrieval}{\begin{tikzpicture}[x=1mm,y=1mm,fs]
+% 0..100% over 50 mm from x=24
+\pgfmathsetmacro{\bx}{24+72/86*50}
+\foreach \y/\n/\k/\t/\c in {48/Common/12/12/fsMute,40/CSE/21/22/fsMute,32/Mechanical/13/16/fsS1,24/Economics/7/10/fsS1,16/Design/9/13/fsS1,8/Founder/7/13/fsS1}{%
+ \pgfmathsetmacro{\w}{\k/\t*50}
+ \fill[fsWash,rounded corners=1mm] (24,\y-2.4) rectangle (74,\y+2.4);
+ \fill[\c,rounded corners=1mm] (24,\y-2.4) rectangle (24+\w,\y+2.4);
+ \node[anchor=east,inner sep=0pt] at (22,\y) {\n};
+ \node[anchor=west,inner sep=0pt] at (75.5,\y) {\fsNum{\k/\t}};}
+\draw[fsInk,line width=0.9pt] (\bx,4)--(\bx,53);
+\node[anchor=south,inner sep=0pt,text width=40mm,align=center] at (\bx,54) {bar: 72 of 86};
+\node[anchor=north west,inner sep=0pt,text width=84mm,align=left] at (0,1) {\textbf{69 of 86} found the right item in the top 3, \textbf{3 short} of the bar. Off-topic: 1 of 60 answered (bar 0).};
+\fsSource{0}{-9}{84mm}{evals/retrieval\_port/README.md. Blue: programmes under the bar's 84\%.}
+\end{tikzpicture}}
+
+% ============ H. Transcript reading under bad photos (one column) ============
+% facts: evals/t205/results/RESULTS.md section 2 (made-up transcripts, 8 kinds x 3 layouts, 4 Dec); photo bar 85% from section 1
+\newcommand{\alOcr}{\begin{tikzpicture}[x=1mm,y=1mm,fs]
+\pgfmathsetmacro{\bx}{34+0.85*38}
+\foreach \y/\n/\v in {64/Dust and grain/100,57/Phone EXIF turn/100,50/Upside down/100,43/Very dark/99,36/Sideways left/87.5,29/Sideways right/83,22/Heavy blur/27.5,15/{600 px, JPEG 30}/21.4}{%
+ \pgfmathsetmacro{\w}{\v/100*38}
+ \pgfmathparse{\v<85?1:0}\ifnum\pgfmathresult=1 \def\col{fsS1}\else\def\col{fsMute}\fi
+ \fill[fsWash,rounded corners=1mm] (34,\y-2.4) rectangle (72,\y+2.4);
+ \fill[\col,rounded corners=1mm] (34,\y-2.4) rectangle (34+\w,\y+2.4);
+ \node[anchor=east,inner sep=0pt] at (32,\y) {\n};
+ \node[anchor=west,inner sep=0pt] at (73.5,\y) {\fsNum{\v}\%};}
+\draw[fsInk,line width=0.9pt] (\bx,11)--(\bx,69);
+\node[anchor=south,inner sep=0pt] at (\bx,70) {photo bar 85\%};
+\node[anchor=north west,inner sep=0pt,text width=84mm,align=left] at (0,8) {Fields read right (code, term, credits, grade). Clean PDFs and ordinary phone photos read \textbf{100\%}; heavy blur and tiny, compressed files fall far under the bar.};
+\fsSource{0}{-9.5}{84mm}{Made-up transcripts, 8 kinds × 3 layouts (evals/t205/results/RESULTS.md).}
+\end{tikzpicture}}

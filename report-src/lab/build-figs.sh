@@ -27,4 +27,5 @@ for m in crArch crPlanner crMastery crUX crReview crEvidence figReviewPage figRe
 for m in crArch crPlanner crMastery crUX crReview crEvidence; do one figs-cr-eng $m eng-$m; done
 for m in figJourney figFlow figMatrix figSemester figWaffles figGoals; do one figs-creative-survey $m cs-$m; done
 for m in figPersona figLandscape figMarket; do one figs-product2 $m pd-$m; done
+for m in alCases alCasesStrip alHoursSlope alHoursDumbbell alWhoDecides alHackathon alGoalBars alGoalWaffle alGoalBridge alProveIt alRetrieval alOcr; do one figs-alpha $m al-$m; done
 for m in figSysVone figSysVtwo figSysVthree; do one figs-system,figs-system2 $m sys-$m; done
