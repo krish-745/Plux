@@ -346,8 +346,19 @@ def load_graphs(graphs: list[str]) -> dict:
         return lp.load_seed(conn, SEED, only=graphs)
 
 
+# Set once ensure_ready() has finished. Background threads started at import (the Board's warm-up) wait on it: run
+# beside the migration and seed load, they deadlocked on its table locks and could build the world from a half-loaded DB.
+READY = threading.Event()
+
+
 def ensure_ready() -> dict:
     """Load missing graphs and activate the packaged bank in the same transaction."""
+    counts = _ensure_ready()
+    READY.set()
+    return counts
+
+
+def _ensure_ready() -> dict:
     migrate()
     loader = _load_pg("cs")
     import release
