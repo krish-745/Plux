@@ -34,6 +34,7 @@ export function chosenSid(): string | null {
   return picked ?? (demoLocked() ? DEMO_STUDENTS[0] : null)
 }
 
+const isJsonBody = (t: string) => { try { JSON.parse(t); return true } catch { return false } }
 export class ApiError extends Error {
   constructor(public status: number, public path: string, public body: string) {
     super(`${status} ${path}`)
@@ -48,9 +49,10 @@ export async function api<T>(path: string, init?: RequestInit & { json?: unknown
     body: json !== undefined ? JSON.stringify(json) : rest.body
   })
   let res = await go()
-  // A read that 500s/502s is tried once more: the /api rewrite reuses a kept-alive socket the backend has just
-  // closed (uvicorn drops idle ones after 5 s), the proxy answers 500 ECONNRESET, and a whole page fell to "Could not load".
-  if ((res.status === 500 || res.status === 502) && (rest.method ?? 'GET').toUpperCase() === 'GET') res = await go()
+  // A read the proxy dropped is tried once more: the /api rewrite reuses a kept-alive socket the backend has just
+  // closed (uvicorn drops idle ones after 5 s), the proxy answers 500 ECONNRESET in plain text (or 502), and a whole page
+  // fell to "Could not load". A 500 with a JSON body is the backend's own answer, so it stands.
+  if ((rest.method ?? 'GET').toUpperCase() === 'GET' && (res.status === 502 || (res.status === 500 && !isJsonBody(await res.clone().text())))) res = await go()
   if (!res.ok) {
     const body = await res.text()
     if (res.status === 404) forgetUnknownStudent(body)
