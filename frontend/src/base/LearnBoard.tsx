@@ -2818,12 +2818,12 @@ export default function LearnBoard({ card }: { card?: string }) {
             <p className="board-reply-a">{S.reply.a || (S.reply.state === 'thinking' ? 'Plux is reading your notes…' : '')}</p>
           </div>
         )}
-        {b.coach() && phase !== 'intro' && phase !== 'loading' && !S.browsing && (
+        {b.coach() && phase !== 'intro' && phase !== 'loading' && !S.browsing && !(phase === 'done' && S.sResult) && (
           <p className={cx('board-coach', { low: phase === 'done' })}>{b.coach()}</p>
         )}
 
         {/* Ask the professor: a plan change Plux proposed (the student decides), and one-tap asks once a lesson is said back. */}
-        {(S.change || (phase === 'done' && !S.browsing && !S.practice)) && (
+        {(S.change || (phase === 'done' && !S.sResult && !S.browsing && !S.practice)) && (
           <div className="board-ask" style={{ position: 'absolute', left: '50%', bottom: phase === 'done' ? 40 : 128, transform: 'translateX(-50%)', zIndex: 30, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10, maxWidth: 'min(640px, calc(100vw - 32px))' }}>
             {S.change && (
               <div className="bubble" role="status" style={{ display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'flex-start' }}>
@@ -2836,7 +2836,7 @@ export default function LearnBoard({ card }: { card?: string }) {
                 )}
               </div>
             )}
-            {phase === 'done' && !S.change && !S.practice && (
+            {phase === 'done' && !S.sResult && !S.change && !S.practice && (
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', justifyContent: 'center' }}>
                 {['Explain it another way', 'Give me a practice question', 'Add this to my plan'].map((q) => (
                   <button key={q} className="pill small ghosted" onClick={() => b.liveTurn(q)}>
@@ -3692,6 +3692,16 @@ function SceneEnd({ b }: { b: Board }) {
           </ul>
         )}
         {mvp && <SaveScene card={b.sc().card} title={b.sc().title} />}
+        {/* the asks live on the end card itself (6 Dec): nothing floats over it */}
+        {mvp && (
+          <div className="end-asks">
+            {['Explain it another way', 'Give me a practice question', 'Add this to my plan'].map((q) => (
+              <button key={q} type="button" className="pill small ghosted" onClick={() => b.liveTurn(q)}>
+                {q}
+              </button>
+            ))}
+          </div>
+        )}
         <div className="row">
           <a className="pill dark" href="#board">
             Another lesson

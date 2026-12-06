@@ -73,3 +73,8 @@
 [data-edition='mvp'] .mv-intro .mv-demo-space span { font-family: var(--ui); font-weight: 600; color: var(--chalk); }
 [data-edition='mvp'] .mv-intro .mv-demo-prove span[data-last] { background: var(--chalk); box-shadow: none; }
 [data-edition='mvp'] .mv-intro-acts { margin-top: 26px; }
+
+/* Every drawing at the same size (6 Dec): the scene box takes the Board's width (up to 640px) instead of shrinking to
+   its content, where an SVG with no width of its own fell back to 300px and a small tree sat tiny in an empty Board. */
+[data-edition='mvp'] .mv-scene { width: min(640px, 100%); }
+[data-edition='mvp'] .mv-scene .sb-board { width: 100%; }

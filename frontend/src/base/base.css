@@ -1401,3 +1401,7 @@ html[data-edition='mvp'], html[data-edition='mvp'] body { overflow-x: clip; }
 
 /* Say it back (6 Dec fix): one row only, where Check my answer used to sit; nothing else stacks on it. */
 .board-sayback { bottom: 128px; }
+
+/* The end card's asks (6 Dec): a row of quiet chips inside the card, above its two big buttons. */
+.end-asks { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
+.end-asks .pill.small { height: 34px; padding: 0 13px; font-size: 13.5px; }
