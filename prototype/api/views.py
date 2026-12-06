@@ -40,6 +40,26 @@ def diagnostic_label(as_of: str | None) -> str:
     return f"from your diagnostic, {d.day} {d.strftime('%b %Y')}" if d else "from your diagnostic"
 
 
+def claim_word(level: float | None) -> str | None:
+    """A claimed level in [0, 1] back to the profile's word (realdata.CLAIM_LEVEL)."""
+    from experiments.prototype_1_3.realdata import CLAIM_LEVEL
+
+    if level is None:
+        return None
+    return min(CLAIM_LEVEL, key=lambda w: abs(CLAIM_LEVEL[w] - level))
+
+
+def claim_gap_label(word: str | None, as_of: str | None, pct: int) -> str:
+    """Interest vs evidence, said plainly: what the student claimed and what the diagnostic showed."""
+    from datetime import date
+
+    try:
+        on = f" on {date.fromisoformat(as_of).day} {date.fromisoformat(as_of).strftime('%b')}" if as_of else ""
+    except ValueError:
+        on = ""
+    return f"You said {word or 'you know it'}; your diagnostic{on} showed {pct}%"
+
+
 def progress(s) -> dict:
     """Progress toward proof, the D017 bar's own parts (PrototypePlan_v1 section 10)."""
     line = proof_line(s)  # Proof-3: only under confident_elo
@@ -413,8 +433,11 @@ def model(w: World, sid: str) -> dict:
         if not (has or claimed or t in this_week or prior is not None):
             continue
         diag = prior is not None and not has  # a diagnostic outranks a claim; a live check outranks both
-        source = ("your checks" if has else diagnostic_label(p.diagnostic_as_of.get(t)) if diag else
-                  "you said" if claimed else None)
+        word = claim_word(p.self_declared_skills.get(t)) if claimed else None
+        pct = round(prior * 100) if prior is not None else None
+        gap = diag and claimed and not s.proficiency_demonstrated  # claimed, and a diagnostic below the bar
+        source = ("your checks" if has else claim_gap_label(word, p.diagnostic_as_of.get(t), pct) if gap else
+                  diagnostic_label(p.diagnostic_as_of.get(t)) if diag else "you said" if claimed else None)
         rows.append({
             "topic": t,
             "name": topic_name(t),
@@ -428,6 +451,8 @@ def model(w: World, sid: str) -> dict:
             "strength": "strong" if s.proficiency_demonstrated else ("medium" if has else ("weak" if claimed or diag else None)),
             "prior_diagnostic": round(prior * 100) if prior is not None else None,
             "diagnostic_date": p.diagnostic_as_of.get(t) if prior is not None else None,
+            "claim_level": word,  # the profile's word for the claim (beginner, intermediate, advanced), or None
+            "diagnostic_pct": pct,
             "card": card_ids.card_for(t, topic_name(t), member),  # the kg/cards.json card, for its art
         })
     rows += outside_cards(w, sid, p, now)
@@ -466,6 +491,7 @@ def outside_cards(w: World, sid: str, p, now: float) -> list[dict]:
         return []
     claimed, checked = pts.outside_status(sid)
     diags = pts.outside_diagnostics(sid)  # earlier diagnostic per skill; strong ones at the bar are in `checked`
+    levels = w.outside_claim_levels(sid) if hasattr(w, "outside_claim_levels") else {}
     live = checked - {s for s, d in diags.items() if d["proves"]}
     wk = w.latest(sid)[1].get("week", {})
     this_week = {s["skill"] for s in pts.outside_steps(wk, sid, now)}
@@ -475,7 +501,7 @@ def outside_cards(w: World, sid: str, p, now: float) -> list[dict]:
         if par is None:
             continue
         c = cards.setdefault(par[0], {"name": par[1], "skills": [], "checked": 0, "claimed": 0, "week": False,
-                                      "live": 0, "diag": []})
+                                      "live": 0, "diag": [], "said": []})
         c["skills"].append(skill)
         c["checked"] += skill in checked
         c["claimed"] += skill in claimed or skill in checked
@@ -483,6 +509,8 @@ def outside_cards(w: World, sid: str, p, now: float) -> list[dict]:
         c["live"] += skill in live
         if skill in diags:
             c["diag"].append(diags[skill])
+        if skill in claimed:
+            c["said"].append(levels.get(skill))
     rows = []
     for cid, c in cards.items():
         n = len(c["skills"])
@@ -491,8 +519,12 @@ def outside_cards(w: World, sid: str, p, now: float) -> list[dict]:
         state = ("proven" if c["checked"] == n else "practising" if c["checked"] else
                  "you_said_so" if c["claimed"] else "not_started")
         as_of = max((d["as_of"] for d in c["diag"] if d["as_of"]), default=None)
-        source = ("your checks" if c["live"] else diagnostic_label(as_of) if c["diag"] else
-                  "you said" if c["claimed"] else None)
+        pct = round(100 * sum(d["score"] for d in c["diag"]) / len(c["diag"])) if c["diag"] else None
+        known = [x for x in c["said"] if x is not None]
+        word = claim_word(max(known)) if known else None
+        gap = bool(c["diag"] and c["said"] and state != "proven" and not c["live"])
+        source = ("your checks" if c["live"] else claim_gap_label(word, as_of, pct) if gap else
+                  diagnostic_label(as_of) if c["diag"] else "you said" if c["claimed"] else None)
         how = "checked outside your courses" if c["live"] or not c["diag"] else "proven by your diagnostic"
         rows.append({"topic": cid, "name": c["name"], "state": state, "for_goal": True, "goal_level": None,
                      "progress": {"checks": c["checked"], "checks_needed": n,
@@ -501,9 +533,10 @@ def outside_cards(w: World, sid: str, p, now: float) -> list[dict]:
                      "evidence_source": source,
                      "strength": "strong" if state == "proven" else ("medium" if c["checked"] else
                                                                      "weak" if c["diag"] or c["claimed"] else None),
-                     "prior_diagnostic": (round(100 * sum(d["score"] for d in c["diag"]) / len(c["diag"]))
-                                          if c["diag"] else None),
+                     "prior_diagnostic": pct,
                      "diagnostic_date": as_of,
+                     "claim_level": word,
+                     "diagnostic_pct": pct,
                      "card": card_ids.card_for_outside(c["name"], c["skills"], getattr(w, "card_outside", {}) or {})})
     return rows
 

@@ -70,8 +70,8 @@ def _programme_minimum(w, p) -> float:
     kg = w.buddy.kg
     need = macro.requirements(p, kg)
     total = sum(kg.courses[c].credits for c in need.cores if c in kg.courses)
-    for options in need.slots.values():
-        total += min((kg.courses[o].credits for o in options if o in kg.courses), default=0.0)
+    for slot, options in need.slots.items():  # the cheapest course, or the cheapest few for a larger group (R049)
+        total += sum(sorted(kg.courses[o].credits for o in options if o in kg.courses)[:need.sizes.get(slot, 1)])
     return round(total, 2)
 
 

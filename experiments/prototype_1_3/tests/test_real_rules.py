@@ -159,7 +159,7 @@ def test_missing_files_show_all_kinds_and_keep_the_home_curriculum(tmp_path):
     states = {row["kind"]: row["state"] for row in plan["academic_rules"]["rules"]}
     assert states == dict.fromkeys(
         ["credit_max_sem", "minor_cgpa", "online_credit_cap", "prerequisite", "mutex", "open_elective", "minor",
-         "contact_hours_max_sem"], "unverified")
+         "contact_hours_max_sem", "elective_specialisation"], "unverified")
     assert "CS1001" in placed(plan)
 
 

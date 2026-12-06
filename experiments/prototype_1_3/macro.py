@@ -83,6 +83,7 @@ class Requirements:
     slots: dict[str, list[str]] = field(default_factory=dict)  # slot still ahead and not yet used -> its options
     backlog_cores: list[str] = field(default_factory=list)  # compulsory, semester already passed, not completed
     missed_slots: list[str] = field(default_factory=list)  # slot whose semester passed with no course taken
+    sizes: dict[str, int] = field(default_factory=dict)  # a slot needing more than one course -> how many are left
 
     @property
     def courses(self) -> set[str]:
@@ -104,7 +105,20 @@ def requirements(profile: StudentProfile, kg: KnowledgeGraph) -> Requirements:
             r.cores.append(c.code)
         elif c.semester < cur and c.code not in profile.courses_not_on_record:
             r.backlog_cores.append(c.code)  # a course the record cannot show is not a failed one
+    sizes = getattr(kg, "slot_sizes", {})
     for slot, opts in sorted(kg.slots().items()):
+        size = sizes.get(slot, 1)
+        if size > 1:  # a group over several semesters (R049): what is still to take, in the semesters still ahead
+            left = size - sum(1 for o in opts if o in done)
+            terms = [kg.courses[o].semester for o in opts if kg.courses[o].semester is not None]
+            if left <= 0 or not terms:
+                continue
+            if any(cur <= t <= last for t in terms):
+                r.slots[slot] = opts
+                r.sizes[slot] = left
+            elif max(terms) < cur:
+                r.missed_slots.append(slot)
+            continue
         if any(o in done for o in opts):
             continue
         sem = kg.courses[opts[0]].semester
@@ -171,6 +185,24 @@ def unmet_targets(goal: Goal, states: dict[str, SkillKTState], profile: StudentP
     return sorted(
         t for t in goal.targets if not states[t].proficiency_demonstrated and t not in profile.locked_out_nodes
     )
+
+
+def goal_skills(goal: Goal, kg: KnowledgeGraph, states: dict[str, SkillKTState], profile: StudentProfile
+                ) -> dict[str, float]:
+    """The course topics a goal still asks for, with their weights. Its own targets (unmet), and for each external
+    target (kg.ext_goal_targets: what the goal needs beyond the syllabus) the course topic it is the copy of
+    (x_<topic> is the external copy of <topic>) and the course topics it requires first. A topic the student has
+    shown or rejected does not count."""
+    out = {t: goal.weights.get(t, 1.0) for t in unmet_targets(goal, states, profile)}
+    for ext, w in getattr(kg, "ext_goal_targets", {}).get(goal.id, {}).items():
+        same = ext[2:] if ext.startswith("x_") else ext
+        linked = [same] if same in kg.micro else []
+        linked += [p for p in (getattr(kg, "ext_skills", {}).get(ext) or {}).get("requires", []) if p in kg.micro]
+        for t in linked:
+            state = states.get(t)
+            if t not in out and t not in profile.locked_out_nodes and not (state and state.proficiency_demonstrated):
+                out[t] = w
+    return out
 
 
 def candidates(
@@ -292,8 +324,9 @@ class _Model:
             live = [c for c in opts if c in cands and not blocked(c, profile, kg, registration=registration)]
             if not live and opts:
                 self.blocked[slot] = blocked(opts[0], profile, kg, registration=registration) or "no option can be planned"
-            if live:
-                m.Add(sum(x[c, s] for c in live for s in sems) == 1).OnlyEnforceIf(group(f"PROGRAMME_SLOT_{slot}"))
+            if live:  # one course, or for a larger group (R049) as many as it still needs
+                m.Add(sum(x[c, s] for c in live for s in sems) == req.sizes.get(slot, 1)).OnlyEnforceIf(
+                    group(f"PROGRAMME_SLOT_{slot}"))
 
         # Registration lock: once the current semester's courses are registered they cannot change until it ends.
         # A hard constraint, not a group, so no relaxation can drop it; a request for this semester just fails.
@@ -362,7 +395,8 @@ class _Model:
             total = sum(round(kg.courses[c].credits * 10) * x[c, s] for c in cands for s in sems)
             m.Add(total <= floor(profile.max_remaining_credits * 10 + 1e-9)).OnlyEnforceIf(group("REMAINING_CREDITS"))
         # every open elective counts: an extra one, and one filling the programme's own open (IDE) slots
-        electives = [c for c in cands if registration.open_elective(kg.courses[c])
+        # (a course registered this semester is already taken: it does not use a slot that is left)
+        electives = [c for c in cands if registration.open_elective(kg.courses[c]) and c not in reg
                      and (c not in own or open_slot(registration.home.courses[c].elective_slot or ""))]
         m.Add(sum(x[c, s] for c in electives for s in sems) <= transcript_rules.open_elective_limit(profile)).OnlyEnforceIf(
             group("OPEN_ELECTIVE_SLOTS")
@@ -374,7 +408,9 @@ class _Model:
         for slot, cs in sorted(slots.items()):  # one course per DE slot, counting one the student already completed
             used = sum(1 for k in profile.completed_courses if k in registration.home.courses
                        and not registration.foreign(kg.courses[k]) and kg.courses[k].elective_slot == slot)
-            m.Add(sum(x[c, s] for c in cs for s in sems) <= max(0, 1 - used)).OnlyEnforceIf(group(f"ONE_PER_SLOT_{slot}"))
+            size = getattr(registration.home, "slot_sizes", {}).get(slot, 1)
+            m.Add(sum(x[c, s] for c in cs for s in sems) <= max(0, size - used)).OnlyEnforceIf(
+                group(f"ONE_PER_SLOT_{slot}"))
         for a, b, source in registration.mutexes():
             if a in cands and b in cands:
                 g = group(source.rule_id if source else f"MUTEX_{a}_{b}")
@@ -387,10 +423,10 @@ class _Model:
             else:
                 m.AddBoolOr([]).OnlyEnforceIf(g)  # impossible on its own: course or semester not plannable
 
-        unmet = set(unmet_targets(goal, states, profile))
+        wanted = goal_skills(goal, kg, states, profile)  # the goal's targets and its external targets' course topics
         value = {}
         for c in cands:
-            v = sum(goal.weights.get(k, 1.0) * d for k, d in kg.courses[c].teaches.items() if k in unmet)
+            v = sum(wanted[k] * d for k, d in kg.courses[c].teaches.items() if k in wanted)
             v += 1.0 if c in goal.courses else 0.0
             value[c] = int(round(v * SCALE))
         self.value = value
@@ -513,7 +549,11 @@ def _programme_report(model: _Model, plan, excluded, dropped, profile, kg) -> di
     slots = {}
     for slot, opts in req.slots.items():
         pick = [c for c in opts if c in placed]
-        if pick:
+        if len(pick) > 1:  # a group taking several courses: each pick and why
+            fits = [c for c in pick if model.value.get(c, 0) > 0]
+            slots[slot] = {"course": (fits or pick)[0], "courses": pick, "goal_fit": fits,
+                           "pick": "goal fit" if fits else "no goal signal: first options"}
+        elif pick:
             fits = model.value.get(pick[0], 0) > 0
             slots[slot] = {"course": pick[0], "pick": "goal fit" if fits else "no goal signal: first option"}
         elif all(o in profile.locked_out_nodes for o in opts):

@@ -19,6 +19,7 @@ def _live_bar() -> float:
     return float(_CUT_PARAMS[LoopConfig().mastery_cut]["bar"])
 
 
+DIAGNOSTIC_PROOF = "diagnostic"  # SkillKTState.proof_source for a topic proven by an earlier diagnostic
 PROVE_BAR = _live_bar()  # a strong-source diagnostic at or above this proves the topic, labelled as from the diagnostic
 
 
@@ -48,6 +49,10 @@ def apply(state: SkillKTState, event: EvidenceEvent, calib: Calibration) -> Skil
 
 def project(state: SkillKTState, now: float | None, calib: Calibration) -> SkillKTState:
     practice = kt.project_state_at(state, now, calib) if now is not None else state
+    if (state.proof_source == DIAGNOSTIC_PROOF and state.proficiency_demonstrated
+            and not practice.proficiency_demonstrated):
+        # the projection re-runs the proof gates, which see no passed items for a diagnostic proof: keep it
+        practice = practice.model_copy(update={"proficiency_demonstrated": True})
     check = state.check_belief
     if check is None or practice.proficiency_demonstrated:
         return practice

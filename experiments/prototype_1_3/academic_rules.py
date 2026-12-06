@@ -23,7 +23,7 @@ SCALAR_SCOPES = {
     "minor_cgpa": "applying for a minor in any other department",
     "online_credit_cap": "undergraduate students, whole programme",
 }
-KINDS = (*SCALAR_SCOPES, "prerequisite", "mutex", "open_elective", "minor")
+KINDS = (*SCALAR_SCOPES, "prerequisite", "mutex", "open_elective", "minor", "elective_specialisation")
 
 
 def _number(value) -> bool:
@@ -56,6 +56,9 @@ def _has_value(kind: str, row: dict) -> bool:
         )
     if kind == "mutex":
         return _codes(value) and len(value) == 2 and value[0] != value[1] and row.get("applies_to") == "same semester"
+    if kind == "elective_specialisation":  # R049: how many specialisation courses, from which tracks
+        return (isinstance(value, dict) and type(value.get("min_courses")) is int and value["min_courses"] > 0
+                and _codes(value.get("tracks")) and bool(value["tracks"]))
     if kind == "open_elective":
         return (isinstance(value, dict) and bool(value.get("course")) and value.get("course") == row.get("applies_to")
                 and (value.get("open_to") == "all" or _codes(value.get("open_to")))

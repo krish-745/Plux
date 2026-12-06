@@ -161,7 +161,7 @@ def _effects(h: dict) -> list[str]:
             line = f"{len(h[key])} course{'s' if len(h[key]) != 1 else ''} {word}"
             named = (h.get("named") or {}).get(key) or []  # which courses, so the entry says what left or joined
             if named:
-                line += ": " + ", ".join(f"{c.get('name') or c.get('code')} ({c.get('code')})" for c in named)
+                line += ": " + ", ".join(f"{c.get('name') or c.get('id')} ({c.get('id')})" for c in named)
             out.append(line)
     n = len(h.get("inserted") or [])
     if n:
