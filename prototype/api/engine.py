@@ -1080,11 +1080,7 @@ class World:
             self.store.update_profile(new)
             if replay:
                 self.store.replay(sid)  # priors come from the profile
-            reason = "admin edited the profile: " + ", ".join(sorted(changes))
-            if changes.keys() == {"weekly_hours_available"}:
-                old_hours = str(old.weekly_hours_available).removesuffix(".0")
-                new_hours = str(new.weekly_hours_available).removesuffix(".0")
-                reason = f"an admin changed weekly study time from {old_hours} to {new_hours} hours"
+            reason = self._edit_reason(old, new, changes)
             res = self.admin_replan([sid], reason)[sid]
             if res["status"] in ("invalid", "failed"):
                 self.store.update_profile(old)
@@ -1095,6 +1091,39 @@ class World:
             keys = list(dict.fromkeys(list(changes) + (["current_semester", "year"] if moved else [])))
             return {"before": {k: getattr(old, k) for k in keys}, "after": {k: getattr(new, k) for k in keys},
                     "replan": res}
+
+    def _edit_reason(self, old: StudentProfile, new: StudentProfile, changes: dict) -> str:
+        """An admin edit in plain words, naming what changed from what to what (no model call)."""
+        def num(x) -> str:
+            return f"{x:g}" if isinstance(x, (int, float)) else str(x)
+
+        def goal(g: str) -> str:
+            return self.buddy.kg.goals[g].name if g in self.buddy.kg.goals else (g or "no goal")
+
+        parts = []
+        for k in changes:
+            if k == "cgpa_known" or getattr(old, k) == getattr(new, k):
+                continue
+            if k == "weekly_hours_available":
+                parts.append(f"weekly study time from {num(old.weekly_hours_available)} to "
+                             f"{num(new.weekly_hours_available)} hours")
+            elif k == "goal_id":
+                parts.append(f"the goal from {goal(old.goal_id)} to {goal(new.goal_id)}")
+            elif k == "cgpa":
+                parts.append(f"the CGPA from {num(old.cgpa) if old.cgpa_known else 'not given'} to {num(new.cgpa)}")
+            elif k in ("current_semester", "year"):
+                parts.append(f"the {k.replace('current_', '')} from {getattr(old, k)} to {getattr(new, k)}")
+            elif k == "remaining_open_electives":
+                parts.append(f"open elective slots left from {old.remaining_open_electives} to "
+                             f"{new.remaining_open_electives}")
+            elif k == "preferred_modalities":
+                parts.append(f"how she learns from {', '.join(old.preferred_modalities)} to "
+                             f"{', '.join(new.preferred_modalities)}")
+            elif k == "self_declared_skills":
+                parts.append(f"the skills she claims ({len(new.self_declared_skills)} topics)")
+            else:
+                parts.append(k.replace("_", " "))
+        return "an admin changed " + "; ".join(parts) if parts else "an admin edited the profile"
 
     def graphs(self) -> list:
         """The graph objects in play. After a reset the planner (buddy.kg, store.kg) holds a fresh copy of the seed

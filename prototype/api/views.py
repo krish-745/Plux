@@ -334,7 +334,9 @@ def history(w: World, sid: str) -> list[dict]:
             "trigger": reasons.slug(h["trigger"]),  # never the engine's code (S1)
             "initial": h["trigger"] == "INIT",
             "trigger_words": reasons.clause(h["trigger"]),
-            "why": reasons.sentence(h["trigger"]),  # S1: one plain sentence per trigger
+            # S1: one plain sentence per trigger; answers with no single trigger name the topics that moved (fix 18)
+            "why": (h["trigger"] in (None, "NO_TRIGGER") and reasons.moved_sentence(d.get("kt_changes"), topic_name))
+                   or reasons.sentence(h["trigger"]),
             "reason": reasons.scrub(humanize(d.get("trigger_reason", ""))),
             "added": d.get("added_courses", []),
             "removed": d.get("removed_courses", []),
