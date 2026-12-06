@@ -597,6 +597,9 @@ def today(w: World, sid: str, minutes: int = 30) -> dict:
     holiday_off = bool(holiday and not wk["calendar"]["study_holidays"])
     if holiday_off:
         step, alts = None, []
+    from prototype.api import step_evidence
+
+    step = step_evidence.annotate(w, sid, step)  # checks_needed and last_answer, for the step line
     hist = history(w, sid)
     changes = [change_card(w, sid, h["version"]) for h in hist[:3] if not h["initial"] or len(hist) == 1]
     return {
