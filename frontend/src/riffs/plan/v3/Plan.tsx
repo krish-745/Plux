@@ -224,9 +224,49 @@ function Page() {
   )
 }
 
-/** A live build never draws the sample while the student's plan loads: a quiet wait; a failed load gets <LoadError>'s retry. */
+/** A live build never draws the sample while the student's plan loads: the page's own shape in soft blocks (the rail,
+    the title, the distance's body), so nothing jumps when the plan arrives; a failed load gets <LoadError>'s retry. */
+const Skel = ({ w, h, r, style }: { w?: number | string; h: number; r?: number; style?: CSSProperties }) => (
+  <span className="ui-skeleton" style={{ width: w ?? '100%', height: h, borderRadius: r, ...style }} />
+)
 function PlanWait() {
-  return <div className="pl-wait" role="status" aria-live="polite"><span className="pl-wait-dot" aria-hidden="true" />Loading your plan</div>
+  const dist = plan.dist
+  return (
+    <main className="pl-page pl-skel" role="status" aria-live="polite" aria-busy="true">
+      <span className="sr-only">Loading your plan</span>
+      <nav className="pl-rail" aria-hidden="true">
+        <div className="pl-skel-col">{[0, 1, 2, 3].map((k) => <span key={k} className="pl-skel-dist"><Skel w={k ? 92 : 120} h={16} /><Skel w={k ? 70 : 84} h={11} /></span>)}</div>
+        <div className="pl-skel-col">{[0, 1, 2, 3].map((k) => <Skel key={k} w={116} h={14} />)}</div>
+      </nav>
+      <div className="pl-stage" aria-hidden="true">
+        <div className="pl-body">
+          <div className="pl-skel-head"><Skel w="min(420px, 70%)" h={44} r={12} /><Skel w="min(560px, 90%)" h={16} /></div>
+          {dist === 'today' ? (
+            <div className="pl-today">
+              <div className="pl-skel-col pl-skel-trail">
+                <Skel w={150} h={36} r={999} />
+                {[0, 1, 2].map((k) => (
+                  <span key={k} className="pl-skel-stop" style={{ marginLeft: k % 2 ? 160 : 40 } as CSSProperties}>
+                    <Skel w={124} h={168} r={14} />
+                    <span className="pl-skel-col"><Skel w={140} h={16} /><Skel w={200} h={12} /></span>
+                  </span>
+                ))}
+              </div>
+              <div className="pl-tonight pl-skel-tonight">
+                <Skel w={180} h={28} /><Skel h={28} r={999} /><Skel w="80%" h={20} /><Skel w="50%" h={14} />
+                <span className="pl-skel-row"><Skel w={200} h={40} r={999} /><Skel w={120} h={40} r={999} /></span>
+              </div>
+            </div>
+          ) : (
+            <div className="pl-skel-col pl-skel-wide">
+              <Skel h={dist === 'week' ? 320 : 260} r={20} />
+              <span className="pl-skel-row">{[0, 1, 2, 3].map((k) => <Skel key={k} w={140} h={44} r={999} />)}</span>
+            </div>
+          )}
+        </div>
+      </div>
+    </main>
+  )
 }
 
 export default function Plan() {
