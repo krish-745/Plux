@@ -10,7 +10,7 @@
  */
 import { RATE, decodeS16, to16k } from './pcm'
 import { joinFrames, openMic, type Mic } from './mic'
-import { createStt, sttAvailable, type Stt } from './stt'
+import { sharedStt, sttAvailable, type Stt } from './stt'
 
 /** A press shorter than this is a tap, not speech. */
 export const MIN_CLIP_MS = 400
@@ -51,10 +51,6 @@ export interface TalkVoice {
   phase(): TalkPhase
   close(): void
 }
-
-/** One speech-to-text model per page, so a warm-up before Talk opens is the one Talk uses. */
-let shared: Stt | null = null
-const sharedStt = () => (shared ??= createStt())
 
 /** Loads Parakeet in the background (about 0.66 GB, cached by the browser after the first time) so the first hold to
  *  talk doesn't wait for it. Does nothing on a build without speech to text; a failure just leaves it for the hold. */
