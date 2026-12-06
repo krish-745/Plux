@@ -18,7 +18,7 @@ from datetime import date
 from fastapi import APIRouter, HTTPException
 from psycopg.types.json import Jsonb
 
-from prototype.api import calendar_research, challenges, db, goal_graphs, kg_read, progress, views
+from prototype.api import calendar_research, challenges, db, goal_graphs, kg_read, progress, topic_course, views
 from prototype.api.engine import world
 from prototype.api.explain import goal_name, topic_name
 
@@ -98,9 +98,10 @@ def plan_days(w, sid: str) -> dict:
     schedule = cal.get("schedule") or {}
     blocks = {b["topic"]: b for b in wk["blocks"]}
     placed: dict[str, list[dict]] = {d["on"]: [] for d in cal["days"]}
+    label = topic_course.labeller(w, sid)  # the real course (code and name), else the goal: never a placeholder
 
     def session(block: dict, at: int | None = None, minutes: int | None = None) -> dict:
-        out = {"id": f"blk-{block['topic']}", "t": block["topic_name"], "course": "Goal" if block["reason"] in GOAL_REASONS else "Course",
+        out = {"id": f"blk-{block['topic']}", "t": block["topic_name"], **label(block["topic"]),
                "m": minutes if minutes is not None else block["minutes"],
                "kind": _session_kind(block["reason"], bool(wk["exam_week"])), "card": block["topic"]}
         if at is not None:
