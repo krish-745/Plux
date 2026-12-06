@@ -9,7 +9,7 @@ export default function Page() {
   useEffect(() => {
     const who = chosenSid()
     if (who) sid() // keeps a ?sid=… for the next pages
-    location.replace(who ? placeHref('today') : ONBOARDING_HREF)
+    location.replace(who ? `${placeHref('today')}${location.search}` : ONBOARDING_HREF)
   }, [])
   return null
 }

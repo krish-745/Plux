@@ -29,7 +29,7 @@ describe('Today v3 live adapters', () => {
     expect(deckWords({ status: 'insufficient_cards', reason: 'goal_has_no_graded_topics' })).toMatch(/no graded questions/)
     expect(deckWords({ status: 'goal_changed' })).toMatch(/goal changed/)
     expect(deckWords({ status: 'stopped' })).toMatch(/stopped/)
-    expect(deckWords({ status: 'disabled' })).toMatch(/off/)
+    expect(deckWords({ status: 'disabled' })).toMatch(/switched off/)
     expect(deckWords({ status: 'ready' })).toBeNull()
     expect(adaptDeck({ status: 'stopped', cards: [] }).note).toMatch(/stopped/)
   })

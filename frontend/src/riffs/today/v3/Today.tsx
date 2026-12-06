@@ -49,7 +49,7 @@ import { Waiting, Week } from './Rows'
 import { KIND, SCENARIOS, WEEK_CARDS, type Kind, type Scenario } from './data'
 import { PackLayers, cardOf, type SetCard, type TaskKind } from '@/base/cards'
 import { findSkill, persona } from '@/base/journey'
-import { act, applyLive, cardDone, dayDone, dealt, gated, liveOn, load, stepNone, stepOf, today } from './state'
+import { act, applyLive, cardDone, dayDone, dealt, emptyDay, gated, liveOn, load, stepNone, stepOf, today } from './state'
 import { loadToday, reloadToday } from './api'
 import { onPlanChanged } from '@/base/planChanged'
 import OfflineNotice from '@/api/OfflineNotice'
@@ -98,7 +98,7 @@ export function wheelItems(): WheelItem[] {
 function restMood(): MoodId {
   const last = today.deck[today.sel]
   if (today.started) return 'looking'
-  if (dayDone(today)) return 'proven'
+  if (dayDone(today) && !emptyDay(today)) return 'proven'
   if (last === 'right') return 'right'
   if (last === 'wrong') return 'almost'
   return 'rest'
@@ -145,7 +145,7 @@ function Gate({ onRetry }: { onRetry: () => void }) {
         <div className="td-hero-play td-plan-play">
           <div className="td-play">
             <h1 className="td-h1">{failed ? 'Couldn’t load your day' : 'Loading your day'}</h1>
-            <p className="td-sub" role={failed ? 'alert' : 'status'}>{failed ? 'Check your connection, then try again.' : 'Reading your plan.'}</p>
+            <p className="td-sub" role={failed ? 'alert' : 'status'}>{failed ? 'Nothing is lost. Try again.' : 'Reading your plan.'}</p>
             {failed && <div className="td-acts td-main"><button type="button" className="pill accent" onClick={onRetry}>Try again</button></div>}
           </div>
         </div>
@@ -214,13 +214,13 @@ export default function Today() {
   const [tries, setTries] = useState(0)
   useEffect(() => {
     let alive = true
-    if (!today.live) load.state = 'loading'
+    load.state = 'loading'
     /* strict live mode: loadToday rejects (api/client.ts), and <LoadError> below speaks for it. Not reached (the
        planner never answered) is a failed load too: outside strict mode loadToday never rejects. */
     void loadToday(today.min).then((live) => {
       if (!alive) return
-      today.live = live
-      applyLive(live)
+      /* an unreached answer never replaces a day that loaded */
+      if (live.reached || !today.live?.reached) { today.live = live; applyLive(live) }
       load.state = live.reached ? 'done' : 'failed'
     }).catch(() => { if (alive) load.state = 'failed' })
     return () => { alive = false }

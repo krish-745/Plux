@@ -52,7 +52,7 @@ export function noStepLink(raw: RawToday | undefined): { label: string; place: '
 
 /** One line when the deck has no cards for a reason the server named (challenges.py _daily_view), else null. */
 export function deckWords(raw: RawDeck | undefined): string | null {
-  if (raw?.status === 'disabled') return 'Daily cards are off on this server.'
+  if (raw?.status === 'disabled') return 'Daily cards are switched off right now.'
   if (raw?.status === 'stopped') return 'You stopped today’s cards. More come tomorrow.'
   if (raw?.status === 'goal_changed') return 'Your goal changed today. New cards come tomorrow.'
   if (raw?.status === 'insufficient_cards') {

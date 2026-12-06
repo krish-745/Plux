@@ -53,6 +53,9 @@ export const NO_STEP: Step = { id: 'none', title: 'Nothing to start today', why:
 /** The other ways in, from the planner's own alternatives; the sample ones only while the backend is away. */
 export const altsOf = (s: Liveable): Step[] => (liveOn(s) ? liveAlts(s.live.today) : ALTS)
 export const stepNone = (s: Liveable) => liveOn(s) && !liveStep(s.live.today)
+/** Nothing at all today: no step and no core card (no plan yet, a goal with nothing mapped, an empty deck). The page
+ *  then says why, never "That's today" as if something was done. */
+export const emptyDay = (s: Liveable & { why?: string | null; reminders?: Card[] }) => stepNone(s) && !core({ why: null, ...s }).length
 
 export function stepOf(s: Pick<TodayState, 'min' | 'alt' | 'scenario' | 'why'> & { live?: LiveToday | null }): Step {
   if (s.alt) return s.alt

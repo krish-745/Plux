@@ -10,7 +10,7 @@ import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { toast } from '@/base/glass'
 import { CONTINUITY, GOT_IN_WAY, KIND, NEXT_GAP, SLIPS, TIMES, WEEK, WHY_EFFECT, type Card } from './data'
-import { act, altsOf, boardHref, dayDone, dealt, left, liveOn, proofDays, stepNone, stepOf, today } from './state'
+import { act, altsOf, boardHref, dayDone, dealt, emptyDay, left, liveOn, proofDays, stepNone, stepOf, today } from './state'
 import { isStored, isUnsent, notebook } from '@/mvp/notebook'
 import { goPlace } from '@/base/placeNav'
 import MathText from '@/base/MathText'
@@ -97,7 +97,7 @@ function useStepView(why: boolean, setWhy: (b: boolean) => void, alts: boolean, 
   }
 
   const raw = liveOn(s) ? s.live.today : undefined
-  if (stepNone(s) && !dayDone(s)) {
+  if (stepNone(s) && (!dayDone(s) || emptyDay(s))) {
     /* no step: a goal with no weekly plan gets a way out (the Board, or the outside steps on Plan) */
     const out = noStepLink(raw)
     const go = out ? <button className="td-link" onClick={() => void goPlace(placeHref(out.place))}>{out.label}</button> : null

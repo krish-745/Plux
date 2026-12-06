@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { STAGE_W, arcPoint } from './Wheel'
 import { spinEase, spring } from './stage'
 import { DECK } from './data'
-import { act, boardHref, dayDone, dealt, gated, ics, left, nextOpen, packSkill, packsOf, proofDays, stepOf, today } from './state'
+import { act, boardHref, dayDone, dealt, emptyDay, gated, ics, left, nextOpen, packSkill, packsOf, proofDays, stepOf, today } from './state'
 import { PACKS } from './data'
 import { setStrictLive } from '@/api/client'
 
@@ -65,6 +65,11 @@ describe('Today riff v2 live pack and board', () => {
 })
 
 describe('Today v3 never shows a live student the sample', () => {
+  it('a day with no step and no cards is empty, not done', () => {
+    const live = { reached: true, today: { error: 'blocked' }, deck: { cards: [] }, packs: { list: [], on: true } } as never
+    expect(emptyDay({ ...today, live, scenario: 'normal' })).toBe(true)
+    expect(emptyDay({ ...today, live: null, scenario: 'normal' })).toBe(false)
+  })
   it('a live day whose /packs failed has no packs, not the sample shelf', () => {
     const live = { reached: true, today: {}, packs: { list: [], on: false } } as never
     expect(packsOf({ live, scenario: 'normal' })).toEqual([])

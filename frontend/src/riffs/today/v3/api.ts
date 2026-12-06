@@ -100,6 +100,7 @@ export async function loadToday(minutes = 30, sample: { step: Step; cards: Card[
 /** Ask again for another amount of time (the 5, 10 or 30 minute pick) and put the answer in the store. */
 export async function reloadToday(minutes = 30, keepMisses = false) {
   const live = await loadToday(minutes, undefined, keepMisses)
+  if (!live.reached && today.live?.reached) return live // a failed reload keeps the day that loaded
   today.live = live
   applyLive(live)
   return live
