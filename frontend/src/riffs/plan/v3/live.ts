@@ -8,7 +8,7 @@ import type { Detail } from '@/base/cards'
 import { setCards, type RawModelTopic } from '@/riffs/cards/v2/live'
 
 export type RawSession = { id: string; t: string; course: string; m: number; kind: SessKind; at?: string; card?: string; card_id?: string | null }
-export type RawDay = { on: string; d: string; date: string; label: { word: string; kind: 'event' | 'exam' | 'holiday' } | null; busy: string | RawBusy | null; sessions: RawSession[]; free_windows?: { from: string; minutes: number }[] }
+export type RawDay = { on: string; d: string; date: string; label: { word: string; kind: 'event' | 'exam' | 'holiday' } | null; busy: string | RawBusy | null; kept_free?: RawBusy | null; sessions: RawSession[]; free_windows?: { from: string; minutes: number }[] }
 export type RawPlanDays = { now?: string; version?: number; today?: string; budget_minutes?: number; minutes?: number; exam_week?: boolean; schedule_status?: string; days?: RawDay[]; unscheduled?: { topic: string; name: string }[] }
 export type RawTerm = { n: string; term: number; state: 'done' | 'now' | 'ahead'; spi: number | null; credits: number; courses: { code: string; t: string; kind: 'Compulsory' | 'Elective' | 'Slot' }[] }
 export type RawDegree = { cpi?: number | null; target?: { cpi: number | null; cpi_source?: string | null; credits?: number }; credits_done?: number; credits_planned_ahead?: number; current_semester?: number; terms?: RawTerm[] }
@@ -23,7 +23,7 @@ export type RawLogEntry = {
 }
 
 /** A day the student keeps free (calendar_busy): on /plan/days as `busy`, and on GET /api/calendar/student/{sid} as busy[]. */
-export type RawBusy = { on?: string; label?: string | null; minutes_free?: number | null }
+export type RawBusy = { on?: string; label?: string | null; word?: string | null; minutes_free?: number | null }
 const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 const WEEKDAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 
@@ -34,10 +34,10 @@ const WEEKDAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
  *  and reads as its label ("Hackathon"), not as an empty, free day. */
 export const liveDays = (raw: RawPlanDays | undefined, kept: RawBusy[] = []): Day[] => {
   const ds = (raw?.days ?? []).map((d) => {
-    const b = d.busy && typeof d.busy === 'object' ? d.busy : kept.find((x) => x.on === d.on)
+    const b = d.kept_free ?? (d.busy && typeof d.busy === 'object' ? d.busy : kept.find((x) => x.on === d.on))
     return {
       on: d.on, d: d.d, date: d.date, label: d.label ?? undefined, busy: typeof d.busy === 'string' ? d.busy : undefined, sessions: d.sessions,
-      ...(b ? { kept: { label: capital((b.label ?? '').trim() || 'Busy'), free: Math.max(0, b.minutes_free ?? 0) } } : {}),
+      ...(b ? { kept: { label: (b.word ?? '').trim() || capital((b.label ?? '').trim() || 'Busy'), free: Math.max(0, b.minutes_free ?? 0) } } : {}),
     }
   })
   const t = ds.findIndex((d) => d.d === 'Today' || (!!raw?.today && d.on === raw.today))

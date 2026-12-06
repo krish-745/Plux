@@ -262,7 +262,7 @@ function Shape() {
               <button type="button" className="pw-day-h" onClick={() => act.open({ k: 'day', i })}><b>{d.d}</b><span>{d.date}</span></button>
               <div className="pw-weather">
                 {d.label && <span className={cx('pl-tag', d.label.kind === 'exam' ? 'exam' : 'event')}>{d.label.kind === 'exam' && <Icon name="flag" size={12} />}{d.label.word}</span>}
-                {d.kept && <span className="pl-tag event" title={d.kept.free ? `${fmtMin(d.kept.free)} of study kept` : 'Kept free for it'}>{d.kept.label}</span>}
+                {d.kept && d.label?.word !== d.kept.label && <span className="pl-tag event" title={d.kept.free ? `${fmtMin(d.kept.free)} of study kept` : 'Kept free for it'}>{d.kept.label}</span>}
                 {d.busy && <span className="pw-busy"><Icon name="lock" size={12} />{d.busy}</span>}
               </div>
               {d.clash && <span className="pw-clash-tag"><Icon name="alert" size={12} />Clash at {d.clash.at}</span>}

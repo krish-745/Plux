@@ -31,6 +31,8 @@ describe('Plan v3 live adapters', () => {
     expect(sun!.kept).toEqual({ label: 'Demo day', free: 30 })
     expect(mon!.kept).toBeUndefined()
     expect(mon!.busy).toBe('Classes 9 to 5')
+    const [own] = liveDays({ days: [{ on: '2026-10-24', d: 'Sat', date: '24', label: { word: 'Hackathon', kind: 'event' }, busy: 'Classes 9 to 5', kept_free: { label: 'hackathon', word: 'Hackathon', minutes_free: 0 }, sessions: [] }] } as never)
+    expect(own).toMatchObject({ label: { word: 'Hackathon' }, busy: 'Classes 9 to 5', kept: { label: 'Hackathon', free: 0 } })
   })
 
   it('rolls the week from today: today first, then the six days after it, past days moved on a week', () => {
