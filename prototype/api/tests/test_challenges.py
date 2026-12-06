@@ -112,7 +112,7 @@ def test_insufficient_material_stays_within_goal(client, monkeypatch):
     enable(monkeypatch, "P1_DAILY_CHALLENGE", "P1_GHOST_RUN")
     monkeypatch.setattr(world().kg, "resources_for", lambda _: [])
     deck = client.get(URL + "/daily").json()
-    assert deck == {"day": 0, "status": "insufficient_cards", "cards": [],
+    assert deck == {"day": 0, "status": "insufficient_cards", "reason": "too_few_graded_questions", "cards": [],
                     "progress": {"answered": 0, "correct": 0, "total": 0}, "results": []}
     assert client.get("/api/students/NOPE/challenges/daily").status_code == 404
     ghost = client.post(URL + "/ghost/start", json={"day": 0})
