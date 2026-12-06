@@ -7,16 +7,6 @@
 \usepackage{plux-doc}
 \usepackage{pdfpages}\usepackage{multicol,float}
 \setlength{\columnsep}{7mm}\setlength{\multicolsep}{0pt}\raggedcolumns
-% cuted's \check@floats has #1/##1 swapped; fixed here until plux-doc carries it.
-\makeatletter\providecommand\@setmarks{}
-\def\check@floats#1{\begingroup\global#1\z@
-  \def\@elt##1{\setbox\@tempboxa\vbox{\copy##1\vskip\floatsep}\global\advance#1 by\ht\@tempboxa}%
-  \ifx\@toplist\@empty\else\@toplist\fi\ifx\@botlist\@empty\else\@botlist\fi\endgroup}
-% Running head from TeX marks, so each page names the section it shows (not the last one defined).
-\renewcommand{\sectionmark}[1]{\markright{{\color{plxAcc}\thesection}\enspace #1}}
-\fancyhead[L]{\plxLabel\color{plxInk}\rightmark}
-\renewcommand{\plx@sechead}[2]{\par\penalty-100\vspace{4mm}\needspace{48mm}\plx@band{#1}{#2}\vspace{4mm}}
-\makeatother
 % Section heads (DESIGN.md s6): panel art and the one-line lede.
 \secimg{Who answered}{survey}\secimg{Goals move}{survey}\secimg{Plans break}{survey}
 \secimg{Few test themselves}{survey}\secimg{AI chat is already the tutor}{survey}

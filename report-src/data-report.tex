@@ -4,8 +4,6 @@
 \usepackage[margin=17mm,top=21mm,bottom=22mm,headsep=6mm]{geometry}
 \usepackage{plux-doc}
 \usepackage{placeins}\usepackage{pdfpages,float}
-% plx@sechead override: a lighter keep-together so heads don't jump pages and leave gaps
-\makeatletter\renewcommand{\plx@sechead}[2]{\ifdim\pagetotal>0pt\vspace{5mm}\fi\needspace{34mm}\plx@band{#1}{#2}\vspace{4mm}}\makeatother
 \plxdoc{Data and knowledge base}
 \input{figs-cards}
 \input{figs-studio}

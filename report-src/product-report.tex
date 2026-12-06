@@ -3,13 +3,9 @@
 \documentclass[10pt,a4paper]{article}
 \usepackage[margin=17mm,top=19mm,bottom=19mm,headsep=6mm]{geometry}
 \usepackage{plux-doc}
-\usepackage[section]{placeins}\usepackage{float}\usepackage{multicol}\usepackage{pdfpages}
+\usepackage{placeins}\usepackage{float}\usepackage{multicol}\usepackage{pdfpages}
 \setlength{\columnsep}{7mm}\floatplacement{figure}{H}\floatplacement{table}{H}
 % Figure first (DESIGN.md s9, layout 5): each section opens with its figures; text follows in two columns.
-\makeatletter
-% Local: a head only needs room for itself and a first line of figure; log the room left for checking.
-\renewcommand{\plx@sechead}[2]{\par\ifdim\pagetotal>0pt\vspace{6mm}\fi\typeout{PLXROOM #2: \the\pagegoal\space\the\pagetotal}\needspace{48mm}\plx@band{#1}{#2}\vspace{5mm}}
-\makeatother
 \newenvironment{txt}{\begin{multicols}{2}\raggedcolumns}{\end{multicols}}
 \plxdoc{Product and UX design}
 \input{figs-cards}
