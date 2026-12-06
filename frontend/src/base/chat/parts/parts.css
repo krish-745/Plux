@@ -226,3 +226,11 @@ button.cht-cite[data-popup-open], button.cht-cite[aria-expanded='true'] { backgr
 .cht-parts-convo .cht-text { font-size: var(--t-small); line-height: 21px; }
 .cht-parts-convo .is-user { align-self: flex-end; max-width: 86%; padding: 8px 12px; border-radius: 18px 18px 6px 18px; background: var(--stock-up, var(--glass-on)); }
 @media (max-width: 900px) { .cht-parts-grid { grid-template-columns: 1fr; } }
+
+/* a reply with structure (RichText): paragraphs, lists, code */
+.cht-rich > * { margin: 0; }
+.cht-rich > * + * { margin-top: 8px; }
+.cht-rich :is(ul, ol) { padding-left: 18px; }
+.cht-rich li + li { margin-top: 2px; }
+.cht-rich li::marker { color: var(--faint); }
+.cht-code { padding: 1px 5px; border-radius: 5px; background: var(--tile-hover, rgb(127 127 127 / 0.14)); font-family: ui-monospace, 'SF Mono', monospace; font-size: 0.9em; }

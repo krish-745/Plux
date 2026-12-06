@@ -10,7 +10,7 @@ import { forgetMemory, type Remembered, type Show, type Source } from './api'
 import type { Turn } from '@/mvp/dock'
 import Icon from '@/base/Icon'
 import { useTrack } from '@/base/store'
-import { DocRef, MemoryNote, RetrievalGroup, StreamingText, ToolRun, type Doc } from '@/base/chat'
+import { DocRef, MemoryNote, RetrievalGroup, RichText, StreamingText, ToolRun, type Doc } from '@/base/chat'
 import type { DocKind } from '@/base/chat/parts/types'
 import { isStored, isUnsent, notebook, saveTurn } from '@/mvp/notebook'
 import { TurnProposals } from './Proposal'
@@ -23,7 +23,7 @@ const KINDS: readonly DocKind[] = ['pdf', 'note', 'slides', 'page', 'web']
 /** A backend page cite as a chat doc: its kind when we draw it, a web page when it has a link, else a page. */
 export const docOf = (s: Source, i: number): Doc => ({ id: `${i}-${s.label}`, name: s.label, kind: KINDS.find((k) => k === s.kind) ?? (s.url ? 'web' : 'page') })
 
-/** Maths between dollar signs and **bold** need MathText; every other line streams word by word in the chat's own part. */
+/** Maths between dollar signs needs RichText (MathText inside); StreamingText takes every other line, and draws one with lines, lists or bold as RichText too. */
 const needsMath = (t: string) => /\$|\*\*/.test(t)
 
 function ShowItem({ s }: { s: Show }) {
@@ -91,7 +91,7 @@ export default function LiveReply({ t, onAsk, turnId }: { t: Live; onAsk?: (draf
       <ToolRun names={t.reads ? t.tools.filter((n) => n !== 'search_notes') : t.tools} />
       {t.reads && <RetrievalGroup chunks={t.reads} />}
       {t.text &&
-        (needsMath(t.text) ? <MathText text={t.text} className="cht-text cht-said" /> : <StreamingText text={t.text} live={t.state === 'stream'} />)}
+        (needsMath(t.text) ? <RichText text={t.text} live={t.state === 'stream'} /> : <StreamingText text={t.text} live={t.state === 'stream'} />)}
       {t.state === 'error' && (
         <p className="cht-text" role="alert">
           <span title={t.error}>Plux couldn’t answer just now. Ask again in a moment.</span>
