@@ -122,6 +122,10 @@ function FirstKeep() {
   )
 }
 
+/** A live line's own citation (the server's passage and its pages), so the chip names the class notes it came from */
+const liveSrc = (l: { cite: string; label?: string; text: string }) =>
+  l.label ? { id: l.cite, label: 'Class notes', title: l.label, line: l.text.replace(/[#*`>$]|!\[[^\]]*\]\([^)]*\)/g, '').replace(/\s+/g, ' ').trim().slice(0, 160) + '…' } : null
+
 /* ── The page ──────────────────────────────────────────────────────────── */
 
 function Page() {
@@ -478,7 +482,7 @@ function Reader({ book, focus, onBack }: { book: Book; focus?: string; onBack: (
       {s.draft && s.draft.book === book.id && (
         <DraftNotes
           title={s.draft.title}
-          parts={s.draft.parts.map((p) => ({ skill: p.skill, m: p.mastery, saved: p.saved, lines: p.lines.map((l) => ({ text: l.text, src: src(l.cite) })) }))}
+          parts={s.draft.parts.map((p) => ({ skill: p.skill, m: p.mastery, saved: p.saved, lines: p.lines.map((l) => ({ text: l.text, src: src(l.cite) ?? liveSrc(l) })) }))}
           onAccept={acceptNotes}
           onDecline={declineNotes}
         />
