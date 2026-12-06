@@ -1,7 +1,7 @@
 # Coded interviews: what changes in the survey and end-term reports (for the product lead)
 
 Data: `ops/insights/interviews-coded-30.json` (30 interviews, coded fields only, no names or quotes).
-Status: **unverified**. Eleven write-ups mention a "fictional" example or scenario (I-02, 05, 06, 09, 10, 13, 18, 19, 22, 25, 26). Confirm every record is a real student before any number below goes in a PDF. If some are not, drop them and recount.
+Status: **verified**. All 30 are real students; tech lead, product lead and tech-pm confirmed it. The interviews were run by tech-pm on the v2 demo (v2-final).
 
 ## Numbers from the file (my coding; check the judgement calls: I-11 days, I-05 follow-up, "partial")
 - Plan dropped: 14 yes, 7 partial, 6 no, 3 had no plan. So 21 of 30 dropped or cut a plan.
@@ -15,4 +15,4 @@ Status: **unverified**. Eleven write-ups mention a "fictional" example or scenar
 - Data quality report: only if it quotes interview counts.
 
 ## Prompt to give an agent
-"Read `ops/insights/interviews-coded-30.json` and `ops/handoffs/2026-12-06-interviews-coded-for-reports.md`. First ask me which records are real students. Then recount the interview figures with only those records. In `report-src/survey16-2col.tex` and `report-src/sections-creative/` (end-term report), replace every interview count that conflicts with the new file, keep survey counts out of 92 untouched, and say 'of N interviews' with the real N. Do not add quotes, names or institute details. Rebuild with tectonic, check page count and gaps, run `scripts/anonymity-check.sh`, and add a one-line note on the ticket."
+"Read `ops/insights/interviews-coded-30.json` and `ops/handoffs/2026-12-06-interviews-coded-for-reports.md`. All 30 records are verified real, so use all 30. In `report-src/survey16-2col.tex` and `report-src/sections-creative/` (end-term report), replace every interview count that conflicts with the new file, keep survey counts out of 92 untouched, and say 'of N interviews' with the real N. Do not add quotes, names or institute details. Rebuild with tectonic, check page count and gaps, run `scripts/anonymity-check.sh`, and add a one-line note on the ticket."
