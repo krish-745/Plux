@@ -175,15 +175,17 @@ export function liveCardTrail(blocks: RawBlock[] | undefined, topics: RawTopic[]
   }
   const ahead: LiveCardData[] = []
   for (let i = 0; i < Math.max(out.length, week.length); i++) { if (out[i]) ahead.push(out[i]!); if (week[i]) ahead.push(week[i]!) }
-  /* behind: the best topic per card the student already holds, off the cards ahead */
+  /* behind: the best topic per card the student already holds (proven, then said); a held card leaves the cards ahead,
+     so a proven card the week still works on shows once, as held, and never vanishes from the trail */
   const held = new Map<string, RawTopic>()
   for (const t of topics ?? []) {
-    if (!t.card || seen.has(t.card) || RANK[t.state] < 1) continue
+    if (!t.card || t.card === here?.card || RANK[t.state] < 1) continue
     const cur = held.get(t.card)
     if (!cur || RANK[t.state] > RANK[cur.state]) held.set(t.card, t)
   }
   const behind = [...held.values()].sort((a, b) => RANK[b.state] - RANK[a.state]).slice(0, 2).map((t) => asCard(t, { done: true }))
-  const front = here ? [here, ...ahead] : ahead
+  const shown = new Set(behind.map((c) => c.card))
+  const front = here ? [here, ...ahead.filter((c) => !c.card || !shown.has(c.card))] : ahead.filter((c) => !c.card || !shown.has(c.card))
   const cards = [...behind, ...front].slice(0, max)
   return { cards, here: Math.min(behind.length, Math.max(0, cards.length - 1)) }
 }

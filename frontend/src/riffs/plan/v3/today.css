@@ -118,3 +118,5 @@
 .pl-step.pl-step-live { height: auto; min-height: 68px; }
 .pl-tnote-topic { display: block; max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pl-step-live .pl-fit { display: block; height: auto; line-height: 1.35; }
+/* a long step name wraps to two lines inside the note, clear of the Tonight panel */
+.pl-tnote-name b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; max-width: 280px; white-space: normal; }

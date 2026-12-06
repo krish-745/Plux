@@ -103,3 +103,7 @@
 /* a high target sits its label under the line, clear of the terms' SPI numbers */
 .pd-target.under span { bottom: auto; top: 5px; }
 .pd-spi span { white-space: nowrap; }
+/* a high SPI or need puts its fill line and the target line through the number: the number and its word sit above
+   both lines, with a halo of the column's own ground */
+.pd-spi { position: relative; z-index: 3; }
+.pd-spi b, .pd-spi span { text-shadow: 0 0 4px var(--ground), 0 0 10px var(--ground), 0 0 16px var(--ground); }
