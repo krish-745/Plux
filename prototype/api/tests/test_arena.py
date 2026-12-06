@@ -116,6 +116,25 @@ def test_practice_desk_grades_by_key_and_never_moves_a_level(client):
     assert client.get(f"{URL}/practice/nope").status_code == 404
 
 
+def test_the_plan_desk_draws_from_the_students_own_plan(client, monkeypatch):
+    """6 Dec: the plan desk follows the plan (today's step, then this week's topics), not a fixed topic list."""
+    _clear()
+    plan = arena._plan_skills(SID)
+    home = client.get(URL).raise_for_status().json()
+    assert home["plan"]["n"] == len(plan) and len(home["plan"]["topics"]) == min(3, len(plan))
+    desk = client.get(f"{URL}/practice/plan").raise_for_status().json()
+    assert desk["title"] == "Practice: your plan"
+    from prototype.api.explain import topic_name
+    assert desk["questions"] and {q["skill"] for q in desk["questions"]} <= {topic_name(t) for t in plan}
+    q = desk["questions"][0]
+    assert client.post(f"{URL}/practice/plan/check", json={"item_id": q["item_id"], "shown": True}).status_code == 200
+    fin = client.post(f"{URL}/practice/plan/finish", json={"tries": [{"item_id": q["item_id"], "shown": True}]}).raise_for_status().json()
+    assert fin["tried"] == 1 and client.get(URL).json()["played"][-1]["room"] == "plan"
+    # a student with no plan gets an empty plan line, never a 500
+    monkeypatch.setattr(arena, "_plan_skills", lambda sid, limit=12: [])
+    assert client.get(URL).raise_for_status().json()["plan"] == {"topics": [], "n": 0}
+
+
 def test_past_paper_is_marked_by_code_and_recorded_as_practice(client):
     _clear()
     paper = client.get(f"{URL}/paper/osmid").raise_for_status().json()

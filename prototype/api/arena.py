@@ -51,7 +51,8 @@ GOALS = {"goal_software_engineer": "backend", "goal_ai_engineer": "backend", "go
          "goal_designer": "founder", "goal_ms": "backend", "GOAL_DESIGNER": "founder",
          "GOAL_HIGHER_STUDIES": "backend", "GOAL_FINANCE": "quant"}
 TITLES = {"oa": "Online assessment mock", "osmid": "OS mid-sem paper", "tech": "Technical round", "viva": "Project viva",
-          "pitch": "Seed pitch", "prof": "Meet a professor", "trees": "Practice: trees", "sprint": "Mental maths sprint"}
+          "pitch": "Seed pitch", "prof": "Meet a professor", "trees": "Practice: trees", "sprint": "Mental maths sprint",
+          "plan": "Practice: your plan"}
 
 # Skills each practice desk and past paper draws questions from (seed graph skill ids; the first with questions win).
 PRACTICE = {"trees": {"n": 4, "skills": ["x_bst_insert_delete", "trees_properties", "x_trees_and_bst_traversals",
@@ -173,7 +174,15 @@ def home(sid: str) -> dict:
                "at": r["finished_at"].isoformat()} for r in reversed(runs[:40])]  # oldest first: one cell each
     return {"goal": GOALS.get(goal_id or ""), "goal_id": goal_id, "levels": _levels(runs), "played": played,
             "ghost": _ghost(runs), "upcoming": _upcoming(sid), "solo": _solo(runs),
-            "recipe": RECIPE}
+            "plan": _plan_home(sid), "recipe": RECIPE}
+
+
+def _plan_home(sid: str) -> dict:
+    """What the plan desk will draw from, for the roster's line: the first few topic names and how many there are."""
+    from prototype.api.explain import topic_name
+
+    skills = _plan_skills(sid)
+    return {"topics": [topic_name(t) for t in skills[:3]], "n": len(skills)}
 
 
 # ---------------------------------------------------------------------------------------------- questions
@@ -245,7 +254,34 @@ class Finish(BaseModel):
     tries: list[Pick] = Field(max_length=20)
 
 
-def _practice(room: str) -> dict:
+PLAN_DESK_N = 5
+
+
+def _plan_skills(sid: str, limit: int = 12) -> list[str]:
+    """The student's own open topics, in plan order: today's step first, then this week's blocks (6 Dec). The plan desk
+    draws from these, so the Arena follows what the plan has the student on now, not a fixed topic list."""
+    from prototype.api import views
+
+    w = world()
+    out: list[str] = []
+    try:
+        step = (views.today(w, sid, 30) or {}).get("step") or {}
+        if step.get("topic"):
+            out.append(step["topic"])
+    except Exception:  # noqa: BLE001 - no step is a normal state (a holiday, everything done)
+        log.debug("arena plan desk: no step for %s", sid, exc_info=True)
+    try:
+        for b in views.week(w, sid, rolling=True)["blocks"]:
+            if b["topic"] not in out:
+                out.append(b["topic"])
+    except Exception:  # noqa: BLE001 - a student with no plan yet gets no plan desk, never a 500
+        log.warning("arena plan desk: no week for %s", sid, exc_info=True)
+    return out[:limit]
+
+
+def _practice(room: str, sid: str | None = None) -> dict:
+    if room == "plan" and sid is not None:
+        return {"n": PLAN_DESK_N, "skills": _plan_skills(sid)}
     if room not in PRACTICE:
         raise HTTPException(404, "no such practice desk")
     return PRACTICE[room]
@@ -309,7 +345,7 @@ def practice_loop(sid: str, room: str) -> dict:
 @router.get("/practice/{room}")
 def practice_set(sid: str, room: str) -> dict:
     _sid(sid)
-    cfg = _practice(room)
+    cfg = _practice(room, sid)
     qs = _questions(cfg["skills"], cfg["n"], past=False, exclude=_seen_in_practice(sid, room))
     if len(qs) < cfg["n"]:  # the desk has run out of fresh questions: start the bank over rather than go empty
         qs = _questions(cfg["skills"], cfg["n"], past=False, exclude=[])
@@ -321,7 +357,8 @@ def practice_set(sid: str, room: str) -> dict:
 def practice_check(sid: str, room: str, body: Pick) -> dict:
     """One answer, graded by code; `shown` reveals instead (no evidence either way, remembered like main.submit)."""
     _sid(sid)
-    _practice(room)
+    if room != "plan":  # the plan desk has no fixed config; what it served is checked below
+        _practice(room)
     _only_served(_served(sid, room, "practice")[1], [body.item_id])
     out = _check_one(body.item_id, body.response, body.shown)
     if body.shown:
@@ -376,7 +413,8 @@ def practice_finish_loop(sid: str, room: str, body: LoopFinish) -> dict:
 def practice_finish(sid: str, room: str, body: Finish) -> dict:
     """Re-grade the desk from the item ids and picks, record it. Practice never moves a level; it feeds the solo rate."""
     _sid(sid)
-    _practice(room)
+    if room != "plan":  # the plan desk has no fixed config; what it served is checked below
+        _practice(room)
     served_id, served = _served(sid, room, "practice")
     _only_served(served, [t.item_id for t in body.tries])
     rows = [{**_check_one(t.item_id, t.response, t.shown), "hints": t.hints} for t in body.tries]

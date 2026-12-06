@@ -31,6 +31,8 @@ export interface ApiHome {
   ghost: ApiGhost | null
   upcoming: { course_id: string | null; name: string | null; date: string; days: number } | null
   solo: { alone: number; tried: number }
+  /** what the plan desk draws from: the first topic names and how many open topics the plan has (6 Dec) */
+  plan?: { topics: string[]; n: number }
 }
 export interface ApiQuestion { item_id: string; text: string; stem: string | null; options: string[]; skill: string; source: string }
 export interface ApiCheck { item_id: string; correct: boolean | null; shown: boolean; answer: string | null; answer_index: number; solution: string | null }
