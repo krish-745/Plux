@@ -650,7 +650,10 @@ def pass_front(sid: str) -> dict:
 
         p = onboarding_v4.pass_from_profile(world(), sid)
     if p is None:
-        raise HTTPException(404, "no pass was written for this student")
+        # A known student who never onboarded (the seeded ones) has an empty pass, not a 404: in the demo build a 404
+        # here put a load error on the You page. An unknown student still 404s in _sid above. The model's cards
+        # (interests, teach) still come with it.
+        p = {"intro": "", "tags": [], "teach": None}
     return {**p, "could_teach": p.get("teach"), **_pass_cards(world(), sid)}
 
 

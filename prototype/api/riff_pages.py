@@ -126,7 +126,7 @@ def _session_kind(reason: str, exam_week: bool) -> str:
 def plan_days(w, sid: str) -> dict:
     """Seven days with sessions. Uses the allocator's clock times when the student gave free windows; otherwise the
     blocks are dealt across the days in plan order against each day's calendar-weighted minutes, with no clock time."""
-    wk = views.week(w, sid)
+    wk = views.week(w, sid, rolling=True)  # today first, then the next six days (Plan v3's week, 6 Dec)
     cal = wk["calendar"]
     targets = cal.get("day_targets") or []
     schedule = cal.get("schedule") or {}
@@ -156,18 +156,28 @@ def plan_days(w, sid: str) -> dict:
         why = {}
         remaining = [max(0, int(t["minutes"])) for t in targets]
         cursor = next((i for i, d in enumerate(cal["days"]) if d["on"] == cal["today"]), 0)
+        # 6 Dec: the targets share the whole weekly budget; when the week's blocks come to less, filling each day to
+        # its full target piles them on the first days and leaves the last ones empty. Scale the targets from today on
+        # to what is planned (a block that no longer fits anywhere goes on the roomiest day), so the week spreads over all its days.
+        ahead = sum(remaining[cursor:])
+        planned = sum(b["minutes"] for b in wk["blocks"])
+        if ahead and planned < ahead:
+            k = min(1.0, planned / ahead)
+            remaining = [r if i < cursor else int(round(r * k)) for i, r in enumerate(remaining)]
         for b in wk["blocks"]:
             need = b["minutes"]
+            # first fit from today: a block goes on the earliest day with room for it, so a long block that skips a
+            # short day leaves that day's room to the small blocks after it (today was coming out empty, 6 Dec)
             fit = next((i for i in range(cursor, len(remaining)) if remaining[i] >= need), None)
             if fit is None:
-                tail = [(remaining[i], i) for i in range(cursor, len(remaining)) if remaining[i] > 0]
-                fit = max(tail)[1] if tail else None
+                # bigger than any day's room: the roomiest day takes it
+                tail = [(remaining[i], -i) for i in range(cursor, len(remaining)) if remaining[i] > 0]
+                fit = -max(tail)[1] if tail else None
             if fit is None:
                 unscheduled.append(b["topic"])
                 why[b["topic"]] = "no study time left this week from today"
                 continue
             remaining[fit] -= need
-            cursor = fit
             placed[cal["days"][fit]["on"]].append(session(b))
     today = cal["today"]
     now, now_source = now_minute(w.clock(sid))

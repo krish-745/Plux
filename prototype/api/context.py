@@ -555,7 +555,13 @@ def recent_asides(thread_id: str, n: int = 5) -> list[dict]:
     return out[-n:]
 
 
-def card_of(w, sid: str) -> dict:
+# 6 Dec: per-course grades reach the model only when the student's message is about their record, as block 7 adds
+# extra context by question type; the CGPA and counts are on the card every turn.
+RECORD_ASK = re.compile(r"\b(?:c?gpa|sgpa|cpi|grades?|marks?|scores?|credits?|transcript|results?|backlogs?|"
+                        r"courses?|subjects?|semesters?|sem|passed|failed|cleared)\b", re.I)
+
+
+def card_of(w, sid: str, message: str = "") -> dict:
     from prototype.api import views
 
     c = views.student_card(w, sid)
@@ -564,7 +570,7 @@ def card_of(w, sid: str) -> dict:
     card = {k: c[k] for k in ("programme", "year", "semester", "cgpa", "goal", "goal_id", "weekly_hours",
                               "remaining_open_electives", "credit_headroom", "preferences", "completed_courses",
                               "claims") if k in c}
-    rec = transcript_of(w, sid)
+    rec = transcript_of(w, sid) if RECORD_ASK.search(message or "") else {"courses": []}
     if rec["courses"]:
         card["transcript"] = rec["courses"]
         card["credits_done_by_term"] = rec["credits_done_by_term"]
@@ -748,7 +754,7 @@ def gather(w, thread: dict, *, message: str, page: dict | None = None, mode: str
     return Inputs(
         session_goal=session_goal.render(goal), recalled=recall(sid, thread.get("id"), message),
         extra=extra_for(w, sid, facts, page),
-        tone=tone_of(sid), card=card_of(w, sid), memory_lines=list(fr.get("memory_index") or []),
+        tone=tone_of(sid), card=card_of(w, sid, message), memory_lines=list(fr.get("memory_index") or []),
         session_notes=list(fr.get("session_notes") or []), summary=thread.get("summary") or "",
         turns=unsummarised(thread), plan=plan_of(w, sid), page=page or {}, facts=facts or {},
         passages=passages or [], asides=recent_asides(thread["id"]) if mode == "aside" else [],

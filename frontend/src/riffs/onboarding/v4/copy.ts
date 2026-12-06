@@ -109,6 +109,9 @@ export const DECK = {
   /* finish and the wait (contract: finish, then the reveal) */
   finishAsk: { moment: 'plux', text: 'That’s you, {name}. Ready for day one?' },
   finishGo: { moment: 'button', text: 'Build the plan' },
+  finishFailed: { moment: 'plux', text: 'I couldn’t save your answers just now. Try again?' },
+  finishRetry: { moment: 'button', text: 'Try again' },
+  finishStuck: { moment: 'plux', text: 'Still not saving. Keep this page open, wait a few minutes, then try again.' },
   loadSave: { moment: 'loading', text: 'Saving your answers' },
   loadChecked: { moment: 'loading', text: 'Placing {subjects_n} checked subjects' },
   loadWeek: { moment: 'loading', text: 'Building week one around {subject}' },

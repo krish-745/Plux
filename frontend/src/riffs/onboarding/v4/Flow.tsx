@@ -552,7 +552,9 @@ export default function Flow() {
       await say(t('sharpenAsk'))
       step.current = 'sharpen'
       p.current.planGoal = await ask<string>((done) => <Sharpen onDone={(g) => done(g, goal(g)?.name)} />)
-      await save('sharpen', sharpenValue(p.current.planGoal, opts))
+      /* a pick the backend can't plan for: an unmapped lead goal is kept as it is ("keep"); only a "not sure" lead
+         has nothing to keep (T279 C08: a dropped sharpen made finish refuse) */
+      await save('sharpen', sharpenValue(p.current.planGoal, opts) ?? (goalsBody.lead !== NOT_SURE ? { choice: 'keep' } : null))
     }
     const heading = goal(planGoalOf(p.current))?.name
     if (heading) {
@@ -695,7 +697,21 @@ export default function Flow() {
     else if (draftId.current) {
       await saving.current
       let made: string | null = null
-      try { made = rememberStudent(await finishLive(draftId.current)) } catch (e) { console.warn('[funda] onboarding finish: sample reveal kept', e) }
+      /* the plan is built from the saved answers: a failed finish says so and offers a retry, and never lands on
+         another student's Today (it used to fall through to the default student, 6 Dec). A finish with no student id
+         is a failure too. From the third try the line says to wait first; the draft lives only in this page, so it stays here. */
+      for (let tries = 1; ; tries++) {
+        try {
+          const r = await finishLive(draftId.current)
+          if (!r.student_id) throw new Error('finish returned no student id')
+          made = rememberStudent(r)
+          break
+        } catch (e) { console.warn('[funda] onboarding finish', e) }
+        alive(run)
+        await say(t(tries >= 3 ? 'finishStuck' : 'finishFailed'))
+        await ask<void>((done) => <One label={t('finishRetry')} onClick={() => done(undefined, t('finishRetry'))} />)
+        alive(run)
+      }
       if (made && keptFile.current) await readTranscript(made, keptFile.current)
       keptFile.current = null
       alive(run)
@@ -717,7 +733,7 @@ export default function Flow() {
     guide.current?.settle(null)
     setStage('out')
     /* Today's code loads while the glow rises over the screen, so the hold under it is short. */
-    const ready = import('@/riffs/today/v2/Today').catch(() => {})
+    const ready = import('@/riffs/today/v3/Today').catch(() => {})
     await Promise.all([wait(reduced() ? 0 : 900), ready])
     /* Onward to Today where it lives now (its pinned version, places.ts), in place: the glow stays over the swap, then
        rises off the top to show Today (placeNav.ts 'sweep', transitions.css). A reload here flashed a blank page. */

@@ -114,7 +114,7 @@ export function LiveCard({ c, w = 72, here, label = true, sub, detail, style, cl
       {task && (!c.card || !card.art) ? <TaskCard t={{ kind: task, title: c.t, mins: c.minutes }} size="deck" w={w} still={!here} />
         : w < 48 ? <SkillCoin c={card} s={Math.round(w * 1.25)} /> : <SkillCard c={card} proof={proof} size="deck" w={w} still={!here} detail={detail ?? detailOf({ ...skill, proof: FACE[c.state] })} />}
       {label && (
-        <span className="pl-card-label">
+        <span className="pl-card-label" title={c.t}>
           <b>{c.t}</b>
           <span>{sub ?? <>{PROOF_WORD[c.state]}{c.state === 'you_said_so' ? ', you said' : ''}</>}</span>
         </span>

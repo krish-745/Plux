@@ -1,6 +1,6 @@
 import { ApiError, get, post, sid, liveOr, missed, offAs } from '@/api/client'
 import { DECK, stepFor, type Card, type Step, type Tier } from './data'
-import { adaptDeck, dayLabels, weekPlan, adaptPacks, adaptTodos, liveExams, SKIP_REASON, weekCards, type RawCalendar, type RawDays, type RawDeck, type RawPack, type RawToday, type RawTodos } from './live'
+import { adaptDeck, dayLabels, weekPlan, withCalendarWeek, adaptPacks, adaptTodos, liveExams, SKIP_REASON, weekCards, type RawCalendar, type RawDays, type RawDeck, type RawPack, type RawToday, type RawTodos } from './live'
 import { applyLive, today } from './state'
 
 export type TodayResponse = RawToday & { changes?: ChangeCard[]; day?: number; progress?: { heatmap?: { day: number; checks: number }[]; this_week?: { checks: number; topics: number } }; coverage?: unknown }
@@ -73,7 +73,8 @@ export async function loadToday(minutes = 30, sample: { step: Step; cards: Card[
     deck: { ...adaptDeck(deck.data), on: deck.live },
     todos: { cards: adaptTodos(todos.data), on: todos.live && todos.data.status === 'ready' },
     packs: { list: adaptPacks(packs.data), on: packs.live },
-    week: { ...weekCards(days.data), labels: dayLabels(days.data), plan: weekPlan(days.data), on: days.live },
+    /* the planner's week rolls from today; the week strip's words and the "nothing placed" row also read this calendar week's earlier days */
+    week: { ...weekCards(days.data), labels: dayLabels(withCalendarWeek(days.data, calendar.data)), plan: weekPlan(withCalendarWeek(days.data, calendar.data)), days: days.data.days ?? [], today: days.data.today, on: days.live },
     rewards: rewards.data.streak?.this_week ? { ...rewards.data.streak.this_week, stopMin: rewards.data.stop_line?.budget_minutes ?? 30 } : null,
     calendar: { exams: liveExams(calendar.data), reminders: calendar.data.reminders ?? [], days: calendar.data.days ?? [], on: calendar.live },
     log: planLog.data.entries ?? [],

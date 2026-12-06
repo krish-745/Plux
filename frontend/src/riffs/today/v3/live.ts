@@ -16,7 +16,10 @@ export type RawTodos = { status?: string; coming_up?: RawTodoCard[] }
 export type RawPack = { tier: Tier; word: string; every: string; have: number; need: number; ready: boolean; contents: string[] }
 export type RawDay = { on: string; d: string; date: string; label: { word: string; kind: 'event' | 'exam' | 'holiday' } | null; sessions: { id: string; t: string; kind: 'review' | 'practice' | 'new' | 'revision'; m: number; card?: string; at?: string }[] }
 export type RawDays = { today?: string; days?: RawDay[]; budget_minutes?: number; minutes?: number; unscheduled?: { topic: string; name: string; reason?: string }[] }
-export type RawCalendar = { today?: string; exams?: { id: string; exam_date: string; course_id: string }[]; days?: { on: string }[] }
+export type RawCalendar = {
+  today?: string; exams?: { id: string; exam_date: string; course_id: string }[]
+  days?: { on: string; holiday?: string | { name?: string; label?: string } | null; assessments?: { kind?: string }[]; events?: { label?: string; event?: string }[] }[]
+}
 
 const cap = (s: string) => (s ? s[0]!.toUpperCase() + s.slice(1) : s)
 
@@ -117,18 +120,33 @@ const SESSION_KIND: Record<string, Kind> = { review: 'recall', practice: 'checki
 const ART_BY_KIND: Record<Kind, string> = { step: 'rocket', warm: 'chai', recall: 'loop', recap: 'book', teach: 'pencil', insider: 'megaphone', chocolate: 'bolt', quest: 'flag', checkin: 'exam' }
 
 /** This week's other days as wheel cards: up to two sessions a day, and a Free card for a day with none. Today is the deck's. */
-export function weekCards(raw: RawDays | undefined): { cards: WeekCard[]; todayIdx: number } {
+/**
+ * The week's other days as wheel cards. `todayIdx` is today's weekday (0 = Monday), what the proof strip rings.
+ * `ahead` are the days after today and `behind` the days before it, each in date order: the planner sends a rolling
+ * week (today, then the six days after it, 6 Dec), and a Monday-aligned one still works.
+ */
+export function weekCards(raw: RawDays | undefined): { cards: WeekCard[]; ahead: WeekCard[]; behind: WeekCard[]; todayIdx: number } {
   const days = raw?.days ?? []
-  const cards: WeekCard[] = []
-  let todayIdx = 4
-  days.forEach((d, i) => {
-    const wd = SHORT[(new Date(`${d.on}T12:00:00`).getDay() + 6) % 7]!
-    if (d.on === raw?.today) { todayIdx = i; return }
+  const ahead: WeekCard[] = []
+  const behind: WeekCard[] = []
+  const today = raw?.today
+  const todayIdx = today ? weekdayOf(today) : 4
+  days.forEach((d) => {
+    if (d.on === today) return
+    const into = today && d.on < today ? behind : ahead
+    const wd = SHORT[weekdayOf(d.on)]!
     const ss = d.sessions.slice(0, 2)
-    if (!ss.length) cards.push({ id: `wk-${d.on}-free`, day: wd, kind: 'warm', title: d.label?.word ?? 'Free', art: 'chai' })
-    for (const s of ss) { const kind = SESSION_KIND[s.kind] ?? 'recall'; cards.push({ id: `wk-${d.on}-${s.id}`, day: wd, kind, title: s.t, art: ART_BY_KIND[kind], topic: s.card }) }
+    if (!ss.length) into.push({ id: `wk-${d.on}-free`, day: wd, kind: 'warm', title: d.label?.word ?? 'Free', art: 'chai' })
+    for (const s of ss) { const kind = SESSION_KIND[s.kind] ?? 'recall'; into.push({ id: `wk-${d.on}-${s.id}`, day: wd, kind, title: s.t, art: ART_BY_KIND[kind], topic: s.card }) }
   })
-  return { cards, todayIdx }
+  return { cards: [...behind, ...ahead], ahead, behind, todayIdx }
+}
+const weekdayOf = (on: string) => (new Date(`${on}T12:00:00`).getDay() + 6) % 7
+/** the Monday of the week a date falls in, as an ISO date */
+function mondayOf(on: string) {
+  const d = new Date(`${on}T12:00:00`)
+  d.setDate(d.getDate() - weekdayOf(on))
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 }
 
 /** The proof-days of this week, by weekday index (0 = Monday): days the student passed a check, from the heatmap. */
@@ -151,9 +169,32 @@ export function liveExams(cal: RawCalendar | undefined): { id: string; course: s
 
 /** The calendar's word for each day of the week (0 = Monday): a fest, an exam, a holiday. */
 export function dayLabels(raw: RawDays | undefined): Record<number, { word: string; kind: 'event' | 'exam' | 'holiday' }> {
+  /* keyed by weekday (0 = Monday) for this calendar week's strip; a rolling week's days past Sunday are next week's */
   const out: Record<number, { word: string; kind: 'event' | 'exam' | 'holiday' }> = {}
-  ;(raw?.days ?? []).forEach((d, i) => { if (d.label) out[i] = d.label })
+  const week = raw?.today ? mondayOf(raw.today) : null
+  ;(raw?.days ?? []).forEach((d) => { if (d.label && (!week || mondayOf(d.on) === week)) out[weekdayOf(d.on)] = d.label })
   return out
+}
+
+/** The plan's days with this calendar week's earlier days added from the calendar (GET /calendar/student), as days
+ *  with their word and no sessions. The planner's week rolls from today, so Monday's holiday would drop off the week
+ *  strip and the "nothing placed" row on a Wednesday; the calendar still has it. Same words as the planner's labels. */
+export function withCalendarWeek(raw: RawDays | undefined, cal: RawCalendar | undefined): RawDays | undefined {
+  if (!raw?.today || !cal?.days?.length) return raw
+  const have = new Set((raw.days ?? []).map((d) => d.on))
+  const week = mondayOf(raw.today)
+  const extra: RawDay[] = cal.days.filter((d) => !have.has(d.on) && d.on < raw.today! && mondayOf(d.on) === week).map((d) => ({
+    on: d.on, d: SHORT[weekdayOf(d.on)]!, date: String(Number(d.on.slice(8))), label: calendarLabel(d), sessions: [],
+  }))
+  return extra.length ? { ...raw, days: [...extra, ...(raw.days ?? [])].sort((a, b) => a.on.localeCompare(b.on)) } : raw
+}
+/** prototype/api/riff_pages.py _label: a holiday, else an exam, else the first event */
+function calendarLabel(d: NonNullable<RawCalendar['days']>[number]): RawDay['label'] {
+  const h = d.holiday
+  if (h) return { word: typeof h === 'string' ? h : h.name ?? h.label ?? 'Holiday', kind: 'holiday' }
+  if ((d.assessments ?? []).some((a) => a.kind === 'exam')) return { word: 'Exam', kind: 'exam' }
+  const e = (d.events ?? []).map((x) => x.label ?? x.event).find((w): w is string => !!w)
+  return e ? { word: e, kind: 'event' } : null
 }
 
 /** The planner's week in numbers, for the "This week's plan" row: sessions placed, their minutes against the budget,
@@ -162,7 +203,7 @@ export function weekPlan(raw: RawDays | undefined) {
   const days = raw?.days ?? []
   const sessions = days.reduce((n, d) => n + d.sessions.length, 0)
   const tonight = days.find((d) => d.on === raw?.today)?.sessions ?? []
-  const off = days.filter((d) => d.label && !d.sessions.length).map((d) => ({ day: SHORT[(new Date(`${d.on}T12:00:00`).getDay() + 6) % 7]!, word: d.label!.word, kind: d.label!.kind }))
+  const off = days.filter((d) => d.label && !d.sessions.length).map((d) => ({ day: `${SHORT[weekdayOf(d.on)]!} ${Number(d.on.slice(8))}`, word: d.label!.word, kind: d.label!.kind }))
   return {
     sessions, minutes: raw?.minutes ?? 0, budget: raw?.budget_minutes ?? 0,
     unfit: raw?.unscheduled ?? [],

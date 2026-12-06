@@ -84,9 +84,12 @@ def test_card_of_carries_the_confirmed_transcript(monkeypatch):
     from prototype.api import views
 
     monkeypatch.setattr(views, "student_card", lambda w, sid: dict(CARD))
-    c = context.card_of(_world([ROW]), "U9")
+    c = context.card_of(_world([ROW]), "U9", "what grade did I get in CSX03?")
     assert c["transcript"] == ["term 2 CSX03: 8/10, 4 credits, passed"]
     assert c["credits_done_by_term"] == {1: 20.0, 2: 22.0}
+    # per-course grades go to the model only when the message is about the record
+    assert "transcript" not in context.card_of(_world([ROW]), "U9", "teach me heaps")
+    assert context.card_of(_world([ROW]), "U9", "teach me heaps")["cgpa"] == 8.4
 
 
 def test_the_card_with_a_transcript_fits_its_cap(monkeypatch):
@@ -94,7 +97,7 @@ def test_the_card_with_a_transcript_fits_its_cap(monkeypatch):
 
     rows = [SimpleNamespace(**{**vars(ROW), "term": 1 + i // 6, "course_code": f"CSX{i:02d}"}) for i in range(40)]
     monkeypatch.setattr(views, "student_card", lambda w, sid: dict(CARD, preferences=["short_video"]))
-    card = context.card_of(_world(rows), "U9")
+    card = context.card_of(_world(rows), "U9", "show my grades")
     assert len(card["transcript"]) == 40
     assert context.tokens(context._dumps(card)) <= context.CAPS["S2"]
 

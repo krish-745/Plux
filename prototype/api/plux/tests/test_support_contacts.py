@@ -146,7 +146,8 @@ def test_worked_examples_are_not_phone_numbers(text):
     assert not model_phone(text)
 
 
-def test_a_number_split_over_lines_is_still_a_phone():
+@pytest.mark.parametrize("text", ["Reach them on 98765\n43210.", "Reach me at 98 76 54 32 10", "Try 9 9 9 9 6 6"])
+def test_split_or_paired_numbers_are_still_phones(text):
     from support_data.safety import model_phone
 
-    assert model_phone("Reach them on 98765\n43210.")
+    assert model_phone(text)

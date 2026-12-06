@@ -66,6 +66,7 @@ import MockRoom from './Mock'
 import TalkRoom from './Talk'
 import PracticeRoom from './Practice'
 import SprintRoom from './Sprint'
+import MarketRoom from './Market'
 import SheetRoom from './studio/Sheet'
 import CanvasRoom from './studio/Canvas'
 import PadRoom from './studio/Pad'
@@ -77,9 +78,12 @@ import { Loading, Notice, fresh } from './Wait'
 /** where each room opens in /mvp; the three /mvp doesn't have yet say so */
 const ROUTE: Record<string, string> = {
   oa: 'arena/mock', osmid: 'arena/mock/os-midsem', tech: 'arena/room/tech', viva: 'arena/room/viva', pitch: 'arena/room/pitch',
-  prof: 'arena/room/prof', trees: 'arena/practice/trees', sprint: 'arena/studio/game',
+  prof: 'arena/room/prof', trees: 'arena/practice/trees', plan: 'arena/practice/plan', sprint: 'arena/studio/game',
   rapid: 'arena/rapid', gate: 'arena/gate', quanttest: 'arena/quant',
+  market: 'arena/market', customer: 'arena/room/customer', quantpath: 'arena/practice/quantpath',
 }
+/** "a", "a and b", "a, b and c" */
+const words = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`)
 const builtOffer = (o: (typeof OFFERS)[GoalId]): (typeof OFFERS)[GoalId] => {
   const ok = (id: string) => !!ROUTE[id]
   const first = o.first.filter(ok), also = o.also.filter(ok), ask = o.ask.filter(ok)
@@ -121,6 +125,7 @@ const ROOM_STEPS: Record<string, readonly string[]> = {
   oa: ['Picking five questions', 'Loading the test cases', 'Starting the clock'],
   osmid: ['Opening the past paper', 'Setting its format', 'Starting the clock'],
   tech: ['Finding your interviewer', 'Reading your backend notes', 'Choosing the first question'],
+  plan: ['Reading this week’s plan', 'Picking five questions', 'Setting out the board'],
   trees: ['Pulling trees from past papers', 'Ordering them easy to hard', 'Setting out the board'],
   viva: ['Reading your chat app', 'Writing the examiner’s questions', 'Warming up the mic'],
   pitch: ['Finding your angel investor', 'Reading your pitch notes', 'Warming up the mic'],
@@ -298,14 +303,17 @@ function Home({ goal, setGoal, onEnter, onStudio, home }: { goal: GoalId; setGoa
   /* NEXT_PUBLIC_DEMO_HIDE_UNBUILT=1: rooms with no backend (no route) are left off the roster */
   /* live: the student's own track from the server; another goal picked from the menu shows that track's usual rooms */
   const offer = (goal === home.goal && home.rooms?.length ? trackOffer(home.rooms, home.cards ?? {}) : null) ?? (hideUnbuilt ? builtOffer(OFFERS[goal]) : OFFERS[goal])
+  /* the plan desk leads when the plan has open topics: what to solve now follows the plan, the goal's rooms come after */
+  const planRoom: Opponent | null = home.plan?.n ? { ...ROOMS.plan!, brief: `Five questions on ${words(home.plan.topics)}${home.plan.n > home.plan.topics.length ? ' and more' : ''}, from your plan this week.` } : null
   /* a course's past paper the student isn't taking this semester is goal practice, and says so */
   const ROOM = (id: string): Opponent => {
+    if (id === 'plan' && planRoom) return planRoom
     const r = ROOMS[id]!
     const course = PAPER_COURSE[id]
     return course && home.courses && !home.courses.some((c) => course.test(c)) ? { ...r, title: `Goal practice · ${r.title.replace(/ mid-sem paper$/, ' paper')}` } : r
   }
-  const track = [offer.next, ...offer.first, ...offer.also, ...offer.ask].filter((id) => ROOMS[id]).map(ROOM)
-  const [pick, setPick] = useState(offer.next)
+  const track = [...(planRoom ? ['plan'] : []), offer.next, ...offer.first, ...offer.also, ...offer.ask].filter((id) => ROOMS[id]).map(ROOM)
+  const [pick, setPick] = useState(planRoom ? 'plan' : offer.next)
   const [more, setMore] = useState(false)
   const [bell, setBell] = useState<Bell>('idle')
   const [looked, setLooked] = useState(false)
@@ -317,8 +325,8 @@ function Home({ goal, setGoal, onEnter, onStudio, home }: { goal: GoalId; setGoa
   const PLAYED = playedOf(home.played)
 
   const groups = [
-    { word: 'Up next', items: [ROOM(offer.next)] },
-    { word: 'Picked for you', items: offer.first.map(ROOM) },
+    ...(planRoom ? [{ word: 'Up next', items: [planRoom] }, { word: 'Picked for you', items: [offer.next, ...offer.first].map(ROOM) }]
+      : [{ word: 'Up next', items: [ROOM(offer.next)] }, { word: 'Picked for you', items: offer.first.map(ROOM) }]),
     { word: 'Also', items: offer.also.map(ROOM) },
     ...(more ? [{ word: 'On request', items: offer.ask.map(ROOM) }] : []),
   ].filter((g) => g.items.length)
@@ -445,10 +453,11 @@ export default function Arena() {
   const talkAxis = hardest(talkAxes) ?? talkAxes[0]
   const practiceOpp = hash.startsWith('arena/practice/') && hash !== 'arena/practice/oa' ? ROOMS[hash.split('/')[2]!] : undefined
   const game = hash === 'arena/studio/game'
+  const market = hash === 'arena/market'
   const ws = hash.startsWith('arena/studio/') ? hash.split('/')[2] : null
   const leave = () => (location.hash = '')
   /* rooms only /mvp draws (rapid fire, GATE, Quant, a report) don't read the record, so they open without waiting for it */
-  const plain = room && !mock && !practiceOpp && !game && !ws && !(talkOpp && talkAxis)
+  const plain = room && !mock && !practiceOpp && !game && !market && !ws && !(talkOpp && talkAxis)
   /* a room is a workspace you sit in, a match as much as a studio: full screen, no header, nav or dock (the lead's
      ask, 5 Dec) */
   const studio = !!room
@@ -532,6 +541,8 @@ export default function Arena() {
           <PracticeRoom key={hash} o={practiceOpp} room={hash.split('/')[2]!} onLeave={() => (location.hash = '')} />
         ) : game ? (
           <SprintRoom key={hash} o={ROOMS.sprint!} goal={goal} levels={levels} axis={sprintAxis} onLeave={() => (location.hash = '')} />
+        ) : market ? (
+          <MarketRoom key={hash} goal={goal} levels={levels} onLeave={() => (location.hash = '')} />
         ) : ws === 'sheet' ? (
           <SheetRoom key={hash} goal={goal} onLeave={leave} />
         ) : ws === 'canvas' ? (

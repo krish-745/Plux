@@ -304,11 +304,11 @@ export function Week() {
         {lv && !fest && lv.week.plan.off.length > 0 && (() => {
           const off = lv.week.plan.off
           const word = off[0]!.word
-          const days = off.map((d) => d.day)
+          const days = off.filter((d) => d.word === word).map((d) => d.day)
           const list = days.length > 1 ? `${days.slice(0, -1).join(', ')} and ${days.at(-1)}` : days[0]!
           return (
             <Row id="weather" icon="storm" tint="var(--c-pis)" title={`${word} on ${list}`} meta={`Nothing placed ${days.length > 1 ? 'those days' : 'that day'}. The week fits around ${days.length > 1 ? 'them' : 'it'}.`} kicker="The week" heading={`${word} on ${list}`}>
-              <ul className="td-ul">{off.map((d) => <li key={d.day}>{d.day}: {d.word}</li>)}</ul>
+              <ul className="td-ul">{off.map((d) => <li key={`${d.day}-${d.word}`}>{d.day}: {d.word}</li>)}</ul>
               <p className="td-note">Plux plans nothing on a {word.toLowerCase()}. The sessions go to the other days of the week.</p>
             </Row>
           )
