@@ -10,7 +10,7 @@ from experiments.prototype_1_3.outcomes import blocked_answer
 from experiments.prototype_1_3.schemas import StudentProfile
 from experiments.prototype_1_3.stats import sigmoid
 
-from prototype.api import db, feedback, kg_read, outside, reasons, retrieve, sources, strength
+from prototype.api import card_ids, db, feedback, kg_read, outside, reasons, retrieve, sources, strength
 from prototype.api import progress as pts
 from prototype.api.engine import World
 from prototype.api.explain import cached, goal_name, humanize, template_for, topic_name
@@ -393,6 +393,7 @@ def model(w: World, sid: str) -> dict:
     now = w.clock(sid)
     raw = w.store.states(sid)  # before the clock's decay, for the strength bar
     this_week = {b["micro"] for b in w.latest(sid)[1].get("week", {}).get("blocks", [])}
+    member = card_ids.membership(getattr(w, "c2l", {}) or {})
     rows = []
     for t, s in states.items():
         has = s.assessments_taken > 0
@@ -413,6 +414,7 @@ def model(w: World, sid: str) -> dict:
                                                           ("earlier diagnostic" if prior is not None else None)),
             "strength": "strong" if s.proficiency_demonstrated else ("medium" if has else ("weak" if claimed else None)),
             "prior_diagnostic": round(prior * 100) if prior is not None else None,
+            "card": card_ids.card_for(t, topic_name(t), member),  # the kg/cards.json card, for its art
         })
     rows += outside_cards(w, sid, p, now)
     order = {"proven": 0, "practising": 1, "you_said_so": 2, "not_started": 3}
@@ -473,7 +475,8 @@ def outside_cards(w: World, sid: str, p, now: float) -> list[dict]:
                                   "evidence": f"{c['checked']} of {n} skills checked outside your courses."},
                      "bar": None, "claimed_level": None, "outside": True,
                      "evidence_source": "your checks" if c["checked"] else ("you said" if c["claimed"] else None),
-                     "strength": "strong" if state == "proven" else ("medium" if c["checked"] else None)})
+                     "strength": "strong" if state == "proven" else ("medium" if c["checked"] else None),
+                     "card": card_ids.card_for_outside(c["name"], c["skills"], getattr(w, "card_outside", {}) or {})})
     return rows
 
 
