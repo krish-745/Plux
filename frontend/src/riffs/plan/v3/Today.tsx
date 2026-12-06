@@ -22,6 +22,7 @@ const board = (card?: string) => void goPlace(`/mvp#board${card ? `/${encodeURIC
 import { curveV, faceH, Head, LiveCard, TrailCard, useWidth, type Pt } from './parts'
 import { liveCardTrail, type LiveCardData, type RawOutside, type RawTopic } from './live'
 import PlanList from './List'
+import Added from './Added'
 import './today.css'
 
 /* ── the trail down the page: a winding path of cards, the facts drawn on them, a word or two beside each ── */
@@ -412,7 +413,11 @@ export default function TodayDist() {
       <div className="pl-today">
         {/* live: the student's own skill cards (/model `card`), behind you and through this week's plan; offline, the sample
             trail. List: today's sessions with Start (List.tsx). */}
-        {view === 'list' ? <PlanList /> : live ? <LiveTrail /> : <Trail />}
+        <div className="pl-today-main">
+          {/* the to-dos accepted on Today come first: the week doesn't take them, so they show here (live only) */}
+          {live && <Added />}
+          {view === 'list' ? <PlanList /> : live ? <LiveTrail /> : <Trail />}
+        </div>
         <Tonight />
       </div>
     </>
