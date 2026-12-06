@@ -7,32 +7,34 @@
 \usepackage[margin=17mm,top=19mm,bottom=19mm,headsep=6mm]{geometry}
 \usepackage{plux-doc}
 \usepackage{float}\usepackage{multicol}\usepackage{pdfpages}
-\setlength{\columnsep}{7mm}\floatplacement{figure}{H}\floatplacement{table}{H}
+\setlength{\columnsep}{7mm}
+\usepackage{xurl}\urlstyle{same}
+\captionsetup{justification=raggedright,singlelinecheck=false,skip=2.4mm}\floatplacement{figure}{H}\floatplacement{table}{H}
 \setlength{\multicolsep}{3mm plus 1mm minus 1mm}
 \newenvironment{txt}{\begin{multicols}{2}\raggedcolumns}{\end{multicols}}
 % \colfig{content}{caption}: a column-width figure set in the text flow.
 \newcommand{\colfig}[2]{\par\vspace{2.4mm}\noindent\begin{minipage}{\linewidth}\centering#1%
   \captionof{figure}{#2}\end{minipage}\par\vspace{2.4mm}}
-\newcommand{\colshot}[3]{\colfig{\screen{\linewidth}{#1}{#2}\par\vspace{5mm}}{#3}}
+\newcommand{\colshot}[2]{\colfig{\screen{\linewidth}{#1}{}\par}{#2}}
 \plxdoc{Product and UX design}
 \secimg{Who it is for}{survey}\secimg{From hello to proof}{today}
-\secimg{Change, by conversation or by event}{voice}\secimg{How we design, and why it is hard to copy}{ux}
+\secimg{Change, by conversation or by event}{voice}\secimg{How we design}{ux}
 \input{figs-cards}
 \input{figs-studio}
 \input{figs-creative-report}
 \input{figs-creative-survey}
 \input{figs-product2}
 \input{figs-alpha}
-\pretocmd{\subsection}{\needspace{55mm}}{}{}
+\pretocmd{\subsection}{\needspace{20mm}}{}{}
 \newcommand{\widefig}[2]{\par\vspace{2.4mm}\noindent\begin{minipage}{\textwidth}\centering#1%
   \captionof{figure}{#2}\end{minipage}\par\vspace{2.4mm}}
 \newcommand{\shotfloat}{\shotrow}
 \renewcommand{\bottomfraction}{0.8}
-\newcommand{\src}[1]{{\plxNote\color{plxInk2}Source: #1\par}}
+\newcommand{\src}[1]{{\raggedright\plxNote\color{plxInk2}Source: #1\par}}
 % A pair and a triple of shots across the page, all at 16:10.
 \newcommand{\shotB}[4]{\screen{84.5mm}{#1}{#2}\hfill\screen{84.5mm}{#3}{#4}}
 \newcommand{\shotC}[6]{\screen{56mm}{#1}{#2}\hfill\screen{56mm}{#3}{#4}\hfill\screen{56mm}{#5}{#6}}
-\newcommand{\shotrow}[2]{\par\vspace{1.6mm}\noindent\begin{minipage}{\textwidth}#1\par\vspace{7mm}%
+\newcommand{\shotrow}[2]{\par\vspace{1.6mm}\noindent\begin{minipage}{\textwidth}#1\par\vspace{1.6mm}%
   \captionof{figure}{#2}\end{minipage}\par\vspace{2.4mm}}
 
 \begin{document}
@@ -40,7 +42,7 @@
 
 \section{Who it is for}
 \keyrow{64 of 92}{students dropped a study plan last semester, so Plux re-plans instead of reminding}{58 of 92}{did no timed practice in three months, so proof sits inside every goal}{72 of 92}{already study with an AI chat tool, so Plux has to know what a chat tool can't}
-\src{anonymous student survey, 92 consenting responses (\texttt{ops/insights/I-508-student-survey-counts.md}).}
+\src{anonymous student survey, 92 consenting responses (\nolinkurl{ops/insights/I-508-student-survey-counts.md}).}
 \vspace{2mm}
 \lede{A student opens Plux after a bad week. There is no dashboard of everything they
 missed: just one question, one next step and a plan that has already moved. This
@@ -82,14 +84,14 @@ re-plan, but never count as proof on their own (Figure~\ref{fig:p-prove}).
 \emph{Today} answers ``what now?''. It opens on the day's first check, the time it
 takes and a one-line reason. \emph{Plan} answers ``what's ahead?'' at five scales:
 today on the trail, the week, the semester, the degree and the goals.
-\colshot{walkthrough-s037-02-today-top}{Today: one check, its time and why}{Today opens on one check.}
-\colshot{walkthrough-s037-03a-plan-today-top}{Today's step among the skills it leads to}{The trail.}
+\colshot{walkthrough-s037-02-today-top}{Today: one check, its time and why.}
+\colshot{walkthrough-s037-03a-plan-today-top}{The trail: today's step among the skills it leads to.}
 
 The week is drawn as tiles on the days the student studies, filled to the hours they
 gave: 8 h of 8 h for S037. Course tiles and review tiles each have their own colour,
 and a strip under the week says what it leaves out and why (``no free time for 9
 topics'').
-\colshot{walkthrough-s037-03b-plan-week-top}{480 of 480 minutes, day by day}{The week fills the student's own hours.}
+\colshot{walkthrough-s037-03b-plan-week-top}{The week fills the student's own hours: 480 of 480 minutes.}
 
 The semester and degree views use real course codes and credits from the knowledge
 base, eight semesters to the goal. The goals view puts the student's goal beside the
@@ -102,8 +104,9 @@ proven, practising, \emph{you said so} or not started, told apart by shape as we
 colour.
 \end{txt}
 
+\shotrow{\shotC{walkthrough-s037-03c-plan-semester-top}{Semester: real course codes and credits}{walkthrough-s037-03d-plan-degree-top}{Degree: eight semesters to the goal}{walkthrough-s037-03e-plan-goals}{Goals side by side, with evidence}}{The semester, the degree and the goals, from the knowledge base.}
+
 \subsection{Cards, and the places proof lives}
-\widefig{\cdKinds}{Skill cards and task cards, as the app draws them.}
 \begin{txt}
 Progress needs a shape a student can hold. Each skill is a card. Its front says what
 the skill is and where it stands; its back says what it rests on and what it unlocks.
@@ -112,13 +115,13 @@ styles.
 
 A card climbs a proof ladder: not started, in progress, proven, advanced. Only tested
 answers move it up. When a due review is missed, a proven card slips to \emph{shaky},
-and one passed review brings it back (Figure~\ref{fig:p-ladder}). Each state has a
+and one passed review brings it back. Each state has a
 shape, a word and a value, so it never depends on colour alone. What a student only
 claims stays apart, marked \emph{you said so}. The every-card
 view lets a student filter by proven, in progress, shaky or not started.
 
 \end{txt}
-\widefig{\cdLadderLoop}{The proof ladder, with the way back down.\label{fig:p-ladder}}
+\widefig{\cdKinds}{Skill cards and task cards, as the app draws them.}
 \begin{txt}
 \emph{Arena} answers ``can I do it?'': timed practice and mocks for the student's goal,
 where proof is earned. \emph{Notebook} answers ``what did I keep?'': saved lines,
@@ -129,9 +132,70 @@ The \emph{Board} teaches out loud, and Talk speaks too: hold to talk. Speech to 
 runs in the student's browser (Parakeet); text to speech (Supertonic) runs in the
 deployment on CPU. Only the text of the turn reaches the model. With voice off, or a
 voice service down, everything still works in text.
-\colshot{walkthrough-s037-05e-board-top}{The Board teaches out loud}{The Board.}
 \end{txt}
-\shotfloat{\shotC{walkthrough-s037-05a-arena}{Arena: who do you want to face?}{walkthrough-s037-05b-notebook-top}{Notebook: what you kept}{walkthrough-s037-05c-you-top}{You: your pass}}{Proof, memory and identity each have their own place.}
+\shotrow{\screen{41mm}{walkthrough-s037-05a-arena}{Arena}\hfill\screen{41mm}{walkthrough-s037-05b-notebook-top}{Notebook}\hfill\screen{41mm}{walkthrough-s037-05c-you-top}{You}\hfill\screen{41mm}{walkthrough-s037-05e-board-top}{The Board}}{Proof, memory, identity and the Board each have their own place.}
+
+\section{How we design}
+
+\begin{txt}
+\noindent\begin{minipage}{\linewidth}
+\captionof{table}{Colour roles: one meaning per colour, on screen and in print.}\label{tab:p-roles}
+\begin{tabularx}{\linewidth}{@{}l@{\hspace{3mm}}Y@{}}
+\toprule
+\thead{Role} & \thead{Means} \\
+\midrule
+\textcolor{fsDecide}{\rule{4mm}{2.4mm}}\enspace Decide & Plux's own code that decides: plan, week, next step \\
+\textcolor{fsCheck}{\rule{4mm}{2.4mm}}\enspace Check & a proof, a pass, a verifier, stored state \\
+\textcolor{fsPeople}{\rule{4mm}{2.4mm}}\enspace People & the student, a reviewer, anything a person decides \\
+\textcolor{fsModel}{\rule{4mm}{2.4mm}}\enspace Model & the language model and what it reads \\
+\textcolor{fsStop}{\rule{4mm}{2.4mm}}\enspace Stop & refused or failed, always with a word \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\vspace{3mm}
+\paragraph{Six rules} Each came from something we measured or heard, and each is in
+our product requirements.
+\begin{itemize}
+\item \textbf{One next step.} Today shows one action sized to the student's time, with
+a \emph{Why this} line, and never waits on a model call.
+\item \textbf{Check first, then the lesson.} A pass proves the card and skips the
+lesson; a miss starts the lesson where the miss points.
+\item \textbf{The plan bends.} Every change is a new, undoable plan version with what
+moved and why. A lapse costs nothing.
+\item \textbf{Claims are not proof.} What a student says shows as \emph{you said so};
+only tested answers move a card up.
+\item \textbf{The model proposes; the student decides.} Nothing moves until the student
+taps Approve, and a spoken ``yes'' never approves a plan change.
+\item \textbf{Live, or honest about it.} Every place shows the student's data, waits
+for it, or says it did not load. Never sample content.
+\end{itemize}
+\src{\nolinkurl{docs/prd_v2/03-experience.md} and \nolinkurl{04h-contracts.md}.}
+
+\paragraph{Look} Matte and soft, in the app's own colours; the same tokens draw the app,
+our report figures and this document (Table~\ref{tab:p-roles}). One family, Allo, in
+four cuts, never below 10 pt. Cards are filled, not outlined, with small radii, and each
+view has at most one loud element. An entrance plays once per visit, hover never moves
+the layout, and glows only mark what is live.
+
+\paragraph{Why it is hard to copy} Four things take more than a prompt.
+\begin{enumerate}
+\item \textbf{Plans checked against real rules:} four programmes' catalogues and
+ordinances, each fact hashed to its source, and a verifier that rejects any plan that
+breaks a rule.
+\item \textbf{Claims kept apart from proof,} side by side on the goal map.
+\item \textbf{Proof measured on real learners:} the mastery rule was chosen by replaying
+public student data against the brief's test, completed or proficient.
+\item \textbf{An agent that can't act alone.} It proposes, the student approves, code
+applies; everything works with the model off.
+\end{enumerate}
+
+\paragraph{How it got here} Numbers changed the design. Reviews due the moment they fell
+due cost 13.67 reviews per proven skill; a daily check, starting the card at proof, cut
+that to 5.92. A real agent turn took up to 13 seconds against a 12-second cut-off, so the
+deadline went to 20. The survey turned ``remind'' into ``re-plan''.
+\open{The usefulness check (four tasks, five to eight consenting students, final build)
+has not been run yet. We make no usability claim until it is.}
+\src{iteration numbers from \nolinkurl{experiments/core_loop_final/README.md}.}
+\end{txt}
 
 \section{Change, by conversation or by event}
 \subsection{A conversation that remembers}
@@ -166,13 +230,13 @@ their reasons, past decisions, and short notes about the student, their goals an
 they learn. The student can pause memory, export it or forget a note, and a forget
 removes it everywhere. In testing, no bait fact offered in chat was stored (0 of 9),
 and no forgotten fact stayed readable (0 of 9).
-\src{\texttt{docs/prd\_v2/04d-retrieval-and-memory.md}; side-question and memory evals as in the end-term report, Section 6.}
+\src{\nolinkurl{docs/prd_v2/04d-retrieval-and-memory.md}; side-question and memory evals as in the end-term report, Section 6.}
 \end{txt}
 
 \subsection{Eight changes, on three students}
-\noindent\begin{minipage}[t]{84.5mm}\centering\alCasesStrip\end{minipage}\hfill
-\begin{minipage}[t]{84.5mm}\centering\alHoursDumbbell\end{minipage}
-\captionof{figure}{Left: 21 of 24 case changes re-plan and 3 are refused. Right: cut the hours and the week keeps the same share.}\label{fig:p-cases}
+\noindent\begin{minipage}[t]{86mm}\centering\alCasesStrip\end{minipage}\hfill
+\begin{minipage}[t]{86mm}\centering\alHoursDumbbell\end{minipage}
+\captionof{figure}{21 of 24 case changes re-plan and 3 are refused; fewer hours keep the same share.}\label{fig:p-cases}
 \begin{txt}
 Adobe names eight changes a plan must handle. We ran all eight on each of our three
 students and recorded the screens before and after. 21 of 24 re-plan from the
@@ -194,84 +258,5 @@ shows it. When an admin sets S037 to 4 hours a week, the week re-plans on the ne
 request.
 \end{txt}
 \shotfloat{\shotB{walkthrough-s037-06b-admin-hours-4-top}{The admin page: students, catalogue, changes, turns, edit log}{walkthrough-s037-06d-week-after-hours-top}{S037's week after an admin sets 4 h a week}}{An admin edit reaches the student's week on the next request.}
-
-\section{How we design, and why it is hard to copy}
-\begin{table}[H]
-\caption{Colour roles, used the same way on screen and in print.}
-\label{tab:p-roles}
-\begin{tabularx}{\textwidth}{@{}L{0.18\textwidth} L{0.08\textwidth} Y@{}}
-\toprule
-\thead{Role} & \thead{Swatch} & \thead{Means} \\
-\midrule
-Decide & \textcolor{fsDecide}{\rule{8mm}{3mm}} & Plux's own code that decides: the plan, the week, the next step \\
-Check & \textcolor{fsCheck}{\rule{8mm}{3mm}} & a proof, a pass, a verifier, stored state \\
-People & \textcolor{fsPeople}{\rule{8mm}{3mm}} & the student, a reviewer, anything a person decides \\
-Model & \textcolor{fsModel}{\rule{8mm}{3mm}} & the language model and what it reads \\
-Stop & \textcolor{fsStop}{\rule{8mm}{3mm}} & refused or failed, always with a word, never colour alone \\
-\bottomrule
-\end{tabularx}
-\src{\texttt{report-src/FIGSTYLE.md}; app tokens in \texttt{frontend/src}.}
-\end{table}
-\begin{txt}
-\paragraph{Six rules} Each rule came from something we measured or heard, and each is
-written into our product requirements so the whole team builds to it.
-\begin{itemize}
-\item \textbf{One next step.} Today shows one main action, sized to the time the
-student has, with a \emph{Why this} line. It never waits on a model call.
-\item \textbf{Check first, then the lesson.} A lesson opens with its own short check.
-A pass proves the card and skips the lesson; a miss starts the lesson where the miss
-points.
-\item \textbf{The plan bends.} Every change is a new plan version with what moved and
-why, and it can be undone. A lapse costs nothing.
-\item \textbf{Claims are not proof.} What a student says they know shows as \emph{you
-said so}, beside what they have shown. Only tested answers move a card up.
-\item \textbf{The model proposes; the student decides.} The agent suggests a change as
-a card. Nothing moves until the student taps Approve, and a spoken ``yes'' never
-approves a plan change.
-\item \textbf{Live, or honest about it.} Every place shows the student's own data,
-waits for it, or says it did not load. No screen falls back to sample content.
-\end{itemize}
-\src{\texttt{docs/prd\_v2/03-experience.md} (LOOP-28, LOOP-29, MOD-08, VOX-02) and \texttt{docs/prd\_v2/04h-contracts.md}.}
-
-The look is matte and soft, in the app's own colours, and each colour means one thing
-everywhere (Table~\ref{tab:p-roles}). The same tokens draw the app, the figures in our
-reports and this document.
-
-\paragraph{Type} One family, Allo, in four cuts: Text for reading, Label for names and
-headings, Display for the one big number on a screen, and Note for quiet support lines.
-Nothing in print goes below 10 pt.
-
-\paragraph{Shape} Cards are filled, not outlined, with small corner radii. Each view has
-at most one loud element: the thing the view is about. Data gets no shadows or gloss.
-
-\paragraph{Motion} A place's entrance plays once per visit, not on every return. Hover
-never moves the layout. Glows mark what is live, such as voice listening, and never
-decorate.
-
-\paragraph{Why it is hard to copy} Four things take more than a prompt.
-\begin{enumerate}
-\item \textbf{Plans checked against real rules.} Four programmes' catalogues and
-ordinances, every fact hashed to its source, and a verifier that rejects any plan that
-breaks a rule. A chat tool can describe a degree; it can't promise a plan is legal.
-\item \textbf{Claims kept apart from proof.} The goal map shows what the student said
-and what they showed, side by side.
-\item \textbf{Proof measured on real learners.} We chose the mastery rule by replaying
-public data from real students against the brief's own test, completed or proficient.
-\item \textbf{An agent that can't act alone.} It proposes, the student approves, and
-code applies. Everything still works with the model off.
-\end{enumerate}
-
-\paragraph{How it got here} We built in short loops and let numbers change the design.
-Reviews that arrived the moment they fell due buried students in 13.67 reviews per
-proven skill; checking once a day and starting the card at proof brought that to 5.92.
-A real agent turn took up to 13 seconds and hit a 12-second cut-off, so the turn
-deadline went to 20 seconds. Every catalogue move was once refused by a contact-hour
-check; it now reads the institute's real limit. And the survey turned ``remind'' into
-``re-plan''.
-\open{The usefulness check (four tasks with five to eight consenting students on the
-final build, scored done unaided, done with help or not done) has not been run yet. We
-make no usability claim until it is, and we will report batch totals only.}
-\src{iteration numbers from \texttt{experiments/core\_loop\_final/README.md} and \texttt{docs/prd\_v2/04h-contracts.md} (v2-final).}
-\end{txt}
 
 \end{document}
