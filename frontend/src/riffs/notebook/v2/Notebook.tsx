@@ -70,6 +70,7 @@ import { unitsOf } from './units'
 import { downloadMarkdown, notebookMarkdown } from './export'
 import { ProposalCard, Solution, dueLabel, src, toBlock } from './parts'
 import { hideUnbuilt } from '@/base/demoFlags'
+import { strictLive } from '@/api/client'
 import { giveConsent, uploadNote, UploadError } from './api'
 import { shrinkPhoto } from './compress'
 
@@ -153,7 +154,8 @@ function Page() {
             <Contents book={book} onJump={(blk) => setOpen({ id: book.id, blk })} />
           </aside>
         )}
-        {!book && (
+        {/* strict live (the demo build): the shelf's books, skills and dots are still the sample library, so it isn't drawn */}
+        {!book && !strictLive() && (
           <aside className={cx('nbr-lib', { 'is-leaving': leaving })} aria-label="Library">
             <Shelf
               books={shelf.map((b) => shelfBook(s, b))}
@@ -262,7 +264,7 @@ function Home({ lit, onOpen }: { lit: Book | null; onOpen: (id: string, blk?: st
         <p>{plural(s.blocks.length, 'thing')}, filed into your notebooks by syllabus</p>
         {s.status === 'loading' && <p className="nbr-key" role="status">Opening your notebook</p>}
         {s.status === 'sample' && <p className="nbr-key" role="status">Couldn’t reach the server, so this is a sample notebook.</p>}
-        {s.status === 'live' && <p className="nbr-key" role="note">The books, skills and dots on the shelf are a preview. What you keep below is real.</p>}
+        {s.status === 'live' && !strictLive() && <p className="nbr-key" role="note">The books, skills and dots on the shelf are a preview. What you keep below is real.</p>}
       </header>
       <Capture home={lit ? (lit.kind === 'mix' ? lit.of![0]! : lit.id) : 'ds'} label={lit ? `Add a line to ${lit.title}` : undefined} />
       <Download />
