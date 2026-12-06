@@ -25,6 +25,20 @@ import { Clock, RunStrip, StudioBar, StudioReport, TapeMove, type Opponent, type
 import { answerSprint, finishSprint, startSprint, type ApiGhost, type ApiLevel, type SprintDone, type SprintRun } from './api'
 import type { GoalId } from './data'
 import { Loading, Notice, useMoved } from './Wait'
+import { ApiError } from '@/api/client'
+
+/** The server's own reason for a 4xx (FastAPI `detail`: a string, or an object with a message), as a sentence; null for
+ *  a network error or a 5xx, where trying again can help. */
+export function refusal(e: unknown): string | null {
+  if (!(e instanceof ApiError) || e.status < 400 || e.status >= 500) return null
+  let d: unknown = null
+  try { d = (JSON.parse(e.body) as { detail?: unknown }).detail } catch { d = e.body }
+  const o = d && typeof d === 'object' ? (d as Record<string, unknown>) : null
+  if (o?.reason === 'disabled') return 'The sprint is switched off on this server.'
+  const t = typeof d === 'string' ? d : typeof o?.message === 'string' ? o.message : typeof o?.reason === 'string' ? o.reason : ''
+  const line = t.trim() || `The server said no (${e.status}).`
+  return `${line.charAt(0).toUpperCase()}${line.slice(1)}${/[.?]$/.test(line) ? '' : '.'}`
+}
 import './studio/game.css'
 
 const N = 80
@@ -47,14 +61,19 @@ function useClock(total: number, on: boolean) {
 export default function SprintRoom({ o, goal, levels, axis, onLeave }: { o: Opponent; goal: GoalId; levels: Record<string, ApiLevel>; axis: { k: string; you: number }; onLeave: () => void }) {
   const [run, setRun] = useState(0)
   const [set, setSet] = useState<SprintRun | 'loading' | 'failed'>('loading')
+  const [why, setWhy] = useState<string | null>(null)
   useEffect(() => {
     let alive = true
     setSet('loading')
-    startSprint().then((r) => alive && setSet(r)).catch(() => alive && setSet('failed'))
+    setWhy(null)
+    startSprint().then((r) => alive && setSet(r)).catch((e) => { if (alive) { setWhy(refusal(e)); setSet('failed') } })
     return () => { alive = false }
   }, [run])
   if (set === 'loading') return <Loading steps={[{ label: 'Setting up your sprint', secs: 1 }]} />
-  if (set === 'failed') return <Notice title="The sprint didn’t start." line="The server couldn’t be reached. Nothing was started and nothing counts." onRetry={() => setRun((r) => r + 1)} onLeave={onLeave} />
+  /* a refusal says the server's reason and offers no retry (the same ask gets the same answer); a network miss keeps it */
+  if (set === 'failed') return why
+    ? <Notice title="The sprint didn’t start." line={`${why} Nothing counts.`} onLeave={onLeave} />
+    : <Notice title="The sprint didn’t start." line="The server couldn’t be reached. Nothing was started and nothing counts." onRetry={() => setRun((r) => r + 1)} onLeave={onLeave} />
   return <Run key={set.run_id} o={o} goal={goal} levels={levels} axis={axis} set={set} onLeave={onLeave} again={() => setRun((r) => r + 1)} />
 }
 
@@ -76,6 +95,7 @@ function Run({ goal, levels, axis, set, onLeave, again }: { o: Opponent; goal: G
   const seq = useRef(0)
   const busy = useRef(false)
   const [result, setResult] = useState<SprintDone | 'failed' | null>(null)
+  const [why, setWhy] = useState<string | null>(null)
   const left = useClock(total, live && !over)
   const score = ticks.reduce((s, t) => s + (t === 'right' ? 1 : t === 'wrong' ? -1 : 0), 0)
 
@@ -107,7 +127,7 @@ function Run({ goal, levels, axis, set, onLeave, again }: { o: Opponent; goal: G
       .finally(() => { busy.current = false })
   }
   /* the run is over: the server scores what it saw */
-  const finish = () => finishSprint(set.run_id).then(setResult).catch(() => setResult('failed'))
+  const finish = () => finishSprint(set.run_id).then(setResult).catch((e) => { setWhy(refusal(e)); setResult('failed') })
   useEffect(() => { if (over && result === null) finish() }, [over])
   /* capture, so the room's keys win over the bar's place keys */
   useEffect(() => {
@@ -127,7 +147,9 @@ function Run({ goal, levels, axis, set, onLeave, again }: { o: Opponent; goal: G
     return () => clearTimeout(t)
   }, [press])
 
-  if (over && result === 'failed') return <Notice title="Your run didn’t get scored." line="The server couldn’t be reached, so nothing counts yet. Try the score again." onRetry={() => { setResult(null); finish() }} onLeave={onLeave} />
+  if (over && result === 'failed') return why
+    ? <Notice title="Your run didn’t get scored." line={why} onLeave={onLeave} />
+    : <Notice title="Your run didn’t get scored." line="The server couldn’t be reached, so nothing counts yet. Try the score again." onRetry={() => { setResult(null); finish() }} onLeave={onLeave} />
   if (over && result === null) return <Loading steps={[{ label: 'Scoring your run', secs: 1 }]} />
   if (over && result && result !== 'failed') return <End done={result} goal={goal} levels={levels} axis={axis} onLeave={onLeave} again={again} />
 
