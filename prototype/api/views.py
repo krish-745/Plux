@@ -214,6 +214,8 @@ def _block_view(w: World, b: dict, graphs: list[str]) -> dict:
     return {
         "topic": b["micro"],
         "topic_name": topic_name(b["micro"]),
+        "card_id": card_ids.card_for(b["micro"], topic_name(b["micro"]),
+                                     card_ids.membership(getattr(w, "c2l", {}) or {})),  # kg/cards.json card, for art
         "reason": b["reason"],
         "support": "free" if b["reason"] == "BRIDGE_VERIFY" else "guided",
         "reason_words": reasons.block_words(b["reason"]),
@@ -597,6 +599,9 @@ def today(w: World, sid: str, minutes: int = 30) -> dict:
     holiday_off = bool(holiday and not wk["calendar"]["study_holidays"])
     if holiday_off:
         step, alts = None, []
+    from prototype.api import step_evidence
+
+    step = step_evidence.annotate(w, sid, step)  # checks_needed and last_answer, for the step line
     hist = history(w, sid)
     changes = [change_card(w, sid, h["version"]) for h in hist[:3] if not h["initial"] or len(hist) == 1]
     return {
