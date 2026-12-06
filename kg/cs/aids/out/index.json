@@ -28401,7 +28401,12 @@
       "counting_sort",
       "fractional_knapsack",
       "huffman_encoding",
-      "n_queens"
+      "n_queens",
+      "conditional_probability_bayes",
+      "confidence_intervals",
+      "expectation_variance",
+      "hypotheses_errors",
+      "probability_axioms"
     ],
     "goal_ai_engineer": [
       "backpropagation",
