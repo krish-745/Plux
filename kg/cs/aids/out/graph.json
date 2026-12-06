@@ -1412,7 +1412,7 @@
       "id": "amat",
       "name": "Average memory access time",
       "source": "inferred",
-      "course_id": "CSX16",
+      "course_id": "CSX19",
       "is_leaf": true
     },
     {
@@ -2980,7 +2980,7 @@
       "id": "cache_basics",
       "name": "Cache hits, misses, block size and cache size",
       "source": "syllabus",
-      "course_id": "CSX16",
+      "course_id": "CSX19",
       "is_leaf": true
     },
     {
@@ -3337,7 +3337,7 @@
       "id": "client_server_p2p",
       "name": "Client-server and peer-to-peer architectures",
       "source": "syllabus",
-      "course_id": "CSX62",
+      "course_id": "CSX52",
       "is_leaf": true
     },
     {
@@ -3358,7 +3358,7 @@
       "id": "clock_synchronization",
       "name": "Physical clock synchronisation: Cristian, Berkeley, NTP",
       "source": "inferred",
-      "course_id": "CSX62",
+      "course_id": "CSX55",
       "is_leaf": true
     },
     {
@@ -3652,7 +3652,7 @@
       "id": "compiler_vs_interpreter",
       "name": "Interpreters vs. compilers and the role of translation",
       "source": "syllabus",
-      "course_id": "CSX22",
+      "course_id": "CSX36",
       "is_leaf": true
     },
     {
@@ -3792,7 +3792,7 @@
       "id": "consensus_paxos_raft",
       "name": "Distributed consensus: FLP, Paxos and Raft",
       "source": "syllabus",
-      "course_id": "CSX62",
+      "course_id": "CSX52",
       "is_leaf": true
     },
     {
@@ -3834,7 +3834,7 @@
       "id": "containers_docker",
       "name": "Containers with Docker",
       "source": "syllabus",
-      "course_id": "CSX62",
+      "course_id": "CSX52",
       "is_leaf": true
     },
     {
@@ -4982,14 +4982,14 @@
       "id": "distributed_mutual_exclusion",
       "name": "Distributed mutual exclusion: Ricart-Agrawala, token ring",
       "source": "syllabus",
-      "course_id": "CSX62",
+      "course_id": "CSX52",
       "is_leaf": true
     },
     {
       "id": "distributed_snapshots",
       "name": "Distributed snapshots: Chandy-Lamport",
       "source": "inferred",
-      "course_id": "CSX62",
+      "course_id": "CSX55",
       "is_leaf": true
     },
     {
@@ -5801,7 +5801,7 @@
       "id": "failure_timing_models",
       "name": "Synchronous vs. asynchronous models and fault models",
       "source": "syllabus",
-      "course_id": "CSX62",
+      "course_id": "CSX52",
       "is_leaf": true
     },
     {
@@ -6970,7 +6970,7 @@
       "id": "homogeneous_coordinates",
       "name": "Homogeneous coordinates",
       "source": "inferred",
-      "course_id": "CSX24",
+      "course_id": "CSX28",
       "is_leaf": true
     },
     {
@@ -7369,7 +7369,7 @@
       "id": "io_subsystem_design",
       "name": "I/O subsystems and device characteristics",
       "source": "syllabus",
-      "course_id": "CSX16",
+      "course_id": "CSX19",
       "is_leaf": true
     },
     {
@@ -7523,7 +7523,7 @@
       "id": "kafka",
       "name": "Distributed logs and publish-subscribe streaming (Kafka)",
       "source": "syllabus",
-      "course_id": "CSX62",
+      "course_id": "CSX55",
       "is_leaf": true
     },
     {
@@ -7712,7 +7712,7 @@
       "id": "kubernetes_orchestration",
       "name": "Container orchestration with Kubernetes",
       "source": "syllabus",
-      "course_id": "CSX62",
+      "course_id": "CSX52",
       "is_leaf": true
     },
     {
@@ -7824,7 +7824,7 @@
       "id": "leader_election",
       "name": "Leader election: bully and ring algorithms",
       "source": "syllabus",
-      "course_id": "CSX62",
+      "course_id": "CSX52",
       "is_leaf": true
     },
     {
@@ -8118,7 +8118,7 @@
       "id": "logical_clocks",
       "name": "Time ordering: Lamport and vector clocks",
       "source": "syllabus",
-      "course_id": "CSX62",
+      "course_id": "CSX52",
       "is_leaf": true
     },
     {
@@ -8321,7 +8321,7 @@
       "id": "mapreduce",
       "name": "MapReduce",
       "source": "syllabus",
-      "course_id": "CSX62",
+      "course_id": "CSX52",
       "is_leaf": true
     },
     {
@@ -8601,7 +8601,7 @@
       "id": "middleware_distributed_objects",
       "name": "Middleware and distributed object systems",
       "source": "syllabus",
-      "course_id": "CSX62",
+      "course_id": "CSX52",
       "is_leaf": true
     },
     {
@@ -8636,14 +8636,14 @@
       "id": "mips_arithmetic_memory",
       "name": "Arithmetic, load and store instructions",
       "source": "inferred",
-      "course_id": "CSX16",
+      "course_id": "CSX07",
       "is_leaf": true
     },
     {
       "id": "mips_branches_procedures",
       "name": "Branches, loops and procedure calls with the stack",
       "source": "inferred",
-      "course_id": "CSX16",
+      "course_id": "CSX07",
       "is_leaf": true
     },
     {
@@ -13347,14 +13347,14 @@
       "id": "transforms_2d",
       "name": "2D translation, rotation, scaling and composition",
       "source": "syllabus",
-      "course_id": "CSX24",
+      "course_id": "CSX28",
       "is_leaf": true
     },
     {
       "id": "transforms_3d",
       "name": "3D transformations",
       "source": "syllabus",
-      "course_id": "CSX24",
+      "course_id": "CSX28",
       "is_leaf": true
     },
     {
