@@ -16,7 +16,7 @@ import { TaskCard, type FamilyKey, type SetCard, type TaskKind } from '@/base/ca
 import { AGENT_AT, BURST, FAN_AT, drive, MARK_N, T, T_GO_SETTLE, T_HIT, T_LAND, easeInOut, easeOut, spinEase, spring, stage, stageNow } from './stage'
 
 /** `when` marks this week's other days: past ones are done (or missed), coming ones are ahead. Only today's are picked. */
-export interface WheelItem { id: string; word: string; title: string; kind: TaskKind; skill?: SetCard; family?: FamilyKey; done: boolean; optional?: boolean; when?: 'past' | 'coming' | 'missed' | 'planned'; day?: string }
+export interface WheelItem { id: string; word: string; title: string; kind: TaskKind; skill?: SetCard; family?: FamilyKey; days?: string[]; done: boolean; optional?: boolean; when?: 'past' | 'coming' | 'missed' | 'planned'; day?: string }
 
 /* wide: the wheel spans well past the column (agentiquette's spans most of its own) */
 export const STAGE_W = 644
@@ -43,8 +43,9 @@ export function arcPoint(s: number) {
 
 /** A week card's caption: "Wed · Recall: Graphs · proven", "Sat · coming". */
 export function caption(it: WheelItem) {
-  if (it.when === 'coming') return `${it.day} · coming`
-  if (it.when === 'planned') return `${it.day} · ${it.word}: ${it.title} · planned`
+  const day = it.days && it.days.length > 1 ? it.days.join(it.days.length > 2 ? ', ' : ' and ') : it.day
+  if (it.when === 'coming') return `${day} · coming`
+  if (it.when === 'planned') return `${day} · ${it.word}: ${it.title} · planned`
   return `${it.day} · ${it.word}: ${it.title} · ${it.when === 'missed' ? 'missed' : 'proven'}`
 }
 

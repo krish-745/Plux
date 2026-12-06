@@ -77,7 +77,7 @@ export async function loadToday(minutes = 30, sample: { step: Step; cards: Card[
     deck: { ...adaptDeck(deck.data), on: deck.live },
     todos: { cards: adaptTodos(todos.data), on: todos.live && todos.data.status === 'ready' },
     packs: { list: adaptPacks(packs.data), on: packs.live },
-    week: { ...weekCards(days.data, MIN_SLOTS - 1), labels: dayLabels(days.data), plan: weekPlan(days.data), on: days.live },
+    week: { ...weekCards(days.data, MIN_SLOTS - 1, new Set([today.data.step?.topic, ...(deck.data.cards ?? []).map((c) => c.topic)].filter((x): x is string => !!x))), labels: dayLabels(days.data), plan: weekPlan(days.data), on: days.live },
     rewards: rewards.data.streak?.this_week ? { ...rewards.data.streak.this_week, stopMin: rewards.data.stop_line?.budget_minutes ?? 30 } : null,
     calendar: { exams: liveExams(calendar.data), reminders: calendar.data.reminders ?? [], days: calendar.data.days ?? [], on: calendar.live },
     log: planLog.data.entries ?? [],

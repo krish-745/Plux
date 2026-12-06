@@ -84,3 +84,20 @@ describe('weekCards fills the wheel loop from the plan, so the fan has no hole',
   })
   it('never makes up a session the plan does not have', () => expect(weekCards(raw, 40).cards).toHaveLength(1 + 1 + 4 + 4 + 1))
 })
+
+describe('weekCards: one face per thing', () => {
+  const s = (id: string, card: string) => ({ id, kind: 'review', t: card.replace(/_/g, ' '), m: 10, card })
+  const raw = { today: '2026-10-21', days: [
+    { on: '2026-10-21', sessions: [s('a', 'deque')] },
+    { on: '2026-10-22', sessions: [s('b', 'huffman'), s('c', 'deque')] },
+    { on: '2026-10-24', sessions: [s('d', 'huffman'), s('e', 'heaps')] },
+  ] } as unknown as RawDays
+  it('a topic planned on two days is one card that names both days', () => {
+    const { cards } = weekCards(raw)
+    expect(cards.filter((c) => c.topic === 'huffman')).toHaveLength(1)
+    expect(cards.find((c) => c.topic === 'huffman')?.days).toEqual(['Thu', 'Sat'])
+  })
+  it('a topic already in today’s deck is not drawn again', () => {
+    expect(weekCards(raw, 0, new Set(['deque'])).cards.map((c) => c.topic)).toEqual(['huffman', 'heaps'])
+  })
+})

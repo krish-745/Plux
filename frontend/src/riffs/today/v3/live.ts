@@ -120,47 +120,54 @@ const SESSION_KIND: Record<string, Kind> = { review: 'recall', practice: 'checki
 const ART_BY_KIND: Record<Kind, string> = { step: 'rocket', warm: 'chai', recall: 'loop', recap: 'book', teach: 'pencil', insider: 'megaphone', chocolate: 'bolt', quest: 'flag', checkin: 'exam' }
 
 /** This week's other days as wheel cards: up to two sessions a day, and a Free card for a day with none. Today is the deck's. */
-export function weekCards(raw: RawDays | undefined, min = 0): { cards: WeekCard[]; todayIdx: number } {
+export function weekCards(raw: RawDays | undefined, min = 0, shown: ReadonlySet<string> = new Set()): { cards: WeekCard[]; todayIdx: number } {
   const days = raw?.days ?? []
-  const cards: (WeekCard & { word?: string; days?: WeekDay[]; on?: string })[] = []
-  let todayIdx = 4
+  const at = days.findIndex((d) => d.on === raw?.today)
+  const todayIdx = at < 0 ? 4 : at
+  const others = days.filter((d) => d.on !== raw?.today)
+  /* One face per thing: days off in a row under one word are one card ("Holiday · Mon and Tue"), and a topic planned
+     on two days (or already in today's deck, `shown`) is one card that names its days, never the same face twice. */
+  const build = (take: ReadonlyMap<string, number>) => {
+    const cards: (WeekCard & { word?: string; on?: string })[] = []
+    const byTopic = new Map<string, WeekCard>()
+    days.forEach((d, i) => {
+      if (d.on === raw?.today) return
+      const wd = SHORT[(new Date(`${d.on}T12:00:00`).getDay() + 6) % 7]!
+      const ss = d.sessions.slice(0, take.get(d.on))
+      const word = d.label?.word ?? 'Free'
+      const prev = cards[cards.length - 1]
+      if (!ss.length && prev?.id.endsWith('-free') && prev.word === word && days[i - 1]?.on === prev.on) {
+        prev.days!.push(wd)
+        prev.title = `${word} · ${prev.days!.length > 2 ? prev.days!.join(', ') : prev.days!.join(' and ')}`
+        prev.on = d.on
+        return
+      }
+      if (!ss.length) cards.push({ id: `wk-${d.on}-free`, day: wd, kind: 'warm', title: word, art: 'chai', word, days: [wd], on: d.on })
+      for (const s of ss) {
+        const key = s.card ?? s.t
+        if (shown.has(key)) continue
+        const seen = byTopic.get(key)
+        if (seen) { seen.days!.push(wd); continue }
+        const kind = SESSION_KIND[s.kind] ?? 'recall'
+        const c: WeekCard = { id: `wk-${d.on}-${s.id}`, day: wd, days: [wd], kind, title: s.t, art: ART_BY_KIND[kind], topic: s.card }
+        byTopic.set(key, c)
+        cards.push(c)
+      }
+    })
+    return cards
+  }
   /* two sessions a day; a short week takes more of its real sessions, a day at a time, until the wheel's loop is
      full (`min` cards), so the fan has no hole while the plan has sessions to show */
-  const others = days.filter((d) => d.on !== raw?.today)
   const take = new Map(others.map((d) => [d.on, Math.min(2, d.sessions.length)]))
-  /* cards so far: each day's sessions, and one card per run of days off under the same word */
-  const count = () => days.reduce((n, d, i) => {
-    if (d.on === raw?.today) return n
-    const k = take.get(d.on)!
-    if (k) return n + k
-    const p = days[i - 1]
-    const run = !!p && p.on !== raw?.today && !take.get(p.on) && (p.label?.word ?? 'Free') === (d.label?.word ?? 'Free')
-    return n + (run ? 0 : 1)
-  }, 0)
-  for (let grew = true; grew && count() < min;) {
+  let cards = build(take)
+  for (let grew = true; grew && cards.length < min;) {
     grew = false
     for (const d of others) {
-      if (count() >= min) break
-      if (take.get(d.on)! < d.sessions.length) { take.set(d.on, take.get(d.on)! + 1); grew = true }
+      if (cards.length >= min) break
+      if (take.get(d.on)! < d.sessions.length) { take.set(d.on, take.get(d.on)! + 1); grew = true; cards = build(take) }
     }
   }
-  days.forEach((d, i) => {
-    const wd = SHORT[(new Date(`${d.on}T12:00:00`).getDay() + 6) % 7]!
-    if (d.on === raw?.today) { todayIdx = i; return }
-    const ss = d.sessions.slice(0, take.get(d.on))
-    /* days off in a row under one word (a two-day holiday) are one card, "Holiday · Mon and Tue", not one face twice */
-    const word = d.label?.word ?? 'Free'
-    const prev = cards[cards.length - 1]
-    if (!ss.length && prev?.id.endsWith('-free') && prev.word === word && days[i - 1]?.on === prev.on) {
-      prev.title = `${word} · ${prev.days!.concat(wd).join(prev.days!.length > 1 ? ', ' : ' and ')}`
-      prev.days!.push(wd)
-      prev.on = d.on
-      return
-    }
-    if (!ss.length) cards.push({ id: `wk-${d.on}-free`, day: wd, kind: 'warm', title: word, art: 'chai', word, days: [wd], on: d.on })
-    for (const s of ss) { const kind = SESSION_KIND[s.kind] ?? 'recall'; cards.push({ id: `wk-${d.on}-${s.id}`, day: wd, kind, title: s.t, art: ART_BY_KIND[kind], topic: s.card }) }
-  })
-  return { cards, todayIdx }
+  return { cards: cards.map(({ word: _w, on: _o, ...c }) => c), todayIdx }
 }
 
 /** The week's sessions as the courses that teach them (each session names its course), for a card-less topic's
