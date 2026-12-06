@@ -65,6 +65,29 @@ def revise(tid: str, turn_id: str, reply: str, *, cites: list[str], sources: lis
         return False
 
 
+def cut_to_heard(sid: str, turn_id: str, upto: int) -> bool:
+    """Barge-in (R-102): the student talked over Plux after `upto` spoken lines, so the stored reply becomes the lines
+    they heard (the say refs `turn:p<turn_id>:1..upto`, stored by the voiced turn) and the next turn's context reads
+    only those. True when a row changed. Never raises."""
+    try:
+        with db.cursor() as cur:
+            cur.execute("SELECT ref, say FROM p1_spoken WHERE student_id=%s AND ref = ANY(%s)",
+                        (sid, [f"turn:p{turn_id}:{i}" for i in range(1, upto + 1)]))
+            rows = cur.fetchall()
+            if not rows and upto:
+                return False
+            said = sorted(((r["ref"], r["say"]) if isinstance(r, dict) else (r[0], r[1]) for r in rows),
+                          key=lambda x: int(x[0].rsplit(":", 1)[1]))
+            heard = " ".join(say for _, say in said)
+            cur.execute("UPDATE p1_turns SET text=%s, tokens=%s, reply = coalesce(reply, '{}'::jsonb) || %s::jsonb "
+                        "WHERE student_id=%s AND client_turn_id=%s AND role='professor'",
+                        (heard + " [cut off]" if heard else "[cut off before speaking]", context.tokens(heard),
+                         json.dumps({"spoken_upto": upto, "cut": True}), sid, turn_id))
+            return bool(cur.rowcount)
+    except Exception:  # noqa: BLE001
+        return False
+
+
 def record(sid: str, tid: str, turn_id: str, text: str, reply: str, *, cites: list[str], sources: list[dict],
            page: dict, ms: int) -> None:
     """Write the student's turn and Plux's reply in one transaction, move the thread's clock and queue compaction when

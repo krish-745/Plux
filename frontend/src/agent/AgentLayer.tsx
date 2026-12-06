@@ -11,6 +11,8 @@ import Spotlight from './spot'
 import TalkScreen from './TalkScreen'
 import { LOOKS, type SurfaceLook } from './Surface'
 import { useKeptPlace } from '@/base/sharedTop'
+import { warmEars } from '@/voice/talk'
+import { speechConfig } from './api'
 import './agent.css'
 
 /**
@@ -32,6 +34,21 @@ function Layer({ look, setLook }: { look: SurfaceLook; setLook: (l: SurfaceLook)
     const clear = () => (dock.subject = null)
     addEventListener('hashchange', clear)
     return () => removeEventListener('hashchange', clear)
+  }, [])
+
+  /* Talk's ears load while the page is idle, so the first hold to talk doesn't wait ~0.66 GB of model. Only when the
+     server has voice on; the browser keeps the files, so later visits load from its cache. */
+  useEffect(() => {
+    let off = false
+    const go = () => void speechConfig().then((c) => { if (!off && c.enabled) void warmEars() }, () => {})
+    const idle = (globalThis as { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => number }).requestIdleCallback
+    const t = idle ? idle(go, { timeout: 5000 }) : window.setTimeout(go, 2500)
+    return () => {
+      off = true
+      const cancel = (globalThis as { cancelIdleCallback?: (n: number) => void }).cancelIdleCallback
+      if (idle && cancel) cancel(t)
+      else clearTimeout(t)
+    }
   }, [])
 
   const [proto] = useState(() => typeof location !== 'undefined' && new URLSearchParams(location.search).has('dev') && new URLSearchParams(location.search).get('proto') === 'agent')

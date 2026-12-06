@@ -1,5 +1,7 @@
 # Why the core loop picks questions with IRT alone
 
+> **For whoever writes the submitted report.** Sections 1 to 8, 10 and 11 are the evidence and can be used as they are, after a plain-language pass. Section 9 (code changes) and section 12 (re-run commands) are internal: they have file paths and a local data path that must not go into a submission (`docs/anonymity.md`). Numbers were checked against `experiments/kt_real_data/results/*.md` on 6 Dec 2026.
+
 Funda's core loop chooses each practice question so that the student has about a 70% chance of getting it right on the first try. To do that, it needs a model that predicts that chance. Until 6 December 2026 the loop used two models:
 - **LKT** opened each skill. LKT is a logistic model on answer counts, with weights fitted on another dataset.
 - **IRT** took over once a switch rule said it was ready.
@@ -14,7 +16,7 @@ The experiments live in `experiments/kt_real_data/`, with tables in `experiments
 |---|---|---|
 | Which model predicts the next answer best? | Learner-prior IRT, tied with two close variants | Log loss 0.4291, against 0.4402 for the LKT opener (5-fold CV, 299,566 answers) |
 | Do the LKT weights from the other dataset carry over? | Only partly | Refitting them on this data gains 0.0096, but refitted LKT (0.4306) still loses to IRT |
-| Does the LKT → IRT switch help? | It never runs | It fired on 14 of 299,566 answers. Relaxed, it switches where IRT is no better |
+| Does the LKT → IRT switch help? | It never runs | It fired on 14 of 299,566 answers. Relaxed, it only hands over answers where IRT is already better |
 | Can IRT's settings be tuned? | Yes, a little | 0.4291 → 0.4278 on held-out students, better in all 5 folds |
 | Does nightly difficulty calibration work? | Yes, once one bug is fixed | New questions: 0.4747 with the old code, 0.4398 now. The true difficulty gives 0.4292 |
 | The code as changed, on the same data | Better on both counts | `results/VERIFY_CORE.md` |
@@ -49,6 +51,7 @@ The experiments live in `experiments/kt_real_data/`, with tables in `experiments
 - Question difficulty is fitted on the training students only. For the "day one" rows, the teacher's three-level difficulty is used instead (easy, medium, hard → 3, 5.5, 8 on Funda's 1–10 scale).
 - The core loop's own code was scored unchanged (`models.py`, `items.py`, `mastery.py`). The alternatives came from the earlier XES3G5M study and were refitted here. Only the data loader, the metrics and a faster BKT fit were new.
 - **A leak we found and fixed.** A question with two skills produces two predictions. The first replay let the second prediction see the answer to the first, which flattered LKT by about 0.02.
+  - With the leak, LKT scored 0.4224 and IRT 0.4280, so LKT looked better than IRT. With it fixed, LKT scores 0.4402 and IRT 0.4291. The leak alone reversed the ranking.
   - Every number in this report is from the fixed replay.
   - A test pins the fix: `experiments/kt_real_data/tests`.
   - Funda's core loop gives each question one skill, so the leak was a dataset artefact. It was never in the product.
@@ -106,19 +109,21 @@ The switch handed a skill to IRT once IRT's uncertainty fell to 0.50 or below, a
 
 | Answers so far in the skill | 0 | 1 | 2 | 3 | 5 | 8 | 11 |
 |---|---|---|---|---|---|---|---|
-| Median uncertainty | 1.00 | 0.93 | 0.89 | 0.86 | 0.82 | 0.80 | 0.76 |
+| Median uncertainty | 1.00 | 0.92 | 0.89 | 0.86 | 0.82 | 0.80 | 0.76 |
 | Share of answers at this point | 24% | 18% | 11% | 9% | 5% | 3% | 2% |
 
-- **Relaxing it doesn't help** (4+ clean answers):
+- On the 14 answers where the shipped rule did fire, LKT scored 0.6386 and IRT 0.6732. That is too few answers to say anything: the interval on the gap is [−0.05, +0.15].
+- **Relaxing the rule doesn't help** (4+ clean answers). Whenever the switch hands an answer to IRT, IRT is already the better model on those answers:
 
-| Switch when uncertainty is at most | Answers switched | LKT on those answers | IRT on those answers |
-|---|---|---|---|
-| 0.50 (as shipped) | 0.0% | n/a | n/a |
-| 0.60 | 1.9% | 0.4914 | 0.4856 |
-| 0.70 | 8.7% | 0.4645 | 0.4735 |
-| 0.80 | 16.3% | 0.4493 | 0.4591 |
+| Switch when uncertainty is at most | Answers switched | LKT on those answers | IRT on those answers | Whole-data log loss with the switch |
+|---|---|---|---|---|
+| 0.50 (as shipped) | 0.0% | n/a | n/a | 0.4402 |
+| 0.60 | 1.9% | 0.4927 | 0.4809 | 0.4399 |
+| 0.70 | 9.0% | 0.4776 | 0.4698 | 0.4395 |
+| 0.80 | 16.5% | 0.4650 | 0.4576 | 0.4389 |
+| Never switch: IRT from the first answer | 100% | | | **0.4291** |
 
-- A switch only pays if LKT is better early and IRT better late. On this data, IRT is better from the first answer, so the switch adds complexity and no accuracy.
+- A switch only pays if LKT is better early and IRT better late. On this data, IRT is better from the first answer, so the switch adds complexity and no accuracy. The best switch setting recovers 0.0013 of the 0.0111 that IRT-from-the-start gains.
 
 ## 6. Experiment 4: nightly calibration of new questions
 
@@ -133,9 +138,21 @@ The upper bound is the true difficulty, from a fit on all answers.
 |---|---|---|---|
 | Teacher's level, never calibrated | 0.545 | 1.78 | 0.26 |
 | **Old core code**: anchor only tonight's updates | 0.4747 | 1.40 | 0.59 |
+| Old code, but starting values shifted to the true average | 0.4725 | 1.36 | 0.59 |
 | Anchor the whole calibrated bank | 0.4378 | 0.38 | 0.98 |
 | No anchor | 0.4342 | 0.28 | 0.99 |
 | True difficulty (upper bound) | 0.4295 | 0 | 1 |
+
+The shifted-start row rules out a simple bias as the cause: the error stays at 1.36, so what hurt was the nightly reset described below.
+
+How the fixed version (whole bank anchored, default settings) improves as a question collects answers:
+
+| Answers the question already has | 0–9 | 10–29 | 30–99 | 100–299 | 300+ |
+|---|---|---|---|---|---|
+| Live log loss | 0.5449 | 0.4627 | 0.4553 | 0.4508 | 0.4256 |
+| Answers in this band | 2,120 | 4,240 | 14,840 | 42,400 | 94,438 |
+
+A brand-new question is as bad as the teacher's guess for its first answers (0.545, the same as never calibrating), then drops to 0.46 within about 10 to 30 answers.
 
 - **Calibration works.** With no anchor, a question's difficulty gets close to the truth within a few dozen answers. By 300+ answers it matches it (0.4222 against 0.4221).
 - **The bug.** The "anchor" keeps the difficulty scale tied to the teacher's levels: the mean shift from those levels stays zero. The old code applied it only to questions updated that night.
@@ -182,6 +199,26 @@ The same data was used to compare 13 rules for "this student has mastered this s
 
 Mastery is unchanged by this work. The tables are in `experiments/kt_real_data/results/MASTERY.md` and `TUNE_MASTERY.md`; choosing the bar is a product call.
 
+### Later mastery work on the same IRT scale (not adopted; not part of the question-picking decision)
+
+Three follow-up studies were run after the change above. They are in `experiments/kt_real_data/results/` and were still uncommitted when this was written. Use them for the report only as "what we tried next", not as shipped behaviour.
+
+**Mastery from how a student answers, not only right or wrong** (`MASTERY_SIGNALS.md`). The core loop's mastery score also uses hints, time taken, question difficulty and repeated misses. Turning them all off proves many more skills (64.8% of streams instead of 44.6%) but the proofs hold up less (0.847 against 0.860 of the next three answers right). So these signals make a proof stricter and more trustworthy, not just rarer.
+
+**B1PL, a Bayesian 1PL mastery rule on the same IRT scale** (`BAYES1PL.md`). It declares mastery when the model is at least 80% sure the student's ability clears the bar, using every answer signal. It is the same IRT idea that picks questions, so one model would serve both jobs.
+
+| Rule | Skills proven (of streams with 4+ answers) | Median answers to proof | Next three right after proof | Proofs likely false |
+|---|---|---|---|---|
+| Core loop today (S2, bar 0.75) | 44.6% | 5 | 0.860 | 7.6% |
+| B1PL, 80% sure | 35.2% | 3 | 0.898 | 3.5% |
+| B1PL, 90% sure | 23.5% | 4 | 0.897 | 3.1% |
+
+B1PL proves fewer skills but is more often right when it does, and it needs fewer answers at the 80% setting. On a brand-new bank with no calibrated difficulty (authored levels only), coverage falls to 20.9% at 80% sure and 8.3% at 90%. The choice between the rules is open and is the product lead's call.
+
+**Two checks that did not give a usable result.**
+- **An independent final exam** (`FORGET_SE.md`, 186 students). Quiz scores barely predict the exam here (r = 0.08), and every score ranks the exam result at AUC 0.55 to 0.57, near chance. Every rule, including "completed the quizzes", scores about the same, so **this data must not be cited as proof that any mastery rule works or that one is better**.
+- **An "Advanced" level** (`LEVELS.md`). DBE skills have a median of 2 questions, so the hardest third of a skill is usually one question and Advanced cannot be told apart from Proven. It needs data with many graded questions per skill.
+
 ## 9. What changed in the code
 
 | File | Change |
@@ -218,7 +255,8 @@ Mastery is unchanged by this work. The tables are in `experiments/kt_real_data/r
 
 - Proof quality is the same within noise.
 - Lapses fall sharply. Reviews are aimed at a 90% chance, so the likely reason is that IRT's chances are closer to the truth than LKT's, and fewer reviews are too hard.
-- More questions reach calibration, now that the anchor no longer undoes lone updates.
+- More questions reach calibration (810 against 504). Two changes cause that, so the simulation can't separate them: the anchor no longer undoes lone updates, and a question now counts as calibrated after 3 answers instead of 10.
+- For reference, the earlier prototype loop (`experiments/core_loop`, a separate run in `results/SIM.md`) had 2.0% false proofs, 89.8% masters caught, 74 lapses and 262 items calibrated. The new loop's 35 lapses is lower than both versions.
 - In the old run the gate never stayed open, so that version ran on LKT alone.
 
 **Tests.** All 447 core-loop and study tests pass, including the Postgres and planner tests. 2 are skipped: the simulator smoke test (its learner model is not vendored in this folder; the full cohort above was run with it), and a parity check against a planner module that isn't vendored.
@@ -239,6 +277,9 @@ Mastery is unchanged by this work. The tables are in `experiments/kt_real_data/r
 - The calibration test keeps 80% of questions at their true difficulty. In Funda every question starts uncalibrated, so the early weeks will be closer to the "never calibrated" row until answers come in.
 - The simulated cohort (`README.md`, `results/SIM.md`) uses simulated learners, not real ones. Its learner model lives in `experiments/prototype_2`.
 - The 5 Dec decision table (LKT then IRT) rested on XES3G5M, which is primary-school maths. This change replaces it on the strength of university data that matches Funda's use better.
+- **One real dataset decides this.** An earlier, smaller comparison of Rasch (the same family as 1PL IRT) against Fast-K on ASSISTments data, and a simulated routing test, found them level within noise (`experiments/knowledge_tracing_study/results_rasch_fastk_*.json`). That fits the choice of IRT over Fast-K here: they predict equally well, and IRT adds an uncertainty estimate. It is not independent evidence that IRT beats LKT.
+- **The 0.0013 tuning gain is small.** It is better in every fold, but it is a tuning gain on one course, not a reason to expect the same settings to be best elsewhere (see section 10, "Not automatic yet").
+- **Day one is weak for every model.** With only authored difficulties, all core models are about as good as a flat guess (0.5392 against 0.5395). The advantage shown above appears once difficulties are calibrated and the student has history.
 
 ## 12. Re-run
 

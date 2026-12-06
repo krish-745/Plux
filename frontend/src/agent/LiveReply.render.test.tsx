@@ -54,7 +54,7 @@ describe('LiveReply', () => {
   it('draws the words, the links, the choice and the cites with the chat parts', () => {
     const ask = vi.fn()
     const { container } = render(<LiveReply t={done} onAsk={ask} turnId="t1" />)
-    expect(container.querySelector('.cht-said')?.textContent).toContain('Two cards are shaky')
+    expect(container.querySelector('.cht-md')?.textContent).toContain('Two cards are shaky')
     // real place hrefs (the old '#board/…' and '#map' did nothing on a /riffs page); a click changes place in-app
     expect(screen.getByRole('link', { name: /Open the lesson on the Board/ }).getAttribute('href')).toBe('/mvp#board/conv-1')
     expect(screen.getByRole('link', { name: /See 2 on your plan/ }).getAttribute('href')).toMatch(/^\/riffs\/plan\/v\d+$/)
@@ -67,7 +67,7 @@ describe('LiveReply', () => {
 
   it('streams without links, cites or tools until it is done, and names an error', () => {
     const { container, rerender } = render(<LiveReply t={{ ...done, state: 'stream', tools: [], shows: [], sources: [], text: 'Warming' }} turnId="t1" />)
-    expect(container.querySelector('.cht-caret-live')).toBeTruthy()
+    expect(container.querySelector('.cht-md.live')).toBeTruthy() // the caret is .cht-md.live's last line ::after (chat.css)
     expect(screen.queryByRole('button', { name: /Save to notebook/ })).toBeNull()
     rerender(<LiveReply t={{ ...done, state: 'error', error: '500', text: '', tools: [], shows: [], sources: [] }} />)
     expect(screen.getByRole('alert').textContent).toContain('couldn’t answer')

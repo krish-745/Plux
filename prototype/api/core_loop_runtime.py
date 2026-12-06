@@ -128,11 +128,35 @@ def migrate(conn) -> None:
     planner_store.migrate(conn)  # the planner's own cl_p2_* tables (commits)
 
 
+_KG_TABLES = ("kg_skill_material", "kg_notes", "kg_resources", "kg_edges")
+_kg_ready: bool | None = None
+
+
+def _catalogue_ok(conn) -> bool:
+    """Resources come from the loop (P1_RESOURCES unset or 'loop') when the KG's material tables exist."""
+    global _kg_ready
+    if os.environ.get("P1_RESOURCES", "loop") != "loop":
+        return False
+    if _kg_ready is None:
+        cols = ", ".join(f"to_regclass('{t}') IS NOT NULL AS {t}" for t in _KG_TABLES)
+        row = conn.execute("SELECT " + cols).fetchone()
+        _kg_ready = all(row.values()) if isinstance(row, dict) else all(row)
+    return _kg_ready
+
+
+def _make_loop(conn) -> CoreLoop:
+    if not _catalogue_ok(conn):
+        return CoreLoop(PgStore(conn))
+    from experiments.core_loop_final.catalogue import PgCatalogue, prerequisites
+
+    return CoreLoop(PgStore(conn), catalogue=PgCatalogue(conn), prereq_fn=lambda s: prerequisites(conn, s))
+
+
 @contextmanager
 def _loop():
     conn = db.connect(autocommit=False)
     try:
-        yield CoreLoop(PgStore(conn)), conn
+        yield _make_loop(conn), conn
         conn.commit()
     except BaseException:
         conn.rollback()
@@ -387,7 +411,8 @@ def ensure_carry(conn, w, sid: str, topic: str) -> None:
 
 
 def bridge(w, sid: str, topic: str, question_id: str, *, source: str, key: str, correct: bool | None,
-           shown: bool = False, hints: int = 0, seconds: float | None = None, mode: str = clcore.PRACTICE) -> dict | None:
+           shown: bool = False, hints: int = 0, seconds: float | None = None, mode: str = clcore.PRACTICE,
+           timed: bool = False) -> dict | None:
     """Server-side evidence for an answer a host route already graded (rapid fire, mock, topic check, daily deck).
     The event id is the source, the student, the question and `key` (what makes this answer this one, e.g. a digest
     of the response and time), so the same request sent twice lands once. A reveal is recorded as a give-up; a held
@@ -410,7 +435,7 @@ def bridge(w, sid: str, topic: str, question_id: str, *, source: str, key: str, 
                 f"bridge:{source}:{sid}:{item_id}:{key}", sid, topic, item_id, now, mode,
                 first_correct=False if shown else bool(correct), final_correct=False if shown else bool(correct),
                 attempts=0 if shown else 1, hints_before_first=hints, hint_kinds=hint_kinds_for(hints),
-                revealed=shown, active_ms=int(seconds * 1000) if seconds else None))
+                revealed=shown, active_ms=int(seconds * 1000) if seconds else None, timed=timed))
         touched(sid)
         return view
     except Exception:  # noqa: BLE001
@@ -620,7 +645,49 @@ def next_question(sid: str, topic: str, room: str | None = None) -> dict:
             " p, reason, issued_at, room) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) RETURNING *",
             (uuid.uuid4().hex, sid, topic, d.item_id, rid, kg_read.question_id(rid), d.mode, d.model, d.p, d.reason,
              now, room)).fetchone()
-        return {**_attempt_out(row), "resumed": False}
+        return {**_attempt_out(row), "resumed": False, "resources": _recommend(loop, sid, topic, now)}
+
+
+def _recommend(loop, sid: str, topic: str, now) -> list[dict]:
+    try:
+        return loop.recommend(sid, topic, now)
+    except Exception:  # noqa: BLE001  (a missing resource never blocks a question)
+        log.warning("core loop: no resources for %s", topic, exc_info=True)
+        return []
+
+
+class ResourceActionIn(BaseModel):
+    topic: str = Field(min_length=1, max_length=200)
+    trigger: str = Field("on_request", max_length=40)
+    action: Literal["opened", "completed", "dismissed"]
+    event_id: str | None = Field(None, max_length=200)
+
+
+@router.post("/{sid}/resources/{resource_id}/event")
+def resource_event(sid: str, resource_id: str, body: ResourceActionIn) -> dict:
+    """The student opened, finished or dismissed a lesson the loop offered. Opened and completed lessons count as help
+    on the next answer on that topic; a dismissed one is not offered again. The same event_id twice is logged once."""
+    from experiments.core_loop_final.resources import ResourceEvent
+
+    _need_on()
+    w, sid = _world_sid(sid)
+    now = now_for(w, sid)
+    eid = body.event_id or f"{sid}:{body.topic}:{resource_id}:{body.action}:{now.isoformat(timespec='minutes')}"
+    with _loop() as (loop, _conn):
+        logged = loop.log_resource_action(ResourceEvent(event_id=eid, learner_id=sid, skill_id=body.topic,
+                                                        resource_id=resource_id, trigger=body.trigger,
+                                                        action=body.action, at=now))
+    touched(sid)
+    return {"logged": logged, "event_id": eid}
+
+
+@router.get("/{sid}/learning/behaviour")
+def learning_behaviour(sid: str) -> dict:
+    """The loop's behaviour summary for this student (totals, per topic, repeated misses, pace to proof)."""
+    _need_on()
+    w, sid = _world_sid(sid)
+    with _loop() as (loop, _conn):
+        return loop.behaviour(sid, now_for(w, sid))
 
 
 class HintReq(BaseModel):
@@ -659,6 +726,7 @@ class AttemptAnswer(BaseModel):
     seconds: float = Field(0, ge=0)  # time on this question only, as the page counted it (idle time left out)
     shown: bool = False  # "Show me": the student gave up. Recorded as a reveal, never as a right answer
     session: str | None = None
+    changed: bool = False  # the student changed the chosen answer before submitting (a mastery signal)
 
 
 def _same(a, b) -> bool:
@@ -724,13 +792,16 @@ def answer(sid: str, attempt_id: str, body: AttemptAnswer) -> dict:
             view = loop.record_answer(AnswerEvent(
                 attempt_id, sid, row["skill_id"], row["item_id"], now, row["mode"], first_correct=first_ok,
                 final_correct=bool(correct), attempts=row["tries"] + (0 if shown else 1), hints_before_first=hints,
-                hint_kinds=kinds, revealed=bool(shown), active_ms=first_ms))
+                hint_kinds=kinds, revealed=bool(shown), active_ms=first_ms, answer_changed=body.changed))
         result = {"attempt_id": attempt_id, "topic": row["skill_id"], "mode": row["mode"], "correct": correct,
                   "shown": shown, "held": held, "recorded": view is not None, "retry": False, "final": True,
                   "first_correct": first_ok, "attempts": row["tries"] + (0 if shown else 1),
                   "certified": bool(view and view.get("certified")),
-                  "state": {k2: view[k2] for k2 in ("status", "retention", "pending", "stage", "mastery_score",
-                                                     "review_due_at", "lapses")} if view else None,
+                  "state": {k2: view.get(k2) for k2 in ("status", "retention", "pending", "stage", "mastery_score",
+                                                         "review_due_at", "lapses", "level", "advanced_at",
+                                                         "advanced_score", "mastery_engine", "stuck")} if view else None,
+                  "level": view.get("level") if view else None,
+                  "resources": view.get("resources", []) if view else [],
                   **kg_read.item_reveal(row["resource_id"])}
         conn.execute("UPDATE cl_attempt SET answered_at=%s, response=%s, result=%s WHERE attempt_id=%s",
                      (now, Jsonb({"response": body.response, "seconds": body.seconds}), Jsonb(result), attempt_id))

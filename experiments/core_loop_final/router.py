@@ -54,6 +54,9 @@ class AnswerIn(BaseModel):
     hint_kinds: list[str] = []
     revealed: bool = False
     active_ms: int | None = None
+    answer_changed: bool = False
+    timed: bool = False  # inside a timed, mock or mixed set
+    resources_before: int | None = None  # None: the engine counts lessons opened since the last answer
 
 
 class WeeklyPlanIn(BaseModel):

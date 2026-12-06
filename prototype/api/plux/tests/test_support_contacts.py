@@ -146,6 +146,9 @@ def test_rejected_phone_reply_does_not_commit_staged_change():
     "Insert 12 15 18 21 24 27 into the heap.",
     "Push 5 10 15 20 25 30 onto the stack.",
     "Insert 9 12 15 18 21 24 into the heap.",
+    # 6 Dec: a week plan (call stack, call trees, one-variable, in one go) fell back as a phone number
+    "- 2 min: Continuity of one-variable functions\n- Mon 7 Dec, 13 min: Function prototype, definition, call and "
+    "return\n- Tue 8 Dec, 18 min: Recursion call stack; call trees\nDon't swallow the whole week in one go.",
 ])
 def test_worked_examples_are_not_phone_numbers(text):
     """6 Dec: an ASCII tree in a BST lesson read as a phone number and the whole reply fell back."""
