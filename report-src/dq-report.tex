@@ -2,7 +2,7 @@
 % Build from report-src: tectonic --outdir build/dq5 dq5-2col.tex
 % Figures: dq5-figs/*.pdf from evals/dq/build_report_v5_figs.py (Allo, vector).
 \documentclass[10pt,a4paper,twocolumn]{article}
-\usepackage[margin=17mm,top=19mm,bottom=19mm,columnsep=7mm,headsep=6mm]{geometry}
+\usepackage[margin=14mm,top=16mm,bottom=14mm,columnsep=6mm,headsep=6mm]{geometry}
 \usepackage{plux-doc}
 \usepackage{booktabs}
 \usepackage{etoolbox}
@@ -22,14 +22,14 @@
 {\raggedright{\LARGE\bfseries\color{dqInk} Data Quality Report}\par
 \vspace{3pt}{\large\color{dqBlue} How the accuracy and completeness of the data and knowledge base were checked\ifdefempty{\TeamCode}{}{\ \textperiodcentered\ Team \TeamCode}}\par
 \vspace{6pt}{\color{dqAcc}\rule{\textwidth}{0.8pt}}\par\vspace{6pt}
-\noindent\begin{minipage}[t]{0.485\textwidth}\raggedright \textbf{Abstract.}\enspace
+\noindent\begin{minipage}[t]{0.575\textwidth}\raggedright \textbf{Abstract.}\enspace
 We checked the data behind the learning buddy: the course catalogue, the skill graph, the study notes, the question bank
 and the student profiles. We ran \NMetrics\ tests, and each one can fail. Of the \NQuestions\ answer keys, \KeysIndPct\,\% have an
 independent check, by code, a second solver or a person. People reviewed every sampled prerequisite link and skill tag.
 They also read \HumanReviewed\ questions that had no other check and found \WrongKeys\ wrong keys. A stratified human audit
 of skill items found 97.9\,\% correct. Results are grouped by the level of the data they check: courses, topics, skills, notes,
 questions and student profiles.\par\end{minipage}\hfill
-\begin{minipage}[t]{0.485\textwidth}\fcolorbox{dqAcc!40}{dqTint}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+\begin{minipage}[t]{0.395\textwidth}\fcolorbox{dqAcc!40}{dqTint}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
 \textbf{\color{dqAcc}What this means for Plux}\par\vspace{2pt}
 \textbf{1.}\enspace Students can trust the answer keys. \KeysInd\ of \QAll\ keys (\KeysIndPct\,\%) have an independent check, and the \WrongKeys\ wrong ones found by a reviewer are fixed before they count.\par
 \textbf{2.}\enspace The prerequisite order is sound. People confirmed all \EdgeTot\ sampled links, so Plux can plan study order from the graph.\par
@@ -145,7 +145,7 @@ Two independent solvers, working blind, agree with the stored key on \GThreePass
 The data holds \NProfiles\ synthetic student profiles across \NBranches\ branches and years one to five (Figure~\ref{fig:waffle}). They include the four student types in the brief's appendix: a non-CS student switching to software (\AppSwitch\ profiles), higher studies and research (\AppResearch), civil services (\AppCivil) and a startup (\AppStartup), counted among the \ProfBase\ profiles the coverage check runs on.
 
 \begin{figure}[t]\centering
-\dqfig{waffle}{\columnwidth}
+\dqfig{waffle}{0.7\columnwidth}
 \caption{Each square is one student profile: \ProfBase\ are in the coverage check and \ProfAdded\ are variants of them.}\label{fig:waffle}
 \end{figure}
 
