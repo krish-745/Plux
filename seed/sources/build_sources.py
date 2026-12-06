@@ -94,7 +94,7 @@ def main(check=False,OUT=OUT,DATA=DATA):
   if c['source_id'].startswith('SRC-RULES-'):continue
   drows.append(dict(source_id=c['source_id'],title=c['title'],section_or_page=f"{c['rows']} files; per-file list in seed/sources/file_sources.csv",retrieved=c['as_of'],sha256='unknown',locator=c['locator'],licence=c['licence'],access=c['access']))
  for row in csv.DictReader(reg.splitlines()): drows.append(dict(source_id='SRC-RULES-'+row['source_key'],title=row['title'],section_or_page=row['section_or_pages'],retrieved=row['retrieved'] or 'unknown',sha256=row['sha256'] or 'unknown',locator=row['locator'],licence='unknown',access='unknown'))
- write(os.path.join(DATA,'sources.csv'),ds,drows)
+ # data/sources.csv is written by build_data_sources.py (the submission file); this script keeps its working registers only
  pp=[]
  for g,x,d in docs:
   if x.get('doc_type') in {'exam_paper','exam','exam_solution'} or x.get('sha256') in {q.get('sha256') for _,q in qs}: pp.append({'sha256':x.get('sha256') or 'unknown','graph':g,'title':x.get('title') or 'unknown','course_code':x.get('course_code') or 'unknown','exam_kind':x.get('exam_kind') or 'unknown','exam_year':x.get('exam_year') or 'unknown','public_without_login':'no','how_reached':PAPER_ACCESS})
@@ -116,7 +116,6 @@ def check():
  with tempfile.TemporaryDirectory() as t:
   main(OUT=t,DATA=t)
   pairs=[(os.path.join(t,n),os.path.join(OUT,n)) for n in ('collections.csv','file_sources.csv','past_papers.csv','unknowns.md')]
-  pairs.append((os.path.join(t,'sources.csv'),os.path.join(DATA,'sources.csv')))
   stale=[b for a,b in pairs if not (os.path.exists(b) and filecmp.cmp(a,b,shallow=False))]
  for b in stale:print('stale:',os.path.relpath(b,ROOT))
  return 1 if stale else 0

@@ -6,13 +6,13 @@ def rows(p):
 def test_sha_coverage():
  expected=set()
  for p in glob.glob(str(ROOT/'seed_data'/'kg'/'*'/'documents.json'))+glob.glob(str(ROOT/'seed_data'/'kg'/'*'/'kg_resources.json'))+glob.glob(str(ROOT/'seed_data'/'kg'/'*'/'kg_question_sources.json')):
-  for x in json.load(open(p)):
+  for x in json.load(open(p,encoding='utf8')):
    if x.get('sha256'): expected.add(x['sha256'])
  got=[r['sha256'] for r in rows(OUT/'file_sources.csv')]
  assert expected <= set(got)
  assert len(got)==len(set(got))
 def test_integrity():
- c=rows(OUT/'collections.csv'); f=rows(OUT/'file_sources.csv'); d=rows(ROOT/'data'/'sources.csv'); ids={r['source_id'] for r in c}
+ c=rows(OUT/'collections.csv'); f=rows(OUT/'file_sources.csv'); d=[]; ids={r['source_id'] for r in c}
  assert all(r['source_id'] in ids for r in f)
  for rs in (c,f,d):
   assert all(all(v!='' for v in r.values()) for r in rs)
