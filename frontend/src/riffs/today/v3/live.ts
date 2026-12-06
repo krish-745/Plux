@@ -93,11 +93,14 @@ export function dayWords(iso: string): string {
   return `${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()]} ${d.getDate()} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()]}`
 }
 const TODO_TYPE: Record<string, Todo['type']> = { Join: 'campus', Visit: 'campus', Attend: 'campus', Meet: 'campus' }
+/** The route's action without its trailing time ("Read: Class Five, Iterating, about 10 minutes" → "Read: Class Five,
+ *  Iterating"): the minutes are said once, in the row's meta. */
+export const todoTitle = (action: string) => action.replace(/[,;(\s–—-]*\b(?:about|around|roughly|~)?\s*\d+\s*(?:minutes?|mins?)\b\)?\.?\s*$/i, '').trim() || action
 /** A to-do card as the row draws it. The planner gives a title, an action, minutes and a date; the rest is said plainly. */
 export function adaptTodos(raw: RawTodos | undefined): Todo[] {
   if (raw?.status !== 'ready') return []
   return (raw.coming_up ?? []).map((c) => ({
-    id: `td-${c.id}`, liveId: c.id, liveStatus: c.status, type: TODO_TYPE[c.kind ?? ''] ?? 'plux', kind: cap(c.kind ?? 'To do'), t: c.action ?? c.title ?? 'A step outside',
+    id: `td-${c.id}`, liveId: c.id, liveStatus: c.status, type: TODO_TYPE[c.kind ?? ''] ?? 'plux', kind: cap(c.kind ?? 'To do'), t: todoTitle(c.action ?? c.title ?? 'A step outside'),
     path: [c.why?.goal, c.why?.card].filter((x): x is string => !!x), source: c.source?.citation ?? c.source?.label ?? 'Your plan',
     where: `Anywhere, ${c.minutes ?? 20} min`, when: c.by ? `By ${dayWords(c.by)}` : 'This week', check: `A 2-minute check on ${c.why?.card ?? 'it'}`,
   }))
@@ -117,14 +120,26 @@ const SESSION_KIND: Record<string, Kind> = { review: 'recall', practice: 'checki
 const ART_BY_KIND: Record<Kind, string> = { step: 'rocket', warm: 'chai', recall: 'loop', recap: 'book', teach: 'pencil', insider: 'megaphone', chocolate: 'bolt', quest: 'flag', checkin: 'exam' }
 
 /** This week's other days as wheel cards: up to two sessions a day, and a Free card for a day with none. Today is the deck's. */
-export function weekCards(raw: RawDays | undefined): { cards: WeekCard[]; todayIdx: number } {
+export function weekCards(raw: RawDays | undefined, min = 0): { cards: WeekCard[]; todayIdx: number } {
   const days = raw?.days ?? []
   const cards: WeekCard[] = []
   let todayIdx = 4
+  /* two sessions a day; a short week takes more of its real sessions, a day at a time, until the wheel's loop is
+     full (`min` cards), so the fan has no hole while the plan has sessions to show */
+  const others = days.filter((d) => d.on !== raw?.today)
+  const take = new Map(others.map((d) => [d.on, Math.min(2, d.sessions.length)]))
+  const count = () => others.reduce((n, d) => n + Math.max(1, take.get(d.on)!), 0)
+  for (let grew = true; grew && count() < min;) {
+    grew = false
+    for (const d of others) {
+      if (count() >= min) break
+      if (take.get(d.on)! < d.sessions.length) { take.set(d.on, take.get(d.on)! + 1); grew = true }
+    }
+  }
   days.forEach((d, i) => {
     const wd = SHORT[(new Date(`${d.on}T12:00:00`).getDay() + 6) % 7]!
     if (d.on === raw?.today) { todayIdx = i; return }
-    const ss = d.sessions.slice(0, 2)
+    const ss = d.sessions.slice(0, take.get(d.on))
     if (!ss.length) cards.push({ id: `wk-${d.on}-free`, day: wd, kind: 'warm', title: d.label?.word ?? 'Free', art: 'chai' })
     for (const s of ss) { const kind = SESSION_KIND[s.kind] ?? 'recall'; cards.push({ id: `wk-${d.on}-${s.id}`, day: wd, kind, title: s.t, art: ART_BY_KIND[kind], topic: s.card }) }
   })

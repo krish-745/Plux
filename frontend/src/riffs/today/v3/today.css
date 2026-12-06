@@ -209,7 +209,8 @@ button.td-sock-btn { cursor: pointer; }
 .td-t.has-quick .td-t-main { padding-right: 56px; }
 .td-t-ic { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: var(--r-md); color: var(--tint); background: color-mix(in oklab, var(--tint) 13%, transparent); }
 .td-t-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-.td-t-title { font-size: var(--t-body); font-weight: 550; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* a long name wraps to a second line rather than clipping */
+.td-t-title { font-size: var(--t-body); font-weight: 550; line-height: 1.3; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow-wrap: anywhere; }
 .td-t-meta { font-size: var(--t-small); color: var(--soft); line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .td-t-status { margin-right: 8px; font-weight: 500; color: var(--faint); }
 .td-t-chev { flex: none; color: var(--faint); transition: translate 200ms var(--ease-settle), color 160ms ease; }

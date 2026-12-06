@@ -142,6 +142,24 @@ async function passCards() {
   const into = [...count].sort((a, b) => b[1] - a[1]).map(([id]) => cardName(id)!)
   you.over.tags = into.slice(0, 4)
 }
+/** The programme as students say it, short enough that the year chip fits beside it on the pass:
+ *  "B.Tech Computer Science and Engineering" → "B.Tech CSE", "B.Tech Mechanical Engineering" → "B.Tech Mechanical". */
+const BRANCH: [RegExp, string][] = [
+  [/computer science( and engineering)?/i, 'CSE'],
+  [/electronics and communication( engineering)?/i, 'ECE'],
+  [/electrical( and electronics)?( engineering)?/i, 'EE'],
+  [/information technology/i, 'IT'],
+  [/chemical engineering/i, 'Chemical'],
+  [/civil engineering/i, 'Civil'],
+  [/mechanical engineering/i, 'Mechanical'],
+  [/aerospace engineering/i, 'Aerospace'],
+  [/engineering physics/i, 'Eng. Physics'],
+]
+export function shortProgramme(p: string): string {
+  let out = p.trim()
+  for (const [re, to] of BRANCH) out = out.replace(re, to)
+  return out.replace(/\s+Engineering$/i, '').replace(/\s+/g, ' ')
+}
 interface CardApi { id: string; name: string | null; programme: string | null; year: number | null; semester?: number | null; weekly_hours?: number | null; goal: string | null }
 export async function loadPass() {
   if (underTest()) return
@@ -150,7 +168,7 @@ export async function loadPass() {
   if (me) {
     you.live = true
     you.over.name = me.name || me.id // a seeded student has no name: the pass shows their ID
-    if (me.programme && me.year) you.over.line = `${me.programme} · year ${me.year}`
+    if (me.programme && me.year) you.over.line = `${shortProgramme(me.programme)} · year ${me.year}`
     if (me.goal) you.over.heading = me.goal
     if (me.semester) {
       you.semester = me.semester

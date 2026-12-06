@@ -51,6 +51,8 @@ import { act, applyLive, cardDone, dayDone, dealt, liveOn, stepNone, stepOf, tod
 import { loadToday } from './api'
 import OfflineNotice from '@/api/OfflineNotice'
 import LoadError from '@/api/LoadError'
+import LiveWait from '@/base/LiveWait'
+import { strictLive } from '@/api/client'
 import { hideUnbuilt } from '@/base/demoFlags'
 import { useDevScenarios } from '../../../../app/devTools'
 import { AGENT_AT, hurry, onReady, restart, stage } from './stage'
@@ -192,6 +194,7 @@ export default function Today() {
       off?.()
     }
   }, [run])
+  const waiting = strictLive() && !today.live
   const replay = () => {
     restart()
     setRun((r) => r + 1)
@@ -201,11 +204,12 @@ export default function Today() {
       {/* /mvp's own ground, exactly as App draws it on Today. */}
       <div className="app-stage" aria-hidden="true"><Sky /></div>
       <Surface top={<TopBar screen="today" />} look={mvpDials.surfaceLook}>
-        <Page run={run} />
+        {/* strict live: the student's own day or nothing, never the sample's while it loads or after a failed load */}
+        {waiting ? <LiveWait what="your day" /> : <Page run={run} />}
       </Surface>
       <AgentLayer look={mvpDials.surfaceLook} setLook={(l) => (mvpDials.surfaceLook = l)} />
-      <PackLayers />
-      <GlassPills />
+      {!waiting && <PackLayers />}
+      {!waiting && <GlassPills />}
       <Toaster />
       <OfflineNotice />
       <LoadError what="your day" onRetry={() => setTries((n) => n + 1)} />

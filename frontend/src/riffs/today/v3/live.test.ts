@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { adaptDeck, adaptPacks, adaptTodos, dayLabels, liveExams, liveStep, noStepWords, proofWeek, stepLine, weekCards, type RawDays } from './live'
+import { adaptDeck, adaptPacks, adaptTodos, todoTitle, dayLabels, liveExams, liveStep, noStepWords, proofWeek, stepLine, weekCards, type RawDays } from './live'
 
 describe('Today v3 live adapters', () => {
   it('says where the student is on the step, never its title or reason again', () => {
@@ -58,4 +58,25 @@ describe('Today v3 live adapters', () => {
   it('counts this week’s proof days from the heatmap, by weekday', () => {
     expect(proofWeek({ heatmap: [{ day: 10, checks: 2 }, { day: 11, checks: 0 }, { day: 12, checks: 1 }, { day: 5, checks: 3 }] }, 12, 4)).toEqual([2, 4])
   })
+})
+
+describe('todoTitle: the minutes are said once, in the meta', () => {
+  it('drops a trailing time from the route action', () => {
+    expect(todoTitle('Read: Class Five, Iterating, about 10 minutes')).toBe('Read: Class Five, Iterating')
+    expect(todoTitle('Watch the sorting lecture (about 25 min)')).toBe('Watch the sorting lecture')
+    expect(todoTitle('Join the coding club')).toBe('Join the coding club')
+  })
+})
+
+describe('weekCards fills the wheel loop from the plan, so the fan has no hole', () => {
+  const day = (on: string, n: number) => ({ on, sessions: Array.from({ length: n }, (_, i) => ({ id: `${on}-${i}`, kind: 'new', t: `Topic ${on} ${i}`, card: `t_${on}_${i}` })) })
+  const raw = { today: '2026-10-21', days: [day('2026-10-19', 0), day('2026-10-20', 0), day('2026-10-21', 2), day('2026-10-22', 1), day('2026-10-23', 4), day('2026-10-24', 4), day('2026-10-25', 1)] } as unknown as RawDays
+  it('keeps two a day when that is enough', () => expect(weekCards(raw).cards).toHaveLength(2 + 1 + 2 + 2 + 1))
+  it('takes more real sessions, a day at a time, up to the loop size', () => {
+    const { cards } = weekCards(raw, 10)
+    expect(cards).toHaveLength(10)
+    expect(new Set(cards.map((c) => c.id)).size).toBe(10)
+    expect(cards.map((c) => c.day)).toEqual(['Mon', 'Tue', 'Thu', 'Fri', 'Fri', 'Fri', 'Sat', 'Sat', 'Sat', 'Sun'])
+  })
+  it('never makes up a session the plan does not have', () => expect(weekCards(raw, 40).cards).toHaveLength(2 + 1 + 4 + 4 + 1))
 })

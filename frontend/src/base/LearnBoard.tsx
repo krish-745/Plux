@@ -43,6 +43,7 @@ import { Voice } from '@/agent/fx'
 import { missStart, stampFor, type Stamp } from '@/scenes/arc'
 import { isCached, loadScene, prewarm, type Generate, type Loaded, type LoadStep } from '@/scenes/source'
 import { STOCK, stockFor } from '@/scenes/stock'
+import LiveWait from './LiveWait'
 import { SkillCoin, cardOf, kindArt } from '@/base/cards'
 import { SET, type SetCard } from '@/base/cards/set'
 import { boardHref } from '@/live/href'
@@ -1736,7 +1737,8 @@ export default function LearnBoard({ card }: { card?: string }) {
   const [b] = useState(() => createBoard(mvp, !card))
   const S = b.S
   const starts = S.phase === 'idle' && mvp ? lessonCards() : { rows: [], starters: [] }
-  const mine = useLiveStarts(!!mvp && !card)
+  const liveStarts = useLiveStarts(!!mvp && !card)
+  const mine = liveStarts.rows
   /* a chosen student's own counts (rewards: weeks kept, chalk to spend), never the demo persona's */
   const own = !!chosenSid() && strictLive()
   useTrack(top)
@@ -2075,7 +2077,14 @@ export default function LearnBoard({ card }: { card?: string }) {
                     {mine.slice(3).map((t) => <a key={t.topic} href={`#board/${encodeURIComponent(t.topic)}`}>{t.name}</a>)}
                   </div>
                 )}
-                </> : <>
+                </> : own ? (
+                  /* strict live, a chosen student: their own steps or a wait, never the demo persona's lessons */
+                  liveStarts.failed ? (
+                    <p className="fade-up idle-sub" role="alert" style={{ '--i': 2 } as CSSProperties}>
+                      Your lessons didn’t load. <button type="button" className="pill small ghosted" onClick={liveStarts.retry}>Try again</button>
+                    </p>
+                  ) : <LiveWait what="your lessons" compact />
+                ) : <>
                 <div className="cards">
                   {starts.rows.map((l, i) => (
                     <a key={l.card} className="fade-up card row-card" style={{ '--i': i + 2 } as CSSProperties} href={l.href}>
@@ -2896,16 +2905,30 @@ const STRENGTH: Record<Strength, string> = { strong: 'Strong', medium: 'Medium',
 type LiveStart = { topic: string; name: string; why: string; line: string; card: SetCard | null }
 type LiveStep = { topic?: string; topic_name?: string; why?: string; reason_words?: string; minutes?: number }
 const liveNames = new Map<string, string>()
-function useLiveStarts(on: boolean): LiveStart[] | null {
+type ModelTopic = { topic: string; card?: string | null; for_goal?: boolean; claimed_level?: string | null; diagnostic_pct?: number | null }
+let modelAsk: { sid: string; p: Promise<{ topics?: ModelTopic[] }> } | null = null
+/** The chosen student's /model, asked once per student and shared by the start rows and the lesson list. */
+function studentModel(sid: string) {
+  if (modelAsk?.sid !== sid) {
+    const p = get<{ topics?: ModelTopic[] }>(`/api/students/${encodeURIComponent(sid)}/model`)
+    modelAsk = { sid, p }
+    p.catch(() => { if (modelAsk?.p === p) modelAsk = null }) // a failed ask is asked again next time
+  }
+  return modelAsk.p
+}
+function useLiveStarts(on: boolean): { rows: LiveStart[] | null; failed: boolean; retry: () => void } {
   const [rows, setRows] = useState<LiveStart[] | null>(null)
+  const [failed, setFailed] = useState(false)
+  const [tries, setTries] = useState(0)
   useEffect(() => {
     const sid = chosenSid()
     if (!on || !sid || !strictLive()) return
     let off = false
+    setFailed(false)
     const base = `/api/students/${encodeURIComponent(sid)}`
     void Promise.all([
       get<{ step?: LiveStep | null; alternatives?: LiveStep[] }>(`${base}/today?minutes=10`),
-      get<{ topics?: { topic: string; card?: string | null }[] }>(`${base}/model`),
+      studentModel(sid),
     ]).then(([t, m]) => {
       if (off) return
       const cards = new Map((m.topics ?? []).filter((x) => x.card).map((x) => [x.topic, x.card!]))
@@ -2917,10 +2940,10 @@ function useLiveStarts(on: boolean): LiveStart[] | null {
         const id = cards.get(x.topic)
         return { topic: x.topic, name, why: i === 0 ? 'Tonight’s step' : 'Also open', line: [x.reason_words ? x.reason_words[0]!.toUpperCase() + x.reason_words.slice(1) : x.why ?? 'Start from the first step', x.minutes ? `${x.minutes} min` : ''].filter(Boolean).join(' · '), card: (id && SET.find((k) => k.id === id)) || null }
       }))
-    }).catch(() => {})
+    }).catch(() => { if (!off) setFailed(true) })
     return () => void (off = true)
-  }, [on])
-  return rows
+  }, [on, tries])
+  return { rows, failed, retry: () => setTries((n) => n + 1) }
 }
 
 /** The new-board list on /mvp (review B5): the chosen student's own cards that a lesson teaches, the plan's pick first,
@@ -2947,39 +2970,74 @@ function lessonCards() {
   return { rows, starters }
 }
 
-type CatalogueGroup = { id: string; name: string; lessons: { card: string; title: string; live: boolean; href: string }[] }
+type CatalogueGroup = { id: string; name: string; lessons: { card: string; title: string; live: boolean; href: string; set: string }[] }
+/** What the chosen student's lessons are ordered by: their goal's cards, the cards they've claimed or tested, and the
+ *  card families their goal sits in (code for a software goal, math and quant for a quant goal, prod for a founder). */
+type Leaning = { goal: ReadonlySet<string>; mine: ReadonlySet<string>; families: ReadonlyMap<string, number> }
+function leaningOf(topics: readonly ModelTopic[]): Leaning {
+  const goal = new Set<string>(), mine = new Set<string>(), families = new Map<string, number>()
+  for (const t of topics) {
+    if (!t.card) continue
+    if (t.for_goal) {
+      goal.add(t.card)
+      const f = SET.find((k) => k.id === t.card)?.family
+      if (f) families.set(f, (families.get(f) ?? 0) + 1)
+    }
+    if (t.claimed_level || t.diagnostic_pct != null) mine.add(t.card)
+  }
+  return { goal, mine, families }
+}
+const FAMILY_NAME: Record<string, string> = { code: 'Code', sys: 'Systems', build: 'Building', math: 'Maths and statistics', quant: 'Quant', prod: 'Product', design: 'Design', exam: 'Exams' }
+const leanScore = (l: Leaning, set: string) => (l.goal.has(set) ? 4 : 0) + (l.mine.has(set) ? 2 : 0) + Math.min(1, (l.families.get(SET.find((k) => k.id === set)?.family ?? '') ?? 0) / 3)
 /** Every lesson the Board can open, grouped by the family it sits under in the journey (a lesson outside every
  *  family goes under "More lessons"). `live` marks the ones the backend writes live for the student; the rest are
  *  checked stock scenes that open at once. */
-function catalogue(liveCards: ReadonlySet<string>): CatalogueGroup[] {
+function catalogue(liveCards: ReadonlySet<string>, lean?: Leaning): CatalogueGroup[] {
   const families = new Map<string, CatalogueGroup>()
   const skills = Object.values(journey.personas).flatMap((p) => p.branches.flatMap((br) => [...br.skills, br.more].map((sk) => ({ br, sk }))))
   for (const s of STOCK) {
     const hit = skills.find((x) => x.sk.id === s.card)
-    const id = hit?.br.id ?? 'more'
-    const g = families.get(id) ?? { id, name: hit?.br.t ?? 'More lessons', lessons: [] }
-    g.lessons.push({ card: s.card, title: hit?.sk.t ?? s.title, live: liveCards.has(s.card), href: boardHref(s.card) })
+    const own = lean && !hit ? SET.find((k) => k.id === cardOf({ id: s.card, t: s.title }).id) : undefined
+    /* for a student, a lesson outside every journey family goes under its card's family (Maths and statistics), so
+       their goal's lessons aren't left at the bottom under More lessons */
+    const fam = own ? FAMILY_NAME[own.family] : undefined
+    const id = hit?.br.id ?? (fam ? [...families.values()].find((g) => g.name === fam)?.id ?? `more-${own!.family}` : 'more')
+    const g = families.get(id) ?? { id, name: hit?.br.t ?? fam ?? 'More lessons', lessons: [] }
+    const title = hit?.sk.t ?? own?.name ?? s.title
+    if (!g.lessons.some((l) => l.card === s.card)) g.lessons.push({ card: s.card, title, live: liveCards.has(s.card), href: boardHref(s.card), set: cardOf({ id: s.card, t: title }).id })
     families.set(id, g)
   }
-  return [...families.values()].sort((a, b) => (a.id === 'more' ? 1 : b.id === 'more' ? -1 : 0))
+  const groups = [...families.values()]
+  if (!lean) return groups.sort((a, b) => (a.id === 'more' ? 1 : b.id === 'more' ? -1 : 0))
+  /* a student's own: the lessons on their goal's cards in a group of their own on top, then every family by how much
+     of it their goal and their cards lean on, and inside a family their lessons first */
+  const score = (l: CatalogueGroup['lessons'][number]) => leanScore(lean, l.set)
+  const weight = (g: CatalogueGroup) => g.lessons.reduce((n, l) => n + score(l), 0) / Math.sqrt(g.lessons.length)
+  for (const g of groups) g.lessons.sort((a, b) => score(b) - score(a))
+  groups.sort((a, b) => (a.id === 'more' ? 1 : b.id === 'more' ? -1 : 0) || weight(b) - weight(a))
+  const forGoal = groups.flatMap((g) => g.lessons).filter((l) => lean.goal.has(l.set)).sort((a, b) => score(b) - score(a))
+  return forGoal.length ? [{ id: 'goal', name: 'For your goal', lessons: forGoal }, ...groups] : groups
 }
 
 /** The start screen's full list: a count per family and a total; a family opens in place, so the screen never scrolls. */
 function LessonCatalogue() {
   const [live, setLive] = useState<ReadonlySet<string>>(new Set())
   const [open, setOpen] = useState<string | null>(null)
+  const [lean, setLean] = useState<Leaning | undefined>(undefined)
   useEffect(() => {
     let off = false
     void liveScenes().then((l) => !off && setLive(new Set(l.map((x) => cardOfSkill(x.skill_id)))))
+    const sid = chosenSid()
+    if (sid && strictLive()) void studentModel(sid).then((m) => !off && setLean(leaningOf(m.topics ?? []))).catch(() => {})
     return () => void (off = true)
   }, [])
-  const groups = useMemo(() => catalogue(live), [live])
-  const total = groups.reduce((n, g) => n + g.lessons.length, 0)
+  const groups = useMemo(() => catalogue(live, lean), [live, lean])
+  const total = groups.filter((g) => g.id !== 'goal').reduce((n, g) => n + g.lessons.length, 0)
   const shown = groups.find((g) => g.id === open)
   return (
     <section className="mv-cat fade-up" style={{ '--i': 6 } as CSSProperties} aria-label="All lessons">
       <p className="mv-cat-head">
-        <b>All lessons</b> · {total} in {groups.length} groups{live.size ? `, ${live.size} written live` : ''}
+        <b>All lessons</b> · {total} in {groups.filter((g) => g.id !== 'goal').length} groups{live.size ? `, ${live.size} written live` : ''}
       </p>
       <div className="mv-cat-groups" role="group" aria-label="Lesson groups">
         {groups.map((g) => (
