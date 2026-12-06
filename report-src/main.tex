@@ -1,116 +1,67 @@
 % End-term report: build with report-src/build.sh (never by hand).
-% Main content (sections 1-9) must stay within 20 pages; sections follow the rubric weights.
-% Title page (with abstract) and contents are front matter and do not count (guidelines s.5).
+% Main content (sections 1-8) must stay within 20 pages; pages follow the rubric weights.
+% Title page and contents are front matter and do not count (guidelines s.5).
 \documentclass[10pt,a4paper,twocolumn]{article}
-\usepackage[margin=18mm,columnsep=7mm]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\renewcommand{\familydefault}{\sfdefault} % Latin Modern Sans throughout
-\usepackage{fontspec}
-\setmainfont[Path=fonts/,Extension=.ttf,UprightFont=Allo-Text-14-420-40,BoldFont=Allo-Label-14-640-60,ItalicFont=Allo-Text-14-420-40,ItalicFeatures={FakeSlant=0.2},BoldItalicFont=Allo-Label-14-640-60,BoldItalicFeatures={FakeSlant=0.2}]{Allo-Text-14-420-40}
-\setsansfont[Path=fonts/,Extension=.ttf,UprightFont=Allo-Text-14-420-40,BoldFont=Allo-Label-14-640-60,ItalicFont=Allo-Text-14-420-40,ItalicFeatures={FakeSlant=0.2},BoldItalicFont=Allo-Label-14-640-60,BoldItalicFeatures={FakeSlant=0.2}]{Allo-Text-14-420-40}
-
-\usepackage{microtype}
-\usepackage{amsmath,amssymb}
-\usepackage{xcolor}
-\usepackage{titlesec}
-\usepackage{graphicx}
-\usepackage{booktabs}\usepackage{multirow}
-\usepackage{array}
-\usepackage{tikz}
+\usepackage[margin=17mm,top=19mm,bottom=19mm,columnsep=7mm,headsep=6mm]{geometry}
+\usepackage{plux-doc}
 \usepackage{algorithm}
 \usepackage[noend]{algpseudocode}
-\usepackage[font=small,labelfont=bf,justification=centering,skip=4pt]{caption}
-\usepackage[hidelinks]{hyperref}
+\algrenewcommand\algorithmiccomment[1]{\hfill{\color{fsInk2}$\triangleright$ #1}}
+\plxdoc{End-term report}
 
-% House rule: no text below 10pt. Every smaller size maps to \normalsize.
-\let\small\normalsize \let\footnotesize\normalsize
-\let\scriptsize\normalsize \let\tiny\normalsize
-
-\input{figures.tex}
-\input{figs-core.tex}
-\IfFileExists{figs-data.tex}{\input{figs-data.tex}}{}
-\input{companion/ret-figs}
-\input{companion/more-figs}
-\input{companion/fix-figs}
-\input{companion/data1-figs}
-\input{companion/data2-figs}
-\input{companion/arch-figs}
-\input{companion/blue-figs}
-\input{companion/rev-a-figs}
-\input{companion/rev-b-figs}
+% Figure sources. Each sheet is also built alone by lab/build-figs.sh.
+\input{figs-cards}
+\input{figs-studio}
+\input{figs-creative-report}
+\input{figs-creative-survey}
+\input{figs-product2}
+\input{figs-system}
+\input{figs-system2}
+\input{figs-alpha}
 \input{teamcode.tex} % defines \teamcode; written by build.sh
-
-\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
-\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
-\titlespacing*{\section}{0pt}{10pt plus 2pt}{5pt}
-\titlespacing*{\subsection}{0pt}{8pt plus 2pt}{3pt}
-\setlength{\emergencystretch}{2em}
-\setlength{\tabcolsep}{3pt}
-\setlength{\textfloatsep}{10pt plus 2pt}
-\setlength{\dbltextfloatsep}{10pt plus 2pt}
-\algrenewcommand\algorithmiccomment[1]{\hfill{\color{black!55}$\triangleright$ #1}}
-
-% \placeholder{width}{height}{label}: dashed box where a figure will go.
-\newcommand{\placeholder}[3]{\begin{tikzpicture}
-  \draw[gray!60,dashed,rounded corners=2pt] (0,0) rectangle (#1-2pt,#2);
-  \node[gray,align=center,text width=0.8*#1] at (0.5*#1,0.5*#2) {#3};
-\end{tikzpicture}}
 
 \begin{document}
 
 % ---------------- front matter (not counted) ----------------
 \onecolumn
 \pagenumbering{roman}
-\begin{titlepage}
-  \centering
-  \vspace*{3cm}
-  {\Huge\bfseries Plux\par}
-  \vspace{0.5cm}
-  {\Large A personalised learning buddy that plans, teaches and proves\par}
-  \vspace{1.2cm}
-  {\large End-term report \quad$\cdot$\quad Team \teamcode\quad$\cdot$\quad Inter IIT Tech Meet 15.0\par}
-  \vspace{1.6cm}
-  \begin{minipage}{0.78\textwidth}
-  \textbf{Abstract.}\enspace
-  Students make many academic choices with little guidance, and general chat
-  assistants know neither their programme's rules nor what they have actually
-  learned. Plux is a learning buddy that keeps one valid semester plan, teaches
-  the next useful skill, proves mastery from tested evidence and adapts when the
-  evidence or the goal changes. Its design rests on a strict split: the language
-  model proposes, and deterministic code decides. Self-reports and grades set
-  priors; tested answers update a reliability-weighted Beta belief per skill; a
-  constraint solver builds each plan and an independent verifier re-checks it
-  against every academic rule; and a conservative confidence-bound rule decides
-  when a skill is proven. The knowledge base covers four programmes with every
-  fact traced to a hashed source. On 132 synthetic students the planner adapted
-  correctly in all 422 metamorphic cases; in real-model tests the buddy invented
-  no answer to 20 side questions and stored or leaked none of 18 memory probes.
-  We report open measurements and limitations alongside.
-  \end{minipage}
-  \vfill
-\end{titlepage}
-\tableofcontents
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[fsPaper] (current page.north west) rectangle ([yshift=-118mm]current page.north east);
+\end{tikzpicture}
+\vspace*{14mm}
+{\plxDisplay\fontsize{54}{56}\selectfont\color{fsInk}Plux\par}
+\vspace{4mm}
+{\plxLabel\fontsize{17}{22}\selectfont\color{fsInk}A learning buddy that plans, teaches\\and proves what a student can do\par}
+\vspace{6mm}
+{\plxNote\fontsize{11}{14}\selectfont\color{fsInk2}End-term report\quad\textperiodcentered\quad Team \teamcode\quad\textperiodcentered\quad Inter IIT Tech Meet 15.0\par}
+\vspace{22mm}
+
+\begin{minipage}[t]{0.56\textwidth}
+{\plxLabel\color{fsInk}Abstract}\par\vspace{2pt}
+\input{sections/0-abstract}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\textwidth}
+{\plxLabel\color{fsInk}At a glance}\par\vspace{4pt}
+\input{sections/0-glance}
+\end{minipage}
+\vfill
+{\plxNote\color{fsInk2}Every number in this report comes from a dated file in the submission. Where a result does not exist yet, the report says so in a grey box.\par}
+\clearpage
+{\setlength{\parskip}{1pt}\tableofcontents}
 \clearpage
 
 % ---------------- main content: at most 20 pages ----------------
+\twocolumn
 \pagenumbering{arabic}
-\twocolumn[{\centering\figTeaser\par\vspace{2pt}
-\captionof{figure}{The Plux loop. Free text and answers enter as \emph{evidence}; code
-turns evidence into a belief about each skill, builds a plan with a constraint
-solver and verifies it independently; the language model only interprets the
-student and words the reply. Orange marks model calls, blue marks code, green
-marks stored state.}\label{fig:teaser}\vspace{8pt}}]
-\input{sections/1-intro}
-input{sections/1b-research}
+\input{sections/1-problem}
 \input{sections/2-data}
 \input{sections/3-personalisation}
 \input{sections/4-adaptation}
 \input{sections/5-mastery}
-\input{sections/6-ux}
+\input{sections/6-experience}
 \input{sections/7-engineering}
 \input{sections/8-evaluation}
-\typeout{FUNDA-MAIN-PAGES=\the\numexpr\value{page}-1\relax}
-\input{sections/9-fonts}
+\typeout{FUNDA-MAIN-PAGES=\the\numexpr\value{page}\relax}
 
 \end{document}

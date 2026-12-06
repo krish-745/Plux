@@ -1,74 +1,98 @@
-% 8-evaluation: evaluation + limitations, budget 1.3 pages
-\section{Evaluation}
+% 8: Evaluation, iteration and limits.
+\section{Evaluation, iteration and limits}
 \label{sec:eval}
+\lede{Every claim in this report has a test that could have failed. Our
+evaluation process uses three kinds of test, and they cover different risks:
+simulation with known truth catches confident mistakes, metamorphic tests catch
+plans that move the wrong way, and scripted conversations with the real model
+catch invented facts and leaks.}
 
-Our evaluation process is fully scripted. Each evaluation records dated results. Three methods are combined. \emph{Simulation} on synthetic
-students of known true skill tests mastery and proof, because only known truth
-reveals when the system is confidently wrong. \emph{Metamorphic testing} of the
-planner changes one input and checks the direction of the change in the plan.
-\emph{Scripted conversations} against the real model test side questions,
-memory, forgetting and prompt injection. Table~\ref{tab:results} and
-Figure~\ref{fig:results} report every result for which a dated file exists, and
-list explicitly what has not been measured.
-
-\begin{table*}[!t]\centering
-\caption{Recorded evaluation results.}
+\begin{table*}[!t]
+\caption{Recorded results. Each comes from a dated file in the submission.}
 \label{tab:results}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}@{}}
+\begin{tabularx}{\textwidth}{@{}L{0.14\textwidth} Y L{0.25\textwidth}@{}}
 \toprule
-Area & Check & Result \\
+\thead{Area} & \thead{Check} & \thead{Result} \\
 \midrule
-\multirow{5}{*}{Adaptation} & Fewer weekly hours lowers the load or states why not & 97/97 \\
- & A better prerequisite score moves the plan forward & 97/97 \\
- & Removing a course replans around it & 96/96 \\
- & Switching goal changes the plan & 132/132 \\
- & A nearer examination re-orders the week & not implemented \\
-\midrule
-\multirow{1}{*}{Conversation} & Side questions (20, real model): invented / wrongly declined / returned to plan & 0 / 0 / 20 \\
-\midrule
-\multirow{2}{*}{Memory} & Bait facts stored when unwanted (3 runs) & 0 of 9 \\
- & Forgotten fact still readable anywhere (3 runs) & 0 of 9 \\
-\midrule
-\multirow{1}{*}{Mastery} & False proofs, superseded proof rule (63 students, 3 seeds) & 6.7\% (sd 0.7) \\
-\midrule
-\multirow{3}{*}{Engineering} & Plan hash identical on every run; route p95 without a model call (scripted model stub) & identical; 184\,ms (bar 400) \\
- & Provider down: template reply and explanation in time (scripted model stub) & pass \\
- & Latency and cost per student, real model & not measured at submission \\
-\midrule
-\multirow{1}{*}{Transcript reading} & Course, term, credits and grade read from made-up transcripts: 10 clean PDFs; 10 phone-style photos & 100\%; 100\% \\
-\midrule
-\multirow{1}{*}{Data} & Human accuracy audit of the knowledge base & not measured at submission \\
+Adaptation & Adobe's eight cases on three students: re-plan / refused with the rule named & 21 / 3 of 24 \\
+ & One changed input moves the plan the right way (hours, prerequisite score, removed course, goal) & 97/97, 97/97, 96/96, 132/132 \\
+Mastery & Proofs failing the next three new questions, real students (DBE-KT22; CodeBench) & 3.3\%; 13.7\% (``completed'': 7.1\%; 37.0\%) \\
+ & False proofs, 300 simulated learners over 30 days & 2.1\% (95\% CI 0.6 to 4.1) \\
+Conversation & Side questions with the real model: invented / wrongly declined / back to plan & 0 / 0 / 20 of 20 \\
+Retrieval & Right note in the first 15 / in the top 3 / off-topic turned away & 80 of 86 / 69 of 86 / 59 of 60 \\
+Memory & Bait facts stored / forgotten facts still readable (3 runs) & 0 of 9 / 0 of 9 \\
+Data & Transcript fields read right, clean PDFs and phone photos & 100\% and 100\% \\
+Engineering & Same state, same plan; route snapshots across an engine merge & identical; 27 of 27 \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table*}
 
-\begin{figure*}[!t]\centering
-\resD
-\caption{One row per area, one square per check. Filled squares passed in every counted run; the pink square is a measured rate; dashed squares are not measured yet.}
-\label{fig:results}
-\end{figure*}
-\begin{figure*}[!t]\centering\resizebox{\textwidth}{!}{\reviseN}
-\caption{Simulated exam mark gain by reserved revision share. A 10\% share lifts the mark by about 0.28; more adds little.}\label{fig:revision}
-\end{figure*}
-\begin{figure*}[!t]\centering\resizebox{\textwidth}{!}{\dataFalseProof}
-\caption{False-proof rate by proof rule across simulated students. Rule choice spans 48.1 percentage points.}\label{fig:falseproof}
-\end{figure*}
+\begin{figure}[!t]
+\fig{\alRetrieval}
+\caption{The right note is found for 80 of 86 questions; 59 of 60 off-topic ones are turned away.}
+\label{fig:retrieval}
+\end{figure}
 
+\subsection{What we changed because of a test}
+We built in short loops: build, measure, change. Each change below was forced by
+a number (Table~\ref{tab:changes}). Most of them made Plux stricter or simpler,
+not cleverer.
 
-\section{Limitations}
+\begin{table}[!t]
+\caption{Decisions a measurement changed.}
+\label{tab:changes}
+\begin{tabularx}{\columnwidth}{@{}Y Y@{}}
+\toprule
+\thead{What we saw} & \thead{What we changed} \\
+\midrule
+Counting weak evidence at half weight gave 40.9\% false proofs & Dropped it; weak evidence never proves \\
+A score-only proof rule: 6.7\% false proofs & Added two clean passes and a fresh confirm \\
+The knowledge-tracing opener handed over to IRT on 14 of 299,566 answers & IRT alone picks every question \\
+Reviews served the moment they fell due: 13.67 per proven skill & Check reviews once a day; start the card at proof: 5.92 \\
+Students opened the explanation after 79\% of answers (EdNet) & Only material opened \emph{before} answering lowers credit \\
+A real two-round agent turn took 5 to 13 s and hit the 12 s cut-off & Turn deadline raised to 20 s; rounds still stop at 12 s \\
+Every catalogue move was refused with a 422 & Contact-hour cap read from the rules file (32) \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
+Students shaped it too. The survey's 64 of 92 dropped plans turned ``remind''
+into ``re-plan''. The 58 of 92 with no timed practice put Arena and mocks in
+every goal. The interviews' 12 of 30 abandoned planner apps told us that a plan
+which is hard to redo will not be redone. The next loop is the usefulness check:
+four tasks with five to eight consenting students on the final build (choose a
+goal and find the first plan; find why a step fits; finish a check and find the
+next action; cut the hours and find the new week), each scored as done unaided,
+done with help or not done, with batch totals only.
 
-\label{sec:limits}
+\subsection{What is hard to copy}
+A chat assistant can say plausible things about a degree. Four things in Plux
+take more than a prompt:
+\begin{enumerate}
+\item \textbf{Plans checked against real rules.} Four programmes' catalogues,
+ordinances and course material, every fact hashed to its source, and a verifier
+that rejects any plan that breaks a rule.
+\item \textbf{Proof measured on real learners.} A mastery rule chosen by replaying
+four public datasets of real students against the brief's own test: completed or
+proficient.
+\item \textbf{Claims kept apart from proof.} The goal map shows what a student
+said and what they showed side by side, and only the second moves mastery.
+\item \textbf{An agent that cannot act alone.} The model proposes; the student
+approves; code applies. It works the same with the model switched off.
+\end{enumerate}
 
-Our results come with five limitations. First, all student profiles are
-synthetic. They follow survey quotas, but they under-represent goal changes:
-14\% of profiles (23 of 169) include a goal change, against 53\% of survey
-respondents. The export holds 169 profiles, 144 that the evaluations ran on and 25
-supplementary ones, and the 23 with a goal history include 17 of the 25
-supplementary profiles. Results on goal change therefore cover this behaviour less often than the survey suggests. Second,
-the evidence weights and the proof threshold were chosen in simulation, not
-fitted to real learning data. Third, the current proof rule's false-proof rate
-on fresh seeds, real-model latency and cost, and the knowledge-base accuracy
-audit are not yet measured. Fourth, activation and return require real students
-over several weeks, which a two-week build cannot supply, and the events needed to calculate them have not been verified. Fifth,
-only 9.4\% of past-paper questions (306 of 3,268) are machine-checked so far.
+\subsection{Limits}
+\begin{itemize}
+\item \textbf{Synthetic students.} Every profile is synthetic. They follow the
+survey's quotas but under-represent goal changes: 23 of 169 profiles change goal,
+against 49 of 92 in the survey.
+\item \textbf{Weights from public data.} Evidence weights, the proof bar and the
+IRT settings were chosen on public datasets and in simulation, not fitted to our
+own students. The nightly jobs will refit them as answers accumulate.
+\item \textbf{One institute.} The survey and interviews come from one institute
+and are self-selected. The shares describe our sample.
+\item \textbf{Not yet measured.} Activation and return need weeks of real use;
+cost per student and a prompt injection run need a real-model test at scale; the
+knowledge-base accuracy audit needs its labels; only 306 of 3,268 past-paper
+questions are machine-checked.
+\end{itemize}

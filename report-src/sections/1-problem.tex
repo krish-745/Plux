@@ -1,0 +1,130 @@
+% 1: Product thinking (15%). Problem, users, journey, success measures.
+\section{The problem and who has it}
+\label{sec:problem}
+\weight{15\%}{product thinking}
+\lede{Students change goals, drop plans and study with tools that know nothing
+about their degree. Plux keeps one valid plan, proves skills with tested
+answers, and re-plans when the week or the goal changes.}
+
+\subsection{What we heard}
+We talked before we built. Thirty students, in first to fourth year and
+across engineering, science and other programmes, told us how their last
+semester went. We coded each conversation on fixed fields, never keeping a quote
+or a name. 21 of 30 had dropped or cut a study plan, and 17 of them started it
+again. 12 of 30 had already abandoned a planner app, Notion most often. An
+anonymous survey then sized what we heard: 97 responses, 92 with consent, all
+students aged 18 or over, at one institute.
+
+Four findings set the product (Figures~\ref{fig:journey} and~\ref{fig:waffles}):
+\begin{itemize}
+\item \textbf{Plans break.} 64 of 92 dropped a study plan last semester, 30 of
+them twice or more. So Plux re-plans instead of reminding.
+\item \textbf{Goals move.} 49 of 92 changed their main goal at least once. So
+the goal is an input the student can change, not a label.
+\item \textbf{Nobody tests themselves.} 58 of 92 took no mock or timed set in three
+months. So every goal turns into short, timed checks.
+\item \textbf{AI chat is already the tutor.} 72 of 92 study with an AI chat tool.
+Plux has to beat it on what a chat tool cannot know: the programme's rules and
+what this student has shown they can do.
+\end{itemize}
+
+\begin{figure}[!t]
+\fig{\figJourney}
+\caption{Plans break at three points in a semester.}
+\label{fig:journey}
+\end{figure}
+
+\begin{figure}[!t]
+\fig{\figWaffles}
+\caption{Eight in ten already study with an AI chat tool.}
+\label{fig:waffles}
+\end{figure}
+
+Two more findings shaped the details. Electives are picked for easy grading (33
+of 92) far more than for interest, and 26 of 92 were unsure of the minor rules,
+so Plux computes eligibility and shows what a course leads to before the choice.
+And 25 of 92 study two hours a week or less outside class, so a week never asks
+for more time than the student gave.
+
+The sample is one institute, self-selected and mostly second and third year. We
+read the shares as describing our sample, not all students. Counts under five
+are suppressed.
+
+\subsection{Three students, three goals}
+Adobe's brief lists four illustrative personas. We built 154 synthetic profiles
+around them (Section~\ref{sec:profiles}) and picked three to walk through the
+whole product, each from a different programme (Table~\ref{tab:personas}). All
+three are synthetic and named by ID.
+
+\begin{table}[!t]
+\caption{The three walk-through students. Each maps to a persona in the brief.}
+\label{tab:personas}
+\begin{tabularx}{\columnwidth}{@{}l Y Y@{}}
+\toprule
+\thead{ID} & \thead{Story} & \thead{What Plux must show} \\
+\midrule
+N01 & Mechanical, sem 3, CGPA 7.4; wants software & Programming and data
+structures inside a Mechanical semester; the minor once CGPA crosses 7.5 \\
+C011 & Economics, sem 5; wants quant & Leans on weak linear algebra, not on
+strong probability; survives a cut to 2 h a week \\
+S037 & Computer Science, sem 3; wants to found a company & Interest against
+evidence: wants to found, but ``getting users'' tests at 32\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Where Plux sits}
+Students already have plenty of content: video, course platforms, coaching and
+chat assistants. What none of them do is plan against this student's own
+programme rules and prove what the student can do (Figure~\ref{fig:landscape}).
+That gap is the job: \emph{help me reach a goal that may change, with proof that
+I can do it}.
+
+\begin{figure}[!t]
+\fig{\figLandscape}
+\caption{Tools either know the student or know the degree; Plux does both.}
+\label{fig:landscape}
+\end{figure}
+
+\subsection{Requirements and acceptance criteria}
+We ranked requirements by one question: would missing it break the student's
+trust, or the brief? Table~\ref{tab:req} lists the musts, each with a test that
+can fail.
+
+\begin{table}[!t]
+\caption{Must-have requirements, the test for each and where it stands.}
+\label{tab:req}
+\begin{tabularx}{\columnwidth}{@{}L{0.30\columnwidth} Y L{0.20\columnwidth}@{}}
+\toprule
+\thead{Requirement} & \thead{Passes when} & \thead{Status} \\
+\midrule
+Plans obey every rule & the verifier passes 100\% of shown plans & enforced \\
+Only real courses & every code named exists in the knowledge base & checked per sentence \\
+Plans adapt & one changed input moves the plan the right way & 422 of 422 \\
+Honest refusals & an impossible ask returns the rule and the nearest plan & 3 of 3 cases \\
+Proof from tests & no claim, grade or tap alone proves a skill & enforced in code \\
+Memory & unwanted facts are not kept; a forget leaves no trace & 0 of 9; 0 of 9 \\
+Short placement & at most 12 questions & 8 at most \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Success metrics} The north star is \emph{proofs that survive their
+first review, per active student-week}: it rises only when students learn and
+keep it. Three input measures sit under it. \emph{Activation} is a first proven
+skill within ten minutes of sign-up. \emph{Plan trust} is the share of shown plans
+the verifier passed, which must stay at 100\%. \emph{Honest mastery} is the share
+of proofs that fail later, with a ceiling of 5\%. Activation and return need real
+students over weeks, so for now they are targets, not results. One early demand
+signal exists: after the interview, 18 of 30 students offered an introduction to
+a friend or more of their own time.
+
+\begin{figure*}[!t]
+\fig{\figSemester}
+\caption{A dropped plan costs one tap: the semester re-plans around the bad week.}
+\label{fig:semester}
+\end{figure*}
+
+Figure~\ref{fig:semester} shows the answer to the first finding: when a week
+goes wrong, the student does not rebuild the plan. Plux does, and the semester
+still reaches the goal.

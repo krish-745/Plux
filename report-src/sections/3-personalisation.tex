@@ -1,197 +1,102 @@
-% 3-personalisation: Personalisation (15%), budget 2.8 pages
+% 3: Personalisation (15%).
 \section{Personalisation}
 \label{sec:pers}
+\weight{15\%}{personalisation}
+\lede{Our personalisation strategy in one line: a plan is personal when it is built from what this student has shown they
+can do, aimed at their goal, and fitted to their programme's rules and their
+week. Plux plans at three scales, degree, semester and week, and a verifier
+checks every plan before the student sees it.}
 
-Plux's personalisation strategy uses evidence of mastery to plan towards the
-student's goal. The plan respects programme rules, the semester calendar and
-the student's available hours.
+\begin{figure*}[!t]\centering
+\screen{56mm}{walkthrough-s037-03d-plan-degree}{Degree: eight semesters to the goal}\hfill
+\screen{56mm}{walkthrough-s037-03c-plan-semester}{Semester: real course codes, credits}\hfill
+\screen{56mm}{walkthrough-s037-03b-plan-week}{Week: 8 h of 8 h, day by day}
+\caption{One student's plan at three scales (S037, Computer Science, semester 3, founder goal).}
+\label{fig:planscreens}
+\end{figure*}
 
-\subsection{Profile representation}
-The student profile's \emph{record} stores programme, semester, CGPA,
-completed courses and grades, backlogs, weekly hours, goals, interests,
-preferred formats and student rules, such as no classes before nine. The
-\emph{belief} stores a mastery estimate and its uncertainty for each skill.
-Plux recomputes the belief from an append-only evidence log, which makes each
-reported estimate traceable to the events that produced it.
+\subsection{The student profile}
+The profile has two halves. The \emph{record} is what the student and the
+institute say: programme, semester, CGPA, courses and grades, backlogs, weekly
+hours, goal, interests and rules such as ``nothing before nine''. The
+\emph{belief} is what Plux has measured: for each skill, an estimate and how sure
+it is. The belief is recomputed from an append-only evidence log, so every number
+on screen can be traced to the answers behind it.
 
-\subsection{Evidence and reliability weighting}
-Evidence differs in how far it can be trusted. A student's statement ``I know
-recursion'' is a claim; a timed examination answer is a measurement. Plux
-uses self-reports and course grades only to set the \emph{priors}. Verified
-grades take precedence over self-ratings, which take precedence over the
-cohort average. Tested answers update the belief with source weight $w_s$
-(Table~\ref{tab:weights}).
+\paragraph{Evidence is weighed by its reliability} A claim (``I know
+recursion'') and a timed exam answer are not the same kind of fact. Claims and
+grades set only the starting point; tested answers move it
+(Figure~\ref{fig:evidence}). The goal map keeps the two apart on screen: a topic
+the student claimed is shown as \emph{you said so}, never as proven.
 
-\begin{table}[t]\centering
-\caption{Evidence sources and their reliability weights.}
-\label{tab:weights}
-\begin{tabular}{@{}lrl@{}}
-\toprule
-Source & $w_s$ & Can prove? \\
-\midrule
-Practice tap in a lesson & 0.3 & never \\
-Diagnostic question & 1.2 & yes \\
-Active exercise & 1.8 & yes \\
-Graded project & 3.3 & yes \\
-Examination or mock & 5.0 & yes \\
-Module completed & 0 & never \\
-Self-report, course grade & prior & never alone \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-The planner uses the weights and the Beta belief to initialise skill estimates,
-order the week and detect struggle and divergence. Once a student has answered
-practice questions on a skill, the core loop (Section~\ref{sec:mastery}) scores
-it separately and determines its proof status and review schedule. The planner
-uses the core loop's decision. It carries forward proofs from placement or
-examination answers until the core loop has seen the skill.
-
-A prior is a Beta distribution whose mean is the starting estimate and whose
-total weight determines how much subsequent evidence changes it. Plux
-initialises each skill as
-\begin{equation}
-\alpha_0 = \tau\, m_0, \qquad \beta_0 = \tau\,(1-m_0),
-\label{eq:prior}
-\end{equation}
-with three cases. A verified course grade $g$ gives $\tau = 3.0$ and
-$m_0 = \tfrac12\, g + \tfrac12\,\bar m$, where $\bar m$ is the cohort mean for the
-skill. A self-reported level $\ell$ gives $\tau = 2.0$ and $m_0 = \ell$.
-With neither a grade nor a self-report, Plux uses the cohort mean with
-$\tau = 2.0$. The larger pseudo-count $\tau$ makes a grade-based prior less
-sensitive to the first few answers than a self-report. Proof requires tested
-answers. The hidden-Markov layer starts at a mastery
-probability of 0.55 by default, or at the grade clipped to $[0.30, 0.80]$ when a
-grade is known.
-
-For an answer with raw score $y \in [0,1]$ on the student's $k$-th attempt, the
-effective weight is
-\begin{equation}
-w = w_s\Bigl(1+\tfrac{a}{100}\Bigr)\,\gamma,
-\label{eq:weight}
-\end{equation}
-where $a$ is the assessment's share of the course mark and $\gamma = 0.3$ when an
-answer is both very fast (under 15\% of the expected time) and wrong (a score
-under 0.5, a likely guess), $\gamma = 1$ otherwise. The score itself is reduced
-for extra attempts and slow answers,
-\begin{equation}
-y_{\text{eff}} = y\,e^{-0.15(k-1)}\,\rho,\qquad
-\rho = e^{-0.10\max(0,\,r-1.5)},
-\end{equation}
-with $r$ the ratio of the time taken to the expected time, and corrected for the
-item's difficulty $b_i$,
-\begin{equation}
-\tilde y = \sigma\bigl(\operatorname{logit}(y_{\text{eff}}) - b_i\bigr).
-\end{equation}
-The skill's Beta belief is then updated as
-\begin{equation}
-\alpha \leftarrow \alpha + w\,\tilde y, \qquad
-\beta \leftarrow \beta + w\,(1-\tilde y),
-\end{equation}
-after forgetting, which pulls an idle skill's mean towards a retained floor of
-0.30 with a half-life of 60 days. A hidden-Markov step allows a skill to be
-learned between attempts. Figure~\ref{fig:update} traces one update. The
-weights were chosen in simulation with synthetic students of known skill. Plux
-discloses their source, and we will refit them once real usage data are available.
-
-\begin{figure}[t]\centering
-\figUpdate
-\caption{The evidence update applies the source weight (Eq.~\ref{eq:weight})
-and difficulty correction before updating the Beta belief. The core loop
-(Section~\ref{sec:mastery}) determines proof status.}
-\label{fig:update}
+\begin{figure}[!t]
+\fig{\crEvidence}
+\caption{Tested answers carry the weight; claims and grades only set the start.}
+\label{fig:evidence}
 \end{figure}
 
-\subsection{Plan generation}
-The language model parses requests such as ``a lighter load next semester,
-nothing before nine'' into schema fields. Code checks that the values are valid
-identifiers in the graph. Plux retries a failed parse once and asks a
-clarifying question if the retry fails or the goal is vague.
+S037 shows why. They claim ``framing a problem'' for a founder goal, and the
+placement agrees at 78\%. But ``getting users'' tests at 32\% and
+``prioritising'' at 34\%. Interest and evidence disagree, and the plan follows
+the evidence: the weak skills are the ones it schedules.
 
-The planner then formulates the remaining semesters as a constraint
-satisfaction problem and solves it with the CP-SAT solver of Google OR-Tools.
-Let $x_{c,t} \in \{0,1\}$ indicate that course $c$ is taken in term $t$. Every
-academic rule is a named group of constraints, for example
-\begin{align}
-\textstyle\sum_{c} \mathrm{cr}_c\, x_{c,t} &\le C_t &&\forall t, \\
-x_{c,t} &\le \textstyle\sum_{t'<t} x_{p,t'} &&\forall (p \to c),\ t, \\
-x_{c,t} &= 0 &&\begin{aligned}[t]
-  &\text{if } c \notin \mathrm{Offered}(t)\\[-1pt]
-  &\quad {}\cup\mathrm{Eligible},
-\end{aligned}
-\end{align}
-for credit caps, prerequisites, and offerings and eligibility (year, semester,
-minimum CGPA). Further groups cover core courses, one course per elective slot,
-contact hours, the online-credit allowance, open-elective limits, mutually
-exclusive course pairs, a lock on the semester already registered, and a cap on
-extra credits for students near a CGPA cut-off. Since 5~December, minors count towards the ordinary credit caps.
+\subsection{Each student's own goal map}
+A goal is a set of topics with target levels. Plux lays the student's evidence
+over it, so the same goal looks different for every student
+(Figure~\ref{fig:goalmap}). N01's software goal has 67 topics, 16 already proven
+from their record; C011's quant goal has 46, with 12 only claimed.
 
-The solver can assume each rule through a named literal. If the model is
-infeasible, Plux searches for a minimal conflicting set of rules. It relaxes
-student rules before programme preferences and always enforces institute rules
-(Section~\ref{sec:adapt}). Let $U$ be the target skills of the goal that are not
-yet proven and not locked out by the student, $w_k$ the weight of skill $k$ in
-the goal, and $d_{c,k}$ the share of skill $k$ that course $c$ teaches. The value
-of a course is
-\begin{equation}
-v_c = \sum_{k \in U} w_k\, d_{c,k} \;+\; \mathbb{1}[c \in \mathcal{G}],
-\label{eq:value}
-\end{equation}
-where $\mathcal{G}$ lists the courses the goal names outright. With $n$ planned
-terms, $t_0$ the first of them, $i_c$ the position of $c$ in code order and
-integer scaling by 100, the objective is
-\begin{equation}
-\max \sum_{c,t} \Bigl( 100\, v_c\,(n+1)\cdot 10 \;-\; 10\,(t - t_0) \;-\; i_c \Bigr)\, x_{c,t}.
-\label{eq:objective}
-\end{equation}
-The three terms are lexicographic in effect. A single step in $v_c$ outweighs
-any difference in timing, so coverage of unmet goal skills takes priority. For
-equal coverage, the objective favours earlier terms and breaks remaining ties
-by course code. The solver uses one worker, a fixed seed and a fixed search
-budget to make plans reproducible.
-
-The solver assigns courses to terms. Plux builds the weekly schedule from the
-current term's courses and the student's available hours. Short checks,
-including due reviews, come first because other topics depend on them. Plux then
-schedules repairs triggered by struggle, work on gaps the student chose to
-close, and lessons. Lessons cover current courses first, up to a fixed share
-of the week (60\% by default), then goal topics. Either side can use the other's
-unused time. Repairs take at most half the time on their side. For each
-omitted topic, Plux reports the reason, such as a pending check, difficulty
-with a prerequisite, lack of time or missing catalogue material. Interests
-only reorder scheduled topics. Plux rebuilds the week after every event from
-the current state and semester plan without calling the solver.
-
-\subsection{Validation against all constraints}
-An independent verifier checks every plan against the stored facts
-(Algorithm~\ref{alg:plan}). It checks the semester window, unknown or
-duplicate courses, courses already passed or rejected, offerings, CGPA
-eligibility, per-semester and total credit caps, contact hours, the online
-allowance, prerequisites, programme and slot rules, and the weekly minutes
-against the student's available hours. Plux displays only plans that pass
-verification, with course codes from the knowledge base
-(Figure~\ref{fig:validate}).
-
-\begin{algorithm}[t]
-\caption{Plan, verify, explain}
-\label{alg:plan}
-\begin{algorithmic}[1]
-\Require profile $P$, goal $G$, graph $K$, student rules $R_u$
-\State $(G, R_u) \gets$ \Call{ParseAndCheck}{text} \Comment{model, then code}
-\State $M \gets$ \Call{BuildModel}{$P, G, K, R_u$} \Comment{named groups}
-\State $x \gets$ \Call{Solve}{$M$}
-\If{$x$ infeasible}
-  \State \Return \Call{Repair}{$M$} \Comment{Algorithm~\ref{alg:nearest}}
-\EndIf
-\State $V \gets$ \Call{Verify}{$x, P, K$} \Comment{from scratch}
-\If{$V \neq \emptyset$} \State \Return reject \EndIf
-\State store new version with diff; \Return \Call{Explain}{$x$}
-\end{algorithmic}
-\end{algorithm}
-
-\begin{figure}[t]\centering
-\figValidate
-\caption{The language model interprets the request and writes the explanation.
-Code builds the plan, and an independent verifier accepts or rejects it.}
-\label{fig:validate}
+\begin{figure}[!t]
+\fig{\alGoalWaffle}
+\caption{Three goal maps, one square per topic: proven, claimed, still to do.}
+\label{fig:goalmap}
 \end{figure}
+
+\subsection{Building the semester plan}
+The model turns a request such as ``a lighter load next semester, nothing before
+nine'' into schema fields; code checks each value against the graph, retries a
+bad parse once and otherwise asks a clarifying question. Then code plans. The
+remaining semesters are a constraint problem solved with CP-SAT. With
+$x_{c,t}\in\{0,1\}$ for course $c$ in term $t$, every academic rule is a named
+group of constraints, for example
+\begin{align*}
+\textstyle\sum_c \mathrm{cr}_c\,x_{c,t} &\le C_t &&\text{credit cap}\\
+x_{c,t} &\le \textstyle\sum_{t'<t} x_{p,t'} &&\text{prerequisite } p\to c\\
+x_{c,t} &= 0 &&\text{not offered or not eligible}
+\end{align*}
+and further groups cover core courses, elective slots, contact hours, the online
+credit allowance, the minor, and a cap on extra credits near a CGPA cut-off. A
+course is worth the unproven goal skills it teaches,
+\begin{equation}
+v_c=\textstyle\sum_{k\in U} w_k\,d_{c,k},
+\end{equation}
+with $w_k$ the skill's weight in the goal and $d_{c,k}$ the share of skill $k$
+that $c$ teaches. The objective takes coverage first, then earlier terms, then
+course code, so the same state always gives the same plan (one worker, a fixed
+seed, a fixed search budget).
+
+\begin{figure*}[!t]
+\fig{\crPlanner}
+\caption{The solver proposes; an independent verifier re-checks from scratch; only a passing plan is shown.}
+\label{fig:planner}
+\end{figure*}
+
+\subsection{Fitting the week}
+The semester plan says what; the week says when. The weekly planner fills the
+student's own hours from the current courses and the goal. Due reviews and short
+checks go first, because other topics depend on them; then repairs for skills
+the student is stuck on; then lessons. Courses get up to 60\% of the week by
+default and the goal the rest, and either side can use the other's spare time.
+Every topic left out gets a reason on screen: a pending check, a weak
+prerequisite, no time, or no material. The week is rebuilt after every event
+without calling the solver.
+
+\subsection{Checked before it is shown}
+The verifier does not trust the solver. It re-checks every plan from the stored
+facts: semester window, unknown or duplicate courses, courses already passed or
+rejected, offerings, CGPA and year eligibility, credit caps, contact hours, the
+online allowance, prerequisites, slot rules and weekly minutes against the
+student's hours (Figure~\ref{fig:planner}). A plan that fails is never stored or
+shown. Every course a reply names is a code from the knowledge base, and a
+sentence that names any other course is blocked before it streams
+(Section~\ref{sec:ux}).

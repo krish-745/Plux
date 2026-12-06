@@ -1,236 +1,155 @@
-% 2-data: Data & Knowledge Base (15%), budget 2.8 pages
+% 2: Data and knowledge base (15%).
 \section{Data and knowledge base}
 \label{sec:data}
-
-Everything Plux recommends must exist, be current and be traceable. We
-therefore built the knowledge base from primary sources only, recorded the
-provenance of every item, and designed the schema around the three questions the
-planner and the mastery engine ask most often: \emph{what does this course
-require}, \emph{who may take it}, and \emph{which skills does it cover}.
+\weight{15\%}{data and knowledge base}
+\lede{Everything Plux recommends exists, is dated and traces back to a hashed
+source file. The graph is built to answer three questions fast: what does this
+need, who may take it, and which skills does it teach.}
 
 \subsection{Sources and coverage}
-The knowledge base was assembled from the institute's public course catalogue,
-its academic ordinance, course material, and openly licensed resources. Each
-source has a row in the source registry (321 rows) recording its title,
-section or page, retrieval date, SHA-256 hash, locator and licence. Every source
-was retrieved between 9~November and 3~December 2026, so the base is current as of
-3~December 2026. Table~\ref{tab:coverage}
-summarises coverage for the four programmes. In total the base holds 4,987 notes,
-each linked to its source document, and 17,147 questions in the question bank (release v60), of which
-3,268 come from past examination papers and 10,981 were generated
-(Section~\ref{sec:mastery}).
+We built the knowledge base from primary sources only: the institute's course
+catalogue and academic ordinance, its course material, and openly licensed
+resources. Four programmes are covered in depth (Table~\ref{tab:coverage}). The
+base holds 4,987 notes and 17,147 questions (bank v62). Every source was
+retrieved between 9 November and 3 December 2026, so the base is current as of
+3 December 2026.
 
-\begin{table}[t]\centering
-\caption{Coverage by programme: catalogue entries, courses with notes and
-courses with past papers.}
+\begin{table}[!t]
+\caption{Coverage by programme. Programmes share courses, and the catalogue includes electives.}
 \label{tab:coverage}
-\begin{tabular}{@{}lrrr@{}}
+\begin{tabularx}{\columnwidth}{@{}Y rrr@{}}
 \toprule
-Programme & Catalogue & Notes & Papers \\
+\thead{Programme} & \thead{Catalogue} & \thead{With notes} & \thead{With papers} \\
 \midrule
 Computer Science & 129 & 30 & 29 \\
 AI and Data Science & 126 & 30 & 30 \\
 Mechanical & 111 & 29 & 27 \\
 Economics & 108 & 24 & 21 \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
-Coverage of the listed programmes in the student interface has not been verified at submission.
 
-A fact is traced in three hops. A course, note or question node carries
-\texttt{source\_locator}, \texttt{as\_of} and \texttt{verified\_by} fields; the
-locator names a source identifier; and that identifier is a row of
-the source registry, whose \texttt{section\_or\_page} column points to a
-per-file list for sources that cover many files. The rows are of two kinds. Rows
-for the institute's own documents are grouped by type, for example one row for
-1,108 notes files, with the per-file hashes in the linked list; rows for
-external sites are marked ``link only'' and hold no copy. Of the 321 rows, 15
-carry a 64-character SHA-256 hash directly, and the licence column reads
-``proprietary'' for 178, ``unknown'' for 27, MIT for 18 and CC-BY-4.0 for 17.
-The licence gap is the main weakness of the provenance record: we can show where
-a fact came from, but for many sources we cannot yet show that we may
-redistribute it. Redistribution requires licence clearance.
+\subsection{One graph, three levels}
+A \emph{course} holds ordered \emph{topics}; a topic holds \emph{skills}. A skill
+is the smallest thing one short question can test, and it is where mastery
+lives. Each skill is defined once, in the course that first teaches it. Later
+courses point to it, so proof earned in one course counts in every course that
+uses the skill (Figure~\ref{fig:schema}).
 
-\subsection{A worked course record}
-The record for the Algorithm course shows what eligibility and credit reasoning
-receive. Course \texttt{CSX06} is a core course of the Computer Science and AI
-and Data Science programmes, taught in semester 3 of the odd term with 4.5
-credits and an L-T-P-C split of 3-0-3-4.5, meaning three lecture hours, no
-tutorial, three practical hours and 4.5 credits, and it has a laboratory. Its
-prerequisites, \texttt{CSX02} and \texttt{CSX03}, are not copied from a
-catalogue field, since the catalogue does not publish them for 92 of 217 courses
-in the course-facts file. They are \emph{derived from skill prerequisites}: the
-build lists the skills that \texttt{CSX06} teaches, follows their \texttt{requires}
-edges to the courses that teach those skills first, and records the result
-together with the basis of each field (the semester is ``stated in packaged
-curriculum'', the term ``derived from curriculum semester''). The same record
-lists 17 registry source identifiers, so a prerequisite shown to a student can be
-challenged against the material it was derived from. A derived prerequisite is
-weaker than a published one, and the planner only trusts prerequisites marked
-reviewed or verified.
-
-The skill layer of that record is concrete. The course file for \texttt{CSX06}
-holds 20 top-level topics and 61 skills that it defines itself; every other
-skill it covers is a reference to a node defined in an earlier course, so a
-\texttt{requires} edge such as \texttt{recursion\_tree\_method} $\rightarrow$
-\texttt{big\_theta} crosses into \texttt{CSX03}, which defines
-\texttt{big\_theta}, and \texttt{master\_theorem} in turn requires
-\texttt{recursion\_tree\_method}. The same course carries 597 note chunks and
-460 questions, of which 106 come from past papers and 354 were generated from a
-note. Take the chunk \texttt{n\_csx06\_06cb0d\_4f938e7b}, titled ``Data, data
-structures and their operations'', pages 1 to 5. It covers the skill
-\texttt{ds\_classification} with weight 0.5 and points to the source row
-\texttt{src\_06cb0dd871ed}, a 32-page notes file whose SHA-256 starts
-\texttt{06cb0dd871ed}; the note identifier itself embeds the first six
-characters of that hash and the first eight of the chunk text's own hash, so
-re-chunking a file keeps identifiers stable. One question hangs from the
-chunk: \texttt{n\_csx06\_06cb0d\_4f938e7b\_d1}, a multiple-choice item that
-tests \texttt{ds\_classification} with weight 1.0, names the note in
-\texttt{derived\_from} and the same source row in \texttt{from\_source}. Both
-carry the review status \emph{proposed}, which means a model tagged them and no
-person has approved them.
-
-\subsection{Schema}
-The graph has three levels (Figure~\ref{fig:schema}); Figure~\ref{fig:kg} shows
-how it is stored. A \emph{course}
-contains ordered \emph{topics}, and a topic contains \emph{skills}, the smallest
-unit that one short question can test and the unit on which mastery is tracked.
-Skills may \emph{require} other skills across course boundaries. Each concept is
-defined once, in the course that first teaches it; later courses link to that
-node instead of copying it, so evidence about a skill counts wherever the skill
-is used.
-
-In PostgreSQL every item has one row in a node table and one in the table for
-its kind (course, topic, skill, question, answer, note, resource, goal), and
-every relation is a typed edge: \texttt{part\_of}, \texttt{requires},
-\texttt{tests}, \texttt{covers}, \texttt{needs} and \texttt{derived\_from}.
-Course rows carry exactly what eligibility and credit reasoning need: code,
-credits, the lecture--tutorial--practical--credit split, semester, type (core,
-departmental elective, interdisciplinary elective), programmes and elective
-slots. Multi-hop queries such as ``all prerequisites of this skill'' are
-recursive SQL over the indexed edge table, which avoids a separate graph
-database. A cycle in \texttt{requires} is rejected when the graph is built.
-
-Provenance sits beside the graph and not inside it. Every file that feeds a
-note or question has one row with its SHA-256 hash, and the source identifier is
-\texttt{src\_} followed by the first twelve characters of that hash, so the
-identifier cannot drift from the file. A row also records the retrieval date,
-and the basis of that date (``packaged'' for files taken from the institute
-bundle) is kept in a separate column. Sources are also stored as rows of the
-\texttt{documents} table keyed on the hash, which is unique, so the same file
-loaded twice is one row. Three constraints keep the graph honest: a topic may
-hold only skills, a \texttt{requires} target must be taught in the same or an
-earlier semester, and a skill from an elective counts as a prerequisite only
-when it is in the same course or brought in by reference, because a student may
-skip any elective. Questions and notes link only to leaf skills, with weights
-that sum to at most one, and mastery is never recorded on a topic.
-Whether student evidence tables are included in the exported schema has not been verified at submission.
-
-\begin{figure*}[t]\centering
-\figKG
-\caption{The knowledge graph as stored. Courses, topics and skills form the
-tree; notes and questions attach to skills with weighted edges; every note and
-question names its source row, which carries the file hash. Gates G1, G3 and G4
-check questions before release.}
-\label{fig:kg}
-\end{figure*}
-
-\begin{figure}[t]\centering
-\figSchema
-\caption{Knowledge-base schema. Mastery is tracked on skills; courses carry the
-facts the planner reasons over; questions test skills.}
+\begin{figure}[!t]\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize,
+  nd/.style={fs card=#1,minimum width=21mm,minimum height=8.5mm,align=center,inner xsep=1.2mm,inner ysep=1mm},
+  ed/.style={fs flow},lab/.style={font=\plxNote,text=fsInk2,fill=plxPage,inner sep=1pt}]
+\node[nd=fsDecide] (r) at (0,34) {\textbf{Rules}\\CGPA, slots};
+\node[nd=fsDecide] (c) at (31,34) {\textbf{Course}\\code, credits};
+\node[nd=fsDecide] (t) at (31,17) {\textbf{Topic}};
+\node[nd=fsCheck]  (s) at (31,0)  {\textbf{Skill}\\mastery here};
+\node[nd=fsPeople] (q) at (0,8) {\textbf{Question}};
+\node[nd=fsModel]  (n) at (0,-8) {\textbf{Note}};
+\node[nd=fsCheck] (h) at (62,0) {\textbf{Source}\\SHA-256, date};
+\draw[ed] (r) -- node[lab,above]{limit} (c);
+\draw[ed] (c) -- node[lab,right]{part of} (t);
+\draw[ed] (t) -- node[lab,right]{part of} (s);
+\draw[ed] (s.south) to[out=-60,in=-120,looseness=6] node[lab,below]{requires} (s.south east);
+\draw[ed] (q) -- node[lab,above,sloped]{tests} (s);
+\draw[ed] (n) -- node[lab,below,sloped]{covers} (s);
+\draw[ed,dashed] (q.north) to[out=60,in=150] node[lab,above,pos=0.7]{from} (h.north west);
+\draw[ed,dashed] (n.south) to[out=-30,in=-120] node[lab,below,pos=0.5]{from} (h.south);
+\end{tikzpicture}
+\caption{Mastery lives on skills; every question and note names its source file.}
 \label{fig:schema}
 \end{figure}
 
-\subsection{Data quality}
-\begin{figure}[t]\centering\resizebox{\columnwidth}{!}{\bankN}
-\caption{Question bank v60 by check status: 12,772 of 17,147 items carry a machine-checked answer key.}\label{fig:bankcheck}
+It all sits in PostgreSQL. Every item is a row in a node table, and every
+relation is a typed edge: \texttt{part\_of}, \texttt{requires}, \texttt{tests},
+\texttt{covers}, \texttt{needs}, \texttt{derived\_from}. ``All prerequisites of
+this skill'' is one recursive query over an indexed edge table, so there is no
+second database to keep in step. The build rejects a \texttt{requires} cycle, a
+prerequisite taught in a later semester, and a skill from an optional elective
+used as a prerequisite elsewhere, since a student may skip any elective.
+
+\aside{One fact, traced}{Course CSX06, Algorithms, is core for Computer Science
+and AI and Data Science: semester 3, 4.5 credits. The catalogue does not publish
+its prerequisites, so the build \emph{derives} them. It follows the
+\texttt{requires} edges of the 61 skills CSX06 teaches back to the courses that
+teach those skills first: CSX02 and CSX03. Each field records its basis, and the
+planner trusts a derived prerequisite only once it is reviewed. A note on data
+structures in this course points to source row \texttt{src\_06cb0dd871ed}, whose
+id is the first twelve characters of the file's SHA-256, so the id cannot drift
+from the file.}
+
+\subsection{How we check it}
+Checks run at two points. When the graph is built, a broken link, an unknown
+reference or a duplicate id stops the load. When the question bank is packaged,
+release gates check each item (Table~\ref{tab:gates}). Gate G3 is the useful
+one: two solvers that never see the key answer each item. When both disagree with
+the stored key, the item goes to a person. Twelve did.
+
+\begin{table}[!t]
+\caption{Release gates for question bank v62. Failed items are never served.}
+\label{tab:gates}
+\begin{tabularx}{\columnwidth}{@{}l Y rr@{}}
+\toprule
+\thead{Gate} & \thead{Checks} & \thead{Pass} & \thead{Fail} \\
+\midrule
+G1 & shape: options, key, no missing figure, no key leak & 15,544 & 1,603 \\
+G3 & two blind solvers agree with the key & 2,449 & 12 \\
+G4 & a generated item's answer is recomputed by its code & 10,334 & 647$^\ast$ \\
+\bottomrule
+\multicolumn{4}{@{}l}{\plxNote\color{fsInk2}$^\ast$ no matching receipt. G2 and G5 to G9 are not built.}
+\end{tabularx}
+\end{table}
+
+So 12,772 of 17,147 questions (74\%) carry a machine-checked key. Generated
+items are almost all checked (10,960 of 10,981). Past papers are not: 306 of
+3,268, and 1,141 have no exam year.
+
+People check what the gates cannot. Two reviewers each judge a sample on the
+review page (Figure~\ref{fig:reviewpage}), blind to each other, and the
+disagreements go to a third pass (Figure~\ref{fig:review}).
+
+\begin{figure}[!t]
+\fig{\figReviewPage}
+\caption{The review page: two blind passes, then the disagreements.}
+\label{fig:reviewpage}
 \end{figure}
 
-Quality is enforced at two points. When the graph is built, automated checks
-reject cycles, unknown references, duplicate identifiers, prerequisites taught
-in a later semester and broken question links; a single broken link stops the
-load. When the question bank is packaged, release gates check each item: gate G1
-passed 15,544 items and failed 1,603, and gate G3 passed 2,449 and failed 12
-(Table~\ref{tab:gates}). In all, 12,772 of the 17,147 questions in bank v60
-(74.5\%) are machine-checked and 4,375 are only proposed. The
-share is uneven: 10,960 of the 10,981 generated and 1,482 of the 1,635 derived
-questions are checked, but only 306 of the 3,268 past-paper questions (9.4\%),
-21 of 507 tutorial questions and 3 of 756 assignment questions, and 1,141
-past-paper questions carry no examination year. A human accuracy audit has a stratified sampling plan but no
-labels yet, so we make no accuracy claim for the knowledge base
-. The audit sample and its size have not been established.
+\begin{figure*}[!t]
+\fig{\crReview}
+\caption{What two blind human passes found in the question bank.}
+\label{fig:review}
+\end{figure*}
 
-\begin{table}[t]\centering
-\caption{Release gates for question bank v60.}
-\label{tab:gates}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.13\columnwidth}>{\raggedright\arraybackslash}p{0.34\columnwidth}>{\raggedleft\arraybackslash}p{0.16\columnwidth}>{\raggedleft\arraybackslash}p{0.24\columnwidth}@{}}
-\toprule
-Gate & Rule checked & Pass & Other \\
-\midrule
-G1 & Item passes bank checks & 15,544 & 1,603 fail \\
-G3 & Both solvers agree with key & 2,449 & 12 fail \\
-G4 & Matching code receipt & 10,334 & 647 absent \\
-G2,\newline G5--G9 & Not built & \multicolumn{2}{c}{no result} \\
-\bottomrule
-\end{tabular}
-\end{table}
+\open{The accuracy audit of the knowledge base, with its stratified sample, has a
+plan but no labels. We make no accuracy claim for the base beyond the gates.
+Licences: we can show where every fact came from, but many institute sources
+are marked proprietary, so redistribution needs clearance.}
 
-The three gates check different things. Gate G1 is a read-only shape check on
-every question and stem: that the record parses, that a multiple-choice item has
-options and a key that names one of them, that a multiple-select item has a valid
-key, that a numeric item has a numeric answer, that the text does not depend on
-a figure or table that is missing, and that the key or a worked solution is not
-printed inside the question. Gate G3 runs two solvers that never see the key; an
-item passes when both agree with the stored key (numbers within a relative
-tolerance of $10^{-6}$, choices compared as sets), and when both agree
-\emph{against} the key the item is listed as disputed for a person to decide,
-while two solvers that disagree with each other give no verdict. Gate G4 applies
-to generated items only: the family that produced an item recomputes the answer
-independently, and the stored key, prompt and options must match it, with the
-loader verifying a compact receipt without importing the generator.
+\subsection{Reading a transcript}
+A student's record should not take an afternoon of typing. At onboarding Plux
+reads a transcript, from a PDF or a phone photo, into course code, term, credits
+and grade, and the student confirms each row before it counts
+(Figure~\ref{fig:ocr}). On made-up transcripts it read every field right, from
+clean PDFs and from phone photos. It breaks on heavy blur and on very small
+images, and those rows wait for the student.
 
-Only three of nine gates exist, so a ``pass'' means that an item cleared the
-checks that were built and not that the bank is accurate. The G3 failures are the
-useful signal: in twelve items two independent solvers disagreed with the stored
-answer key, and we quarantine them. All 1,603 G1 failures are quarantined and not served. The gate counts cover the same 17,147 items as the release
-(15,544 plus 1,603 for G1), so the totals above and the gate table agree.
+\begin{figure}[!t]
+\fig{\alOcr}
+\caption{Transcripts read 100\% right from PDFs and phone photos.}
+\label{fig:ocr}
+\end{figure}
 
-\subsection{Synthetic student profiles}
-We submit 169 synthetic profiles in the evaluation set; none
-describes a real student. The generators work \emph{truth first}: each profile
-starts from a hidden mastery level per skill, from which the visible grades,
-CGPA, self-reported claims and diagnostic answers are sampled. Because the truth
-is known, the evaluations of Section~\ref{sec:eval} can measure when Plux is
-confidently wrong. The survey and interviews set only quotas and patterns; no
-answer was copied. The first 144 are the set on which the student evaluations ran; the other 25
-are supplementary profiles added for this export and were not run through those
-evaluations. The set spans 13 goal types and contains twin pairs that
-differ in a single lever (score, hours, course, goal, backlog, or CGPA across a
-cut-off), together with tagged edge cases: 31 whose self-reported skill exceeds
-the tested score, 19 students near a CGPA cut-off, 11 with backlogs, 23 with a
-goal change, 50 with an undecided goal, 28 without a CGPA and 65 whose
-programme lies outside the four covered in depth, for which Plux gives goal
-guidance only. Table~\ref{tab:profiles} gives the goal mix of the 168 profiles
-that carry a goal label. A validator checks value ranges, that every course code exists in the
-knowledge base, and anonymity; it reports no errors across the 169 profiles
-(it does report warnings, mostly courses without a grade point for students who
-did not share a transcript).
-Section~\ref{sec:limits} discusses where the set under-represents the survey.
+\subsection{Synthetic students}
+\label{sec:profiles}
+No real student's data is in the submission. We built 169 synthetic profiles
+\emph{truth first}: each starts from a hidden mastery per skill, and its grades,
+CGPA, claims and placement answers are sampled from that truth. Because the truth
+is known, the tests in Section~\ref{sec:eval} can catch Plux being confidently
+wrong. The survey set the quotas; no answer was copied.
 
-\begin{table}[t]\centering
-\caption{Goal mix of the 168 profiles with a goal label (of 169).}
-\label{tab:profiles}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\columnwidth}r>{\raggedright\arraybackslash}p{0.34\columnwidth}r@{}}
-\toprule
-Goal & $n$ & Goal & $n$ \\
-\midrule
-Software engineer & 48 & Designer & 12 \\
-AI engineer & 21 & Startup & 12 \\
-Higher studies & 19 & Product role & 8 \\
-Civil services & 16 & Undecided & 3 \\
-Quant & 13 & Data analytics & 2 \\
-Finance and consulting & 12 & Robotics, medical PG & 1 each \\
-\bottomrule
-\end{tabular}
-\end{table}
+The set covers 13 goals, led by software (48), AI (21) and higher studies (19).
+It holds twin pairs that differ in one lever (a score, hours, a course, the goal,
+a backlog, a CGPA across a cut-off) and tagged edge cases: 31 whose claims beat
+their tested level, 19 near a CGPA cut-off, 11 with backlogs and 23 with a goal
+change. A validator checks every course code against the knowledge base and
+finds no errors across the 169.

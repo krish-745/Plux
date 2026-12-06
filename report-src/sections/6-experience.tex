@@ -1,0 +1,132 @@
+% 6: User experience and design (15%).
+\section{Experience and conversation}
+\label{sec:ux}
+\weight{15\%}{user experience and design}
+\lede{Plux should feel like a buddy who already knows your degree. Each place
+answers one question: what now (Today), what's ahead (Plan), can I do it
+(Arena), what did I keep (Notebook) and what does Plux think of me (You).}
+
+\begin{figure*}[!t]\centering
+\screen{56mm}{walkthrough-s037-01a-onboarding-start}{Plux asks one thing at a time}\hfill
+\screen{56mm}{walkthrough-s037-01b-onboarding-replay}{The story becomes a pass, line by line}\hfill
+\screen{56mm}{walkthrough-s037-01c-onboarding-landed}{Landing on Today with a first check}
+\caption{Onboarding is a conversation: in a few minutes the student has a plan and a first proof to earn.}
+\label{fig:onboarding}
+\end{figure*}
+
+\subsection{Learning objectives and the learning journey}
+Plux aims at three outcomes for each student: a valid route to the goal with no
+wasted courses, proven skills along it, and a weekly habit that fits the hours
+the student really has. The journey starts with a conversation.
+Onboarding is a conversation, not a form (Figure~\ref{fig:onboarding}). Plux
+asks for a name, a goal in the student's own words, the programme and semester,
+and one thing the student could teach a junior today. The model turns the story
+into structured claims; code checks every value against the graph. The student
+can prove that one strength on the spot with three questions, and leaves with a
+plan and a three-minute first lesson that ends in a check. Nothing is stored
+before the student consents.
+
+\subsection{Five places, one next step}
+\begin{figure*}[!t]\centering
+\screen{56mm}{walkthrough-s037-02-today}{Today: one next step, and why}\hfill
+\screen{56mm}{walkthrough-s037-05b-notebook}{Notebook: what you kept, by syllabus}\hfill
+\screen{56mm}{walkthrough-s037-05c-you}{You: your pass, and what it shows}
+\caption{Every place shows the student's own data, waits for it, or says it did not load.}
+\label{fig:places}
+\end{figure*}
+
+\emph{Today} opens on one primary action sized to the time the student has, with
+a \emph{Why this} line, and it appears without waiting on any model call.
+\emph{Plan} holds the trail, the week, the semester, the degree and the goals
+(Figure~\ref{fig:planscreens}). \emph{Arena} is where skills are proven, in timed
+practice and mocks (Figure~\ref{fig:arenashots}). \emph{Notebook} keeps what the
+student saved, filed by syllabus, next to lessons grounded in course notes.
+\emph{You} is the student's pass: what Plux believes, on what evidence, and which
+lines the student chooses to show (Figure~\ref{fig:places}). Every screen reads
+live data for the student; none falls back to sample content.
+
+\subsection{Skills as cards}
+Progress needs a shape a student can hold. Each skill is a card
+(Figure~\ref{fig:cardkinds}): its front says what the skill is and where it
+stands; its back says what it stands on and what it unlocks
+(Figure~\ref{fig:anatomy}). A card climbs a proof ladder and can slip back down
+when a review is missed (Figure~\ref{fig:ladder}). Each proof state has a shape,
+a word and a value, so it never depends on colour alone (Figure~\ref{fig:glyphs}).
+
+\begin{figure*}[!t]
+\fig{\cdKinds}
+\caption{Skill cards and task cards, as the app draws them.}
+\label{fig:cardkinds}
+\end{figure*}
+
+\begin{figure*}[!t]
+\fig{\cdAnatomy}
+\caption{A skill card, front and back.}
+\label{fig:anatomy}
+\end{figure*}
+
+\begin{figure*}[!t]
+\fig{\cdLadderLoop}
+\caption{The proof ladder, with the way back down.}
+\label{fig:ladder}
+\end{figure*}
+
+\begin{figure}[!t]
+\fig{\cdGlyphs}
+\caption{Proof marks: a shape, a word and a value for each state.}
+\label{fig:glyphs}
+\end{figure}
+
+\subsection{Handling each request in a conversation}
+A message is one request whose reply streams back sentence by sentence. A
+\emph{guard} first catches abuse, distress and ``are you an AI?'' with fixed,
+safe replies and no model call; a distress message also surfaces campus support.
+Code then picks a \emph{lane} (main, side question, off the record, system), and
+each lane has its own short list of tools. The context is assembled within a
+fixed budget, and anything the student typed or a document said is marked as
+data, not instructions. In the tool loop the model may look up a course, read
+the plan or propose a change, for at most four rounds within 20 seconds. Writes
+are only staged; code applies them after checks. Finally every sentence is
+\emph{validated} before it streams: one that names a course or prerequisite the
+graph does not hold is blocked.
+
+\begin{figure*}[!t]
+\fig{\crUX}
+\caption{Five screens, one next step: how a student moves between the places.}
+\label{fig:ux}
+\end{figure*}
+
+\paragraph{Vague goals and side questions} ``Something in AI'' gets one
+clarifying question with options drawn from the goals in the graph, never a
+silent guess. A side question is answered from the student's notes, or declined
+when the notes do not support it, and the conversation returns to the plan. In a
+scripted test of 20 side questions against the real model, Plux invented no
+answer, wrongly declined none and came back to the plan all 20 times.
+
+\paragraph{Voice} The Board teaches out loud (Figure~\ref{fig:voice}). Speech to
+text and text to speech run inside the deployment, on CPU; only the text of the
+turn goes to the model provider.
+
+\begin{figure}[!t]\centering
+\screen{84mm}{walkthrough-s037-05e-board}{The Board: Plux teaches out loud}
+\caption{Voice runs inside the deployment; only text reaches the model.}
+\label{fig:voice}
+\end{figure}
+
+\subsection{Memory across sessions}
+Plux remembers five kinds of thing: the profile, the append-only evidence history, plan
+versions with their reasons, past decisions (rules, rejected courses),
+and short memory notes about the student, their goals and how they learn. Memory
+is capped at 40 live notes and five saves a turn, and sensitive topics are refused
+before anything is stored. The student can pause memory, export it, or forget a
+note; a forget removes it from turns, notes and the search index. A new session
+opens with the memory index, the last session's notes, a rolling summary and the
+notes that match the new message. In testing, no bait fact offered in chat was
+stored (0 of 9), and no forgotten fact stayed readable anywhere (0 of 9).
+
+\paragraph{Context management} The context size is fixed per call type. A turn may use up to 50,000 input tokens: up to 35,000 for
+recent turns kept word for word, 2,000 for the summary, 1,200 for rules and 600
+for the memory index. When a turn runs over, blocks shrink in a fixed order,
+passages first and the summary last. Older turns fold into a summary under eight
+headings, capped at 1,500 words, and code checks that every course code in it is
+real.
