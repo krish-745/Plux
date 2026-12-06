@@ -1,239 +1,246 @@
 % Creative report figures (editorial style). Standalone macros: \crArch \crPlanner \crMastery \crUX \crReview \crEvidence.
 % Every number is quoted from sections/*.tex. Drawn 1:1 at 17.4 cm wide; all text is 10 pt (\normalsize), never scaled.
-% Colour logic: navy = code that decides (the one emphasis), pine = a check or proof, grey = context and the model.
-\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc,shapes.geometric}
-\definecolor{crNavy}{HTML}{254B84}\definecolor{crPine}{HTML}{457958}
-\definecolor{crInk}{HTML}{1E1E1E}\definecolor{crPaper}{HTML}{F4F1EC}
-\definecolor{crGrey}{HTML}{6B6A66}\definecolor{crRule}{HTML}{BDB9B0}
+% Style: figstyle.tex and FIGSTYLE.md.
+% Colours, line weights and type come from figstyle.tex (load it first). Roles: decide = navy (code that decides,
+% the one emphasis), check = pine (a verifier or proof), people = marigold, model = grey dashed, stop = rust.
+% Cards are pastel fills with no outline (fs card); the legacy cr* names get Soft/Ink partners here.
+\colorlet{crNavySoft}{fsDecideSoft}\colorlet{crNavyInk}{fsDecideInk}
+\colorlet{crPineSoft}{fsCheckSoft}\colorlet{crPineInk}{fsCheckInk}
+\colorlet{crGreySoft}{fsWash}\colorlet{crGreyInk}{fsInk}
+\colorlet{crAmberSoft}{fsPeopleSoft}\colorlet{crAmberInk}{fsPeopleInk}
+\colorlet{fsInk2Soft}{fsWash}\colorlet{fsInk2Ink}{fsInk}
 \tikzset{
- crb/.style={draw=#1,fill=white,rounded corners=2pt,line width=0.8pt,inner sep=3pt,align=left,anchor=south west},
- crbf/.style={draw=#1,fill=#1!10,rounded corners=2pt,line width=0.8pt,inner sep=3pt,align=left,anchor=south west},
- crar/.style={-{Stealth[length=5pt,width=4pt]},line width=1.1pt,draw=#1},
- crleader/.style={draw=crGrey,line width=0.5pt},
- crnum/.style={circle,fill=crNavy,text=white,inner sep=0pt,minimum size=0.4cm,font=\bfseries\normalsize,align=center},
+ crb/.style={fs card=#1,anchor=south west,inner xsep=1.6mm,inner ysep=1.5mm},
+ crbf/.style={fs card=#1,anchor=south west,inner xsep=1.6mm,inner ysep=1.5mm},
+ crbm/.style={fs card=fsModel,anchor=south west,inner xsep=1.6mm,inner ysep=1.5mm},
+ crbo/.style={fs plain,dash pattern=on 1.2pt off 1.8pt,anchor=south west,inner xsep=1.6mm,inner ysep=1.5mm},
+ crar/.style={fs flow=#1},
+ crleader/.style={fs leader},
+ crnum/.style={fs badge},
 }
 % \crn{name}{x}{y}{w}{h}{style}{text}: box with lower-left corner (x,y), text width w-0.3 cm.
-\newcommand{\crn}[7]{\node[#6,minimum width=#4 cm,minimum height=#5 cm,text width={#4cm-0.22cm}](#1) at (#2,#3){#7};}
+\newcommand{\crn}[7]{\node[#6,minimum width=#4 cm,minimum height=#5 cm,text width={#4cm-0.32cm}](#1) at (#2,#3){#7};}
 \newcommand{\crnum}[3]{\node[crnum] at (#1,#2){#3};}
-% direct label with paper-coloured halo
+% direct label with a white halo
 \newcommand{\crlab}[4]{\node[fill=white,inner sep=1.5pt,font=\normalsize,anchor=#3] at (#1,#2){#4};}
 
 
 % stat chip: top-left corner (x,y), width w, big value, caption
-\newcommand{\crstat}[5]{\node[anchor=north west,draw=crGrey!70,fill=white,rounded corners=2pt,line width=0.6pt,inner sep=3pt,text width={#3cm-0.2cm},align=left] at (#1,#2){\textbf{\textcolor{crNavy}{#4}}\#5};}
-\newcommand{\crsrc}[3]{\node[anchor=north west,text width=17.4cm,align=left,text=crGrey] at (#1,#2){#3};}
+\newcommand{\crstat}[5]{\node[anchor=north west,fill=fsPaper,rounded corners=2.8mm,inner xsep=1.8mm,inner ysep=1.1mm,text width={#3cm-0.46cm},align=left] at (#1,#2){{\bfseries #4}\enspace{\color{fsInk2}#5}};}
+\newcommand{\crsrc}[3]{\node[anchor=north west,text width=17.4cm,align=left,text=fsInk2] at (#1,#2){#3};}
 % ============ 1. Who decides: layered architecture ============
-\newcommand{\crArch}{\begin{tikzpicture}[x=1cm,y=1cm,font=\normalsize,text=crInk,line cap=round]\hyphenpenalty=10000 \exhyphenpenalty=10000
-\fill[crPaper] (1.0,6.55) rectangle (13.9,8.75);
-\fill[crNavy!7] (1.0,4.2) rectangle (13.9,6.35);
-\fill[crPine!8] (1.0,1.85) rectangle (13.9,4.0);
-\node[anchor=north west,font=\bfseries\normalsize,text=crGrey] at (1.1,8.7) {MODEL PROPOSES};
-\node[anchor=north west,font=\bfseries\normalsize,text=crNavy] at (1.1,6.3) {CODE DECIDES};
-\node[anchor=north west,font=\bfseries\normalsize,text=crPine] at (1.1,3.95) {VERIFIER CHECKS};
+\newcommand{\crArch}{\begin{tikzpicture}[x=1cm,y=1cm,fs]\hyphenpenalty=10000 \exhyphenpenalty=10000
+% bands: each has a kicker row on top, then one row of equal cards with equal padding
+\fill[fsModelSoft!30,rounded corners=4mm] (1.0,7.75) rectangle (13.9,10.75);
+\fill[fsDecideSoft!35,rounded corners=4mm] (1.0,4.6) rectangle (13.9,7.6);
+\fill[fsCheckSoft!35,rounded corners=4mm] (1.0,1.45) rectangle (13.9,4.45);
+\node[anchor=north west,text=fsInk2] at (1.2,10.7) {\fsKicker{Model proposes}};
+\node[anchor=north west] at (1.2,7.55) {\fsKicker{Code decides}};
+\node[anchor=north west] at (1.2,4.4) {\fsKicker{Verifier checks}};
 % model band
-\crn{m1}{1.15}{6.68}{3.9}{1.5}{crb=crGrey}{\textbf{Reads the request}\\free text into\\schema fields}
-\crn{m2}{5.5}{6.68}{3.9}{1.5}{crb=crGrey}{\textbf{Tool loop}\\look up, read the plan, propose a change}
-\crn{m3}{9.85}{6.68}{3.9}{1.5}{crb=crGrey}{\textbf{Words the reply}\\explanations, hints}
+\crn{m1}{1.25}{7.95}{3.83}{2.2}{crbm}{\textbf{Reads the request}\\free text into schema fields}
+\crn{m2}{5.53}{7.95}{3.83}{2.2}{crbm}{\textbf{Tool loop}\\look up, read the plan, propose a change}
+\crn{m3}{9.81}{7.95}{3.84}{2.2}{crbm}{\textbf{Words the reply}\\explanations, hints}
 % code band
-\crn{c1}{1.15}{4.33}{2.9}{1.5}{crbf=crNavy}{\textbf{Guard}\\fixed replies, no model call}
-\crn{c2}{4.35}{4.33}{2.9}{1.5}{crbf=crNavy}{\textbf{Lane}\\tools per lane, capped prompt}
-\crn{c3}{7.55}{4.33}{2.9}{1.5}{crbf=crNavy}{\textbf{Planner}\\CP-SAT solves every rule}
-\crn{c4}{10.75}{4.33}{2.9}{1.5}{crbf=crNavy}{\textbf{Core loop}\\grades, belief, proof}
+\crn{c1}{1.25}{4.8}{2.8}{2.2}{crbf=crNavy}{\textbf{Guard}\\fixed replies, no model call}
+\crn{c2}{4.45}{4.8}{2.8}{2.2}{crbf=crNavy}{\textbf{Lane}\\tools per lane, capped prompt}
+\crn{c3}{7.65}{4.8}{2.8}{2.2}{crbf=crNavy}{\textbf{Planner}\\CP-SAT solves every rule}
+\crn{c4}{10.85}{4.8}{2.8}{2.2}{crbf=crNavy}{\textbf{Core loop}\\grades, belief, proof}
 % verifier band
-\crn{v1}{1.15}{1.98}{3.9}{1.5}{crb=crPine}{\textbf{Item checks}\\nine code checks on generated questions}
-\crn{v2}{5.5}{1.98}{3.9}{1.5}{crb=crPine}{\textbf{Plan verifier}\\re-checks every rule from scratch}
-\crn{v3}{9.85}{1.98}{3.9}{1.5}{crb=crPine}{\hspace*{1.0cm}\textbf{Claims check}\\blocks a course absent from the graph}
+\crn{v1}{1.25}{1.65}{3.83}{2.2}{crb=crPine}{\textbf{Item checks}\\nine code checks on generated questions}
+\crn{v2}{5.53}{1.65}{3.83}{2.2}{crb=crPine}{\textbf{Plan verifier}\\re-checks every rule from scratch}
+\crn{v3}{9.81}{1.65}{3.84}{2.2}{crb=crPine}{\textbf{Claims check}\\blocks a course absent from the graph}
 % state
-\crn{st}{1.15}{0.05}{12.6}{1.0}{crb=crGrey}{\textbf{PostgreSQL 16 with pgvector} (768-d embeddings), the only store: graph, questions, student state, plans, memory, call log}
+\crn{st}{1.25}{-0.45}{12.4}{0.95}{crb=crGrey}{\textbf{PostgreSQL 16 with pgvector} (768-d embeddings), the only store: graph, questions, student state, plans, memory, call log}
 % student
-\node[crbf=crNavy,minimum width=3.9cm,minimum height=0.7cm,rotate=90,anchor=center,align=center] at (0.35,3.93) {\textbf{Student}};
-% arrows
-\draw[crar=crNavy] (0.7,5.08) -- (c1.west);
-\draw[crar=crNavy] (c1.east) -- (c2.west);
-\draw[crar=crNavy] (4.7,5.83) -- (4.7,6.68);
-\draw[crar=crGrey] (m1.east) -- (m2.west);
-\draw[crar=crGrey] (m2.east) -- (m3.west);
-\draw[crar=crNavy] (8.5,6.68) -- (8.5,5.83);
-\draw[crar=crNavy] (8.5,4.33) -- (8.5,3.48);
-\draw[crar=crNavy] (10.6,6.68) -- (10.6,3.48);
-\draw[crar=crPine] (11.8,1.98) -- (11.8,1.43) -- (0.35,1.43) -- (0.35,1.98);
-% badges (top-right corners)
-\crnum{4.05}{5.83}{1}\crnum{7.25}{5.83}{2}\crnum{9.4}{8.18}{3}\crnum{9.95}{5.83}{4}\crnum{9.4}{3.48}{5}\crnum{13.65}{3.48}{6}
-\crnum{6.0}{1.43}{7}
-\node[fill=white,inner sep=1.5pt,anchor=west,text=crPine] at (6.4,1.43) {reply streams back to the student};
+\node[crbf=fsPeople,minimum width=5.0cm,minimum height=0.7cm,rotate=90,anchor=center,align=center] at (0.35,4.7) {\textbf{Student}};
+% arrows: vertical ones run through the gaps between cards
+\draw[crar=crNavy] (0.7,5.9) -- (1.25,5.9);
+\draw[crar=crNavy] (4.05,5.9) -- (4.45,5.9);
+\draw[crar=crNavy] (6.3,7.0) -- (6.3,7.95);
+\draw[crar=crGrey] (5.08,9.05) -- (5.53,9.05);
+\draw[crar=crGrey] (9.36,9.05) -- (9.81,9.05);
+\draw[crar=crNavy] (8.5,7.95) -- (8.5,7.0);
+\draw[crar=crNavy] (8.5,4.8) -- (8.5,3.85);
+\draw[crar=crNavy] (10.65,7.95) -- (10.65,3.85);
+\draw[crar=fsCheck] (11.8,1.65) -- (11.8,1.2) -- (0.35,1.2) -- (0.35,2.2);
+% badges on each card's top-right corner
+\crnum{4.05}{7.0}{1}\crnum{7.25}{7.0}{2}\crnum{9.36}{10.15}{3}\crnum{10.45}{7.0}{4}\crnum{9.36}{3.85}{5}\crnum{13.65}{3.85}{6}
+\crnum{6.0}{1.2}{7}
+\node[fill=white,inner sep=1.5pt,anchor=west,text=fsInk,rounded corners=1mm] at (6.35,1.2) {reply streams back to the student};
 % callouts
-\node[anchor=north west,text width=3.2cm,align=left] at (14.2,8.7) {Only the model door reaches the provider, through LiteLLM.};
-\node[anchor=north west,text width=3.2cm,align=left] at (14.2,6.3) {\textbf{Code picks the lane and the tools.} Writes are staged, then applied after checks.};
-\node[anchor=north west,text width=3.2cm,align=left] at (14.2,3.95) {A turn ends at 20~s with a fixed reply. If the model fails, only the wording is lost.};
-\draw[crleader] (13.9,7.6) -- (14.15,7.6);\draw[crleader] (13.9,5.3) -- (14.15,5.3);\draw[crleader] (13.9,2.95) -- (14.15,2.95);
+\node[anchor=north west,text width=3.2cm,align=left] at (14.2,10.7) {Only the model door reaches the provider, through LiteLLM.};
+\node[anchor=north west,text width=3.2cm,align=left] at (14.2,7.55) {\textbf{Code picks the lane and the tools.} Writes are staged, then applied after checks.};
+\node[anchor=north west,text width=3.2cm,align=left] at (14.2,4.4) {A turn ends at 20~s with a fixed reply. If the model fails, only the wording is lost.};
+\draw[crleader] (13.9,9.6) -- (14.15,9.6);\draw[crleader] (13.9,6.45) -- (14.15,6.45);\draw[crleader] (13.9,3.3) -- (14.15,3.3);
 
-\crstat{0}{-0.35}{3.3}{184 ms}{route p95, no model call; bar 400}
-\crstat{3.52}{-0.35}{3.3}{20 s}{turn cap; tool rounds start in first 12 s}
-\crstat{7.04}{-0.35}{3.3}{1 worker}{CP-SAT, fixed seed, same plan hash every run}
-\crstat{10.56}{-0.35}{3.3}{422/422}{adaptation checks pass}
-\crstat{14.08}{-0.35}{3.32}{4 ports}{5433, 8001, 3000, 8080; localhost only}
-\crsrc{0}{-2.15}{Sources: Sec.~\ref{sec:eval} results table; compose file. Navy arrows are code decisions, grey is the model, pine is a check result.}
+
+\crstat{0}{-0.95}{3.3}{184 ms}{route p95, no model call; bar 400}
+\crstat{3.52}{-0.95}{3.3}{20 s}{turn cap; tool rounds start in first 12 s}
+\crstat{7.04}{-0.95}{3.3}{1~worker}{CP-SAT, fixed seed, same plan hash every run}
+\crstat{10.56}{-0.95}{3.3}{422/422}{adaptation checks pass}
+\crstat{14.08}{-0.95}{3.32}{4 ports}{5433, 8001, 3000, 8080; localhost only}
+\crsrc{0}{-3.0}{Sources: Sec.~\ref{sec:eval} results table; compose file. Navy arrows are code decisions, grey is the model, pine is a check result.}
 \end{tikzpicture}}
 
 % ============ 2. Solve, then verify: swim-lane ============
-\newcommand{\crPlanner}{\begin{tikzpicture}[x=1cm,y=1cm,font=\normalsize,text=crInk,line cap=round]\hyphenpenalty=10000 \exhyphenpenalty=10000
-% lanes
-\fill[crRule!30] (0,8.0) rectangle (17.4,9.4);
-\fill[crPaper] (0,6.5) rectangle (17.4,7.9);
-\fill[crNavy!7] (0,2.0) rectangle (17.4,6.4);
-\fill[crPine!8] (0,0) rectangle (17.4,1.9);
-\node[anchor=west,font=\bfseries\normalsize,text=crGrey] at (0.1,8.7) {Student};
-\node[anchor=west,font=\bfseries\normalsize,text=crGrey] at (0.1,7.2) {Model};
-\node[anchor=west,font=\bfseries\normalsize,text=crNavy,align=left] at (0.1,4.2) {Solver\\(code)};
-\node[anchor=west,font=\bfseries\normalsize,text=crPine] at (0.1,0.95) {Verifier};
+\newcommand{\crPlanner}{\begin{tikzpicture}[x=1cm,y=1cm,fs]\hyphenpenalty=10000 \exhyphenpenalty=10000
+% lanes (bottom-up: verifier, solver, model, student)
+\fill[fsPeopleSoft!45,rounded corners=4mm] (0,8.7) rectangle (17.4,10.6);
+\fill[fsModelSoft!30,rounded corners=4mm] (0,7.1) rectangle (17.4,8.6);
+\fill[fsDecideSoft!35,rounded corners=4mm] (0,1.9) rectangle (17.4,7.0);
+\fill[fsCheckSoft!35,rounded corners=4mm] (0,0) rectangle (17.4,1.8);
+\node[anchor=west] at (0.15,9.65) {\fsKicker{Student}};
+\node[anchor=west,text=fsInk2] at (0.15,7.85) {\fsKicker{Model}};
+\node[anchor=west,align=left] at (0.15,5.7) {\fsKicker{Solver}\\\fsNote{code}};
+\node[anchor=west] at (0.15,0.9) {\fsKicker{Verifier}};
 % student and model
-\crn{s1}{2.0}{8.1}{3.9}{1.2}{crb=crGrey}{\textbf{Asks in plain words}\\``a lighter load, nothing before nine''}
-\crn{s2}{9.5}{8.1}{7.9}{1.2}{crbf=crNavy}{\textbf{Sees the plan with its diff,} or, if no term passes, the blocking rule and a keep-goal suggestion}
-\crn{m1}{2.0}{6.6}{3.9}{1.2}{crb=crGrey}{\textbf{Model:} words into schema fields}
-% solver top row
-\crn{k1}{2.0}{4.5}{2.8}{1.7}{crb=crNavy}{\textbf{Code checks}\\ids in the graph; retry once, then ask}
-\crn{bm}{5.2}{4.5}{2.5}{1.7}{crb=crNavy}{\textbf{Builds model}\\one named group per rule}
-\crn{sv}{8.0}{4.5}{2.5}{1.7}{crb=crNavy}{\textbf{Solves}\\CP-SAT, one worker, fixed seed}
-\draw[draw=crNavy,fill=white,line width=0.8pt] (11.05,5.35)--(12.2,6.15)--(13.35,5.35)--(12.2,4.55)--cycle;
-\node[font=\bfseries\normalsize] at (12.2,5.35) {Feasible?};
-\crn{r1}{13.9}{4.75}{2.7}{1.4}{crb=crNavy}{\textbf{Relaxes}\\student rules first}
-% solver bottom row
-\crn{na}{12.9}{2.15}{3.7}{1.9}{crbf=crNavy}{\textbf{Nearest option}\\pins the course to the nearest other term and re-solves}
+\crn{s1}{2.0}{8.85}{5.0}{1.6}{crb=fsPeople}{\textbf{Asks in plain words}\\``a lighter load, nothing before nine''}
+\crn{s2}{7.4}{8.85}{9.4}{1.6}{crb=fsPeople}{\textbf{Sees the plan with its diff,} or, if no term passes, the blocking rule and a keep-goal suggestion}
+\crn{m1}{2.0}{7.25}{4.2}{1.2}{crbm}{\textbf{Model:} words into schema fields}
+% solver: one row of equal cards, then the fallback below
+\crn{k1}{2.0}{4.7}{3.1}{2.0}{crb=crNavy}{\textbf{Code checks}\\ids in the graph; retry once, then ask}
+\crn{bm}{5.5}{4.7}{2.7}{2.0}{crb=crNavy}{\textbf{Builds model}\\one named group per rule}
+\crn{sv}{8.6}{4.7}{2.6}{2.0}{crb=crNavy}{\textbf{Solves}\\CP-SAT, one worker, fixed seed}
+\fill[fsDecideSoft,rounded corners=1mm] (11.6,5.7)--(12.75,6.55)--(13.9,5.7)--(12.75,4.85)--cycle;
+\node[font=\bfseries\normalsize,text=fsDecideInk] at (12.75,5.7) {Feasible?};
+\crn{r1}{14.4}{4.7}{2.4}{2.0}{crb=crNavy}{\textbf{Relaxes}\\student rules first}
+\crn{na}{13.2}{2.1}{3.6}{2.0}{crbf=crNavy}{\textbf{Nearest option}\\pins the course to the nearest other term and re-solves}
+\node[anchor=north west,text width=8.6cm,align=left] (kb) at (2.0,4.35) {Every rule is a named group, so a minimal conflicting set can be found. Institute rules always hold.};
 % verifier
-\crn{v1}{11.0}{0.1}{3.4}{1.4}{crbf=crPine}{\textbf{Verifies}\\from scratch, every rule}
-\crn{v3}{6.8}{0.1}{3.4}{1.4}{crb=crGrey}{\textbf{Rejected plan}\\never shown to the student}
-% arrows
-\draw[crar=crGrey] (3.95,8.1)--(3.95,7.8);
-\draw[crar=crNavy] (3.4,6.6)--(3.4,6.2);
-\draw[crar=crNavy] (k1.east)--(bm.west);
-\draw[crar=crNavy] (bm.east)--(sv.west);
-\draw[crar=crNavy] (sv.east)--(11.05,5.35);
-\draw[crar=crNavy] (13.35,5.35)--(r1.west);
-\draw[crar=crNavy] (15.25,4.75)--(15.25,4.05);
-\draw[crar=crNavy] (12.2,4.55)--(12.2,1.5);
-\draw[crar=crNavy] (13.5,2.15)--(13.5,1.5);
-\draw[crar=crNavy,dashed] (14.0,1.5)--(14.0,2.15);
-\draw[crar=crGrey] (11.0,0.8)--(10.2,0.8);
-\draw[crar=crPine] (14.4,0.8)--(16.95,0.8)--(16.95,8.1);
-% direct labels
-\crlab{12.1}{3.3}{east}{yes}\crlab{13.62}{5.45}{south}{no}
-\crlab{14.15}{1.83}{west}{next term}
-\crlab{10.6}{1.05}{south}{fail}
-\node[anchor=east,text width=3.3cm,align=right,fill=white,inner sep=1.5pt] at (16.8,7.2) {pass: stored as a new version, with a diff};
-% callouts
-\node[anchor=north west,text width=5.0cm,align=left] (ka) at (6.5,7.7) {The model only turns words into fields. Code does the rest.};
-\node[anchor=north west,text width=7.5cm,align=left] (kb) at (2.0,3.8) {Every rule is a named group, so a minimal conflicting set can be found. Institute rules always hold.};
-\node[anchor=north west,text width=3.9cm,align=left] (kc) at (2.0,1.55) {The verifier re-checks the plan, not the solver's word.};
-\draw[crleader] (6.45,7.2)--(5.9,7.2);
-\draw[crleader] (8.9,4.5)--(8.9,3.85);
-\draw[crleader] (6.0,0.8)--(6.75,0.8);
+\crn{v1}{11.2}{0.2}{4.4}{1.4}{crbf=crPine}{\textbf{Verifies}\\from scratch, every rule}
+\crn{v3}{6.6}{0.2}{3.9}{1.4}{crb=fsStop}{\textbf{Rejected plan}\\never shown to the student}
+\node[anchor=west,text width=4.1cm,align=left] (kc) at (2.0,0.9) {The verifier re-checks the plan, not the solver's word.};
+% arrows: all orthogonal, none through text
+\draw[crar=crGrey] (4.1,8.85)--(4.1,8.45);
+\draw[crar=crNavy] (4.1,7.25)--(4.1,6.7);
+\draw[crar=crNavy] (5.1,5.7)--(5.5,5.7);
+\draw[crar=crNavy] (8.2,5.7)--(8.6,5.7);
+\draw[crar=crNavy] (11.2,5.7)--(11.6,5.7);
+\draw[crar=crNavy] (13.9,5.7)--(14.4,5.7);
+\draw[crar=crNavy] (15.6,4.7)--(15.6,4.1);
+\draw[crar=crNavy] (12.75,4.85)--(12.75,1.6);
+\draw[crar=crNavy] (14.3,2.1)--(14.3,1.6);
+\draw[crar=crNavy,dash pattern=on 3pt off 2pt] (14.8,1.6)--(14.8,2.1);
+\draw[crar=fsStop] (11.2,0.9)--(10.5,0.9);
+\draw[crar=fsCheck] (15.6,0.9)--(17.1,0.9)--(17.1,9.65)--(16.8,9.65);
+\draw[crleader] (6.2,7.85)--(6.55,7.85);
+\draw[crleader] (6.25,0.9)--(6.6,0.9);
+% direct labels, each beside its own arrow
+\node[fs label,anchor=east] at (12.65,3.3) {yes};
+\node[fs label,anchor=south] at (14.15,5.75) {no};
+\node[fs label,anchor=west,inner sep=0.8pt] at (14.9,1.85) {next term};
+\node[fs label,anchor=south,text=fsStop] at (10.85,0.95) {\textbf{fail}};
+\node[anchor=east,text width=3.4cm,align=right] at (16.95,7.85) {pass: stored as a new version, with a diff};
+\node[anchor=west,text width=5.6cm,align=left] (ka) at (6.6,7.85) {The model only turns words into fields. Code does the rest.};
+
 
 \crstat{0}{-0.3}{3.3}{97/97}{fewer hours: load drops or a reason is stated}
 \crstat{3.52}{-0.3}{3.3}{97/97}{better prerequisite score moves the plan}
 \crstat{7.04}{-0.3}{3.3}{96/96}{course removed: replanned around it}
 \crstat{10.56}{-0.3}{3.3}{132/132}{goal switched: plan changes}
 \crstat{14.08}{-0.3}{3.32}{0 of 1}{nearer exam: not implemented}
-\crsrc{0}{-2.1}{Source: 4-adaptation metamorphic suite, 422 cases, all pass; plan hash identical on every run (Sec.~\ref{sec:eval}). Solid arrows are the main path, dashed is the retry.}
+\crsrc{0}{-2.3}{Source: 4-adaptation metamorphic suite, 422 cases, all pass; plan hash identical on every run (Sec.~\ref{sec:eval}). Solid arrows are the main path, dashed is the retry.}
 \end{tikzpicture}}
 
 % ============ 3. Mastery: annotated state machine ============
-\newcommand{\crMastery}{\begin{tikzpicture}[x=1cm,y=1cm,font=\normalsize,text=crInk,line cap=round]\hyphenpenalty=10000 \exhyphenpenalty=10000
-% states
-\crn{sn}{0}{5.1}{3.0}{1.8}{crb=crGrey}{\textbf{New}\\first estimate from placement}
-\crn{sp}{5.4}{5.1}{3.8}{1.8}{crb=crNavy}{\textbf{Practising}\\questions aimed at a 70\% chance of success}
-\crn{sv}{13.3}{5.1}{4.1}{1.8}{crb=crNavy,fill=crNavy,text=white}{\textbf{Proven}\\one review card; the proof is its first grade, Good}
-\crn{sr}{11.0}{2.8}{4.0}{1.4}{crb=crPine}{\textbf{At risk}\\one more fresh question}
+\newcommand{\crMastery}{\begin{tikzpicture}[x=1cm,y=1cm,fs]\hyphenpenalty=10000 \exhyphenpenalty=10000
+% states (one row, cards sized to their text)
+\crn{sn}{0}{4.6}{3.0}{2.0}{crb=crGrey}{\textbf{New}\\first estimate from placement}
+\crn{sp}{5.6}{4.6}{3.8}{2.0}{crb=crNavy}{\textbf{Practising}\\questions aimed at a 70\% chance of success}
+\crn{sv}{11.9}{4.6}{5.5}{2.0}{crb=crNavy,fill=crNavy,text=white}{\textbf{Proven}\\one review card; the proof is its first grade, Good}
+\crn{sr}{12.8}{2.2}{4.0}{1.4}{crb=crPine}{\textbf{At risk}\\one more fresh question}
 % main flow
-\draw[crar=crGrey] (sn.east)--(sp.west);
-\crlab{4.2}{5.75}{north}{first answers}
-\draw[crar=crNavy] (sp.east)--(sv.west);
-\node[draw=crNavy,fill=white,diamond,minimum size=0.5cm,inner sep=0pt,line width=0.8pt] (gate) at (11.2,6.0) {};
-\crlab{11.3}{5.75}{north west}{gate}
-% miss loop
-\draw[crar=crGrey,dashed] (gate.south)--(11.2,4.5)--(7.4,4.5)--(7.4,5.1);
-\crlab{10.9}{4.5}{north east}{miss: back to practice}
+\draw[crar=crGrey] (3.0,5.6)--(5.6,5.6);
+\node[fs label,anchor=south] at (4.3,5.68) {first answers};
+\draw[crar=crNavy] (9.4,5.6)--(11.9,5.6);
+\node[fill=fsDecide,diamond,minimum size=0.5cm,inner sep=0pt,rounded corners=0.6mm] (gate) at (10.4,5.6) {};
+\node[fs label,anchor=north west] at (10.6,5.45) {gate};
+% miss loop, below the row
+\draw[crar=crGrey,dash pattern=on 3pt off 2pt] (gate.south)--(10.4,4.1)--(8.6,4.1)--(8.6,4.6);
+\node[fs label,anchor=north] at ({(8.6+10.4)/2},4.0) {miss: back to practice};
 % review loop
-\draw[crar=crPine] (14.0,5.1)--(14.0,4.2);
-\draw[crar=crPine] (14.8,4.2)--(14.8,5.1);
-\crlab{13.9}{4.75}{east}{review missed}
-\crlab{14.95}{4.75}{west}{retained}
-\draw[crar=crGrey,dashed] (sr.west)--(6.0,3.5)--(6.0,5.1);
-\node[anchor=north west,text width=3.6cm,align=left,fill=white,inner sep=1.5pt] at (6.2,3.3) {second miss: score resets, the card is kept};
-\node[anchor=north west,text width=3.1cm,align=left,text=crPine] at (12.2,6.0) {};
-% proof gate box
-\node[crb=crNavy,anchor=south west,text width=6.6cm,align=left,minimum width=6.8cm] (pg) at (7.0,7.35) {\textbf{Proof gate, all three:}\\1~~score of 0.75 or more\\2~~two clean passes, two families\\3~~a fresh question, first try, no hint};
-\draw[crleader] (pg.south -| gate) -- (gate.north);
-% false-proof gauge
-\node[anchor=south west,font=\bfseries\normalsize,text=crNavy] at (0,8.55) {False proofs in simulation};
-\fill[crRule!50] (0,7.95) rectangle (6.4,8.4);\fill[crGrey] (0,7.95) rectangle ({6.4*6.7/8},8.4);
-\fill[crRule!50] (0,7.35) rectangle (6.4,7.8);\fill[crNavy] (0,7.35) rectangle ({6.4*2.7/8},7.8);
-\draw[crInk,line width=1pt] ({6.4*5/8},7.25)--({6.4*5/8},8.5);
-\node[anchor=west,text=white,font=\bfseries\normalsize] at (0.1,8.175) {6.7\% score only};
-\node[anchor=west,text=white,font=\bfseries\normalsize] at (0.1,7.575) {2.7\% core loop};
-\node[anchor=north,inner sep=2pt] at ({6.4*5/8},7.25) {5\% ceiling};
-% gate note
-\node[anchor=north west,text width=3.3cm,align=left] at (14.1,9.3) {Taps, module completion, self-reports and grades never open the gate.};
-% simulation chips
-\crstat{0}{4.35}{3.3}{89.5\%}{of true masters found}
-\crstat{3.45}{4.35}{3.3}{10.0}{questions to proof, median 6}
-\crstat{0}{3.0}{3.3}{5.92}{reviews per proven skill}
-\crstat{3.45}{3.0}{3.3}{2.7\%}{95\% interval 1.2 to 4.5}
+\draw[crar=crPine] (13.6,4.6)--(13.6,3.6);
+\draw[crar=crPine] (15.9,3.6)--(15.9,4.6);
+\node[fs label,anchor=east] at (13.5,4.25) {review missed};
+\node[fs label,anchor=west] at (16.0,4.25) {retained};
+\draw[crar=crGrey,dash pattern=on 3pt off 2pt] (12.8,2.9)--(7.4,2.9)--(7.4,4.6);
+\node[anchor=north west,text width=3.8cm,align=left] at ({7.4+0.2},2.8) {second miss: score resets, the card is kept};
+% proof gate card (top row, centre)
+\node[crb=crNavy,anchor=south west,text width=6.6cm,align=left,minimum width=6.8cm] (pg) at (7.0,7.2) {\textbf{Proof gate, all three:}\\1~~score of 0.75 or more\\2~~two clean passes, two families\\3~~a fresh question, first try, no hint};
+\draw[crleader] (10.4,7.2)--(gate.north);
+% false-proof gauge (top row, left): labels above their tracks
+\node[anchor=south west] at (0,9.0) {\fsKicker{False proofs in simulation}};
+\node[anchor=south west,inner sep=1pt] at (0,8.45) {\textbf{6.7\%} score only};
+\fill[fsWash,rounded corners=1mm] (0,8.15) rectangle (6.4,8.45);\fill[fsMute,rounded corners=1mm] (0,8.15) rectangle ({6.4*6.7/8},8.45);
+\node[anchor=south west,inner sep=1pt] at (0,7.6) {\textbf{2.7\%} core loop};
+\fill[fsWash,rounded corners=1mm] (0,7.3) rectangle (6.4,7.6);\fill[fsS1,rounded corners=1mm] (0,7.3) rectangle ({6.4*2.7/8},7.6);
+\draw[fsInk,line width=0.9pt] ({6.4*5/8},7.2)--({6.4*5/8},8.55);
+\node[fs label,anchor=west] at ({6.4*5/8+0.1},7.95) {5\% ceiling};
+% gate note (top row, right)
+\node[anchor=north west,text width=3.45cm,align=left] at (13.95,9.7) {Taps, module completion, self-reports and grades never open the gate.};
+\draw[crleader] (15.6,6.6)--(15.6,7.45);
+% simulation chips (under New)
+\crstat{0}{3.95}{3.3}{89.5\%}{of true masters found}
+\crstat{3.45}{3.95}{3.5}{10.0}{questions to proof, median 6}
+\crstat{0}{2.55}{3.3}{5.92}{reviews per proven skill}
+\crstat{3.45}{2.55}{3.5}{2.7\%}{95\% interval 1.2 to 4.5}
 % review card band (FSRS-style)
-\node[crbf=crPine,anchor=south west,minimum width=17.4cm,text width=17.15cm] at (0,0.25) {\textbf{Review card, FSRS-style:} recall after $t$ days is $R(t)=(1+F\,t/S)^{\delta}$ with stability $S$ and $R=0.9$ at $t=S$. The next review falls due when predicted recall reaches 0.90, which is $S$ days at a target retention of 0.90 (minimum one day). Graded Again if wrong, Hard if right after a hint, Good otherwise. Default weights until a nightly refit on at least 1,000 reviews beats them.};
-\crsrc{0}{-0.3}{Sources: Sec.~\ref{sec:mastery} simulations (63 students, 3 seeds; 300 learners, 30 days). Navy is the proof path, pine is review, grey is context.}
+\node[crbf=crPine,anchor=north west,minimum width=17.4cm,text width=16.92cm] at (0,1.0) {\textbf{Review card, FSRS-style:} recall after $t$ days is $R(t)=(1+F\,t/S)^{\delta}$ with stability $S$ and $R=0.9$ at $t=S$. The next review falls due when predicted recall reaches 0.90, which is $S$ days at a target retention of 0.90 (minimum one day). Graded Again if wrong, Hard if right after a hint, Good otherwise. Default weights until a nightly refit on at least 1,000 reviews beats them.};
+\crsrc{0}{-1.25}{Sources: Sec.~\ref{sec:mastery} simulations (63 students, 3 seeds; 300 learners, 30 days). Navy is the proof path, pine is review, grey is context.}
 \end{tikzpicture}}
 
 % ============ 4. UX walkthrough: five screens as wireframes ============
-\newcommand{\crbar}[4]{\fill[crRule] (#1,#2) rectangle (#3,#4);}
+\newcommand{\crbar}[4]{\fill[fsWash,rounded corners=0.5pt] (#1,#2) rectangle (#3,#4);}
 \newcommand{\crchip}[4]{\node[anchor=west,fill=#4,text=#3,rounded corners=2pt,inner sep=2.5pt,font=\normalsize] at (#1,#2) {#4};}
 % \crframe{x0}{title}{n}: frame, title bar and number badge; contents are drawn by the caller inside the same shift.
-\newcommand{\crframe}[3]{\draw[crInk!70,fill=white,rounded corners=3pt,line width=0.8pt] (0,0) rectangle (3.2,4.6);
- \fill[crPaper,rounded corners=3pt] (0.01,4.0) rectangle (3.19,4.59);\fill[crPaper] (0.01,4.0) rectangle (3.19,4.2);
+\newcommand{\crframe}[3]{\draw[fsRule,fill=white,rounded corners=2.8mm,line width=0.6pt] (0,0) rectangle (3.2,4.6);
+ \fill[fsPaper,rounded corners=2.7mm] (0.03,4.0) rectangle (3.17,4.57);\fill[fsPaper] (0.03,4.0) rectangle (3.17,4.3);
  \node[anchor=west,font=\bfseries\normalsize] at (0.15,4.3) {#2};
  \node[crnum] at (2.85,4.3) {#3};}
-\newcommand{\crUX}{\begin{tikzpicture}[x=1cm,y=1cm,font=\normalsize,text=crInk,line cap=round]\hyphenpenalty=10000 \exhyphenpenalty=10000
+\newcommand{\crUX}{\begin{tikzpicture}[x=1cm,y=1cm,fs]\hyphenpenalty=10000 \exhyphenpenalty=10000
 % 1 Today
 \begin{scope}[shift={(0,3.5)}]\crframe{0}{Today}{1}
-\draw[crNavy,line width=0.8pt,rounded corners=2pt] (0.2,0.4) rectangle (3.0,3.7);
+\fill[fsDecideSoft!45,rounded corners=2.4mm] (0.2,0.4) rectangle (3.0,3.7);
 \node[anchor=north west,font=\bfseries\normalsize] at (0.3,3.65) {Next step};
 \crbar{0.35}{2.85}{2.6}{3.0}\crbar{0.35}{2.5}{1.9}{2.65}\crbar{0.35}{2.15}{2.3}{2.3}
-\node[fill=crNavy,text=white,rounded corners=2pt,minimum width=1.35cm,minimum height=0.6cm,inner sep=2pt,font=\bfseries\normalsize] at (1.05,0.85) {Start};
+\node[rounded rectangle,fill=fsDecide,text=white,minimum width=1.35cm,minimum height=0.6cm,inner sep=2pt,font=\bfseries\normalsize] at (1.05,0.85) {Start};
 \node[anchor=west,font=\normalsize] at (0.35,1.55) {\underline{Why this}};
 \end{scope}
 % 2 Plan
 \begin{scope}[shift={(3.55,3.5)}]\crframe{0}{Plan}{2}
 \foreach \y/\t/\c in {2.85/proven/crPine,1.95/shaky/crGrey,1.05/proven/crPine}{
- \draw[crRule,rounded corners=2pt] (0.2,\y) rectangle (3.0,\y+0.75);
- \node[anchor=west,fill=\c,text=white,rounded corners=2pt,inner sep=2.5pt] at (0.3,\y+0.375) {\t};
+ \fill[fsPaper,rounded corners=2mm] (0.2,\y) rectangle (3.0,\y+0.75);
+ \node[anchor=west,fs pill=\c,inner ysep=0.8mm] at (0.3,\y+0.375) {\t};
  \crbar{1.85}{\y+0.32}{2.8}{\y+0.45}}
-\node[anchor=west,text=crNavy,font=\bfseries\normalsize] at (0.2,0.5) {Why it changed};
+\node[anchor=west,font=\normalsize] at (0.2,0.5) {\underline{Why it changed}};
 \end{scope}
 % 3 Arena
 \begin{scope}[shift={(7.1,3.5)}]\crframe{0}{Arena}{3}
-\draw[crRule,fill=crRule!40] (0.2,3.45) rectangle (3.0,3.65);\fill[crNavy] (0.2,3.45) rectangle (1.9,3.65);
+\fill[fsWash,rounded corners=1mm] (0.2,3.45) rectangle (3.0,3.65);\fill[fsDecide,rounded corners=1mm] (0.2,3.45) rectangle (1.9,3.65);
 \node[anchor=north west] at (0.2,3.4) {timed};
 \crbar{0.2}{2.4}{2.8}{2.55}\crbar{0.2}{2.05}{2.1}{2.2}
 \foreach \y/\s in {1.35/0,0.75/1,0.15/0}{
- \draw[crRule,rounded corners=2pt] (0.2,\y) rectangle (3.0,\y+0.5);
- \draw[crInk!70] (0.5,\y+0.25) circle (0.11);
- \ifnum\s=1 \fill[crNavy] (0.5,\y+0.25) circle (0.11);\draw[crNavy,rounded corners=2pt,line width=0.8pt] (0.2,\y) rectangle (3.0,\y+0.5);\fi
+ \fill[fsPaper,rounded corners=2mm] (0.2,\y) rectangle (3.0,\y+0.5);
+ \draw[fsInk2,line width=0.6pt] (0.5,\y+0.25) circle (0.11);
+ \ifnum\s=1 \fill[crNavy] (0.5,\y+0.25) circle (0.11);\fill[fsDecideSoft,rounded corners=2mm] (0.2,\y) rectangle (3.0,\y+0.5);\fi
  \crbar{0.85}{\y+0.2}{2.5}{\y+0.32}}
 \end{scope}
 % 4 Notebook
 \begin{scope}[shift={(10.65,3.5)}]\crframe{0}{Notebook}{4}
-\node[anchor=west,draw=crGrey,rounded corners=2pt,inner sep=2.5pt] at (0.2,3.5) {syllabus};
+\node[anchor=west,fs pill=crGrey,inner ysep=0.8mm] at (0.2,3.5) {syllabus};
 \foreach \y in {2.2,1.2,0.2}{
- \draw[crRule,rounded corners=2pt] (0.2,\y) rectangle (3.0,\y+0.85);
- \fill[crRule] (0.35,\y+0.2) rectangle (0.8,\y+0.65);
+ \fill[fsPaper,rounded corners=2mm] (0.2,\y) rectangle (3.0,\y+0.85);
+ \fill[fsWash,rounded corners=1mm] (0.35,\y+0.2) rectangle (0.8,\y+0.65);
  \crbar{1.0}{\y+0.5}{2.8}{\y+0.62}\crbar{1.0}{\y+0.2}{2.2}{\y+0.32}}
 \end{scope}
 % 5 You
 \begin{scope}[shift={(14.2,3.5)}]\crframe{0}{You}{5}
 \foreach \y/\f in {3.0/2.1,2.2/1.2,1.4/2.6}{
  \crbar{0.2}{\y+0.4}{1.4}{\y+0.52}
- \fill[crRule!50] (0.2,\y) rectangle (3.0,\y+0.25);\fill[crNavy] (0.2,\y) rectangle (0.2+\f,\y+0.25);}
-\node[anchor=west,draw=crGrey,rounded corners=2pt,inner sep=2.5pt] at (0.2,0.55) {Memory};
-\node[anchor=west,draw=crGrey,rounded corners=2pt,inner sep=2.5pt] at (1.75,0.55) {Export};
+ \fill[fsWash,rounded corners=1mm] (0.2,\y) rectangle (3.0,\y+0.25);\fill[fsS1,rounded corners=1mm] (0.2,\y) rectangle (0.2+\f,\y+0.25);}
+\node[anchor=west,fs pill=crGrey,inner ysep=0.6mm,inner xsep=1.2mm] at (0.2,0.55) {Memory};
+\node[anchor=west,fs pill=crGrey,inner ysep=0.6mm,inner xsep=1.2mm] at (1.72,0.55) {Export};
 \end{scope}
 % arrows between frames
 \foreach \i in {0,1,2,3}{\draw[crar=crNavy] ({3.2+\i*3.55},5.8)--({3.55+\i*3.55},5.8);}
@@ -241,105 +248,106 @@
 \foreach \i/\h in {0/{\textbf{One next step} and its reason},1/{\textbf{Route and skills;} each change is explained},2/{\textbf{Timed practice:} where skills are proven},3/{\textbf{What you kept,} filed by syllabus},4/{\textbf{What Plux believes,} and why}}{
  \node[anchor=north west,text width=3.2cm,align=left,inner sep=1pt] at ({\i*3.55},3.35) {\h};}
 \foreach \i/\d in {0/{approve or decline a change},1/{reject or restore a course},2/{answer; the server grades},3/{save a block},4/{pause, export or forget memory}}{
- \draw[crar=crGrey,dashed] ({\i*3.55+1.6},1.95)--({\i*3.55+1.6},1.6);
- \node[anchor=south west,draw=crNavy,rounded corners=2pt,text width=3.0cm,inner sep=3pt,align=left,minimum height=1.35cm] at ({\i*3.55},0.0) {\textbf{Decide:} \d};}
+ \draw[crar=crGrey,dash pattern=on 3pt off 2pt] ({\i*3.55+1.6},1.95)--({\i*3.55+1.6},1.6);
+ \node[anchor=north west,fs card=fsPeople,text width=2.72cm,inner xsep=2.4mm,inner ysep=2mm,minimum height=1.9cm] at ({\i*3.55},1.55) {\textbf{You decide:} \d};}
 % return arrow
 \draw[crar=crNavy] (15.8,8.3)--(15.8,8.8)--(1.6,8.8)--(1.6,8.15);
-\node[fill=white,inner sep=2pt,text=crNavy] at (8.7,8.8) {a proven skill updates the plan, with a diff};
+\node[fill=white,inner sep=2pt,text=fsInk] at (8.7,8.8) {a proven skill updates the plan, with a diff};
 
-\crstat{0}{-0.35}{4.1}{184 ms}{route p95 without a model call; bar 400}
-\crstat{4.43}{-0.35}{4.1}{0 of 20}{side questions invented (real model); 20 of 20 returned to the plan}
-\crstat{8.86}{-0.35}{4.1}{422/422}{plan-change checks pass}
-\crstat{13.29}{-0.35}{4.11}{5 screens}{5 decisions stay with the student}
-\crsrc{0}{-2.35}{Sources: Sec.~\ref{sec:eval} results table. Navy outline is the screen's one decision; grey chips are context.}
+\crstat{0}{-0.7}{4.1}{184 ms}{route p95 without a model call; bar 400}
+\crstat{4.43}{-0.7}{4.1}{0 of 20}{side questions invented (real model); 20 of 20 returned to the plan}
+\crstat{8.86}{-0.7}{4.1}{422/422}{plan-change checks pass}
+\crstat{13.29}{-0.7}{4.11}{5 screens}{5 decisions stay with the student}
+\crsrc{0}{-2.95}{Sources: Sec.~\ref{sec:eval} results table. Navy outline is the screen's one decision; grey chips are context.}
 \end{tikzpicture}}
 
 % ============ 5. Human review: double pass, proportional blocks ============
 % Widths are proportional to counts: gated 714 and queue 429 of 1,143 (full bar 17.3 cm).
-\newcommand{\crReview}{\begin{tikzpicture}[x=1cm,y=1cm,font=\normalsize,text=crInk,line cap=round]\hyphenpenalty=10000 \exhyphenpenalty=10000
+\newcommand{\crReview}{\begin{tikzpicture}[x=1cm,y=1cm,fs]\hyphenpenalty=10000 \exhyphenpenalty=10000
 \def\gw{10.81}\def\qx{10.91}\def\qw{6.49}
-\node[anchor=south west,font=\bfseries\normalsize,text=crNavy] at (0,9.1) {1,143 items reviewed by people};
+\node[anchor=south west] at (0,9.1) {\fsKicker{1,143 items reviewed by people}};
 % totals
-\fill[crNavy] (0,8.2) rectangle (\gw,9.0);\fill[crGrey!55] (\qx,8.2) rectangle (17.4,9.0);
+\fill[fsSeq4,rounded corners=1mm] (0,8.2) rectangle (\gw,9.0);\fill[fsMute,rounded corners=1mm] (\qx,8.2) rectangle (17.4,9.0);
 \node[text=white,anchor=west,font=\bfseries\normalsize] at (0.15,8.6) {714 gated: our claims rest on these};
-\node[text=crInk,anchor=west,font=\bfseries\normalsize] at (11.05,8.6) {429 in the queue};
+\node[text=fsInk,anchor=west,font=\bfseries\normalsize] at (11.05,8.6) {429 in the queue};
 % sub-blocks, gated
-\fill[crNavy] (0,7.2) rectangle ({\gw*494/714-0.03},7.9);
-\fill[crNavy!70] ({\gw*494/714+0.03},7.2) rectangle ({\gw*694/714-0.03},7.9);
-\fill[crNavy!40] ({\gw*694/714+0.03},7.2) rectangle (\gw,7.9);
-\node[text=white] at ({\gw*247/714},7.55) {494};\node[text=white] at ({\gw*594/714},7.55) {200};
+\fill[fsSeq4,rounded corners=1mm] (0,7.2) rectangle ({\gw*494/714-0.03},7.9);
+\fill[fsSeq3,rounded corners=1mm] ({\gw*494/714+0.03},7.2) rectangle ({\gw*694/714-0.03},7.9);
+\fill[fsSeq2,rounded corners=1mm] ({\gw*694/714+0.03},7.2) rectangle (\gw,7.9);
+\node[text=white] at ({\gw*247/714},7.55) {494};\node[text=fsDecideInk] at ({\gw*594/714},7.55) {200};
 % sub-blocks, queue
-\fill[crGrey] (\qx,7.2) rectangle ({\qx+\qw*47/429-0.03},7.9);
-\fill[crGrey!60] ({\qx+\qw*47/429+0.03},7.2) rectangle ({\qx+\qw*166/429-0.03},7.9);
-\fill[crGrey] ({\qx+\qw*166/429+0.03},7.2) rectangle ({\qx+\qw*174/429-0.03},7.9);
-\fill[crGrey!60] ({\qx+\qw*174/429+0.03},7.2) rectangle ({\qx+\qw*259/429-0.03},7.9);
-\fill[crGrey] ({\qx+\qw*259/429+0.03},7.2) rectangle (17.4,7.9);
-\node[text=white] at ({\qx+\qw*23.5/429},7.55) {47};\node[text=crInk] at ({\qx+\qw*106.5/429},7.55) {119};
-\node[text=crInk] at ({\qx+\qw*216.5/429},7.55) {85};\node[text=white] at ({\qx+\qw*344/429},7.55) {170};
+\fill[fsMute,rounded corners=1mm] (\qx,7.2) rectangle ({\qx+\qw*47/429-0.03},7.9);
+\fill[fsWash,rounded corners=1mm] ({\qx+\qw*47/429+0.03},7.2) rectangle ({\qx+\qw*166/429-0.03},7.9);
+\fill[fsMute,rounded corners=1mm] ({\qx+\qw*166/429+0.03},7.2) rectangle ({\qx+\qw*174/429-0.03},7.9);
+\fill[fsWash,rounded corners=1mm] ({\qx+\qw*174/429+0.03},7.2) rectangle ({\qx+\qw*259/429-0.03},7.9);
+\fill[fsMute,rounded corners=1mm] ({\qx+\qw*259/429+0.03},7.2) rectangle (17.4,7.9);
+\node[text=fsInk] at ({\qx+\qw*23.5/429},7.55) {47};\node[text=fsInk] at ({\qx+\qw*106.5/429},7.55) {119};
+\node[text=fsInk] at ({\qx+\qw*216.5/429},7.55) {85};\node[text=fsInk] at ({\qx+\qw*344/429},7.55) {170};
 % legends
-\foreach \y/\c/\t in {6.65/crNavy/{494 question drafts},6.23/crNavy!70/{200 prerequisite links},5.81/crNavy!40/{20 tag sets}}{
- \fill[\c] (0,\y-0.1) rectangle (0.22,\y+0.12);\node[anchor=west] at (0.35,\y) {\t};}
-\foreach \y/\c/\t in {6.65/crGrey/{47 dated items},6.23/crGrey!60/{119 studio assets},5.81/crGrey/{8 key fixes},5.39/crGrey!60/{85 key clashes},4.97/crGrey/{170 figures}}{
- \fill[\c] (\qx,\y-0.1) rectangle ({\qx+0.22},\y+0.12);\node[anchor=west] at ({\qx+0.35},\y) {\t};}
+\foreach \y/\c/\t in {6.65/fsSeq4/{494 question drafts},6.23/fsSeq3/{200 prerequisite links},5.81/fsSeq2/{20 tag sets}}{
+ \fill[\c,rounded corners=0.6mm] (0,\y-0.1) rectangle (0.22,\y+0.12);\node[anchor=west] at (0.35,\y) {\t};}
+\foreach \y/\c/\t in {6.65/fsMute/{47 dated items},6.23/fsWash/{119 studio assets},5.81/fsMute/{8 key fixes},5.39/fsWash/{85 key clashes},4.97/fsMute/{170 figures}}{
+ \fill[\c,rounded corners=0.6mm] (\qx,\y-0.1) rectangle ({\qx+0.22},\y+0.12);\node[anchor=west] at ({\qx+0.35},\y) {\t};}
 % double pass
-\node[anchor=south west,font=\bfseries\normalsize,text=crNavy] at (0,4.6) {The gated items get a double pass};
-\crn{p1}{0}{2.5}{5.4}{2.0}{crbf=crNavy}{\textbf{Pass 1, done}\\Two reviewers label the gated items together and agree one answer for each.}
-\crn{p2}{6.0}{2.5}{4.81}{2.0}{crb=crGrey,dashed}{\textbf{Pass 2, still to do}\\Each reviewer labels alone, then agreement is measured.}
+\node[anchor=south west] at (0,4.55) {\fsKicker{The gated items get a double pass}};
+\crn{p1}{0}{2.2}{6.0}{2.25}{crbf=crNavy}{\textbf{Pass 1, done}\\Two reviewers label the gated items together and agree one answer for each.}
+\crn{p2}{6.5}{2.2}{4.6}{2.25}{crbo}{\textbf{Pass 2, still to do}\\Each reviewer labels alone, then agreement is measured.}
 \draw[crar=crNavy] (p1.east)--(p2.west);
 \node[anchor=north west,text width=6.2cm,align=left] at (\qx,4.3) {The queue went through a review page; it does not gate a claim.};
 % outcomes
-\node[anchor=south west,font=\bfseries\normalsize,text=crNavy] at (0,1.75) {Of 494 question drafts};
-\fill[crNavy] (0,0.8) rectangle (3.94,1.25);\fill[crGrey!60] (3.97,0.8) rectangle (4.85,1.25);
+\begin{scope}[yshift=-0.5cm]
+\node[anchor=south west] at (0,1.75) {\fsKicker{Of 494 question drafts}};
+\fill[fsS1,rounded corners=1mm] (0,0.8) rectangle (3.94,1.25);\fill[fsMute,rounded corners=1mm] (3.97,0.8) rectangle (4.85,1.25);
 \node[anchor=north west] at (0,0.72) {406 ship as practice};
 \node[anchor=south east] at (4.85,1.3) {88 rejected};
-\node[anchor=south west,font=\bfseries\normalsize,text=crNavy] at (6.3,1.75) {Prerequisite links judged sensible, of 50};
+\node[anchor=south west] at (6.3,1.75) {\fsKicker{Prerequisite links judged sensible}\enspace\fsNote{of 50}};
 \foreach \i/\n/\v in {0/CSE/45,1/{AI\&DS}/49,2/Economics/41,3/Mechanical/38}{
  \pgfmathsetmacro{\gx}{6.3+\i*2.7}
- \fill[crRule!50] (\gx,0.8) rectangle (\gx+2.3,1.25);
- \ifnum\v<45 \fill[crNavy] (\gx,0.8) rectangle ({\gx+2.3*\v/50},1.25);\else\fill[crPine] (\gx,0.8) rectangle ({\gx+2.3*\v/50},1.25);\fi
- \draw[crInk,line width=1pt] ({\gx+2.3*45/50},0.72)--({\gx+2.3*45/50},1.27);
- \node[anchor=south west,inner sep=1pt] at (\gx,1.3) {\n~\v};}
-\node[anchor=north west,text=crGrey] at (6.3,0.62) {tick = the bar of 45; two of four programmes missed it};
-
-\crstat{0}{-0.5}{4.1}{1,143 = 714 + 429}{gated plus queue, all read by people}
-\crstat{4.43}{-0.5}{4.1}{406 of 494}{question drafts ship as practice (82\%)}
-\crstat{8.86}{-0.5}{4.1}{173 of 200}{prerequisite links sensible (86.5\%)}
-\crstat{13.29}{-0.5}{4.11}{pass 2}{agreement not yet measured}
-\crsrc{0}{-2.3}{Sources: review files counted in Sec.~\ref{sec:eval}; bar widths are proportional to counts. Navy marks gated items; grey is the queue.}
+ \fill[fsWash,rounded corners=1mm] (\gx,0.8) rectangle (\gx+2.3,1.25);
+ \ifnum\v<45 \fill[fsStop,rounded corners=1mm] (\gx,0.8) rectangle ({\gx+2.3*\v/50},1.25);\else\fill[fsMute,rounded corners=1mm] (\gx,0.8) rectangle ({\gx+2.3*\v/50},1.25);\fi
+ \draw[fsInk,line width=0.9pt] ({\gx+2.3*45/50},0.72)--({\gx+2.3*45/50},1.27);
+ \node[anchor=south west,inner sep=1pt] at (\gx,1.38) {\n~\fsNum{\v}};}
+\node[anchor=north west,text=fsInk2] at (6.3,0.62) {tick = the bar of 45; {\color{fsStop}\textbf{two of four programmes missed it}}};
+\end{scope}
+\crstat{0}{-1.0}{4.1}{1,143 = 714 + 429}{gated plus queue, all read by people}
+\crstat{4.43}{-1.0}{4.1}{406 of 494}{question drafts ship as practice (82\%)}
+\crstat{8.86}{-1.0}{4.1}{173~of~200}{prerequisite links sensible (86.5\%)}
+\crstat{13.29}{-1.0}{4.11}{pass 2}{agreement not yet measured}
+\crsrc{0}{-3.05}{Sources: review files counted in Sec.~\ref{sec:eval}; bar widths are proportional to counts. Navy marks gated items; grey is the queue.}
 \end{tikzpicture}}
 
 % ============ 6. Evidence weighting: layered gauge and funnel ============
 % Bar length = weight in the Beta belief (Table of evidence weights, Eq. prior): priors are pseudo-counts, answers are per-answer weights.
-\newcommand{\crEvidence}{\begin{tikzpicture}[x=1cm,y=1cm,font=\normalsize,text=crInk,line cap=round]\hyphenpenalty=10000 \exhyphenpenalty=10000
+\newcommand{\crEvidence}{\begin{tikzpicture}[x=1cm,y=1cm,fs]\hyphenpenalty=10000 \exhyphenpenalty=10000
 \def\ox{4.5}\def\sc{1.3}
 % grid
-\foreach \g in {0,1,2,3,4,5}{\draw[crRule!70,line width=0.4pt] ({\ox+\g*\sc},2.6)--({\ox+\g*\sc},8.55);
- \node[anchor=north,text=crGrey,inner sep=2pt] at ({\ox+\g*\sc},2.6) {\g};}
+\foreach \g in {0,1,2,3,4,5}{\draw[fs grid] ({\ox+\g*\sc},6.75)--({\ox+\g*\sc},8.5);\draw[fs grid] ({\ox+\g*\sc},2.35)--({\ox+\g*\sc},5.85);
+ \node[anchor=north,text=fsInk2,inner sep=2pt] at ({\ox+\g*\sc},2.35) {\g};}
 % prior zone
-\node[anchor=south west,font=\bfseries\normalsize,text=crGrey] at (0,8.6) {SETS THE PRIOR ONLY (pseudo-count)};
+\node[anchor=south west] at (0,8.6) {\fsKicker{Sets the prior only}\enspace\fsNote{pseudo-count}};
 \foreach \y/\t/\v in {8.2/{Cohort mean}/2.0,7.6/{Self-report}/2.0,7.0/{Verified grade}/3.0}{
  \node[anchor=east] at (4.3,\y) {\t};
- \fill[crGrey!55] (\ox,\y-0.17) rectangle ({\ox+\v*\sc},\y+0.17);
- \node[anchor=west,inner sep=3pt] at ({\ox+\v*\sc},\y) {\v};}
-\node[anchor=west,text=crGrey] at (9.3,7.0) {never proves alone};
+ \fill[fsMute,rounded corners=1mm] (\ox,\y-0.17) rectangle ({\ox+\v*\sc},\y+0.17);
+ \node[fs label,anchor=west,xshift=1.5pt] at ({\ox+\v*\sc},\y) {\v};}
+\node[fs label,anchor=west,text=fsInk2] at (9.35,7.0) {never proves alone};
 % tested zone
-\node[anchor=south west,font=\bfseries\normalsize,text=crNavy] at (0,6.2) {UPDATES THE BELIEF (weight per answer)};
-\foreach \y/\t/\v/\c in {5.8/{Practice tap}/0.3/crGrey!55,5.2/{Diagnostic question}/1.2/crNavy!55,4.6/{Active exercise}/1.8/crNavy!75,4.0/{Graded project}/3.3/crNavy!90,3.4/{Examination or mock}/5.0/crNavy}{
+\node[anchor=south west] at (0,6.05) {\fsKicker{Updates the belief}\enspace\fsNote{weight per answer}};
+\foreach \y/\t/\v/\c in {5.55/{Practice tap}/0.3/fsMute,4.95/{Diagnostic question}/1.2/fsSeq2,4.35/{Active exercise}/1.8/fsSeq3,3.75/{Graded project}/3.3/fsS1,3.15/{Examination or mock}/5.0/fsSeq4}{
  \node[anchor=east] at (4.3,\y) {\t};
- \fill[\c] (\ox,\y-0.17) rectangle ({\ox+\v*\sc},\y+0.17);
- \node[anchor=west,inner sep=3pt] at ({\ox+\v*\sc},\y) {\v};}
-\node[anchor=west,text=crGrey] at (5.6,5.8) {never proves};
-\node[anchor=east] at (4.3,2.85) {Module completed};
-\node[anchor=west,inner sep=3pt] at (\ox,2.85) {0, never proves};
+ \fill[\c,rounded corners=1mm] (\ox,\y-0.17) rectangle ({\ox+\v*\sc},\y+0.17);
+ \node[fs label,anchor=west,xshift=1.5pt] at ({\ox+\v*\sc},\y) {\v};}
+\node[fs label,anchor=west,text=fsInk2] at (5.65,5.55) {never proves};
+\node[anchor=east] at (4.3,2.6) {Module completed};
+\node[fs label,anchor=west,xshift=1.5pt] at (\ox,2.6) {0, never proves};
 % note
-\crstat{0}{1.95}{3.6}{1.5 times}{course grade over self-report as a prior (3.0 against 2.0)}
-\crstat{3.8}{1.95}{3.6}{17 times}{examination answer (5.0) over a practice tap (0.3) per answer}
-\crstat{7.6}{1.95}{3.6}{0 weight}{module completion; it never proves}
-\crsrc{0}{0.45}{Source: Table~\ref{tab:weights}. Bar length is weight in the Beta belief; navy is the one emphasis.}
+\crstat{0}{1.75}{3.8}{1.5 times}{course grade over self-report as a prior (3.0 against 2.0)}
+\crstat{3.95}{1.75}{3.8}{17~times}{examination answer (5.0) over a practice tap (0.3) per answer}
+\crstat{7.9}{1.75}{3.8}{0 weight}{module completion; it never proves}
+\crsrc{0}{-0.7}{Source: Table~\ref{tab:weights}. Bar length is weight in the Beta belief; navy is the one emphasis.}
 % funnel
-\crn{f1}{12.4}{7.45}{5.0}{1.45}{crb=crGrey}{\textbf{Claims and grades}\\set where a skill starts}
+\crn{f1}{12.4}{7.45}{5.0}{1.45}{crb=fsPeople}{\textbf{Claims and grades}\\set where a skill starts}
 \crn{f2}{12.8}{5.2}{4.2}{1.45}{crb=crNavy}{\textbf{Tested answers}\\update the Beta belief}
-\crn{f3}{13.2}{2.6}{3.4}{1.8}{crb=crNavy,fill=crNavy,text=white}{\textbf{Fresh, unaided pass}\\proves the skill}
+\crn{f3}{12.8}{2.8}{4.2}{1.6}{crb=crNavy,fill=crNavy,text=white}{\textbf{Fresh, unaided pass}\\proves the skill}
 \draw[crar=crGrey] (14.9,7.45)--(14.9,6.65);\draw[crar=crNavy] (14.9,5.2)--(14.9,4.4);
 \node[anchor=west,fill=white,inner sep=1.5pt] at (15.0,7.05) {prior};
 \node[anchor=west,fill=white,inner sep=1.5pt] at (15.0,4.8) {gate};
