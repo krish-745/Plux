@@ -29,11 +29,20 @@ export async function loadMastery(): Promise<void> {
 
 type Semester = { goal?: string; semesters?: { semester: number; courses: { code: string; name: string; feeds?: string[] }[] }[] }
 /** The student's books: this semester's courses (code, name, the topics each feeds, in order) and their goal's route. */
+/** the student's next step (GET /today), so an empty notebook points at their own next thing, not a generic line */
+let step: { topic: string; name: string } | null = null
+export const nextStep = () => step
 export async function loadBooks(): Promise<Book[]> {
-  const r = await liveOr(() => get<Semester>(`/api/students/${encodeURIComponent(sid())}/plan/semester`), {}, 'notebook: courses')
+  const base = `/api/students/${encodeURIComponent(sid())}`
+  const [r, t] = await Promise.all([
+    liveOr(() => get<Semester>(`${base}/plan/semester`), {}, 'notebook: courses'),
+    liveOr(() => get<{ step?: { topic?: string; topic_name?: string } | null }>(`${base}/today?minutes=10`), {}, 'notebook: step'),
+  ])
+  step = t.live && t.data.step?.topic ? { topic: t.data.step.topic, name: t.data.step.topic_name ?? t.data.step.topic } : null
   if (!r.live) return []
   const now = r.data.semesters?.[0]?.courses ?? []
-  const books: Book[] = now.map((c) => ({ id: c.code, title: c.name, kind: 'course', code: c.code.replace(/^([A-Z]+)(\d+)$/, '$1 $2'), order: c.feeds ?? [] }))
+  /* a course with no syllabus topics has nothing to file under; the shelf holds five courses and the goal (it is sized for six) */
+  const books: Book[] = now.filter((c) => c.feeds?.length).slice(0, 5).map((c) => ({ id: c.code, title: c.name, kind: 'course', code: c.code.replace(/^([A-Z]+)(\d+)$/, '$1 $2'), order: c.feeds ?? [] }))
   if (r.data.goal && goalRoute.length) books.push({ id: 'goal', title: r.data.goal, kind: 'goal', code: 'Goal', order: goalRoute })
   return books
 }

@@ -57,6 +57,7 @@ import {
   type LogItem,
 } from '@/base/ds/Notebook'
 import { BOOKS, booksLive, INCOMING, KIND_WORD, PAPER, PROPOSALS, afterText, blocksIn, masteryOf, type Blk, type Book } from './data'
+import { nextStep } from './mastery'
 import {
   accept, acceptNotes, allBooks, bookById, bringBack, byNewest, canEdit, canRemove, capture, decline, declineNotes,
   discardUnsent, dueIn, editBlock, filed, flushUnsent, hydrate, makeMix, makeNotes, newIn, noClassNotes, ready,
@@ -105,6 +106,20 @@ function shelfBook(s: NbState, b: Book): ShelfBook {
       count: f.count ? `${f.count} kept` : '',
     },
   }
+}
+
+/** An empty notebook points at the student's own next step: the lesson where their first line or missed question comes from. */
+function FirstKeep() {
+  const st = nextStep()
+  if (!st) return <NotebookEmpty onOpen={() => { location.href = '/mvp#board' }} />
+  return (
+    <div className="nbr-empty">
+      <EmptyState scene="tray" title="Nothing kept yet"
+        action={<button type="button" className="pill small" onClick={() => { location.href = `/mvp#board/${encodeURIComponent(st.topic)}` }}>Open {st.name}</button>}>
+        Your next step is {st.name}. Save a line from it, or a question you miss, and it files itself into the right book on the shelf.
+      </EmptyState>
+    </div>
+  )
 }
 
 /* ── The page ──────────────────────────────────────────────────────────── */
@@ -274,7 +289,7 @@ function Home({ lit, onOpen }: { lit: Book | null; onOpen: (id: string, blk?: st
         </p>
       )}
       {s.status === 'live' && <Upload />}
-      {s.status === 'failed' ? <NotebookEmpty state="failed" reason={s.error} onRetry={() => void hydrate()} /> : ready(s) && s.blocks.length === 0 ? <NotebookEmpty onOpen={() => { location.href = '/mvp#board' }} /> : s.status === 'loading' ? null : <NotebookLog items={items} onOpen={openBlock} />}
+      {s.status === 'failed' ? <NotebookEmpty state="failed" reason={s.error} onRetry={() => void hydrate()} /> : ready(s) && s.blocks.length === 0 ? <FirstKeep /> : s.status === 'loading' ? null : <NotebookLog items={items} onOpen={openBlock} />}
     </div>
   )
 }
