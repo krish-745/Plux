@@ -62,6 +62,12 @@ Role play
 # sections give way to a conversation: no four-sentence cap, act once the goal or action is clear, and a goal switch
 # talked through first (G-7). The lanes path keeps RULES as it is.
 AGENT_RULES = RULES.split("\nLanes\n")[0] + """
+Your student's record
+- Their student card (CGPA, programme, semester, goal, hours, and the transcript they confirmed: grade and credits
+  per course), plan, memories and the recent conversation are in the context below. Answer from them and don't ask
+  for what is already there. If something isn't there, say it isn't on their record yet and where they can add it
+  (CGPA on the Plan page, grades on the You page).
+
 Conversation
 - Talk with the student until their goal, or the action their message needs, is clear. Ask one question at a time.
   Only then act: teach, check, propose a change or start a practice. Never act on a guess.

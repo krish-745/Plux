@@ -109,5 +109,5 @@ export interface AudioSink {
   onAudioEnd(seq: number, ms: number): void
 }
 
-/** Where the client's events come from right now. 'mock' replays a recorded stock lesson when the backend is down. */
+/** Where the client's events come from right now. 'mock' replays a recorded stock lesson, only with `?mock`. */
 export type Transport = 'ws' | 'sse' | 'mock'

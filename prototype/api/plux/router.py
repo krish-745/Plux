@@ -40,6 +40,8 @@ def events(body: TurnBody) -> Iterator[str]:
     thread = None if body.off_record else chat_store.thread_for(body.student_id, body.thread_id)
     if thread:
         ctx["thread_id"] = thread["id"]
+        if body.lane == "side":  # a /btw question skips the full context, so it gets the last few turns here
+            ctx["history"] = chat_store.recent_lines(thread)
     try:
         with call_meta(off_record=body.off_record):
             out = run_turn(TurnIn(student_id=body.student_id, text=body.text, context=ctx, lane=body.lane,

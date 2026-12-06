@@ -616,6 +616,7 @@ class _Tap:
     def __init__(self, inner: Any, on_tool: Callable[[str, dict, Any], None],
                  board_tool: Callable[[str, dict], dict] | None = None) -> None:
         self.inner, self.on_tool, self.board_tool, self.seen, self.board_n = inner, on_tool, board_tool, 0, 0
+        self.on_messages: Callable[[list[dict]], None] | None = None  # the gate reads what the model is shown
 
     def next(self, offered: list[str], messages: list[dict] | None = None) -> dict:
         """A live Board command (DECISIONS 3) is answered here and the round goes on, so the agent loop never sees
@@ -623,6 +624,8 @@ class _Tap:
         messages = messages if messages is not None else []
         while True:
             self.flush(messages)
+            if self.on_messages is not None:
+                self.on_messages(messages)
             step = self.inner.next(offered, messages)
             if "tool" not in step or step["tool"] not in LIVE_TOOLS or self.board_tool is None \
                     or self.board_n >= MAX_LIVE_COMMANDS:
@@ -682,7 +685,13 @@ class _Gate:
     def __init__(self, turn: Turn, student_text: str, cap: int | None = None) -> None:
         self.turn, self.student_text, self.cap = turn, student_text, cap
         self.buf, self.sent, self.results, self.backed_off = "", [], [], False
+        self.shown = ""  # the context the model was given this round: a number read off it is backed
         self.lock = threading.Lock()
+
+    def see(self, messages: list[dict]) -> None:
+        from prototype.api.plux.agent import shown_text
+
+        self.shown = shown_text(messages)
 
     def round(self) -> None:
         with self.lock:
@@ -710,7 +719,8 @@ class _Gate:
 
         if model_phone(s) or LEAK.search(s) or (self.cap is not None and len(self.sent) >= self.cap):
             return
-        if not claims.check(s, {"tool_results": [*self.results, self._board_data()], "student_text": self.student_text}):
+        if not claims.check(s, {"tool_results": [*self.results, self._board_data()], "student_text": self.student_text,
+                                "shown": self.shown}):
             return  # on the Board an unbacked sentence is dropped, never replaced by a canned back-off line
         self.turn.emit("text_delta", text=s if not self.sent else " " + s)
         self.sent.append(s)
@@ -796,6 +806,12 @@ class Turn:
         self.emit("turn_start", conversation_id=conv_id)
 
         history = [{"role": t["role"], "text": t.get("heard") or t["text"]} for t in conv.turns[-HISTORY_TURNS:]]
+        # 6 Dec: the Board talks on the student's own thread (plux/chat_store), the one the sidebar uses, so the agent's
+        # context reads the conversation, its summary and recalled chat from the database and they survive a reload.
+        # The in-memory turns stay for picking what to ground and as the history when no thread can be read.
+        from prototype.api.plux import chat_store
+
+        self.thread = chat_store.thread_for(sid, None)
         board = conv.board
         relation = bool(board and RELATION.search(req.text))
         earlier = [t["text"] for t in history if t["role"] == "student"][-1:]
@@ -851,18 +867,33 @@ class Turn:
                 self.emit("tool", name="pick_lesson", args={}, result_summary="no card found for this; chat only")
         conv.turns += [{"role": "student", "text": req.text[:1500]},
                        {"role": "professor", "text": reply[:1500], "turn_id": self.id, "seqs": seqs}]
+        if self.thread and out is not None and out.lane == "main" and not (out.guard or out.fallback_used
+                                                                           or out.roleplay or out.mode == "roleplay"):
+            chat_store.record(sid, self.thread["id"], self.id, req.text, reply, cites=out.cites, sources=out.sources,
+                              page={"screen": "board", **({"topic": board["skill"]} if board else {})}, ms=out.ms)
 
     def _agent(self, text: str, page: dict, history: list[dict]) -> Any:
         from prototype.api.modeldoor.door import call_meta
         from prototype.api.plux.agent import TurnIn, run_turn
 
         ctx = {"page": page, "btw": bool(self.req.aside), "end": False, "off_record": False, "history": history}
+        thread = getattr(self, "thread", None)
+        if self.req.aside:
+            # an aside runs on the side lane, which doesn't build the agent's context: it gets this Board talk's last
+            # turns (asides included) as "Student: / You:" lines, else the thread's
+            from prototype.api.plux import chat_store
+
+            lines = [f"{'Student' if t['role'] == 'student' else 'You'}: {t['text']}" for t in history[-6:]]
+            ctx["history"] = lines or chat_store.recent_lines(thread)
+        elif thread:  # main: agent_context reads the thread's turns; a passed history would win over them
+            ctx["thread_id"], ctx["history"] = thread["id"], []
 
         def on_tool(name: str, args: dict, result: Any) -> None:
             self.gate.tool_result(result)
             self.emit("tool", name=name, args=args, result_summary=summarise(name, args, result))
 
         tap = _Tap(_model_for(ctx, text, self.gate), on_tool, self._board_tool)
+        tap.on_messages = self.gate.see
         try:
             with call_meta(off_record=False):
                 out = run_turn(TurnIn(student_id=self.chan.student_id, text=text, context=ctx, lane="main"), model=tap)

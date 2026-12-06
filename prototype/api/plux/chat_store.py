@@ -25,6 +25,18 @@ def thread_for(sid: str, thread_id: str | None) -> dict | None:
         return None
 
 
+def recent_lines(thread: dict | None, n: int = 6) -> list[str]:
+    """The thread's last `n` turns as "Student: ..." / "You: ..." lines, for the paths that don't build the agent's full
+    context (a /btw side question). Empty when there is no thread or it can't be read."""
+    if not thread:
+        return []
+    try:
+        rows = context.unsummarised(thread)[-n:]
+    except Exception:  # noqa: BLE001 - history is a nicety here too
+        return []
+    return [f"{'Student' if r['role'] == 'student' else 'You'}: {r['text']}" for r in rows if r.get("text")]
+
+
 def record(sid: str, tid: str, turn_id: str, text: str, reply: str, *, cites: list[str], sources: list[dict],
            page: dict, ms: int) -> None:
     """Write the student's turn and Plux's reply in one transaction, move the thread's clock and queue compaction when

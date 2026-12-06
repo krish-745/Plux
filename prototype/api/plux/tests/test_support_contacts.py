@@ -131,3 +131,22 @@ def test_rejected_phone_reply_does_not_commit_staged_change():
     result = run_turn(TurnIn(student_id="test", text="Set my time to half an hour"), model=Model(), ledger=ledger)
     assert result.calls and "error" not in result.calls[0]["result"]
     assert result.fallback_used and not result.writes and not ledger.rows
+
+
+@pytest.mark.parametrize("text", [
+    "      20\n     /  \\\n   10    30\n        /\n      25",
+    "Insert 10, 20, 30 and 40 in order.",
+    "insert 10 20 30 40 into an empty tree",
+    "Your CGPA is 7.9 and you study 3 hours a week.",
+])
+def test_worked_examples_are_not_phone_numbers(text):
+    """6 Dec: an ASCII tree in a BST lesson read as a phone number and the whole reply fell back."""
+    from support_data.safety import model_phone
+
+    assert not model_phone(text)
+
+
+def test_a_number_split_over_lines_is_still_a_phone():
+    from support_data.safety import model_phone
+
+    assert model_phone("Reach them on 98765\n43210.")

@@ -314,6 +314,14 @@ def _plux_reply(body: TurnReq, sid: str) -> dict:
            "end": bool(page.get("end")) or body.text.strip().lower() == "/end"}
     if "goal" in page:
         ctx["goal"] = page["goal"]
+    # 6 Dec: the cutover route talks on the student's thread too, as /api/plux/turn does (plux/chat_store)
+    from prototype.api.plux import chat_store
+
+    thread = None if body.off_record else chat_store.thread_for(sid, body.thread_id)
+    if thread:
+        ctx["thread_id"] = thread["id"]
+        if lane == "side":
+            ctx["history"] = chat_store.recent_lines(thread)
     try:
         with call_meta(off_record=body.off_record):
             out = run_turn(TurnIn(student_id=sid, text=body.text, context=ctx, lane=lane, session_id=body.session_id))
@@ -321,6 +329,9 @@ def _plux_reply(body: TurnReq, sid: str) -> dict:
         log.exception("plux cutover turn failed")
         out = TurnOut(turn_id=uuid.uuid4().hex[:12], lane=lane, offered=[], fallback_used=True,
                       sentences=["I'll have that in a moment. Ask me again."])
+    if thread and out.lane == "main" and out.mode != "roleplay" and not (out.guard or out.fallback_used or out.roleplay):
+        chat_store.record(sid, thread["id"], out.turn_id, body.text, " ".join(out.sentences), cites=out.cites,
+                          sources=out.sources, page=page, ms=out.ms)
     thread_id = body.thread_id or body.session_id or uuid.uuid4().hex[:24]
     intent = "side_question" if out.lane == "side" else ("roleplay" if out.mode == "roleplay" else "open_question")
     r = {"thread_id": thread_id, "turn_id": body.client_turn_id or out.turn_id, "kind": "words",

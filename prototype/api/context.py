@@ -40,7 +40,7 @@ SAFETY = 1.15  # the estimate is multiplied by the measured ratio and by this
 MSG_OVERHEAD = 4  # tokens per message for role and framing
 
 # Section caps in estimated tokens (§2.5). H and passages come from settings.
-CAPS = {"S0": 1200, "S1": 250, "S2": 350, "S3_index": 600, "S3_notes": 200, "S4": 2000, "gap": 200,
+CAPS = {"S0": 1200, "S1": 250, "S2": 800, "S3_index": 600, "S3_notes": 200, "S4": 2000, "gap": 200,
         "V_plan": 1100, "V_page": 150, "V_focus": 250, "V_memory": 400, "V_message": 400,
         "habits": 120, "notebook": 300}  # T227 (G-5): weekly habit facts, context only
 NEVER_CUT = ("S0", "S1", "S2", "V_plan", "V_page", "V_message")
@@ -559,8 +559,30 @@ def card_of(w, sid: str) -> dict:
     from prototype.api import views
 
     c = views.student_card(w, sid)
-    return {k: c[k] for k in ("programme", "year", "semester", "goal", "goal_id", "weekly_hours",
-                              "remaining_open_electives", "credit_headroom", "preferences") if k in c}
+    # 6 Dec: the CGPA, the two counts and the confirmed transcript let the agent answer "what's my CGPA / my grade in
+    # X / how many credits have I done" from the record; redact.py lets them reach the provider. Never the name.
+    card = {k: c[k] for k in ("programme", "year", "semester", "cgpa", "goal", "goal_id", "weekly_hours",
+                              "remaining_open_electives", "credit_headroom", "preferences", "completed_courses",
+                              "claims") if k in c}
+    rec = transcript_of(w, sid)
+    if rec["courses"]:
+        card["transcript"] = rec["courses"]
+        card["credits_done_by_term"] = rec["credits_done_by_term"]
+    return card
+
+
+def transcript_of(w, sid: str, n: int = 40) -> dict:
+    """The transcript the student confirmed (T205, the You page): one line per course at its latest revision, newest
+    `n`, and credits done by term. Read as GET /api/students/{sid}/record reads it. Empty when there is none."""
+    try:
+        with w.lock:
+            rows = w.store.latest_academic_record(sid)
+            by_term = w.profile(sid).credits_done_by_term
+    except Exception:  # noqa: BLE001 - no record is a normal state
+        return {"courses": [], "credits_done_by_term": {}}
+    lines = [f"term {r.term} {r.course_code}: {r.grade:g}/{r.grade_scale:g}, {r.credits:g} credits, {r.result}"
+             + (", backlog" if r.backlog else "") for r in rows][-n:]
+    return {"courses": lines, "credits_done_by_term": by_term}
 
 
 def _block_notes(thread_id: str | None) -> list[str]:

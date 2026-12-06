@@ -356,11 +356,7 @@ export default function Flow() {
       await say(why ? t('readFailed', { why }) : t('readEmpty'))
       const typeIt = await ask<boolean>((done) => <Offer go={t('gradesType')} later={t('gradesSkip')} onPick={(g) => done(g, g ? t('gradesType') : t('gradesSkip'))} />)
       if (!typeIt) return
-      await say(t('cgpaAsk', { cgpa_max: CGPA_MAX }))
-      const cgpa = await hear(t('cgpaHint', { cgpa_eg: '8.2' }), (text) => parseCgpa(text), ['Not sure'])
-      p.current.cgpa = cgpa
-      if (cgpa !== 'unknown') await post(`/api/students/${encodeURIComponent(studentId)}/profile`, { cgpa }).catch((e) => console.warn('[funda] onboarding cgpa save', e))
-      await say(cgpa === 'unknown' ? t('cgpaUnknown') : t('cgpaKept', { cgpa }))
+      await askCgpa(studentId)
       return
     }
     await say(t('readSaid', { file_name: file.name, rows_n: rows.length }))
@@ -371,6 +367,25 @@ export default function Flow() {
     } catch (e) {
       console.warn('[funda] onboarding transcript confirm', e)
       await say(t('readSaveFailed'))
+    }
+    /* 6 Dec: a transcript gives grades per course, not the CGPA, so it's asked here too ("Not sure" is fine). Without
+       it, Plux had nothing to answer "what's my CGPA" with. */
+    await askCgpa(studentId)
+  }
+
+  /** The CGPA after finish, saved on the student's record (POST /profile, the Plan page's path). A failed save is said
+   *  out loud: the student can set it later on the Plan page. */
+  async function askCgpa(studentId: string) {
+    await say(t('cgpaAsk', { cgpa_max: CGPA_MAX }))
+    const cgpa = await hear(t('cgpaHint', { cgpa_eg: '8.2' }), (text) => parseCgpa(text), ['Not sure'])
+    p.current.cgpa = cgpa
+    if (cgpa === 'unknown') return void (await say(t('cgpaUnknown')))
+    try {
+      await post(`/api/students/${encodeURIComponent(studentId)}/profile`, { cgpa })
+      await say(t('cgpaKept', { cgpa }))
+    } catch (e) {
+      console.warn('[funda] onboarding cgpa save', e)
+      await say(t('cgpaSaveFailed'))
     }
   }
 

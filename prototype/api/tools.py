@@ -367,10 +367,13 @@ class _Impl:
                 {"goal_id": g.id, "name": g.name, "also_called": GOAL_HINTS.get(g.id, ""), "is_current": g.id == mine,
                  "plans_course_topics": bool(g.targets)} for g in w.kg.goals.values()]}
         if what == "profile":  # what the record holds; what the student says is checked against it
+            from prototype.api import context
+
             card = views.student_card(w, sid)
             return {k: card.get(k) for k in ("programme", "year", "semester", "cgpa", "goal", "weekly_hours",
                                              "remaining_open_electives", "credit_headroom", "preferences",
-                                             "completed_courses")} | {"limits": {"weekly_hours": [1, 40]}}
+                                             "completed_courses")} | {"limits": {"weekly_hours": [1, 40]},
+                                                                      "record": context.transcript_of(w, sid)}
         if what == "path":  # O6: the walk-back behind a topic; gated until its edges are checked
             from experiments.prototype_1_3.micro import explain_path
 
