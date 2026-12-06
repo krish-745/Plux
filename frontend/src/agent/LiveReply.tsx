@@ -14,6 +14,7 @@ import { DocRef, MemoryNote, RetrievalGroup, RichText, StreamingText, ToolRun, t
 import type { DocKind } from '@/base/chat/parts/types'
 import { isStored, isUnsent, notebook, saveTurn } from '@/mvp/notebook'
 import { TurnProposals } from './Proposal'
+import { stopDeepen } from './agent'
 
 type Live = Extract<Turn, { kind: 'live' }>
 
@@ -107,6 +108,17 @@ export default function LiveReply({ t, onAsk, turnId }: { t: Live; onAsk?: (draf
             <Choice key={i} s={s} onAsk={onAsk} />
           ))}
           {!t.fallback && <TurnProposals proposals={t.proposals} proposed={t.proposed} />}
+          {t.deepening === 'run' && (
+            <div className="cht-deep" role="status" aria-live="polite">
+              <span className="cht-spin" aria-hidden="true" />
+              <span className="cht-shine">Searching your notes more closely… about 5 seconds</span>
+              <button type="button" className="pill small ghosted" onClick={() => turnId && stopDeepen(turnId)}>
+                Stop searching
+              </button>
+            </div>
+          )}
+          {t.deepening === 'done' && <p className="cht-faint">Updated from your notes.</p>}
+          {t.deepening === 'same' && <p className="cht-faint">Nothing more in your notes. This answer stands.</p>}
           {(links.length > 0 || save) && (
             <div className="cht-suggest">
               {links.map((s, i) => (

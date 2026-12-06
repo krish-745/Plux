@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { actOf, agent, ask, clearAgent, closeAgent, stopTurn, turnsOfChat, undoTurn } from './agent'
-import { dock } from '@/mvp/dock'
+import { actOf, agent, ask, clearAgent, closeAgent, stopDeepen, stopTurn, turnsOfChat, undoTurn } from './agent'
+import { dock, type Turn } from '@/mvp/dock'
 import { find } from '@/mvp/log'
 import { notebook } from '@/mvp/notebook'
 
@@ -116,6 +116,54 @@ describe('the agent conversation', () => {
     stopTurn(at.id)
     expect(signal?.aborted).toBe(true)
     expect(at.stopped).toBe(true)
+  })
+
+  describe('the deeper notes search (an answer that cited no note)', () => {
+    const first = sse({ type: 'text', delta: 'Recursion is a function calling itself. ' }, { type: 'done', turn_id: 'first1', lane: 'main', cites: [], sources: [], fallback: false, thread_id: 'th1', deeper: true })
+    const live = (at: { t: Turn }) => at.t as Extract<Turn, { kind: 'live' }>
+
+    it('keeps the first answer, searches again with deeper_of, and swaps in a cited answer', async () => {
+      const better = sse({ type: 'text', delta: 'Recursion solves a smaller copy of the problem [n1]. ' }, { type: 'done', turn_id: 'd1', lane: 'main', cites: ['n1'], sources: [{ kind: 'note', label: 'DSA notes' }], fallback: false, improved: true })
+      const f = vi.fn().mockResolvedValueOnce(new Response(first)).mockResolvedValueOnce(new Response(better))
+      vi.stubGlobal('fetch', f)
+      const at = ask('explain recursion')!
+      await vi.waitFor(() => expect(live(at).deepening).toBe('done'))
+      const body = JSON.parse((f.mock.calls[1] as unknown as [string, { body: string }])[1].body)
+      expect(body.deeper_of).toBe('first1')
+      expect(body.thread_id).toBe('th1')
+      expect(live(at).text).toBe('Recursion solves a smaller copy of the problem.')
+      expect(live(at).sources[0]?.label).toBe('DSA notes')
+    })
+
+    it('nothing better keeps the first answer', async () => {
+      const same = sse({ type: 'done', turn_id: 'd1', lane: 'main', cites: [], sources: [], fallback: false, improved: false })
+      vi.stubGlobal('fetch', vi.fn().mockResolvedValueOnce(new Response(first)).mockResolvedValueOnce(new Response(same)))
+      const at = ask('explain recursion')!
+      await vi.waitFor(() => expect(live(at).deepening).toBe('same'))
+      expect(live(at).text).toBe('Recursion is a function calling itself.')
+    })
+
+    it('Stop searching aborts the deeper request and keeps the first answer', async () => {
+      let signal: AbortSignal | undefined
+      const f = vi.fn().mockResolvedValueOnce(new Response(first)).mockImplementationOnce((_u: string, init: RequestInit) => ((signal = init.signal ?? undefined), new Promise(() => {})))
+      vi.stubGlobal('fetch', f)
+      const at = ask('explain recursion')!
+      await vi.waitFor(() => expect(live(at).deepening).toBe('run'))
+      stopDeepen(at.id)
+      expect(signal?.aborted).toBe(true)
+      expect(live(at).deepening).toBe('stopped')
+      expect(live(at).text).toBe('Recursion is a function calling itself.')
+    })
+
+    it('an answer that cited a note asks for nothing more', async () => {
+      const cited = sse({ type: 'text', delta: 'A heap [n2]. ' }, { type: 'done', turn_id: 't9', lane: 'main', cites: ['n2'], sources: [{ kind: 'note', label: 'Heaps' }], fallback: false, deeper: false })
+      const f = vi.fn(async () => new Response(cited))
+      vi.stubGlobal('fetch', f)
+      const at = ask('what is a heap')!
+      await vi.waitFor(() => expect(at.seen).toBe(true))
+      expect(f).toHaveBeenCalledTimes(1)
+      expect(live(at).deepening).toBeUndefined()
+    })
   })
 
   it('closing keeps the conversation; clearing starts over', () => {

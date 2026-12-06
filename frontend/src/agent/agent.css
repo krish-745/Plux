@@ -287,3 +287,10 @@ html[data-agent='open'][data-agent-look='push'] .app-stage { clip-path: inset(0 
 .ag-panel { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 8px 12px 16px; }
 .ag-panel-note { padding: 16px 12px; }
 .ag-cht[hidden] { display: none; }
+
+/* The deeper notes search under an answer that cited no note (6 Dec): spinner, the wait in words, and Stop. */
+.cht-deep { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 6px; font-size: var(--t-caption); }
+.cht-deep .pill { margin-left: auto; }
+@media (prefers-reduced-motion: reduce) {
+  .cht-deep .cht-shine { animation: none; background: none; color: var(--faint) !important; }
+}

@@ -38,11 +38,14 @@ class DoorModel:
             raise ValueError(f"call type {call_type!r} is not one of Plux's (calls.py)")
         self.call_type, self._door = call_type, door
 
-    def next(self, offered: list[str], messages: list[dict] | None = None) -> dict:
+    def next(self, offered: list[str], messages: list[dict] | None = None, force: str | None = None) -> dict:
+        """`force` names a tool the model must call this round (the deeper pass's search_notes)."""
         door = self._door or _shared_door()
         defs = [t for t in tools.ALL_TOOLS if t["function"]["name"] in offered]
         if defs:
-            r, tcs = door.complete_tools(call_type=self.call_type, messages=messages or [], tools=defs)
+            choice = {"type": "function", "function": {"name": force}} if force and force in offered else "auto"
+            r, tcs = door.complete_tools(call_type=self.call_type, messages=messages or [], tools=defs,
+                                         **({"tool_choice": choice} if choice != "auto" else {}))
         else:
             r, _ = door.complete_messages(call_type=self.call_type, messages=messages or [])
             tcs = []
