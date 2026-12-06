@@ -1,9 +1,11 @@
 % Data and knowledge base report (submission item: data quality report).
 % Build: tectonic data-report.tex (from report-src/). Same house style as main.tex.
-\documentclass[10pt,a4paper,twocolumn]{article}
-\usepackage[margin=17mm,top=19mm,bottom=19mm,columnsep=7mm,headsep=6mm]{geometry}
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=17mm,top=21mm,bottom=20mm,columnsep=7mm,headsep=6mm]{geometry}
 \usepackage{plux-doc}
+\usepackage{pdfpages}\usepackage{multicol}
 \plxdoc{Data and knowledge base}
+\makeatletter\renewcommand{\plx@sechead}[2]{\end{multicols}\needspace{50mm}\vspace{1mm}\plx@band{#1}{#2}\vspace{3mm}\begin{multicols}{2}}\makeatother
 \input{figs-cards}
 \input{figs-studio}
 \input{figs-creative-report}
@@ -12,13 +14,14 @@
 \newcommand{\src}[1]{{\plxNote\color{fsInk2}Source: #1\par}}
 
 \begin{document}
-\twocolumn[{
+\includepdf[pages=1,pagecommand={\thispagestyle{empty}}]{../report/cover/r7/cover-data.pdf}
+\setcounter{page}{1}
 
-{\plxDisplay\fontsize{30}{32}\selectfont\color{fsInk}Plux\par}
-\vspace{2mm}
-{\plxLabel\fontsize{15}{19}\selectfont\color{fsInk}Data and knowledge base: sources, schema, checks and gaps\par}
-\vspace{2mm}
-{\plxNote\color{fsInk2}Team IIT\_5709\quad\textperiodcentered\quad Inter IIT Tech Meet 15.0\quad\textperiodcentered\quad current as of 3 December 2026 (bank v62)\par}
+{\plxLabel\fontsize{24}{27}\selectfont\color{plxInk}Data and knowledge base\par}
+\vspace{1.6mm}
+{\plxLabel\fontsize{14}{17}\selectfont\color{plxInk2}Sources, schema, checks and gaps\par}
+\vspace{2.4mm}
+{\plxNote\color{plxInk2}Team IIT\_5709\quad\textperiodcentered\quad Inter IIT Tech Meet 15.0\quad\textperiodcentered\quad current as of 3 December 2026 (bank v62)\par}
 \vspace{6mm}
 
 \lede{Every course, note and question Plux uses traces back to a hashed source
@@ -28,7 +31,7 @@ it, and where it is still thin.}
 
 \keyrow{4}{programmes covered in depth: Computer Science, AI and Data Science, Mechanical, Economics}{17,147}{questions in bank v62; 12,772 with a machine-checked key}{321}{source rows, each with a date and a hash or a locator}
 
-}]
+\setlength{\columnsep}{7mm}\begin{multicols}{2}
 \thispagestyle{plain}
 \section{What we collected}
 We used primary sources only: the institute's course catalogue and academic
@@ -40,7 +43,7 @@ on a shared \emph{common} graph, so a skill such as linear algebra is defined
 once and counts in every programme that uses it. The founder, design and civil
 services graphs carry goals that no single programme owns.
 
-\begin{table*}[!t]
+\end{multicols}\par\vspace{2mm}\begingroup\makeatletter\def\@captype{table}
 \caption{The seed's knowledge graphs. Programmes share the common graph.}
 \label{tab:d-graphs}
 \begin{tabularx}{\textwidth}{@{}Y rrrrrr L{0.27\textwidth}@{}}
@@ -57,9 +60,9 @@ Civil services & 80 & 221 & 37 & 526 & 26 & 1,970 & civil services \\
 \bottomrule
 \end{tabularx}
 \src{\texttt{prototype/seed\_data/README.md} (v2-final).}
-\end{table*}
+\endgroup\par\vspace{2mm}\begin{multicols}{2}
 
-\begin{table*}[!t]
+\end{multicols}\par\vspace{2mm}\begingroup\makeatletter\def\@captype{table}
 \caption{Coverage per programme in depth. Catalogue counts include electives; programmes share courses.}
 \label{tab:d-coverage}
 \begin{tabularx}{\textwidth}{@{}Y rrrrr@{}}
@@ -73,7 +76,7 @@ Economics & 108 & 24 & 21 & 8 & 8 \\
 \bottomrule
 \end{tabularx}
 \src{\texttt{docs/data-completeness-report.md} (v2-final, 2 December 2026).}
-\end{table*}
+\endgroup\par\vspace{2mm}\begin{multicols}{2}
 
 \subsection{The source registry}
 Each source has one row in \texttt{data/sources.csv}: title, section or page,
@@ -84,7 +87,7 @@ The licence column is the honest weak point (Table~\ref{tab:d-licence}): we can
 show where every fact came from, but 178 rows are institute material marked
 proprietary and 27 have no known licence.
 
-\begin{table*}[!t]
+\end{multicols}\par\vspace{2mm}\begingroup\makeatletter\def\@captype{table}
 \caption{Licences in the source registry (321 rows).}
 \label{tab:d-licence}
 \begin{tabularx}{\textwidth}{@{}Y r Y r@{}}
@@ -98,20 +101,20 @@ CC-BY-4.0 & 17 & CC-BY-SA-3.0 and others & 45 \\
 \bottomrule
 \end{tabularx}
 \src{\texttt{data/sources.csv} (v2-final), counted by licence column.}
-\end{table*}
+\endgroup\par\vspace{2mm}\begin{multicols}{2}
 
 \section{How it is shaped}
 
-\begin{figure*}[!t]\centering\resizebox{0.85\textwidth}{!}{\dqStack}
-\caption{The data is built in three levels, and notes, questions and profiles teach and test the skills. Brief ranges are indicative; ours span four programmes, each built to 33 core courses.}\label{fig:dqstack}
-\end{figure*}
+\end{multicols}\par\vspace{2mm}\begingroup\makeatletter\def\@captype{figure}\centering\resizebox{0.85\textwidth}{!}{\dqStack}
+\caption{The data is built in three levels, and notes and questions teach and test the skills. Brief ranges are indicative.}\label{fig:dqstack}
+\endgroup\par\vspace{2mm}\begin{multicols}{2}
 A \emph{course} holds ordered \emph{topics}; a topic holds \emph{skills}. A skill
 is the smallest thing one short question can test, and mastery lives there, not
 on courses (Figure~\ref{fig:d-schema}). Each skill is defined once, in the course
 that first teaches it, and later courses point to it. Questions and notes link
 only to leaf skills, with weights that sum to at most one.
 
-\begin{figure*}[!t]\centering
+\par\vspace{2mm}\begingroup\makeatletter\def\@captype{figure}\setlength{\textwidth}{\columnwidth}\centering
 \begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize,
   nd/.style={fs card=#1,minimum width=26mm,minimum height=9mm,align=center,inner xsep=1.4mm,inner ysep=1mm},
   ed/.style={fs flow},lab/.style={font=\plxNote,text=fsInk2,fill=plxPage,inner sep=1pt}]
@@ -136,7 +139,7 @@ only to leaf skills, with weights that sum to at most one.
 \end{tikzpicture}
 \caption{The graph. Mastery lives on skills; every question and note names its source row.}
 \label{fig:d-schema}
-\end{figure*}
+\endgroup\par\vspace{2mm}
 
 In PostgreSQL every item is one row in a node table plus one in its kind's table,
 and every relation is a typed edge (\texttt{part\_of}, \texttt{requires},
@@ -166,9 +169,9 @@ load.
 
 \section{How we checked it}
 
-\begin{figure*}[!t]\centering\resizebox{\textwidth}{!}{\dqChecks}
-\caption{What the 22 checks found. Bars show the share of items that passed each check, with the count beside them; grey bars are the weak spots. Most checks pass above 95\%; the weak ones are study notes, learning objectives, second-profile coverage and reworded copies caught by word matching.}\label{fig:dqchecks}
-\end{figure*}
+\end{multicols}\par\vspace{2mm}\begingroup\makeatletter\def\@captype{figure}\centering\resizebox{\textwidth}{!}{\dqChecks}
+\caption{What the 22 checks found. Bars show the share of items that passed each check, with the count beside them; grey bars are the weak spots.}\label{fig:dqchecks}
+\endgroup\par\vspace{2mm}\begin{multicols}{2}
 \subsection{Release gates on every question}
 When the bank is packaged, each item passes gates (Table~\ref{tab:d-gates}). G1 is a
 shape check: the item parses, a choice item has options and a key that names one of
@@ -179,7 +182,7 @@ when both agree \emph{against} it, a person decides. G4 applies to generated ite
 the generator family recomputes the answer, and the stored key must match its
 receipt.
 
-\begin{table*}[!t]
+\end{multicols}\par\vspace{2mm}\begingroup\makeatletter\def\@captype{table}
 \caption{Release gates for question bank v62. Failed items are quarantined and never served.}
 \label{tab:d-gates}
 \begin{tabularx}{\textwidth}{@{}l Y rr@{}}
@@ -193,7 +196,7 @@ G2, G5--G9 & not built & \multicolumn{2}{r}{no result} \\
 \bottomrule
 \end{tabularx}
 \src{\texttt{kg/releases/bank\_v62.json} (v2-final).}
-\end{table*}
+\endgroup\par\vspace{2mm}\begin{multicols}{2}
 
 In all, 12,772 of 17,147 questions carry a machine-checked key and 4,375 are only
 proposed. The share is uneven. Generated items are almost all checked (10,960 of
@@ -203,25 +206,25 @@ assignment questions. 1,141 past-paper questions have no exam year.
 
 \subsection{People on top of the gates}
 
-\begin{figure}[!t]\centering\resizebox{\columnwidth}{!}{\dqDumbbell}
-\caption{Embedding search against word matching. Embedding search finds skills and notes better than word matching, and catches fewer reworded copies. The gold sets are small, so the retrieval figures are estimates.}\label{fig:dqdumb}
-\end{figure}
+\par\vspace{2mm}\begingroup\makeatletter\def\@captype{figure}\setlength{\textwidth}{\columnwidth}\centering\resizebox{\columnwidth}{!}{\dqDumbbell}
+\caption{Embedding search against word matching. Embedding search finds skills and notes better, and catches fewer reworded copies. The gold sets are small, so these are estimates.}\label{fig:dqdumb}
+\endgroup\par\vspace{2mm}
 Gates check shape and agreement; people check sense. On the review page two
 reviewers judge each sampled item blind to each other, one key press per verdict
 (Figure~\ref{fig:d-reviewpage}), and disagreements go to a third pass.
 Figure~\ref{fig:d-review} shows what the two passes found.
 
-\begin{figure*}[!t]
+\par\vspace{2mm}\begingroup\makeatletter\def\@captype{figure}\setlength{\textwidth}{\columnwidth}
 \fig{\figReviewPage}
 \caption{The review page: every verdict is one key press.}
 \label{fig:d-reviewpage}
-\end{figure*}
+\endgroup\par\vspace{2mm}
 
-\begin{figure*}[!t]
-\fig{\crReview}
+\par\vspace{2mm}\begingroup\makeatletter\def\@captype{figure}\setlength{\textwidth}{\columnwidth}
+\resizebox{\columnwidth}{!}{\crReview}
 \caption{What two blind human passes found in the question bank.}
 \label{fig:d-review}
-\end{figure*}
+\endgroup\par\vspace{2mm}
 
 \subsection{How much of the archive reached the seed}
 The institute's source archive is large, and we say how much of it the seed uses.
@@ -239,11 +242,11 @@ A student's record comes from their transcript. At onboarding Plux reads a PDF o
 phone photo into course code, term, credits and grade, and the student confirms
 each row before it counts (Figure~\ref{fig:d-ocr}).
 
-\begin{figure*}[!t]
+\par\vspace{2mm}\begingroup\makeatletter\def\@captype{figure}\setlength{\textwidth}{\columnwidth}
 \fig{\alOcr}
 \caption{Transcripts read 100\% right from PDFs and phone photos; heavy blur and tiny files wait for the student.}
 \label{fig:d-ocr}
-\end{figure*}
+\endgroup\par\vspace{2mm}
 
 \section{Gaps, stated plainly}
 \open{The human accuracy audit of the knowledge base has a stratified sampling plan
@@ -281,7 +284,7 @@ history, interests and skill claims (weak), diagnostic scores (strong), weekly
 hours, elective slots and credit headroom, eligibility cut-offs the student is near,
 and preferences.
 
-\begin{table*}[!t]
+\end{multicols}\par\vspace{2mm}\begingroup\makeatletter\def\@captype{table}
 \caption{Goal mix (168 of 169 profiles carry a goal label) and tagged edge cases.}
 \label{tab:d-profiles}
 \begin{tabularx}{\textwidth}{@{}Y r Y r Y r@{}}
@@ -297,7 +300,7 @@ Finance and consulting & 12 & Robotics; medical PG & 1 each & Programme outside 
 \bottomrule
 \end{tabularx}
 \src{\texttt{data/student\_profiles.json}, \texttt{data/profile\_edge\_tags.csv}, \texttt{data/student\_profiles\_dictionary.md} (v2-final).}
-\end{table*}
+\endgroup\par\vspace{2mm}\begin{multicols}{2}
 
 The set also holds twin pairs that differ in one lever (a score, hours, a course,
 the goal, a backlog, a CGPA across a cut-off), so a test can check that the plan
@@ -309,7 +312,7 @@ The set under-represents goal change: 23 of 169 profiles against 49 of 92 survey
 respondents.
 
 \section{Where each kind of data lives}
-\begin{table*}[!t]
+\end{multicols}\par\vspace{2mm}\begingroup\makeatletter\def\@captype{table}
 \caption{A guide to the data in the submission.}
 \label{tab:d-where}
 \begin{tabularx}{\textwidth}{@{}L{0.25\textwidth} Y@{}}
@@ -327,6 +330,7 @@ Reset & \texttt{POST /api/admin/reset} restores the initial seed \\
 \bottomrule
 \end{tabularx}
 \src{\texttt{README.md} and \texttt{prototype/seed\_data/README.md} (v2-final).}
-\end{table*}
+\endgroup\par\vspace{2mm}\begin{multicols}{2}
 
+\end{multicols}
 \end{document}
