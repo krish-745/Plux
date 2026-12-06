@@ -146,6 +146,7 @@ class Lesson:
     cursor: int = 0                                   # the beat waiting for an answer; len(beats) when done
     answers: list[dict] = field(default_factory=list)
     handoff: Handoff | None = None                    # until the hold after beat 0 (gen/hybrid.py)
+    hold_at: int | None = None                        # an outline lesson waits here for Plux's reply (teach_scene)
     wrapped: bool = False                             # the closing line has been said
 
     @property
@@ -816,6 +817,8 @@ class Turn:
         self._lock = threading.Lock()
         self.picked = False
         self._pick_lock = threading.Lock()
+        self.held: tuple[str, Lesson] | None = None  # an outline lesson waiting for the reply
+        self.released = False
         self.gate = _Gate(self, req.text, lev.MAX_SPOKEN_SENTENCES if req.voice else None)
 
     def audio_pending(self, d: int) -> None:
@@ -839,6 +842,10 @@ class Turn:
             log.warning("board live turn failed", exc_info=True)
             self.emit("error", code="turn_failed", message="That turn didn't finish. Ask again.")
         finally:
+            try:
+                self._release("")  # a held lesson never stays stuck: the outline plays on
+            except Exception:  # noqa: BLE001
+                log.warning("board release failed", exc_info=True)
             self._idle.wait(AUDIO_WAIT_S)
             self.emit("turn_end", latency=self.clock.latency())
 
@@ -920,7 +927,27 @@ class Turn:
                                                                            or out.roleplay or out.mode == "roleplay"):
             chat_store.record(sid, self.thread["id"], self.id, req.text, reply, cites=out.cites, sources=out.sources,
                               page={"screen": "board", **({"topic": board["skill"]} if board else {})}, ms=out.ms)
+        self._release(reply if out is not None else "")
         self._change_card(out, sid)
+
+    def _release(self, reply: str) -> None:
+        """The held outline lesson goes on with Plux's own words on the Board (teach_scene); the model's whole lesson
+        if it is ready by now; else the outline as it was."""
+        with self._pick_lock:
+            self.released = True
+            held, self.held = self.held, None
+        if held is None:
+            return
+        session_id, lesson = held
+        if lesson.handoff is not None and join_model(lesson):
+            pass
+        else:
+            filled = teach_scene(lesson.scene, reply)
+            if filled is not None:
+                lesson.scene = filled
+                lesson.source = "explain+plux"
+        lesson.hold_at = None
+        send_beats(self.chan, self, self.id, session_id, lesson, voice=self.req.voice)
 
     def _change_card(self, out: Any, sid: str) -> None:
         """A plan change the agent proposed becomes the Professor's Change card (plux.changes.cards, as /api/turn
@@ -1052,6 +1079,10 @@ class Turn:
                              kwargs={"cache": SCENES, "session_id": session_id},
                              daemon=True, name="board-live-hybrid").start()
         LESSONS.put(session_id, lesson)
+        with self._pick_lock:  # an outline (no question, nothing taught) waits after beat 0 for Plux's reply
+            if source in ("explain", "model") and not _has_check(scene) and not self.released:
+                lesson.hold_at = 1
+                self.held = (session_id, lesson)
         self.conv.board = {"skill": skill, "name": _name(skill), "session_id": session_id}
         self.emit("tool", name="pick_lesson", args={"skill": skill}, result_summary=f"{source} lesson, picked by {why}")
         self.emit("scene_start", session_id=session_id, skill_id=skill, title=scene.title, source=source,
@@ -1062,11 +1093,73 @@ class Turn:
             self.emit("tool", name="make_ahead", args={"skill": skill}, result_summary=f"writing {', '.join(ahead)}")
 
 
+def _has_check(scene: CompiledScene) -> bool:
+    """Does any beat ask the student something (a graded question)? Outline lessons don't."""
+    return any(c.get("command") in ("board_ask", "board_step", "board_variant")
+               for b in scene.beats for c in b.payload.get("commands", []))
+
+
+def _clip(text: str, n: int) -> str:
+    text = re.sub(r"\s+", " ", re.sub(r"[<>\n*_`#]", " ", text)).strip()
+    return text if len(text) <= n else text[: n - 1].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+
+
+def _raw_first_beat(scene: CompiledScene) -> dict:
+    """Beat 0 as its draft wrote it (compiled payloads carry extra fields the draft schema refuses): the hybrid's
+    explain opener or the code-built explain lesson, whichever drew it."""
+    from .gen import prompt
+    from .gen.hybrid import explain_opener
+    from .live_tools import explain_draft
+
+    card = prompt.cards().get(scene.skill_id)
+    for draft in ([explain_opener(card)] if card else []) + [explain_draft(scene.skill_id)]:
+        if draft["beats"][0]["commands"][1].get("data", {}).get("component") == \
+                (scene.beats[0].payload["commands"][1].get("data") or {}).get("component"):
+            return draft["beats"][0]
+    raise ValueError("beat 0 has no draft")
+
+
+def teach_scene(scene: CompiledScene, reply: str) -> CompiledScene | None:
+    """Demo (6 Dec): an outline lesson made whole from Plux's reply (grounded in the class notes): beat 0 as it was,
+    then "What it is" and "Example" written on the Board, then say it back. Compiled through the same lints; None when
+    the reply is empty or anything fails (the outline plays on)."""
+    from .gen.compile import compile_draft
+
+    sentences = [x.strip() for x in re.split(r"(?<=[.!?])\s+", lev.shown(reply) if reply else "") if x.strip()]
+    if not sentences or not scene.beats:
+        return None
+    half = max(1, (len(sentences) + 1) // 2)
+    what, example = " ".join(sentences[:half]), " ".join(sentences[half:])
+    blocks = [{"type": "label", "id": "head", "text": _clip(scene.title, 40), "variant": "title"},
+              {"type": "callout", "id": "what", "title": "What it is", "text": _clip(what, 120), "tone": "key"}]
+    if example:
+        blocks.append({"type": "callout", "id": "eg", "title": "Example", "text": _clip(example, 120)})
+    blocks.append({"type": "step", "id": "back", "text": "Say what it is for, in one line", "state": "now"})
+    draft = {"v": 1, "skill_id": scene.skill_id, "title": _clip(scene.title, 60), "beats": [
+        _raw_first_beat(scene),
+        {"name": "build", "commands": [
+            {"command": "board_clear", "region": "all"},
+            {"command": "board_draw", "id": "teach", "slot": "main",
+             "data": {"component": "compose", "template": "stack", "blocks": blocks}},
+            {"command": "board_point", "target": "teach.what"},
+            {"command": "board_say", "text": "Here it is on the Board, in short."}]},
+        {"name": "say_back", "commands": [
+            {"command": "board_point", "target": "teach.back"},
+            {"command": "board_say", "text": "Now say it back in one line: what is it for?"}]}]}
+    try:
+        return compile_draft(draft, mode="explain")
+    except Exception:  # noqa: BLE001 - the outline plays on
+        log.warning("teach scene for %s did not compile", scene.skill_id, exc_info=True)
+        return None
+
+
 def send_beats(chan: Channel, turn: Turn | None, turn_id: str, session_id: str, lesson: Lesson, voice: bool) -> None:
     """From the cursor: each beat, and its board_say lines as say events; stop after a beat that asks (it waits for the
     answer) or at the end. Every say line obeys the rule; a long board_say splits and its focus follows the split."""
     emit = turn.emit if turn else (lambda kind, **d: chan.emit(turn_id, kind, **d))
     while not lesson.done:
+        if lesson.hold_at is not None and lesson.cursor >= lesson.hold_at:
+            return  # Turn._release sends the rest once the reply is in
         if lesson.cursor == 1 and lesson.handoff is not None:  # the hold after beat 0
             join_model(lesson)
         index = lesson.cursor
