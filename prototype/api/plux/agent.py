@@ -129,7 +129,6 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
     hit = guard.check(f"{inp.text} {inp.untrusted_text or ''}")
     if hit:
         out.guard, out.sentences = hit[0], [hit[1]]
-        _log([f"guard_{hit[0]}"])  # a fixed line, no model call: kept so it can be told apart from a failure
         if session and hit[0] in ("abuse", "distress"):  # PLX-02: abuse ends the role play with the fixed line
             grade = roleplay.STORE.end(session, hit[0])
             out.roleplay = {**session.public(), "grade": grade}

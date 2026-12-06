@@ -105,6 +105,7 @@ export class LiveClient {
       let id = ''
       const off = this.on((e) => {
         if (e.type === 'turn_start' && !id) id = e.turn_id ?? ''
+        if (!id && e.type === 'error' && !e.turn_id) return void (off(), ok(null)) // the server never answered
         if (id && e.turn_id === id && (e.type === 'turn_end' || e.type === 'error')) {
           off()
           ok(this.turns.get(id) ?? null)

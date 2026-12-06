@@ -3,7 +3,7 @@ import re
 import unicodedata
 
 # A run of 6+ digits joined by spaces or punctuation counts when it has a 3+ digit group (98765 43210, 022-2576-7000,
-# even split over lines) or is spelled one digit at a time on one line (9 9 9 9 6 6): a worked example's numbers ("insert 10, 20
+# even split over lines), has 10+ digits in all (98 76 54 32 10), or is spelled one digit at a time on one line: a worked example's numbers ("insert 10, 20
 # and 30") or an ASCII tree drawn over several lines is not a phone number (6 Dec: a BST lesson was being dropped).
 DIGIT_RUN = re.compile(r"(?<!\w)\+?\d(?:[\s()./\-]*\d){5,}(?!\w)")
 PHONE_LIKE = re.compile(
@@ -20,7 +20,8 @@ NUMBER_WORDS = re.compile(
 
 def _phone_run(run: str) -> bool:
     groups = re.findall(r"\d+", run)
-    return any(len(g) >= 3 for g in groups) or ("\n" not in run and all(len(g) == 1 for g in groups))
+    return (any(len(g) >= 3 for g in groups) or sum(map(len, groups)) >= 10
+            or ("\n" not in run and all(len(g) == 1 for g in groups)))
 
 
 def model_phone(text: str) -> bool:
