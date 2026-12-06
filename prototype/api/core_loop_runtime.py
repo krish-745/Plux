@@ -116,7 +116,12 @@ def now_for(w, sid: str) -> datetime:
     with db.cursor() as cur:  # read only: the calendar writes its own row (and picks the cohort) on first use
         cur.execute("SELECT anchor_date FROM p1_calendar_settings WHERE student_id=%s", (sid,))
         r = cur.fetchone()
-    anchor = r["anchor_date"] if r else date.today() - timedelta(days=math.floor(clock))
+    if r:
+        anchor = r["anchor_date"]
+    else:
+        from prototype.api import calendar_student
+
+        anchor = calendar_student.today_date() - timedelta(days=math.floor(clock))
     return datetime.combine(anchor, time(9, 0), tzinfo=UTC) + timedelta(days=clock)
 
 
