@@ -60,20 +60,29 @@ describe('Plan v3 store with live answers', () => {
 })
 
 describe('plan v3 live card trail', () => {
-  it('draws only card-bearing topics: held cards behind, then this week by card, here on the first open one', async () => {
+  const topics = [
+    { topic: 'mental', name: 'Mental arithmetic', state: 'proven' as const, card: 'q_mental_arithmetic', evidence_source: 'from your diagnostic, 1 Nov 2026' },
+    { topic: 'rec', name: 'Recursion basics', state: 'you_said_so' as const, card: 'recursion', evidence_source: 'you said', claim_level: 'intermediate' },
+    { topic: 'mat', name: 'Matrix operations', state: 'not_started' as const, card: 'linear_algebra', progress: { checks: 1, checks_needed: 3 } },
+    { topic: 'eig', name: 'Eigenvalues', state: 'not_started' as const, card: 'linear_algebra' },
+    { topic: 'gibbs', name: 'Gibbs phase rule', state: 'not_started' as const, card: null },
+  ]
+  const blocks = [{ topic: 'gibbs', minutes: 17 }, { topic: 'mat', topic_name: 'Matrix operations', minutes: 6 }, { topic: 'eig', minutes: 10 }]
+  it('here is /today\'s step (a task card when its topic feeds no card); held cards behind; outside steps woven in by their card', async () => {
     const { liveCardTrail } = await import('./live')
-    const topics = [
-      { topic: 'mental', name: 'Mental arithmetic', state: 'proven' as const, card: 'q_mental_arithmetic', evidence_source: 'from your diagnostic, 1 Nov 2026' },
-      { topic: 'rec', name: 'Recursion basics', state: 'you_said_so' as const, card: 'recursion', evidence_source: 'you said', claim_level: 'intermediate' },
-      { topic: 'mat', name: 'Matrix operations', state: 'not_started' as const, card: 'linear_algebra', progress: { checks: 1, checks_needed: 3 } },
-      { topic: 'eig', name: 'Eigenvalues', state: 'not_started' as const, card: 'linear_algebra' },
-      { topic: 'gibbs', name: 'Gibbs phase rule', state: 'not_started' as const, card: null },
-    ]
-    const blocks = [{ topic: 'gibbs', minutes: 17 }, { topic: 'mat', topic_name: 'Matrix operations', minutes: 6 }, { topic: 'eig', minutes: 10 }]
-    const { cards, here } = liveCardTrail(blocks, topics)
-    expect(cards.map((c) => [c.card, c.state])).toEqual([['q_mental_arithmetic', 'proven'], ['recursion', 'you_said_so'], ['linear_algebra', 'not_started']])
+    const { cards, here } = liveCardTrail(blocks, topics, undefined, { topic: 'gibbs', topic_name: 'Gibbs phase rule', minutes: 17 },
+      [{ area: 'Customer interviews', name: 'Running an interview', skill: 'fnd_x' }])
+    expect(cards.map((c) => [c.card ?? c.task, c.state])).toEqual([
+      ['q_mental_arithmetic', 'proven'], ['recursion', 'you_said_so'], ['step', 'not_started'], ['customer_interviews', 'not_started'], ['linear_algebra', 'not_started'],
+    ])
     expect(here).toBe(2)
-    expect(cards[2]).toMatchObject({ t: 'Linear algebra', topic: 'Matrix operations', checks: [1, 3], minutes: 6 })
+    expect(cards[2]).toMatchObject({ t: 'Gibbs phase rule', minutes: 17 })
+    expect(cards[3]).toMatchObject({ t: 'Customer interviews', topic: 'Running an interview' })
     expect(cards[1]!.evidence).toBe('You said intermediate')
+  })
+  it('a carded step is drawn as its skill card, with its checks', async () => {
+    const { liveCardTrail } = await import('./live')
+    const { cards, here } = liveCardTrail(blocks, topics, undefined, { topic: 'mat', topic_name: 'Matrix operations', minutes: 6 })
+    expect(cards[here]).toMatchObject({ card: 'linear_algebra', t: 'Linear algebra', topic: 'Matrix operations', checks: [1, 3] })
   })
 })

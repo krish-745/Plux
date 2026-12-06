@@ -20,7 +20,7 @@ import { reloadStep } from './api'
 /** The Board, on a card's lesson (#board/<card>), as Today's Start opens it. */
 const board = (card?: string) => void goPlace(`/mvp#board${card ? `/${encodeURIComponent(card)}` : ''}`)
 import { curveV, faceH, Head, LiveCard, TrailCard, useWidth, type Pt } from './parts'
-import { liveCardTrail, type LiveCardData, type RawTopic } from './live'
+import { liveCardTrail, type LiveCardData, type RawOutside, type RawTopic } from './live'
 import './today.css'
 
 /* ── the trail down the page: a winding path of cards, the facts drawn on them, a word or two beside each ── */
@@ -181,7 +181,7 @@ export function LiveTrail() {
   useTrack(plan)
   const [ref, w] = useWidth<HTMLDivElement>(700)
   const lv = plan.live!
-  const { cards, here } = liveCardTrail(lv.week.blocks, lv.model.topics as RawTopic[] | undefined, lv.days)
+  const { cards, here } = liveCardTrail(lv.week.blocks, lv.model.topics as RawTopic[] | undefined, lv.days, lv.today.step, lv.week.outside as RawOutside[])
   const n = cards.length
   const far = n - 1
   const widths = cards.map((_, i) => (i < here ? 124 : i === here ? 224 : Math.max(124, 192 - (i - here) * 24)))
@@ -369,12 +369,12 @@ export default function TodayDist() {
   // live: where the plan is now is its next open step (the model's first topic is the most proven one, not this); offline the sample shows
   const liveTopic = plan.live?.today.live ? (plan.live.today.step?.topic_name ?? null) : null
   const live = !!plan.live?.live
-  const trail = live ? liveCardTrail(plan.live!.week.blocks, plan.live!.model.topics as RawTopic[] | undefined, plan.live!.days) : null
+  const trail = live ? liveCardTrail(plan.live!.week.blocks, plan.live!.model.topics as RawTopic[] | undefined, plan.live!.days, plan.live!.today.step, plan.live!.week.outside as RawOutside[]) : null
   const at = trail?.cards[trail.here]
   const next = trail?.cards[trail.here + 1]
   return (
     <>
-      <Head title="Today on your trail" sub={live ? (at ? <>You’re at <b>{at.t}</b>{next ? <>, and {next.t} comes next</> : null}.</> : liveTopic ? <>Your next step is <b>{liveTopic}</b>.</> : <>Nothing is open today.</>) : <>You’re at <b>Recursion</b>, and Search trees stands on it.</>} />
+      <Head title="Today on your trail" sub={live ? (at ? <>You’re at <b>{at.t}</b>{next ? <>, and {next.t}{next.when === 'Outside your courses' ? ', outside your courses,' : ''} comes next</> : null}.</> : liveTopic ? <>Your next step is <b>{liveTopic}</b>.</> : <>Nothing is open today.</>) : <>You’re at <b>Recursion</b>, and Search trees stands on it.</>} />
       <div className="pl-today">
         {/* live: the student's own skill cards (/model `card`), behind you and through this week's plan; offline, the sample trail */}
         {live ? <LiveTrail /> : <Trail />}

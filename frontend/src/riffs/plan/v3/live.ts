@@ -64,6 +64,8 @@ export type RawTopic = {
 export type LiveCardData = {
   id: string; t: string; state: ProofState; minutes?: number; done?: boolean; forGoal?: boolean
   card?: string; topic?: string; topicId?: string; evidence?: string; checks?: [number, number]; when?: string
+  /** no skill card: drawn as this task kind's card (its kind art), never a blank skill frame */
+  task?: 'step' | 'quest' | 'recap'
 }
 
 /** This week's blocks in plan order as a trail, each with its topic's proof state from the model. `here` is the first block not done (the last when all are). */
@@ -99,23 +101,48 @@ const asCard = (t: RawTopic, extra: Partial<LiveCardData> = {}): LiveCardData =>
   checks: t.progress?.checks_needed ? [t.progress.checks ?? 0, t.progress.checks_needed] : undefined, ...extra,
 })
 
+/** An outside step from /plan/week (founder, quant, software skills beyond the syllabus): its area names its skill card. */
+export type RawOutside = { area?: string; name?: string; skill?: string; done?: boolean; claimed?: boolean; checked?: boolean }
+export type RawStep = { topic?: string; topic_name?: string; minutes?: number; why?: string } | null | undefined
+const setByName = (name?: string) => (name ? SET.find((k) => k.name.toLowerCase() === name.toLowerCase()) : undefined)
+
 /**
- * The trail of the student's own skill cards (only topics that feed a card: a card with no art is never drawn).
- * Behind you: up to two cards you already hold (proven first, then the ones you said you know). Then this week's blocks in
- * plan order, one card per skill card. `here` is the first block not done. With no card in this week's plan, the goal's
- * cards still to prove stand in, so the trail is never the sample's.
+ * The student's own trail, one source with Tonight: behind you, up to two skill cards you already hold (proven first, then the
+ * ones you said you know); here, /today's step (its skill card, or a task card when its topic feeds none); ahead, this week's
+ * outside steps (their skill card by area: a founder's trail reads as founding work) woven with this week's plan blocks that
+ * feed a card. A card is never drawn blank: a topic with no card is a task card with its kind's art, or left off.
  */
-export function liveCardTrail(blocks: RawBlock[] | undefined, topics: RawTopic[] | undefined, days?: RawPlanDays, max = 6): { cards: LiveCardData[]; here: number } {
+export function liveCardTrail(blocks: RawBlock[] | undefined, topics: RawTopic[] | undefined, days?: RawPlanDays, step?: RawStep, outside?: RawOutside[], max = 6): { cards: LiveCardData[]; here: number } {
   const by = new Map((topics ?? []).map((t) => [t.topic, t]))
   const seen = new Set<string>()
+  /* here: the step Tonight shows */
+  let here: LiveCardData | undefined
+  if (step?.topic) {
+    const t = by.get(step.topic)
+    const name = step.topic_name ?? t?.name ?? step.topic
+    here = t?.card ? asCard(t, { t: SET.find((k) => k.id === t.card)?.name ?? name, topic: name, minutes: step.minutes, when: dayOf(days, step.topic) })
+      : { id: `step-${step.topic}`, t: name, topicId: step.topic, state: t?.state ?? 'not_started', task: 'step', minutes: step.minutes, checks: t?.progress?.checks_needed ? [t.progress.checks ?? 0, t.progress.checks_needed] : undefined, evidence: t ? evidenceWords(t) : undefined }
+    if (here.card) seen.add(here.card)
+  }
+  /* ahead: outside steps by card, then this week's carded blocks, woven */
+  const out: LiveCardData[] = []
+  for (const o of outside ?? []) {
+    if (o.done) continue
+    const c = setByName(o.area)
+    if (c) { if (seen.has(c.id)) continue; seen.add(c.id) }
+    out.push(c ? { id: c.id, card: c.id, t: c.name, topic: o.name, state: o.checked ? 'proven' : o.claimed ? 'you_said_so' : 'not_started', when: 'Outside your courses' }
+      : { id: `out-${o.skill ?? o.name}`, t: o.name ?? o.area ?? 'An outside step', topic: o.area, state: 'not_started', task: 'quest', when: 'Outside your courses' })
+  }
   const week: LiveCardData[] = []
   for (const b of blocks ?? []) {
     const t = b.topic ? by.get(b.topic) : undefined
-    if (!t?.card || seen.has(t.card)) continue
+    if (!t?.card || seen.has(t.card) || b.topic === step?.topic) continue
     seen.add(t.card)
     week.push(asCard(t, { minutes: b.minutes, done: !!b.done, topic: b.topic_name ?? t.name ?? t.topic, when: dayOf(days, t.topic) }))
   }
-  /* the best topic per card the student already holds, off this week's plan */
+  const ahead: LiveCardData[] = []
+  for (let i = 0; i < Math.max(out.length, week.length); i++) { if (out[i]) ahead.push(out[i]!); if (week[i]) ahead.push(week[i]!) }
+  /* behind: the best topic per card the student already holds, off the cards ahead */
   const held = new Map<string, RawTopic>()
   for (const t of topics ?? []) {
     if (!t.card || seen.has(t.card) || RANK[t.state] < 1) continue
@@ -123,14 +150,7 @@ export function liveCardTrail(blocks: RawBlock[] | undefined, topics: RawTopic[]
     if (!cur || RANK[t.state] > RANK[cur.state]) held.set(t.card, t)
   }
   const behind = [...held.values()].sort((a, b) => RANK[b.state] - RANK[a.state]).slice(0, 2).map((t) => asCard(t, { done: true }))
-  if (!week.length) {
-    for (const t of topics ?? []) {
-      if (!t.card || seen.has(t.card) || held.has(t.card) || RANK[t.state] >= RANK.proven) continue
-      seen.add(t.card)
-      week.push(asCard(t))
-    }
-  }
-  const cards = [...behind, ...week].slice(0, max)
-  const first = cards.findIndex((c, i) => i >= behind.length && !c.done)
-  return { cards, here: first < 0 ? Math.max(0, cards.length - 1) : first }
+  const front = here ? [here, ...ahead] : ahead
+  const cards = [...behind, ...front].slice(0, max)
+  return { cards, here: Math.min(behind.length, Math.max(0, cards.length - 1)) }
 }

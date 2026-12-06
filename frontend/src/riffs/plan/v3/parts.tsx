@@ -4,7 +4,7 @@
  * running down the page or across it, a canvas that measures its own width, a page head, and Plux's question card.
  */
 import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
-import { SET, SkillCard, SkillCoin, cardOf, detailOf, proofOf } from '@/base/cards'
+import { SET, SkillCard, SkillCoin, TaskCard, cardOf, detailOf, proofOf } from '@/base/cards'
 import { findSkill, type Proof as JProof, type Skill } from '@/base/journey'
 import { cx } from '@/base/cx'
 import { FACE, PROOF_WORD, stop } from './data'
@@ -109,7 +109,8 @@ export function LiveCard({ c, w = 72, here, label = true, style, className }: { 
   const proof = proofOf({ proof: FACE[c.state], advanced: skill.advanced })
   return (
     <div className={cx('pl-card', here && 'here', className)} style={{ ...style, '--cf-w': `${w}px` } as CSSProperties}>
-      {w < 48 ? <SkillCoin c={card} s={Math.round(w * 1.25)} /> : <SkillCard c={card} proof={proof} size="deck" w={w} still={!here} detail={detailOf({ ...skill, proof: FACE[c.state] })} />}
+      {c.task && !c.card ? <TaskCard t={{ kind: c.task, title: c.t, mins: c.minutes }} size="deck" w={w} still={!here} />
+        : w < 48 ? <SkillCoin c={card} s={Math.round(w * 1.25)} /> : <SkillCard c={card} proof={proof} size="deck" w={w} still={!here} detail={detailOf({ ...skill, proof: FACE[c.state] })} />}
       {label && (
         <span className="pl-card-label">
           <b>{c.t}</b>
