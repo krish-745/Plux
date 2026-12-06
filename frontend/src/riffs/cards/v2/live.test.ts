@@ -37,3 +37,18 @@ describe('Cards v2 live: the student\'s own cards from /model', () => {
     expect(leadCard(ownCards(undefined))).toBeUndefined()
   })
 })
+
+describe('Cards v2 live: one collectible per skill card', () => {
+  it('folds the topics that feed a card into it, best rung wins; a topic with no card is listed, not drawn', async () => {
+    const { setCards } = await import('./live')
+    const { cards, loose } = setCards([
+      { topic: 'matrix_ops', name: 'Matrix operations', state: 'proven', card: 'linear_algebra', for_goal: true },
+      { topic: 'eigen', name: 'Eigenvalues', state: 'not_started', card: 'linear_algebra' },
+      { topic: 'demand', name: 'Demand curve', state: 'not_started', card: null },
+    ])
+    expect(cards.map((c) => [c.id, c.proof, c.group, c.topics.length])).toEqual([['linear_algebra', 'proven', 'goal', 2]])
+    expect(cards[0]!.detail.moves).toEqual(['Matrix operations', 'Eigenvalues'])
+    expect(cards[0]!.detail.foot[1]).toEqual(['Proven', '1 of 2'])
+    expect(loose.map((c) => c.id)).toEqual(['demand'])
+  })
+})

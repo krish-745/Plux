@@ -8,10 +8,10 @@
  */
 import { useEffect, useState } from 'react'
 import Sky from '@/base/Sky'
-import { Pack, PackLayers, PROOFS, PROOF_WORD, SkillCard, TaskCard, detailOf, skill, type Proof, type Task, type Tier } from '@/base/cards'
+import { Pack, PackLayers, PROOFS, PROOF_WORD, SkillCard, TaskCard, skill, type Proof, type Task, type Tier } from '@/base/cards'
 import { get, liveOr, sid, strictLive } from '@/api/client'
 import LoadError from '@/api/LoadError'
-import { GROUP_WORD, leadCard, ownCards, type OwnCard, type RawModelTopic, type RawPack } from './live'
+import { GROUP_WORD, leadCard, setCards, type OwnCard, type RawModelTopic, type RawPack, type SetGroup } from './live'
 import '@/base/base.css'
 import '@/base/ui.css'
 import '@/base/look-ascii.css'
@@ -42,17 +42,18 @@ export default function Cards() {
 
 /** The student's own cards: the lead one large, the next few to pick from, then every card by group, then their packs. */
 function LiveCards() {
-  const [data, setData] = useState<{ cards: OwnCard[]; packs: RawPack[] } | null>(null)
+  const [data, setData] = useState<{ cards: SetGroup[]; loose: OwnCard[]; packs: RawPack[] } | null>(null)
   const [pick, setPick] = useState<string | null>(null)
   useEffect(() => {
     const base = `/api/students/${sid()}`
     void Promise.all([
       liveOr(() => get<{ topics?: RawModelTopic[] }>(`${base}/model`), { topics: [] }, 'model'),
       liveOr(() => get<{ packs?: RawPack[] }>(`${base}/packs`), { packs: [] }, 'packs'),
-    ]).then(([m, p]) => setData({ cards: ownCards(m.data.topics), packs: p.data.packs ?? [] }))
+    ]).then(([m, p]) => setData({ ...setCards(m.data.topics), packs: p.data.packs ?? [] }))
   }, [])
   const cards = data?.cards ?? []
-  const hero = cards.find((c) => c.id === pick) ?? leadCard(cards)
+  const hero = cards.find((c) => c.id === pick) ?? (leadCard(cards) as SetGroup | undefined)
+  const loose = data?.loose ?? []
   const row = cards.filter((c) => c.group !== 'other').slice(0, 6)
   const proven = cards.filter((c) => c.proof === 'proven' || c.proof === 'advanced').length
   const groups = (['goal', 'outside', 'other'] as const).map((g) => ({ g, list: cards.filter((c) => c.group === g) })).filter((x) => x.list.length)
@@ -64,7 +65,7 @@ function LiveCards() {
         <section className="c2-top">
           <div className="c2-hero">
             {hero ? <>
-              <SkillCard key={hero.id} c={hero.card} proof={hero.proof} w={320} detail={detailOf(hero.skill)} />
+              <SkillCard key={hero.id} c={hero.card} proof={hero.proof} w={320} detail={hero.detail} />
               <p className="c2-cap">{hero.group === 'outside' ? 'Outside your courses. ' : ''}Click the card to turn it over</p>
             </> : <p className="c2-cap">No cards yet. They come with your first plan.</p>}
           </div>
@@ -73,7 +74,7 @@ function LiveCards() {
             {row.length > 0 && <div className="c2-row">
               {row.map((c) => (
                 <button key={c.id} type="button" className="c2-pick" aria-pressed={hero?.id === c.id} onClick={() => setPick(c.id)}>
-                  <SkillCard c={c.card} proof={c.proof} size="deck" w={104} still={hero?.id !== c.id} detail={detailOf(c.skill)} />
+                  <SkillCard c={c.card} proof={c.proof} size="deck" w={104} still={hero?.id !== c.id} detail={c.detail} />
                   <span>{PROOF_WORD[c.proof]}</span>
                 </button>
               ))}
@@ -88,13 +89,22 @@ function LiveCards() {
             <div className="c2-deck">
               {list.map((c) => (
                 <div key={c.id} className="c2-own">
-                  <SkillCard c={c.card} proof={c.proof} size="deck" w={200} still detail={detailOf(c.skill)} />
-                  <span><b>{c.t}</b>{PROOF_WORD[c.proof]}{g === 'outside' ? ' · outside your courses' : ''}</span>
+                  <SkillCard c={c.card} proof={c.proof} size="deck" w={200} still detail={c.detail} />
+                  <span><b>{c.topics.length === 1 && c.topics[0]!.t !== c.t ? c.topics[0]!.t : c.t}</b>{PROOF_WORD[c.proof]}{c.topics.length > 1 ? ` · ${c.topics.length} topics` : ''}{g === 'outside' ? ' · outside your courses' : ''}</span>
                 </div>
               ))}
             </div>
           </section>
         ))}
+
+        {loose.length > 0 && (
+          <section className="c2-sec">
+            <h2>{cards.length ? 'Not on a card yet' : 'Your topics'} <span>{loose.length} {loose.length === 1 ? 'topic' : 'topics'} from your plan that no skill card covers yet. Each still counts toward your plan.</span></h2>
+            <ul className="c2-loose">
+              {loose.map((c) => <li key={c.id}><b>{c.t}</b><span>{PROOF_WORD[c.proof]}{c.group === 'goal' ? ' · for your goal' : ''}</span></li>)}
+            </ul>
+          </section>
+        )}
 
         {hero && data.packs.length > 0 && (
           <section className="c2-sec">
