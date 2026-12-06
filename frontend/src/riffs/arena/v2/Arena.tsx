@@ -70,8 +70,8 @@ import SheetRoom from './studio/Sheet'
 import CanvasRoom from './studio/Canvas'
 import PadRoom from './studio/Pad'
 import PitchRoom from './studio/Pitch'
-import { GOALS, OFFERS, ROOMS, ROOM_SKILLS, STUDIO, type GoalId } from './data'
-import { axesLive, loadCards, loadHome, loadSemester, playedOf, roomWhy, type ApiHome, type CardEv } from './api'
+import { GOALS, OFFERS, ROOMS, STUDIO, type GoalId } from './data'
+import { axesLive, loadCards, loadHome, loadSemester, playedOf, roomSkills, roomWhy, type ApiHome, type CardEv } from './api'
 import { Loading, Notice, fresh } from './Wait'
 
 /** where each room opens in /mvp; the three /mvp doesn't have yet say so */
@@ -93,7 +93,7 @@ const trackOffer = (rooms: NonNullable<ApiHome['rooms']>, cards: Record<string, 
   if (!ids.length) return null
   /* picked: the rooms that work the student's own cards, the most of their topics first; the rest of the track is "also",
      then on request */
-  const weight = (id: string) => (ROOM_SKILLS[id] ?? []).reduce((n, c) => n + (cards[c]?.n ?? 0), 0)
+  const weight = (id: string) => roomSkills({ rooms }, id).reduce((n, c) => n + (cards[c]?.n ?? 0), 0)
   const rest = ids.slice(1)
   const mine = rest.filter((id) => weight(id) > 0).sort((a, b) => weight(b) - weight(a))
   const other = rest.filter((id) => weight(id) === 0)
@@ -217,7 +217,7 @@ function usePluxToRing() {
 
 const TICK_WORD: Record<PlayedMatch['state'], string> = { counted: 'Counted', practice: 'Practice', split: 'Split', grading: 'Grading' }
 
-function Jumbotron({ o, played: PLAYED, track, onOpen }: { o: Opponent; played: PlayedMatch[]; track: Opponent[]; onOpen: (m: PlayedMatch) => void }) {
+function Jumbotron({ o, played: PLAYED, track, skills, onOpen }: { o: Opponent; played: PlayedMatch[]; track: Opponent[]; skills: string[]; onOpen: (m: PlayedMatch) => void }) {
   const counted = PLAYED.filter((m) => m.state === 'counted').length
   const ticks = [...PLAYED].reverse()
   const line = (copy: boolean) => (
@@ -257,7 +257,7 @@ function Jumbotron({ o, played: PLAYED, track, onOpen }: { o: Opponent; played: 
               <b>{o.title}</b>
             </span>
             <span className="ar1-tron-meta ar2-tron-meta">
-              {(ROOM_SKILLS[o.id] ?? []).length > 0 && <span className="ar2-coins">{ROOM_SKILLS[o.id]!.map((id) => <SkillCoin key={id} c={skill(id)} s={22} title />)}</span>}
+              {skills.length > 0 && <span className="ar2-coins">{skills.map((id) => <SkillCoin key={id} c={skill(id)} s={22} title />)}</span>}
               {o.who} · {o.mins} min{o.timed ? ' · timed' : ''}
             </span>
           </div>
@@ -313,7 +313,8 @@ function Home({ goal, setGoal, onEnter, onStudio, home }: { goal: GoalId; setGoa
 
   const o = ROOMS[pick] ? ROOM(pick) : ROOM(offer.next)
   const axes = axesLive(goal, o, home.levels)
-  const up = home.upcoming
+  /* the picked room's own next exam (rooms[].upcoming), else the track's; nothing said when there's none */
+  const up = home.rooms?.find((r) => r.id === o.id)?.upcoming ?? home.upcoming
   const PLAYED = playedOf(home.played)
 
   const groups = [
@@ -364,7 +365,7 @@ function Home({ goal, setGoal, onEnter, onStudio, home }: { goal: GoalId; setGoa
             <div className="ar1-sub">For <GoalMenu goal={goal} setGoal={setGoal} own={goal === home.goal ? home.goalName : null} /> {home.goal === null && home.goal_id && <><span className="ar1-dot" aria-hidden="true">·</span> Arena has no track for your goal yet, so this is the backend one </>}{up && <><span className="ar1-dot" aria-hidden="true">·</span> {up.name ? `your ${up.name} exam` : 'your next exam'} in {up.days} days</>}</div>
           </header>
           <div className="ar1-roster">
-            <Roster groups={groups} sel={pick} onPick={pick_} why={(r) => (goal === home.goal ? roomWhy(r.id, home.cards ?? {}, cardName) ?? r.who : undefined)} axes={(r) => axesLive(goal, r, home.levels)} more={offer.ask.length ? { n: offer.ask.length, open: more, onToggle: fold } : undefined} />
+            <Roster groups={groups} sel={pick} onPick={pick_} why={(r) => (goal === home.goal ? home.rooms?.find((x) => x.id === r.id)?.why ?? roomWhy(r.id, home.cards ?? {}, cardName) ?? r.who : undefined)} axes={(r) => axesLive(goal, r, home.levels)} more={offer.ask.length ? { n: offer.ask.length, open: more, onToggle: fold } : undefined} />
           </div>
           {/* the Studio: five workspaces, one cell each, the line of what's in it a hover away */}
           <nav className="ar1-studio" aria-labelledby="ar1-studio">
@@ -394,7 +395,7 @@ function Home({ goal, setGoal, onEnter, onStudio, home }: { goal: GoalId; setGoa
         <section className="ar1-stage" data-bell={bell} data-plux={plux} aria-label="The match">
           {/* the record hangs over the ring like an arena's screen cube (lead, 5 Dec: WWE's big screens): played on the
               left face, the cells in the middle, counted on the right, and every match running on the band under it */}
-          <Jumbotron o={o} played={PLAYED} track={track} onOpen={setOpen} />
+          <Jumbotron o={o} played={PLAYED} track={track} skills={roomSkills(home, o.id)} onOpen={setOpen} />
           <Ring
             bell={bell}
             referee={{ call, mood }}
