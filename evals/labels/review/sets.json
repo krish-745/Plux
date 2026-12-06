@@ -3,10 +3,7 @@
     "tech-pm",
     "product-lead"
   ],
-  "joint": [
-    "tech-pm",
-    "product-lead"
-  ],
+  "joint": [],
   "joint_note": "3-4 Dec 2026: tech-pm and the product lead labelled every item together, one consensus answer each, saved under tech-pm. No independent second rating, so agreement (kappa) is not measured for these.",
   "sets": [
     {
@@ -34,7 +31,8 @@
         }
       ],
       "note_placeholder": "Why, if wrong or unsure (optional).",
-      "group": "T314-T316 · tech-pm and product lead, independent"
+      "group": "T314-T316 · tech-pm and product lead, independent",
+      "grid": true
     },
     {
       "id": "t315-edges",
@@ -61,7 +59,8 @@
         }
       ],
       "note_placeholder": "Why you changed it (optional).",
-      "group": "T314-T316 · tech-pm and product lead, independent"
+      "group": "T314-T316 · tech-pm and product lead, independent",
+      "grid": true
     },
     {
       "id": "t315-tags",
@@ -88,7 +87,8 @@
         }
       ],
       "note_placeholder": "Why you changed it (optional).",
-      "group": "T314-T316 · tech-pm and product lead, independent"
+      "group": "T314-T316 · tech-pm and product lead, independent",
+      "grid": true
     },
     {
       "id": "t316-protocol",
@@ -117,6 +117,181 @@
         ]
       ],
       "group": "T314-T316 · tech-pm and product lead, independent"
+    },
+    {
+      "id": "t303-recheck",
+      "title": "T303 recheck: the 174 wrong keys",
+      "task": "T303 · tech-pm only",
+      "kind": "t303",
+      "ref": "origin/v2-final",
+      "correction": true,
+      "question": "You marked this key wrong. Press 2 again and type the right answer, 1 if the key is fine after all, 3 if it cannot be answered.",
+      "hints": {
+        "key": "Recheck: 1 key is fine, 2 still wrong (type the correct answer first, in the one-at-a-time view), 3 cannot be answered.",
+        "nokey": "No key stored: press 2 and type the correct answer, or 3."
+      },
+      "choices": [
+        {
+          "value": "1",
+          "text": "Key correct",
+          "key": "1"
+        },
+        {
+          "value": "2",
+          "text": "Key wrong",
+          "key": "2"
+        },
+        {
+          "value": "3",
+          "text": "Cannot be answered (retire)",
+          "key": "3"
+        }
+      ],
+      "note_placeholder": "Note (optional): what is wrong, or why it cannot be answered.",
+      "group": "T303 · tech-pm only",
+      "only": "evals/t303/out/wrong_keys.jsonl"
+    },
+    {
+      "id": "t303-keys",
+      "title": "T303 unchecked answer keys",
+      "task": "T303 · tech-pm only",
+      "kind": "t303",
+      "ref": "origin/v2-final",
+      "correction": true,
+      "question": "Is the answer key right? Flags are hints only, never checks.",
+      "hints": {
+        "key": "Solve it yourself, then judge the key. 1 right, 2 wrong (type the right answer), 3 cannot be answered as written.",
+        "nokey": "No key stored. Press 2 and type the correct answer, or 3 if it cannot be answered as written."
+      },
+      "choices": [
+        {
+          "value": "1",
+          "text": "Key correct",
+          "key": "1"
+        },
+        {
+          "value": "2",
+          "text": "Key wrong",
+          "key": "2"
+        },
+        {
+          "value": "3",
+          "text": "Cannot be answered (retire)",
+          "key": "3"
+        }
+      ],
+      "note_placeholder": "Note (optional): what is wrong, or why it cannot be answered.",
+      "group": "T303 · tech-pm only"
+    },
+    {
+      "id": "t236-summary",
+      "title": "A · Skill summaries (30)",
+      "task": "T236 / T126",
+      "kind": "t126",
+      "part": "summary",
+      "ref": "origin/wbs/4.4-graphs-all-goals",
+      "question": "Is this summary correct, clear for a student, and free of invented facts?",
+      "choices": [
+        {
+          "value": "approved",
+          "text": "Approve",
+          "key": "1"
+        },
+        {
+          "value": "rejected",
+          "text": "Reject (say why in the note)",
+          "key": "2"
+        },
+        {
+          "value": "unsure",
+          "text": "Not sure",
+          "key": "3"
+        }
+      ],
+      "note_placeholder": "If you reject: why. For a weight: the right number.",
+      "group": "T236 · graph review, one reviewer"
+    },
+    {
+      "id": "t236-prerequisite",
+      "title": "B · ME prerequisites (30)",
+      "task": "T236 / T126",
+      "kind": "t126",
+      "part": "prerequisite",
+      "ref": "origin/wbs/4.4-graphs-all-goals",
+      "question": "Must a student learn the first topic before this one?",
+      "choices": [
+        {
+          "value": "approved",
+          "text": "Approve",
+          "key": "1"
+        },
+        {
+          "value": "rejected",
+          "text": "Reject (say why in the note)",
+          "key": "2"
+        },
+        {
+          "value": "unsure",
+          "text": "Not sure",
+          "key": "3"
+        }
+      ],
+      "note_placeholder": "If you reject: why. For a weight: the right number.",
+      "group": "T236 · graph review, one reviewer"
+    },
+    {
+      "id": "t236-weights",
+      "title": "C · Goal weights (25)",
+      "task": "T236 / T126",
+      "kind": "t126",
+      "part": "weights",
+      "ref": "origin/wbs/4.4-graphs-all-goals",
+      "question": "Is this weight right for the goal?",
+      "choices": [
+        {
+          "value": "approved",
+          "text": "Approve",
+          "key": "1"
+        },
+        {
+          "value": "rejected",
+          "text": "Reject (say why in the note)",
+          "key": "2"
+        },
+        {
+          "value": "unsure",
+          "text": "Not sure",
+          "key": "3"
+        }
+      ],
+      "note_placeholder": "If you reject: why. For a weight: the right number.",
+      "group": "T236 · graph review, one reviewer"
+    },
+    {
+      "id": "g-edge-v56",
+      "title": "D · Bank v56 prerequisite links (T247, 200)",
+      "task": "T247 / T234",
+      "kind": "edge",
+      "sheet": "evals/t123/v56/g_edge_labels.csv",
+      "question": "To learn the first topic, does a student really need the second topic first? (Economics and Mechanical need 45 of 50 sensible.)",
+      "choices": [
+        {
+          "value": "y",
+          "text": "Sensible",
+          "key": "1"
+        },
+        {
+          "value": "n",
+          "text": "Not sensible",
+          "key": "2"
+        },
+        {
+          "value": "unsure",
+          "text": "Unsure",
+          "key": "3"
+        }
+      ],
+      "group": "T247 · bank v56 review, joint with the product lead"
     },
     {
       "id": "g-edge-v55",
@@ -723,6 +898,33 @@
       "verdicts": "evals/labels/figures_r5/matches.jsonl",
       "images_dir": "evals/labels/figures_r5/crops",
       "note_placeholder": "What's wrong with it (optional)."
+    },
+    {
+      "id": "g-edge-t258",
+      "title": "G-EDGE sample for T126 (T258, 200)",
+      "task": "T258 / T126",
+      "kind": "edge_sheet",
+      "ref": "origin/main",
+      "path": "ops/handoffs/2026-12-05-tech-1-t126-g-edge-sample.csv",
+      "question": "To learn the first topic, does a student really need the second topic first? (45 of 50 per programme must be sensible.)",
+      "choices": [
+        {
+          "value": "y",
+          "text": "Sensible",
+          "key": "1"
+        },
+        {
+          "value": "n",
+          "text": "Not sensible",
+          "key": "2"
+        },
+        {
+          "value": "unsure",
+          "text": "Unsure",
+          "key": "3"
+        }
+      ],
+      "group": "T258 · tech-pm only"
     }
   ]
 }

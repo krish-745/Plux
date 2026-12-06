@@ -20,3 +20,5 @@ links: [evals/labels/PLAN.md, evals/labels/agreement.py, data/data_quality_repor
 - Held-out labels stay unseen until the rubric and thresholds are frozen, and are never used for tuning.
 
 **Done when:** each batch has two independent ratings and a recorded agreement snapshot, and the report can quote the agreement for at least one set. If a batch is short of raters it stays INSUFFICIENT and the report keeps describing the protocol as the method.
+
+**Note, 6 Dec (tech-pm):** not started. Needs the product lead to freeze the rubrics, then an independent pass by each rater on the T196 tabs of the review page (`python -m evals.labels.review --rater <handle>`). The T314/T315 tabs there are new.

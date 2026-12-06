@@ -20,3 +20,5 @@ links: [T303, kg/audit/sheet.csv, kg/audit/REPORT.md, data/data_quality_report.p
 - Do not change the sampling, the strata or the item order.
 
 **Done when:** all 150 rows have both labels, `kg/audit/REPORT.md` shows the per-stratum results and the agreement, and `python kg/dq_report/build.py --publish` runs with the audit verdict count at 150.
+
+**Note, 6 Dec (tech-pm):** both raters labelled all 187 sheet rows on the review page; raw agreement 96.8%, `kg/audit/report.py` run. Still open: the sheet has 187 rows, not 150, and `kg/dq_report/build.py` is not on main, so the publish step cannot run. Product lead marked every row correct (kappa 0.000), so a second look at the 6 items tech-pm marked wrong is advised.

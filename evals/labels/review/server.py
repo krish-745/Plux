@@ -16,6 +16,7 @@ import os
 import re
 import secrets
 import subprocess
+import threading
 import sys
 import webbrowser
 from http import HTTPStatus
@@ -57,6 +58,9 @@ def read_store(path: Path) -> dict[str, dict]:
     if not path.exists():
         return {}
     return {row["key"]: row for row in read_jsonl(path)}
+
+
+WRITE_LOCK = threading.RLock()
 
 
 def write_store(path: Path, rows: dict[str, dict]) -> None:
@@ -179,7 +183,7 @@ def load_items(entry: dict, repo: Path = REPO) -> list[dict]:
 JOINT: list[str] = []  # set from sets.json "joint": both people decided every answer together
 
 
-def save_label(entry: dict, rater: str, item: dict, label: str, note: str, repo: Path = REPO) -> dict:
+def save_label(entry: dict, rater: str, item: dict, label: str, note: str, repo: Path = REPO, fix: str = "") -> dict:
     """Validate and store one decision. An empty label clears it (undo)."""
     if label and label not in {c["value"] for c in entry["choices"]}:
         raise ValueError("label is not one of this set's choices")
@@ -187,12 +191,25 @@ def save_label(entry: dict, rater: str, item: dict, label: str, note: str, repo:
     if len(note) > MAX_NOTE:
         raise ValueError("note is too long")
     text_policy(note)
+    fix = fix.strip()
+    if len(fix) > MAX_NOTE:
+        raise ValueError("corrected answer is too long")
+    if fix and not entry.get("correction"):
+        raise ValueError("this set takes no corrected answer")
+    text_policy(fix)
+    with WRITE_LOCK:
+        return _save(entry, rater, item, label, note, fix, repo)
+
+
+def _save(entry, rater, item, label, note, fix, repo):
     path = store_path(entry, rater, repo)
     rows = read_store(path)
     if not label:
         rows.pop(item["key"], None)
     else:
         row = {"key": item["key"], "label": label, "note": note}
+        if fix and label == "2":
+            row["corrected_key"] = fix
         if JOINT:
             row["joint"] = list(JOINT)
         if entry["kind"] == "pack":
@@ -307,7 +324,7 @@ class App:
             mine = read_store(store_path(entry, self.rater, self.repo))
             ready = entry["kind"] != "pack" or (self.repo / entry["items"]).exists()
             sets.append({k: entry.get(k) for k in ("id", "title", "task", "question", "choices", "hints", "build",
-                                                    "note_placeholder", "group")}
+                                                    "note_placeholder", "group", "correction", "grid")}
                         | {"ready": ready, "done": len(mine), "sealed": entry.get("split") == "held-out",
                            "blocked": entry["kind"] == "blocked" or (entry["kind"] == "figures" and not entry.get("ref"))})
         return {"rater": self.rater, "sets": sets}
@@ -316,14 +333,16 @@ class App:
         mine = read_store(store_path(self.entry(set_id), self.rater, self.repo))
         return {"items": [{"key": i["key"], "type": i["type"], "view": i["view"],
                            "label": mine.get(i["key"], {}).get("label", ""),
-                           "note": mine.get(i["key"], {}).get("note", "")} for i in self.items_for(set_id)]}
+                           "note": mine.get(i["key"], {}).get("note", ""),
+                           "fix": mine.get(i["key"], {}).get("corrected_key", "")} for i in self.items_for(set_id)]}
 
     def rate(self, body: dict) -> dict:
         entry = self.entry(body["set"])
         item = next((i for i in self.items_for(body["set"]) if i["key"] == body["key"]), None)
         if item is None:
             raise ValueError("unknown item")
-        return save_label(entry, self.rater, item, str(body.get("label") or ""), str(body.get("note") or ""), self.repo)
+        return save_label(entry, self.rater, item, str(body.get("label") or ""), str(body.get("note") or ""), self.repo,
+                          str(body.get("fix") or ""))
 
 
 def handler(app: App):

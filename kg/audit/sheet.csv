@@ -1,188 +1,188 @@
 item_id,kind,graph,stratum,src_id,src_name,dst_id,dst_name,weight,context,label,labeller,note,label_b,labeller_b
-audit-0001,course_skill,common,course_skill|common|internal,MAX02,Probability Theory and Ordinary Differential Equations,exact_equations_integrating_factor,Exact equations and integrating factors,,First-order ODEs,,,,,
-audit-0002,course_skill,common,course_skill|common|internal,CSX03,Data Structure,doubly_linked_list,Doubly linked list,,Lists and linked structures,,,,,
-audit-0003,course_skill,common,course_skill|common|internal,EEX02,Electrical Sciences,combinational_design_process,Designing a combinational circuit from a specification,,Digital systems basics,,,,,
-audit-0004,course_skill,common,course_skill|common|internal,CSX02,Foundations of Programming,c_struct_arrays_nesting,Arrays of structures and nested structures,,Structures,,,,,
-audit-0005,course_skill,cs,course_skill|cs|external,x_l1_quant,Quant,x_put_call_parity,Put-call parity,,Options and Betting,,,,,
-audit-0006,course_skill,cs,course_skill|cs|external,x_l1_core_cs,Core CS,x_locks_and_mutexes,Locks & mutexes,,Concurrency,,,,,
-audit-0007,course_skill,cs,course_skill|cs|external,x_l1_oop_and_lld,OOP & LLD,x_lld_problems_bookmyshow,BookMyShow,,LLD Problems,,,,,
-audit-0008,course_skill,cs,course_skill|cs|external,x_l1_responsible_ai,Responsible AI,x_prompt_injection,Prompt injection,,Privacy & Safety,,,,,
-audit-0009,course_skill,cs,course_skill|cs|external,x_l1_engineering_practice,Engineering Practice,coding_standards_reviews,Coding standards and code reviews,,Process,,,,,
-audit-0010,course_skill,cs,course_skill|cs|external,x_l1_llms_and_genai,LLMs & GenAI,x_inference_optimization_quantization,Quantization,,Inference Optimization,,,,,
-audit-0011,course_skill,cs,course_skill|cs|external,x_l1_deep_learning,Deep Learning,dropout,Dropout,,Training Techniques,,,,,
-audit-0012,course_skill,cs,course_skill|cs|internal,CSX25,Cyber Security,network_attacks,"Network attacks: sniffing, spoofing, DoS, MITM",,Network threats and defence,,,,,
-audit-0013,course_skill,cs,course_skill|cs|internal,CSX20,Computer Network,data_communication_basics,"Signals, bandwidth, Nyquist and Shannon capacity",,Physical layer,,,,,
-audit-0014,course_skill,cs,course_skill|cs|internal,CSX15,Data Analytics and Visualization,da_simple_multiple_regression,Simple and multiple linear regression,,Regression modelling,,,,,
-audit-0015,course_skill,cs,course_skill|cs|internal,CSX63,Parallel Computing,interconnection_networks,"Network models: line, ring, mesh and hypercube",,Parallel programming models,,,,,
-audit-0016,course_skill,cs,course_skill|cs|internal,CSX44,Blockchain Technology,decentralization_trust,Decentralisation and trust without intermediaries,,Blockchain foundations,,,,,
-audit-0017,course_skill,cs,course_skill|cs|internal,CSX07,Digital Logic and Computer Organization,fsm_design,"Designing an FSM: state diagram, table, encoding and circuit",,Finite state machines,,,,,
-audit-0018,course_skill,cs,course_skill|cs|internal,CSX19,Operating System,tlb,TLB and effective access time,,Memory management,,,,,
-audit-0019,course_skill,cs,course_skill|cs|internal,CSX25,Cyber Security,web_vulnerabilities,XSS and CSRF,,Vulnerabilities in code and countermeasures,,,,,
-audit-0020,course_skill,cs,course_skill|cs|internal,CSX51,Text Mining,stemming_lemmatization,Stemming and lemmatisation,,Text preprocessing,,,,,
-audit-0021,course_skill,cs,course_skill|cs|internal,CSX14,IT Workshop,shell_debugging_errors,"Exit codes, set -e and debugging scripts",,Advanced shell scripting,,,,,
-audit-0022,course_skill,cs,course_skill|cs|internal,CSX07,Digital Logic and Computer Organization,binary_arithmetic,Binary addition and subtraction with overflow,,Number systems and codes,,,,,
-audit-0023,course_skill,cs,course_skill|cs|internal,CSX32,Bayesian Data Analysis,conjugate_priors,Conjugate priors,,Single-parameter models,,,,,
-audit-0024,course_skill,cs,course_skill|cs|internal,CSX07,Digital Logic and Computer Organization,signed_number_representation,"Signed numbers: sign-magnitude, 1's and 2's complement",,Number systems and codes,,,,,
-audit-0025,course_skill,cs,course_skill|cs|internal,CSX12,Database and Warehousing,association_rules_intro,Frequent itemsets and association rules,,Advanced topics in data warehousing,,,,,
-audit-0026,course_skill,cs,course_skill|cs|internal,CSX48,Multivariate Analysis,mv_mle,Maximum likelihood for the mean vector and covariance,,Hypothesis testing for parameter vectors,,,,,
-audit-0027,course_skill,cs,course_skill|cs|internal,CSX60,Computer Forensics,graphics_recovery_copyright,Recovering graphics files and copyright issues,,Forensics tools,,,,,
-audit-0028,course_skill,cs,course_skill|cs|internal,CSX12,Database and Warehousing,er_entities_attributes,"Entities, attributes and keys",,Entity-relationship modelling,,,,,
-audit-0029,course_skill,cs,course_skill|cs|internal,CSX34,Information Retrieval,boolean_model,Boolean retrieval model,,Fundamental IR models,,,,,
-audit-0030,course_skill,cs,course_skill|cs|internal,CSX58,Cryptography,lfsr,Linear feedback shift registers,,Classical and stream ciphers,,,,,
-audit-0031,course_skill,cs,course_skill|cs|internal,CSX22,Compiler,parser_conflicts,Shift-reduce and reduce-reduce conflicts and their resolution,,Bottom-up parsing,,,,,
-audit-0032,course_skill,cs,course_skill|cs|internal,CSX37,Social Networks,contagion_opinion_formation,Contagion and opinion formation models,,"Opinion dynamics, dynamic networks and link prediction",,,,,
-audit-0033,course_skill,cs,course_skill|cs|internal,CSX16,Computer Architecture,risc_vs_cisc,RISC vs. CISC instruction sets,,"Computer types, RISC and CISC, basic components",,,,,
-audit-0034,course_skill,cs,course_skill|cs|internal,CSX20,Computer Network,udp,UDP,,Transport layer,,,,,
-audit-0035,course_skill,cs,course_skill|cs|internal,CSX08,Artificial Intelligence Concepts,ai_ethics_societal,"Ethics, societal impact and responsible AI",,"Historical evolution, concepts and subfields of AI",,,,,
-audit-0036,course_skill,cs,course_skill|cs|internal,CSX10,Optimization Techniques,constrained_optimization_kkt,Constrained optimisation: Lagrangian and KKT conditions,,Optimisation basics for AI and ML,,,,,
-audit-0037,course_skill,cs,course_skill|cs|internal,CSX06,Algorithm,closest_pair_of_points,Closest pair of points,,Divide and conquer,,,,,
-audit-0038,course_skill,cs,course_skill|cs|internal,CSX15,Data Analytics and Visualization,da_acf_pacf,Autocorrelation and partial autocorrelation,,Time series analysis,,,,,
-audit-0039,course_skill,design,course_skill|design|external,des_l1_people,People,des_design_thinking,Design thinking,,Framing a problem,,,,,
-audit-0040,course_skill,design,course_skill|design|external,des_l1_people,People,des_alt_text,Alt text,,Accessibility,,,,,
-audit-0041,course_skill,design,course_skill|design|external,des_l1_portfolio,Portfolio,des_giving_and_receiving_feedback,Giving & receiving feedback,,Design critique round,,,,,
-audit-0042,course_skill,econ,course_skill|econ|internal,HSX39,Probability and Stochastic Processes,laws_of_large_numbers,Weak and strong laws of large numbers,,Convergence and limit theorems,,,,,
-audit-0043,course_skill,econ,course_skill|econ|internal,HSX52,Health Economics,health_service_market,Market for health services,,Overview of health economics,,,,,
-audit-0044,course_skill,econ,course_skill|econ|internal,HSX61,Corporate Finance,bankruptcy_costs,The costs of bankruptcy and financial distress,,Financial distress and the trade-off theory,,,,,
-audit-0045,course_skill,econ,course_skill|econ|internal,HSX73,Wealth Management,wm_estate_planning_objectives,Estate planning objectives and tools,,Estate and Tax Planning,,,,,
-audit-0046,course_skill,econ,course_skill|econ|internal,HSX72,Financial Market and Derivative,futures_vs_forwards,How futures markets differ from forwards,,Forward and futures markets,,,,,
-audit-0047,course_skill,econ,course_skill|econ|internal,HSX57,Advanced Macroeconomics,precautionary_saving_income_risk,Precautionary saving under income risk,,Self Insurance and Incomplete Markets,,,,,
-audit-0048,course_skill,econ,course_skill|econ|internal,HSX55,Labour Economics,child_labour_credit_constraints,Child labour and credit constraints on families,,Labour migration and child labour,,,,,
-audit-0049,course_skill,econ,course_skill|econ|internal,HSX53,Game Theory,iterated_conditional_dominance,Iterated conditional dominance,,Solution Concepts for Extensive-form Games,,,,,
-audit-0050,course_skill,econ,course_skill|econ|internal,HSX42,Macroeconomic Theory,open_economy_is_lm_policy,Monetary and fiscal policy in an open economy,,IS-LM model and open economy macroeconomics,,,,,
-audit-0051,course_skill,econ,course_skill|econ|internal,HSX41,Microeconomic Theory,equity_efficiency_tradeoff,Equity-efficiency trade-off,,Welfare Theories,,,,,
-audit-0052,course_skill,econ,course_skill|econ|internal,HSX44,Econometrics - II,difference_operator_lag,Difference and lag operators,,Notion of difference and differential equations; realizations and ensembles,,,,,
-audit-0053,course_skill,econ,course_skill|econ|internal,HSX56,Business Law and Economics,criminal_deterrence_definition,Defining criminal deterrence,,Crime and Punishment,,,,,
-audit-0054,course_skill,econ,course_skill|econ|internal,HSX72,Financial Market and Derivative,options_insurance_strategies,Insurance strategies with options,,Plain vanilla options and basic strategies,,,,,
-audit-0055,course_skill,econ,course_skill|econ|internal,HSX59,Behavioural Economics and Finance,availability_heuristic,Availability heuristic,,Heuristics and Biases: Challenges for Rationality,,,,,
-audit-0056,course_skill,econ,course_skill|econ|internal,HSX50,Critical Economic Reading and Seminar,seminal_historical_context,Placing a paper in the debate of its time,,Critical evaluation of seminal works,,,,,
-audit-0057,course_skill,econ,course_skill|econ|internal,HSX41,Microeconomic Theory,oligopoly_strategic_interdependence,Oligopoly: few sellers and strategic interdependence,,Oligopoly and Duopoly,,,,,
-audit-0058,course_skill,econ,course_skill|econ|internal,HSX41,Microeconomic Theory,hicks_compensated_demand,Hicksian (compensated) demand from expenditure minimisation,,Consumer Behaviour,,,,,
-audit-0059,course_skill,econ,course_skill|econ|internal,HSX49,Environmental Economics,cost_effectiveness_policy,Cost-effectiveness of climate policies,,"Policy instruments: carbon tax, cap-and-trade and induced innovation",,,,,
-audit-0060,course_skill,econ,course_skill|econ|internal,HSX54,Energy Economics,energy_carriers_development_stage,Energy carriers in developing and developed economies,,Introduction and Background,,,,,
-audit-0061,course_skill,econ,course_skill|econ|internal,HSX36,Fundamentals of Economics,consumer_surplus,Consumer's surplus as willingness to pay minus price,,Consumer's Surplus and Producer's Surplus,,,,,
-audit-0062,course_skill,econ,course_skill|econ|internal,HSX43,Econometrics -I,random_effects_gls,Random effects as GLS with a composite error term,,"Error Components, Fixed and Random Effects",,,,,
-audit-0063,course_skill,econ,course_skill|econ|internal,HSX71,Mechanism Design,optimal_reserve_price,Optimal reserve prices,,Optimal mechanisms with one and many agents,,,,,
-audit-0064,course_skill,founder,course_skill|founder|external,fnd_l1_customers,Customers,fnd_riskiest_assumption,Riskiest assumption,,Framing a problem,,,,,
-audit-0065,course_skill,founder,course_skill|founder|external,fnd_l1_business,Business,fnd_unit_economics_cac,CAC,,Unit economics,,,,,
-audit-0066,course_skill,founder,course_skill|founder|external,fnd_l1_customers,Customers,fnd_open_ended_questions,Open-ended questions,,Customer interviews,,,,,
-audit-0067,course_skill,me,course_skill|me|internal,MEX44,Energy Engineering,biomass_fuel_conversion,"Biomass as a fuel: calorific value, moisture and conversion routes",,"Wind, ocean, geothermal and biomass energy",,,,,
-audit-0068,course_skill,me,course_skill|me|internal,MEX49,Internal Combustion Engines,angular_speed_sensing,Angular displacement and speed with encoders and tachogenerators,,Measurement and testing of engine performance parameters,,,,,
-audit-0069,course_skill,me,course_skill|me|internal,MEX13,Fluid Mechanics,stream_function,Stream function and its physical meaning,,Potential flows,,,,,
-audit-0070,course_skill,me,course_skill|me|internal,MEX53,Hydraulic Machines,muschel_characteristics,Muschel curves: efficiency over a speed and discharge map,,Performance characteristics,,,,,
-audit-0071,course_skill,me,course_skill|me|internal,MEX32,System Dynamics and Control,first_order_time_constant,First-order instruments and their time constant,,Fundamentals of system,,,,,
-audit-0072,course_skill,me,course_skill|me|internal,MEX05,Dynamics,eulerian_angles_equations_of_motion,Equations of motion in Eulerian angles,,"Potential energy, conservation principles, Euler equations of motion and Eulerian angles",,,,,
-audit-0073,course_skill,me,course_skill|me|internal,MEX62,Industrial Automation,clamping_release_circuit,Clamping and releasing a workpiece with a control circuit,,"Control circuits for clamping, releasing, counting, stopping and safety",,,,,
-audit-0074,course_skill,me,course_skill|me|internal,MEX13,Fluid Mechanics,buoyancy_floating_stability,Buoyant force and stability of floating and submerged bodies,,Fluid statics,,,,,
-audit-0075,course_skill,me,course_skill|me|internal,MEX43,Mathematical Modelling of Computer Aided Design,distance_angle_surface_evaluation,"Distance and angle calculations, including surface normals",,Geometric Interrogation,,,,,
-audit-0076,course_skill,me,course_skill|me|internal,MEX49,Internal Combustion Engines,engine_friction_lubrication,"Engine friction, lubrication mechanism and lubrication systems",,"Engine ignition, cooling and lubrication system",,,,,
-audit-0077,course_skill,me,course_skill|me|internal,MEX20,Mechanical Measurements and Instrumentation,sampling_rate_nyquist,Sampling rate and the Nyquist sampling frequency,,Digitisation and data acquisition,,,,,
-audit-0078,course_skill,me,course_skill|me|internal,MEX24,Manufacturing Technology - I,coring_segregation,Coring and solute segregation in alloy solidification,,Solidification of casting,,,,,
-audit-0079,course_skill,me,course_skill|me|internal,MEX52,Failure Analysis of Engineering Materials,xrd_phase_identification,Identifying crystalline phases with X-ray diffraction,,Analysis of Failure Causes,,,,,
-audit-0080,course_skill,me,course_skill|me|internal,MEX20,Mechanical Measurements and Instrumentation,second_order_natural_damping,Second-order instruments: natural frequency and damping ratio,,Dynamic performance and instrument types,,,,,
-audit-0081,course_skill,me,course_skill|me|internal,MEX12,Thermodynamics,dalton_partial_pressure,Dalton's law and partial pressures,,Properties of mixtures of ideal gases,,,,,
-audit-0082,course_skill,me,course_skill|me|internal,MEX18,Heat and Mass Transfer,hydrodynamic_boundary_layer,Hydrodynamic boundary layer thickness and growth over a surface,,Convection,,,,,
-audit-0083,course_skill,me,course_skill|me|internal,MEX33,Manufacturing Technology - II,grinding_setting_operations,Grinding machine setting and operations,,Setting and operations on machines,,,,,
-audit-0084,course_skill,me,course_skill|me|internal,MEX17,Kinematics and Dynamics of Machines,spatial_rotation_matrices_links,Rotation matrices for link orientation in spatial mechanisms,,Analytical and computer-aided kinematic analysis,,,,,
-audit-0085,course_skill,me,course_skill|me|internal,MEX14,Engineering Materials,polymer_thermoplastic_thermoset,Thermoplastic and thermoset polymers,,Non-metals/New materials,,,,,
-audit-0086,course_skill,me,course_skill|me|internal,MEX19,Mechanics of Solids,strain_energy_axial_torsion,Strain energy due to axial load and torsion,,Energy Methods,,,,,
-audit-0087,goal_skill,cs,goal_skill|cs|goal_ai_engineer|0.4,goal_ai_engineer,AI engineer,x_roc_auc,ROC-AUC,0.4,Metrics,,,,,
-audit-0088,goal_skill,cs,goal_skill|cs|goal_ai_engineer|0.4,goal_ai_engineer,AI engineer,x_time_series_arima,ARIMA,0.4,Time Series,,,,,
-audit-0089,goal_skill,cs,goal_skill|cs|goal_ai_engineer|0.4,goal_ai_engineer,AI engineer,x_big_data_sql,SQL,0.4,Big Data,,,,,
-audit-0090,goal_skill,cs,goal_skill|cs|goal_ai_engineer|0.7,goal_ai_engineer,AI engineer,x_random_variables,Random variables,0.7,Probability,,,,,
-audit-0091,goal_skill,cs,goal_skill|cs|goal_ai_engineer|0.7,goal_ai_engineer,AI engineer,positional_encoding,Positional encoding,0.7,Advanced topics; Transformers and neural language models; Transformers,,,,,
-audit-0092,goal_skill,cs,goal_skill|cs|goal_ai_engineer|0.7,goal_ai_engineer,AI engineer,x_inference_optimization_vllm,vLLM,0.7,Inference Optimization,,,,,
-audit-0093,goal_skill,cs,goal_skill|cs|goal_ai_engineer|1.0,goal_ai_engineer,AI engineer,loss_functions,Cost functions: MSE and cross-entropy,1,Deep feed-forward networks; Metrics,,,,,
-audit-0094,goal_skill,cs,goal_skill|cs|goal_ai_engineer|1.0,goal_ai_engineer,AI engineer,x_self_attention,Self-attention,1,Transformers,,,,,
-audit-0095,goal_skill,cs,goal_skill|cs|goal_ai_engineer|1.0,goal_ai_engineer,AI engineer,mlp_architecture,Multilayer perceptron architecture,1,Deep feed-forward networks; Neural Network Basics,,,,,
-audit-0096,goal_skill,cs,goal_skill|cs|goal_gate_cs|0.2,goal_gate_cs,GATE CS,needleman_wunsch,Global alignment: Needleman-Wunsch,0.2,Sequence alignment and mining,,,,,
-audit-0097,goal_skill,cs,goal_skill|cs|goal_gate_cs|0.2,goal_gate_cs,GATE CS,x_relational_dbs_postgresql,PostgreSQL,0.2,Relational DBs,,,,,
-audit-0098,goal_skill,cs,goal_skill|cs|goal_gate_cs|0.2,goal_gate_cs,GATE CS,markov_chains_basics,Markov chains and stationary distributions,0.2,Bayesian computation,,,,,
-audit-0099,goal_skill,cs,goal_skill|cs|goal_gate_cs|0.4,goal_gate_cs,GATE CS,x_sessions_and_cookies,Sessions & cookies,0.4,Auth,,,,,
-audit-0100,goal_skill,cs,goal_skill|cs|goal_gate_cs|0.4,goal_gate_cs,GATE CS,superscalar,Superscalar architecture,0.4,Advanced architectures,,,,,
-audit-0101,goal_skill,cs,goal_skill|cs|goal_gate_cs|0.4,goal_gate_cs,GATE CS,network_topologies,Network topologies,0.4,Physical layer,,,,,
-audit-0102,goal_skill,cs,goal_skill|cs|goal_gate_cs|0.7,goal_gate_cs,GATE CS,x_speed_arithmetic,Speed arithmetic,0.7,Mental Arithmetic,,,,,
-audit-0103,goal_skill,cs,goal_skill|cs|goal_gate_cs|0.7,goal_gate_cs,GATE CS,hamming_code,Error-correcting codes: Hamming code and code distance,0.7,Number systems and codes,,,,,
-audit-0104,goal_skill,cs,goal_skill|cs|goal_gate_cs|0.7,goal_gate_cs,GATE CS,x_recursion_and_backtracking_permutations,Permutations,0.7,Recursion & Backtracking,,,,,
-audit-0105,goal_skill,cs,goal_skill|cs|goal_gate_cs|1.0,goal_gate_cs,GATE CS,master_theorem,Master Theorem and its three cases,1,Recurrence relations,,,,,
-audit-0106,goal_skill,cs,goal_skill|cs|goal_gate_cs|1.0,goal_gate_cs,GATE CS,vertex_edge_connectivity,"Vertex and edge connectivity, cut vertices and bridges",1,Connectivity and colouring,,,,,
-audit-0107,goal_skill,cs,goal_skill|cs|goal_gate_cs|1.0,goal_gate_cs,GATE CS,bst_search_insert,bst_search_insert,1,,,,,,
-audit-0108,goal_skill,cs,goal_skill|cs|goal_gate_cs|1.0,goal_gate_cs,GATE CS,c_string_char_arrays,c_string_char_arrays,1,,,,,,
-audit-0109,goal_skill,cs,goal_skill|cs|goal_quant|0.2,goal_quant,Quant,groups,"Groups, subgroups and Lagrange's theorem",0.2,Monoids and groups,,,,,
-audit-0110,goal_skill,cs,goal_skill|cs|goal_quant|0.2,goal_quant,Quant,ml_definition_tasks,"Definition and tasks: classification, regression, prediction, clustering",0.2,Learning to generalise,,,,,
-audit-0111,goal_skill,cs,goal_skill|cs|goal_quant|0.2,goal_quant,Quant,amplitude_estimation,Quantum amplitude estimation,0.2,Quantum algorithms,,,,,
-audit-0112,goal_skill,cs,goal_skill|cs|goal_quant|0.4,goal_quant,Quant,dav_logistic_regression,dav_logistic_regression,0.4,,,,,,
-audit-0113,goal_skill,cs,goal_skill|cs|goal_quant|0.4,goal_quant,Quant,complex_vector_spaces,"Complex vector spaces, inner products and unitary matrices",0.4,Quantum mechanics foundations,,,,,
-audit-0114,goal_skill,cs,goal_skill|cs|goal_quant|0.4,goal_quant,Quant,lda_qda_gaussian,Linear and quadratic discriminant analysis under Gaussian assumptions,0.4,Discriminant analysis and classification theory,,,,,
-audit-0115,goal_skill,cs,goal_skill|cs|goal_quant|0.7,goal_quant,Quant,gradient_descent,Gradient descent and learning rate,0.7,Optimisation basics for AI and ML,,,,,
-audit-0116,goal_skill,cs,goal_skill|cs|goal_quant|0.7,goal_quant,Quant,bias_variance_decomposition,Bias-variance decomposition of expected error,0.7,Learning to generalise,,,,,
-audit-0117,goal_skill,cs,goal_skill|cs|goal_quant|0.7,goal_quant,Quant,statistical_outliers,Statistical outlier detection,0.7,"Web, spatial, temporal and text mining; privacy and ethics",,,,,
-audit-0118,goal_skill,cs,goal_skill|cs|goal_quant|1.0,goal_quant,Quant,simulating_distributions,simulating_distributions,1,,,,,,
-audit-0119,goal_skill,cs,goal_skill|cs|goal_quant|1.0,goal_quant,Quant,uniform_exponential,uniform_exponential,1,,,,,,
-audit-0120,goal_skill,cs,goal_skill|cs|goal_quant|1.0,goal_quant,Quant,convex_functions,Convex functions and why convexity matters,1,Convexity and optimisation; Optimisation basics for AI and ML; Optimization,,,,,
-audit-0121,goal_skill,cs,goal_skill|cs|goal_software_engineer|0.2,goal_software_engineer,Software engineer,x_react_native,React Native,0.2,Cross-platform,,,,,
-audit-0122,goal_skill,cs,goal_skill|cs|goal_software_engineer|0.2,goal_software_engineer,Software engineer,x_cross_platform_flutter,Flutter,0.2,Cross-platform,,,,,
-audit-0123,goal_skill,cs,goal_skill|cs|goal_software_engineer|0.2,goal_software_engineer,Software engineer,x_android_kotlin,Android/Kotlin,0.2,Native,,,,,
-audit-0124,goal_skill,cs,goal_skill|cs|goal_software_engineer|0.4,goal_software_engineer,Software engineer,x_debugging_profilers,Profilers,0.4,Debugging,,,,,
-audit-0125,goal_skill,cs,goal_skill|cs|goal_software_engineer|0.4,goal_software_engineer,Software engineer,x_locks_and_mutexes,Locks & mutexes,0.4,Concurrency,,,,,
-audit-0126,goal_skill,cs,goal_skill|cs|goal_software_engineer|0.4,goal_software_engineer,Software engineer,x_testing_e2e,E2E,0.4,Testing,,,,,
-audit-0127,goal_skill,cs,goal_skill|cs|goal_software_engineer|0.7,goal_software_engineer,Software engineer,x_solid_srp,SRP,0.7,SOLID,,,,,
-audit-0128,goal_skill,cs,goal_skill|cs|goal_software_engineer|0.7,goal_software_engineer,Software engineer,knapsack_01,0/1 knapsack,0.7,Dynamic programming; Dynamic Programming,,,,,
-audit-0129,goal_skill,cs,goal_skill|cs|goal_software_engineer|0.7,goal_software_engineer,Software engineer,x_web_security_csrf,CSRF,0.7,Web Security,,,,,
-audit-0130,goal_skill,cs,goal_skill|cs|goal_software_engineer|1.0,goal_software_engineer,Software engineer,x_big_o,Big-O,1,Complexity,,,,,
-audit-0131,goal_skill,cs,goal_skill|cs|goal_software_engineer|1.0,goal_software_engineer,Software engineer,x_hashmap_hashset,HashMap/HashSet,1,Hashing,,,,,
-audit-0132,goal_skill,cs,goal_skill|cs|goal_software_engineer|1.0,goal_software_engineer,Software engineer,cap_theorem,CAP theorem,1,Distributed data management; Distributed Theory,,,,,
-audit-0133,goal_skill,design,goal_skill|design|goal_designer|0.4,goal_designer,Designer,des_typography_readability,Readability,0.4,Typography,,,,,
-audit-0134,goal_skill,design,goal_skill|design|goal_designer|0.4,goal_designer,Designer,des_type_scale,Type scale,0.4,Typography,,,,,
-audit-0135,goal_skill,design,goal_skill|design|goal_designer|0.4,goal_designer,Designer,des_font_pairing,Font pairing,0.4,Typography,,,,,
-audit-0136,goal_skill,design,goal_skill|design|goal_designer|0.7,goal_designer,Designer,des_keyboard_navigation,Keyboard navigation,0.7,Accessibility,,,,,
-audit-0137,goal_skill,design,goal_skill|design|goal_designer|0.7,goal_designer,Designer,des_focus_order,Focus order,0.7,Accessibility,,,,,
-audit-0138,goal_skill,design,goal_skill|design|goal_designer|0.7,goal_designer,Designer,des_working_in_a_design_tool_styles,Styles,0.7,Working in a design tool,,,,,
-audit-0139,goal_skill,design,goal_skill|design|goal_designer|1.0,goal_designer,Designer,des_hick_s_law,Hick's law,1,Laws of UX,,,,,
-audit-0140,goal_skill,design,goal_skill|design|goal_designer|1.0,goal_designer,Designer,des_a_case_study_outcome,Outcome,1,A case study,,,,,
-audit-0141,goal_skill,design,goal_skill|design|goal_designer|1.0,goal_designer,Designer,des_conversation_design,Conversation design,1,Agent experience,,,,,
-audit-0142,goal_skill,founder,goal_skill|founder|goal_founder|0.4,goal_founder,Founder,fnd_term_sheets_dilution,Dilution,0.4,Term sheets,,,,,
-audit-0143,goal_skill,founder,goal_skill|founder|goal_founder|0.4,goal_founder,Founder,fnd_term_sheets_vesting,Vesting,0.4,Term sheets,,,,,
-audit-0144,goal_skill,founder,goal_skill|founder|goal_founder|0.4,goal_founder,Founder,fnd_convertible_notes,Convertible notes,0.4,Term sheets,,,,,
-audit-0145,goal_skill,founder,goal_skill|founder|goal_founder|0.7,goal_founder,Founder,fnd_content_and_seo,Content & SEO,0.7,Getting users,,,,,
-audit-0146,goal_skill,founder,goal_skill|founder|goal_founder|0.7,goal_founder,Founder,fnd_sanity_checking_an_estimate,Sanity-checking an estimate,0.7,Market sizing,,,,,
-audit-0147,goal_skill,founder,goal_skill|founder|goal_founder|0.7,goal_founder,Founder,fnd_tam_sam_som,TAM/SAM/SOM,0.7,Market sizing; Picking a segment,,,,,
-audit-0148,goal_skill,founder,goal_skill|founder|goal_founder|1.0,goal_founder,Founder,fnd_handling_q_and_a,Handling Q&A,1,Pitching,,,,,
-audit-0149,goal_skill,founder,goal_skill|founder|goal_founder|1.0,goal_founder,Founder,fnd_problem_statements,Problem statements,1,Framing a problem,,,,,
-audit-0150,goal_skill,founder,goal_skill|founder|goal_founder|1.0,goal_founder,Founder,fnd_avoiding_leading_questions,Avoiding leading questions,1,Customer interviews,,,,,
-journey-arrays,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,arrays,Arrays,,"tech | Software engineer (C), AI engineer (C)",,,,,
-journey-recursion,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,recursion,Recursion,,"tech | Software engineer (C), AI engineer (C)",,,,,
-journey-search_trees,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,search_trees,Search trees,,"tech | Software engineer (C), AI engineer (S)",,,,,
-journey-graphs,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,graphs,Graphs,,"tech | Software engineer (C), AI engineer (S)",,,,,
-journey-scheduling,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,scheduling,Scheduling,,systems | Software engineer (C),,,,,
-journey-databases,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,databases,Databases,,systems | Software engineer (C),,,,,
-journey-networks,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,networks,Networks,,systems | Software engineer (S),,,,,
-journey-code_review,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,code_review,Code review,,"build | Software engineer (S), AI engineer (S)",,,,,
-journey-deployed_project,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,deployed_project,A deployed project,,build | Software engineer (C),,,,,
-journey-timed_sets,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,timed_sets,Timed sets,,"tech | Software engineer (C), AI engineer (C)",,,,,
-journey-mock_rounds,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,mock_rounds,Mock rounds,,"build | Software engineer (C), AI engineer (C)",,,,,
-journey-linear_algebra,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,linear_algebra,Linear algebra,,maths | AI engineer (C),,,,,
-journey-probability,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,probability,Probability,,maths | AI engineer (C),,,,,
-journey-statistics,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,statistics,Statistics,,maths | AI engineer (S),,,,,
-journey-regression_classification,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,regression_classification,Regression and classification,,ml | AI engineer (C),,,,,
-journey-evaluating_model,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,evaluating_model,Evaluating a model,,ml | AI engineer (C),,,,,
-journey-trained_model,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,trained_model,A trained model end to end,,build | AI engineer (C),,,,,
-journey-framing_a_problem,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,framing_a_problem,Framing a problem,,"product | Product or founder (C), Designer (S)",,,,,
-journey-customer_interviews,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,customer_interviews,Customer interviews,,"product | Product or founder (C), Designer (C)",,,,,
-journey-picking_a_segment,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,picking_a_segment,Picking a segment,,product | Product or founder (S),,,,,
-journey-metrics,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,metrics,Metrics,,product | Product or founder (C),,,,,
-journey-prioritising,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,prioritising,Prioritising,,product | Product or founder (S),,,,,
-journey-prototyping,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,prototyping,Prototyping,,"design | Product or founder (C), Designer (C)",,,,,
-journey-unit_economics,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,unit_economics,Unit economics,,business | Product or founder (C),,,,,
-journey-getting_users,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,getting_users,Getting users,,business | Product or founder (S),,,,,
-journey-pitching,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,pitching,Pitching,,business | Product or founder (C),,,,,
-journey-first_version,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,first_version,A first version,,business | Product or founder (C),,,,,
-journey-mock_investor_round,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,mock_investor_round,Mock investor round,,business | Product or founder (C),,,,,
-journey-visual_hierarchy,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,visual_hierarchy,Visual hierarchy,,design | Designer (C),,,,,
-journey-layout_spacing,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,layout_spacing,Layout and spacing,,design | Designer (C),,,,,
-journey-colour_contrast,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,colour_contrast,Colour and contrast,,design | Designer (C),,,,,
-journey-laws_of_ux,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,laws_of_ux,Laws of UX,,design | Designer (C),,,,,
-journey-usability_testing,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,usability_testing,Usability testing,,design | Designer (S),,,,,
-journey-wireframing,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,wireframing,Wireframing,,design | Designer (C),,,,,
-journey-design_tool,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,design_tool,Working in a design tool,,design | Designer (S),,,,,
-journey-case_study,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,case_study,A case study,,design | Designer (C),,,,,
-journey-design_critique,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,design_critique,Design critique round,,design | Designer (C),,,,,
+audit-0001,course_skill,common,course_skill|common|internal,MAX02,Probability Theory and Ordinary Differential Equations,exact_equations_integrating_factor,Exact equations and integrating factors,,First-order ODEs,correct,tech-pm,,correct,product-lead
+audit-0002,course_skill,common,course_skill|common|internal,CSX03,Data Structure,doubly_linked_list,Doubly linked list,,Lists and linked structures,correct,tech-pm,,correct,product-lead
+audit-0003,course_skill,common,course_skill|common|internal,EEX02,Electrical Sciences,combinational_design_process,Designing a combinational circuit from a specification,,Digital systems basics,correct,tech-pm,,correct,product-lead
+audit-0004,course_skill,common,course_skill|common|internal,CSX02,Foundations of Programming,c_struct_arrays_nesting,Arrays of structures and nested structures,,Structures,correct,tech-pm,,correct,product-lead
+audit-0005,course_skill,cs,course_skill|cs|external,x_l1_quant,Quant,x_put_call_parity,Put-call parity,,Options and Betting,correct,tech-pm,,correct,product-lead
+audit-0006,course_skill,cs,course_skill|cs|external,x_l1_core_cs,Core CS,x_locks_and_mutexes,Locks & mutexes,,Concurrency,correct,tech-pm,,correct,product-lead
+audit-0007,course_skill,cs,course_skill|cs|external,x_l1_oop_and_lld,OOP & LLD,x_lld_problems_bookmyshow,BookMyShow,,LLD Problems,correct,tech-pm,,correct,product-lead
+audit-0008,course_skill,cs,course_skill|cs|external,x_l1_responsible_ai,Responsible AI,x_prompt_injection,Prompt injection,,Privacy & Safety,correct,tech-pm,,correct,product-lead
+audit-0009,course_skill,cs,course_skill|cs|external,x_l1_engineering_practice,Engineering Practice,coding_standards_reviews,Coding standards and code reviews,,Process,correct,tech-pm,,correct,product-lead
+audit-0010,course_skill,cs,course_skill|cs|external,x_l1_llms_and_genai,LLMs & GenAI,x_inference_optimization_quantization,Quantization,,Inference Optimization,correct,tech-pm,,correct,product-lead
+audit-0011,course_skill,cs,course_skill|cs|external,x_l1_deep_learning,Deep Learning,dropout,Dropout,,Training Techniques,correct,tech-pm,,correct,product-lead
+audit-0012,course_skill,cs,course_skill|cs|internal,CSX25,Cyber Security,network_attacks,"Network attacks: sniffing, spoofing, DoS, MITM",,Network threats and defence,correct,tech-pm,,correct,product-lead
+audit-0013,course_skill,cs,course_skill|cs|internal,CSX20,Computer Network,data_communication_basics,"Signals, bandwidth, Nyquist and Shannon capacity",,Physical layer,correct,tech-pm,,correct,product-lead
+audit-0014,course_skill,cs,course_skill|cs|internal,CSX15,Data Analytics and Visualization,da_simple_multiple_regression,Simple and multiple linear regression,,Regression modelling,correct,tech-pm,,correct,product-lead
+audit-0015,course_skill,cs,course_skill|cs|internal,CSX63,Parallel Computing,interconnection_networks,"Network models: line, ring, mesh and hypercube",,Parallel programming models,correct,tech-pm,,correct,product-lead
+audit-0016,course_skill,cs,course_skill|cs|internal,CSX44,Blockchain Technology,decentralization_trust,Decentralisation and trust without intermediaries,,Blockchain foundations,correct,tech-pm,,correct,product-lead
+audit-0017,course_skill,cs,course_skill|cs|internal,CSX07,Digital Logic and Computer Organization,fsm_design,"Designing an FSM: state diagram, table, encoding and circuit",,Finite state machines,correct,tech-pm,,correct,product-lead
+audit-0018,course_skill,cs,course_skill|cs|internal,CSX19,Operating System,tlb,TLB and effective access time,,Memory management,correct,tech-pm,,correct,product-lead
+audit-0019,course_skill,cs,course_skill|cs|internal,CSX25,Cyber Security,web_vulnerabilities,XSS and CSRF,,Vulnerabilities in code and countermeasures,correct,tech-pm,,correct,product-lead
+audit-0020,course_skill,cs,course_skill|cs|internal,CSX51,Text Mining,stemming_lemmatization,Stemming and lemmatisation,,Text preprocessing,correct,tech-pm,,correct,product-lead
+audit-0021,course_skill,cs,course_skill|cs|internal,CSX14,IT Workshop,shell_debugging_errors,"Exit codes, set -e and debugging scripts",,Advanced shell scripting,correct,tech-pm,,correct,product-lead
+audit-0022,course_skill,cs,course_skill|cs|internal,CSX07,Digital Logic and Computer Organization,binary_arithmetic,Binary addition and subtraction with overflow,,Number systems and codes,correct,tech-pm,,correct,product-lead
+audit-0023,course_skill,cs,course_skill|cs|internal,CSX32,Bayesian Data Analysis,conjugate_priors,Conjugate priors,,Single-parameter models,correct,tech-pm,,correct,product-lead
+audit-0024,course_skill,cs,course_skill|cs|internal,CSX07,Digital Logic and Computer Organization,signed_number_representation,"Signed numbers: sign-magnitude, 1's and 2's complement",,Number systems and codes,correct,tech-pm,,correct,product-lead
+audit-0025,course_skill,cs,course_skill|cs|internal,CSX12,Database and Warehousing,association_rules_intro,Frequent itemsets and association rules,,Advanced topics in data warehousing,correct,tech-pm,,correct,product-lead
+audit-0026,course_skill,cs,course_skill|cs|internal,CSX48,Multivariate Analysis,mv_mle,Maximum likelihood for the mean vector and covariance,,Hypothesis testing for parameter vectors,correct,tech-pm,,correct,product-lead
+audit-0027,course_skill,cs,course_skill|cs|internal,CSX60,Computer Forensics,graphics_recovery_copyright,Recovering graphics files and copyright issues,,Forensics tools,correct,tech-pm,,correct,product-lead
+audit-0028,course_skill,cs,course_skill|cs|internal,CSX12,Database and Warehousing,er_entities_attributes,"Entities, attributes and keys",,Entity-relationship modelling,correct,tech-pm,,correct,product-lead
+audit-0029,course_skill,cs,course_skill|cs|internal,CSX34,Information Retrieval,boolean_model,Boolean retrieval model,,Fundamental IR models,correct,tech-pm,,correct,product-lead
+audit-0030,course_skill,cs,course_skill|cs|internal,CSX58,Cryptography,lfsr,Linear feedback shift registers,,Classical and stream ciphers,correct,tech-pm,,correct,product-lead
+audit-0031,course_skill,cs,course_skill|cs|internal,CSX22,Compiler,parser_conflicts,Shift-reduce and reduce-reduce conflicts and their resolution,,Bottom-up parsing,correct,tech-pm,,correct,product-lead
+audit-0032,course_skill,cs,course_skill|cs|internal,CSX37,Social Networks,contagion_opinion_formation,Contagion and opinion formation models,,"Opinion dynamics, dynamic networks and link prediction",correct,tech-pm,,correct,product-lead
+audit-0033,course_skill,cs,course_skill|cs|internal,CSX16,Computer Architecture,risc_vs_cisc,RISC vs. CISC instruction sets,,"Computer types, RISC and CISC, basic components",correct,tech-pm,,correct,product-lead
+audit-0034,course_skill,cs,course_skill|cs|internal,CSX20,Computer Network,udp,UDP,,Transport layer,correct,tech-pm,,correct,product-lead
+audit-0035,course_skill,cs,course_skill|cs|internal,CSX08,Artificial Intelligence Concepts,ai_ethics_societal,"Ethics, societal impact and responsible AI",,"Historical evolution, concepts and subfields of AI",correct,tech-pm,,correct,product-lead
+audit-0036,course_skill,cs,course_skill|cs|internal,CSX10,Optimization Techniques,constrained_optimization_kkt,Constrained optimisation: Lagrangian and KKT conditions,,Optimisation basics for AI and ML,correct,tech-pm,,correct,product-lead
+audit-0037,course_skill,cs,course_skill|cs|internal,CSX06,Algorithm,closest_pair_of_points,Closest pair of points,,Divide and conquer,correct,tech-pm,,correct,product-lead
+audit-0038,course_skill,cs,course_skill|cs|internal,CSX15,Data Analytics and Visualization,da_acf_pacf,Autocorrelation and partial autocorrelation,,Time series analysis,correct,tech-pm,,correct,product-lead
+audit-0039,course_skill,design,course_skill|design|external,des_l1_people,People,des_design_thinking,Design thinking,,Framing a problem,correct,tech-pm,,correct,product-lead
+audit-0040,course_skill,design,course_skill|design|external,des_l1_people,People,des_alt_text,Alt text,,Accessibility,correct,tech-pm,,correct,product-lead
+audit-0041,course_skill,design,course_skill|design|external,des_l1_portfolio,Portfolio,des_giving_and_receiving_feedback,Giving & receiving feedback,,Design critique round,correct,tech-pm,,correct,product-lead
+audit-0042,course_skill,econ,course_skill|econ|internal,HSX39,Probability and Stochastic Processes,laws_of_large_numbers,Weak and strong laws of large numbers,,Convergence and limit theorems,correct,tech-pm,,correct,product-lead
+audit-0043,course_skill,econ,course_skill|econ|internal,HSX52,Health Economics,health_service_market,Market for health services,,Overview of health economics,correct,tech-pm,,correct,product-lead
+audit-0044,course_skill,econ,course_skill|econ|internal,HSX61,Corporate Finance,bankruptcy_costs,The costs of bankruptcy and financial distress,,Financial distress and the trade-off theory,correct,tech-pm,,correct,product-lead
+audit-0045,course_skill,econ,course_skill|econ|internal,HSX73,Wealth Management,wm_estate_planning_objectives,Estate planning objectives and tools,,Estate and Tax Planning,correct,tech-pm,,correct,product-lead
+audit-0046,course_skill,econ,course_skill|econ|internal,HSX72,Financial Market and Derivative,futures_vs_forwards,How futures markets differ from forwards,,Forward and futures markets,wrong,tech-pm,,correct,product-lead
+audit-0047,course_skill,econ,course_skill|econ|internal,HSX57,Advanced Macroeconomics,precautionary_saving_income_risk,Precautionary saving under income risk,,Self Insurance and Incomplete Markets,correct,tech-pm,,correct,product-lead
+audit-0048,course_skill,econ,course_skill|econ|internal,HSX55,Labour Economics,child_labour_credit_constraints,Child labour and credit constraints on families,,Labour migration and child labour,correct,tech-pm,,correct,product-lead
+audit-0049,course_skill,econ,course_skill|econ|internal,HSX53,Game Theory,iterated_conditional_dominance,Iterated conditional dominance,,Solution Concepts for Extensive-form Games,correct,tech-pm,,correct,product-lead
+audit-0050,course_skill,econ,course_skill|econ|internal,HSX42,Macroeconomic Theory,open_economy_is_lm_policy,Monetary and fiscal policy in an open economy,,IS-LM model and open economy macroeconomics,correct,tech-pm,,correct,product-lead
+audit-0051,course_skill,econ,course_skill|econ|internal,HSX41,Microeconomic Theory,equity_efficiency_tradeoff,Equity-efficiency trade-off,,Welfare Theories,correct,tech-pm,,correct,product-lead
+audit-0052,course_skill,econ,course_skill|econ|internal,HSX44,Econometrics - II,difference_operator_lag,Difference and lag operators,,Notion of difference and differential equations; realizations and ensembles,correct,tech-pm,,correct,product-lead
+audit-0053,course_skill,econ,course_skill|econ|internal,HSX56,Business Law and Economics,criminal_deterrence_definition,Defining criminal deterrence,,Crime and Punishment,correct,tech-pm,,correct,product-lead
+audit-0054,course_skill,econ,course_skill|econ|internal,HSX72,Financial Market and Derivative,options_insurance_strategies,Insurance strategies with options,,Plain vanilla options and basic strategies,correct,tech-pm,,correct,product-lead
+audit-0055,course_skill,econ,course_skill|econ|internal,HSX59,Behavioural Economics and Finance,availability_heuristic,Availability heuristic,,Heuristics and Biases: Challenges for Rationality,correct,tech-pm,,correct,product-lead
+audit-0056,course_skill,econ,course_skill|econ|internal,HSX50,Critical Economic Reading and Seminar,seminal_historical_context,Placing a paper in the debate of its time,,Critical evaluation of seminal works,correct,tech-pm,,correct,product-lead
+audit-0057,course_skill,econ,course_skill|econ|internal,HSX41,Microeconomic Theory,oligopoly_strategic_interdependence,Oligopoly: few sellers and strategic interdependence,,Oligopoly and Duopoly,correct,tech-pm,,correct,product-lead
+audit-0058,course_skill,econ,course_skill|econ|internal,HSX41,Microeconomic Theory,hicks_compensated_demand,Hicksian (compensated) demand from expenditure minimisation,,Consumer Behaviour,correct,tech-pm,,correct,product-lead
+audit-0059,course_skill,econ,course_skill|econ|internal,HSX49,Environmental Economics,cost_effectiveness_policy,Cost-effectiveness of climate policies,,"Policy instruments: carbon tax, cap-and-trade and induced innovation",correct,tech-pm,,correct,product-lead
+audit-0060,course_skill,econ,course_skill|econ|internal,HSX54,Energy Economics,energy_carriers_development_stage,Energy carriers in developing and developed economies,,Introduction and Background,correct,tech-pm,,correct,product-lead
+audit-0061,course_skill,econ,course_skill|econ|internal,HSX36,Fundamentals of Economics,consumer_surplus,Consumer's surplus as willingness to pay minus price,,Consumer's Surplus and Producer's Surplus,correct,tech-pm,,correct,product-lead
+audit-0062,course_skill,econ,course_skill|econ|internal,HSX43,Econometrics -I,random_effects_gls,Random effects as GLS with a composite error term,,"Error Components, Fixed and Random Effects",correct,tech-pm,,correct,product-lead
+audit-0063,course_skill,econ,course_skill|econ|internal,HSX71,Mechanism Design,optimal_reserve_price,Optimal reserve prices,,Optimal mechanisms with one and many agents,correct,tech-pm,,correct,product-lead
+audit-0064,course_skill,founder,course_skill|founder|external,fnd_l1_customers,Customers,fnd_riskiest_assumption,Riskiest assumption,,Framing a problem,correct,tech-pm,,correct,product-lead
+audit-0065,course_skill,founder,course_skill|founder|external,fnd_l1_business,Business,fnd_unit_economics_cac,CAC,,Unit economics,correct,tech-pm,,correct,product-lead
+audit-0066,course_skill,founder,course_skill|founder|external,fnd_l1_customers,Customers,fnd_open_ended_questions,Open-ended questions,,Customer interviews,correct,tech-pm,,correct,product-lead
+audit-0067,course_skill,me,course_skill|me|internal,MEX44,Energy Engineering,biomass_fuel_conversion,"Biomass as a fuel: calorific value, moisture and conversion routes",,"Wind, ocean, geothermal and biomass energy",correct,tech-pm,,correct,product-lead
+audit-0068,course_skill,me,course_skill|me|internal,MEX49,Internal Combustion Engines,angular_speed_sensing,Angular displacement and speed with encoders and tachogenerators,,Measurement and testing of engine performance parameters,correct,tech-pm,,correct,product-lead
+audit-0069,course_skill,me,course_skill|me|internal,MEX13,Fluid Mechanics,stream_function,Stream function and its physical meaning,,Potential flows,correct,tech-pm,,correct,product-lead
+audit-0070,course_skill,me,course_skill|me|internal,MEX53,Hydraulic Machines,muschel_characteristics,Muschel curves: efficiency over a speed and discharge map,,Performance characteristics,correct,tech-pm,,correct,product-lead
+audit-0071,course_skill,me,course_skill|me|internal,MEX32,System Dynamics and Control,first_order_time_constant,First-order instruments and their time constant,,Fundamentals of system,correct,tech-pm,,correct,product-lead
+audit-0072,course_skill,me,course_skill|me|internal,MEX05,Dynamics,eulerian_angles_equations_of_motion,Equations of motion in Eulerian angles,,"Potential energy, conservation principles, Euler equations of motion and Eulerian angles",correct,tech-pm,,correct,product-lead
+audit-0073,course_skill,me,course_skill|me|internal,MEX62,Industrial Automation,clamping_release_circuit,Clamping and releasing a workpiece with a control circuit,,"Control circuits for clamping, releasing, counting, stopping and safety",correct,tech-pm,,correct,product-lead
+audit-0074,course_skill,me,course_skill|me|internal,MEX13,Fluid Mechanics,buoyancy_floating_stability,Buoyant force and stability of floating and submerged bodies,,Fluid statics,correct,tech-pm,,correct,product-lead
+audit-0075,course_skill,me,course_skill|me|internal,MEX43,Mathematical Modelling of Computer Aided Design,distance_angle_surface_evaluation,"Distance and angle calculations, including surface normals",,Geometric Interrogation,correct,tech-pm,,correct,product-lead
+audit-0076,course_skill,me,course_skill|me|internal,MEX49,Internal Combustion Engines,engine_friction_lubrication,"Engine friction, lubrication mechanism and lubrication systems",,"Engine ignition, cooling and lubrication system",correct,tech-pm,,correct,product-lead
+audit-0077,course_skill,me,course_skill|me|internal,MEX20,Mechanical Measurements and Instrumentation,sampling_rate_nyquist,Sampling rate and the Nyquist sampling frequency,,Digitisation and data acquisition,correct,tech-pm,,correct,product-lead
+audit-0078,course_skill,me,course_skill|me|internal,MEX24,Manufacturing Technology - I,coring_segregation,Coring and solute segregation in alloy solidification,,Solidification of casting,correct,tech-pm,,correct,product-lead
+audit-0079,course_skill,me,course_skill|me|internal,MEX52,Failure Analysis of Engineering Materials,xrd_phase_identification,Identifying crystalline phases with X-ray diffraction,,Analysis of Failure Causes,correct,tech-pm,,correct,product-lead
+audit-0080,course_skill,me,course_skill|me|internal,MEX20,Mechanical Measurements and Instrumentation,second_order_natural_damping,Second-order instruments: natural frequency and damping ratio,,Dynamic performance and instrument types,correct,tech-pm,,correct,product-lead
+audit-0081,course_skill,me,course_skill|me|internal,MEX12,Thermodynamics,dalton_partial_pressure,Dalton's law and partial pressures,,Properties of mixtures of ideal gases,correct,tech-pm,,correct,product-lead
+audit-0082,course_skill,me,course_skill|me|internal,MEX18,Heat and Mass Transfer,hydrodynamic_boundary_layer,Hydrodynamic boundary layer thickness and growth over a surface,,Convection,correct,tech-pm,,correct,product-lead
+audit-0083,course_skill,me,course_skill|me|internal,MEX33,Manufacturing Technology - II,grinding_setting_operations,Grinding machine setting and operations,,Setting and operations on machines,correct,tech-pm,,correct,product-lead
+audit-0084,course_skill,me,course_skill|me|internal,MEX17,Kinematics and Dynamics of Machines,spatial_rotation_matrices_links,Rotation matrices for link orientation in spatial mechanisms,,Analytical and computer-aided kinematic analysis,correct,tech-pm,,correct,product-lead
+audit-0085,course_skill,me,course_skill|me|internal,MEX14,Engineering Materials,polymer_thermoplastic_thermoset,Thermoplastic and thermoset polymers,,Non-metals/New materials,correct,tech-pm,,correct,product-lead
+audit-0086,course_skill,me,course_skill|me|internal,MEX19,Mechanics of Solids,strain_energy_axial_torsion,Strain energy due to axial load and torsion,,Energy Methods,correct,tech-pm,,correct,product-lead
+audit-0087,goal_skill,cs,goal_skill|cs|goal_ai_engineer|0.4,goal_ai_engineer,AI engineer,x_roc_auc,ROC-AUC,0.4,Metrics,correct,tech-pm,,correct,product-lead
+audit-0088,goal_skill,cs,goal_skill|cs|goal_ai_engineer|0.4,goal_ai_engineer,AI engineer,x_time_series_arima,ARIMA,0.4,Time Series,correct,tech-pm,,correct,product-lead
+audit-0089,goal_skill,cs,goal_skill|cs|goal_ai_engineer|0.4,goal_ai_engineer,AI engineer,x_big_data_sql,SQL,0.4,Big Data,correct,tech-pm,,correct,product-lead
+audit-0090,goal_skill,cs,goal_skill|cs|goal_ai_engineer|0.7,goal_ai_engineer,AI engineer,x_random_variables,Random variables,0.7,Probability,correct,tech-pm,,correct,product-lead
+audit-0091,goal_skill,cs,goal_skill|cs|goal_ai_engineer|0.7,goal_ai_engineer,AI engineer,positional_encoding,Positional encoding,0.7,Advanced topics; Transformers and neural language models; Transformers,correct,tech-pm,,correct,product-lead
+audit-0092,goal_skill,cs,goal_skill|cs|goal_ai_engineer|0.7,goal_ai_engineer,AI engineer,x_inference_optimization_vllm,vLLM,0.7,Inference Optimization,correct,tech-pm,,correct,product-lead
+audit-0093,goal_skill,cs,goal_skill|cs|goal_ai_engineer|1.0,goal_ai_engineer,AI engineer,loss_functions,Cost functions: MSE and cross-entropy,1,Deep feed-forward networks; Metrics,correct,tech-pm,,correct,product-lead
+audit-0094,goal_skill,cs,goal_skill|cs|goal_ai_engineer|1.0,goal_ai_engineer,AI engineer,x_self_attention,Self-attention,1,Transformers,correct,tech-pm,,correct,product-lead
+audit-0095,goal_skill,cs,goal_skill|cs|goal_ai_engineer|1.0,goal_ai_engineer,AI engineer,mlp_architecture,Multilayer perceptron architecture,1,Deep feed-forward networks; Neural Network Basics,correct,tech-pm,,correct,product-lead
+audit-0096,goal_skill,cs,goal_skill|cs|goal_gate_cs|0.2,goal_gate_cs,GATE CS,needleman_wunsch,Global alignment: Needleman-Wunsch,0.2,Sequence alignment and mining,correct,tech-pm,,correct,product-lead
+audit-0097,goal_skill,cs,goal_skill|cs|goal_gate_cs|0.2,goal_gate_cs,GATE CS,x_relational_dbs_postgresql,PostgreSQL,0.2,Relational DBs,wrong,tech-pm,,correct,product-lead
+audit-0098,goal_skill,cs,goal_skill|cs|goal_gate_cs|0.2,goal_gate_cs,GATE CS,markov_chains_basics,Markov chains and stationary distributions,0.2,Bayesian computation,correct,tech-pm,,correct,product-lead
+audit-0099,goal_skill,cs,goal_skill|cs|goal_gate_cs|0.4,goal_gate_cs,GATE CS,x_sessions_and_cookies,Sessions & cookies,0.4,Auth,correct,tech-pm,,correct,product-lead
+audit-0100,goal_skill,cs,goal_skill|cs|goal_gate_cs|0.4,goal_gate_cs,GATE CS,superscalar,Superscalar architecture,0.4,Advanced architectures,correct,tech-pm,,correct,product-lead
+audit-0101,goal_skill,cs,goal_skill|cs|goal_gate_cs|0.4,goal_gate_cs,GATE CS,network_topologies,Network topologies,0.4,Physical layer,correct,tech-pm,,correct,product-lead
+audit-0102,goal_skill,cs,goal_skill|cs|goal_gate_cs|0.7,goal_gate_cs,GATE CS,x_speed_arithmetic,Speed arithmetic,0.7,Mental Arithmetic,correct,tech-pm,,correct,product-lead
+audit-0103,goal_skill,cs,goal_skill|cs|goal_gate_cs|0.7,goal_gate_cs,GATE CS,hamming_code,Error-correcting codes: Hamming code and code distance,0.7,Number systems and codes,correct,tech-pm,,correct,product-lead
+audit-0104,goal_skill,cs,goal_skill|cs|goal_gate_cs|0.7,goal_gate_cs,GATE CS,x_recursion_and_backtracking_permutations,Permutations,0.7,Recursion & Backtracking,correct,tech-pm,,correct,product-lead
+audit-0105,goal_skill,cs,goal_skill|cs|goal_gate_cs|1.0,goal_gate_cs,GATE CS,master_theorem,Master Theorem and its three cases,1,Recurrence relations,correct,tech-pm,,correct,product-lead
+audit-0106,goal_skill,cs,goal_skill|cs|goal_gate_cs|1.0,goal_gate_cs,GATE CS,vertex_edge_connectivity,"Vertex and edge connectivity, cut vertices and bridges",1,Connectivity and colouring,correct,tech-pm,,correct,product-lead
+audit-0107,goal_skill,cs,goal_skill|cs|goal_gate_cs|1.0,goal_gate_cs,GATE CS,bst_search_insert,bst_search_insert,1,,correct,tech-pm,,correct,product-lead
+audit-0108,goal_skill,cs,goal_skill|cs|goal_gate_cs|1.0,goal_gate_cs,GATE CS,c_string_char_arrays,c_string_char_arrays,1,,correct,tech-pm,,correct,product-lead
+audit-0109,goal_skill,cs,goal_skill|cs|goal_quant|0.2,goal_quant,Quant,groups,"Groups, subgroups and Lagrange's theorem",0.2,Monoids and groups,correct,tech-pm,,correct,product-lead
+audit-0110,goal_skill,cs,goal_skill|cs|goal_quant|0.2,goal_quant,Quant,ml_definition_tasks,"Definition and tasks: classification, regression, prediction, clustering",0.2,Learning to generalise,correct,tech-pm,,correct,product-lead
+audit-0111,goal_skill,cs,goal_skill|cs|goal_quant|0.2,goal_quant,Quant,amplitude_estimation,Quantum amplitude estimation,0.2,Quantum algorithms,correct,tech-pm,,correct,product-lead
+audit-0112,goal_skill,cs,goal_skill|cs|goal_quant|0.4,goal_quant,Quant,dav_logistic_regression,dav_logistic_regression,0.4,,wrong,tech-pm,,correct,product-lead
+audit-0113,goal_skill,cs,goal_skill|cs|goal_quant|0.4,goal_quant,Quant,complex_vector_spaces,"Complex vector spaces, inner products and unitary matrices",0.4,Quantum mechanics foundations,wrong,tech-pm,,correct,product-lead
+audit-0114,goal_skill,cs,goal_skill|cs|goal_quant|0.4,goal_quant,Quant,lda_qda_gaussian,Linear and quadratic discriminant analysis under Gaussian assumptions,0.4,Discriminant analysis and classification theory,correct,tech-pm,,correct,product-lead
+audit-0115,goal_skill,cs,goal_skill|cs|goal_quant|0.7,goal_quant,Quant,gradient_descent,Gradient descent and learning rate,0.7,Optimisation basics for AI and ML,correct,tech-pm,,correct,product-lead
+audit-0116,goal_skill,cs,goal_skill|cs|goal_quant|0.7,goal_quant,Quant,bias_variance_decomposition,Bias-variance decomposition of expected error,0.7,Learning to generalise,correct,tech-pm,,correct,product-lead
+audit-0117,goal_skill,cs,goal_skill|cs|goal_quant|0.7,goal_quant,Quant,statistical_outliers,Statistical outlier detection,0.7,"Web, spatial, temporal and text mining; privacy and ethics",correct,tech-pm,,correct,product-lead
+audit-0118,goal_skill,cs,goal_skill|cs|goal_quant|1.0,goal_quant,Quant,simulating_distributions,simulating_distributions,1,,correct,tech-pm,,correct,product-lead
+audit-0119,goal_skill,cs,goal_skill|cs|goal_quant|1.0,goal_quant,Quant,uniform_exponential,uniform_exponential,1,,correct,tech-pm,,correct,product-lead
+audit-0120,goal_skill,cs,goal_skill|cs|goal_quant|1.0,goal_quant,Quant,convex_functions,Convex functions and why convexity matters,1,Convexity and optimisation; Optimisation basics for AI and ML; Optimization,correct,tech-pm,,correct,product-lead
+audit-0121,goal_skill,cs,goal_skill|cs|goal_software_engineer|0.2,goal_software_engineer,Software engineer,x_react_native,React Native,0.2,Cross-platform,correct,tech-pm,,correct,product-lead
+audit-0122,goal_skill,cs,goal_skill|cs|goal_software_engineer|0.2,goal_software_engineer,Software engineer,x_cross_platform_flutter,Flutter,0.2,Cross-platform,correct,tech-pm,,correct,product-lead
+audit-0123,goal_skill,cs,goal_skill|cs|goal_software_engineer|0.2,goal_software_engineer,Software engineer,x_android_kotlin,Android/Kotlin,0.2,Native,correct,tech-pm,,correct,product-lead
+audit-0124,goal_skill,cs,goal_skill|cs|goal_software_engineer|0.4,goal_software_engineer,Software engineer,x_debugging_profilers,Profilers,0.4,Debugging,correct,tech-pm,,correct,product-lead
+audit-0125,goal_skill,cs,goal_skill|cs|goal_software_engineer|0.4,goal_software_engineer,Software engineer,x_locks_and_mutexes,Locks & mutexes,0.4,Concurrency,correct,tech-pm,,correct,product-lead
+audit-0126,goal_skill,cs,goal_skill|cs|goal_software_engineer|0.4,goal_software_engineer,Software engineer,x_testing_e2e,E2E,0.4,Testing,correct,tech-pm,,correct,product-lead
+audit-0127,goal_skill,cs,goal_skill|cs|goal_software_engineer|0.7,goal_software_engineer,Software engineer,x_solid_srp,SRP,0.7,SOLID,correct,tech-pm,,correct,product-lead
+audit-0128,goal_skill,cs,goal_skill|cs|goal_software_engineer|0.7,goal_software_engineer,Software engineer,knapsack_01,0/1 knapsack,0.7,Dynamic programming; Dynamic Programming,correct,tech-pm,,correct,product-lead
+audit-0129,goal_skill,cs,goal_skill|cs|goal_software_engineer|0.7,goal_software_engineer,Software engineer,x_web_security_csrf,CSRF,0.7,Web Security,correct,tech-pm,,correct,product-lead
+audit-0130,goal_skill,cs,goal_skill|cs|goal_software_engineer|1.0,goal_software_engineer,Software engineer,x_big_o,Big-O,1,Complexity,correct,tech-pm,,correct,product-lead
+audit-0131,goal_skill,cs,goal_skill|cs|goal_software_engineer|1.0,goal_software_engineer,Software engineer,x_hashmap_hashset,HashMap/HashSet,1,Hashing,correct,tech-pm,,correct,product-lead
+audit-0132,goal_skill,cs,goal_skill|cs|goal_software_engineer|1.0,goal_software_engineer,Software engineer,cap_theorem,CAP theorem,1,Distributed data management; Distributed Theory,correct,tech-pm,,correct,product-lead
+audit-0133,goal_skill,design,goal_skill|design|goal_designer|0.4,goal_designer,Designer,des_typography_readability,Readability,0.4,Typography,correct,tech-pm,,correct,product-lead
+audit-0134,goal_skill,design,goal_skill|design|goal_designer|0.4,goal_designer,Designer,des_type_scale,Type scale,0.4,Typography,correct,tech-pm,,correct,product-lead
+audit-0135,goal_skill,design,goal_skill|design|goal_designer|0.4,goal_designer,Designer,des_font_pairing,Font pairing,0.4,Typography,correct,tech-pm,,correct,product-lead
+audit-0136,goal_skill,design,goal_skill|design|goal_designer|0.7,goal_designer,Designer,des_keyboard_navigation,Keyboard navigation,0.7,Accessibility,correct,tech-pm,,correct,product-lead
+audit-0137,goal_skill,design,goal_skill|design|goal_designer|0.7,goal_designer,Designer,des_focus_order,Focus order,0.7,Accessibility,wrong,tech-pm,,correct,product-lead
+audit-0138,goal_skill,design,goal_skill|design|goal_designer|0.7,goal_designer,Designer,des_working_in_a_design_tool_styles,Styles,0.7,Working in a design tool,correct,tech-pm,,correct,product-lead
+audit-0139,goal_skill,design,goal_skill|design|goal_designer|1.0,goal_designer,Designer,des_hick_s_law,Hick's law,1,Laws of UX,correct,tech-pm,,correct,product-lead
+audit-0140,goal_skill,design,goal_skill|design|goal_designer|1.0,goal_designer,Designer,des_a_case_study_outcome,Outcome,1,A case study,correct,tech-pm,,correct,product-lead
+audit-0141,goal_skill,design,goal_skill|design|goal_designer|1.0,goal_designer,Designer,des_conversation_design,Conversation design,1,Agent experience,correct,tech-pm,,correct,product-lead
+audit-0142,goal_skill,founder,goal_skill|founder|goal_founder|0.4,goal_founder,Founder,fnd_term_sheets_dilution,Dilution,0.4,Term sheets,correct,tech-pm,,correct,product-lead
+audit-0143,goal_skill,founder,goal_skill|founder|goal_founder|0.4,goal_founder,Founder,fnd_term_sheets_vesting,Vesting,0.4,Term sheets,correct,tech-pm,,correct,product-lead
+audit-0144,goal_skill,founder,goal_skill|founder|goal_founder|0.4,goal_founder,Founder,fnd_convertible_notes,Convertible notes,0.4,Term sheets,correct,tech-pm,,correct,product-lead
+audit-0145,goal_skill,founder,goal_skill|founder|goal_founder|0.7,goal_founder,Founder,fnd_content_and_seo,Content & SEO,0.7,Getting users,correct,tech-pm,,correct,product-lead
+audit-0146,goal_skill,founder,goal_skill|founder|goal_founder|0.7,goal_founder,Founder,fnd_sanity_checking_an_estimate,Sanity-checking an estimate,0.7,Market sizing,correct,tech-pm,,correct,product-lead
+audit-0147,goal_skill,founder,goal_skill|founder|goal_founder|0.7,goal_founder,Founder,fnd_tam_sam_som,TAM/SAM/SOM,0.7,Market sizing; Picking a segment,correct,tech-pm,,correct,product-lead
+audit-0148,goal_skill,founder,goal_skill|founder|goal_founder|1.0,goal_founder,Founder,fnd_handling_q_and_a,Handling Q&A,1,Pitching,correct,tech-pm,,correct,product-lead
+audit-0149,goal_skill,founder,goal_skill|founder|goal_founder|1.0,goal_founder,Founder,fnd_problem_statements,Problem statements,1,Framing a problem,correct,tech-pm,,correct,product-lead
+audit-0150,goal_skill,founder,goal_skill|founder|goal_founder|1.0,goal_founder,Founder,fnd_avoiding_leading_questions,Avoiding leading questions,1,Customer interviews,correct,tech-pm,,correct,product-lead
+journey-arrays,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,arrays,Arrays,,"tech | Software engineer (C), AI engineer (C)",correct,tech-pm,,correct,product-lead
+journey-recursion,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,recursion,Recursion,,"tech | Software engineer (C), AI engineer (C)",correct,tech-pm,,correct,product-lead
+journey-search_trees,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,search_trees,Search trees,,"tech | Software engineer (C), AI engineer (S)",correct,tech-pm,,correct,product-lead
+journey-graphs,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,graphs,Graphs,,"tech | Software engineer (C), AI engineer (S)",correct,tech-pm,,correct,product-lead
+journey-scheduling,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,scheduling,Scheduling,,systems | Software engineer (C),correct,tech-pm,,correct,product-lead
+journey-databases,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,databases,Databases,,systems | Software engineer (C),correct,tech-pm,,correct,product-lead
+journey-networks,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,networks,Networks,,systems | Software engineer (S),correct,tech-pm,,correct,product-lead
+journey-code_review,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,code_review,Code review,,"build | Software engineer (S), AI engineer (S)",correct,tech-pm,,correct,product-lead
+journey-deployed_project,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,deployed_project,A deployed project,,build | Software engineer (C),correct,tech-pm,,correct,product-lead
+journey-timed_sets,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,timed_sets,Timed sets,,"tech | Software engineer (C), AI engineer (C)",correct,tech-pm,,correct,product-lead
+journey-mock_rounds,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,mock_rounds,Mock rounds,,"build | Software engineer (C), AI engineer (C)",correct,tech-pm,,correct,product-lead
+journey-linear_algebra,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,linear_algebra,Linear algebra,,maths | AI engineer (C),wrong,tech-pm,,correct,product-lead
+journey-probability,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,probability,Probability,,maths | AI engineer (C),correct,tech-pm,,correct,product-lead
+journey-statistics,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,statistics,Statistics,,maths | AI engineer (S),correct,tech-pm,,correct,product-lead
+journey-regression_classification,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,regression_classification,Regression and classification,,ml | AI engineer (C),correct,tech-pm,,correct,product-lead
+journey-evaluating_model,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,evaluating_model,Evaluating a model,,ml | AI engineer (C),correct,tech-pm,,correct,product-lead
+journey-trained_model,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,trained_model,A trained model end to end,,build | AI engineer (C),correct,tech-pm,,correct,product-lead
+journey-framing_a_problem,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,framing_a_problem,Framing a problem,,"product | Product or founder (C), Designer (S)",correct,tech-pm,,correct,product-lead
+journey-customer_interviews,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,customer_interviews,Customer interviews,,"product | Product or founder (C), Designer (C)",correct,tech-pm,,correct,product-lead
+journey-picking_a_segment,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,picking_a_segment,Picking a segment,,product | Product or founder (S),correct,tech-pm,,correct,product-lead
+journey-metrics,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,metrics,Metrics,,product | Product or founder (C),correct,tech-pm,,correct,product-lead
+journey-prioritising,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,prioritising,Prioritising,,product | Product or founder (S),correct,tech-pm,,correct,product-lead
+journey-prototyping,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,prototyping,Prototyping,,"design | Product or founder (C), Designer (C)",correct,tech-pm,,correct,product-lead
+journey-unit_economics,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,unit_economics,Unit economics,,business | Product or founder (C),correct,tech-pm,,correct,product-lead
+journey-getting_users,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,getting_users,Getting users,,business | Product or founder (S),correct,tech-pm,,correct,product-lead
+journey-pitching,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,pitching,Pitching,,business | Product or founder (C),correct,tech-pm,,correct,product-lead
+journey-first_version,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,first_version,A first version,,business | Product or founder (C),correct,tech-pm,,correct,product-lead
+journey-mock_investor_round,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,mock_investor_round,Mock investor round,,business | Product or founder (C),correct,tech-pm,,correct,product-lead
+journey-visual_hierarchy,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,visual_hierarchy,Visual hierarchy,,design | Designer (C),correct,tech-pm,,correct,product-lead
+journey-layout_spacing,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,layout_spacing,Layout and spacing,,design | Designer (C),correct,tech-pm,,correct,product-lead
+journey-colour_contrast,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,colour_contrast,Colour and contrast,,design | Designer (C),correct,tech-pm,,correct,product-lead
+journey-laws_of_ux,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,laws_of_ux,Laws of UX,,design | Designer (C),correct,tech-pm,,correct,product-lead
+journey-usability_testing,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,usability_testing,Usability testing,,design | Designer (S),correct,tech-pm,,correct,product-lead
+journey-wireframing,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,wireframing,Wireframing,,design | Designer (C),correct,tech-pm,,correct,product-lead
+journey-design_tool,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,design_tool,Working in a design tool,,design | Designer (S),correct,tech-pm,,correct,product-lead
+journey-case_study,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,case_study,A case study,,design | Designer (C),correct,tech-pm,,correct,product-lead
+journey-design_critique,journey_skill_candidate,,,docs/product/journeys.md#appendix-a-journeys-and-cards,PRD Appendix A,design_critique,Design critique round,,design | Designer (C),correct,tech-pm,,correct,product-lead

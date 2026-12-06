@@ -1,5 +1,5 @@
 question_id,graph,question,skills,verdict,note
-n_csx03_2ac938_e978ed9c_d1,common,"A binary tree has root A with children B and C. B has children D and E. C has children F and G. Which traversal visits the nodes in the order A, B, D, E, C, F, G?",Inorder traversal (0.333); Postorder traversal (0.333); Preorder traversal (0.333),,
+n_csx03_2ac938_e978ed9c_d1,common,"A binary tree has root A with children B and C. B has children D and E. C has children F and G. Which traversal visits the nodes in the order A, B, D, E, C, F, G?",Inorder traversal (0.333); Postorder traversal (0.333); Preorder traversal (0.333),y,"confirmed by tech-pm and product-lead, 6 Dec"
 q_mex04_assignment_53ea14_2_118,common,"### PROBLEM 2.118
 
 For the cable system of Problems 2.107 and 2.108, determine the tension in each cable knowing that  $P = 2880 \text{ N}$  and  $Q = -576 \text{ N}$ . ( $Q$  is directed downward).
@@ -72,11 +72,11 @@ x
 
 > **Figure:** A geometric diagram showing two people, A and B, standing at different heights with vertical lines y and x, and horizontal distance segments labeled 40 in. and 80 in.
 >
-> Scientific illustration: Geometric diagram of two people standing at different heights with distance measurements.","Equations of equilibrium (0.5); Force vectors, moments and couples (0.5)",,
-q_hsx41_assignment2023_5d5418_5_3,econ,3. (5 points) Draw the Engel curve for t-shirts. Are t-shirts an inferior or a normal good? What is the income elasticity of the demand for t-shirts?,Income elasticity of demand and Engel curves (0.3); Normal and inferior goods (0.7),,
-q_csx26_ese2024_e90d17_1_iii,cs,(iii) What will happen for high and low values of  $\alpha$ ?,Fitting linear regression by gradient descent (0.7); Learning-rate schedules (0.3),,
-n_csx07_46eb6c_c1711ca4_d1,cs,Which assignment operator is recommended for modelling combinational logic inside an always block?,Blocking vs. non-blocking assignments (0.625); Dataflow (assign) and behavioural (always) modelling (0.375),,
-n_csx06_36ffa4_d2f19476_d1,cs,Which statement about the classes P and NP is correct?,The class NP and polynomial-time verification (0.667); Decision problems and the class P (0.333),,
+> Scientific illustration: Geometric diagram of two people standing at different heights with distance measurements.","Equations of equilibrium (0.5); Force vectors, moments and couples (0.5)",y,"confirmed by tech-pm and product-lead, 6 Dec"
+q_hsx41_assignment2023_5d5418_5_3,econ,3. (5 points) Draw the Engel curve for t-shirts. Are t-shirts an inferior or a normal good? What is the income elasticity of the demand for t-shirts?,Income elasticity of demand and Engel curves (0.3); Normal and inferior goods (0.7),y,"confirmed by tech-pm and product-lead, 6 Dec"
+q_csx26_ese2024_e90d17_1_iii,cs,(iii) What will happen for high and low values of  $\alpha$ ?,Fitting linear regression by gradient descent (0.7); Learning-rate schedules (0.3),y,"confirmed by tech-pm and product-lead, 6 Dec"
+n_csx07_46eb6c_c1711ca4_d1,cs,Which assignment operator is recommended for modelling combinational logic inside an always block?,Blocking vs. non-blocking assignments (0.625); Dataflow (assign) and behavioural (always) modelling (0.375),y,"confirmed by tech-pm and product-lead, 6 Dec"
+n_csx06_36ffa4_d2f19476_d1,cs,Which statement about the classes P and NP is correct?,The class NP and polynomial-time verification (0.667); Decision problems and the class P (0.333),y,"confirmed by tech-pm and product-lead, 6 Dec"
 q_csx13_mse2023_f5735f_2_b,cs,"**Q2 (b).** Consider the following dataset for a binary classification
 
 | Instance | A   | B   | Target class |
@@ -93,8 +93,8 @@ q_csx13_mse2023_f5735f_2_b,cs,"**Q2 (b).** Consider the following dataset for a 
 | 5 | no no | neg |
 | 6 | no no | neg |
 
-Calculate the Information Gain and Gini Index when splitting on A and B. What would be the best split (among A and B) in each case? **12**","Decision trees with ID3 and information gain (0.2); Split criteria: entropy, information gain, Gini (0.8)",,
-q_hsx42_assignment2023_f316ee_2_b_2,econ,"2. [5 Points] Now suppose the central bank wants to control the interest rate. Assuming again that nominal GDP is \$20T, how much money does the central bank need to supply in order to set the interest rate equal to  $i = .05$ ?",IS-LM equilibrium and the effects of monetary and fiscal policy (0.5); LM curve: equilibrium in the money market (0.5),,
+Calculate the Information Gain and Gini Index when splitting on A and B. What would be the best split (among A and B) in each case? **12**","Decision trees with ID3 and information gain (0.2); Split criteria: entropy, information gain, Gini (0.8)",y,"confirmed by tech-pm and product-lead, 6 Dec"
+q_hsx42_assignment2023_f316ee_2_b_2,econ,"2. [5 Points] Now suppose the central bank wants to control the interest rate. Assuming again that nominal GDP is \$20T, how much money does the central bank need to supply in order to set the interest rate equal to  $i = .05$ ?",IS-LM equilibrium and the effects of monetary and fiscal policy (0.5); LM curve: equilibrium in the money market (0.5),y,"confirmed by tech-pm and product-lead, 6 Dec"
 q_mex22_tutorial2025_5d13fc_5,me,"Q5 – Least Squares and Model Evaluation**
 
 **[10]**
@@ -113,25 +113,25 @@ q_mex22_tutorial2025_5d13fc_5,me,"Q5 – Least Squares and Model Evaluation**
 <!-- page 3 -->
 # **[institute]** **MEX22: Data Analytics and Machine Learning for Engineers** **Tutorial 3 – Submission Due: 02/09/2025**
 
-### **",least_squares (0.5); Evaluating a linear fit with residuals and R-squared (0.5),,
+### **",least_squares (0.5); Evaluating a linear fit with residuals and R-squared (0.5),y,"confirmed by tech-pm and product-lead, 6 Dec"
 q_csx31_mse2010_d20da1_5_d,cs,"(D) If a project manager estimates that the effort required for completion of a project to be 50 person-months, then can the project be completed by employing 50 engineers for a period of one month? Justify your answer.
 
 $$3+2+2+3=10$$
 
--","Scheduling: work breakdown, Gantt charts, PERT/CPM (0.5); Estimation: LOC, function points and COCOMO (0.5)",,
-q_hsx36_assignment_d6a198_1,econ,1. What is the Consumer Price Index or CPI?,Inflation: a sustained rise in the general price level (1),,
+-","Scheduling: work breakdown, Gantt charts, PERT/CPM (0.5); Estimation: LOC, function points and COCOMO (0.5)",y,"confirmed by tech-pm and product-lead, 6 Dec"
+q_hsx36_assignment_d6a198_1,econ,1. What is the Consumer Price Index or CPI?,Inflation: a sustained rise in the general price level (1),y,"confirmed by tech-pm and product-lead, 6 Dec"
 q_mex33_mse2022_7f8d56_5,me,"Q5** A planer is used to reduce the thickness from 50 mm to 45 mm of cast iron block having initial dimensions of  $750 \text{ mm} \times 450 \text{ mm} \times 50 \text{ mm}$ . The cutting speed is 1.25 m/sec, the feed is 0.40 mm/stroke and maximum allowable depth of cut is 2 mm. The planer return-stroke time is 50% of the cutting-stroke time. An extra 150 mm must be added before and after the block length for acceleration and deceleration to take place. Assuming the table moves parallel to the long dimension of the part and the time for reversing the table is 0.02 min. How long will it take for machining the cast iron block? [5]
 
------ END -----","Shaper, planer, slotter and broaching machines (1)",,
-n_csx44_fdb52e_cd2b3fae_d1,cs,Which situations favour a conventional database over a blockchain? Select all that apply.,Blockchain use cases: when a blockchain beats a database (1),,
-q_hsx41_assignment2023_66da77_4_1,econ,"1. (3 Points) Derive the aggregate demand for milk,  $Q_d$ , as a function of price  $p$  and the size of the population  $N$ .",Demand schedule and the downward-sloping demand curve (1),,
+----- END -----","Shaper, planer, slotter and broaching machines (1)",y,"confirmed by tech-pm and product-lead, 6 Dec"
+n_csx44_fdb52e_cd2b3fae_d1,cs,Which situations favour a conventional database over a blockchain? Select all that apply.,Blockchain use cases: when a blockchain beats a database (1),y,"confirmed by tech-pm and product-lead, 6 Dec"
+q_hsx41_assignment2023_66da77_4_1,econ,"1. (3 Points) Derive the aggregate demand for milk,  $Q_d$ , as a function of price  $p$  and the size of the population  $N$ .",Demand schedule and the downward-sloping demand curve (1),y,"confirmed by tech-pm and product-lead, 6 Dec"
 q_csx20_mse2012_fc045f_1_a,cs,"(a) Suppose a router receives an IP packet containing 600 data bytes and has to forward the packet to a network with maximum transmission unit of 200 bytes. Assume that the IP header is 20 bytes long. Show the fragments that the router creates and specify the relevant values in each fragment header (i.e., total length, fragment offset, and more bit). [4]
--","IPv4 datagram format, forwarding and fragmentation (1)",,
+-","IPv4 datagram format, forwarding and fragmentation (1)",y,"confirmed by tech-pm and product-lead, 6 Dec"
 q_mex04_ese2024_e8dd3c_2_d,common,"(d) the **average shearing stress** (in MPa) in the pin at B, and specify if the pin is under single shear, double shear, or other conditions. [4+1]
--",Normal and shear stress (1),,
+-",Normal and shear stress (1),y,"confirmed by tech-pm and product-lead, 6 Dec"
 q_hsx40_other_188b9f_1_b,econ,"B. Development includes improvement in education and health.
-  -",Development as capability and freedom (1),,
+  -",Development as capability and freedom (1),y,"confirmed by tech-pm and product-lead, 6 Dec"
 q_csx20_mse2012_fc045f_3_c,cs,"(c) Sequence numbers are frequently used in routing protocols. Describe three different ways of generating sequence numbers. [3]
--",Link-state routing and OSPF (1),,
-n_csx06_36ffa4_02cee2f1_d1,cs,"In the output loop of counting sort, the input is scanned from the last position j = n down to j = 1. Each element is written to the output at its count position, and that count is then decreased by 1. What is the purpose of this order?",Counting sort (1),,
-q_chx02_mse2026_b4689d_6,common,"6. The cell  $\text{Zn(s)} | \text{ZnCl}_2 (0.0050 \text{ mol kg}^{-1}) | \text{Hg}_2\text{Cl}_2\text{(s)} | \text{Hg(l)}$  operates according to the reaction:  $\text{Hg}_2\text{Cl}_2\text{(s)} + \text{Zn(s)} \rightarrow 2\text{Hg(l)} + 2\text{Cl}^-(\text{aq}) + \text{Zn}^{2+}(\text{aq})$ . Given  $E^\ominus(\text{Zn}^2+/\text{Zn}) = -0.7628 \text{ V}$ ,  $E^\ominus(\text{Hg}_2\text{Cl}_2/\text{Hg}) = +0.2676 \text{ V}$ , and the measured emf  $E = +1.2272 \text{ V}$ , find the mean ionic activity coefficient of  $\text{ZnCl}_2$ .","Electrochemical cells, electrode potentials and the Nernst equation (1)",,
+-",Link-state routing and OSPF (1),y,"confirmed by tech-pm and product-lead, 6 Dec"
+n_csx06_36ffa4_02cee2f1_d1,cs,"In the output loop of counting sort, the input is scanned from the last position j = n down to j = 1. Each element is written to the output at its count position, and that count is then decreased by 1. What is the purpose of this order?",Counting sort (1),y,"confirmed by tech-pm and product-lead, 6 Dec"
+q_chx02_mse2026_b4689d_6,common,"6. The cell  $\text{Zn(s)} | \text{ZnCl}_2 (0.0050 \text{ mol kg}^{-1}) | \text{Hg}_2\text{Cl}_2\text{(s)} | \text{Hg(l)}$  operates according to the reaction:  $\text{Hg}_2\text{Cl}_2\text{(s)} + \text{Zn(s)} \rightarrow 2\text{Hg(l)} + 2\text{Cl}^-(\text{aq}) + \text{Zn}^{2+}(\text{aq})$ . Given  $E^\ominus(\text{Zn}^2+/\text{Zn}) = -0.7628 \text{ V}$ ,  $E^\ominus(\text{Hg}_2\text{Cl}_2/\text{Hg}) = +0.2676 \text{ V}$ , and the measured emf  $E = +1.2272 \text{ V}$ , find the mean ionic activity coefficient of  $\text{ZnCl}_2$ .","Electrochemical cells, electrode potentials and the Nernst equation (1)",y,"confirmed by tech-pm and product-lead, 6 Dec"

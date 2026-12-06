@@ -1,0 +1,200 @@
+{"key": "AI & DS|autocad_isometric|autocad_basics", "label": "y", "note": ""}
+{"key": "AI & DS|bayesian_case_studies|hierarchical_normal_model", "label": "y", "note": ""}
+{"key": "AI & DS|bellman_ford|dijkstra", "label": "y", "note": ""}
+{"key": "AI & DS|belt_friction|dry_friction", "label": "y", "note": ""}
+{"key": "AI & DS|bloch_sphere|dirac_notation", "label": "y", "note": ""}
+{"key": "AI & DS|c_pass_by_reference|c_pass_by_value", "label": "y", "note": ""}
+{"key": "AI & DS|c_runtime_debugging|c_compile_errors", "label": "y", "note": ""}
+{"key": "AI & DS|cda_lossless|huffman_encoding", "label": "y", "note": ""}
+{"key": "AI & DS|constituency_parsing|cfg_design", "label": "y", "note": ""}
+{"key": "AI & DS|contextual_embeddings|neural_network_intro", "label": "y", "note": ""}
+{"key": "AI & DS|correlation_sampling|simple_partial_multiple_correlation", "label": "y", "note": ""}
+{"key": "AI & DS|damped_forced_oscillations|simple_harmonic_oscillator", "label": "y", "note": ""}
+{"key": "AI & DS|deep_learning_big_data|mlp_architecture", "label": "y", "note": ""}
+{"key": "AI & DS|dqn|mlp_architecture", "label": "y", "note": ""}
+{"key": "AI & DS|email_social_forensics|data_collection_scope", "label": "y", "note": ""}
+{"key": "AI & DS|gmm_em|parametric_density_estimation", "label": "y", "note": ""}
+{"key": "AI & DS|graph_isomorphism|functions_discrete", "label": "y", "note": ""}
+{"key": "AI & DS|graph_processing_pregel|bfs", "label": "y", "note": ""}
+{"key": "AI & DS|hash_security_properties|hashes_macs_signatures", "label": "y", "note": ""}
+{"key": "AI & DS|hierarchical_document_clustering|kmeans_documents", "label": "y", "note": ""}
+{"key": "AI & DS|insertion_sort|c_nested_loops", "label": "y", "note": ""}
+{"key": "AI & DS|kg_building|relation_extraction", "label": "y", "note": ""}
+{"key": "AI & DS|kirchhoff_laws|circuit_elements", "label": "y", "note": ""}
+{"key": "AI & DS|lifecycle_data_preparation|missing_values_outliers", "label": "y", "note": ""}
+{"key": "AI & DS|linear_regression_gradient_descent|linear_regression_intro", "label": "y", "note": ""}
+{"key": "AI & DS|mips_branches_procedures|recursion_call_stack", "label": "y", "note": ""}
+{"key": "AI & DS|mobile_forensics|acquisition_methods_tools", "label": "y", "note": ""}
+{"key": "AI & DS|naive_bayes_text|naive_bayes_ai", "label": "y", "note": ""}
+{"key": "AI & DS|nonparametric_bayes|bayesian_vs_nonbayesian_ml", "label": "y", "note": ""}
+{"key": "AI & DS|normal_shear_stress|free_body_diagrams", "label": "y", "note": ""}
+{"key": "AI & DS|np_hard|np_complete", "label": "y", "note": ""}
+{"key": "AI & DS|opamp_ideal_model|small_signal_amplifiers", "label": "y", "note": ""}
+{"key": "AI & DS|oscillator_phase_space|generalised_coordinates_phase_space", "label": "y", "note": ""}
+{"key": "AI & DS|overfitting_underfitting|train_test_split_cv", "label": "y", "note": ""}
+{"key": "AI & DS|pr_normalization_noise|feature_scaling_encoding", "label": "y", "note": ""}
+{"key": "AI & DS|prolog_facts_rules|rules_of_inference", "label": "y", "note": ""}
+{"key": "AI & DS|pso_performance|pso_implementation", "label": "y", "note": ""}
+{"key": "AI & DS|ram_rom_types|encoders_decoders", "label": "y", "note": ""}
+{"key": "AI & DS|random_walk_embeddings|stochastic_gradient_descent", "label": "y", "note": ""}
+{"key": "AI & DS|rc4|stream_cipher_basics", "label": "y", "note": ""}
+{"key": "AI & DS|recursion_base_and_recursive_case|c_function_definition_call", "label": "y", "note": ""}
+{"key": "AI & DS|smart_contracts_solidity|kotlin_java_basics", "label": "y", "note": ""}
+{"key": "AI & DS|social_network_security|phishing", "label": "y", "note": ""}
+{"key": "AI & DS|static_members|defining_classes", "label": "y", "note": ""}
+{"key": "AI & DS|structure_visualization_modelling|protein_structure_levels", "label": "y", "note": ""}
+{"key": "AI & DS|surface_development|sectional_views", "label": "y", "note": ""}
+{"key": "AI & DS|synthesis_characterization|spectroscopic_elucidation", "label": "y", "note": ""}
+{"key": "AI & DS|thresholding_region_segmentation|histogram_enhancement", "label": "y", "note": ""}
+{"key": "AI & DS|time_space_complexity_tm|tm_variants", "label": "y", "note": ""}
+{"key": "AI & DS|titrations|coordination_compounds", "label": "y", "note": ""}
+{"key": "CSE|adjacency_matrix|c_2d_arrays", "label": "y", "note": ""}
+{"key": "CSE|audio_compression_mp3|dct_transform_coding", "label": "y", "note": ""}
+{"key": "CSE|bayesian_case_studies|hierarchical_normal_model", "label": "y", "note": ""}
+{"key": "CSE|blockchain_attacks|bitcoin_network_mining", "label": "y", "note": ""}
+{"key": "CSE|blockchain_research_topics|proof_of_stake", "label": "y", "note": ""}
+{"key": "CSE|brute_force|growth_rate_ordering", "label": "y", "note": ""}
+{"key": "CSE|closest_pair_of_points|divide_and_conquer_pattern", "label": "y", "note": ""}
+{"key": "CSE|cluster_evaluation|kmeans_algorithm", "label": "y", "note": ""}
+{"key": "CSE|contiguous_allocation|logical_physical_addresses", "label": "y", "note": ""}
+{"key": "CSE|cycloidal_curves|drafting_tools_sheets", "label": "y", "note": ""}
+{"key": "CSE|data_cube_computation|olap_operations", "label": "y", "note": ""}
+{"key": "CSE|data_transformation_normalization|feature_scaling_encoding", "label": "y", "note": ""}
+{"key": "CSE|decoder_only_transformer|transformer_blocks", "label": "y", "note": ""}
+{"key": "CSE|dw_architecture|oltp_vs_olap", "label": "y", "note": ""}
+{"key": "CSE|exact_equations_integrating_factor|separable_linear_first_order", "label": "y", "note": ""}
+{"key": "CSE|fff_printing|fff_modelling_slicing", "label": "y", "note": ""}
+{"key": "CSE|fictitious_forces|angular_velocity_vector", "label": "y", "note": ""}
+{"key": "CSE|fol_inference|unification", "label": "y", "note": ""}
+{"key": "CSE|frame_allocation_thrashing|page_replacement", "label": "y", "note": ""}
+{"key": "CSE|genome_context_methods|sequence_databases", "label": "y", "note": ""}
+{"key": "CSE|hash_functions|c_1d_arrays", "label": "y", "note": ""}
+{"key": "CSE|hive|hdfs_yarn", "label": "y", "note": ""}
+{"key": "CSE|instruction_cycle|instruction_codes_formats", "label": "y", "note": ""}
+{"key": "CSE|knapsack_01|memoization_vs_tabulation", "label": "y", "note": ""}
+{"key": "CSE|kubernetes_orchestration|containers_docker", "label": "y", "note": ""}
+{"key": "CSE|las_vegas_monte_carlo|case_analysis", "label": "y", "note": ""}
+{"key": "CSE|least_squares_normal_equation|matrix_inverse", "label": "y", "note": ""}
+{"key": "CSE|merge_sort|recursion_tracing", "label": "y", "note": ""}
+{"key": "CSE|merkle_trees|binary_tree_representation", "label": "y", "note": ""}
+{"key": "CSE|message_passing|adjacency_list", "label": "y", "note": ""}
+{"key": "CSE|metric_tsp_approx|preorder_traversal", "label": "y", "note": ""}
+{"key": "CSE|misclassification_cost|lda_qda_gaussian", "label": "y", "note": ""}
+{"key": "CSE|model_comparison_waic_loo|posterior_predictive_checks", "label": "y", "note": ""}
+{"key": "CSE|multivariate_regression|least_squares_normal_equation", "label": "y", "note": ""}
+{"key": "CSE|mvn_linear_functions|mvn_joint_marginal_conditional", "label": "y", "note": ""}
+{"key": "CSE|nat_dhcp|ipv4_subnetting_cidr", "label": "y", "note": ""}
+{"key": "CSE|nonparametric_regression|linear_regression_gradient_descent", "label": "y", "note": ""}
+{"key": "CSE|np_complete|polynomial_reductions", "label": "y", "note": ""}
+{"key": "CSE|picard_iteration|separable_linear_first_order", "label": "y", "note": ""}
+{"key": "CSE|polynomial_reductions|class_np", "label": "y", "note": ""}
+{"key": "CSE|ram_rom_types|encoders_decoders", "label": "y", "note": ""}
+{"key": "CSE|regular_grammars|nfa_to_dfa", "label": "y", "note": ""}
+{"key": "CSE|sand_moulding|wood_pattern_making", "label": "y", "note": ""}
+{"key": "CSE|selection_sort|c_nested_loops", "label": "y", "note": ""}
+{"key": "CSE|spectroscopic_elucidation|stereo_regio_chemistry", "label": "y", "note": ""}
+{"key": "CSE|superposition_source_transformation|kirchhoff_laws", "label": "y", "note": ""}
+{"key": "CSE|thread_synchronization|monitors_condition_variables", "label": "y", "note": ""}
+{"key": "CSE|uniform_exponential|expectation_variance", "label": "y", "note": ""}
+{"key": "CSE|waves_2d_3d|laplacian_curvilinear", "label": "y", "note": ""}
+{"key": "CSE|zipf_heaps_laws|inverted_index", "label": "y", "note": ""}
+{"key": "Economics|banking_crises|credit_creation_multipliers", "label": "y", "note": ""}
+{"key": "Economics|bayes_binomial_beta|prior_posterior_conjugate", "label": "y", "note": ""}
+{"key": "Economics|black_scholes_model|normal_distribution", "label": "y", "note": ""}
+{"key": "Economics|bst_delete|inorder_traversal", "label": "y", "note": ""}
+{"key": "Economics|bubble_sort|c_nested_loops", "label": "y", "note": ""}
+{"key": "Economics|budget_deficit_vs_fiscal_deficit|current_capital_account", "label": "y", "note": ""}
+{"key": "Economics|c_error_handling|c_function_definition_call", "label": "y", "note": ""}
+{"key": "Economics|c_pass_by_reference|c_pass_by_value", "label": "y", "note": ""}
+{"key": "Economics|c_scope_lifetime|c_function_definition_call", "label": "y", "note": ""}
+{"key": "Economics|chi_square_distribution|normal_distribution", "label": "y", "note": ""}
+{"key": "Economics|child_labour_credit_constraints|credit_market_imperfections", "label": "y", "note": ""}
+{"key": "Economics|circular_linked_list|singly_linked_list", "label": "y", "note": ""}
+{"key": "Economics|conformational_analysis|stereo_regio_chemistry", "label": "y", "note": ""}
+{"key": "Economics|cost_effectiveness_policy|cost_concepts", "label": "y", "note": ""}
+{"key": "Economics|data_cleaning_pandas|pandas_dataframes", "label": "y", "note": ""}
+{"key": "Economics|df_test|unit_root_process", "label": "y", "note": ""}
+{"key": "Economics|diamond_overlapping_generations|solow_model_steady_state", "label": "y", "note": ""}
+{"key": "Economics|env_goods_demand_supply|supply_curve", "label": "y", "note": ""}
+{"key": "Economics|expected_utility_lotteries|expectation_variance", "label": "y", "note": ""}
+{"key": "Economics|extended_hedging_beyond_delta|dynamic_delta_hedging", "label": "y", "note": ""}
+{"key": "Economics|force_vectors_moments|matrix_operations", "label": "y", "note": ""}
+{"key": "Economics|forecast_over_underreaction|analyst_forecast_bias", "label": "y", "note": ""}
+{"key": "Economics|free_body_diagrams|force_vectors_moments", "label": "y", "note": ""}
+{"key": "Economics|geometric_negative_binomial|binomial_distribution", "label": "y", "note": ""}
+{"key": "Economics|inertia_tensor_principal_axes|eigenvalues_eigenvectors", "label": "y", "note": ""}
+{"key": "Economics|laplacian_curvilinear|orthogonal_coordinates", "label": "y", "note": ""}
+{"key": "Economics|laws_of_large_numbers|modes_of_convergence", "label": "y", "note": ""}
+{"key": "Economics|marshall_time_periods|marshall_supply_demand", "label": "y", "note": ""}
+{"key": "Economics|matrix_inverse|determinants", "label": "y", "note": ""}
+{"key": "Economics|matrix_inverse|elementary_row_operations", "label": "y", "note": ""}
+{"key": "Economics|mvn_marginals_conditionals|mvn_density_contours", "label": "y", "note": ""}
+{"key": "Economics|nodal_mesh_analysis|kirchhoff_laws", "label": "y", "note": ""}
+{"key": "Economics|nonlinear_pricing_tariffs|monopoly_profit_maximisation", "label": "y", "note": ""}
+{"key": "Economics|picard_iteration|separable_linear_first_order", "label": "y", "note": ""}
+{"key": "Economics|process_selection_assembly|fff_printing", "label": "y", "note": ""}
+{"key": "Economics|projections_vanishing_points|transforms_3d", "label": "y", "note": ""}
+{"key": "Economics|proportion_test|binomial_distribution", "label": "y", "note": ""}
+{"key": "Economics|prospect_value_function|risk_aversion_concave_utility", "label": "y", "note": ""}
+{"key": "Economics|repeated_games_stage_game|nash_equilibrium", "label": "y", "note": ""}
+{"key": "Economics|revelation_principle|dominant_strategy_ic", "label": "y", "note": ""}
+{"key": "Economics|ricardian_comparative_advantage|ppc_opportunity_cost", "label": "y", "note": ""}
+{"key": "Economics|sfd_bmd|beams_frames_loading", "label": "y", "note": ""}
+{"key": "Economics|singly_linked_list|c_struct_pointers", "label": "y", "note": ""}
+{"key": "Economics|smith_role_of_state|smith_invisible_hand", "label": "y", "note": ""}
+{"key": "Economics|tariff_cost_benefit|producer_surplus", "label": "y", "note": ""}
+{"key": "Economics|test_normal_mean|hypotheses_errors", "label": "y", "note": ""}
+{"key": "Economics|three_phase_circuits|ac_power", "label": "y", "note": ""}
+{"key": "Economics|trade_data_model_validation|leontief_paradox", "label": "y", "note": ""}
+{"key": "Economics|tree_from_traversals|inorder_traversal", "label": "y", "note": ""}
+{"key": "Economics|true_shape_of_section|sectional_views", "label": "y", "note": ""}
+{"key": "Mechanical|abrasive_micro_finishing|honing_lapping_finish", "label": "y", "note": ""}
+{"key": "Mechanical|aliasing_anti_aliasing|sampling_rate_nyquist", "label": "y", "note": ""}
+{"key": "Mechanical|area_moment_of_inertia|centroids", "label": "y", "note": ""}
+{"key": "Mechanical|avl_insert_delete|avl_rotations", "label": "y", "note": ""}
+{"key": "Mechanical|binomial_distribution|expectation_variance", "label": "y", "note": ""}
+{"key": "Mechanical|bolted_joint_external_load|normal_shear_stress", "label": "y", "note": ""}
+{"key": "Mechanical|c_for_loop|c_while_do_while", "label": "y", "note": ""}
+{"key": "Mechanical|c_struct_arrays_nesting|c_struct_basics", "label": "y", "note": ""}
+{"key": "Mechanical|cct_diagrams|tti_isothermal_transformation", "label": "y", "note": ""}
+{"key": "Mechanical|ceramic_bonding_brittleness|bond_types_metallic_bonding", "label": "y", "note": ""}
+{"key": "Mechanical|cfd_governing_equations_boundary_conditions|differential_mass_momentum", "label": "y", "note": ""}
+{"key": "Mechanical|circular_queue|c_1d_arrays", "label": "y", "note": ""}
+{"key": "Mechanical|conformational_analysis|stereo_regio_chemistry", "label": "y", "note": ""}
+{"key": "Mechanical|constrained_motion_particles|relative_motion_particles", "label": "y", "note": ""}
+{"key": "Mechanical|cryocooler_comparison|pulse_tube_cryocooler", "label": "y", "note": ""}
+{"key": "Mechanical|dav_missing_values|r_basics", "label": "y", "note": ""}
+{"key": "Mechanical|diagonalization|eigenvalues_eigenvectors", "label": "y", "note": ""}
+{"key": "Mechanical|drill_jig_design|workpiece_location_321", "label": "y", "note": ""}
+{"key": "Mechanical|exact_equations_integrating_factor|separable_linear_first_order", "label": "y", "note": ""}
+{"key": "Mechanical|factor_of_safety_design|tresca_max_shear_theory", "label": "y", "note": ""}
+{"key": "Mechanical|fem_lmm_pm_incompressibility|fem_velocity_pressure_formulation", "label": "y", "note": ""}
+{"key": "Mechanical|fem_static_structural|fem_mesh_quality", "label": "y", "note": ""}
+{"key": "Mechanical|finite_width_hole_correction|hole_peak_stress_kt3", "label": "y", "note": ""}
+{"key": "Mechanical|free_decay_damping_natural_frequency|free_vibration_damping", "label": "y", "note": ""}
+{"key": "Mechanical|gearbox_speed_ratio_design|simple_compound_gear_train_ratio", "label": "y", "note": ""}
+{"key": "Mechanical|hagen_poiseuille_flow|newton_viscosity", "label": "y", "note": ""}
+{"key": "Mechanical|kirchhoff_laws|circuit_elements", "label": "y", "note": ""}
+{"key": "Mechanical|linde_hampson_liquefier|jt_adiabatic_expansion_real_gas", "label": "y", "note": ""}
+{"key": "Mechanical|magnification_amplitude_phase_plots|forced_harmonic_response", "label": "y", "note": ""}
+{"key": "Mechanical|mlp_training_backpropagation|artificial_neuron_network", "label": "y", "note": ""}
+{"key": "Mechanical|normal_mode_summation|modal_matrix_decoupling", "label": "y", "note": ""}
+{"key": "Mechanical|opamp_linear_circuits|opamp_ideal_model", "label": "y", "note": ""}
+{"key": "Mechanical|persuasion_negotiation|advanced_vocabulary", "label": "y", "note": ""}
+{"key": "Mechanical|polar_cylindrical_motion|orthogonal_coordinates", "label": "y", "note": ""}
+{"key": "Mechanical|presentations|nonverbal_communication", "label": "y", "note": ""}
+{"key": "Mechanical|psychrometric_chart_reading|humidity_ratio_relative", "label": "y", "note": ""}
+{"key": "Mechanical|pump_characteristic_curves|centrifugal_pump_head_power", "label": "y", "note": ""}
+{"key": "Mechanical|quasi_static_rollover_rigid|equilibrium_equations", "label": "y", "note": ""}
+{"key": "Mechanical|reading_comprehension|lsrw_skills", "label": "y", "note": ""}
+{"key": "Mechanical|recursion_base_and_recursive_case|c_if_else", "label": "y", "note": ""}
+{"key": "Mechanical|relativity_applications|time_dilation_length_contraction", "label": "y", "note": ""}
+{"key": "Mechanical|scanline_vsd|polygon_filling", "label": "y", "note": ""}
+{"key": "Mechanical|second_order_natural_damping|free_vibration_damping", "label": "y", "note": ""}
+{"key": "Mechanical|solid_solution_strengthening|slip_systems_crss", "label": "y", "note": ""}
+{"key": "Mechanical|sort_properties|quick_sort", "label": "y", "note": ""}
+{"key": "Mechanical|specialized_abstract_extended_writing|specialized_topic_scoping", "label": "y", "note": ""}
+{"key": "Mechanical|stick_slip_motion|dry_friction", "label": "y", "note": ""}
+{"key": "Mechanical|traction_limited_acceleration|dry_friction", "label": "y", "note": ""}
+{"key": "Mechanical|two_cylinder_sequence_design|sequence_motion_notation", "label": "y", "note": ""}
+{"key": "Mechanical|vapour_compression_cop|enthalpy_definition", "label": "y", "note": ""}
