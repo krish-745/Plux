@@ -175,15 +175,15 @@
 % depth, then 1.6 mm, the hairline, 1.6 mm, the text.
 \newcommand{\plx@sub}[1]{\setbox\z@\hbox to\linewidth{\ifcsname plx@claim@\detokenize{#1}\endcsname
     \expandafter\expandafter\expandafter\plx@claimrow\csname plx@claim@\detokenize{#1}\endcsname{#1}%
-  \else\parbox[b]{\linewidth}{\raggedright{\color{plxAcc}\thesubsection}\enspace#1}\fi}\dp\z@\z@
+  \else\parbox[b]{\linewidth}{\raggedright{\color{plxAcc}\thesubsection}\enspace#1}\fi}
   \box\z@\par\nointerlineskip\vspace{1.6mm}{\color{plxRule}\hrule height 0.2mm}\vspace{\dimexpr1.6mm-\parskip\relax}\nointerlineskip}
 \newcommand{\plx@claimrow}[3]{% number, label, title
-  \parbox[b]{\dimexpr\linewidth-31mm}{\raggedright{\color{plxAcc}\thesubsection}\enspace#3}\hfill
-  \parbox[b]{30mm}{\raggedleft{\plxDisplay\fontsize{14}{15}\selectfont\color{plxInk}#1}\\[-0.8mm]{\plxNote\normalsize\color{plxInk2}#2}}}
+  \parbox[t]{\dimexpr\linewidth-37mm}{\raggedright{\color{plxAcc}\thesubsection}\enspace#3}\hfill
+  \parbox[t]{36mm}{\raggedleft{\plxDisplay\fontsize{14}{14.5}\selectfont\color{plxInk}#1}\\[-0.6mm]{\plxNote\normalsize\color{plxInk2}#2}}}
 \titleformat{\subsection}[block]{\plxLabel\fontsize{12.5}{14.5}\selectfont\color{plxInk}\hyphenpenalty=10000}{}{0pt}{\plx@sub}
 \titleformat{name=\subsection,numberless}[block]{\plxLabel\fontsize{12.5}{14.5}\selectfont\color{plxInk}\raggedright\hyphenpenalty=10000}{}{0pt}{}
 \titleformat{\paragraph}[runin]{\plxLabel\color{plxInk}}{}{0pt}{}[.\enspace]
-\titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 2pt}{0pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 1pt minus 2pt}{-17pt}
 \titlespacing*{\paragraph}{0pt}{5pt}{0pt}
 
 % \weight{15\%}{Personalisation}: the quiet line under a section title that
