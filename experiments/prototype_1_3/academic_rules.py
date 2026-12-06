@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 import copy
+import csv
 import json
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from experiments.prototype_1_3 import ordinance
@@ -111,9 +112,35 @@ def _read_rows(path: Path) -> list[dict]:
     return [json.loads(line) for line in data.splitlines() if line.strip()]
 
 
+CODE_MAP = "course_code_map.csv"  # the release's real course code -> the graph's X-code (seed/rules/course_code_map.py)
+
+
+def _read_aliases(path: Path) -> dict[str, tuple[str, ...]]:
+    """Real code -> the graph codes standing for it. Rows the map could not settle (ambiguous, unmatched) are left out;
+    a paired first-year row (CE1101|CE1201) maps both real codes to its one graph course."""
+    try:
+        with path.open(encoding="utf-8", newline="") as stream:
+            rows = list(csv.DictReader(stream))
+    except FileNotFoundError:
+        return {}
+    out: dict[str, set[str]] = {}
+    for row in rows:
+        if row.get("status") in ("matched", "paired") and row.get("x_code"):
+            for real in (row.get("real_code") or "").split("|"):
+                if real.strip():
+                    out.setdefault(real.strip(), set()).add(row["x_code"])
+    return {real: tuple(sorted(codes)) for real, codes in sorted(out.items())}
+
+
 @dataclass(frozen=True)
 class RuleRelease:
     rows: dict[str, tuple[AcademicRule, ...]]
+    # The release names real course codes and the graph uses X-codes: every course-keyed rule is joined through this.
+    aliases: dict[str, tuple[str, ...]] = field(default_factory=dict)
+
+    def codes(self, code: str) -> tuple[str, ...]:
+        """A rule's course code and the graph codes it stands for."""
+        return (code, *self.aliases.get(code, ()))
 
     @classmethod
     def load(cls, directory: Path) -> RuleRelease:
@@ -127,7 +154,7 @@ class RuleRelease:
                 # The current release defines one unconditional value per scalar. An ambiguous release cannot grant it.
                 rows = tuple(AcademicRule(r.kind, r.rule_id, "unverified", r.clause_ref, r.as_of, r.row) for r in rows)
             grouped[kind] = rows
-        return cls(grouped)
+        return cls(grouped, _read_aliases(directory / CODE_MAP))
 
     def scalar(self, kind: str) -> AcademicRule | None:
         return next((r for r in self.rows[kind] if r.state == VERIFIED), None)
@@ -176,7 +203,7 @@ class Registration:
     def _by_course(self, kind, courses) -> dict[str, list[AcademicRule]]:
         result: dict[str, list[AcademicRule]] = {}
         for row in self.release.rows[kind]:
-            for course in courses(row):
+            for course in {code for real in courses(row) for code in self.release.codes(real)}:
                 result.setdefault(course, []).append(row)
         return result
 
@@ -229,7 +256,7 @@ class Registration:
                 if row.state != VERIFIED:
                     return _missing("prerequisite", row)
             for row in self._mutex:
-                if row.state != VERIFIED and code in row.row["value"]:
+                if row.state != VERIFIED and any(code in self.release.codes(c) for c in row.row["value"]):
                     return _missing("mutex", row)
             if self._blanket and course.semester is not None and course.semester >= ordinance.THIRD_YEAR_FIRST_SEM:
                 if not self.home.follows_programme(self.profile.programme):
@@ -290,14 +317,17 @@ class Registration:
             prereqs.update({p: self._blanket for p in self.home.first_year_courses if p != course.code})
         for r in self._prereqs.get(course.code, ()):
             if r.state == VERIFIED:
-                prereqs.update(dict.fromkeys(r.row["value"]["requires"], r))
+                for real in r.row["value"]["requires"]:  # a graph course stands for the real one when the map has it
+                    prereqs.update(dict.fromkeys(self.release.aliases.get(real) or (real,), r))
         return prereqs
 
     def mutexes(self) -> list[tuple[str, str, AcademicRule | None]]:
         pairs = {tuple(sorted(p)): None for p in (*self.profile.mutex_course_pairs, *self.home.mutex)}
         for r in self._mutex:
             if r.state == VERIFIED:
-                pairs[tuple(sorted(r.row["value"]))] = r
+                a, b = (self.release.aliases.get(c) or (c,) for c in r.row["value"])
+                for pair in {tuple(sorted((x, y))) for x in a for y in b if x != y}:
+                    pairs[pair] = r
         return [(a, b, source) for (a, b), source in sorted(pairs.items())]
 
     def online_completed(self) -> float:
