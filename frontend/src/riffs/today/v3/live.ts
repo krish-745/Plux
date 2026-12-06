@@ -25,7 +25,7 @@ export type RawCalendar = {
 const cap = (s: string) => (s ? s[0]!.toUpperCase() + s.slice(1) : s)
 
 /** A day the student keeps free (calendar_busy): the day's own `busy` on /plan/days, or the calendar's busy[]. */
-export type KeptDay = { on?: string; label?: string | null; minutes_free?: number | null }
+export type KeptDay = { on?: string; label?: string | null; word?: string | null; minutes_free?: number | null }
 
 /** The week with each kept-free day named by its label ("Hackathon"), the way a holiday is, so the wheel and the week
  *  row say it instead of showing an empty, free day. A day the calendar already labels keeps its label. */
@@ -34,9 +34,9 @@ export function withKept(raw: RawDays | undefined, kept: KeptDay[] = []): RawDay
   return {
     ...raw,
     days: raw.days.map((d) => {
-      const own = (d as { busy?: unknown }).busy
-      const b = own && typeof own === 'object' ? (own as KeptDay) : kept.find((x) => x.on === d.on)
-      const word = b?.label?.trim()
+      const own = (d as { busy?: unknown; kept_free?: KeptDay | null })
+      const b = own.kept_free ?? (own.busy && typeof own.busy === 'object' ? (own.busy as KeptDay) : kept.find((x) => x.on === d.on))
+      const word = b?.word?.trim() || b?.label?.trim()
       return d.label || !word ? d : { ...d, label: { word: cap(word), kind: 'event' as const } }
     }),
   }
