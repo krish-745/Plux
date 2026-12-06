@@ -15,14 +15,16 @@ from . import roleplay
 # goal -> (offered first, also offered). Anything else is "not offered by default".
 OFFERS: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
     "GOAL_SDE": (("M3", "M4", "M5", "M8"), ("M9", "M11")),
-    "GOAL_SWE": (("M3", "M4", "M5", "M8"), ("M9", "M11")),
     "GOAL_AI": (("M3", "M5", "M8", "M11"), ("M4",)),
     "GOAL_HIGHER_STUDIES": (("M4", "M6", "M7", "M9"), ("M5",)),
+    "GOAL_GATE_CS": (("M3", "M4"), ()),                 # 03g §4 Higher studies: "GATE: M3 and M4"
     "GOAL_CIVIL_SERVICES": (("M4",), ("M5", "M9")),     # 03g: M21 and M23 lead, not tool kinds yet
-    "GOAL_UPSC": (("M4",), ("M5", "M9")),
     "GOAL_FOUNDER": (("M8",), ("M6",)),                 # 03g: M16, M17 lead; M18, M19 also
     "GOAL_DESIGNER": (("M8",), ("M9",)),                # 03g: M12, M13, M15 lead; M14 also
+    "GOAL_FINANCE": (("M5",), ("M6",)),                 # no MOD-11 row yet: the case interview and a role play
 }
+# 6 Dec (audit): GATE and Finance students were offered nothing by default; GOAL_SWE and GOAL_UPSC were never goal
+# ids (the app's are GOAL_SDE and GOAL_CIVIL_SERVICES). GOAL_QUANT's offers come from quant_formats() in offered().
 ROLEPLAY_KINDS = {"M5", "M6", "M8"}
 
 # what a student says when they ask for one by name (MOD-12)

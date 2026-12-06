@@ -9,6 +9,7 @@ from typing import Iterator, Literal
 from fastapi import APIRouter
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
+from prototype.api.config import get_door_settings
 from prototype.api.modeldoor.door import call_meta
 
 from . import chat_store
@@ -32,6 +33,13 @@ def _ev(type_: str, **data) -> str:
     return f"data: {json.dumps({'type': type_, **data}, ensure_ascii=False)}\n\n"
 
 
+def _source(fallback: bool) -> dict:
+    """6 Dec (audit): the same keys as the cutover's _plux_reply in main.py, so the client can tell a stand-in, an
+    LLM_FAKE reply and a real one apart: source "fallback", "fake" or "agent", and fake true while LLM_FAKE is on."""
+    fake = bool(get_door_settings().llm_fake)
+    return {"source": "fallback" if fallback else ("fake" if fake else "agent"), "fake": fake}
+
+
 def events(body: TurnBody) -> Iterator[str]:
     yield _ev("status", line="Thinking")
     ctx = {"page": body.page, "btw": body.lane == "side", "end": body.end, "off_record": body.off_record}
@@ -48,7 +56,7 @@ def events(body: TurnBody) -> Iterator[str]:
                                   session_id=body.session_id))
     except Exception:  # noqa: BLE001 - never an error after the stream opens
         yield _ev("text", delta="I'll have that in a moment. Ask me again.")
-        yield _ev("done", turn_id=None, lane=body.lane or "main", cites=[], sources=[], fallback=True)
+        yield _ev("done", turn_id=None, lane=body.lane or "main", cites=[], sources=[], fallback=True, **_source(True))
         return
     if thread and out.lane == "main" and out.mode != "roleplay" and not (out.guard or out.fallback_used or out.roleplay):
         chat_store.record(body.student_id, thread["id"], out.turn_id, body.text, " ".join(out.sentences),
@@ -64,7 +72,8 @@ def events(body: TurnBody) -> Iterator[str]:
     if out.roleplay:  # turns left, or how it ended and the transcript's hand-off to grade_open
         yield _ev("roleplay", **out.roleplay)
     yield _ev("done", turn_id=out.turn_id, lane=out.lane, cites=out.cites, sources=out.sources,
-              fallback=out.fallback_used, context=room(out.context), remembered=out.remembered,
+              fallback=out.fallback_used, **_source(out.fallback_used), context=room(out.context),
+              remembered=out.remembered,
               thread_id=str(ctx["thread_id"]) if ctx.get("thread_id") else None)
 
 

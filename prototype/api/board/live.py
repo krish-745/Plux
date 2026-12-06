@@ -735,7 +735,7 @@ class _Gate:
     def settle(self, sentences: list[str]) -> list[str]:
         from prototype.api.plux import claims
 
-        sentences = [s for s in sentences if s != claims.BACK_OFF] or sentences
+        sentences = [s for s in sentences if s not in claims.BACK_OFFS] or sentences
         sentences = sentences[:self.cap] if self.cap is not None else sentences
         with self.lock:
             n = len(self.sent)

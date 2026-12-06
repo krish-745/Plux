@@ -7,7 +7,8 @@
   memories, the conversation) or the student's own message. Numbers compare as numbers (6 = 6.0; 70% = 0.7). A
   number with no record word near it (a worked example: "insert 8, 3 and 1") is teaching, not a claim, and passes.
   (6 Dec: before this, only tool results counted, so a CGPA read off the student card was dropped.)
-On a failure the sentence is dropped and the student sees BACK_OFF instead."""
+On a failure the sentence is dropped and the student sees the matching back-off line instead (back_offs): BACK_OFF for
+a number, BACK_OFF_LINK for a prerequisite (6 Dec, audit: a wrong "A needs B" said "that number isn't on your record")."""
 from __future__ import annotations
 
 import json
@@ -16,6 +17,8 @@ import re
 from .kgdata import graph, norm
 
 BACK_OFF = "I don’t have that number on your record, so I left it out."
+BACK_OFF_LINK = "I couldn’t confirm which topic comes first there, so I left it out."
+BACK_OFFS = (BACK_OFF, BACK_OFF_LINK)
 VERBS = r"builds on|build on|needs|need|requires|require|leans on|lean on|depends on|depend on|comes after"
 CLAIM = re.compile(rf"\s+({VERBS})\s+", re.I)
 NUM = re.compile(r"(?<![\w.])\d+(?:\.\d+)?(?![\w.]\d)")
@@ -93,6 +96,18 @@ def check(sentence: str, context: dict | None = None) -> bool:
     """True keeps the sentence. The evals' PLUX_CLAIM port."""
     context = context or {}
     return prerequisite_ok(sentence) and numbers_ok(sentence, context)
+
+
+def back_offs(chunk: str, context: dict | None = None) -> list[str]:
+    """The back-off lines a failed chunk earns: one for a prerequisite claim that failed, one for an unbacked number."""
+    context = context or {}
+    lines = [ln for ln in chunk.split("\n") if ln.strip() and not check(ln, context)] or [chunk]
+    out = []
+    if not all(prerequisite_ok(ln) for ln in lines):
+        out.append(BACK_OFF_LINK)
+    if not all(numbers_ok(ln, context) for ln in lines):
+        out.append(BACK_OFF)
+    return out
 
 
 def keep(chunk: str, context: dict | None = None) -> str:

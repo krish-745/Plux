@@ -48,11 +48,40 @@ def minutes_by_skill(kg) -> dict[str, float]:
     return {k: float(sum(v.values())) for k, v in best.items()}
 
 
-# a student's word for a goal that its name doesn't carry
-_ALIAS = {"upsc": ("civil",), "ias": ("civil",), "startup": ("founder",), "pm": ("product",), "ml": ("ai",),
-          "swe": ("software",), "sde": ("software",), "ms": ("higher",), "phd": ("higher",), "masters": ("higher",),
-          "trading": ("quantitative",), "consulting": ("finance",), "ux": ("designer",)}
+# 6.4 (1 Dec, lab: "wanna become a product guy" got "not on file"): the words students use for each goal, beside the
+# goal's own name and id. Whole words only. A message naming more than one goal gets a choice, never a guess.
+# 6 Dec: one table for both resolvers. professor.goals_named and resolve() below disagreed ("design" found no goal
+# here; "quant research" was two goals there and Quant here). Next to a Quant word, "research" is Quant's (_YIELDS).
+GOAL_WORDS = {
+    "GOAL_SDE": r"software|sde|swe|developer|dev|coder|coding|programmer|backend|frontend|full[- ]?stack|placements?",
+    "GOAL_FOUNDER": r"product|pm|apm|product manager|founder|start[- ]?up|entrepreneur\w*|business|own (company|venture)",
+    "GOAL_AI": r"ai|ml|machine learning|data scien\w*|deep learning|llm|data analyst",
+    "GOAL_DESIGNER": r"design\w*|ux|ui|ui/ux|figma|visual",
+    "GOAL_HIGHER_STUDIES": r"higher stud\w*|masters|ms|m\.?tech|phd|gre|research|abroad",
+    "GOAL_FINANCE": r"finance|financial|consult\w*|mba|banking|investment|ib|cfa",
+    "GOAL_QUANT": r"quant|quantitative|trading|trader|hft|quant research",  # "quant" names this goal only
+    "GOAL_GATE_CS": r"gate|gate cs|gate exam",  # "gate" names this goal only (ids here are the engine's GOAL_*)
+    "GOAL_CIVIL_SERVICES": r"civil services?|upsc|ias|ips|ifs|government|govt|cse exam",
+}
+# a goal whose only hit is this word gives way when the other goal is named too ("quant trading and research")
+_YIELDS = {"GOAL_HIGHER_STUDIES": ("GOAL_QUANT", r"research")}
 _STOP = {"goal", "a", "an", "the", "or", "and", "to", "my", "be", "become", "in", "of", "for", "specific", "thing", "role"}
+
+
+def goals_named(goals: dict, text: str) -> list[str]:
+    """Goal ids the text names, by the goal's name, its id or the everyday words for it (GOAL_WORDS)."""
+    import re
+
+    def names(gid: str, g, t: str) -> bool:
+        pat = rf"\b({re.escape(g.name)}|{re.escape(gid.split('_', 1)[-1].replace('_', ' '))}"
+        pat += (f"|{GOAL_WORDS[gid]}" if gid in GOAL_WORDS else "") + r")\b"
+        return re.search(pat, t, re.I) is not None
+
+    out = [gid for gid, g in goals.items() if names(gid, g, text)]
+    for gid, (other, word) in _YIELDS.items():
+        if gid in out and other in out and not names(gid, goals[gid], re.sub(rf"\b{word}\b", " ", text, flags=re.I)):
+            out.remove(gid)
+    return out
 
 
 def _words(text: str) -> set[str]:
@@ -64,15 +93,19 @@ def _words(text: str) -> set[str]:
 def resolve(kg, text: str | None) -> str | None:
     """A goal id from what the model passed: the id itself (any case), the goal's name, or the student's own words
     ("founder / product" -> GOAL_FOUNDER). None when nothing matches, or when two goals match equally (6 Dec: the
-    model passed the student's words and the switch said the goal didn't exist)."""
+    model passed the student's words and the switch said the goal didn't exist). The words go through goals_named,
+    the Professor's table, so both name the same goal (6 Dec); only text that no goal's words match falls back to
+    the words of the goals' names ("computer science")."""
     if not text:
         return None
     t = text.strip()
     for gid, g in kg.goals.items():
         if t.upper() in (gid.upper(), f"GOAL_{t.upper()}") or t.lower() == g.name.lower():
             return gid
+    named = goals_named(kg.goals, t.replace("_", " "))
+    if named:
+        return named[0] if len(named) == 1 else None
     want = _words(t)
-    want |= {a for w in want for a in _ALIAS.get(w, ())}
     if not want:
         return None
     scored = sorted(((len(want & (_words(g.name) | _words(gid))), gid) for gid, g in kg.goals.items()), reverse=True)

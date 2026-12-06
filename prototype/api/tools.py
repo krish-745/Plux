@@ -55,7 +55,9 @@ TIER = {"search_notes": "read", "learn_this": "read", "source_passages": "read",
 
 _PAYLOAD = {"type": "object", "description": "reject_course: {code}; choose_option: {choice: A|B, topic}; "
             "set_hours: {hours_per_week}; change_goal: {goal_id}, one of GOAL_SDE, GOAL_FOUNDER (product or founder), "
-            "GOAL_AI, GOAL_DESIGNER, GOAL_HIGHER_STUDIES, GOAL_FINANCE, GOAL_CIVIL_SERVICES"}
+            "GOAL_AI, GOAL_DESIGNER, GOAL_HIGHER_STUDIES, GOAL_GATE_CS, GOAL_QUANT, GOAL_FINANCE, GOAL_CIVIL_SERVICES"}
+# 6 Dec (audit): the app has nine goals; the payload and GOAL_HINTS below listed seven, so Quant and GATE were offered
+# as Finance and Higher studies.
 
 DEFINITIONS = sorted([
     {"name": "check_change", "description": "Dry-run a plan change on a copy of the student: is it allowed, what would "
@@ -219,8 +221,10 @@ GOAL_HINTS = {
     "GOAL_FOUNDER": "product manager, PM, APM, startups, entrepreneur, business roles",
     "GOAL_AI": "AI/ML engineer, data scientist, data analyst, deep learning",
     "GOAL_DESIGNER": "UX/UI or product design, portfolio roles",
-    "GOAL_HIGHER_STUDIES": "MS, M.Tech, PhD, GATE, research abroad",
-    "GOAL_FINANCE": "finance, consulting, MBA, banking, quant",
+    "GOAL_HIGHER_STUDIES": "MS, M.Tech, PhD, research abroad",
+    "GOAL_GATE_CS": "GATE computer science exam",
+    "GOAL_QUANT": "quant trading and research, HFT, trader roles",
+    "GOAL_FINANCE": "finance, consulting, MBA, banking",
     "GOAL_CIVIL_SERVICES": "UPSC, IAS/IPS, government service",
 }
 

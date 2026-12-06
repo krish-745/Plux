@@ -1,6 +1,7 @@
 """T205: read a transcript (PDF or photo) into proposed record rows. Nothing here saves anything.
 
-Route: the configured model (LLM_MODEL) reads page images through litellm.completion, the only outbound call.
+Route: the configured model reads page images through the model door (prototype/api/modeldoor), the only outbound
+call, so the daily cap, the call log and LLM_FAKE apply; tests may inject a completion function instead.
 Our code then checks each row against the course catalogue. Credits come from the catalogue when the code is
 known; an unknown code is flagged, never guessed. If the model can't read images, a clean PDF is read as text
 locally, and anything else falls back to typing.
@@ -302,7 +303,10 @@ def read_page(
         if llm is None:
             note_off("transcript_read")
             raise RuntimeError("no model door configured")
-        resp, _ = llm.messages("transcript_read", messages, schema=schema, name=name)
+        # 6 Dec (audit): a caller's own model is passed on. The plain LLM_MODEL (what read_transcript passes) is not:
+        # the door's explicit model outranks LLM_MODEL_BY_CALL, so it would undo a per-call route for transcript_read.
+        pick = model if model and model != model_name() else None
+        resp, _ = llm.messages("transcript_read", messages, schema=schema, name=name, model=pick)
         if not resp.ok:
             raise RuntimeError(resp.error or "the model gave no reply")
         content = resp.text or "{}"
@@ -381,5 +385,10 @@ def read_transcript(data: bytes, mime: str | None = None, *, current_semester: i
                 return done("pdf_text", raw, message="Read as text.")
         except Exception:  # noqa: BLE001, S110 - fall through to typing
             pass
-    log.info("transcript: falling back to typing (%s)", failure)  # the reason stays in the log, not on the student's screen
-    return done("type", [], message=FAILED_MESSAGE if failure == "model error" else f"{TYPE_MESSAGE} ({failure})")
+    # the reason stays in the log and the degraded counts, not on the student's screen (6 Dec, audit: the message
+    # ended in "(no model configured)")
+    log.info("transcript: falling back to typing (%s)", failure)
+    from prototype.api import degraded
+
+    degraded.note("transcript", failure)
+    return done("type", [], message=FAILED_MESSAGE if failure == "model error" else TYPE_MESSAGE)
