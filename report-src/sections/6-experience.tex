@@ -81,7 +81,7 @@ a word and a value, so it never depends on colour alone (Figure~\ref{fig:glyphs}
 A message is one request whose reply streams back sentence by sentence. A
 \emph{guard} first catches abuse, distress and ``are you an AI?'' with fixed,
 safe replies and no model call; a distress message also surfaces campus support.
-Code then picks a \emph{lane} (main, side question, off the record, system).
+Code then picks a \emph{lane} (main, side, talk, role play, off the record, system).
 The agent has 15 tools in four groups, and each lane offers only its own
 (Figure~\ref{fig:agent}). Anything the student typed or a document said is
 marked as data, not instructions. In the tool loop the model
@@ -104,9 +104,9 @@ when the notes do not support it, and the conversation returns to the plan. In a
 scripted test of 20 side questions against the real model, Plux invented no
 answer, wrongly declined none and came back to the plan all 20 times.
 
-\paragraph{Voice} The Board teaches out loud (Figure~\ref{fig:voice}). Speech to
-text and text to speech run inside the deployment, on CPU; only the text of the
-turn goes to the model provider.
+\paragraph{Voice} Talk and the Board speak (Figure~\ref{fig:voice}). Speech to
+text runs in the student's browser and text to speech inside the deployment, on
+CPU; only the text of the turn goes to the model provider.
 
 \begin{figure}[!tb]\centering
 \screen{84mm}{walkthrough-s037-05e-board}{}
