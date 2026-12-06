@@ -258,7 +258,7 @@ def week_for(w, sid: str, rolling: bool = False, stored: dict | None = None) -> 
 
     at = core_loop_runtime.now_for(w, sid)
     if stored is None:
-        stored = w.latest(sid)[1].get("week", {})
+        stored = (w.store.latest_plan(sid) or (0, {}))[1].get("week", {})
     with _planner_conn() as conn, core_loop_runtime._loop() as (loop, loop_conn):
         onboarding = _onboarding(conn)
         sync_student(conn, w, sid, onboarding)
@@ -266,6 +266,36 @@ def week_for(w, sid: str, rolling: bool = False, stored: dict | None = None) -> 
         row = _plan(loop, onboarding, loop_conn, sid, at)
         due = [s["skill_id"] for s in loop.due_reviews(sid, at)]
     return to_week(row, due, stored)
+
+
+_SEEN: dict[tuple, tuple[float, dict]] = {}
+_SEEN_S = 20.0  # a page reads the plan several times; the planner runs once per student, plan version and day
+
+
+def forget(sid: str | None = None) -> None:
+    """Drop the cached weeks (one student's after an answer, or all after a reset)."""
+    for k in [k for k in _SEEN if sid is None or k[0] == sid]:
+        _SEEN.pop(k, None)
+
+
+def with_core_loop_week(w, sid: str, row: tuple[int, dict]) -> tuple[int, dict]:
+    """World.latest: the saved plan with the core loop's week in place of the saved one."""
+    import time
+
+    v, plan = row
+    if not enabled() or (plan.get("week") or {}).get("source") == MARK:
+        return row
+    try:
+        key = (sid, v, round(float(w.clock(sid)), 3))
+    except Exception:  # noqa: BLE001
+        key = (sid, v, None)
+    hit = _SEEN.get(key)
+    if hit and time.monotonic() - hit[0] < _SEEN_S:
+        return v, {**plan, "week": hit[1]}
+    week = serve(w, sid, plan.get("week") or {})
+    if week.get("source") == MARK:
+        _SEEN[key] = (time.monotonic(), week)
+    return v, {**plan, "week": week}
 
 
 def serve(w, sid: str, stored: dict | None) -> dict:
@@ -287,6 +317,7 @@ def replan_after_answer(w, sid: str, attempt_id: str, skill_id: str, item_id: st
 
     if not enabled():
         return None
+    forget(sid)
     try:
         at = core_loop_runtime.now_for(w, sid)
         with _planner_conn() as conn, core_loop_runtime._loop() as (loop, loop_conn):

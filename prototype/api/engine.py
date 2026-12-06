@@ -559,7 +559,10 @@ class World:
         week under P1_WEEK_PLANNER=p1_3 or when the planner fails."""
         from prototype.api import core_loop_planner
 
-        return core_loop_planner.serve(self, sid, plan.get("week", {}))
+        week = plan.get("week", {})
+        if week.get("source") == core_loop_planner.MARK and core_loop_planner.enabled():
+            return week  # World.latest already put the core loop's week in
+        return core_loop_planner.serve(self, sid, week)
 
     def calendar_blocks(self, sid: str, week: dict, context: dict | None = None) -> tuple[list[dict], list[str]]:
         from prototype.api import calendar_student
@@ -597,10 +600,14 @@ class World:
         return now
 
     def latest(self, sid: str) -> tuple[int, dict]:
+        """The saved plan, with the week every screen reads coming from the core loop's planner (core_loop_planner;
+        P1_WEEK_PLANNER=p1_3 or a planner failure keeps the saved week)."""
         r = self.store.latest_plan(sid)
         if r is None:
             raise KeyError(sid)
-        return r
+        from prototype.api import core_loop_planner
+
+        return core_loop_planner.with_core_loop_week(self, sid, r)
 
     def profile(self, sid: str):
         return self.store.profile(sid)

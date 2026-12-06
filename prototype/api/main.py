@@ -1754,8 +1754,9 @@ def sim_week(sid: str, body: Sim) -> dict:
 @app.post("/api/admin/reset")
 def reset() -> dict:
     """Back to the initial seed, everything included (T153, DECISIONS Reset-1): prototype/api/reset.py."""
-    from prototype.api import reset as judge_reset
+    from prototype.api import core_loop_planner, reset as judge_reset
 
+    core_loop_planner.forget()
     return judge_reset.run()
 
 
