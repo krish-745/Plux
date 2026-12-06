@@ -169,7 +169,7 @@ function Page() {
             <Contents book={book} onJump={(blk) => setOpen({ id: book.id, blk })} />
           </aside>
         )}
-        {/* strict live (the demo build) draws the shelf only once it holds the student's own books, never the sample library */}
+        {/* strict live (the demo build) draws the shelf once it holds the student's own books */}
         {!book && (booksLive || !strictLive()) && (
           <aside className={cx('nbr-lib', { 'is-leaving': leaving })} aria-label="Library">
             <Shelf

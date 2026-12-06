@@ -194,7 +194,7 @@ export async function hydrate() {
   }
   noteHit('notebook')
   await loadMastery() // the dots read the student's own levels, ready before the first draw
-  setLiveBooks(await loadBooks()) // the shelf holds the student's own courses and goal, never the sample library
+  setLiveBooks(await loadBooks()) // the shelf holds the student's own courses and goal
   rows.clear()
   // One GET for the whole History; if it fails, each block's latest row stands in, so the blocks still show.
   hist = await historyRows().catch(() => r)

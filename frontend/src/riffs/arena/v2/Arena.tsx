@@ -71,7 +71,7 @@ import CanvasRoom from './studio/Canvas'
 import PadRoom from './studio/Pad'
 import PitchRoom from './studio/Pitch'
 import { GOALS, OFFERS, ROOMS, ROOM_SKILLS, STUDIO, type GoalId } from './data'
-import { axesLive, loadCards, loadHome, playedOf, roomWhy, type ApiHome, type CardEv } from './api'
+import { axesLive, loadCards, loadHome, loadSemester, playedOf, roomWhy, type ApiHome, type CardEv } from './api'
 import { Loading, Notice, fresh } from './Wait'
 
 /** where each room opens in /mvp; the three /mvp doesn't have yet say so */
@@ -101,6 +101,8 @@ const trackOffer = (rooms: NonNullable<ApiHome['rooms']>, cards: Record<string, 
   const also = [...mine.slice(2), ...other].slice(0, 2)
   return { next: ids[0]!, first, also, ask: rest.filter((id) => !first.includes(id) && !also.includes(id)) }
 }
+/** the course a past-paper room is from, matched against the student's own semester by name */
+const PAPER_COURSE: Record<string, RegExp> = { osmid: /operating system/i }
 const cardName = (id: string) => SET.find((k) => k.id === id)?.name ?? id
 const STUDIO_ROUTE: Record<string, string> = { game: 'arena/studio/game', sheet: 'arena/studio/sheet', canvas: 'arena/studio/canvas', pad: 'arena/studio/pad', talk: 'arena/studio/talk' }
 
@@ -140,8 +142,9 @@ function useHash() {
 }
 
 /** the goal, said in the subtitle and changed right there: the kit's dropdown on a quiet key */
-function GoalMenu({ goal, setGoal }: { goal: GoalId; setGoal: (g: GoalId) => void }) {
-  const word = GOALS.find((g) => g.id === goal)!.word
+function GoalMenu({ goal, setGoal, own }: { goal: GoalId; setGoal: (g: GoalId) => void; own?: string | null }) {
+  /* on the student's own track the chip says their goal as the engine names it; the menu lists the tracks */
+  const word = own ?? GOALS.find((g) => g.id === goal)!.word
   return (
     <GlassDropdownMenu>
       <GlassDropdownMenuTrigger className="ar1-goal">
@@ -295,23 +298,29 @@ function Home({ goal, setGoal, onEnter, onStudio, home }: { goal: GoalId; setGoa
   /* NEXT_PUBLIC_DEMO_HIDE_UNBUILT=1: rooms with no backend (no route) are left off the roster */
   /* live: the student's own track from the server; another goal picked from the menu shows that track's usual rooms */
   const offer = (goal === home.goal && home.rooms?.length ? trackOffer(home.rooms, home.cards ?? {}) : null) ?? (hideUnbuilt ? builtOffer(OFFERS[goal]) : OFFERS[goal])
-  const track = [offer.next, ...offer.first, ...offer.also, ...offer.ask].map((id) => ROOMS[id]!).filter(Boolean)
+  /* a course's past paper the student isn't taking this semester is goal practice, and says so */
+  const ROOM = (id: string): Opponent => {
+    const r = ROOMS[id]!
+    const course = PAPER_COURSE[id]
+    return course && home.courses && !home.courses.some((c) => course.test(c)) ? { ...r, title: `Goal practice · ${r.title.replace(/ mid-sem paper$/, ' paper')}` } : r
+  }
+  const track = [offer.next, ...offer.first, ...offer.also, ...offer.ask].filter((id) => ROOMS[id]).map(ROOM)
   const [pick, setPick] = useState(offer.next)
   const [more, setMore] = useState(false)
   const [bell, setBell] = useState<Bell>('idle')
   const [looked, setLooked] = useState(false)
   const [open, setOpen] = useState<PlayedMatch | null>(null)
 
-  const o = ROOMS[pick] ?? ROOMS[offer.next]!
+  const o = ROOMS[pick] ? ROOM(pick) : ROOM(offer.next)
   const axes = axesLive(goal, o, home.levels)
   const up = home.upcoming
   const PLAYED = playedOf(home.played)
 
   const groups = [
-    { word: 'Up next', items: [ROOMS[offer.next]!] },
-    { word: 'Picked for you', items: offer.first.map((id) => ROOMS[id]!) },
-    { word: 'Also', items: offer.also.map((id) => ROOMS[id]!) },
-    ...(more ? [{ word: 'On request', items: offer.ask.map((id) => ROOMS[id]!) }] : []),
+    { word: 'Up next', items: [ROOM(offer.next)] },
+    { word: 'Picked for you', items: offer.first.map(ROOM) },
+    { word: 'Also', items: offer.also.map(ROOM) },
+    ...(more ? [{ word: 'On request', items: offer.ask.map(ROOM) }] : []),
   ].filter((g) => g.items.length)
 
   /* the fold opens in place: the roster scrolls (the page never does), down to the rooms it just showed */
@@ -352,7 +361,7 @@ function Home({ goal, setGoal, onEnter, onStudio, home }: { goal: GoalId; setGoa
         <div className="ar1-side">
           <header className="ar1-head">
             <h1>Who do you want to face?</h1>
-            <div className="ar1-sub">For <GoalMenu goal={goal} setGoal={setGoal} /> {home.goal === null && home.goal_id && <><span className="ar1-dot" aria-hidden="true">·</span> Arena has no track for your goal yet, so this is the backend one </>}{up && <><span className="ar1-dot" aria-hidden="true">·</span> {up.name ? `your ${up.name} exam` : 'your next exam'} in {up.days} days</>}</div>
+            <div className="ar1-sub">For <GoalMenu goal={goal} setGoal={setGoal} own={goal === home.goal ? home.goalName : null} /> {home.goal === null && home.goal_id && <><span className="ar1-dot" aria-hidden="true">·</span> Arena has no track for your goal yet, so this is the backend one </>}{up && <><span className="ar1-dot" aria-hidden="true">·</span> {up.name ? `your ${up.name} exam` : 'your next exam'} in {up.days} days</>}</div>
           </header>
           <div className="ar1-roster">
             <Roster groups={groups} sel={pick} onPick={pick_} why={(r) => (goal === home.goal ? roomWhy(r.id, home.cards ?? {}, cardName) ?? r.who : undefined)} axes={(r) => axesLive(goal, r, home.levels)} more={offer.ask.length ? { n: offer.ask.length, open: more, onToggle: fold } : undefined} />
@@ -422,7 +431,8 @@ export default function Arena() {
   const room = hash.startsWith('arena/')
   const read = () => {
     setFailed(false)
-    Promise.all([loadHome(), loadCards().catch(() => ({}))]).then(([h, cards]) => { noteHit('arena record'); fresh.levels = null; setHome({ ...h, cards }) }).catch(() => { noteMiss('arena record'); setFailed(true) })
+    Promise.all([loadHome(), loadCards().catch(() => ({})), loadSemester().catch(() => ({ goalName: null, courses: [] }))])
+      .then(([h, cards, sem]) => { noteHit('arena record'); fresh.levels = null; setHome({ ...h, cards, ...sem }) }).catch(() => { noteMiss('arena record'); setFailed(true) })
   }
   useEffect(read, [room])
   const goal: GoalId = pickedGoal ?? home?.goal ?? 'backend'

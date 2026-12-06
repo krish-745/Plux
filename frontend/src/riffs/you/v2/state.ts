@@ -59,7 +59,7 @@ export const wordOf = (k: Field, w: string): string => (k === 'teach' && you.liv
 /** no sample line in live mode: a field the server doesn't know stays empty (and off the pass) */
 const BLANK: Required<CardFace> = { name: '', line: '', intro: '', tags: [], teach: { topic: '', proven: false }, heading: '', term: '', days: { kept: 0, target: 4 } }
 /** the pass's lines: the sample (backend down), or live: only what the server filled in */
-/* strict live (the demo build): never the sample Riya, not even while the student list is still loading */
+/* strict live (the demo build): only the student's own lines, even while the student list is still loading */
 export const full = (): Required<CardFace> => ({ ...(you.live || strictLive() ? BLANK : FULL), ...you.over })
 
 /** does the pass have this line to show? Live, an empty line is hidden: "Into" and the seal line show once the

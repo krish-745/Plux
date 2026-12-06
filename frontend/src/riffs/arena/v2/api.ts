@@ -35,6 +35,13 @@ export interface ApiHome {
   rooms?: { id: string; name: string; minutes: number; kind: string }[]
   /** the student's own cards (GET /model, by card id), for why a room is picked; filled by loadCards */
   cards?: Record<string, CardEv>
+  /** the student's own goal name and this semester's course names (GET /plan/semester); filled by loadSemester */
+  goalName?: string | null
+  courses?: string[]
+}
+export async function loadSemester(): Promise<{ goalName: string | null; courses: string[] }> {
+  const r = await get<{ goal?: string; semesters?: { courses: { name: string }[] }[] }>(`/api/students/${encodeURIComponent(sid())}/plan/semester`)
+  return { goalName: r.goal ?? null, courses: (r.semesters?.[0]?.courses ?? []).map((c) => c.name) }
 }
 /** One of the student's skill cards, from their topics on /model: how many, how many proven, the best diagnostic score. */
 export interface CardEv { n: number; proven: number; claimed: number; pct: number | null }
