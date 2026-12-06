@@ -58,7 +58,7 @@ def test_branch_courses_outside_the_record_count_as_completed_without_a_grade(wo
     assert raw["courses_outside_kb"] > 0
     filled = set(p["courses_not_on_record"]) - R.NOT_YET_ON_STUDENT_RECORDS
     assert filled and len(filled) <= raw["courses_outside_kb"]
-    assert all(p["completed_courses"][c] is None for c in filled)  # no grade invented
+    assert all(p["completed_courses"][c] is None for c in filled)  # no grade added
     assert "IKX01" in p["courses_not_on_record"] and "IKX01" not in p["completed_courses"]
     assert _backlogs(world, p) == []
 

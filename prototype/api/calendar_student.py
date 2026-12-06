@@ -176,41 +176,34 @@ def personal_exams(sid: str) -> list[dict]:
         return [dict(row) for row in cur.fetchall()]
 
 
-DEFAULT_SLOT_PREFIX = "default-"  # a seed student's default evening window (seed_default_availability), not theirs
-DEFAULT_START = 19 * 60  # evenings, after the day's classes; the student replaces it in Calendar
+EVENING_START = 19 * 60  # evening study windows start at 19:00
 
 
-def default_windows(weekly_hours: float) -> list[dict]:
-    """A seed student's default free windows from weekly_hours_available: one evening window on every weekday, long
-    enough for the week's minutes with room to spare (the day targets still cap what is booked), in 30-minute steps."""
+def evening_windows(weekly_hours: float, sid: str = "") -> list[dict]:
+    """One evening free window per weekday from weekly_hours_available, long enough for the week's minutes with room to
+    spare (the day targets still cap what is booked), in 30-minute steps. Ids are hex like a window the student adds."""
+    from uuid import NAMESPACE_URL, uuid5
+
     per_day = max(0.0, weekly_hours) * 60 / 7 * 1.5
     length = int(min(300, max(60, ceil(per_day / 30) * 30)))
-    start = min(DEFAULT_START, 1440 - length)
-    return [{"id": f"{DEFAULT_SLOT_PREFIX}{d}", "kind": "free", "weekday": d, "start_minute": start,
-             "end_minute": start + length, "course_id": None} for d in range(7)]
+    start = min(EVENING_START, 1440 - length)
+    return [{"id": uuid5(NAMESPACE_URL, f"funda:{sid}:evening:{d}").hex, "kind": "free", "weekday": d,
+             "start_minute": start, "end_minute": start + length, "course_id": None} for d in range(7)]
 
 
-def seed_default_availability(sid: str, weekly_hours: float) -> int:
-    """Give a seed student with no free window the default evening windows, so the week can be placed. Never touches
-    a student who set their own. Returns how many windows were written."""
+def seed_evening_windows(sid: str, weekly_hours: float) -> int:
+    """At seed or reset, a student with no free window gets evening windows from their weekly hours, so the week can be
+    placed. Never touches a student who already has one. Returns how many windows were written."""
     from prototype.api import db
     with db.cursor() as cur:
         cur.execute("SELECT 1 FROM p1_calendar_slots WHERE student_id=%s AND kind='free' LIMIT 1", (sid,))
         if cur.fetchone():
             return 0
-        rows = default_windows(weekly_hours)
+        rows = evening_windows(weekly_hours, sid)
         cur.executemany("INSERT INTO p1_calendar_slots (student_id, id, kind, weekday, start_minute, end_minute, course_id) "
                         "VALUES (%s,%s,%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING",
                         [(sid, r["id"], r["kind"], r["weekday"], r["start_minute"], r["end_minute"], None) for r in rows])
         return len(rows)
-
-
-def availability_source(slots: list[dict]) -> str | None:
-    """'default' when every free window is a seed default, 'student' when any is the student's own, None when none."""
-    free = [s for s in slots if s["kind"] == "free"]
-    if not free:
-        return None
-    return "default" if all(str(s.get("id", "")).startswith(DEFAULT_SLOT_PREFIX) for s in free) else "student"
 
 
 def personal_slots(sid: str) -> list[dict]:
@@ -579,16 +572,15 @@ def allocate_sessions(calendar_week: dict, targets: list[dict], blocks: list[dic
 
     Slots are recurring local-time minutes from midnight. Class slots use the
     effective timetable weekday, while availability uses the actual weekday.
-    A missing free window never becomes an inferred free time.
+    A missing free window never becomes an inferred free time. With no class list the free windows are used as given
+    (classes_known false).
     """
-    source = availability_source(slots)
-    if source is None:
+    if not any(slot["kind"] == "free" for slot in slots):
         return {"status": "availability_needed", "sessions": [], "unscheduled": [b["micro"] for b in blocks],
                 "reasons": {b["micro"]: "no free time set yet" for b in blocks}}
-    # Seed defaults are evening windows after classes, so they need no class list; a student's own windows do.
-    if source == "student" and not any(slot["kind"] == "class" for slot in slots):
-        return {"status": "classes_needed", "sessions": [], "unscheduled": [b["micro"] for b in blocks],
-                "reasons": {b["micro"]: "add your classes so study time avoids them" for b in blocks}}
+    # Without a class list the free windows are taken as given (the student said they are free then); the answer
+    # says so, so the screen can ask for classes.
+    classes_known = any(slot["kind"] == "class" for slot in slots)
     today = calendar_week.get("today")
     weekdays = {name: index for index, name in enumerate(calendar.WEEKDAYS)}
     windows = []
@@ -653,4 +645,4 @@ def allocate_sessions(calendar_week: dict, targets: list[dict], blocks: list[dic
                 reasons.setdefault(item["micro"], "comes after a block that did not fit, kept in plan order")
             break
     return {"status": "scheduled", "sessions": sessions, "unscheduled": unscheduled, "reasons": reasons,
-            "availability": source}
+            "classes_known": classes_known}

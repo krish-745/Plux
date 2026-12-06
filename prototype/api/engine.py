@@ -461,7 +461,7 @@ class World:
             ))
             self._seed_outside_claims(sid)
             self._seed_outside_diagnostic(sid)
-            self._seed_default_availability(sid)
+            self._seed_evening_windows(sid)
             self.buddy.initial_plan(sid)
 
     def outside_claims(self, sid: str) -> list[str]:
@@ -469,12 +469,12 @@ class World:
         return sorted({s for cl in self.raw[sid].get("skill_claims") or []
                        for s in self.card_outside.get(cl["card"], [])})
 
-    def _seed_default_availability(self, sid: str) -> None:
-        """A seed student has no free windows (onboarding never asked them): default evening windows from their weekly
-        hours, so the week is placed on days (calendar_student.seed_default_availability)."""
+    def _seed_evening_windows(self, sid: str) -> None:
+        """Evening free windows from the student's weekly hours when they have none, so the week is placed on days
+        (calendar_student.seed_evening_windows)."""
         from prototype.api import calendar_student
 
-        calendar_student.seed_default_availability(sid, self.profiles[sid].get("weekly_hours_available", 8.0))
+        calendar_student.seed_evening_windows(sid, self.profiles[sid].get("weekly_hours_available", 8.0))
 
     def outside_claim_levels(self, sid: str) -> dict[str, float]:
         """The seed profile's claimed level (realdata.CLAIM_LEVEL) on each outside skill, the highest when several."""

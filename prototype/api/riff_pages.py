@@ -188,8 +188,7 @@ def plan_days(w, sid: str) -> dict:
             "budget_minutes": wk["budget_minutes"], "minutes": placed_minutes,
             "planned_minutes": wk["minutes"],
             "exam_week": wk["exam_week"], "schedule_status": schedule.get("status") or "scheduled", "days": days,
-            # availability: 'default' (a seed student's evening windows, theirs to change), 'student', or None
-            "availability": calendar_student.availability_source(cal.get("slots") or []),
+            "classes_known": schedule.get("classes_known"),  # false: placed in the free windows without a class list
             "unscheduled": [{"topic": t, "name": topic_name(t),
                              "reason": why.get(t) or (schedule.get("reasons") or {}).get(t)} for t in unscheduled]}
 

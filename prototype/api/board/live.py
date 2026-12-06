@@ -44,7 +44,7 @@ from .stock import stock_scenes
 
 log = logging.getLogger("funda.board.live")
 
-# persona (the frontend's journey.personaId) -> a synthetic student: config.DEMO_STUDENTS, one place for the demo three.
+# persona (the frontend's journey.personaId) -> a seed student: config.DEMO_STUDENTS, one place for the demo three.
 
 
 def _students() -> list[dict]:

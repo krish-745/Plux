@@ -74,7 +74,7 @@ def get_p1_settings() -> P1Settings:
         llm_reasoning_effort=env("LLM_REASONING_EFFORT") or None,
         llm_send_temperature=env("LLM_SEND_TEMPERATURE", "") not in ("", "0", "false", "False"),
         preset=env("P1_PRESET", "confident"),  # Proof-3 (3 Dec); P1_PRESET=d017 switches back
-        # the seed: every visible synthetic profile in git (evals/students + cohort150, 132 on 6 Dec) (PS section 4 asks for 50 to 100 or more); P1_STUDENTS narrows it
+        # the seed: every visible profile in git (evals/students + cohort150, 132 on 6 Dec) (PS section 4 asks for 50 to 100 or more); P1_STUDENTS narrows it
         students=tuple(s for s in env("P1_STUDENTS", "").split(",") if s),
         students_dir=Path(env("P1_STUDENTS_DIR", str(ROOT / "evals" / "students"))),
         onboarding_v=2 if env("P1_ONBOARDING_V", "1") == "2" else 1,  # stays 1 until v2 beats v1 on E1 (I-p11-onboarding-v2)

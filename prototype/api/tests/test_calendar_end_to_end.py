@@ -9,6 +9,7 @@ def test_admin_holiday_updates_student_today_and_reset_restores_seed(client):
     sid = "S026"
     first = client.get(f"/api/calendar/student/{sid}")
     assert first.status_code == 200, first.text
+    seeded = sorted(slot["id"] for slot in first.json()["slots"])  # the evening windows a reset gives
     w = world()
     w.set_clock(sid, 3)
     with db.cursor() as cur:
@@ -49,7 +50,7 @@ def test_admin_holiday_updates_student_today_and_reset_restores_seed(client):
     ):
         saved = client.post(f"/api/calendar/student/{sid}/slots", json=slot)
         assert saved.status_code == 200, saved.text
-    assert len(client.get(f"/api/calendar/student/{sid}").json()["slots"]) == 2
+    assert len(client.get(f"/api/calendar/student/{sid}").json()["slots"]) == 2 + len(seeded)
     copy = w.copy(sid, "calendar-test")
     try:
         from prototype.api import calendar_student
@@ -71,4 +72,4 @@ def test_admin_holiday_updates_student_today_and_reset_restores_seed(client):
     assert restored.status_code == 200, restored.text
     assert restored.json()["days"][3]["holiday"] is None
     assert client.get(f"/api/calendar/student/{sid}").json()["exams"] == []
-    assert client.get(f"/api/calendar/student/{sid}").json()["slots"] == []
+    assert sorted(s["id"] for s in client.get(f"/api/calendar/student/{sid}").json()["slots"]) == seeded
