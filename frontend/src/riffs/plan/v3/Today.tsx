@@ -19,7 +19,8 @@ import { reloadStep } from './api'
 
 /** The Board, on a card's lesson (#board/<card>), as Today's Start opens it. */
 const board = (card?: string) => void goPlace(`/mvp#board${card ? `/${encodeURIComponent(card)}` : ''}`)
-import { curveV, faceH, Head, LiveCard, NotLoaded, TrailCard, useWidth, type Pt } from './parts'
+import { curveV, faceH, hasArt, Head, LiveCard, NotLoaded, TrailCard, useWidth, type Pt } from './parts'
+import { hideUnbuilt } from '@/base/demoFlags'
 import { liveTrail } from './live'
 import PlanList from './List'
 import './today.css'
@@ -329,10 +330,21 @@ export default function TodayDist() {
   const liveTopic = plan.live?.today.live ? (plan.live.today.step?.topic_name ?? null) : null
   const sub = plan.live?.today.live ? (liveTopic ? <>Your next step is <b>{liveTopic}</b>.</> : <>Nothing is open today.</>)
     : sampleView() ? <>You’re at <b>Recursion</b>, and Search trees stands on it.</> : <NotLoaded what="your next step" />
-  /* the sample trail only offline; live, the trail of sample cards stays off (lead, 6 Dec) */
-  const trail = sampleView() ? <Trail /> : plan.live?.week.live ? null : <NotLoaded what="your trail" />
+  /* The trail (lead, 6 Dec): the student's own cards once every topic on this week's trail has its drawn card; until
+     then the sample trail with its art, marked Preview, and none in the demo build (hideUnbuilt), as the lead set it.
+     Offline the sample shows; while the first load runs, a loading line. */
+  const lv = plan.live
+  const own = lv?.week.live && lv.model.live ? liveTrail(lv.week.blocks, lv.model.topics).cards : []
+  const ownReady = own.length > 0 && own.every(hasArt)
+  const preview = !ownReady && !!lv?.today.live && !hideUnbuilt
+  const trail = ownReady ? <LiveTrail />
+    : preview ? <Trail />
+    : sampleView() ? <Trail />
+    : lv?.today.live ? null
+    : <NotLoaded what="your trail" />
   return (
     <>
+      {view === 'trail' && preview && <p className="pl-faint" role="note"><b>Preview.</b> The trail of cards is a sample path, not your own cards. Your real next step is the one beside it; Start opens it on Today.</p>}
       <Head title="Today on your trail" sub={sub} />
       <SegmentedControl className="ui-seg pl-view" aria-label="Show today as" value={view} onValueChange={(v) => v && setView(v as View)}>
         <SegmentedControlIndicator className="ui-seg-ind" />
