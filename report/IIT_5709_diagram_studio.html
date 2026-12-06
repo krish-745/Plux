@@ -7,46 +7,70 @@
 <style>
 :root{--navy:#254B84;--pine:#457958;--amber:#D8A25E;--ink:#1E1E1E;--paper:#F4F1EC;--grey:#6B6A66;--rule:#BDB9B0}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-header{padding:28px 32px 12px;max-width:1200px;margin:auto}
-h1{margin:0 0 6px;font-size:26px}
-header p{margin:4px 0;color:var(--grey);max-width:860px}
-.bar{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule);padding:10px 32px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.chip{border:1px solid var(--rule);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer;font:inherit}
-.chip[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+body{margin:0;overflow-x:hidden;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.top{position:sticky;top:0;z-index:10;background:rgba(244,241,236,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.top .row{display:flex;align-items:center;gap:12px;min-height:56px}
+.top h1{margin:0;font-size:19px;letter-spacing:-.01em}
+.meta{color:var(--grey);font-size:14px;font-variant-numeric:tabular-nums}
+.meta b{color:var(--ink);font-weight:600}
 .spacer{flex:1}
-button.act{border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:6px;padding:6px 12px;cursor:pointer;font:inherit}
+.filters{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;align-items:center;padding:0 0 12px}
+.filters .lbl{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--grey);font-weight:600}
+.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chip{border:1px solid var(--rule);background:#fff;border-radius:999px;padding:4px 12px;cursor:pointer;font:inherit;font-size:14px;color:var(--ink);display:inline-flex;gap:6px;align-items:center}
+.chip:hover{border-color:var(--grey)}
+.chip .n{color:var(--grey);font-size:12px;font-variant-numeric:tabular-nums}
+.chip[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.chip[aria-pressed=true] .n{color:#c9d5ea}
+.chip.toggle{margin-left:auto}
+button.act{border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:6px;padding:6px 12px;cursor:pointer;font:inherit;font-size:14px}
 button.act.primary{background:var(--navy);color:#fff}
-main{max-width:1000px;margin:auto;padding:18px 32px 60px;display:grid;grid-template-columns:1fr;gap:22px}
-article{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
-article.picked{outline:3px solid var(--pine)}
-.tag{display:inline-block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:4px;color:#fff;margin-right:6px}
+.intro{padding-top:22px;padding-bottom:4px;color:var(--grey)}
+.intro p{margin:0 0 6px;max-width:820px}
+main{padding-top:8px;padding-bottom:60px}
+.sec{display:flex;align-items:baseline;gap:12px;margin:34px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.sec h3{margin:0;font-size:18px}
+.sec .n{color:var(--grey);font-size:14px}
+.sec p{margin:0;color:var(--grey);font-size:14px;flex:1;text-align:right}
+.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+article{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:16px 20px;display:flex;flex-direction:column;gap:10px}
+article.picked{outline:3px solid var(--pine);outline-offset:-1px}
+.chead{display:flex;align-items:flex-start;gap:12px}
+.chead h2{flex:1;font-size:17px;margin:0;line-height:1.35}
+.tags{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.tag{display:inline-block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:4px;color:#fff}
 .t-Engineering{background:var(--navy)}.t-Maths{background:var(--pine)}.t-Statistics{background:#8a6a2f}.t-Product{background:#5a4a7a}
-h2{font-size:17px;margin:2px 0 0}
-.fig{background:#fff;border:1px solid #e7e3da;border-radius:6px;padding:6px;overflow:auto}
+.setname{font-size:12px;color:var(--grey);border:1px solid var(--rule);border-radius:4px;padding:1px 7px}
+.fig{background:#fff;border:1px solid #e7e3da;border-radius:6px;padding:8px;overflow:auto}
 svg{width:100%;height:auto;display:block;font-family:system-ui,sans-serif}
-details{border-top:1px solid #eee;padding-top:6px}
-summary{cursor:pointer;font-weight:600;color:var(--navy)}
+.fig img{max-width:900px;margin:0 auto}
+.chip:disabled{opacity:.45;cursor:default}
+.cap{margin:0;color:#333;font-size:14px}
+details{border-top:1px solid #eee;padding-top:8px}
+summary{cursor:pointer;font-weight:600;color:var(--navy);font-size:14px}
 details p,details ul{margin:6px 0;color:#333;font-size:14px}
-.pick{display:flex;gap:12px;align-items:center;margin-top:2px}
+code{font-size:13px;background:var(--paper);padding:1px 5px;border-radius:3px}
+.pick{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .pick label{display:flex;gap:6px;align-items:center;cursor:pointer;font-weight:600}
-.pick select,.pick input[type=text]{font:inherit;border:1px solid var(--rule);border-radius:6px;padding:4px 8px}
-.pick input[type=text]{flex:1}
+.pick select,.pick input[type=text]{font:inherit;font-size:14px;border:1px solid var(--rule);border-radius:6px;padding:5px 8px;background:#fff}
+.pick input[type=text]{flex:1;min-width:180px}
 .ctrl{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:14px;color:#333}
 .ctrl input[type=range]{width:150px}
-.setname{font-size:12px;color:var(--grey)}.chip.set{border-style:dashed}.cap{margin:0;color:#333;font-size:14px}
-footer{max-width:1200px;margin:auto;padding:0 32px 40px;color:var(--grey);font-size:13px}
+.empty{padding:60px 0;text-align:center;color:var(--grey)}
+@media (max-width:700px){.top{position:static}.top .row{flex-wrap:wrap;padding:12px 0}.top h1{flex-basis:100%}.wrap{padding:0 16px}.filters{grid-template-columns:minmax(0,1fr)}.chead{flex-direction:column-reverse;gap:6px}article{padding:14px}.sec{flex-wrap:wrap}.sec p{text-align:left;flex-basis:100%}.chip.toggle{margin-left:0}}
+footer{padding-bottom:40px;color:var(--grey);font-size:13px}
 </style>
 </head>
 <body>
-<header>
-  <h1>Diagram studio</h1>
-  <p>Every report figure in one place: the studio originals plus the creative report, creative survey, product v2 and system v2 sheets (filter by set with the dashed chips). Twenty-odd studio figures in different types: engineering, maths, statistics and product thinking. Tick the ones you want in the report, choose a size, add a note. Every card has an <b>Explain it to a judge</b> panel: what it shows, how to read it, the source of each number and what it does not prove.</p>
-  <p>All numbers come from our own files (survey counts, review-page rating files, the FSRS-7 and IRT reports, the report text). Figures marked <i>illustrative</i> or <i>simulated</i> say so on the card.</p>
-</header>
-<div class="bar" id="bar"></div>
-<main id="grid"></main>
-<footer>Picks are saved in this browser only. Use “Copy my picks” and paste the list back to the team. No network calls are made.</footer>
+<div class="top"><div class="wrap">
+  <div class="row"><h1>Diagram studio</h1><span class="meta" id="meta"></span><span class="spacer"></span><button class="act" id="clear">Clear picks</button><button class="act primary" id="copy">Copy my picks</button></div>
+  <div class="filters"><span class="lbl">Sheet</span><div class="chips" id="fSet"></div><span class="lbl">Type</span><div class="chips" id="fType"></div></div>
+</div></div>
+<div class="wrap intro"><p>Every figure we have for the end-term report, grouped by the sheet it came from. Tick the ones you want, pick a size, leave a note, then copy your picks back to the team.</p>
+<p>All numbers come from our own files. Figures marked <i>illustrative</i> or <i>simulated</i> say so in their caption.</p></div>
+<main class="wrap" id="grid"></main>
+<footer class="wrap">Picks are saved in this browser only. No network calls are made. Rebuild the imported figures with <code>report-src/lab/build-figs.sh</code>.</footer>
 
 <script>
 const C={navy:'#254B84',pine:'#457958',amber:'#D8A25E',ink:'#1E1E1E',grey:'#6B6A66',rule:'#BDB9B0',paper:'#F4F1EC'};
@@ -342,32 +366,49 @@ add({"id": "sys-p3", "set": "System v2", "type": "Engineering", "title": "System
 D.forEach(d=>{if(!d.set)d.set='Studio originals';if(d.img)d.fig=()=>`<img src="${d.img}" alt="${esc(d.title)}" style="width:100%;display:block" loading="lazy">`});
 
 // ---- UI
-const state=JSON.parse(localStorage.getItem('diagram-studio')||'{}');
-const save=()=>localStorage.setItem('diagram-studio',JSON.stringify(state));
-let filter='All';
-const types=['All','Engineering','Maths','Statistics','Product','Picked'];
+const state=(()=>{try{return JSON.parse(localStorage.getItem('diagram-studio')||'{}')}catch(e){return{}}})();
+const save=()=>{try{localStorage.setItem('diagram-studio',JSON.stringify(state))}catch(e){}};
 const sets=['Studio originals','Creative report','Creative report + stats','Creative survey','Product v2','System v2'];
-const bar=document.getElementById('bar');
-bar.innerHTML=types.map(t=>`<button class="chip" data-t="${t}" aria-pressed="${t===filter}">${t}</button>`).join('')+'<span style="width:10px"></span>'+sets.map(t=>`<button class="chip set" data-t="${t}" aria-pressed="false">${t}</button>`).join('')+'<span class="spacer"></span><button class="act" id="clear">Clear picks</button><button class="act primary" id="copy">Copy my picks</button>';
+const SETNOTE={'Studio originals':'Drawn live in this page; some have sliders.','Creative report':'Editorial figures from figs-creative-report.tex.','Creative report + stats':'The same six with stat chips and a source line.','Creative survey':'Six survey figures, counts out of 92.','Product v2':'Persona storyboard, competitor 2×2, market frame.','System v2':'Three ways to draw one Today request.'};
+const types=['Engineering','Maths','Statistics','Product'];
+const F={set:'All',type:'All',picked:false};
 const grid=document.getElementById('grid');
+const picked=d=>!!(state[d.id]||{}).pick;
+function chips(){
+ const inSet=d=>F.set==='All'||d.set===F.set, inType=d=>F.type==='All'||d.type===F.type;
+ const c=(k,v,label,n)=>`<button class="chip" data-k="${k}" data-v="${esc(v)}" aria-pressed="${F[k]===v}" ${n||F[k]===v?'':'disabled'}>${esc(label)}<span class="n">${n}</span></button>`;
+ document.getElementById('fSet').innerHTML=c('set','All','All',D.filter(inType).length)+sets.map(t=>c('set',t,t,D.filter(d=>d.set===t&&inType(d)).length)).join('');
+ document.getElementById('fType').innerHTML=c('type','All','All',D.filter(inSet).length)+types.map(t=>c('type',t,t,D.filter(d=>d.type===t&&inSet(d)).length)).join('')+
+  `<button class="chip toggle" data-k="picked" aria-pressed="${F.picked}">Picked only<span class="n">${D.filter(picked).length}</span></button>`;
+ const shown=D.filter(d=>inSet(d)&&inType(d)&&(!F.picked||picked(d))).length;
+ document.getElementById('meta').innerHTML=`<b>${shown}</b> of ${D.length} figures · <b>${D.filter(picked).length}</b> picked`;
+}
 function sliderState(d,card){const s={};card.querySelectorAll('[data-k]').forEach(e=>{s[e.dataset.k]=e.value});return s}
 function renderFig(d,card){const s=sliderState(d,card);card.querySelector('.fig').innerHTML=d.fig(s);card.querySelectorAll('[data-o]').forEach(o=>{const e=card.querySelector(`[data-k="${o.dataset.o}"]`);if(e)o.textContent=e.value})}
-function build(){grid.innerHTML='';D.forEach(d=>{const st=state[d.id]||{};const card=document.createElement('article');card.dataset.id=d.id;if(st.pick)card.classList.add('picked');
-card.innerHTML=`<div><span class="tag t-${d.type}">${d.type}</span><span class="setname">${esc(d.set)}</span></div><h2>${esc(d.title)}</h2>${d.ctrl||''}<div class="fig"></div>
+function card(d){const st=state[d.id]||{};const el=document.createElement('article');el.dataset.id=d.id;if(st.pick)el.classList.add('picked');
+el.innerHTML=`<div class="chead"><h2>${esc(d.title)}</h2><div class="tags"><span class="tag t-${d.type}">${d.type}</span></div></div>${d.ctrl||''}<div class="fig"></div>
 ${d.img?`<p class="cap">${esc(d.cap)}</p><details><summary>Where it goes and source</summary><p><b>Where it goes.</b> ${esc(d.where)}</p><p><b>Source.</b> <code>${esc(d.srcfile)}</code></p></details>`:`<details><summary>Explain it to a judge</summary><p><b>What it shows.</b> ${esc(d.what)}</p><p><b>How to read it.</b> ${esc(d.read)}</p><p><b>Where the numbers come from.</b> ${esc(d.src)}</p><p><b>What it does not show.</b> ${esc(d.limit)}</p><p><b>Why it matters.</b> ${esc(d.judge)}</p></details>`}
-<div class="pick"><label><input type="checkbox" ${st.pick?'checked':''}> Include</label><select><option ${st.size==='one column'?'selected':''}>one column</option><option ${(!st.size||st.size==='double column')?'selected':''}>double column</option></select><input type="text" placeholder="note for the team" value="${esc(st.note||'')}"><button class="act" data-dl>Download SVG</button></div>`;
-grid.appendChild(card);renderFig(d,card);
-card.querySelectorAll('[data-k]').forEach(e=>e.addEventListener('input',()=>renderFig(d,card)));
-const cb=card.querySelector('input[type=checkbox]'),sel=card.querySelector('select'),note=card.querySelector('input[type=text]');
-const upd=()=>{state[d.id]={pick:cb.checked,size:sel.value,note:note.value};card.classList.toggle('picked',cb.checked);save();applyFilter()};
-cb.addEventListener('change',upd);sel.addEventListener('change',upd);note.addEventListener('input',upd);
-card.querySelector('[data-dl]').addEventListener('click',()=>{if(d.img){const a=document.createElement('a');a.href=d.img;a.download=d.id+'.svg';a.click();return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([card.querySelector('svg').outerHTML],{type:'image/svg+xml'}));a.download=d.id+'.svg';a.click()});
-})}
-function applyFilter(){[...grid.children].forEach(c=>{const d=D.find(x=>x.id===c.dataset.id);const st=state[d.id]||{};c.style.display=(filter==='All'||d.type===filter||d.set===filter||(filter==='Picked'&&st.pick))?'':'none'})}
-bar.addEventListener('click',e=>{const t=e.target.closest('.chip');if(t){filter=t.dataset.t;bar.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===t));applyFilter()}
- if(e.target.id==='clear'){Object.keys(state).forEach(k=>delete state[k]);save();build();applyFilter()}
- if(e.target.id==='copy'){const out=D.filter(d=>(state[d.id]||{}).pick).map(d=>`- ${d.id}: ${d.title} [${state[d.id].size}]${state[d.id].note?' - '+state[d.id].note:''}`).join('\n')||'(nothing picked)';navigator.clipboard.writeText(out).then(()=>{e.target.textContent='Copied';setTimeout(()=>e.target.textContent='Copy my picks',1500)},()=>prompt('Copy this list',out))}});
-build();applyFilter();
+<div class="pick"><label><input type="checkbox" ${st.pick?'checked':''}> Include</label><select><option ${st.size==='one column'?'selected':''}>one column</option><option ${(!st.size||st.size==='double column')?'selected':''}>double column</option></select><input type="text" placeholder="Note for the team" value="${esc(st.note||'')}"><button class="act" data-dl>Download SVG</button></div>`;
+renderFig(d,el);
+el.querySelectorAll('.ctrl [data-k]').forEach(e=>e.addEventListener('input',()=>renderFig(d,el)));
+const cb=el.querySelector('input[type=checkbox]'),sel=el.querySelector('select'),note=el.querySelector('input[type=text]');
+const upd=()=>{state[d.id]={pick:cb.checked,size:sel.value,note:note.value};el.classList.toggle('picked',cb.checked);save();chips()};
+cb.addEventListener('change',()=>{upd();if(F.picked)apply()});sel.addEventListener('change',upd);note.addEventListener('input',upd);
+el.querySelector('[data-dl]').addEventListener('click',()=>{const a=document.createElement('a');a.href=d.img||URL.createObjectURL(new Blob([el.querySelector('.fig svg').outerHTML],{type:'image/svg+xml'}));a.download=d.id+'.svg';a.click()});
+return el}
+function build(){grid.innerHTML='';sets.forEach(t=>{const items=D.filter(d=>d.set===t);if(!items.length)return;
+ const sec=document.createElement('section');sec.dataset.set=t;sec.innerHTML=`<div class="sec"><h3>${esc(t)}</h3><span class="n"></span><p>${esc(SETNOTE[t]||'')}</p></div><div class="cards"></div>`;
+ const box=sec.querySelector('.cards');items.forEach(d=>box.appendChild(card(d)));grid.appendChild(sec)});
+ const em=document.createElement('p');em.className='empty';em.textContent='No figures match these filters.';grid.appendChild(em)}
+function apply(){let any=false;grid.querySelectorAll('section').forEach(sec=>{let n=0;sec.querySelectorAll('article').forEach(c=>{const d=D.find(x=>x.id===c.dataset.id);
+ const ok=(F.set==='All'||d.set===F.set)&&(F.type==='All'||d.type===F.type)&&(!F.picked||picked(d));c.style.display=ok?'':'none';if(ok)n++});
+ sec.style.display=n?'':'none';sec.querySelector('.sec .n').textContent=n+(n===1?' figure':' figures');if(n)any=true});
+ grid.querySelector('.empty').style.display=any?'none':'';chips()}
+document.querySelector('.top').addEventListener('click',e=>{const t=e.target.closest('.chip');
+ if(t){const k=t.dataset.k;if(k==='picked')F.picked=!F.picked;else F[k]=t.dataset.v;apply();window.scrollTo({top:0})}
+ if(e.target.id==='clear'&&confirm('Clear every pick and note?')){Object.keys(state).forEach(k=>delete state[k]);save();build();apply()}
+ if(e.target.id==='copy'){const out=D.filter(picked).map(d=>`- ${d.id} (${d.set}): ${d.title} [${state[d.id].size}]${state[d.id].note?' - '+state[d.id].note:''}`).join('\n')||'(nothing picked)';navigator.clipboard.writeText(out).then(()=>{e.target.textContent='Copied';setTimeout(()=>e.target.textContent='Copy my picks',1500)},()=>prompt('Copy this list',out))}});
+build();apply();
 </script>
 </body>
 </html>
