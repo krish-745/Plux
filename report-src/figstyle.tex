@@ -58,12 +58,18 @@
 \colorlet{pdNavy}{fsDecide}\colorlet{pdPine}{fsCheck}\colorlet{pdInk}{fsInk}\colorlet{pdPaper}{fsPaper}\colorlet{pdRust}{fsStop}
 
 % ---------- type ----------
-% Everything is Allo at 10 pt (\normalsize). Bold is Allo Label. Hierarchy is weight and ink, not size;
-% at most one display number per figure.
+% Four steps of visual hierarchy, set here once so every figure follows:
+%   1. the one display number (\fsBig, 20 pt bold) -- at most one per figure
+%   2. headings and names: 10 pt bold, ink (\fsKicker, \fsLabel)
+%   3. content: 10 pt regular, ink (the default)
+%   4. support: 9 pt ink2 for notes, pills and tags (\fsNote, fs pill); 8.5 pt ink2, centred, for the source line
+% Size steps are small on purpose: weight and ink do most of the work, size only separates support from content.
+\newcommand{\fsSmall}{\fontsize{9}{11}\selectfont}
+\newcommand{\fsTiny}{\fontsize{8.5}{10.5}\selectfont}
 \newcommand{\fsLabel}[1]{{\bfseries #1}}
-\newcommand{\fsNote}[1]{{\color{fsInk2}#1}}
-\newcommand{\fsKicker}[1]{{\bfseries\color{fsInk2}#1}}            % zone heading: sentence case, quiet
-\newcommand{\fsBig}[1]{{\fontsize{20}{22}\selectfont\bfseries #1}}
+\newcommand{\fsNote}[1]{{\fsSmall\color{fsInk2}#1}}
+\newcommand{\fsKicker}[1]{{\bfseries\color{fsInk}#1}}             % zone heading: sentence case
+\newcommand{\fsBig}[1]{{\fontsize{20}{22}\selectfont\bfseries\spaceskip=0.32em\relax #1}}% wider word space: bold display type closes up
 \newcommand{\fsNum}[1]{{\addfontfeatures{Numbers=Monospaced}#1}}
 
 % ---------- shape ----------
@@ -91,9 +97,9 @@
  fs ghost/.style={fs plain},
  fs model/.style={fs card=fsModel},
  % pills
- fs pill/.style={rounded rectangle,fill=#1Soft,text=#1Ink,draw=none,inner xsep=2.6mm,inner ysep=1.3mm},
+ fs pill/.style={rounded rectangle,fill=#1Soft,text=#1Ink,draw=none,inner xsep=2.4mm,inner ysep=1.2mm,font=\fsSmall},
  fs pill/.default=fsDecide,
- fs pill plain/.style={rounded rectangle,fill=white,text=fsInk,draw=fsRule,line width=0.6pt,inner xsep=2.6mm,inner ysep=1.3mm},
+ fs pill plain/.style={rounded rectangle,fill=white,text=fsInk,draw=fsRule,line width=0.6pt,inner xsep=2.4mm,inner ysep=1.2mm,font=\fsSmall},
  % arrows
  fs flow/.style={draw=#1,line width=0.9pt,-{Stealth[length=5pt,width=4.4pt,round]}},
  fs flow/.default=fsInk2,
@@ -115,5 +121,6 @@
  fs axis/.style={draw=fsInk2!60,line width=0.6pt},
  fs label/.style={fill=white,inner sep=1.2pt,text=fsInk,rounded corners=1mm},
 }
-% \fsSource{x}{y}{width}{text}: the source line, inside the figure so it travels with it.
-\newcommand{\fsSource}[4]{\node[anchor=north west,text=fsInk2,inner sep=0pt,text width=#3,align=left] at (#1,#2) {#4};}
+% \fsSource{x}{y}{width}{text}: the source line, inside the figure so it travels with it. Centred under the
+% figure across the given width, the smallest and quietest text in it.
+\newcommand{\fsSource}[4]{\node[anchor=north west,text=fsInk2,inner sep=0pt,text width=#3,align=center,font=\fsTiny] at (#1,#2) {#4};}

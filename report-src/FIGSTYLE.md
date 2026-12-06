@@ -6,7 +6,10 @@ The look is the Plux design system, printed: friendly, soft and rounded, in the 
 
 ## Page fit
 - Full width 17.4 cm (`figure*`), one column 8.4 cm. Draw 1:1 at that width; never `\resizebox` a figure that has text.
-- All text is Allo at 10 pt. At most one display number per figure (`\fsBig`). Hierarchy comes from weight and ink, not size.
+- Four steps of hierarchy, set once in `figstyle.tex`: one display number (`\fsBig`, 20 pt, at most one per figure); headings and names (10 pt bold ink, `\fsKicker`); content (10 pt ink); support (9 pt ink2: `\fsNote`, pills, tags). The source line is the quietest text: 8.5 pt ink2, centred.
+- Captions are one sentence: the finding and its number. Report captions are small and centred (`caption` package). Inside a figure, never a paragraph: if it needs explaining, the drawing is wrong.
+- No source tags or badges on data ("AISHE", "assumed"): say it once in the source line.
+- Fill the slot. Draw a one-column figure at 84 mm, not a full-width one with an empty half.
 - Sentence case everywhere, kickers too (`\fsKicker`: bold, ink2). No em dashes. Use the real × and ….
 
 ## Shape

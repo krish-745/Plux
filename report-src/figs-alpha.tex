@@ -66,7 +66,7 @@
 \foreach \x in {38,48,58}{\draw[fsStop,line width=1pt] (\x-1.4,7.6)--(\x+1.4,10.4) (\x-1.4,10.4)--(\x+1.4,7.6);}
 \node[anchor=west,inner sep=0pt,text=fsStop] at (65,9) {refused};
 \draw[fs hair] (0,5.5)--(84,5.5);
-\node[anchor=north west,inner sep=0pt,text width=84mm,align=left] at (0,3) {\textbf{21 of 24} re-plan; the other \textbf{3} are refused with the rule named and the plan unchanged.};
+\node[anchor=north west,inner sep=0pt,text width=84mm,align=left] at (0,3) {\textbf{21 of 24} re-plan. \textbf{3} are refused, rule named.};
 \end{tikzpicture}}
 
 % ============ B1. Case 1 as a slope chart: the week follows the hours (full width, two panels) ============
@@ -109,7 +109,7 @@
  \node[anchor=west,inner sep=0pt,text=fsInk2] at (0,\y-2.1) {\h};
  \node[anchor=south,inner sep=0pt] at (\xb,\y+2.2) {\fsNum{\b}};
  \node[anchor=south,inner sep=0pt,text=fsInk2] at (\xa,\y+2.2) {\fsNum{\a}};}
-\fsSource{0}{-8}{84mm}{Hollow: before. Solid: after. Each week keeps the share of the hours: 240 of 479 for 4 of 8 hours, 119 of 300 for 2 of 5 (case 1, docs/demo/CONTRACT.md).}
+\fsSource{0}{-8}{84mm}{Hollow: before the cut. Solid: after (Adobe case 1).}
 \end{tikzpicture}}
 
 % ============ C. Prove it: three answers move the estimate, not the proof (one column) ============
@@ -125,7 +125,7 @@
  \node[anchor=south west,fill=white,inner sep=0.6pt] at (21.4,\y+3.6) {\textbf{\n}\enspace\t};
  \node[anchor=east,inner sep=0pt,text=fsInk2] at (\xa-2,\y) {\fsNum{\a}};
  \node[anchor=west,inner sep=0pt] at (\xb+2,\y) {\textbf{\fsNum{\b}}};}
-\fsSource{0}{-8}{84mm}{Three live answers at onboarding, written as check evidence: they move the estimate and re-plan, and never count as practice proof. S037's questions sit outside its goal map, so no topic moves (docs/demo/CONTRACT.md, section 5).}
+\fsSource{0}{-8}{84mm}{Hollow: before. Solid: after three onboarding answers.}
 \end{tikzpicture}}
 
 % ============ D1. Three goal maps by proof state (full width) ============
@@ -231,29 +231,40 @@
 % ============ F. The live agent moment: a hackathon moves the week (full width) ============
 % facts: docs/demo/CONTRACT.md section 3 (S037, real model): card text, Approve reply, Sat 24 kept free,
 % 1 h 8 of study moves to Fri 23 and Sun 25, after: Fri 1 h 42, Sun 1 h 39, week stays 480 of 480 min
+\newcommand{\alDay}[4]{% x, day, minutes (0 = kept free), right label
+ \fill[fsPaper,rounded corners=2.8mm] (#1,0) rectangle (#1+34,25);
+ \node[anchor=north west,inner sep=0pt] at (#1+3,22) {\textbf{#2}};
+ \node[anchor=north east,inner sep=0pt] at (#1+31,22) {#4};
+ \ifnum#3>0 \fill[fsS1,rounded corners=1mm] (#1+11,3) rectangle (#1+23,3+#3*0.1);\fi}
 \newcommand{\alHackathon}{\begin{tikzpicture}[x=1mm,y=1mm,fs]
-\node[fs badge=fsPeople] at (2,55) {1};
-\node[fs card=fsPeople,anchor=north west,text width=42mm] at (6,59) {\textbf{Student}\\I have a hackathon this Saturday, can you move my plan around it?};
-\node[fs badge=fsDecide] at (60,55) {2};
-\node[fs loud=fsDecide,anchor=north west,text width=44mm] at (64,59) {\textbf{Proposal card}\\Sat 24 Oct kept free for Hackathon. 1 h 8 of study moves to Fri 23 and Sun 25.};
-\node[fs badge=fsPeople] at (122,55) {3};
-\node[fs card=fsPeople,anchor=north west,text width=38mm] at (126,59) {\textbf{Approve}\\Done. Your plan has moved.};
-\draw[fs flow=fsInk2] (55,48)--(62,48);\draw[fs flow=fsInk2] (117,48)--(124,48);
-% week after
-\node[anchor=south west,inner sep=0pt] at (0,30) {\fsKicker{The week after}\enspace\fsNote{study per day}};
-% bars: Fri 102, Sat 0 (68 before), Sun 99 ; scale 0.18 mm/min
-\foreach \x/\d/\v in {40/Fri 23/102,100/Sun 25/99}{%
- \fill[fsS1,rounded corners=1mm] (\x,6) rectangle (\x+24,6+\v*0.18);
- \node[anchor=south,inner sep=0pt] at (\x+12,6+\v*0.18+1.2) {\textbf{1 h \pgfmathparse{int(\v-60)}\pgfmathresult}};
- \node[anchor=north,inner sep=0pt] at (\x+12,4.6) {\d};}
-\draw[fsInk2!60,dash pattern=on 2pt off 1.5pt,line width=0.6pt,rounded corners=1mm] (70,6) rectangle (94,6+68*0.18);
-\node[anchor=center,inner sep=0pt,text=fsInk2] at (82,6+34*0.18) {was 1 h 8};
-\node[anchor=north,inner sep=0pt] at (82,4.6) {Sat 24};
-\node[fs pill=fsPeople] at (82,23) {Kept free · Hackathon};
-\draw[fs back=fsS1] (70.5,15)--(64.5,17);\draw[fs back=fsS1] (93.5,15)--(99.5,17);
-\draw[fs axis] (36,6)--(128,6);
-\node[anchor=west,inner sep=0pt,text width=40mm,align=left] at (134,16) {\fsBig{8 h of 8 h}\\the week total holds at 480 min};
-\fsSource{0}{-2}{172mm}{S037 on the real model, one ask in a fresh chat (docs/demo/CONTRACT.md, section 3). How the 68 minutes split between Friday and Sunday is not recorded; the bars show the days after the move.}
+% 1. the ask
+\node[anchor=south west,inner sep=0pt] at (0,66) {\fsKicker{Student asks}};
+\node[fs card=fsPeople,anchor=north west,text width=40mm] (ask) at (0,63) {I have a hackathon this Saturday, can you move my plan around it?};
+\fill[fsPeopleSoft] ([xshift=5mm]ask.south west) -- ++(0,-3) -- ++(4,3) -- cycle;
+% 2. the proposal card, as the app draws it: the one thing at full strength
+\node[anchor=south west,inner sep=0pt] at (56,66) {\fsKicker{Plux proposes}};
+\fill[white,rounded corners=2.8mm] (56,63) rectangle (116,33);
+\draw[fsDecide,line width=1pt,rounded corners=2.8mm] (56,63) rectangle (116,33);
+\node[anchor=north west,inner sep=0pt,text width=54mm,align=left] at (59.5,59.5) {\textbf{Sat 24 Oct kept free for Hackathon}\\[2pt]\fsNote{1 h 8 of study moves to Fri 23 and Sun 25}};
+\node[rounded rectangle,fill=fsDecide,text=white,font=\fsSmall,inner xsep=3mm,inner ysep=1.3mm,anchor=south west] at (59.5,36) {Approve};
+\node[fs pill plain,anchor=south west] at (80,36) {Not now};
+% 3. the reply
+\node[anchor=south west,inner sep=0pt] at (128,66) {\fsKicker{Student approves}};
+\node[fs card=fsDecide,anchor=north west,text width=40mm] (done) at (128,63) {Done.\ Your plan has moved.};
+\fill[fsDecideSoft] ([xshift=-9mm]done.south east) -- ++(0,-3) -- ++(4,3) -- cycle;
+\draw[fs flow] (45.5,52)--(53.5,52);
+\draw[fs flow] (118.5,52)--(125.5,52);
+% the weekend after
+\node[anchor=south west,inner sep=0pt] at (0,27.5) {\fsKicker{The weekend after}\enspace\fsNote{study per day}};
+\alDay{0}{Fri 23}{102}{1 h 42}
+\alDay{40}{Sat 24}{0}{\fsNote{was 1 h 8}}
+\alDay{80}{Sun 25}{99}{1 h 39}
+\node[fs pill=fsPeople,anchor=north west] at (42.2,18.5) {Hackathon};
+\draw[fsInk2!55,dash pattern=on 2pt off 1.5pt,line width=0.6pt,rounded corners=1mm] (51,3) rectangle (63,3+68*0.1);
+\draw[fs back=fsS1] (50.5,6.5)--(24,6.5);
+\draw[fs back=fsS1] (63.5,6.5)--(90,6.5);
+\node[anchor=north west,inner sep=0pt,text width=44mm,align=left] at (128,22) {\fsBig{480 min}\\[3pt]\fsNote{in the week, before and after}};
+\fsSource{0}{-3}{174mm}{S037 on the real model, one ask in a fresh chat (demo contract, section 3).}
 \end{tikzpicture}}
 
 % ============ G. Retrieval by programme, against the bar (one column) ============
@@ -278,15 +289,18 @@
 % facts: evals/t205/results/RESULTS.md section 2 (made-up transcripts, 8 kinds x 3 layouts, 4 Dec); photo bar 85% from section 1
 \newcommand{\alOcr}{\begin{tikzpicture}[x=1mm,y=1mm,fs]
 \pgfmathsetmacro{\bx}{34+0.85*38}
-\foreach \y/\n/\v in {64/Dust and grain/100,57/Phone EXIF turn/100,50/Upside down/100,43/Very dark/99,36/Sideways left/87.5,29/Sideways right/83,22/Heavy blur/27.5,15/{600 px, JPEG 30}/21.4}{%
+\node[anchor=south west,inner sep=0pt] at (0,80) {\fsKicker{Fields read right}\enspace\fsNote{code, term, credits, grade}};
+\node[anchor=west,inner sep=0pt,text=fsInk2] at (0,74) {Clean};
+\node[anchor=west,inner sep=0pt,text=fsInk2] at (0,54.5) {Hard photos};
+\foreach \y/\n/\v in {68/PDF/100,61.5/Phone photo/100,48/Dust and grain/100,41.5/Phone EXIF turn/100,35/Upside down/100,28.5/Very dark/99,22/Sideways left/87.5,15.5/Sideways right/83,9/Heavy blur/27.5,2.5/{600 px, JPEG 30}/21.4}{%
  \pgfmathsetmacro{\w}{\v/100*38}
  \pgfmathparse{\v<85?1:0}\ifnum\pgfmathresult=1 \def\col{fsS1}\else\def\col{fsMute}\fi
- \fill[fsWash,rounded corners=1mm] (34,\y-2.4) rectangle (72,\y+2.4);
- \fill[\col,rounded corners=1mm] (34,\y-2.4) rectangle (34+\w,\y+2.4);
+ \fill[fsWash,rounded corners=1mm] (34,\y-2.3) rectangle (72,\y+2.3);
+ \fill[\col,rounded corners=1mm] (34,\y-2.3) rectangle (34+\w,\y+2.3);
  \node[anchor=east,inner sep=0pt] at (32,\y) {\n};
  \node[anchor=west,inner sep=0pt] at (73.5,\y) {\fsNum{\v}\%};}
-\draw[fsInk,line width=0.9pt] (\bx,11)--(\bx,69);
-\node[anchor=south,inner sep=0pt] at (\bx,70) {photo bar 85\%};
-\node[anchor=north west,inner sep=0pt,text width=84mm,align=left] at (0,8) {Fields read right (code, term, credits, grade). Clean PDFs and ordinary phone photos read \textbf{100\%}; heavy blur and tiny, compressed files fall far under the bar.};
-\fsSource{0}{-9.5}{84mm}{Made-up transcripts, 8 kinds × 3 layouts (evals/t205/results/RESULTS.md).}
+\draw[fsInk,line width=0.9pt] (\bx,-1.5)--(\bx,73);
+\node[anchor=south,inner sep=0pt] at (\bx,74) {bar 85\%};
+\node[fs pill=fsPeople,anchor=north west] at (0,-4) {Every row waits for the student's Confirm};
+\fsSource{0}{-12}{84mm}{Made-up transcripts, 3 and 4 Dec (evals/t205).}
 \end{tikzpicture}}

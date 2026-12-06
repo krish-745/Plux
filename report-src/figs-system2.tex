@@ -134,52 +134,69 @@
  \node[anchor=north west,font=\syfont,text=fsInk2,inner sep=0] at (0,199.8) {#2};}
 
 % =================================================================== V2: ZONES
-\newcommand{\figSysVtwo}{\begin{tikzpicture}[x=1mm,y=1mm,font=\syfont,text=syInk]
- \sxTitle{Plux, one Today request: zones}{A web app. The student's browser talks to one Compose project; only the model door reaches the provider.}
- \fill[syzc] (0,121) rectangle (174,193); \node[sylz] at (3,192.3) {Client: a desktop browser tab};
- \fill[syza] (0,67) rectangle (82,111); \node[sylz] at (3,110.3) {App tier: Compose services};
- \fill[syzd] (0,6) rectangle (82,61); \node[sylz] at (3,60.3) {Data tier};
- \fill[syzg] (90,67) rectangle (174,111); \node[sylz] at (93,110.3) {Model gateway: the only way out};
- \fill[syzh] (90,6) rectangle (174,61); \node[sylz] at (93,60.3) {Human review};
- % client
- \sxBrowser{4}{187}{84}{syNavy}\sxcalls
- \sxKey{94}{187}{72}{1/0,2/5.6,3/11.2,4/21,5/30.8,6/40.6}
- \icoWatch{98}{130}{syNavy}{1.0}
- \node[sylb,anchor=west,text width=66mm] at (104.5,130) {Route p95 184 ms with no model call. Real model latency not measured.};
- % app tier
- \sxRack{3}{78}{22}{26}{web}{syPine}\node[sylb,align=center,text width=20mm] at (14,89.5) {Next.js};\sxPort{14}{78}{3000}{syPine}
- \sxRack{31}{78}{48}{26}{api: FastAPI}{syPine}
- \icoGear{41}{92.5}{syPine}{0.95}\sxCap{41}{85.2}{Planner}{18}
- \icoShield{63}{92.5}{syPine}{0.95}\sxCap{63}{85.2}{Verifier}{18}
- \draw[sxar] (46,92.5)--(57,92.5); \sxPort{65}{78}{8000$\to$8001}{syPine}
- \sxChip{3}{71.5}{422/422 cases}{syPine}
- % data tier
- \sxRack{3}{36}{76}{18}{db: PostgreSQL 16}{syNavy}\icoDb{11}{43}{syNavy}{0.78}
- \sxPill{26}{43}{pgvector}{syNavy}\node[sylb,anchor=west,text width=38mm] at (38,43) {graph, student state, plans, call log};\sxPort{66}{36}{5432$\to$5433}{syNavy}
- \icoDocs{11}{28.5}{syNavy}{0.8}\sxCap{11}{21}{Bank v60}{20}
- \icoMag{31.5}{28.5}{syNavy}{0.85}\sxCap{31.5}{21}{Retrieval}{20}
- \icoDrum{52}{28.5}{syNavy}{0.85}\sxCap{52}{21}{Call cache}{22}
- \icoTable{72.5}{28.5}{syNavy}{0.8}\sxCap{72.5}{21}{Adminer}{20}
- \sxChip{3}{11.5}{17,147 questions}{syNavy}\sxPort{72.5}{14.5}{8080}{syNavy}
- % gateway
- \icoFunnel{102}{94}{syInk}{1.0}\sxCap{102}{85}{Model door}{22}
- \draw[draw=fsInk2,fill=white,line width=0.7pt,rounded corners=2.2mm] (117,88.5) rectangle (139,99.5); \node[font=\syfont\bfseries] at (128,94) {LiteLLM};
- \sxEgress{140}{154}{94}{syInk}\sxPill{147}{101}{HTTPS}{syInk}
- \icoCloud{162}{94}{syInk}{1.0}\sxCap{162}{85}{LLM provider}{24}
- \icoLock{95.2}{74.3}{syInk}{0.75}\node[sylb,anchor=west,text width=72mm] at (100,74.3) {Redact, retry twice, breaker 30 s. No key set: template wording.};
- % human review
- \icoPerson{101}{48}{syAmber!80!black}{0.95}\node[sylb,anchor=west,text width=60mm] at (109,48) {\textbf{Review page}\\1,143 items checked by people};
- \icoQueue{102}{31}{syAmber!80!black}{0.9}\node[sylb,anchor=west,text width=58mm] at (111.5,31) {\textbf{Review queue}\\429 of the 1,143};
- \sxChip{93}{11.5}{1,143 reviewed}{syAmber!80!black}\sxChip{125}{11.5}{714 gated}{syAmber!80!black}
- % arrows
- \draw[sxar] (14,124.5)--(14,104); \sxPill{14}{116}{HTTP}{syNavy}
- \draw[sxar] (65,104)--(65,124.5); \sxPill{65}{116}{SSE}{syNavy}
- \draw[sxar] (25,91)--(31,91);
- \draw[sxar] (79,94)--(96.5,94);
- \draw[sxar] (107,94)--(117,94);
- \draw[sxar,<->] (40,78)--(40,54); \sxPill{40}{64}{SQL}{syNavy}
- \draw[sxad] (90,46)--(79,46);
- \sxLegend{0}{-5}{syNavy}
+% facts: prototype/compose.yaml on origin/v2-final-demo (6 Dec): services db (pgvector pg16, 5433:5432), api (FastAPI,
+% 8001:8000), voice (:8010), tts (:8020), web (Next.js 16, 3000:3000), adminer (8080:8080); volumes pgdata, engine;
+% host ports bind 127.0.0.1. The only outbound call is the model through LiteLLM (PS section 5).
+% TO RE-CHECK AT REPORT LOCK: services, ports and modules follow the code on that day (FIGURE-NOTES.md).
+\newcommand{\sxSvc}[8]{% x1 y1 x2 y2 role name sub port
+ \fill[#5Soft,rounded corners=2.8mm] (#1,#2) rectangle (#3,#4);
+ \node[anchor=north west,inner sep=0pt,font=\sxtt,text=#5Ink] at (#1+2.6,#4-2.6) {#6};
+ \node[anchor=north west,inner sep=0pt,font=\fsSmall,text=#5Ink,text width=(#3-#1-5)*1mm,align=left] at (#1+2.6,#4-7.4) {#7};
+ \node[anchor=south east,rounded rectangle,fill=white,inner xsep=1.5mm,inner ysep=0.7mm,font=\sxtt\fontsize{8.5}{10}\selectfont,text=fsInk2] at (#3-2,#2+2) {#8};}
+\newcommand{\sxMod}[4]{% x y role name: a module inside the api
+ \node[anchor=west,rounded rectangle,fill=white,font=\fsSmall,text=fsInk,inner xsep=2.4mm,inner ysep=1.2mm,minimum width=27.5mm,text width=23.5mm,align=left] at (#1,#2) {\hspace*{2.8mm}#4};
+ \fill[#3] (#1+3.4,#2) circle (0.95);}
+\newcommand{\figSysVtwo}{\begin{tikzpicture}[x=1mm,y=1mm,fs]
+% client
+\node[anchor=south west,inner sep=0pt] at (0,101) {\fsKicker{Client}};
+\fill[fsPeopleSoft,rounded corners=2.8mm] (0,78) rectangle (24,98);
+\node[anchor=north west,inner sep=0pt,text=fsPeopleInk] at (2.6,95.4) {\textbf{Browser}};
+\node[anchor=north west,inner sep=0pt,font=\fsSmall,text=fsPeopleInk] at (2.6,90) {desktop};
+% compose boundary
+\draw[fsInk2!55,line width=0.7pt,dash pattern=on 3pt off 2pt,rounded corners=4mm] (30,0) rectangle (140,106);
+\node[anchor=south west,inner sep=0pt] at (34,101) {\fsKicker{One Compose project}\enspace{\sxtt\fontsize{8.5}{10}\selectfont\color{fsInk2}docker compose up}};
+% services
+\sxSvc{35}{80}{61}{98}{fsDecide}{web}{Next.js 16}{3000:3000}
+\sxSvc{35}{60}{61}{76}{fsModel}{voice}{speech in}{:8010}
+\sxSvc{35}{40}{61}{56}{fsModel}{tts}{voice out}{:8020}
+\sxSvc{72}{46}{135}{98}{fsDecide}{api}{FastAPI}{8001:8000}
+\sxMod{75}{83}{fsDecide}{Plux agent}
+\sxMod{104.5}{83}{fsDecide}{Planner}
+\sxMod{75}{74}{fsCheck}{Verifier}
+\sxMod{104.5}{74}{fsCheck}{Claim check}
+\sxMod{75}{65}{fsDecide}{Retrieval}
+\sxMod{104.5}{65}{fsModel}{LLM client}
+\sxSvc{72}{5}{113}{36}{fsCheck}{db}{Postgres 16 + pgvector: graph, student state, plans, call log}{5433:5432}
+\fill[fsPaper,rounded corners=2.8mm] (118,20) rectangle (135,36);
+\node[anchor=north west,inner sep=0pt,font=\sxtt,text=fsInk] at (120.6,33.4) {adminer};
+\node[anchor=south east,rounded rectangle,fill=white,inner xsep=1.5mm,inner ysep=0.7mm,font=\sxtt\fontsize{8.5}{10}\selectfont,text=fsInk2] at (133,22) {8080};
+% volumes
+\node[anchor=north west,inner sep=0pt,font=\fsSmall,text=fsInk2] at (35,33) {volumes};
+\node[fs pill plain,anchor=north west,font=\sxtt\fontsize{8.5}{10}\selectfont] at (35,28.5) {pgdata};
+\node[fs pill plain,anchor=north west,font=\sxtt\fontsize{8.5}{10}\selectfont] at (35,20) {engine};
+% provider, outside
+\node[anchor=south west,inner sep=0pt] at (148,101) {\fsKicker{Outside}};
+\fill[fsModelSoft,rounded corners=2.8mm] (148,78) rectangle (174,98);
+\node[anchor=north west,inner sep=0pt,text=fsModelInk] at (150.6,95.4) {\textbf{LLM provider}};
+\node[anchor=north west,inner sep=0pt,font=\fsSmall,text=fsModelInk,text width=22mm] at (150.6,90) {any model};
+% calls
+\draw[fs flow] (24,89)--(34.5,89);
+\draw[fs flow] (61,89)--(71.5,89);
+\draw[fs flow] (72,68)--(61.5,68);
+\draw[fs flow] (72,52)--(61.5,52);
+\draw[fs flow] (95,46)--(95,36.5);
+\draw[fs flow] (118,28)--(113.5,28);
+\draw[fs flow=fsModel,line width=1.3pt] (135,65)--(144,65)--(144,88)--(147.5,88);
+\node[anchor=south,inner sep=0pt,font=\sxtt\fontsize{8.5}{10}\selectfont,text=fsInk2] at (29.3,90.2) {HTTP};
+\node[anchor=south,inner sep=0pt,font=\sxtt\fontsize{8.5}{10}\selectfont,text=fsInk2] at (66.5,90.2) {SSE};
+\node[anchor=west,inner sep=0pt,font=\sxtt\fontsize{8.5}{10}\selectfont,text=fsInk2] at (96.5,41.5) {SQL};
+\node[anchor=north west,inner sep=0pt,text width=26mm,align=left] at (148,74) {{\sxtt\fontsize{8.5}{10}\selectfont\color{fsModel}HTTPS}\\[1pt]\fsNote{the only call that leaves}};
+\node[anchor=south west,inner sep=0pt] at (148,39) {\fsKicker{Host}};
+\fill[fsPaper,rounded corners=2.8mm] (148,5) rectangle (174,36);
+\node[anchor=north west,inner sep=0pt] at (150.6,33.4) {\textbf{Nightly job}};
+\node[anchor=north west,inner sep=0pt,font=\fsSmall,text=fsInk2,text width=21mm,align=left] at (150.6,28) {recalibrates question difficulty and review timing};
+\draw[fs flow] (148,12)--(113.5,12);
+\fsSource{0}{-4}{174mm}{prototype/compose.yaml. Ports are host:container, bound to this machine; :port is inside the network only.}
 \end{tikzpicture}}
 
 % =================================================================== V1: BLUEPRINT
