@@ -11,7 +11,9 @@
   has (CGPA, SGPA, CPI, backlogs). A question, or a sentence that sets up a case ("If you had 40 hours", "Suppose
   ..."), is teaching too. So a worked example's "a table takes 4 hours; 40 hours are free" passes (6 Dec: an LP lesson
   lost its 40-hour line to BACK_OFF).
-On a failure the sentence is dropped. The agent adds BACK_OFF at the end of the reply, never inside a lesson."""
+On a failure the sentence is dropped and the student sees the matching back-off line (back_offs): BACK_OFF for a number,
+BACK_OFF_LINK for a prerequisite (6 Dec, audit: a wrong "A needs B" said "that number isn't on your record"). The agent
+puts that line at the end of the reply, once, and never inside a lesson."""
 from __future__ import annotations
 
 import json
@@ -20,6 +22,8 @@ import re
 from .kgdata import graph, norm
 
 BACK_OFF = "I don’t have that number on your record, so I left it out."
+BACK_OFF_LINK = "I couldn’t confirm which topic comes first there, so I left it out."
+BACK_OFFS = (BACK_OFF, BACK_OFF_LINK)
 VERBS = r"builds on|build on|needs|need|requires|require|leans on|lean on|depends on|depend on|comes after"
 CLAIM = re.compile(rf"\s+({VERBS})\s+", re.I)
 NUM = re.compile(r"(?<![\w.])\d+(?:\.\d+)?(?![\w.]\d)")
@@ -106,3 +110,27 @@ def check(sentence: str, context: dict | None = None) -> bool:
     """True keeps the sentence. The evals' PLUX_CLAIM port."""
     context = context or {}
     return prerequisite_ok(sentence) and numbers_ok(sentence, context)
+
+
+def back_offs(chunk: str, context: dict | None = None) -> list[str]:
+    """The back-off lines a failed chunk earns: one for a prerequisite claim that failed, one for an unbacked number."""
+    context = context or {}
+    lines = [ln for ln in chunk.split("\n") if ln.strip() and not check(ln, context)] or [chunk]
+    out = []
+    if not all(prerequisite_ok(ln) for ln in lines):
+        out.append(BACK_OFF_LINK)
+    if not all(numbers_ok(ln, context) for ln in lines):
+        out.append(BACK_OFF)
+    return out
+
+
+def keep(chunk: str, context: dict | None = None) -> str:
+    """What survives the check: the whole chunk, or, for a list or several lines with no full stop between them, the
+    lines that pass (6 Dec: one unbacked total wiped a whole day's list). Empty when nothing passes."""
+    if check(chunk, context):
+        return chunk
+    if "\n" not in chunk:
+        return ""
+    lines = [ln for ln in chunk.split("\n") if not ln.strip() or check(ln, context)]
+    out = "\n".join(lines).strip()
+    return re.sub(r"\n{3,}", "\n\n", out) if re.search(r"\w", out) else ""

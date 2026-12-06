@@ -15,8 +15,9 @@ import { cx } from '@/base/cx'
 import { GlassSlider } from '@/base/glass'
 import { RollingNumber } from '@/base/motion/RollingNumber'
 import { t } from './copy'
-import { ACCEPT, LETTERS, problem, ready, type EditRow } from './transcript'
-import { HOUR_LABELS, HOURS_MAX, HOURS_MIN, fracHour, hourFrac, snapHour, GOALS, LEARN_BY, NOT_SURE, PROGRAMMES, TEACHABLE, VOICES, isOddTerm, pastCores, resultWords, type SubjectResult } from './script'
+import { ACCEPT, problem, ready, type EditRow } from './transcript'
+import { TranscriptReview } from './TranscriptReview'
+import { HOUR_LABELS, HOURS_MAX, HOURS_MIN, fracHour, hourFrac, snapHour, GOALS, LEARN_BY, NOT_SURE, PROGRAMMES, TEACHABLE, VOICES, isOddTerm, pastCores, resultWords, type Goal, type Programme, type SubjectResult } from './script'
 
 const i = (n: number) => ({ '--i': n }) as CSSProperties
 
@@ -90,7 +91,8 @@ export function Consent({ onDone }: { onDone: () => void }) {
   )
 }
 
-export function Background({ onDone }: { onDone: (programme: string, semester: number) => void }) {
+/** `programmes`: the live list (api.ts livePrograms); the samples when the backend is down. */
+export function Background({ programmes = PROGRAMMES, onDone }: { programmes?: Programme[]; onDone: (programme: string, semester: number) => void }) {
   const [prog, setProg] = useState<string | null>(null)
   const [sem, setSem] = useState<number | null>(null)
   const odd = isOddTerm()
@@ -98,7 +100,7 @@ export function Background({ onDone }: { onDone: (programme: string, semester: n
     <Card label="Programme and semester">
       <span className="v2-card-label">{t('progLabel')}</span>
       <div className="v2-opts">
-        {PROGRAMMES.map((p, n) => (
+        {programmes.map((p, n) => (
           <Pick key={p.id} n={n} on={prog === p.id} onClick={() => setProg(p.id)}>{p.short}</Pick>
         ))}
       </div>
@@ -150,48 +152,24 @@ export function Grades({ onPick }: { onPick: (way: 'upload' | 'type' | 'skip', f
 export function Review({ rows: first, sample, onDone, onType }: { rows: EditRow[]; sample?: boolean; onDone: (rows: EditRow[]) => void; onType?: () => void }) {
   const [rows, setRows] = useState(first)
   const set = (id: number, patch: Partial<EditRow>) => setRows((all) => all.map((r) => (r.id === id ? { ...r, ...patch } : r)))
-  const num = (v: string) => (v === '' || Number.isNaN(Number(v)) ? null : Number(v))
   const blocked = rows.find((r) => problem(r))
   return (
     <Card label="Transcript rows">
       {sample && <span className="v2-card-label">{t('readSample')}</span>}
-      <table className="v2-rows">
-        <tbody>
-          {rows.map((r, n) => (
-            <tr key={r.id} style={i(n)} data-low={r.low || undefined}>
-              <td>
-                {sample ? `Sem ${r.term}` : (
-                  <select aria-label="Semester" value={r.term ?? ''} onChange={(e) => set(r.id, { term: num(e.target.value) })}>
-                    <option value="">Sem ?</option>
-                    {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((s) => <option key={s} value={s}>Sem {s}</option>)}
-                  </select>
-                )}
-              </td>
-              <td>
-                {sample ? r.name || r.code : (
-                  <>
-                    <input aria-label="Course code" value={r.code} onChange={(e) => set(r.id, { code: e.target.value })} size={9} />
-                    {r.name && <span className="v2-card-label"> {r.name}</span>}
-                  </>
-                )}
-                {!sample && (r.notes.length ? r.notes : [problem(r)].filter(Boolean) as string[]).map((n2) => <div key={n2} className="v2-card-label">{n2}</div>)}
-              </td>
-              <td className="v2-num">
-                {!sample && <input aria-label="Credits" type="number" min={0} step={0.5} value={r.credits ?? ''} onChange={(e) => set(r.id, { credits: num(e.target.value) })} style={{ width: 52 }} />}
-              </td>
-              <td className="v2-num">
-                {r.noGrade ? 'Pass' : sample ? r.grade : (
-                  <select aria-label="Grade" value={r.grade} onChange={(e) => set(r.id, { grade: e.target.value as EditRow['grade'] })}>
-                    <option value="">{r.raw ? `Read ${r.raw}` : 'Grade'}</option>
-                    {LETTERS.map((l) => <option key={l} value={l}>{l}</option>)}
-                  </select>
-                )}
-              </td>
-              {!sample && <td><button type="button" className="pill ghosted matte" aria-label={`Drop ${r.code}`} onClick={() => setRows((all) => all.filter((x) => x.id !== r.id))}>Drop</button></td>}
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      {sample ? (
+        <table className="v2-rows">
+          <tbody>
+            {rows.map((r, n) => (
+              <tr key={r.id} style={i(n)}>
+                <td>{`Sem ${r.term}`}</td>
+                <td>{r.name || r.code}</td>
+                <td className="v2-num" />
+                <td className="v2-num">{r.noGrade ? 'Pass' : r.grade}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ) : <TranscriptReview rows={rows} onEdit={set} onDrop={(id) => setRows((all) => all.filter((x) => x.id !== id))} />}
       {blocked && !sample && <span className="v2-card-label">{t('readFix')}</span>}
       <div className="v2-row">
         <Go onClick={() => onDone(rows)} off={!sample && !ready(rows)}>{t('readGo')}</Go>
@@ -218,7 +196,8 @@ export function Teach({ onDone }: { onDone: (topic: string | null) => void }) {
   )
 }
 
-export function Goals({ onDone }: { onDone: (lead: string, others: string[]) => void }) {
+/** `goals`: the live list (api.ts liveGoals); the samples when the backend is down. */
+export function Goals({ goals = GOALS, onDone }: { goals?: Goal[]; onDone: (lead: string, others: string[]) => void }) {
   const [picks, setPicks] = useState<string[]>([])
   function tap(id: string) {
     if (id === NOT_SURE) return setPicks((p) => (p[0] === NOT_SURE ? [] : [NOT_SURE]))
@@ -232,7 +211,7 @@ export function Goals({ onDone }: { onDone: (lead: string, others: string[]) => 
     <Card label="Goals">
       <span className="v2-card-label">{t('goalHint', { also_max: 2 })}</span>
       <div className="v2-opts">
-        {GOALS.map((g, n) => {
+        {goals.map((g, n) => {
           const at = picks.indexOf(g.id)
           return (
             <Pick key={g.id} n={n} on={at >= 0} onClick={() => tap(g.id)}>
@@ -241,18 +220,19 @@ export function Goals({ onDone }: { onDone: (lead: string, others: string[]) => 
             </Pick>
           )
         })}
-        <Pick n={GOALS.length} className="v2-unsure" on={picks[0] === NOT_SURE} onClick={() => tap(NOT_SURE)}>{t('goalNotSure')}</Pick>
+        <Pick n={goals.length} className="v2-unsure" on={picks[0] === NOT_SURE} onClick={() => tap(NOT_SURE)}>{t('goalNotSure')}</Pick>
       </div>
       <Go off={!picks.length} onClick={() => onDone(picks[0]!, picks.slice(1))}>{t('goalGo')}</Go>
     </Card>
   )
 }
 
-export function Sharpen({ onDone }: { onDone: (goal: string) => void }) {
+/** The goals the server can plan (not 'guidance'). */
+export function Sharpen({ goals = GOALS, onDone }: { goals?: Goal[]; onDone: (goal: string) => void }) {
   return (
     <Card label="First plan">
       <div className="v2-opts">
-        {GOALS.filter((g) => g.mapped).map((g, n) => (
+        {goals.filter((g) => g.planMode ? g.planMode !== 'guidance' : g.mapped).map((g, n) => (
           <Pick key={g.id} n={n} on={false} onClick={() => onDone(g.id)}>{g.name}</Pick>
         ))}
       </div>

@@ -725,8 +725,9 @@ class _Gate:
 
         if model_phone(s) or LEAK.search(s) or (self.cap is not None and len(self.sent) >= self.cap):
             return
-        if not claims.check(s, {"tool_results": [*self.results, self._board_data()], "student_text": self.student_text,
-                                "shown": self.shown}):
+        s = claims.keep(s, {"tool_results": [*self.results, self._board_data()], "student_text": self.student_text,
+                            "shown": self.shown})
+        if not s:
             return  # on the Board an unbacked sentence is dropped, never replaced by a canned back-off line
         self.turn.emit("text_delta", text=s if not self.sent else " " + s)
         self.sent.append(s)
@@ -740,7 +741,7 @@ class _Gate:
     def settle(self, sentences: list[str]) -> list[str]:
         from prototype.api.plux import claims
 
-        sentences = [s for s in sentences if s != claims.BACK_OFF] or sentences
+        sentences = [s for s in sentences if s not in claims.BACK_OFFS] or sentences
         sentences = sentences[:self.cap] if self.cap is not None else sentences
         with self.lock:
             n = len(self.sent)
@@ -1159,6 +1160,12 @@ def mount_live(app: FastAPI, *, proposer: Proposer | None = None) -> None:
 
     def warm_up() -> None:  # the first turn shouldn't pay for loading the lessons and ground()'s indexes
         try:
+            from prototype.api import db
+
+            # mount_live runs at import, before the lifespan's migration and seed load; wait for them (db.READY)
+            if not db.READY.wait(timeout=900):
+                log.warning("board live warm-up skipped: the database was not ready in 15 minutes")
+                return
             stock_scenes()
             if os.environ.get("BOARD_LIVE_WARM_UP", "1") not in ("0", "off", "false"):
                 from prototype.api.config import DEMO_STUDENTS

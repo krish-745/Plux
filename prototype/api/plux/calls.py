@@ -34,7 +34,7 @@ CALLS: dict[str, Call] = {
     # tech lead's path), so it runs as `turn` with its own prompt version until that row exists (T172 handoff).
     "roleplay": Call("turn", "plux-roleplay-1", 6_000, "text", "code_led"),
     # T201: the one agent (PLUX_AGENT_TOOLS), on the same registry row with its own prompt versions
-    "agent": Call("turn", "plux-agent-1", int(_f("CHAT_CONTEXT_TARGET", 50_000)), "tools+text", "code_led"),
+    "agent": Call("turn", "plux-agent-2", int(_f("CHAT_CONTEXT_TARGET", 50_000)), "tools+text", "code_led"),
     "agent_roleplay": Call("turn", "plux-agent-roleplay-1", 6_000, "tools+text", "code_led"),
 }
 

@@ -115,7 +115,11 @@ export type Turn =
   | { kind: 'btw'; q: string; r: Reply }
   /** The real Professor (POST /api/plux/turn), filled in as the stream arrives. `error` is the backend's refusal or a
    *  cut stream: a line, never a made-up answer. */
-  | { kind: 'live'; text: string; state: 'wait' | 'stream' | 'done' | 'error'; sources: Source[]; tools: string[]; shows: Show[]; fallback: boolean; error?: string; room?: Room | null; remembered?: Remembered[]; reads?: Chunk[]; proposals?: ProposalCard[]; proposed?: boolean }
+  | { kind: 'live'; text: string; state: 'wait' | 'stream' | 'done' | 'error'; sources: Source[]; tools: string[]; shows: Show[]; fallback: boolean; error?: string; room?: Room | null; remembered?: Remembered[]; reads?: Chunk[]; proposals?: ProposalCard[]; proposed?: boolean; deepening?: Deepening }
+
+/** The deeper notes search after an answer that cited no note (6 Dec): running, swapped in (done), nothing better
+ *  (same) or stopped by the student. Undefined when there was none. */
+export type Deepening = 'run' | 'done' | 'same' | 'stopped'
 
 /** The tool a reply ran, named while it runs ("Reading your cards") and on the card it made. */
 export interface Tool { doing: string; made: string }

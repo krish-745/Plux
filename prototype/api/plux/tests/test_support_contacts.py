@@ -138,6 +138,14 @@ def test_rejected_phone_reply_does_not_commit_staged_change():
     "Insert 10, 20, 30 and 40 in order.",
     "insert 10 20 30 40 into an empty tree",
     "Your CGPA is 7.9 and you study 3 hours a week.",
+    "Your exam is on 14-12-2026.",            # 6 Dec: dates and spaced worked examples swapped the reply for the
+    "The exam is on 2026-12-06.",             # fallback line
+    "Your exam is on 14/12/26, see you there.",
+    "Your exam is on 14-12-2026. 3 topics are left.",
+    "Your exam is on 14-12-2026 10:30.",
+    "Insert 12 15 18 21 24 27 into the heap.",
+    "Push 5 10 15 20 25 30 onto the stack.",
+    "Insert 9 12 15 18 21 24 into the heap.",
 ])
 def test_worked_examples_are_not_phone_numbers(text):
     """6 Dec: an ASCII tree in a BST lesson read as a phone number and the whole reply fell back."""
@@ -146,7 +154,10 @@ def test_worked_examples_are_not_phone_numbers(text):
     assert not model_phone(text)
 
 
-@pytest.mark.parametrize("text", ["Reach them on 98765\n43210.", "Reach me at 98 76 54 32 10", "Try 9 9 9 9 6 6"])
+@pytest.mark.parametrize("text", ["Reach them on 98765\n43210.", "Reach me at 98 76 54 32 10", "Try 9 9 9 9 6 6",
+                                  "Call 98765 43210", "Call +91 98 76 54 32 10", "Ring 022-2576-7000",
+                                  "Call 12-12-2026 98765 for help.", "Reach me at nine eight seven six five four",
+                                  "Ring 45-67-8901 now"])
 def test_split_or_paired_numbers_are_still_phones(text):
     from support_data.safety import model_phone
 

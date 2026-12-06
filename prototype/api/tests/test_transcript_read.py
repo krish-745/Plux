@@ -13,7 +13,22 @@ from PIL import Image  # noqa: E402
 
 from prototype.api import transcript_read as tr  # noqa: E402
 
-CAT = tr.load_catalogue()
+# A made-up course list in the shape load_catalogue() returns (kg_courses rows keyed by alias code)
+CAT = {
+    "CS101": {"title": "Introduction to Programming", "credits": 4.0},
+    "CS102": {"title": "Data Structures", "credits": 4.0},
+    "MA101": {"title": "Discrete Mathematics", "credits": 4.0},
+    "MEX04": {"title": "Engineering Mechanics", "credits": 4.0},
+    "MEX03": {"title": "Mechanical Fabrication", "credits": 1.5},
+    "MAX02": {"title": "Mathematics - II", "credits": 4.0},
+    "HSX10": {"title": "Project - I", "credits": 3.0},
+    "CSX10": {"title": "Project - I", "credits": 6.0},
+}
+
+
+@pytest.fixture(autouse=True)
+def _offline_catalogue(monkeypatch):
+    monkeypatch.setattr(tr, "load_catalogue", lambda: CAT)
 
 
 @pytest.fixture(autouse=True)
@@ -72,6 +87,7 @@ def test_match_code_exact_typo_unknown():
     assert tr.match_code("CS101", CAT) == ("CS101", "exact")
     assert tr.match_code("cs 1O1", CAT) == ("CS101", "normalised")
     assert tr.match_code("ZZ999", CAT) == (None, "none")
+    assert tr.match_code("CS1011", CAT) == (None, "none")  # a close code is another course, never a match
 
 
 def test_vision_rows_checked_against_catalogue(monkeypatch):
@@ -84,9 +100,10 @@ def test_vision_rows_checked_against_catalogue(monkeypatch):
     assert 0 < call["max_tokens"] <= 8000
     assert call["messages"][1]["content"][1]["image_url"]["url"].startswith("data:image/jpeg;base64,")
     cs101, ma101, unknown = r.rows
-    assert cs101.credits == 4 and cs101.confidence == "high"  # credits from the catalogue, not the model's 9
+    assert cs101.credits == 4 and cs101.confidence == "low"  # the list's credits, and the model's 9 is flagged
+    assert any("says 9 credits" in n for n in cs101.notes)
     assert ma101.course_code == "MA101" and ma101.confidence == "low" and ma101.result == "pass"
-    assert not unknown.in_catalogue and unknown.notes[0].startswith("Not in our catalogue")
+    assert not unknown.in_catalogue and unknown.notes[0].startswith("Not in our course list")
     assert r.terms_found == [1, 2] and r.missing_terms == [3]
     assert r.prompt_tokens == 1000 and r.cost_usd == pytest.approx(0.002)
 
@@ -163,16 +180,17 @@ def test_text_only_model_photo_falls_back_to_typing(monkeypatch):
     monkeypatch.setenv("LLM_MODEL", "openai/gpt-5.6-terra")
     monkeypatch.setenv("LLM_SUPPORTS_VISION", "0")
     r = tr.read_transcript(_photo(), "image/jpeg")
-    assert r.route == "type" and r.rows == [] and r.message.startswith(tr.TYPE_MESSAGE)
+    assert r.route == "type" and r.rows == [] and r.message == tr.TYPE_MESSAGE  # 6 Dec: no "(image reading is off)"
 
 
-def test_model_error_falls_back_never_raises(monkeypatch):
+def test_model_error_falls_back_never_raises(monkeypatch, caplog):
+    """The student gets the plain line; the error class stays in the log (6 Dec: this asserted it was shown)."""
     monkeypatch.setenv("LLM_MODEL", "openai/gpt-5.6-terra")
 
     def boom(**kw):
         raise TimeoutError("provider down")
     r = tr.read_transcript(_photo(), "image/jpeg", completion=boom)
-    assert r.route == "type" and "TimeoutError" in r.message
+    assert r.route == "type" and r.message == tr.FAILED_MESSAGE and "TimeoutError" in caplog.text
 
 
 def test_garbage_file_falls_back(monkeypatch):
@@ -181,11 +199,82 @@ def test_garbage_file_falls_back(monkeypatch):
     assert r.route == "type"
 
 
-def test_near_code_is_suggested_not_swapped():
-    (row,) = tr.check_rows([{"term": 1, "course_code": "CS1011", "course_name": "Read Name", "credits": 3,
-                             "grade": "A", "result": "pass"}], {"CS101": {"title": "Other", "credits": "4"}})
+def test_the_fallback_reason_is_counted_not_shown(monkeypatch):
+    """6 Dec (audit): the student read "(no model configured)"; the reason is a degraded count now."""
+    from prototype.api import degraded
+
+    noted = []
+    monkeypatch.setattr(degraded, "note", lambda kind, reason, n=1: noted.append((kind, reason)))
+    monkeypatch.delenv("LLM_MODEL", raising=False)
+    r = tr.read_transcript(_photo(), "image/jpeg")
+    assert r.message == tr.TYPE_MESSAGE and "(" not in r.message
+    assert noted == [("transcript", "no model configured")]
+
+
+def _row(**kw):
+    return {"term": 1, "course_code": "", "course_name": "", "credits": None, "grade": "AB", "result": "pass"} | kw
+
+
+def test_near_code_is_not_swapped():
+    (row,) = tr.check_rows([_row(course_code="CS1011", course_name="Read Name", credits=3)], CAT)
     assert row.course_code == "CS1011" and row.course_name == "Read Name" and row.credits == 3
-    assert not row.in_catalogue and "Did you mean CS101?" in row.notes[0]
+    assert not row.in_catalogue and row.matched == "none" and row.confidence == "low"
+
+
+def test_real_code_matches_by_title_and_keeps_the_printed_code():
+    (row,) = tr.check_rows([_row(course_code="ME1102", course_name="Engineering Mechanics", credits=4)], CAT)
+    assert (row.course_code, row.printed_code, row.matched, row.confidence) == ("MEX04", "ME1102", "title", "high")
+    assert row.notes == []
+
+
+def test_title_credit_mismatch_is_flagged_not_hidden():
+    (row,) = tr.check_rows([_row(course_code="ME1101", course_name="Mechanical Fabrication", credits=3)], CAT)
+    assert row.course_code == "MEX03" and row.credits == 1.5 and row.confidence == "low"
+    assert row.notes == ["Transcript says 3 credits, our list says 1.5. Fix if needed"]
+
+
+def test_title_forms_and_shared_titles():
+    two, = tr.check_rows([_row(course_code="MA1201", course_name="MATHEMATICS II", credits=4)], CAT)
+    assert two.course_code == "MAX02"
+    six, = tr.check_rows([_row(course_code="CS4199", course_name="Project I", credits=6)], CAT)
+    assert six.course_code == "CSX10"  # two courses share the title: the credits pick one
+    unsure, = tr.check_rows([_row(course_code="XX4199", course_name="Project I", credits=None)], CAT)
+    assert unsure.matched == "none" and unsure.course_code == "XX4199"  # still two: the student picks
+
+
+def test_a_code_in_our_list_never_renames_what_was_printed_silently():
+    # The old sample list had MA101 as Discrete Mathematics: a printed "MA101 Calculus" came back green as that.
+    (row,) = tr.check_rows([_row(course_code="MA101", course_name="Calculus", credits=4)], CAT)
+    assert row.printed_code == "MA101" and row.matched == "code" and row.confidence == "low"
+    assert row.notes == ["Printed as Calculus, our list has Discrete Mathematics. Right course?"]
+    (same,) = tr.check_rows([_row(course_code="MA101", course_name="DISCRETE MATHEMATICS", credits=4)], CAT)
+    assert same.confidence == "high" and same.notes == []
+
+
+def test_reader_runs_off_the_record(monkeypatch):
+    from prototype.api import llm as llm_mod
+    from prototype.api.modeldoor.door import off_record
+
+    seen = []
+
+    class Door:
+        def messages(self, call_type, messages, **kw):
+            seen.append((call_type, off_record()))
+            return SimpleNamespace(ok=True, text=json.dumps({"rows": ROWS[:1]}), input_tokens=1, output_tokens=1,
+                                   cost_usd=0.0, error=None), None
+    monkeypatch.setattr(llm_mod, "get_llm", lambda: Door())
+    monkeypatch.setenv("LLM_MODEL", "openai/gpt-5.6-terra")
+    r = tr.read_transcript(_photo(), "image/jpeg")
+    assert r.route == "vision" and seen == [("transcript_read", True)]
+
+
+def test_heic_photo_opens_locally():
+    heif = pytest.importorskip("pillow_heif")
+    heif.register_heif_opener()
+    buf = io.BytesIO()
+    Image.new("RGB", (2000, 1000), "white").save(buf, "HEIF")
+    (jpeg,) = tr.to_images(buf.getvalue(), "image/heic")
+    assert Image.open(io.BytesIO(jpeg)).width == tr.PHOTO_WIDTH
 
 
 def test_pass_no_pass_grades_are_no_credit_results():
@@ -195,3 +284,22 @@ def test_pass_no_pass_grades_are_no_credit_results():
     ], CAT)
     assert (pp.result, pp.credits, pp.grade_points, pp.confidence) == ("pass", 0.0, None, "high")
     assert (np_.result, np_.credits) == ("fail", 0.0)
+
+
+@pytest.mark.parametrize("model,sent", [("openai/gpt-5.6-terra", None), ("openai/other-model", "openai/other-model")])
+def test_the_door_gets_a_callers_own_model_only(monkeypatch, model, sent):
+    """6 Dec (audit): the door path dropped `model`. A caller's own model is passed; plain LLM_MODEL is left to the
+    door, so LLM_MODEL_BY_CALL can still route transcript_read."""
+    from prototype.api import llm as llm_mod
+
+    seen = {}
+
+    class Door:
+        def messages(self, kind, messages, *, schema=None, name=None, model=None):
+            seen["model"] = model
+            return SimpleNamespace(ok=True, text=json.dumps({"rows": []}), error=None), None
+
+    monkeypatch.setenv("LLM_MODEL", "openai/gpt-5.6-terra")
+    monkeypatch.setattr(llm_mod, "get_llm", lambda: Door())
+    tr.read_page(b"x", model)
+    assert seen["model"] == sent

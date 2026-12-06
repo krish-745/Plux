@@ -61,6 +61,9 @@ def test_upload_proposes_rows_and_saves_nothing(api, monkeypatch):
         closed.append(True)
         await real_close(self)
     monkeypatch.setattr(UploadFile, "close", spy_close)
+    from prototype.api import transcript_read
+
+    monkeypatch.setattr(transcript_read, "load_catalogue", lambda: {"CS101": {"title": "Programming", "credits": 4.0}})
     _fake_model(monkeypatch, [
         {"term": 1, "course_code": "CS101", "course_name": "", "credits": 4, "grade": "A", "result": "pass"},
         {"term": 2, "course_code": "ZZ999", "course_name": "Made Up", "credits": 3, "grade": "B", "result": "pass"},

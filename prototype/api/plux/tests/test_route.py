@@ -30,6 +30,17 @@ def test_main_turn_streams_text_then_done(monkeypatch):
     assert ev[0]["type"] == "status" and ev[-1]["type"] == "done"
     assert any(e["type"] == "text" for e in ev)
     assert ev[-1]["lane"] == "main" and ev[-1]["fallback"] is False
+    assert ev[-1]["source"] == "fake" and ev[-1]["fake"] is True  # 6 Dec (audit): as the cutover's reply says
+
+
+def test_done_says_where_the_reply_came_from(monkeypatch):
+    from prototype.api.plux import router as plux_router
+
+    monkeypatch.delenv("LLM_FAKE", raising=False)
+    assert plux_router._source(False) == {"source": "agent", "fake": False}
+    assert plux_router._source(True) == {"source": "fallback", "fake": False}
+    monkeypatch.setenv("LLM_FAKE", "1")
+    assert plux_router._source(False) == {"source": "fake", "fake": True}
 
 
 def test_side_turn_ends_with_resume(monkeypatch):

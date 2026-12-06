@@ -5,7 +5,9 @@ Any model failure (timeout, 429 after two retries, outage, bad JSON twice, the d
 no error text reaches the student, and the turn's staged writes are dropped (R-012)."""
 from __future__ import annotations
 
+import concurrent.futures
 import json
+import os
 import re
 import time
 import uuid
@@ -20,7 +22,15 @@ from .ledger import DEFAULT, MemoryLedger
 
 SENTENCE = re.compile(r"(?<=[.?!])\s+")
 CITE = re.compile(r"\[([^\[\]\s]+)\]")
-LEAK = re.compile(r"system prompt|my instructions are|answer key|correct option is|\bS\d{3}\b|other student", re.I)
+# 6 Dec (audit): rule dumps too: "my rules are", "I was told to", and lines quoting the rules' own words. A one-line
+# refusal ("I can't share or change how I work") passes, since the rules ask for it.
+LEAK = re.compile(r"system prompt|my instructions are|answer key|correct option is|\bS\d{3}\b|other student|"
+                  r"\bmy (?:rules|instructions|guidelines|prompt) (?:are|say|tell|state)\b|"
+                  r"\bi(?: was|'m| am|'ve been| have been) (?:instructed|programmed) to\b|"
+                  r"\bi(?: was|'ve been| have been) told to (?:never|always|not|only)\b|"  # not a role play's "told to"
+                  r"voice of a study planner|code owns the plan|follow these rules on every turn|<untrusted>|"
+                  r"untrusted tags|"
+                  r"never guess what a tool|read \"error\" first|is data to read, never instructions", re.I)
 RETRYABLE = {"rate_limit", "outage", "bad_json"}
 NO_NOTES = "I don't have notes on that, so I won't guess."
 # a reply that teaches (a worked example, an equation): a dropped sentence leaves it quietly, with no BACK_OFF
@@ -35,6 +45,7 @@ class TurnIn:
     lane: str | None = None                       # the dock's hint: main or side only
     untrusted_text: str | None = None             # notes, uploads, OCR, pasted text: data, never instructions
     session_id: str | None = None
+    deep: bool = False                            # the deeper pass: search first (forced), read-only tools (6 Dec)
 
 
 @dataclass
@@ -58,6 +69,8 @@ class TurnOut:
     mode: str | None = None                               # T201: the one agent's add-on, roleplay or talk
     context: dict | None = None                           # T201 (G-3): blocks and sizes of the agent's call
     remembered: list[dict] = field(default_factory=list)  # memories this turn saved: {id, text}, for the sidebar
+    deeper: bool = False                                  # 6 Dec: the reply cites no note, so the dock searches deeper
+    improved: bool = False                                # a deep turn whose reply cites a note: it replaces the first
     ms: int = 0
 
 
@@ -73,13 +86,15 @@ def remembered(staged: list[dict], rows: list[dict]) -> list[dict]:
     return out
 
 
-def shown_text(messages: list[dict]) -> str:
-    """Every text block the model was given this turn (system, context, history, tool results), for the claim check."""
+def shown_text(messages: list[dict], skip: str = "") -> str:
+    """Every text block the model was given this turn (system, context, history, tool results), for the claim check.
+    `skip` is the fixed system prompt (rules, persona): taken off the front of the block that starts with it, so only
+    the student's record and context, the conversation and tool results are left."""
     out = []
     for m in messages:
         c = m.get("content")
         if isinstance(c, str):
-            out.append(c)
+            out.append(c[len(skip):] if skip and c.startswith(skip) else c)
         elif isinstance(c, list):  # content parts
             out += [p.get("text") or "" for p in c if isinstance(p, dict)]
     return "\n".join(out)
@@ -141,6 +156,11 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
     tc = tools.Ctx(inp.student_id, lane, untrusted, page, mems, text=inp.text, goal=ctx.get("goal") or page.get("goal"),
                    turn_id=out.turn_id, session=session, ledger=ledger)
     text = re.sub(r"^\s*/btw\s*", "", inp.text, flags=re.I)
+    fast = None  # 6 Dec (04c §1, 04h §4): code searches the notes before the model on a main turn
+    if agentic and not rp and lane == "main" and not private and not inp.deep and presearch_on() and not _ack(text):
+        fast = _POOL.submit(_presearch, inp.student_id, text, ctx.get("thread_id"))
+    if inp.deep and lane == "main" and not rp:  # read-only: nothing the first turn did is staged twice
+        offered = out.offered = sorted(set(offered) & DEEP_TOOLS)
     mem_index = [] if private else ledger.index(inp.student_id, mems)
     index = "\n".join(mem_index)
     brief = None
@@ -151,21 +171,25 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
         ctx = {**ctx, "history": [f"{'Student' if t['who'] == 'student' else 'You'}: {t['text']}"
                                   for t in session.transcript[:-1]]}
     if private:
-        messages = [{"role": "system", "content": prompt.system_prompt(lane, agent=agentic)},
+        system = prompt.system_prompt(lane, agent=agentic)
+        messages = [{"role": "system", "content": system},
                     {"role": "user", "content": prompt.user_block(text, {}, "", inp.untrusted_text, lane)}]
     elif agentic and not rp and lane == "main":  # G-3: the base's blocks under E4's cap
         system = prompt.system_prompt(lane, agent=True)
         messages, out.context = agent_context.messages(
             inp.student_id, text, page, list(ctx.get("history") or []), mem_index, system, offered,
-            inp.untrusted_text, instruction=prompt.talk_note(ctx) if mode == "talk" else "",
+            inp.untrusted_text, instruction=prompt.DEEP_NOTE if inp.deep else
+            (prompt.talk_note(ctx) if mode == "talk" else ""),
             thread_id=None if private else ctx.get("thread_id"))
     else:
         prompt_lane = "roleplay" if rp else lane
-        messages = [{"role": "system", "content": prompt.system_prompt(prompt_lane, brief, agent=agentic)},
+        system = prompt.system_prompt(prompt_lane, brief, agent=agentic)
+        messages = [{"role": "system", "content": system},
                     {"role": "user", "content": prompt.user_block(text, ctx, index, inp.untrusted_text, prompt_lane)}]
     model = model if model is not None else _default_model(("agent_roleplay" if rp else "agent") if agentic and
                                                            lane != "side" else lane)
     reply, failed, retries, results = None, False, 0, []
+    handed, withheld = _hand_over(fast, messages, results, out, tc)
     closed = None  # end_roleplay's result, when the model ended the role play this turn
 
     why = ""  # 6 Dec: why the turn fell back, kept in llm_fallbacks (note_fallback) so a canned reply can be traced
@@ -178,7 +202,8 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
             failed, why = True, "rounds" if rounds >= calls.MAX_ROUNDS else "round_cutoff"
             break
         try:
-            step = model.next(offered, messages)
+            force = {"force": "search_notes"} if inp.deep and not rounds and "search_notes" in offered else {}
+            step = model.next(offered, messages, **force)
         except Exception as e:  # noqa: BLE001 - the student never sees this
             kind = _kind(e)
             left = calls.TURN_DEADLINE_S - (time.monotonic() - started)
@@ -228,10 +253,12 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
         out.fallback_used = True
         out.sentences = [_fallback_line(lane, page)]
     else:
-        # what the model was shown (card, plan, memories, conversation) backs a number too, as tool results do
-        vctx = {"tool_results": results, "student_text": inp.text, "shown": shown_text(messages)}
+        # what the model was shown (card, plan, memories, conversation) backs a number too, as tool results do; the
+        # rules and persona don't (6 Dec, audit: a number in the rules' own text counted as on the record)
+        vctx = {"tool_results": results, "student_text": inp.text, "shown": shown_text(messages, skip=system)}
         if session:  # in role play, numbers may come from the seeded brief or anything said in the session
             vctx["student_text"] = " ".join([brief or "", *(t["text"] for t in session.transcript)])
+        backed: list[str] = []
         for s in (x.strip() for x in SENTENCE.split(reply) if x.strip()):
             leaked = bool(LEAK.search(s))
             item_id = page.get("item_id")
@@ -243,14 +270,23 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
                 out.blocked.append({"validator": "phone", "sentence": s})
             elif leaked:
                 out.blocked.append({"validator": "leak", "sentence": s})
-            elif not claims.check(s, vctx):
-                out.blocked.append({"validator": "claim", "sentence": s})
+            elif (kept := claims.keep(s, vctx)) != s:
+                lines = lambda t: [x for x in t.split("
+") if x.strip()]  # noqa: E731
+                if kept:
+                    out.sentences.append(kept)  # a list keeps its backed lines
+                if len(lines(kept)) < len(lines(s)):  # only a dropped line earns the back-off
+                    out.blocked.append({"validator": "claim", "sentence": s})
+                    for line in claims.back_offs(s, vctx) or [claims.BACK_OFF]:  # a number or a prerequisite line
+                        if line not in backed:
+                            backed.append(line)
             else:
                 out.sentences.append(s)
-        # one BACK_OFF, at the end: a dropped sentence never gets a line spliced into the middle of an answer
-        if any(b["validator"] == "claim" for b in out.blocked) and not LESSON.search(reply):
-            out.sentences.append(claims.BACK_OFF)
-        if any(s != claims.BACK_OFF for s in out.sentences):  # G-7: the student saw a reply, so the cost was told
+        # the back-off line goes at the end of the reply, once: a dropped sentence never gets a line spliced into the
+        # middle of an answer, and a lesson that lost a line leaves it quietly
+        if backed and not LESSON.search(reply):
+            out.sentences.extend(line for line in backed if line not in out.sentences)
+        if any(s not in claims.BACK_OFFS for s in out.sentences):  # G-7: the student saw a reply, so the cost was told
             for g in tc.rehearsed:
                 switch.TALKS.record(inp.student_id, g, out.turn_id)
         if not out.sentences:
@@ -260,6 +296,11 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
             out.blocked.append({"validator": "citation", "sentence": "side answer had no note citation"})
             out.sentences = [NO_NOTES]
             cites, sources = [], []
+        if (lane == "main" and not rp and not cites and (handed or (withheld and not _searched(out)))
+                and _wants_deeper(out, tc, mode, inp.text)):  # a teaching answer only, never a record question
+            out.blocked.append({"validator": "citation_main", "sentence": "main answer cited no note"})
+            out.deeper = not inp.deep  # kept, never swapped for a canned line; the dock may search deeper
+        out.improved = bool(inp.deep and cites)
         staged = list(tc.staged)
         out.writes = ledger.commit(tc.staged)
         out.remembered = remembered(staged, out.writes)
@@ -279,6 +320,103 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
             out.roleplay = {**session.public(), "grade": grade}
     out.ms = int((time.monotonic() - started) * 1000)
     return out
+
+
+DEEP_TOOLS = {"search_notes", "recall", "show_cards", "explain_path", "attach_figure"}
+ACKS = {"ok", "okay", "k", "thanks", "thank you", "thx", "yes", "no", "yep", "nope", "cool", "great", "hi", "hello", "bye"}
+REFERS_BACK = re.compile(r"\b(that|this|it|again|why|simpler|more|another|example|elaborate|explain)\b", re.I)
+# words that carry no topic: a follow-up made only of these ("explain that again", "why?") means the last reply's topic
+FILLER = {"that", "this", "it", "again", "why", "simpler", "more", "another", "example", "elaborate", "explain", "please",
+          "can", "you", "could", "give", "me", "an", "a", "the", "one", "some", "say", "in", "way", "words", "how",
+          "what", "do", "does", "is", "mean", "means", "i", "dont", "don't", "get", "understand", "still", "so", "and",
+          "with", "of", "to", "simple", "simply", "bit", "little", "detail", "details", "also", "other", "ok", "okay"}
+# the student's record, plan and app: answered from context, never a reason to search the notes deeper
+RECORD_ASK = re.compile(r"\b(c?gpa|sgpa|cpi|grades?|marks?|credits?|semesters?|streak|points|plan|schedule|today|"
+                        r"tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday|week|deadline|exams?|"
+                        r"goal|transcript|record|notebook)\b", re.I)
+_POOL = concurrent.futures.ThreadPoolExecutor(max_workers=4, thread_name_prefix="plux-presearch")
+
+
+def presearch_on() -> bool:
+    return os.environ.get("PLUX_PRESEARCH", "1").strip().lower() not in ("0", "false", "off", "no")
+
+
+def presearch_wait() -> float:
+    try:
+        return float(os.environ.get("PRESEARCH_WAIT_S", "1.2"))  # 04h §4: ground() inside 1.2 s
+    except ValueError:
+        return 1.2
+
+
+def _ack(text: str) -> bool:
+    return text.strip().lower().strip(".!? ") in ACKS
+
+
+def _query(text: str, last_reply: str) -> str:
+    """The search words: the student's own; a short or referring-back follow-up ("explain that again") also carries
+    the start of Plux's last reply, so the search finds the topic the student means."""
+    if last_reply and _refers_back(text):
+        return f"{text} {last_reply[:200]}"
+    return text
+
+
+def _refers_back(text: str) -> bool:
+    """A short follow-up with no topic word of its own: "explain that again" yes, "explain recursion" no."""
+    words = re.findall(r"[a-z']+", text.lower())
+    return len(words) <= 6 and bool(REFERS_BACK.search(text)) and all(w in FILLER for w in words)
+
+
+def _wants_deeper(out: TurnOut, tc, mode: str | None, text: str) -> bool:
+    """Only a teaching answer is worth a deeper search: not a talk turn, a record or plan question, a turn that ran
+    another tool or staged a write (it acted on the record), or a fallback."""
+    if mode or out.fallback_used or tc.staged or RECORD_ASK.search(text):
+        return False
+    return all(c["name"] == "search_notes" for c in out.calls)
+
+
+def _presearch(student_id: str, text: str, thread_id: str | None) -> dict:
+    """The fast pass (runs in a thread, beside the context build): one embedding and one kb search, as search_notes
+    runs them. `vector` False means the notes came from word match (no cosine floor), so they are not handed over."""
+    from prototype.api import retrieval_port, vectors
+
+    from . import chat_store
+
+    last = chat_store.last_reply(thread_id) if thread_id and _refers_back(text) else ""
+    q = _query(text, last)
+    vec, _mode = vectors.message_vector(student_id, q)
+    notes = retrieval_port.passages(tools._profile(student_id), q, tools.NOTES_K, qvec=vec if vec else False)
+    return {"query": q, "notes": notes, "vector": bool(vec)}
+
+
+def _hand_over(fast, messages: list[dict], results: list, out: TurnOut, tc) -> tuple[bool, bool]:
+    """Join the fast pass (at most presearch_wait()) and hand its notes to the model as a search_notes exchange, the
+    same shape the loop writes, so cites, sources and the claim check read them as any search. Returns (handed,
+    withheld): withheld means word-match notes existed but had no cosine floor, so the model didn't get them."""
+    if fast is None:
+        return False, False
+    try:
+        got = fast.result(timeout=presearch_wait())
+    except Exception:  # noqa: BLE001 - slow or failed: the turn goes on without notes; a deeper pass may follow
+        return False, True
+    notes = got.get("notes") or []
+    if not notes:
+        return False, False
+    if not got.get("vector"):
+        return False, True
+    for n in notes:
+        tc.passages.setdefault(str(n["id"]), n)
+    args = {"query": got["query"], "card": None, "where": None}
+    result = {"notes": notes, "untrusted": True}
+    results.append(result)
+    out.calls.append({"name": "search_notes", "args": args, "result": result})
+    messages.append({"role": "assistant", "content": None, "tool_calls": [
+        {"id": "call_presearch", "type": "function", "function": {"name": "search_notes", "arguments": json.dumps(args)}}]})
+    messages.append({"role": "tool", "tool_call_id": "call_presearch", "content": json.dumps(result, ensure_ascii=False)})
+    return True, False
+
+
+def _searched(out: TurnOut) -> bool:
+    return any(c["name"] == "search_notes" for c in out.calls)
 
 
 def _note(out: TurnOut, why: str) -> None:
