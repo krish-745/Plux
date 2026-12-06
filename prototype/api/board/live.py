@@ -920,6 +920,26 @@ class Turn:
                                                                            or out.roleplay or out.mode == "roleplay"):
             chat_store.record(sid, self.thread["id"], self.id, req.text, reply, cites=out.cites, sources=out.sources,
                               page={"screen": "board", **({"topic": board["skill"]} if board else {})}, ms=out.ms)
+        self._change_card(out, sid)
+
+    def _change_card(self, out: Any, sid: str) -> None:
+        """A plan change the agent proposed becomes the Professor's Change card (plux.changes.cards, as /api/turn
+        does): the student taps Accept or Not now on the Board; nothing applies without the tap unless the engine's
+        own tier says so."""
+        if out is None or not getattr(out, "writes", None) or out.fallback_used or self.req.aside:
+            return
+        try:
+            from prototype.api.plux import changes as plux_changes
+
+            made = plux_changes.cards(sid, self.thread["id"] if self.thread else None, self.req.text, out.writes,
+                                      limit=1)
+        except Exception:  # noqa: BLE001 - the reply still stands
+            log.warning("board change card failed", exc_info=True)
+            return
+        if made:
+            c = made[0]
+            self.emit("change", text=c.get("text") or "", proposal=c.get("proposal"), actions=c.get("actions") or [])
+            self.emit("tool", name="propose_change", args={}, result_summary="a change card for the student to decide")
 
     def _agent(self, text: str, page: dict, history: list[dict]) -> Any:
         from prototype.api.modeldoor.door import call_meta

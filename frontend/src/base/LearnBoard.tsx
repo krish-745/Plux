@@ -5,7 +5,7 @@
 import { ENTER, Entering } from './Entering'
 import { placeHref } from './places'
 import { goPlace } from './placeNav'
-import { chosenSid, get, strictLive } from '@/api/client'
+import { chosenSid, get, post, strictLive } from '@/api/client'
 import { loadTopCounts, top } from '@/base/topCounts'
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { AssistantRuntimeProvider, ComposerPrimitive, ThreadPrimitive, useAui, useAuiState, useExternalStoreRuntime, type ThreadMessageLike } from '@assistant-ui/react'
@@ -38,6 +38,7 @@ import { componentOf, reveal as revealLabels } from '@/scenes/components'
 import SceneView, { anchorOf } from '@/scenes/SceneView'
 import { LEAD_MS, parseFocus, plain } from '@/scenes/focus'
 import { charOfWord, drawPlan, strokeFloor, voice } from '@/voice'
+import { boardCommand, CMD_SAID, type BoardCmd } from '@/voice/commands'
 import { useMicrophone } from 'voice-glow'
 import { Voice } from '@/agent/fx'
 import { missStart, stampFor, type Stamp } from '@/scenes/arc'
@@ -107,6 +108,8 @@ function createBoard(mvp = false, showTour = true) {
     draft: '',
     toast: '',
     line: '',
+    /** A plan change Plux proposed: the student decides (Accept or Not now). */
+    change: null as null | { id: number | null; text: string; state: 'open' | 'busy' | 'done'; result?: string },
     lineKey: 0,
     interject: '',
     transcript: [] as string[],
@@ -1351,11 +1354,76 @@ function createBoard(mvp = false, showTour = true) {
     return hits.length === 1 ? hits[0]!.id : null
   }
 
+  /** The student's call on a change card: the Professor's own approve/decline routes. */
+  async function decideChange(yes: boolean) {
+    const c = S.change
+    const sid = chosenSid()
+    if (!c || !c.id || !sid || c.state !== 'open') return
+    c.state = 'busy'
+    const base = `/api/students/${encodeURIComponent(sid)}/proposals/${c.id}`
+    try {
+      const r = await post<{ status?: string }>(yes ? `${base}/approve` : `${base}/decline`, yes ? {} : { reason: 'something_else' })
+      c.result = r?.status === 'applied' ? 'Done. Your plan has it now.' : !yes || r?.status === 'declined' ? 'Okay, nothing changed.' : 'The plan couldn’t take that. Nothing changed.'
+    } catch {
+      c.result = 'That didn’t go through. Nothing changed.'
+    }
+    c.state = 'done'
+    setTimeout(() => S.change === c && (S.change = null), 4000)
+  }
+
+  /** Voice control: a short line that is only a command runs the Board's own action (never sent to Plux). */
+  function command(cmd: BoardCmd) {
+    switch (cmd) {
+      case 'next':
+        if (S.stage === 'ladder') stepScene()
+        else if (S.paused) S.paused = false
+        break
+      case 'pause':
+        voice.typed()
+        S.paused = true
+        break
+      case 'resume':
+        S.paused = false
+        break
+      case 'faster':
+        S.speed = Math.min(1.5, S.speed + 0.25)
+        break
+      case 'slower':
+        S.speed = Math.max(0.75, S.speed - 0.25)
+        break
+      case 'mute':
+        S.muted = true
+        break
+      case 'unmute':
+        S.muted = false
+        break
+      case 'notes':
+        S.drawerOpen = true
+        break
+      case 'close':
+        if (S.drawerOpen) closeDrawer()
+        else S.typing = false
+        break
+      case 'lessons':
+        location.hash = '#board'
+        break
+      case 'typing':
+        openTyping()
+        break
+    }
+    /* next, pause and resume show themselves; a bubble here would hold the lesson (S.interject pauses it) */
+    if (cmd === 'next' || cmd === 'pause' || cmd === 'resume') return
+    const said = (S.interject = CMD_SAID[cmd])
+    setTimeout(() => S.interject === said && (S.interject = ''), 1800)
+  }
+
   function submit() {
     const text = S.draft.trim()
     if (!text) return
     S.draft = ''
     composer.clear()
+    const cmd = boardCommand(text)
+    if (cmd) return void command(cmd)
     const side = btwQuestion(text)
     if (side !== null) {
       if (side) sideTalk(side)
@@ -1399,6 +1467,8 @@ function createBoard(mvp = false, showTour = true) {
   }
   /** A spoken line: an answer to the open question if it reads as one, else a conversation turn. */
   function spoken(t: string, mode: TurnMode) {
+    const cmd = boardCommand(t)
+    if (cmd) return void command(cmd)
     const side = btwQuestion(t)
     if (side !== null) return void (side && sideTalk(side, mode))
     if (S.phase === 'idle') return void liveTurn(t, mode)
@@ -1440,6 +1510,11 @@ function createBoard(mvp = false, showTour = true) {
         if (m) m.text = chat.text
         if (chat.side && S.btw) S.btw.a = chat.text
         else if (S.phase !== 'loading') S.interject = tail(chat.text)
+        return
+      }
+      case 'change': {
+        S.change = { id: e.proposal?.id ?? null, text: e.text, state: e.proposal?.id ? 'open' : 'done' }
+        if (!e.proposal?.id) setTimeout(() => S.change?.text === e.text && (S.change = null), 6000)
         return
       }
       case 'scene_start': {
@@ -1688,7 +1763,7 @@ function createBoard(mvp = false, showTour = true) {
   }
   const bubble = () => S.interject || S.line
   const placeholder = () => {
-    if (S.phase === 'idle') return 'Ask anything, or paste a question'
+    if (S.phase === 'idle') return voice.state.sttUp ? 'Ask Plux anything, or hold Space to talk' : 'Ask anything, or paste a question'
     if (S.stage === 'sayback') return 'In your own words…'
     if (S.stage === 'ask' || S.stage === 'ladder') return 'Answer, or ask me anything'
     return 'Ask anything. Start with “by the way” for a side question'
@@ -1716,7 +1791,7 @@ function createBoard(mvp = false, showTour = true) {
     submit, closeDrawer, openTyping, cycleSpeed, sendFlag, help, toggleHelp, showMe, onKeyDown, onKeyUp, measure, exitBoard,
     phone, guideSize, guideTransform, mood, micRight, bubble, placeholder,
     X, sc, comp, sData, sAsk, sWalkLines, startScene, answerScene, stepScene,
-    connectLive, openLive, followPersona, liveTurn,
+    connectLive, openLive, followPersona, liveTurn, decideChange,
     /** For the voice lane (src/voice/): the live client (setAudioSink, interrupt) and a spoken line's seq. */
     liveClient: () => X.client,
     seqOf: (text: string) => X.live?.seqOf(text)
@@ -2484,6 +2559,32 @@ export default function LearnBoard({ card }: { card?: string }) {
         >
           <Guide ref={b.face} mood={b.mood()} size={guideSize} tone="Moon" />
         </div>
+
+        {/* Ask the professor: a plan change Plux proposed (the student decides), and one-tap asks once a lesson is said back. */}
+        {(S.change || ((phase === 'done' || stage === 'sayback') && !S.browsing)) && (
+          <div className="board-ask" style={{ position: 'absolute', left: '50%', bottom: phase === 'done' ? 40 : 128, transform: 'translateX(-50%)', zIndex: 30, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10, maxWidth: 'min(640px, calc(100vw - 32px))' }}>
+            {S.change && (
+              <div className="bubble" role="status" style={{ display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'flex-start' }}>
+                <span>{S.change.result ?? S.change.text}</span>
+                {S.change.state !== 'done' && S.change.id && (
+                  <span style={{ display: 'flex', gap: 8 }}>
+                    <button className="pill small" disabled={S.change.state === 'busy'} onClick={() => void b.decideChange(true)}>Accept</button>
+                    <button className="pill small ghosted" disabled={S.change.state === 'busy'} onClick={() => void b.decideChange(false)}>Not now</button>
+                  </span>
+                )}
+              </div>
+            )}
+            {(phase === 'done' || stage === 'sayback') && !S.change && (
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', justifyContent: 'center' }}>
+                {['Explain it another way', 'Give me a practice question', 'Add this to my plan'].map((q) => (
+                  <button key={q} className="pill small ghosted" onClick={() => b.liveTurn(q)}>
+                    {q}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
 
         {phase !== 'done' && phase !== 'intro' && phase !== 'loading' && phase !== 'guess' && (
           <footer className={cx('controls', { typing: S.typing, listening: S.listening, 'at-idle': phase === 'idle', stowed: S.browsing, 'beside-chat': mvp && S.drawerOpen })} inert={S.browsing}>

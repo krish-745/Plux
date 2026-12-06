@@ -112,6 +112,8 @@ class StreamingTurnModel:
         if self.on_round:
             self.on_round()
         extra = self.extra() if callable(self.extra) else self.extra
+        # The Board never writes the student's memory on its own (remember/forget save at once): those stay in Talk.
+        offered = [n for n in offered if n not in ("remember", "forget")]
         defs = [t for t in tools.ALL_TOOLS if t["function"]["name"] in offered] + list(extra)
         r, tcs = stream_tools(door, call_type=self.call_type, messages=messages or [], tools=defs,
                               on_text=self.on_text)

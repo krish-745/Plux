@@ -84,6 +84,8 @@ export type ServerEvent = { turn_id?: string } & (
   | { type: 'audio_end'; seq: number; duration_ms: number }
   /** `answer`: the right option id (or value); `done`: the server has no more beats for this lesson (a pass on the
    *  placement check ends it). After a grade the server sends the next beats, up to the next one that asks. */
+  /** Plux proposed a plan change on this turn: the Professor's Change card. No proposal id: the engine refused, and `text` says why. */
+  | { type: 'change'; text: string; proposal?: { id: number } | null; actions?: unknown[] }
   | { type: 'graded'; session_id: string; beat: number; correct: boolean; answer?: unknown; answer_label?: string; feedback_say_seq?: number; done?: boolean }
   | { type: 'turn_end'; latency: Latency }
   | { type: 'error'; code: string; message: string }
