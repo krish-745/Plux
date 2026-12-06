@@ -173,6 +173,24 @@ def unmet_targets(goal: Goal, states: dict[str, SkillKTState], profile: StudentP
     )
 
 
+def goal_skills(goal: Goal, kg: KnowledgeGraph, states: dict[str, SkillKTState], profile: StudentProfile
+                ) -> dict[str, float]:
+    """The course topics a goal still asks for, with their weights. Its own targets (unmet), and for each external
+    target (kg.ext_goal_targets: what the goal needs beyond the syllabus) the course topic it is the copy of
+    (x_<topic> is the external copy of <topic>) and the course topics it requires first. A topic the student has
+    shown or rejected does not count."""
+    out = {t: goal.weights.get(t, 1.0) for t in unmet_targets(goal, states, profile)}
+    for ext, w in getattr(kg, "ext_goal_targets", {}).get(goal.id, {}).items():
+        same = ext[2:] if ext.startswith("x_") else ext
+        linked = [same] if same in kg.micro else []
+        linked += [p for p in (getattr(kg, "ext_skills", {}).get(ext) or {}).get("requires", []) if p in kg.micro]
+        for t in linked:
+            state = states.get(t)
+            if t not in out and t not in profile.locked_out_nodes and not (state and state.proficiency_demonstrated):
+                out[t] = w
+    return out
+
+
 def candidates(
     profile: StudentProfile, goal: Goal, kg: KnowledgeGraph, states: dict[str, SkillKTState], requests: list[Request],
     registration: Registration | None = None,
@@ -387,10 +405,10 @@ class _Model:
             else:
                 m.AddBoolOr([]).OnlyEnforceIf(g)  # impossible on its own: course or semester not plannable
 
-        unmet = set(unmet_targets(goal, states, profile))
+        wanted = goal_skills(goal, kg, states, profile)  # the goal's targets and its external targets' course topics
         value = {}
         for c in cands:
-            v = sum(goal.weights.get(k, 1.0) * d for k, d in kg.courses[c].teaches.items() if k in unmet)
+            v = sum(wanted[k] * d for k, d in kg.courses[c].teaches.items() if k in wanted)
             v += 1.0 if c in goal.courses else 0.0
             value[c] = int(round(v * SCALE))
         self.value = value
