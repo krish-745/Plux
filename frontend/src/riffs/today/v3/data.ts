@@ -21,7 +21,7 @@ export const SCENARIOS: { id: Scenario; word: string }[] = [
 export interface Q { ask: string; options: string[]; right: string; says: string }
 
 /** The step, chosen by rule for the minutes you have (HOME-01, HOME-08). */
-export interface Step { id: string; title: string; why: string; rule: string; min: number; /** the live topic id, for the Board and the pack */ topic?: string }
+export interface Step { id: string; title: string; why: string; rule: string; min: number; /** the live topic id, for the Board and the pack */ topic?: string; /** live: the line under the title (live.ts stepLine) */ line?: string }
 export function stepFor(min: number): Step {
   if (min <= 5) return { id: 's5', title: 'Keep your Recursion card', why: 'It fades in 2 days, and Search trees stands on it.', rule: 'Keeps a card from fading', min: 5 }
   if (min <= 15) return { id: 's10', title: 'Finish Search trees', why: 'You’re halfway. One walk-through left, then a 2-minute check.', rule: 'Finishes what you started', min: 10 }

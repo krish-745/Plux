@@ -10,6 +10,7 @@ export const DECK = {
   hello: { moment: 'plux', text: 'Hi, I’m Plux. What should I call you?' },
   helloHint: { moment: 'label', text: 'First name or a nickname' },
   nameBad: { moment: 'error', text: 'A first name or a nickname works. No numbers or email.' },
+  pilotDown: { moment: 'error', text: 'Couldn’t read {sid}’s answers. Is the backend running?' },
   passDrop: { moment: 'plux', text: 'Nice to meet you, {name}. I’m an AI, and that’s your pass. It fills in as we talk.' },
 
   /* consent (contract step: consent) */

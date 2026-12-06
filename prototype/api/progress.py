@@ -30,6 +30,16 @@ CREATE TABLE IF NOT EXISTS p1_outside (
 );
 -- 'student': ticked in the app; 'profile': a skill claim in the seed profile (prior, self-declared, never checked)
 ALTER TABLE p1_outside ADD COLUMN IF NOT EXISTS source text NOT NULL DEFAULT 'student';
+-- a seed profile's earlier diagnostic on an outside skill (a real check the student took, not a live one): a strong
+-- one at the live proof bar counts as checked; below it, weak evidence only
+CREATE TABLE IF NOT EXISTS p1_outside_diagnostic (
+  student_id text NOT NULL,
+  skill text NOT NULL,
+  score double precision NOT NULL,
+  strong boolean NOT NULL,
+  as_of text,
+  PRIMARY KEY (student_id, skill)
+);
 """
 
 
@@ -121,7 +131,8 @@ def compute(w, sid: str, since_event: int | None = None) -> dict:
 
 
 def outside_status(sid: str) -> tuple[set[str], set[str]]:
-    """Outside skills claimed and checked, respectively."""
+    """Outside skills claimed and checked, respectively. Checked: a passed return check, or a strong-source diagnostic
+    at the live proof bar (outside_diagnostics says which, for the label)."""
     with db.cursor() as cur:
         cur.execute(
             "SELECT skill, false AS checked FROM p1_outside WHERE student_id = %s "
@@ -131,7 +142,30 @@ def outside_status(sid: str) -> tuple[set[str], set[str]]:
         claimed, checked = set(), set()
         for row in cur.fetchall():
             (checked if row["checked"] else claimed).add(row["skill"])
-        return claimed, checked
+    checked |= {s for s, d in outside_diagnostics(sid).items() if d["proves"]}
+    return claimed, checked
+
+
+def outside_diagnostics(sid: str) -> dict[str, dict]:
+    """skill -> {score (0-1), strong, as_of, proves} from the seed profile's earlier diagnostic."""
+    from experiments.prototype_1_3 import diagnostic
+
+    with db.cursor() as cur:
+        cur.execute("SELECT skill, score, strong, as_of FROM p1_outside_diagnostic WHERE student_id = %s", (sid,))
+        return {r["skill"]: {"score": r["score"], "strong": r["strong"], "as_of": r["as_of"],
+                             "proves": bool(r["strong"]) and diagnostic.proves(r["score"])} for r in cur.fetchall()}
+
+
+def seed_outside_diagnostic(sid: str, rows: dict[str, dict]) -> None:
+    """skill -> {score, strong, as_of}: the seed profile's diagnostic on outside skills, written once at reset."""
+    if not rows:
+        return
+    with db.cursor() as cur:
+        cur.executemany(
+            "INSERT INTO p1_outside_diagnostic (student_id, skill, score, strong, as_of) VALUES (%s,%s,%s,%s,%s) "
+            "ON CONFLICT (student_id, skill) DO UPDATE SET score = EXCLUDED.score, strong = EXCLUDED.strong, "
+            "as_of = EXCLUDED.as_of",
+            [(sid, s, r["score"], r["strong"], r["as_of"]) for s, r in sorted(rows.items())])
 
 
 def set_outside(sid: str, skill: str, done: bool, day: float) -> None:

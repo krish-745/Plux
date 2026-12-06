@@ -216,7 +216,7 @@ CREATE TABLE IF NOT EXISTS p1_course_availability (
 """
 
 P1_TABLES = ("p1_clock", "p1_explanations", "p1_turns", "p1_memory", "p1_flags", "p1_shown", "p1_onboarding", "p1_events",
-             "p1_sessions", "p1_change_feedback", "p1_flag_events", "p1_outside", "p1_outside_checks",
+             "p1_sessions", "p1_change_feedback", "p1_flag_events", "p1_outside", "p1_outside_checks", "p1_outside_diagnostic",
              "p1_sim_batches", "p1_week_log", "p1_quant_mock", "p1_gate_mock",  # 2.5 live sim, codex outside + mocks
              "p1_outside_vivas", "p1_goal_mock", "p1_shares",
              "p1_threads", "p1_session_notes", "p1_jobs",  # Part 2: threads, session notes, background jobs

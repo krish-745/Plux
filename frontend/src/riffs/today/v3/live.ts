@@ -6,8 +6,9 @@
 import type { Card, Kind, Pack, Step, Tier, Todo, WeekCard, WeekDay } from './data'
 
 /* ── raw shapes (only the fields read here) ── */
-export type RawBlock = { topic?: string; topic_name?: string; reason_words?: string; why?: string; minutes?: number }
-export type RawToday = { step?: RawBlock | null; alternatives?: RawBlock[]; holiday_off?: boolean; exam_week?: boolean; calendar_reminders?: { kind?: string; message?: string }[]; week_minutes?: number; blocks_open?: number; blocks_total?: number; status?: string }
+export type RawBlock = { topic?: string; topic_name?: string; reason?: string; reason_words?: string; why?: string; minutes?: number; assessed?: number; checks_left?: number | null }
+export type RawChange = { version: number; initial?: boolean; trigger_words?: string; inserted?: string[] }
+export type RawToday = { step?: RawBlock | null; alternatives?: RawBlock[]; holiday_off?: boolean; exam_week?: boolean; calendar_reminders?: { kind?: string; message?: string }[]; week_minutes?: number; blocks_open?: number; blocks_total?: number; status?: string; changes?: RawChange[] }
 export type RawDeckCard = { question_id: string; topic: string; topic_name?: string; kind: 'recall' | 'chocolate' | 'practice'; format?: string; text?: string; stem?: string | null; options?: string[] | null }
 export type RawDeck = { day?: number; status?: string; cards?: RawDeckCard[]; results?: { question_id: string; correct: boolean }[] }
 export type RawTodoCard = { id: number; kind?: string; status?: string; title?: string; action?: string; minutes?: number; by?: string; why?: { goal?: string; card?: string }; source?: { label?: string; citation?: string }; check?: string }
@@ -23,11 +24,32 @@ const cap = (s: string) => (s ? s[0]!.toUpperCase() + s.slice(1) : s)
 export function liveStep(raw: RawToday | undefined): Step | null {
   const b = raw?.step
   if (!b) return null
-  return { id: `blk-${b.topic ?? 'step'}`, title: b.topic_name ?? b.topic ?? 'Your step', why: b.why ?? '', rule: cap(b.reason_words ?? 'Next on your plan'), min: b.minutes ?? 0, topic: b.topic }
+  return { id: `blk-${b.topic ?? 'step'}`, title: b.topic_name ?? b.topic ?? 'Your step', why: b.why ?? '', rule: cap(b.reason_words ?? 'Next on your plan'), min: b.minutes ?? 0, topic: b.topic, line: stepLine(b, raw) }
 }
 
 export const liveAlts = (raw: RawToday | undefined): Step[] =>
-  (raw?.alternatives ?? []).map((b) => ({ id: `blk-${b.topic ?? ''}`, title: b.topic_name ?? b.topic ?? 'Another step', why: b.why ?? '', rule: cap(b.reason_words ?? 'Another way in'), min: b.minutes ?? 0, topic: b.topic }))
+  (raw?.alternatives ?? []).map((b) => ({ id: `blk-${b.topic ?? ''}`, title: b.topic_name ?? b.topic ?? 'Another step', why: b.why ?? '', rule: cap(b.reason_words ?? 'Another way in'), min: b.minutes ?? 0, topic: b.topic, line: stepLine(b, raw) }))
+
+/** The checks a topic takes to count as proven (the planner's GATE_N). GAP: /today doesn't send it, so it's assumed. */
+const CHECKS = 3
+const qs = (n: number) => `${n} question${n === 1 ? '' : 's'}`
+/** The line under the step's title: where this student is on this topic and what tonight does about it (the sample's
+ *  "You stopped at the base case. Tonight starts one step after it."). Never the reason sentence, which "Why this"
+ *  already shows. Empty when the block carries nothing to say, and the week's numbers stand in. */
+export function stepLine(b: RawBlock, raw?: RawToday): string {
+  const n = b.assessed ?? 0
+  const out: string[] = []
+  if (b.checks_left != null) {
+    const taken = Math.max(0, CHECKS - b.checks_left)
+    out.push(taken ? `You’ve taken ${taken} of its ${CHECKS} checks.` : 'First check on this one.')
+    if (n) out.push(n >= b.checks_left ? `Get tonight’s ${qs(n)} right and it’s proven.` : `Tonight asks ${n} more question${n === 1 ? '' : 's'}.`)
+    return out.join(' ')
+  }
+  const change = raw?.changes?.find((c) => !c.initial && !!b.topic && c.inserted?.includes(b.topic))
+  if (change) out.push(`New in your plan at version ${change.version}${change.trigger_words ? `, after ${change.trigger_words}` : ''}.`)
+  if (n) out.push(`${b.minutes ?? 0} minutes, then ${qs(n)} to show it.`)
+  return out.join(' ')
+}
 
 /** What the page says when no step is open. */
 export const noStepWords = (raw: RawToday | undefined) =>

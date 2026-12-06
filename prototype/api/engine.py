@@ -460,12 +460,32 @@ class World:
                 self.profiles[sid]["completed_courses"], self.raw[sid]["courses_completed"], aliases
             ))
             self._seed_outside_claims(sid)
+            self._seed_outside_diagnostic(sid)
             self.buddy.initial_plan(sid)
 
     def outside_claims(self, sid: str) -> list[str]:
         """The seed profile's claims on outside skills (founder, design, quant drills): card -> outside skills."""
         return sorted({s for cl in self.raw[sid].get("skill_claims") or []
                        for s in self.card_outside.get(cl["card"], [])})
+
+    def outside_diagnostic(self, sid: str) -> dict[str, dict]:
+        """The seed profile's diagnostic on outside skills (card -> its outside skills): skill -> {score, strong, as_of}.
+        A skill under several diagnosed cards takes the mean score; strong only when every one of them is strong."""
+        acc: dict[str, list[dict]] = {}
+        for d in self.raw[sid].get("diagnostic") or []:
+            if d.get("score_pct") is None:
+                continue
+            for s in self.card_outside.get(d["card"], []):
+                acc.setdefault(s, []).append(d)
+        return {s: {"score": round(sum(float(d["score_pct"]) for d in ds) / len(ds) / 100.0, 3),
+                    "strong": all(R.is_strong_diagnostic(d) for d in ds),
+                    "as_of": max((str(d["as_of"]) for d in ds if d.get("as_of")), default=None)}
+                for s, ds in sorted(acc.items())}
+
+    def _seed_outside_diagnostic(self, sid: str) -> None:
+        from prototype.api import progress
+
+        progress.seed_outside_diagnostic(sid, self.outside_diagnostic(sid))
 
     def _seed_outside_claims(self, sid: str) -> None:
         from prototype.api import progress

@@ -8,6 +8,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { toast } from '@/base/glass'
 import { errorText } from './adminApi'
 import { resetBackend } from './AdminLive'
+import { get } from '@/api/client'
 import * as courses from './courseChangesApi'
 import type { ChangeSet } from './courseChanges'
 import {
@@ -181,7 +182,15 @@ function ResetCase() {
   }, [t0])
   const go = async () => {
     setSure(false); setT0(Date.now()); setNow(Date.now())
-    const r = await resetBackend()
+    let r = await resetBackend()
+    /* A busy reset can outlast the /api proxy (180 s) and the call hangs up while the backend carries on. Then the
+       edit log is asked every 5 s for 5 minutes; empty means the seed is back. */
+    if (!r.ok && /off or crashed/.test(r.line)) {
+      for (let i = 0; i < 60 && !r.ok; i++) {
+        await new Promise((ok) => setTimeout(ok, 5000))
+        r = await get<{ rows?: unknown[] }>('/api/admin/edits?limit=1').then((e) => ({ ok: !e.rows?.length, line: 'The backend is back to the seed too.' }), () => r)
+      }
+    }
     setT0(null)
     if (r.ok) { toast.success('Back to the seed', { description: r.line }); location.reload() } else toast.error('The backend did not reset', { description: r.line })
   }

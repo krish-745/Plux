@@ -93,8 +93,9 @@ def test_outside_claims_come_back_apart(world):
     assert not any(s in kg.micro for skills in outside.values() for s in skills)
 
 
-def test_profile_diagnostic_is_a_deterministic_prior_never_proof(world):
-    """Fix 2: the profile's earlier diagnostic moves the topic's prior (a calibration check), never proof."""
+def test_profile_diagnostic_is_a_deterministic_prior(world):
+    """Fix 2: the profile's earlier diagnostic moves the topic's prior (a calibration check); below the live proof bar
+    it does not prove (the strong-diagnostic proof is test_diagnostic_proof.py)."""
     from experiments.prototype_1_3 import diagnostic
     from experiments.prototype_1_3.event_store import Store as EventStore
     from experiments.prototype_1_3.schemas import Calibration, StudentProfile
@@ -102,7 +103,7 @@ def test_profile_diagnostic_is_a_deterministic_prior_never_proof(world):
     kg, _ = world
     raw, p = _profile(world, "C011")
     assert raw["diagnostic"] and p["prior_diagnostic"]
-    leaf, score = next(iter(p["prior_diagnostic"].items()))
+    leaf, score = next((lf, s) for lf, s in p["prior_diagnostic"].items() if not diagnostic.proves(s))
     store = EventStore.__new__(EventStore)
     store.kg, store.calib = kg, Calibration()
     with_prior = store.topic_prior(StudentProfile(**p), leaf)
