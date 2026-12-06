@@ -1,7 +1,7 @@
 {
  "version": "bank v60",
- "bank_sha": "99055473a5049b4968ff93f817ebcee34c73e8930f4f51300ba2776500dfbbcf",
- "graph_sha": "7441bc6aee93f5a1d2157bb1c53d8cf83f9d501b6d62e7ad98aa682a8e46f4d9",
+ "bank_sha": "e71ed5ceb619024a23052a4d18c03bcb080ec83db85dcc6c96ecf6653e66a957",
+ "graph_sha": "93f2304fda2b2970ad12d8f6e0c9e6b9d49495a885a009ce71c6cfd5ef3d8548",
  "tiers": {
   "machine-checked": 12772,
   "proposed": 4375
@@ -24075,5 +24075,6 @@
   "q_phx01_tutorial_aba711_3": 5,
   "q_phx01_tutorial_aba711_4": 4,
   "q_phx01_tutorial_aba711_5": 4
- }
+ },
+ "teaching_sources_sha": "7c98a75e757d44f0bdc9b3c176fd9aaf70808bf4de16f0b6b439e64c30a1ea34"
 }

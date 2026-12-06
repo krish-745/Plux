@@ -47,6 +47,16 @@ def test_source_metadata_changes_the_bank_sha(tmp_path):
     assert release.bank_sha(["cs"], tmp_path) != original
 
 
+def test_bank_sha_is_the_same_on_windows_and_posix(tmp_path, monkeypatch):
+    import pathlib
+
+    original = release.bank_sha([], tmp_path)
+    other = pathlib.PureWindowsPath if release.ROOT.__class__.__name__ == "PosixPath" else pathlib.PurePosixPath
+    relative_to = type(release.ROOT).relative_to
+    monkeypatch.setattr(type(release.ROOT), "relative_to", lambda self, *a: other(relative_to(self, *a).as_posix()))
+    assert release.bank_sha([], tmp_path) == original
+
+
 def test_tiers_follow_the_gates():
     m = release.manifest(1)
     total = sum(r["items"] for g in m["counts"].values() for r in g)
