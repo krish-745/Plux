@@ -72,7 +72,7 @@ import CanvasRoom from './studio/Canvas'
 import PadRoom from './studio/Pad'
 import PitchRoom from './studio/Pitch'
 import { GOALS, OFFERS, ROOMS, STUDIO, type GoalId } from './data'
-import { studentClock } from '@/api/student-clock'
+import { studentToday } from '@/api/student-clock'
 import { axesLive, loadCards, loadHome, loadSemester, playedOf, roomSkills, roomWhy, type ApiHome, type CardEv } from './api'
 import { Loading, Notice, fresh } from './Wait'
 
@@ -324,7 +324,7 @@ function Home({ goal, setGoal, onEnter, onStudio, home }: { goal: GoalId; setGoa
   const axes = axesLive(goal, o, home.levels)
   /* the picked room's own next exam (rooms[].upcoming), else the track's; nothing said when there's none */
   const up = home.rooms?.find((r) => r.id === o.id)?.upcoming ?? home.upcoming
-  const PLAYED = playedOf(home.played, home.clock)
+  const PLAYED = playedOf(home.played, home.today)
 
   const groups = [
     ...(planRoom ? [{ word: 'Up next', items: [planRoom] }, { word: 'Picked for you', items: [offer.next, ...offer.first].map(ROOM) }]
@@ -441,8 +441,8 @@ export default function Arena() {
   const room = hash.startsWith('arena/')
   const read = () => {
     setFailed(false)
-    Promise.all([loadHome(), loadCards().catch(() => ({})), loadSemester().catch(() => ({ goalName: null, courses: [] })), studentClock().catch(() => undefined)])
-      .then(([h, cards, sem, clock]) => { noteHit('arena record'); fresh.levels = null; setHome({ ...h, cards, ...sem, clock }) }).catch(() => { noteMiss('arena record'); setFailed(true) })
+    Promise.all([loadHome(), loadCards().catch(() => ({})), loadSemester().catch(() => ({ goalName: null, courses: [] })), studentToday().catch(() => undefined)])
+      .then(([h, cards, sem, today]) => { noteHit('arena record'); fresh.levels = null; setHome({ ...h, cards, ...sem, today }) }).catch(() => { noteMiss('arena record'); setFailed(true) })
   }
   useEffect(read, [room])
   const goal: GoalId = pickedGoal ?? home?.goal ?? 'backend'

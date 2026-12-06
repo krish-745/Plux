@@ -29,7 +29,7 @@ export interface ApiHome {
   goal_id: string | null
   levels: Record<string, ApiLevel>
   played: ApiRun[]
-  clock?: number
+  today?: string
   ghost: ApiGhost | null
   upcoming: { course_id: string | null; name: string | null; date: string; days: number } | null
   solo: { alone: number; tried: number }
@@ -96,7 +96,10 @@ export function whenWord(iso: string, now = Date.now()): string {
 }
 
 /** The record as the kit's cells: each run is the card it was played against, its title as the run named it. */
-export function playedOf(runs: ApiRun[], clock?: number): PlayedMatch[] {
+export function playedOf(runs: ApiRun[], today?: string): PlayedMatch[] {
+  // The calendar dates use the institute's time zone. Compare days even if a run was late in the evening.
+  const dayEnd = today ? Date.parse(`${today}T23:59:59.999+05:30`) : NaN
+  const clock = Number.isFinite(dayEnd) ? dayEnd : undefined
   return runs.filter((r) => r.state !== 'live').map((r) => {
     const studio = STUDIO.find((s) => s.id === r.room)
     const o = ROOMS[r.room]
