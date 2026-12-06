@@ -176,6 +176,43 @@ def personal_exams(sid: str) -> list[dict]:
         return [dict(row) for row in cur.fetchall()]
 
 
+DEFAULT_SLOT_PREFIX = "default-"  # a seed student's default evening window (seed_default_availability), not theirs
+DEFAULT_START = 19 * 60  # evenings, after the day's classes; the student replaces it in Calendar
+
+
+def default_windows(weekly_hours: float) -> list[dict]:
+    """A seed student's default free windows from weekly_hours_available: one evening window on every weekday, long
+    enough for the week's minutes with room to spare (the day targets still cap what is booked), in 30-minute steps."""
+    per_day = max(0.0, weekly_hours) * 60 / 7 * 1.5
+    length = int(min(300, max(60, ceil(per_day / 30) * 30)))
+    start = min(DEFAULT_START, 1440 - length)
+    return [{"id": f"{DEFAULT_SLOT_PREFIX}{d}", "kind": "free", "weekday": d, "start_minute": start,
+             "end_minute": start + length, "course_id": None} for d in range(7)]
+
+
+def seed_default_availability(sid: str, weekly_hours: float) -> int:
+    """Give a seed student with no free window the default evening windows, so the week can be placed. Never touches
+    a student who set their own. Returns how many windows were written."""
+    from prototype.api import db
+    with db.cursor() as cur:
+        cur.execute("SELECT 1 FROM p1_calendar_slots WHERE student_id=%s AND kind='free' LIMIT 1", (sid,))
+        if cur.fetchone():
+            return 0
+        rows = default_windows(weekly_hours)
+        cur.executemany("INSERT INTO p1_calendar_slots (student_id, id, kind, weekday, start_minute, end_minute, course_id) "
+                        "VALUES (%s,%s,%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING",
+                        [(sid, r["id"], r["kind"], r["weekday"], r["start_minute"], r["end_minute"], None) for r in rows])
+        return len(rows)
+
+
+def availability_source(slots: list[dict]) -> str | None:
+    """'default' when every free window is a seed default, 'student' when any is the student's own, None when none."""
+    free = [s for s in slots if s["kind"] == "free"]
+    if not free:
+        return None
+    return "default" if all(str(s.get("id", "")).startswith(DEFAULT_SLOT_PREFIX) for s in free) else "student"
+
+
 def personal_slots(sid: str) -> list[dict]:
     from prototype.api import db
     with db.cursor() as cur:
@@ -544,15 +581,22 @@ def allocate_sessions(calendar_week: dict, targets: list[dict], blocks: list[dic
     effective timetable weekday, while availability uses the actual weekday.
     A missing free window never becomes an inferred free time.
     """
-    if not any(slot["kind"] == "free" for slot in slots):
-        return {"status": "availability_needed", "sessions": [], "unscheduled": [b["micro"] for b in blocks]}
-    if not any(slot["kind"] == "class" for slot in slots):
-        return {"status": "classes_needed", "sessions": [], "unscheduled": [b["micro"] for b in blocks]}
+    source = availability_source(slots)
+    if source is None:
+        return {"status": "availability_needed", "sessions": [], "unscheduled": [b["micro"] for b in blocks],
+                "reasons": {b["micro"]: "no free time set yet" for b in blocks}}
+    # Seed defaults are evening windows after classes, so they need no class list; a student's own windows do.
+    if source == "student" and not any(slot["kind"] == "class" for slot in slots):
+        return {"status": "classes_needed", "sessions": [], "unscheduled": [b["micro"] for b in blocks],
+                "reasons": {b["micro"]: "add your classes so study time avoids them" for b in blocks}}
+    today = calendar_week.get("today")
     weekdays = {name: index for index, name in enumerate(calendar.WEEKDAYS)}
     windows = []
     for day, target in zip(calendar_week["days"], targets):
         if target["minutes"] <= 0 or day.get("phase") in ("UNKNOWN", "COHORT_UNKNOWN") or day.get("tracks_uncertain"):
             continue
+        if today and day["on"] < today:
+            continue  # a day already gone takes no new session
         holiday = day.get("holiday")
         if holiday and not calendar_week.get("study_holidays"):
             continue
@@ -572,8 +616,10 @@ def allocate_sessions(calendar_week: dict, targets: list[dict], blocks: list[dic
         for start, end in classes:
             merged = [[a, b] for lo, hi in merged for a, b in
                       ((lo, min(hi, start)), (max(lo, end), hi)) if a < b]
-        windows.append({"on": day["on"], "remaining": target["minutes"], "free": merged})
+        windows.append({"on": day["on"], "remaining": target["minutes"], "target": target["minutes"], "free": merged})
+    largest = max((w["target"] for w in windows), default=0)
     sessions, unscheduled = [], []
+    reasons: dict[str, str] = {}
     cursor_day, cursor_minute = 0, 0
     for block_index, block in enumerate(blocks):
         minutes = sum(item["minutes"] for item in block["items"])
@@ -581,7 +627,9 @@ def allocate_sessions(calendar_week: dict, targets: list[dict], blocks: list[dic
         for day_index, window in enumerate(windows):
             if day_index < cursor_day:
                 continue
-            if minutes > window["remaining"]:
+            # a block longer than any whole day's target may take one untouched day on its own
+            whole_day = minutes > largest and window["remaining"] == window["target"]
+            if minutes > window["remaining"] and not whole_day:
                 continue
             for free in window["free"]:
                 start = max(free[0], cursor_minute if day_index == cursor_day else 0)
@@ -598,5 +646,11 @@ def allocate_sessions(calendar_week: dict, targets: list[dict], blocks: list[dic
         if not placed:
             # Later blocks may depend on this one. Keep the verified plan order.
             unscheduled.extend(item["micro"] for item in blocks[block_index:])
+            left = sum(max(0, w["remaining"]) for w in windows[cursor_day:])
+            reasons[block["micro"]] = (f"no study time left this week ({left} of {minutes} minutes free from today)"
+                                       if left < minutes else f"no free window of {minutes} minutes left this week")
+            for item in blocks[block_index + 1:]:
+                reasons.setdefault(item["micro"], "comes after a block that did not fit, kept in plan order")
             break
-    return {"status": "scheduled", "sessions": sessions, "unscheduled": unscheduled}
+    return {"status": "scheduled", "sessions": sessions, "unscheduled": unscheduled, "reasons": reasons,
+            "availability": source}

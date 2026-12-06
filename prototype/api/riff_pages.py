@@ -18,7 +18,7 @@ from datetime import date
 from fastapi import APIRouter, HTTPException
 from psycopg.types.json import Jsonb
 
-from prototype.api import calendar_research, challenges, db, goal_graphs, kg_read, progress, views
+from prototype.api import calendar_research, calendar_student, challenges, db, goal_graphs, kg_read, progress, views
 from prototype.api.engine import world
 from prototype.api.explain import goal_name, topic_name
 
@@ -114,7 +114,9 @@ def plan_days(w, sid: str) -> dict:
             if b and s["on"] in placed:
                 placed[s["on"]].append(session(b, s["start_minute"], s["end_minute"] - s["start_minute"]))
         unscheduled = list(schedule.get("unscheduled") or [])
+        why = dict(schedule.get("reasons") or {})
     else:
+        why = {}
         remaining = [max(0, int(t["minutes"])) for t in targets]
         cursor = next((i for i, d in enumerate(cal["days"]) if d["on"] == cal["today"]), 0)
         for b in wk["blocks"]:
@@ -125,6 +127,7 @@ def plan_days(w, sid: str) -> dict:
                 fit = max(tail)[1] if tail else None
             if fit is None:
                 unscheduled.append(b["topic"])
+                why[b["topic"]] = "no study time left this week from today"
                 continue
             remaining[fit] -= need
             cursor = fit
@@ -142,7 +145,10 @@ def plan_days(w, sid: str) -> dict:
     return {"version": wk["version"], "today": today, "budget_minutes": wk["budget_minutes"], "minutes": placed_minutes,
             "planned_minutes": wk["minutes"],
             "exam_week": wk["exam_week"], "schedule_status": schedule.get("status") or "scheduled", "days": days,
-            "unscheduled": [{"topic": t, "name": topic_name(t)} for t in unscheduled]}
+            # availability: 'default' (a seed student's evening windows, theirs to change), 'student', or None
+            "availability": calendar_student.availability_source(cal.get("slots") or []),
+            "unscheduled": [{"topic": t, "name": topic_name(t),
+                             "reason": why.get(t) or (schedule.get("reasons") or {}).get(t)} for t in unscheduled]}
 
 
 def _kind(row: dict) -> str:
