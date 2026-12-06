@@ -26,7 +26,8 @@ SHADOW_WAIT_S = 10.0  # a shadow job in flight finishes in well under a second; 
 
 
 def run() -> dict:
-    from prototype.api import admin, admin_edit, course_changes, db, engine, memory_store, offrecord, timemachine, vectors
+    from prototype.api import (admin, admin_edit, course_changes, db, demo_history, engine, memory_store, offrecord,
+                               timemachine, vectors)
     from prototype.api.engine2 import store as engine2_store
     from prototype.api.plux.ledger import DEFAULT as plux_ledger
 
@@ -55,8 +56,13 @@ def run() -> dict:
     admin._PROOFS.clear()
     engine2_store._SHARED.clear()
     memory_store.load_seed()  # Part 3 §3.8: the demo's memories and earlier session notes come back
+    history = None
+    if demo_history.enabled():  # the walk-through students' last two weeks, through their own routes
+        t1 = time.monotonic()
+        history = {"students": demo_history.replay_demo_students(), "seconds": round(time.monotonic() - t1, 2)}
     return {"ok": True, "course_changes_undone": undone, "upload_notes_removed": uploads,
-            "shadow_jobs_dropped": dropped, "seconds": round(time.monotonic() - t0, 2)}
+            "shadow_jobs_dropped": dropped, "seconds": round(time.monotonic() - t0, 2),
+            **({"demo_history": history} if history else {})}
 
 
 def _quiesce_shadow() -> int:
