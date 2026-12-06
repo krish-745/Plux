@@ -1,6 +1,6 @@
 /**
  * The Fork (FORK-01…09): at a checkpoint the student sees each journey side by side, what the evidence says, and
- * chooses. Funda recommends one path and never chooses for them. Whatever they pick becomes a change card (FORK-08).
+ * chooses. Plux recommends one path and never chooses for them. Whatever they pick becomes a change card (FORK-08).
  * Riya's two journeys here are the prototype's two sample journeys. The numbers are sample data.
  */
 import { Radio, RadioGroup } from '@ui-sdk/react/radio'

@@ -220,7 +220,7 @@ The clock, simulated behaviour, streak mode, calibration, deck size, pack thresh
 
 **Hinglish words stay in the copy.** "Pakka" was the earlier name pick; it now lives on as one of Plux's words ("Pehli baar mein. Pakka.").
 
-**Older candidates, kept for the record.** The first pass compared Pakka, Funda, Agla, Plux, Goldie and 28 others. Goldie stays ruled out: said aloud it sounds the same as "Goldy" Brar, whom India declared an individual terrorist in January 2024 ([Scroll](https://scroll.in/latest/1061492/goldy-brar-accused-in-sidhu-moosewala-murder-case-declared-terrorist-under-uapa)).
+**Older candidates, kept for the record.** The first pass compared Pakka, Plux, Agla, Plux, Goldie and 28 others. Goldie stays ruled out: said aloud it sounds the same as "Goldy" Brar, whom India declared an individual terrorist in January 2024 ([Scroll](https://scroll.in/latest/1061492/goldy-brar-accused-in-sidhu-moosewala-murder-case-declared-terrorist-under-uapa)).
 
 ---
 

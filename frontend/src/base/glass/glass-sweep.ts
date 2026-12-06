@@ -1,4 +1,4 @@
-// From Liquid Glass UI (MIT, © 2026 Bilal Abdullah Gürşen, github.com/bilalgursen/liquid-glass; see frontend/LICENSE). Adapted for Funda.
+// From Liquid Glass UI (MIT, © 2026 Bilal Abdullah Gürşen, github.com/bilalgursen/liquid-glass; see frontend/LICENSE). Adapted for Plux.
 // glass-sweep — a page turns behind a wave of colour.
 //
 // For the one moment a page is asked for something and becomes another (a slide that opens the

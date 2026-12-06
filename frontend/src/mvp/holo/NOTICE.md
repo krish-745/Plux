@@ -16,7 +16,7 @@ The tilt, the foil, the card-opening flight and the card pack are ported from th
 
 - Every layer that follows the light moves by `transform` on an oversized child, not `background-position`, so a tilt never repaints the card.
 - The foil, glitter, glare and clear coat sit under the card's text, not over it. HoloCard lifts the face's own fill onto a bottom layer and the light plays on that. The text stays solid ink.
-- The foil, ribbons, confetti and pouches use Funda's warm colours (amber, chalk yellow, paper, clay, pistachio) instead of a rainbow.
+- The foil, ribbons, confetti and pouches use Plux's warm colours (amber, chalk yellow, paper, clay, pistachio) instead of a rainbow.
 - How much foil a card has follows its proof: proven cards are foil all over, practising and fading cards have glitter only, and claimed or new cards have none.
 - Pointer tilt only works on devices that can hover. On touch you press and hold the card, then drag.
 - Drift stops by itself after 4 s.

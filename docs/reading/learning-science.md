@@ -178,7 +178,7 @@ Note: this is an encyclopedia entry that cites Sweller's 1988 paper and the 1998
 
 ## Tensions and open questions
 
-- Bastani et al. found harm from unguarded AI, while Kestin & Miller found gains from a custom tutor. The difference seems to be design (guardrails and active tasks) and measurement (immediate versus delayed tests), so Funda's claims should be tested on both.
+- Bastani et al. found harm from unguarded AI, while Kestin & Miller found gains from a custom tutor. The difference seems to be design (guardrails and active tasks) and measurement (immediate versus delayed tests), so Plux's claims should be tested on both.
 - Immediate post-tests dominate. Kestin & Miller do not report a delayed test, and Learn Your Way's retention gain is only 3 to 5 days. How long do gains last for our learners?
 - Vendor modes (Anthropic learning mode, OpenAI study mode, Khanmigo) describe hint-first behavior but link to no published outcome study in our reading. We cannot yet say how much they help.
 - Bloom's 2-sigma figure is an upper-bound benchmark that later studies do not fully reproduce. What effect size should we promise, if any?

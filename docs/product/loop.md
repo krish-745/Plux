@@ -8,7 +8,7 @@ depends_on: "index, systems"
 <!-- prd:07 -->
 ### 4.1 The session gear
 
-| ID | Stage | What the student does | What Funda does | Hands to the next stage |
+| ID | Stage | What the student does | What Plux does | Hands to the next stage |
 | --- | --- | --- | --- | --- |
 | LOOP-01 | **Plan** | Opens Home, says how long they have (5, 10 or 30 minutes) [prototype] | Picks the single best step for that time and says why in one line | One step with a card attached |
 | LOOP-02 | **Do** | Works the step on the Board, or does outside work and comes back | Teaches on the Board, or names the exact outside resource and section | An attempt |
@@ -34,7 +34,7 @@ depends_on: "index, systems"
 
 | ID | Stage | What happens |
 | --- | --- | --- |
-| LOOP-12 | **Plan** | Before registration, Funda proposes next semester's courses and electives by code, valid against every rule, and shows what each choice does for each journey. |
+| LOOP-12 | **Plan** | Before registration, Plux proposes next semester's courses and electives by code, valid against every rule, and shows what each choice does for each journey. |
 | LOOP-13 | **Do** | The semester, with sprints opening around the institute's exam calendar. |
 | LOOP-14 | **Prove** | Mid-sem and end-sem marks and final grades are entered and become strong evidence. Milestones are attempted. |
 | LOOP-15 | **Adapt** | At the checkpoint the student sees the Fork and may commit, keep exploring or stash a journey. The trunk for the following semester follows from that choice. |

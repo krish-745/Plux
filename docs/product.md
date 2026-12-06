@@ -1,5 +1,5 @@
 <!-- prd:01 -->
-# Funda: product definition
+# Plux: product definition
 
 **Version** 0.2, 2026-11-11. **Owner** product lead. **Targets** the full Adobe problem statement (`docs/PS.md`); submission 2026-12-06.
 
@@ -43,19 +43,19 @@ This file is the index: north star, principles, vocabulary, the loop and what we
 <!-- /prd:02 -->
 
 <!-- prd:04 -->
-### What Funda is
+### What Plux is
 
-Funda is a buddy that knows two things a general chatbot does not: **your institute** (its courses, rules, calendar and past papers) and **what you have actually proven you can do**. It keeps one living plan between those two, and changes that plan when the evidence changes.
+Plux is a buddy that knows two things a general chatbot does not: **your institute** (its courses, rules, calendar and past papers) and **what you have actually proven you can do**. It keeps one living plan between those two, and changes that plan when the evidence changes.
 
 ### The thesis: proof is the currency
 
-Everything in Funda runs on one currency, **proof**. The plan is built from what you have proven. Study sessions exist to produce proof. The plan adapts when proof arrives or fails to. Readiness for a goal is the weighted sum of proof. Points are earned only by proof.
+Everything in Plux runs on one currency, **proof**. The plan is built from what you have proven. Study sessions exist to produce proof. The plan adapts when proof arrives or fails to. Readiness for a goal is the weighted sum of proof. Points are earned only by proof.
 
 The prototype already states it: *"Proven means shown, not clicked."* The PS states the same distinction: "the student completed the course" versus "the student demonstrated the required level of proficiency".
 
-### What Funda is not
+### What Plux is not
 
-- **Not a content library.** Adobe said in the doubt session that this is not a course app. Funda teaches enough to get you over the first hill of a skill, then points you to the best outside source and checks you when you return.
+- **Not a content library.** Adobe said in the doubt session that this is not a course app. Plux teaches enough to get you over the first hill of a skill, then points you to the best outside source and checks you when you return.
 - **Not a civil-services app, a coding-practice site or a degree-audit tool.** It is the layer that ties a student's degree, skills and goal together inside one institute.
 - **Not a chatbot with a sidebar.** Conversation is available everywhere, but the plan, the cards and the board are the product.
 
@@ -73,12 +73,12 @@ The prototype already states it: *"Proven means shown, not clicked."* The PS sta
 ## 2. Principles
 
 1. **PRN-01** **Proof over claims.** Nothing counts as known until it is shown. Claims, ticks and completed courses are recorded, labelled weak, and invited to become proof.
-2. **PRN-02** **The institute is the ground.** Every course, rule, resource, place or person Funda recommends exists in the knowledge base and is named by its code or title. When the knowledge base does not cover something, Funda says so and gives the partial route it does have.
+2. **PRN-02** **The institute is the ground.** Every course, rule, resource, place or person Plux recommends exists in the knowledge base and is named by its code or title. When the knowledge base does not cover something, Plux says so and gives the partial route it does have.
 3. **PRN-03** **The agent proposes, code checks, the student decides.** The Professor can change the plan, but every change passes the rule checks first and anything significant waits for the student's yes.
-4. **PRN-04** **Explore first, converge on evidence.** Holding several goals early is normal and supported. Funda's job is to make exploring cheap and converging well-informed, never to force a choice.
+4. **PRN-04** **Explore first, converge on evidence.** Holding several goals early is normal and supported. Plux's job is to make exploring cheap and converging well-informed, never to force a choice.
 5. **PRN-05** **One next step.** Home never shows a list of ten things. It shows the best step for the time the student has right now.
 6. **PRN-06** **Help is free.** Hints, walk-throughs and full answers are never locked or priced. Using them lowers the strength of the evidence, and that is the only cost.
-7. **PRN-07** **Show the model.** The student can see everything Funda believes about them, where each belief came from, and can correct or delete it.
+7. **PRN-07** **Show the model.** The student can see everything Plux believes about them, where each belief came from, and can correct or delete it.
 8. **PRN-08** **No guilt.** No shaming copy, no manufactured urgency, no punishment for a missed day. Motivation comes from visible progress on something the student chose.
 
 ---

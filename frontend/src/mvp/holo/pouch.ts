@@ -42,7 +42,7 @@ export interface PackOpts {
   say: (text: string) => void
 }
 
-/** Funda's warm colourways for the foil pouch: never the same twice in a row */
+/** Plux's warm colourways for the foil pouch: never the same twice in a row */
 const SKINS: [string, string][] = [
   ['Amber', '#c9752a'],
   ['Clay', '#b4553d'],

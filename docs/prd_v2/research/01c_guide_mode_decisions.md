@@ -51,7 +51,7 @@ Each idea has its source in this file and a cost. All are [untested].
 - **A12. Calibration game.** Before a check, the student predicts their score. The calibration error becomes a visible skill and a rich data point for claim bias. *Cost:* one tap per check.
 - **A13. Energy tap.** One optional tap at session start ("fresh", "okay" or "fried") sets the size of today's unit. It is not a health measure and is never stored as one. *Cost:* small.
 - **A14. "Teach a junior" opener.** Onboarding asks what the student could teach a junior right now. It starts on a strength (endowed progress), seeds a teach-back proof, and every round-one student asked answered it easily. *Cost:* small.
-- **A15. Try before you pay.** A free two-week structured sprint for UPSC or CAT. At the end, the student sees their own follow-through numbers before deciding on paid coaching (P19). Funda never sells or links coaching. *Cost:* one sprint template per exam.
+- **A15. Try before you pay.** A free two-week structured sprint for UPSC or CAT. At the end, the student sees their own follow-through numbers before deciding on paid coaching (P19). Plux never sells or links coaching. *Cost:* one sprint template per exam.
 - **A16. Study pair.** An opt-in pairing with another student on the same card, for students who drop things when learning alone (P18). It runs inside the app, with no outside network. *Cost:* social features and a privacy review. It's the riskiest idea here.
 
 ## 7. Psychological constraints for the gamification track

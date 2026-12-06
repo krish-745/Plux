@@ -14,7 +14,7 @@ inputs: 30 student interviews in two rounds (read in-session, not committed), mv
    - 4 of the 5 asked in round one did zero practice problems last week.
    - 23 of 30 described real work that no course or app records.
    - 10 of 30 had changed goals since joining, and 2 more had shifted within a field.
-2. **Fundamentals have gaps students may not see.** The interviewers' quick checks were the only measured data. 2 of 4 students who got them could not explain a basic idea (a SQL join, or process versus thread) that their goal depends on. Nobody was asked to rate themselves first, so overclaiming is our inference. The papers say self-assessment is unreliable. Funda should never let a claim set the next step on its own.
+2. **Fundamentals have gaps students may not see.** The interviewers' quick checks were the only measured data. 2 of 4 students who got them could not explain a basic idea (a SQL join, or process versus thread) that their goal depends on. Nobody was asked to rate themselves first, so overclaiming is our inference. The papers say self-assessment is unreliable. Plux should never let a claim set the next step on its own.
 3. **Almost nobody takes mock tests.** Of 8 students who talked about mocks, only 1 takes them (a CAT test site that breaks down time per question). The gap appears in every goal family. Timed mocks are the most-needed modality in the interviews.
 4. **9 of 30 are switchers**: a core-engineering branch with a software, ML, robotics or product goal. One is a Chemical student, and his real pull is robotics, not software. His light course load gives him more free hours than a CS student. So fit depends on hours as well as courses. It should be a number that code works out, and it should change the plan's shape.
 5. **AI-job fear is real in surveys. In our interviews it shows up as market pressure, not fear.** Nobody was asked about fear directly. 2 of the round-two students said AI is changing what they must learn: one is moving to end-to-end ML because companies want it, and one feels pressure to pick up new stacks. The data (Deloitte, Gallup, the "canaries" paper) says entry-level worry is high and partly justified. Our response should be honest and specific, never "don't worry". It should build the student's skill at working without help and alongside AI.
@@ -75,9 +75,9 @@ inputs: 30 student interviews in two rounds (read in-session, not committed), mv
 - **P6:** timed mocks belong in every journey, scheduled ahead of the real event (section 5).
 - **P7:** a CPI runway calculator, worked out by code, belongs in every profile (A4).
 - **P8:** we need a way to bring outside evidence in and check it (A2). Otherwise the system "can't tell who's ahead or behind", as the brief says.
-- **P9:** students will ask Funda for answers. The guided hint ladder is the evidence-backed response (Bastani et al.). Showing the solo rate turns that into something students value (A9). Our questions must beat generic AI quizzes: real course pattern, real past papers.
+- **P9:** students will ask Plux for answers. The guided hint ladder is the evidence-backed response (Bastani et al.). Showing the solo rate turns that into something students value (A9). Our questions must beat generic AI quizzes: real course pattern, real past papers.
 - **P11 and P17:** the default unit must be small enough to start when you don't feel like it. Restarts must be cheap and shame-free: a dropped topic resumes where the evidence says, not from zero.
-- **P16:** an outside check that says where you stand is itself a reason to use Funda. Rapid fire (A1) and mocks are the product, not a tax.
+- **P16:** an outside check that says where you stand is itself a reason to use Plux. Rapid fire (A1) and mocks are the product, not a tax.
 - **P18:** avoid public ratings that can fall. Offer a study pair (A16).
 - **P19:** a free, structured plan for UPSC and CAT is a real gap. A short trial sprint lets a student see whether they'll keep it up before paying for coaching (A15).
 
@@ -191,7 +191,7 @@ All five research agents worked from search results and summaries, not full pape
 | Pedagogical agents show a small overall learning effect. | Schroeder, Adesope & Gilbert 2013 (43 studies) | medium [secondary] | Expect small gains. The teaching design does the heavy lifting. |
 | A human-sounding voice beat a machine voice in most early comparisons. Modern synthetic voices can match it. | Mayer, voice principle; Craig & Schroeder 2017 | medium | A natural, warm TTS voice. Test it against the shipped model. |
 | Heavier daily chatbot use went with more loneliness and dependence. Voice helped at first, then faded with heavy use. | OpenAI and MIT Media Lab 2025 | low-medium [secondary], correlational | Soft caps on guide-mode time. Steer long chats toward a concrete step. |
-| Teens describe compulsive use and emotional dependence on AI companions. | Drexel, CHI 2026 (318 posts, self-selected) | low-medium | Funda is a buddy with a job, not a companion. Watch session length. |
+| Teens describe compulsive use and emotional dependence on AI companions. | Drexel, CHI 2026 (318 posts, self-selected) | low-medium | Plux is a buddy with a job, not a companion. Watch session length. |
 | Chatbots affirmed users 49% more than people did, and it hardened bad choices. | *Science* 2026 [secondary] | medium | Push back on weak plans. This goes in the eval set. |
 | No RCT shows chatbot career guidance raising decision self-efficacy. A small SDT-based chatbot study beat a generic one. | registered RCT (2026); CHI EA 2025 (n = 20) | low | Our guide-mode outcome data would be among the first. Pre-register the measure. |
 | Code-mixing and home-language teaching look good for comprehension, but no controlled achievement data exists for Indian higher education. | NEP 2020; small translanguaging studies | low | Hinglish talk, English technical terms. A/B test it before claiming it. |

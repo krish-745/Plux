@@ -1,4 +1,4 @@
-/** What the student told Funda about how they want it to be: the Professor's voice (YOU-05, ONB-09) and the other
+/** What the student told Plux about how they want it to be: the Professor's voice (YOU-05, ONB-09) and the other
  *  journeys they're exploring besides the one they lead with (ONB-04). Sample data, in memory. */
 import { proxy } from 'valtio/vanilla'
 

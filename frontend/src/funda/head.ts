@@ -1,7 +1,7 @@
 import { PROFILE_SAMPLES } from '@/bot/profiles'
 
 /**
- * Funda's head, as signed distance shapes in units of the resting ball (y points down).
+ * Plux's head, as signed distance shapes in units of the resting ball (y points down).
  * A round head under a slightly tilted mortarboard.
  * The engine only ever sees the round head: it pins the eyes to the outline, so a cap in
  * that outline would throw them outward whenever the gaze moved towards it. The renderer

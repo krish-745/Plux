@@ -1,5 +1,5 @@
 'use client'
-// From Liquid Glass UI (MIT, © 2026 Bilal Abdullah Gürşen, github.com/bilalgursen/liquid-glass; see frontend/LICENSE). Adapted for Funda.
+// From Liquid Glass UI (MIT, © 2026 Bilal Abdullah Gürşen, github.com/bilalgursen/liquid-glass; see frontend/LICENSE). Adapted for Plux.
 
 // GlassBadge — a small tinted glass drop with text flowing through it ("New ▪ New ▪ …").
 // The text is drawn beneath the glass, so the rim bends the letters as they pass; what
@@ -26,7 +26,7 @@ export type GlassBadgeProps = {
   dotColor?: string
   /** Loops per second at rest. */
   speed?: number
-  /** Funda: the text flows only when asked. By default the badge is still, centred text under the glass (quiet by default). */
+  /** Plux: the text flows only when asked. By default the badge is still, centred text under the glass (quiet by default). */
   flow?: boolean
   /** Opacity of the tint over the backdrop (0–1). */
   tint?: number

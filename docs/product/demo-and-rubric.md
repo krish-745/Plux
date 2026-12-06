@@ -26,7 +26,7 @@ A 3 to 5 minute video, and the same path live.
 
 ## 12. Rubric coverage
 
-| Dimension | Weight | What in Funda serves it | Wing |
+| Dimension | Weight | What in Plux serves it | Wing |
 | --- | --- | --- | --- |
 | Data and Knowledge Base | 15% | Sourced, dated records; rules as data; cards mapped to courses; data-quality note; admin impact preview | Data and knowledge |
 | Personalisation | 15% | Facts with strength; first plan valid against all constraints and sized to weekly hours and the calendar; codes cited; test-out so nothing known is reassigned | Personalisation |

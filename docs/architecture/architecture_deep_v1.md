@@ -1,9 +1,9 @@
-# Funda: product V1 system architecture (deep, v1)
+# Plux: product V1 system architecture (deep, v1)
 
 > **Status:** proposed, 12 Nov 2026. The tech lead signs off (architecture, backend, models, data). Scope trade-offs go to both leads.
 > **Sources:** `docs/PS.md`, `docs/product.md` (+ `docs/product/`), decisions D003, D004, D005, D009, D011, insights I-401 and I-403 (on `wbs/4.1-skill-graph`), tasks T004–T010, `kb/plan_kbv1.md` and `kb/cse_kbv1.md` (on `wbs/3.1-kb-ingest`), `kg/SCHEMA.md` and code on `wbs/4.1-skill-graph`.
 > **Rule:** where this doc and a dated decision disagree, the decision wins. The drift is listed below so nothing gets resolved silently.
-> **Versions:** "Funda V1" is the product release. Plan versions 1 → 2 → 3 are snapshots of one student's plan **inside** V1.
+> **Versions:** "Plux V1" is the product release. Plan versions 1 → 2 → 3 are snapshots of one student's plan **inside** V1.
 
 New to the system? Start with [architecture_overview_v1.md](architecture_overview_v1.md) (box diagrams).
 

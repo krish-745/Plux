@@ -1,5 +1,5 @@
 /**
- * An outside step (OUT-01…05): something to do away from Funda, named exactly, with a due date. Ticking it records
+ * An outside step (OUT-01…05): something to do away from Plux, named exactly, with a due date. Ticking it records
  * weak evidence ("you said so"). On return a two-minute check turns the tick into proof. A step with nothing to check
  * gets one question instead, and the answer is kept as a memory.
  */

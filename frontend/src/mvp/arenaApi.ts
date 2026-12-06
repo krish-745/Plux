@@ -232,11 +232,11 @@ export function detailOf(body: string): string | null {
 export function submitError(e: unknown): string {
   if (e instanceof ApiError) {
     const d = detailOf(e.body)
-    if (e.status === 409) return `Funda can't mark this mock yet. ${d ?? 'It isn’t open for you.'}`
-    if (e.status === 400 || e.status === 403) return `Funda didn't accept these answers. ${d ?? ''} Reload the mock to get the current questions.`.replace('  ', ' ')
-    return `Funda couldn't mark it (error ${e.status}).${d ? ` ${d}` : ''} Your answers are still here. Try again.`
+    if (e.status === 409) return `Plux can't mark this mock yet. ${d ?? 'It isn’t open for you.'}`
+    if (e.status === 400 || e.status === 403) return `Plux didn't accept these answers. ${d ?? ''} Reload the mock to get the current questions.`.replace('  ', ' ')
+    return `Plux couldn't mark it (error ${e.status}).${d ? ` ${d}` : ''} Your answers are still here. Try again.`
   }
-  return 'Funda isn’t answering, so nothing was marked. Your answers are still here. Try again.'
+  return 'Plux isn’t answering, so nothing was marked. Your answers are still here. Try again.'
 }
 
 export const fetchMock = () => get<MockEnvelope>(`${base()}/mock`)
@@ -354,7 +354,7 @@ export function writeError(e: unknown): string {
     const d = detailOf(e.body)
     return `Not saved (error ${e.status}).${d ? ` ${d}` : ''}`
   }
-  return 'Not saved: Funda isn’t answering. Try again.'
+  return 'Not saved: Plux isn’t answering. Try again.'
 }
 
 /* =====================================================================================
@@ -446,7 +446,7 @@ export function deskError(e: unknown, what: 'checked' | 'shown' | 'saved'): stri
     if (e.status === 403 || e.status === 409) return `Not ${what}. ${d ?? 'This desk isn’t open.'} Go back to Arena and open the desk again.`
     return `Not ${what} (error ${e.status}).${d ? ` ${d}` : ''} Try again.`
   }
-  return `Not ${what}: Funda isn’t answering. Your answer is still here. Try again.`
+  return `Not ${what}: Plux isn’t answering. Your answer is still here. Try again.`
 }
 
 /**

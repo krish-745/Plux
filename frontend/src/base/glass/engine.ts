@@ -1,4 +1,4 @@
-// From Liquid Glass UI (MIT, © 2026 Bilal Abdullah Gürşen, github.com/bilalgursen/liquid-glass; see frontend/LICENSE). Adapted for Funda.
+// From Liquid Glass UI (MIT, © 2026 Bilal Abdullah Gürşen, github.com/bilalgursen/liquid-glass; see frontend/LICENSE). Adapted for Plux.
 // Liquid Glass engine — one shared WebGL2 context that draws every glass surface on the
 // page and copies each result into the surface's own 2D <canvas>, so a page full of
 // glass never hits the browser's WebGL context limit.
@@ -2602,7 +2602,7 @@ function createEngine(): GlassEngine | null {
   const frame = (now: number) => {
     raf = 0
     if (dead) return
-    // Funda: a full-screen entrance (Entering) covers the page; the glass under it is not seen, so it waits.
+    // Plux: a full-screen entrance (Entering) covers the page; the glass under it is not seen, so it waits.
     if (document.documentElement.hasAttribute('data-entering')) {
       last = now
       raf = requestAnimationFrame(frame)

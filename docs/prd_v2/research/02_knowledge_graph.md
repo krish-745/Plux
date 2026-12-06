@@ -147,7 +147,7 @@ The brief now asks that Appendix A be covered at least, plus the personas where 
 
 ### 3.6 To-dos outside the product, from the graph
 
-The brief wants the agent to suggest work that happens outside Funda. The graph already holds what is needed: 980 `practice` resources (Exercism tracks, problem sets and similar) and 16 `platform` entries in `kg/cs/ext`, each tagged to skills (*computed*). A plan step for a unit with few questions can be "Do these 3 problems on the linked set, then come back and tell me how it went". The student's claim comes back as weak evidence that never proves (prototype 2 already treats claims this way), and the next in-product check confirms it.
+The brief wants the agent to suggest work that happens outside Plux. The graph already holds what is needed: 980 `practice` resources (Exercism tracks, problem sets and similar) and 16 `platform` entries in `kg/cs/ext`, each tagged to skills (*computed*). A plan step for a unit with few questions can be "Do these 3 problems on the linked set, then come back and tell me how it went". The student's claim comes back as weak evidence that never proves (prototype 2 already treats claims this way), and the next in-product check confirms it.
 
 ### 3.7 Recommended scope for v2
 

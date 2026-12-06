@@ -1,5 +1,5 @@
 /**
- * Opening one of Funda's skill cards: it flies out showing the face it has where it sits, then turns over to its back.
+ * Opening one of Plux's skill cards: it flies out showing the face it has where it sits, then turns over to its back.
  * The back is the big SkillCard for now; the UI thread's K5 renders the real back (bar, evidence, courses, resources,
  * next check) into `back` here. Its foil follows its proof state and its edge is its own colour.
  */

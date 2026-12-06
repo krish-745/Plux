@@ -18,7 +18,7 @@ import { arena } from './arena'
 import './screens-a.css'
 import { EmptyState } from '@/base/motion/EmptyState'
 
-/** Where each row on "What I know about you" came from, and how sure Funda is of it (YOU-01). */
+/** Where each row on "What I know about you" came from, and how sure Plux is of it (YOU-01). */
 export const SOURCES: Record<string, { src: string; str: 'Strong' | 'Medium' | 'Weak' }> = {
   Goal: { src: 'You said, 3 Nov', str: 'Strong' },
   Why: { src: 'You said in onboarding', str: 'Strong' },

@@ -1,7 +1,7 @@
 /**
- * HOME-02: up to three change cards. Funda's own changes show Undo, proposals show Approve and Not this.
+ * HOME-02: up to three change cards. Plux's own changes show Undo, proposals show Approve and Not this.
  * "Not this" asks for the reason in one tap and offers the best valid alternative (CHG-06).
- * Paper, like the Plan's change toast: on this app, paper means "Funda changed something".
+ * Paper, like the Plan's change toast: on this app, paper means "Plux changed something".
  */
 import { useState } from 'react'
 import Icon from '@/base/Icon'

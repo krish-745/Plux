@@ -1,5 +1,5 @@
 'use client'
-// From Liquid Glass UI (MIT, © 2026 Bilal Abdullah Gürşen, github.com/bilalgursen/liquid-glass; see frontend/LICENSE). Adapted for Funda.
+// From Liquid Glass UI (MIT, © 2026 Bilal Abdullah Gürşen, github.com/bilalgursen/liquid-glass; see frontend/LICENSE). Adapted for Plux.
 
 // GlassActionButton — a button for one async action, whose arrow is a separate glass droplet.
 // Press it and the droplet melts into the body (the kit's one gooey effect) and stays merged
@@ -156,7 +156,7 @@ const BEND: CSSProperties = { scale: 'var(--glass-bend, 1)' }
 
 const ease = 'tw:duration-300 tw:ease-[cubic-bezier(.2,.8,.2,1)] tw:motion-reduce:transition-none'
 
-// Funda: the arrow, the spinner and the check are the Plux set, through <Icon>.
+// Plux: the arrow, the spinner and the check are the Plux set, through <Icon>.
 const Arrow = () => <Icon name="arrow" size={18} />
 const Spinner = () => (
   <span data-glass-spin="" style={{ display: 'inline-flex' }}>

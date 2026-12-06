@@ -1,4 +1,4 @@
-// From Liquid Glass UI (MIT, © 2026 Bilal Abdullah Gürşen, github.com/bilalgursen/liquid-glass; see frontend/LICENSE). Adapted for Funda.
+// From Liquid Glass UI (MIT, © 2026 Bilal Abdullah Gürşen, github.com/bilalgursen/liquid-glass; see frontend/LICENSE). Adapted for Plux.
 // glass-gather — the page leans in towards a point, lets go, and a ripple runs out of it.
 //
 // What arrives on a page nobody pressed (a toast) is met by the page itself: for a third of a
@@ -492,7 +492,7 @@ export function canGather() {
  * it at once, or `null` when nothing was started (reduced motion, no WebGL2, a hidden page).
  */
 export function gatherPage(point: { x: number; y: number }, options: GatherOptions = {}): (() => void) | null {
-  /* Funda (lead, 6 Dec): the ring softens the live page, not a painting of it. The painted picture (dom-snapshot) has no
+  /* Plux (lead, 6 Dec): the ring softens the live page, not a painting of it. The painted picture (dom-snapshot) has no
      shadows, WebGL, conic gradients, masks or ::before/::after, and the wide ring showed it over most of the screen while it
      ran, so the page seemed to vanish under a flat base for a third of a second. glimm moves the real page (HTML-in-Canvas);
      the nearest every browser has is backdrop-filter, which blurs exactly what is on screen. So the gather is a ring of

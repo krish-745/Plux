@@ -1,5 +1,5 @@
 'use client'
-// From Liquid Glass UI (MIT, © 2026 Bilal Abdullah Gürşen, github.com/bilalgursen/liquid-glass; see frontend/LICENSE). Adapted for Funda.
+// From Liquid Glass UI (MIT, © 2026 Bilal Abdullah Gürşen, github.com/bilalgursen/liquid-glass; see frontend/LICENSE). Adapted for Plux.
 
 // GlassButton — a button made of liquid glass. It swells under the pointer and grows when pressed.
 // A pointer that holds it and drags away pulls it after itself, stretched like gel (`pull={false}`

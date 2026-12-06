@@ -1,5 +1,5 @@
 'use client'
-// From Liquid Glass UI (MIT, © 2026 Bilal Abdullah Gürşen, github.com/bilalgursen/liquid-glass; see frontend/LICENSE). Adapted for Funda.
+// From Liquid Glass UI (MIT, © 2026 Bilal Abdullah Gürşen, github.com/bilalgursen/liquid-glass; see frontend/LICENSE). Adapted for Plux.
 
 // GlassSelect — a select whose list is one body of liquid glass with its trigger: it swells out
 // of the whole button, holds on by a neck that thins and snaps, and closes by the same motion

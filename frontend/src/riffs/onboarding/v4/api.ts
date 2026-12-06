@@ -69,7 +69,7 @@ export function goalsValue(lead: string, others: string[], opts: Options | null)
   return { lead: l, others: o.slice(0, 2) }
 }
 
-/** PATCH step `sharpen`: one of the goals Funda can plan (`mapped_goals`), or null when it isn't one. */
+/** PATCH step `sharpen`: one of the goals Plux can plan (`mapped_goals`), or null when it isn't one. */
 export function sharpenValue(choice: string, opts: Options | null) {
   const c = resolveGoal(choice, opts?.mapped_goals)
   return c ? { choice: c } : null

@@ -1,4 +1,4 @@
-/** #dev/holo: one Funda skill card to open, a pack to tear (the moment a card turns Proven), and one card to turn in the light. */
+/** #dev/holo: one Plux skill card to open, a pack to tear (the moment a card turns Proven), and one card to turn in the light. */
 import SkillCard from '@/base/SkillCard'
 import { persona } from '@/base/journey'
 import HoloCard from './HoloCard'

@@ -4,7 +4,7 @@ Part of [architecture_deep_v1.md](../architecture_deep_v1.md). Status: **propose
 
 ## 0. Technology stack
 
-| Layer | Technology / approach | Role in Funda V1 | Status |
+| Layer | Technology / approach | Role in Plux V1 | Status |
 |---|---|---|---|
 | Frontend | **Next.js 16.4.3 · React 19.3.1 · TypeScript · App Router** (`frontend/package.json` on `wbs/1.1-ui-prototype`) | Landing, onboarding, Desk, Plan, Board, You, Fork, Admin | **Agreed (D011)**: `output: "standalone"`, fonts from `@fontsource`, `NEXT_TELEMETRY_DISABLED=1`, no CDN |
 | UI / interaction | Tailwind + shadcn/ui; a graph view library | Components, skill-graph view | **Proposal**: none of these is in `package.json` today. D005 names Cytoscape.js or vis-network (bundled) for the graph view; the draft named React Flow. Open item OQ-9 |
@@ -31,7 +31,7 @@ Part of [architecture_deep_v1.md](../architecture_deep_v1.md). Status: **propose
 
 ## 1. Product goal, PS alignment, V1 boundary
 
-Funda knows **what the institute permits and teaches** and **what the student has demonstrated**, and keeps one actionable plan current (`docs/product.md`).
+Plux knows **what the institute permits and teaches** and **what the student has demonstrated**, and keeps one actionable plan current (`docs/product.md`).
 
 - **PS loop:** Assess → Personalise → Learn → Practise → Adapt → Demonstrate Mastery (`docs/PS.md`, "Core learning loop").
 - **Student-facing loop:** Plan → Do → Prove → Adapt (`docs/product/`).

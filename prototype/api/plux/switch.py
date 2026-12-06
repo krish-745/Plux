@@ -109,9 +109,9 @@ def from_world(student_id: str, from_goal: str | None, to_goal: str, world=None,
     out = {"from": from_goal, "to": to_goal, "to_name": kg.goals[to_goal].name,
            **rehearse(src, kg.goals[to_goal].targets, minutes_by_skill(kg), levels(student_id) if levels else None)}
     if not kg.goals[to_goal].targets:
-        # a goal Funda guides but has no skill map for yet: the hours above would read as "nothing to do"
+        # a goal Plux guides but has no skill map for yet: the hours above would read as "nothing to do"
         out["plan_mode"] = "guidance"
-        out["note"] = ("Funda can guide this goal (talks, resources, practice rooms) but has no week-by-week skill plan "
+        out["note"] = ("Plux can guide this goal (talks, resources, practice rooms) but has no week-by-week skill plan "
                        "for it yet, so there are no hours to compare. Say that plainly.")
     return out
 

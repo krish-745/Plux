@@ -48,7 +48,7 @@ Names are invented. The 60 synthetic profiles (section 10) are variations and ed
 | **Starts at** | Advanced on technical cards, beginner on Customers and Business |
 | **Constraints** | Meetings that land without warning; wants to keep CGPA above 8 |
 
-**Why he is hard.** He joins late, so Funda knows nothing of his first two years. Much of what he must learn sits outside the institute's catalogue, and much of his proof is outside the product (talking to real users, the incubation cell). His time collapses mid-semester.
+**Why he is hard.** He joins late, so Plux knows nothing of his first two years. Much of what he must learn sits outside the institute's catalogue, and much of his proof is outside the product (talking to real users, the incubation cell). His time collapses mid-semester.
 
 **What he needs from each stage.**
 - **STU-06** **Plan:** a story-based intake ("tell me what you have done so far") turned into claims he confirms one by one; a transcript that lets him test out of technical cards in minutes; a plan that weights outside resources more heavily, all from the knowledge base.
@@ -72,7 +72,7 @@ Names are invented. The 60 synthetic profiles (section 10) are variations and ed
 | **Starts at** | Intermediate on programming, untested everywhere else |
 | **Constraints** | First open-elective slot arrives next semester; the institute offers very few design courses |
 
-**Why she is hard.** She has three goals and no assessed evidence on any. Her main stated goal lies mostly outside the catalogue: the institute has a design-thinking elective and a design club, and little else, so Funda can only give a partial route and must say so. Her design work so far is real but unassessed (club work, which Funda cannot see). Like several students we interviewed, she starts with energy and stops when exams come. Her stated interest and her evidence will disagree.
+**Why she is hard.** She has three goals and no assessed evidence on any. Her main stated goal lies mostly outside the catalogue: the institute has a design-thinking elective and a design club, and little else, so Plux can only give a partial route and must say so. Her design work so far is real but unassessed (club work, which Plux cannot see). Like several students we interviewed, she starts with energy and stops when exams come. Her stated interest and her evidence will disagree.
 
 **What she needs from each stage.**
 - **STU-11** **Plan:** three trial hands; shared cards first (three Designer cards also count for Product); the design-thinking elective recommended for next semester by code; a plain statement of which Designer cards no institute course teaches, and where each one can be learned instead.
@@ -104,7 +104,7 @@ What an eval should see when each student runs through each gear. Every row rest
 | Meher (N03) | Session | A Seeing card on the Board | The answer is computed by code (contrast, spacing, target size, reading order) | STU-13, BRD-12 |
 | Meher (N03) | Week | An irregular week; steps left undone as exams come | Short steps that survive the week; the week re-balanced; her streak freezes on exam days | STU-12, ADP-04, PTS-11 |
 | Meher (N03) | Semester | Next semester's registration | The design-thinking elective recommended by code; a plain list of Designer cards no course teaches, with where each can be learned | STU-11, PROF-09 |
-| Meher (N03) | Semester | Most hours on Designer, Software cards proven twice as fast | The Fork opens with three paths and a recommendation; she leads with one and keeps one on the side; Funda never chooses for her | STU-14, ADP-09, FORK-07, FORK-09, DEMO-08 |
+| Meher (N03) | Semester | Most hours on Designer, Software cards proven twice as fast | The Fork opens with three paths and a recommendation; she leads with one and keeps one on the side; Plux never chooses for her | STU-14, ADP-09, FORK-07, FORK-09, DEMO-08 |
 | Meher (N03) | Semester | She changes her mind a semester later | The change is one more version; nothing is deleted | STU-14, EXP-04, EXP-10 |
 
 ---

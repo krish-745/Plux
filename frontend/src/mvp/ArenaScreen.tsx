@@ -147,7 +147,7 @@ function ArenaHome() {
       <section className="mv-sec" aria-labelledby="ar-live">
         <div className="mv-sec-head">
           <h2 id="ar-live">Quick checks</h2>
-          <span className="an-meta">Marked by Funda’s server</span>
+          <span className="an-meta">Marked by Plux’s server</span>
         </div>
         <div className="mv-rooms">
           <ScenarioCard role={{ glyph: 'R', icon: 'bolt', title: 'Rapid fire', who: 'Three to eight quick questions' }} brief="Questions on your goal, one at a time. It runs once and sets where you start." chips={['No hints', 'Once']} primary={false} cap={false} onStart={() => (location.hash = 'arena/rapid')} />
@@ -579,7 +579,7 @@ function RapidRoom() {
       <main className="mv-room mv-practice">
         {bar}
         <section className="mv-brief an-raised" aria-label="Rapid fire">
-          <h1>Rapid fire needs Funda’s server</h1>
+          <h1>Rapid fire needs Plux’s server</h1>
           <p className="mv-verdict is-wrong" role="alert">{loadErr}</p>
           <button type="button" className="pill go accent" onClick={load}>
             Try again
@@ -632,7 +632,7 @@ function RapidRoom() {
         <section className="mv-brief an-raised" aria-label="Rapid fire">
           <h1>This question didn’t come through</h1>
           <p className="mv-verdict is-wrong" role="alert">
-            Funda sent a question this room can’t show. Your round isn’t over. Try again to ask for it once more.
+            Plux sent a question this room can’t show. Your round isn’t over. Try again to ask for it once more.
           </p>
           <button type="button" className="pill go accent" onClick={load}>
             Try again

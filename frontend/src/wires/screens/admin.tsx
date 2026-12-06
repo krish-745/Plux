@@ -18,7 +18,7 @@ function Head({ a, children }: { a: Admin; children?: ReactNode }) {
   return (
     <header className="ad-head row between">
       <div className="row">
-        <h1 className="h2">Funda admin</h1>
+        <h1 className="h2">Plux admin</h1>
         <Fx t="Sample data" />
         {children}
       </div>

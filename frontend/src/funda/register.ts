@@ -1,5 +1,5 @@
 /**
- * Funda's face and body, applied over the upstream catalogue before the engine loads.
+ * Plux's face and body, applied over the upstream catalogue before the engine loads.
  * Import this first. Timing, curves, blinks and gaze drift stay upstream's:
  * only the resting face and the body shape change.
  */
@@ -9,7 +9,7 @@ import { STATES, type EyeCfg, type StateId } from '@/bot/states'
 import { PITCH } from '@/ui/gaze'
 import { HEAD_LO } from './head'
 
-/** States the product lead cut. The engine keeps them; Funda never plays them. */
+/** States the product lead cut. The engine keeps them; Plux never plays them. */
 /* egg: retired for the hexagon cell (lead, 5 Dec: "that egg thing, i don't like it") */
 export const CUT = new Set<StateId>(['play', 'burst', 'comet', 'orbit', 'egg'])
 

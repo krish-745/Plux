@@ -1,5 +1,5 @@
 'use client'
-// From Liquid Glass UI (MIT, © 2026 Bilal Abdullah Gürşen, github.com/bilalgursen/liquid-glass; see frontend/LICENSE). Adapted for Funda.
+// From Liquid Glass UI (MIT, © 2026 Bilal Abdullah Gürşen, github.com/bilalgursen/liquid-glass; see frontend/LICENSE). Adapted for Plux.
 
 // GlassSlideToConfirm — a slide-to-confirm track whose thumb is a liquid glass lens.
 // Drag the thumb to the end to run one deliberate action; let go early and it springs back:
@@ -405,7 +405,7 @@ export function GlassSlideToConfirm({
      * of the fill, which covers the label behind the thumb.
      */
     let scratch: HTMLCanvasElement | null = null
-    /* Funda: the label's picture is taken once per text and size, not on every frame (drawDom walks the DOM and reads
+    /* Plux: the label's picture is taken once per text and size, not on every frame (drawDom walks the DOM and reads
        its boxes; per frame it forced a layout whenever the page was animating). */
     let shot: HTMLCanvasElement | null = null
     let shotKey = ''

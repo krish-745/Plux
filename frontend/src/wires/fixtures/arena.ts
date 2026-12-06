@@ -97,7 +97,7 @@ export const ghostLine = (score: number, best: number | null) =>
   best == null ? 'Your first run. It’s the ghost you race next time.' : score > best ? `New best, ${score - best} past your ghost.` : score === best ? 'Level with your ghost.' : `${best - score} behind your best of ${best}.`
 /** R-151: a result line with no question or answer in it, one block per ten items. */
 export const resultLine = (items: SItem[], picks: (number | null)[]) =>
-  'Funda sprint ' + Array.from({ length: Math.ceil(items.length / 10) }, (_, k) => {
+  'Plux sprint ' + Array.from({ length: Math.ceil(items.length / 10) }, (_, k) => {
     const part = picks.slice(k * 10, k * 10 + 10)
     const ok = part.filter((p, j) => p != null && p === items[k * 10 + j]!.right).length
     return part.every((p) => p == null) ? '▫' : ok >= 8 ? '■' : ok >= 5 ? '▣' : '□'
@@ -226,7 +226,7 @@ export const SEED_RESULTS: Result[] = [
     checks: MOCK.map((q, i) => ({ id: q.id, label: q.skill, pass: i !== 1 && i !== 3, where: `Q${i + 1}`, note: q.source })),
     next: 'A 4-day sprint on AVL rotations was offered; it’s in your plan.', changed: ['Heaps and Hashing: proof added', 'AVL rotations: Shaky', 'Sprint on AVL rotations added to Plan (4 days)'],
     moments: MOCK.map((q, i) => ({ at: (i + 0.5) / 5, label: `Q${i + 1} ${q.skill}`, ok: i !== 1 && i !== 3, detail: q.why })), saveable: [MOCK[1]!, MOCK[3]!].map((q) => ({ id: q.id, t: q.q, fix: `${q.options[q.right]}. ${q.why}` })) },
-  { id: 's-sprint', room: 'sprint', flow: 'sprint', title: 'Mental maths sprint', when: 'Yesterday', status: 'Counts as proof', headline: '61 reached, score 52. 3 behind your ghost.', extra: { score: 52, best: 55, line: 'Funda sprint ■■■▣■■▣□' },
+  { id: 's-sprint', room: 'sprint', flow: 'sprint', title: 'Mental maths sprint', when: 'Yesterday', status: 'Counts as proof', headline: '61 reached, score 52. 3 behind your ghost.', extra: { score: 52, best: 55, line: 'Plux sprint ■■■▣■■▣□' },
     checks: [{ id: 'acc', label: 'Right on 9 in 10 you answered', pass: false, where: 'Score', note: '93% on reached, but blocks 7–8 dropped' }, { id: 'pace', label: 'Reached half the set (40)', pass: true, where: 'Score', note: '61 reached' }],
     next: 'Multiplication by 7 and 8 slowed you. A 2-minute drill is on Today.', changed: ['Arithmetic speed: proof added', 'Ghost stays at 55'],
     moments: Array.from({ length: 8 }, (_, k) => ({ at: (k + 0.5) / 8, label: `Items ${k * 10 + 1}–${k * 10 + 10}`, ok: k !== 6 && k !== 7 })) },

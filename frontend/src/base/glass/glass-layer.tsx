@@ -1,5 +1,5 @@
 'use client'
-// From Liquid Glass UI (MIT, © 2026 Bilal Abdullah Gürşen, github.com/bilalgursen/liquid-glass; see frontend/LICENSE). Adapted for Funda.
+// From Liquid Glass UI (MIT, © 2026 Bilal Abdullah Gürşen, github.com/bilalgursen/liquid-glass; see frontend/LICENSE). Adapted for Plux.
 
 // GlassLayer — turns any positioned element (a button, a link, a pill) into liquid glass.
 // Put it as the FIRST child of the host and mark the host with `data-glass-host`:
@@ -201,7 +201,7 @@ export type GlassLayerProps = {
   restHeight?: number
   /** Fine-tuning: tint colour, a rim line, frost mix, bend, light and shadow (see GlassOptics). */
   optics?: GlassOptics
-  /** Funda: the host, when the canvas sits in a wrapper of its own inside it (GlassPills). Default: the canvas's parent. */
+  /** Plux: the host, when the canvas sits in a wrapper of its own inside it (GlassPills). Default: the canvas's parent. */
   host?: HTMLElement
 }
 

@@ -84,7 +84,7 @@ function asCode(p: Palette) {
 
 export function useDials(defaultCollapsed = false) {
   const ctl = useDialKitController(
-    'Funda',
+    'Plux',
     {
     Theme: {
       Palette: { type: 'select', options: PALETTES.map((p) => p.id), default: start },

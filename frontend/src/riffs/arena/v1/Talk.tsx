@@ -1,7 +1,7 @@
 /**
  * A talk room (M5 interview, M6 role play), on Arena kit v2 and the app's own chat layer. The opponent's card is the
  * character Plux plays (03b: Plux steps out, plays the part, steps back): it stands at the left, its name tag saying
- * what it is doing. The transcript is the chat thread every conversation in Funda uses (assistant-ui primitives,
+ * what it is doing. The transcript is the chat thread every conversation in Plux uses (assistant-ui primitives,
  * streamed words, the composer and SendKey), so an interview reads like talking to Plux, in a different hat.
  *
  * Voice is drawn ahead (Voice-1): holding the talk key "says" the sample answer, as /mvp does; nothing listens (PS §5).

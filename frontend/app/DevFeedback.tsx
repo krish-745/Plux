@@ -40,7 +40,7 @@ export default function DevFeedback() {
         Dev tools {on ? 'on' : 'off'}
       </button>
       {on && <DevStudent />}
-      {on && <Agentation endpoint="http://localhost:4747" appName="Funda prototype" useHashLocation />}
+      {on && <Agentation endpoint="http://localhost:4747" appName="Plux prototype" useHashLocation />}
     </>
   )
 }

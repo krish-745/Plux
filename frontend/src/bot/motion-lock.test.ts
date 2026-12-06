@@ -9,7 +9,7 @@ import { SHAPES } from './skins'
 import { STATES } from './states'
 
 /**
- * Funda's restyle may change how the avatar looks, never how it moves.
+ * Plux's restyle may change how the avatar looks, never how it moves.
  * The lock holds a hash of every frame the untouched upstream engine produced:
  * every state on every shape, every expression at rest, and every state-to-state fade.
  * Regenerate only from pristine upstream code: UPDATE_MOTION_LOCK=1 pnpm test.

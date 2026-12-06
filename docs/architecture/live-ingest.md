@@ -8,7 +8,7 @@ Draft by tech-1, first written 2026-11-30, updated 2026-12-01 after testing. For
 
 A teacher or evaluator opens the admin page and uploads a file, for example a PDF of lecture notes.
 
-Funda then does four things on its own:
+Plux then does four things on its own:
 
 1. Reads the file.
 2. Cuts it into small pieces.
@@ -19,7 +19,7 @@ If nothing in the file matches any of our skills, the uploader sees: **"We can't
 
 Four rules shape the whole design:
 
-- **The uploader doesn't tell us the course.** Funda works out what the file is about.
+- **The uploader doesn't tell us the course.** Plux works out what the file is about.
 - **Nobody reviews anything.** Every decision (keep, reject, retry) is made by the system. There is no "a person will look at it" step.
 - **It all happens live,** while the app is running, inside our `docker compose` setup.
 - **No internet calls except to the AI model** (through LiteLLM). This is a hard rule in the problem statement (PS section 5).

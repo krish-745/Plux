@@ -29,9 +29,9 @@ This was an open question in our discussions. The answer has four parts, and the
 1. **It fits now.** A step is sized to the minutes you have and the level you are at, not to a 40-hour course.
 2. **It is your institute's.** The questions are from your papers; the plan uses your electives.
 3. **It is the only place learning becomes proof.** Watching a lecture elsewhere moves nothing. A check here moves the card, the readiness ring and the plan.
-4. **It gets you over the first hill.** The Board teaches the core idea interactively so that the outside course goes faster. Then Funda sends you out, and takes you back in to prove it.
+4. **It gets you over the first hill.** The Board teaches the core idea interactively so that the outside course goes faster. Then Plux sends you out, and takes you back in to prove it.
 
-Funda does not compete with outside courses. The rule is: **learn anywhere, prove here.**
+Plux does not compete with outside courses. The rule is: **learn anywhere, prove here.**
 
 ---
 
@@ -56,13 +56,13 @@ Moved here from the requirement files (T011 idea 2) so they keep only what must 
 
 ### §5 Explore, then converge
 
-This is our product instinct and a core idea of Funda. No published study or product we found does it [untested].
+This is our product instinct and a core idea of Plux. No published study or product we found does it [untested].
 
 ### §5.1 The idea
 
 A first-year who is trying design, coding and event management at once is not confused. They are sampling. The usual tools punish this: each one assumes a single fixed goal, so the student either lies to the tool or gets a plan that is wrong within a month.
 
-Funda treats holding several goals as the normal early state, makes each one cheap to try, collects honest evidence on all of them, and brings the student to a well-informed choice at natural moments in the institute's calendar.
+Plux treats holding several goals as the normal early state, makes each one cheap to try, collects honest evidence on all of them, and brings the student to a well-informed choice at natural moments in the institute's calendar.
 
 ### §5.7 Committing
 

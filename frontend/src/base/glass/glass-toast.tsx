@@ -1,5 +1,5 @@
 'use client'
-// From Liquid Glass UI (MIT, © 2026 Bilal Abdullah Gürşen, github.com/bilalgursen/liquid-glass; see frontend/LICENSE). Adapted for Funda.
+// From Liquid Glass UI (MIT, © 2026 Bilal Abdullah Gürşen, github.com/bilalgursen/liquid-glass; see frontend/LICENSE). Adapted for Plux.
 
 // GlassToast — news that arrives on the page. The page leans in towards the place the toast
 // is about to stand, the toast comes up out of it, and a ripple runs out as the page lets go
@@ -702,7 +702,7 @@ function ToastCorner() {
 
 /** The icon of the toast's type: only the one that matches `data-type` shows. A plain toast has none. */
 function TypeIcon() {
-  // Funda: the type icons are the Plux set, through <Icon>.
+  // Plux: the type icons are the Plux set, through <Icon>.
   const show = 'tw:hidden tw:size-5 tw:shrink-0'
   return (
     <>

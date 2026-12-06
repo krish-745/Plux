@@ -151,7 +151,7 @@ There are really two separate questions:
 - **Sharpen (ONB-05) is a fixed screen** with tap examples and no free text (`OnboardingScreen.tsx` step `sharpen`). ONB-05 calls it "the clarifying question for vague goals". The screen matches Q6's "plain screen" option, while 4B's default says "a route". **Drift: the product lead decides.**
 - **The journey list (`JOURNEYS` in `prefs.ts`) is the `goal_map` option list.** Two of its four entries (`ai`, `design`) have no plan.
 - **`add()` writes a change straight to the log.** 4B and D009 want `adapt()` → `check()` → change card. The reply even says "credits and prerequisites get checked once the planner is connected".
-- **Tiers drift.** The seed has Funda proposing **tier 3** changes ("Start an OS sprint", "Five interviews by Friday"). But TIER-2 (`docs/product/systems.md`) lists "open or stash a sprint", and TIER-3 is "only the student". There's no tier 0 in the `Tier` type. **Owner:** the product lead.
+- **Tiers drift.** The seed has Plux proposing **tier 3** changes ("Start an OS sprint", "Five interviews by Friday"). But TIER-2 (`docs/product/systems.md`) lists "open or stash a sprint", and TIER-3 is "only the student". There's no tier 0 in the `Tier` type. **Owner:** the product lead.
 
 **[proposal]**
 - Port `reply()` to the Python turn as the rules-only guard, route and template layer.
@@ -206,6 +206,6 @@ Each step starts with its failing check, as in the engineering skill.
 | a | Next-step order: HOME-09 (and `next.ts`), or D009 §4 (and `next_step.py`)? | Stream 5 + product lead |
 | b | In On your own, keep hints hidden (as the code does) or show them (4B Q1 default)? | Product lead |
 | c | Who picks the hint rung, the student (code today) or code (4B)? | Product lead + tech lead |
-| d | Should Funda be able to propose tier 3 changes, as the seed data shows? | Product lead |
+| d | Should Plux be able to propose tier 3 changes, as the seed data shows? | Product lead |
 | e | `evidence.ts` cites retired draft numbers D016 and D018. Which OQ, or which PRD line, do they mean? | Product lead |
 | f | Goal A only, or A and B? Then: Python port or Node service (Q10's follow-up)? | Tech lead + product lead (+ stream 7 for compose) |

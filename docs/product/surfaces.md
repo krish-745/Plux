@@ -42,7 +42,7 @@ Four screens and one agent. Navigation is Today, Plan, Board, You. [prototype]
 
 **PLAN-05** **Header.** "{aim}, by {date}" [prototype], plus the readiness forecast for that date.
 
-**PLAN-06** **History.** Every change is listed with its reason and can be opened. This is how Funda answers "how has my plan changed?".
+**PLAN-06** **History.** Every change is listed with its reason and can be opened. This is how Plux answers "how has my plan changed?".
 
 ### 7.3 Board
 
@@ -86,7 +86,7 @@ Four screens and one agent. Navigation is Today, Plan, Board, You. [prototype]
 
 - **YOU-01** **What I know about you.** Goal, why, best time, what to watch out for; each with Edit and Forget. [prototype] Every row also shows its source ("you said", "from your grades", "from 6 checks") and strength. [new]
 - **YOU-02** **Proof so far.** Bars per branch. [prototype] Plus a heatmap of proof by day. [new]
-- **YOU-03** **Observations.** Patterns Funda has noticed, stated as behaviour and never as labels: "You've skipped the last three Dynamic Programming sessions", "You ask for the walk-through before trying on tree problems". The student can dismiss or correct any of them. [new]
+- **YOU-03** **Observations.** Patterns Plux has noticed, stated as behaviour and never as labels: "You've skipped the last three Dynamic Programming sessions", "You ask for the walk-through before trying on tree problems". The student can dismiss or correct any of them. [new]
 - **YOU-04** **Contest.** On any card: "I know this", which offers a three-question test-out, and "This is wrong", which records the objection. [new]
 - **YOU-05** **Voice.** Warm, Crisp or Strict. [prototype]
 
