@@ -15,11 +15,11 @@ answers one question: what now (Today), what's ahead (Plan), can I do it
 \end{figure*}
 
 \subsection{Learning objectives and the learning journey}
-Three outcomes per student: a valid route to the goal with no wasted courses,
-proven skills along it, and a weekly habit that fits real hours. The journey
+Each student should end up with a valid route to the goal with no wasted
+courses, proven skills along it, and a weekly habit that fits their real hours. The journey
 starts with a conversation (Figure~\ref{fig:onboarding}): a name, a goal in
 their words, programme and semester, and one thing they could teach a junior.
-The model turns the story into claims; code checks each against the graph. The
+The model turns the story into claims, and code checks each one against the graph. The
 student can prove that strength with three questions, and leaves with a plan
 and a three-minute first lesson ending in a check. Nothing is stored before
 consent.
@@ -29,7 +29,7 @@ consent.
 \screen{56mm}{walkthrough-s037-02-today}{Today: one next step, and why}\hfill
 \screen{56mm}{walkthrough-s037-05b-notebook}{Notebook: what you kept, by syllabus}\hfill
 \screen{56mm}{walkthrough-s037-05c-you}{You: your pass, and what it shows}
-\caption{Every place shows the student's own data, waits for it, or says it did not load.}
+\caption{Every place shows the student's own data, waits for it, or says it didn't load.}
 \label{fig:places}
 \end{figure*}
 
@@ -70,26 +70,26 @@ a value, never colour alone.
 \subsection{Handling each request in a conversation}
 Each request in a conversation streams back sentence by sentence. A
 \emph{guard} catches abuse, distress and ``are you an AI?'' with fixed replies
-and no model call; distress also surfaces campus support. Code picks a
-\emph{lane} (main, side, talk, role play, off the record, system); the agent's
-15 tools come in four groups and each lane offers only its own
+and no model call. Distress also brings up campus support. Code picks a
+\emph{lane} (main, side, talk, role play, off the record, system). The agent's
+15 tools come in four groups, and each lane offers only its own
 (Figure~\ref{fig:agent}). Typed or document text is marked as data, not
 instructions. The model may look up, read or propose, for at most four rounds in
-20 seconds; writes are staged and applied by code after checks, and removed on
-turns carrying text the student did not type. Every sentence is
+20 seconds. Writes are staged and applied by code after checks, and dropped on
+turns that carry text the student didn't type. Every sentence is
 \emph{validated} before it streams: one naming a course or prerequisite the
 graph lacks is blocked.
 
 
 \paragraph{Vague goals and side questions} ``Something in AI'' gets one
 clarifying question with options from the graph, never a guess. A side question
-is answered from the student's notes or declined, then the talk returns to the
-plan. In 20 scripted side questions on the real model, Plux invented nothing,
+is answered from the student's notes or declined, and then the talk goes back
+to the plan. In 20 scripted side questions on the real model, Plux invented nothing,
 wrongly declined none and returned to the plan every time.
 
 \paragraph{Voice} Talk and the Board speak (Figure~\ref{fig:voice}). Speech to
 text runs in the student's browser and text to speech inside the deployment, on
-CPU; only the text of the turn goes to the model provider.
+CPU. Only the text of the turn goes to the model provider.
 
 \begin{figure}[!tb]\centering
 \screen{84mm}{walkthrough-s037-05e-board}{}
@@ -119,16 +119,17 @@ CPU; only the text of the turn goes to the model provider.
 Plux remembers the profile, the append-only \mbox{evidence history}, plan versions
 with reasons, \mbox{past decisions} (rules, rejected courses) and short memory notes.
 Notes are written on ``remember that'', by a check after each reply, or at
-compaction, never inside the reply call, and all pass one gate
-(Figure~\ref{fig:agent}): untrusted text can only propose, a forgotten name is
-never relearned, updates supersede, and memory is capped at 40 live notes and
-five saves a turn, refusing sensitive topics. The student can pause, export or
-forget; a forget clears turns, notes and the index. A session opens with the
+compaction, never inside the reply call. All of them pass one gate
+(Figure~\ref{fig:agent}). Untrusted text can only propose, a forgotten name is
+never relearned and an update replaces the old note. Memory holds at most 40 live
+notes and five saves a turn, and it refuses sensitive topics. The student can
+pause, export or forget, and a forget clears turns, notes and the index. A session opens with the
 memory index, last notes, a rolling summary and matching notes. In testing no
 bait fact was stored (0 of 9) and no forgotten fact stayed readable (0 of 9).
 
 \paragraph{Context management} The context size is fixed per call type and
-rebuilt every turn, stable parts first, each capped (Figure~\ref{fig:agent}).
+rebuilt every turn, with the stable parts first and each part capped
+(Figure~\ref{fig:agent}).
 Over 50,000 tokens, blocks shrink in a fixed order, passages first, summary
 last. Older turns fold into a summary under eight headings, at most 1,500
 words, with every course code checked.

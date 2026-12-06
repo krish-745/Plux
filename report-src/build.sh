@@ -5,7 +5,7 @@
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 root="$(dirname "$here")"
-code="${TEAM_CODE:-IIT_5709}"
+code="${TEAM_CODE:-5709}"
 max_pages="${MAX_PAGES:-20}"
 out="$root/report"
 build="$here/build"

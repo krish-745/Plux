@@ -32,7 +32,7 @@ swap courses and the week grows from 29 to 38 sessions.
 
 The other three are the impossible edit, refused on all three students:
 dropping a compulsory course returns 422 with the course named, credit headroom
-of $-5$ returns 409 with the allowed range, and the plan does not change.
+of $-5$ returns 409 with the allowed range, and the plan doesn't change.
 
 \begin{figure*}[!t]\centering
 \screencrop{85mm}{40mm}{case-proofs-art-C011-c1-before}{0mm}{0mm}{85mm}{Before: 5 h a week, 300 min planned}\hfill
@@ -47,8 +47,8 @@ longer fit are listed as ``no free time'', with their minutes.
 
 \subsection{One sentence moves the week}
 S037 types ``I have a hackathon this Saturday, can you move my plan around
-it?'' The agent proposes a card; nothing moves until Approve
-(Figure~\ref{fig:hackathon}). After Approve, Saturday is kept free, its 1~h~8 of
+it?'' The agent proposes a card, and nothing moves until the
+student taps Approve (Figure~\ref{fig:hackathon}). After Approve, Saturday is kept free, its 1~h~8 of
 study moves to Friday and Sunday, and the week still holds 8 h of 8 h.
 
 \begin{figure*}[!t]\centering
@@ -58,33 +58,33 @@ study moves to Friday and Sunday, and the week still holds 8 h of 8 h.
 \label{fig:hackathon}
 \end{figure*}
 
-The model only proposes a \texttt{busy\_day} change; code computes the week,
+The model only proposes a \texttt{busy\_day} change. Code computes the week,
 and Approve applies it. If the model is down, marking the day busy by hand gives
 the same result.
 
 \subsection{Interest versus grades}
-Interests and goals choose what to aim at; only tested answers change mastery.
+Interests and goals decide what to aim at. Only tested answers change mastery.
 When the two drift apart, Plux says so. For a goal with target level $g$, it
 flags a mismatch once
 \begin{equation}
 n \ge 4 \quad\text{and}\quad \Pr(m \ge g \mid \text{evidence}) < 0.20,
 \end{equation}
 where $n$ counts tested answers on the goal's skills and $m$ is mastery. It
-offers two paths with their cost, repair the weak skills or switch to the goal
-the evidence fits; the student chooses, never Plux.
+offers two paths with their cost: repair the weak skills, or switch to the goal
+the evidence fits. The student chooses, not Plux.
 
 \subsection{Overrides and the impossible}
 A student can override: reject or restore a course, change goal or hours, set
 rules. A rejected course stays out of later plans. When a request is
 impossible, Plux relaxes the student's rules before programme preferences, never
-an institute rule; then names the blocking rule and offers the nearest plan that
-passes the verifier. Where a rule is unpublished, it says it cannot decide.
+an institute rule. Then it names the blocking rule and offers the nearest plan that
+passes the verifier. Where a rule isn't published, it says it can't decide.
 
 \subsection{Tested one change at a time}
 Metamorphic tests change one input on 132 students and check the direction.
-Fewer hours lowered the load or explained why in 97 of 97; a better
-prerequisite score moved the plan forward in 97 of 97; a removed course was
-planned around in 96 of 96; a goal switch changed the plan in 132 of 132. A
+Fewer hours lowered the load, or said why not, in 97 of 97. A better
+prerequisite score moved the plan forward in 97 of 97. A removed course was
+planned around in 96 of 96, and a goal switch changed the plan in 132 of 132. A
 strong versus weak quiz changed the week as expected for all 97 eligible
 students.
 

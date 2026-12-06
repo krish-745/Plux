@@ -21,10 +21,10 @@ grid and models a right answer as
 \Pr(\text{right}\mid\theta)=c_f+(1-c_f)\,\sigma\bigl(a(\theta-b)\bigr),
 \end{equation}
 with a guessing floor $c_f$ set by the format. Each step asks the most
-informative question on a new topic; a subject stops after two agreeing answers
+informative question on a new topic. A subject stops after two agreeing answers
 or three that disagree. A student can also \emph{prove} a named strength with
-three live questions (Figure~\ref{fig:proveit}); these move the estimate but
-never count as proof alone.
+three live questions (Figure~\ref{fig:proveit}). These move the estimate, but on
+their own they never count as proof.
 
 \begin{figure}[!tb]
 \fig{\alProveIt}
@@ -40,8 +40,8 @@ Each answer enters as graded credit $y\in[0,1]$ with weight $w$, so the update i
 \begin{equation}
 p(\theta)\;\propto\;p(\theta)\,\sigma(\theta-b)^{w y}\,\bigl(1-\sigma(\theta-b)\bigr)^{w(1-y)} .
 \end{equation}
-Help lowers credit, never points: a hint multiplies it by 0.7, an extra attempt
-by 0.5, a changed answer by 0.85; a reveal gives $y=0$ at half weight; very fast
+Help lowers credit, never points. A hint multiplies it by 0.7, an extra attempt
+by 0.5 and a changed answer by 0.85. A reveal gives $y=0$ at half weight; very fast
 right answers and repeats count half. The posterior relaxes to the prior with a
 30-day half-life. A skill is \emph{proven} when
 \begin{equation}
@@ -62,13 +62,13 @@ questions unaided, one timed or in a mock.
 \paragraph{Why this rule} We replayed rules on four public datasets, scoring a
 proof by the next three new questions. On DBE-KT22 \cite{dbekt22} (1,261
 students), B1PL proofs failed 3.3\% of the time, against 7.1\% for
-``completed'' and 7.5\% for the old score rule; on CodeBench (748 students),
-13.7\% against 37.0\%. That is completed against proficient, measured.
+``completed'' and 7.5\% for the old score rule. On CodeBench (748 students) it was
+13.7\% against 37.0\%.
 
 \subsection{The next question}
 Every question is picked by IRT's chance of a first-try right answer. Practice
-aims at 70\%; near it, the least-answered question goes first, feeding
-calibration. Difficulties start from the authored 1 to 10 and recalibrate
+aims at 70\%. Among questions near that, the least-answered one goes first,
+which helps calibration. Difficulties start from the authored 1 to 10 and recalibrate
 nightly. On DBE-KT22 the tuned model scores log loss 0.4291 against 0.4402 for
 our earlier opener (Figure~\ref{fig:logloss}).
 
@@ -81,8 +81,8 @@ our earlier opener (Figure~\ref{fig:logloss}).
 \subsection{Reviews before it fades}
 Each proven skill gets a review card under FSRS-7, a line-for-line port of
 fsrs-rs v7 \cite{fsrs7} matching its reference to $10^{-11}$, due when predicted
-recall reaches 90\% (Figure~\ref{fig:forget}); spacing is among the
-best-supported results in learning \cite{cepeda2006}. A missed review is
+recall reaches 90\% (Figure~\ref{fig:forget}). Spacing is one of the
+best-supported results in learning research \cite{cepeda2006}. A missed review is
 settled by one fresh question: a pass keeps the skill, a second miss returns it
 to practice.
 
@@ -94,7 +94,7 @@ to practice.
 
 A nightly refit of the FSRS weights runs only with 1,000 reviews or more, and
 keeps new weights only if they beat the current ones on held-out students
-(Table~\ref{tab:loop}). Plainly: on DBE-KT22, where students forget little, a
+(Table~\ref{tab:loop}). On DBE-KT22, where students forget little, a
 flat guess scores 0.5442 and FSRS-7 0.5508, which is why the refit has a guard.
 
 \subsection{The core loop, step by step}
@@ -109,7 +109,7 @@ of the time, against 70.2\% for the rest.
 \textbf{Ability starts from the learner.} A new skill starts at the student's
 other skills, then updates in up to three damped steps capped at 0.6.
 
-\textbf{Stuck is flagged, not forced.} Five practice answers with at most one
+\textbf{Stuck skills get flagged.} Five practice answers with at most one
 first-try right in the last four and a gain under 0.05 flag a skill stuck. Plux
 offers 8 to 15 minutes of material, weak prerequisite first; moving on cost
 proofs in simulation.
@@ -135,13 +135,13 @@ Nightly batch & after 03:00 \\
 Question generation is offline, beside past papers and tutorials. A generated
 item passes code checks first (one valid key, spans matching the note, a numeric
 key that recomputes, no leak, no personal data, an allowed licence, no near
-duplicate); then a model answers it blind, a judge reviews it, and code counts
-votes. Only verified or reviewed items go live. Grading is code, against a key
-neither client nor model sees before the answer.
+duplicate). Then a model answers it blind, a judge reviews it, and code counts
+the votes. Only verified or reviewed items go live. Grading is done in code, against a key
+that neither the client nor the model sees before the student answers.
 
 \paragraph{In simulation} On 300 simulated learners over 30 days, the loop
 falsely proved 2.1\% of skills (95\% interval 0.6 to 4.1) and caught 90.3\% of
-real masters in a median of 7 questions; a score-only rule falsely proved
+real masters in a median of 7 questions. A score-only rule falsely proved
 6.7\%.
 
 \open{False proofs on our own students' answers, and agreement of the question

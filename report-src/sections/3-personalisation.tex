@@ -2,10 +2,10 @@
 \section{Personalisation}
 \label{sec:pers}
 \weight{15\%}{personalisation}
-\lede{Our personalisation strategy in one line: a plan is personal when it is
-built from what this student has shown, aimed at their goal and fitted to their
-rules and week. Plux plans degree, semester and week; a verifier checks every
-plan first.}
+\lede{Our personalisation strategy: a plan is personal when it starts from what this student has
+shown, aims at their goal and fits their rules and their week. Plux plans the
+degree, the semester and the week, and a verifier checks every plan before the
+student sees it.}
 
 \begin{figure*}[!t]\centering
 \screen{56mm}{walkthrough-s037-03d-plan-degree}{Degree: eight semesters to the goal}\hfill
@@ -36,7 +36,7 @@ S037 claims ``framing a problem'' and tests at 78\%, but ``getting users''
 tests at 32\%. The plan follows the evidence and schedules the weak skills.
 
 \subsection{Each student's own goal map}
-A goal is topics with target levels; Plux lays the student's evidence over it
+A goal is a set of topics with target levels, and Plux lays the student's evidence over it
 (Figure~\ref{fig:goalmap}). N01's software goal has 67 topics, 16 already proven
 from their record; C011's quant goal has 46, with 12 only claimed.
 
@@ -48,8 +48,8 @@ from their record; C011's quant goal has 46, with 12 only claimed.
 
 \subsection{Building the semester plan}
 The model turns a request like ``a lighter load, nothing before nine'' into
-schema fields; code checks each value, retries a bad parse once, else asks a
-clarifying question. Then code plans the remaining semesters with CP-SAT. With
+schema fields; code checks each value and retries a bad parse once. If
+that fails too, it asks a clarifying question. Then code plans the remaining semesters with CP-SAT. With
 $x_{c,t}\in\{0,1\}$ for course $c$ in term $t$, every academic rule is a named
 group of constraints, for example
 \begin{align*}
@@ -81,7 +81,7 @@ prerequisite, no time or no material. The week rebuilds after every event
 without the solver.
 
 \subsection{Checked before it is shown}
-The verifier does not trust the solver. It re-checks every plan from stored
+The verifier doesn't trust the solver. It re-checks every plan from stored
 facts: unknown or passed courses, offerings, CGPA and year eligibility, credit
 caps, contact hours, prerequisites, slots and weekly minutes
 (Figure~\ref{fig:planner}). A failing plan is never stored or shown, and a

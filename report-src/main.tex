@@ -24,36 +24,31 @@
 \input{figs-agent}
 \input{teamcode.tex} % defines \teamcode; written by build.sh
 
-\begin{document}
+\begin{document}\makeatletter\let\plxstarttoc\@starttoc\makeatother
 
 % ---------------- front matter (not counted) ----------------
 \onecolumn
 \pagenumbering{roman}
 \includepdf[pages=1,pagecommand={\thispagestyle{empty}}]{../report/cover/r7/cover-final.pdf}
 \thispagestyle{empty}
-\begin{tikzpicture}[remember picture,overlay]
-  \fill[fsPaper] (current page.north west) rectangle ([yshift=-118mm]current page.north east);
-\end{tikzpicture}
-\vspace*{14mm}
-{\plxDisplay\fontsize{54}{56}\selectfont\color{fsInk}Plux\par}
-\vspace{4mm}
-{\plxLabel\fontsize{17}{22}\selectfont\color{fsInk}A learning buddy that plans, teaches\\and proves what a student can do\par}
-\vspace{6mm}
-{\plxNote\fontsize{11}{14}\selectfont\color{fsInk2}End-term report\quad\textperiodcentered\quad Team \teamcode\quad\textperiodcentered\quad Inter IIT Tech Meet 15.0\par}
-\vspace{22mm}
-
-\begin{minipage}[t]{0.56\textwidth}
-{\plxLabel\color{fsInk}Abstract}\par\vspace{2pt}
-\input{sections/0-abstract}
+% one front page: abstract on the left; at a glance and contents on the right
+{\plxLabel\fontsize{24}{26}\selectfont\color{plxInk}End-term report\par}
+\vspace{1.6mm}
+{\plxNote\color{plxInk2}Plux\quad\textperiodcentered\quad Team \plxteam\quad\textperiodcentered\quad Inter IIT Tech Meet 15.0\par}
+\vspace{3mm}{\color{plxRule}\hrule height 0.2mm}\vspace{5mm}
+\begin{minipage}[t]{0.55\textwidth}
+{\plxLabel\fontsize{12.5}{14.5}\selectfont\color{plxInk}Abstract}\par\vspace{1.6mm}
+\input{sections/0-abstract}\par
+\vspace{3mm}
+{\plxNote\color{plxInk2}Every number in this report comes from a dated file in the submission. Where a result does not exist yet, the report says so in a grey box.\par}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.38\textwidth}
-{\plxLabel\color{fsInk}At a glance}\par\vspace{4pt}
+\begin{minipage}[t]{0.39\textwidth}
+{\plxLabel\fontsize{12.5}{14.5}\selectfont\color{plxInk}At a glance}\par\vspace{2.4mm}
 \input{sections/0-glance}
+\vspace{2mm}
+{\plxLabel\fontsize{12.5}{14.5}\selectfont\color{plxInk}Contents}\par\vspace{1.6mm}
+{\setlength{\parskip}{0.6pt}\setcounter{tocdepth}{1}\plxstarttoc{toc}}
 \end{minipage}
-\vfill
-{\plxNote\color{fsInk2}Every number in this report comes from a dated file in the submission. Where a result does not exist yet, the report says so in a grey box.\par}
-\clearpage
-{\setlength{\parskip}{1pt}\setcounter{tocdepth}{1}\tableofcontents}
 \clearpage
 
 % ---------------- main content: at most 20 pages ----------------
@@ -72,7 +67,7 @@
 \plxopener{Built, tested and honest}
 \input{sections/7-engineering}
 \input{sections/8-evaluation}
-\section*{References}\addcontentsline{toc}{section}{References}
+\needspace{12\baselineskip}\section*{References}\addcontentsline{toc}{section}{References}
 \begingroup\setlength{\parskip}{0pt}
 \renewcommand{\refname}{}\vspace{-2\baselineskip}
 \begin{thebibliography}{9}\setlength{\itemsep}{1pt}

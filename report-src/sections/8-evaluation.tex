@@ -20,20 +20,16 @@ Engineering & Same state, same plan; route snapshots across an engine merge & id
 \bottomrule
 \end{tabularx}
 \end{table*}
-\lede{Every claim here has a test that could have failed. Our evaluation
-process uses three kinds: simulation with known truth catches confident
-mistakes, metamorphic tests catch plans moving the wrong way, and scripted
-real-model conversations catch invented facts and leaks.}
+\lede{Every claim here has a test that could have failed. Our evaluation process uses three kinds. Simulation with a
+known truth catches confident mistakes. Metamorphic tests catch plans that move
+the wrong way. Scripted conversations with the real model catch invented facts
+and leaks.}
 
-\begin{figure}[!tb]\centering
-\fig{\alRetrieval}
-\caption{The right note is found for 80 of 86 questions; 59 of 60 off-topic ones are turned away.}
-\label{fig:retrieval}
-\end{figure}
 
 \subsection{What we changed because of a test}
-We built in short loops: build, measure, change. Each change below was forced
-by a number (Table~\ref{tab:changes}); most made Plux stricter or simpler.
+We worked in short loops of building, measuring and changing. A number forced
+each change below (Table~\ref{tab:changes}), and most of them made Plux
+stricter or simpler.
 
 \begin{table}[!tb]\centering
 \caption{Decisions a measurement changed.}
@@ -58,23 +54,23 @@ Students shaped it too: 64 of 92 dropped plans turned ``remind'' into
 is a usefulness check with five to eight consenting students on the final build.
 
 \subsection{What is hard to copy}
-Four things take more than a prompt: plans checked by a verifier against four
-programmes' hashed rules; a mastery rule chosen on four public datasets against
-the brief's own test; claims kept apart from proof, so only shown work moves
-mastery; and an agent that only proposes, while the student approves and code
-applies, so it still works with the model off.
+Four things take more than a prompt. Plans are checked by a verifier against
+four programmes' hashed rules. The mastery rule was chosen on four public
+datasets against the brief's own test. Claims are kept apart from proof, so
+only shown work moves mastery. And the agent only proposes: the student
+approves and code applies, so Plux still works with the model off.
 
 \subsection{Limits}
 \begin{itemize}
 \item \textbf{Synthetic students.} Every profile is synthetic and goal changes
 are under-represented: 23 of 169, against 49 of 92 in the survey.
 \item \textbf{Weights from public data.} Evidence weights, the proof bar and IRT
-settings come from public data and simulation; nightly jobs refit them on real
+settings come from public data and simulation. Nightly jobs refit them on real
 answers.
-\item \textbf{One institute.} Survey and interviews are one self-selected
-institute.
-\item \textbf{Not yet measured.} Activation and return need weeks of real use;
-cost per student and a prompt injection run need a real-model test at scale; the
-knowledge-base accuracy audit needs its labels; only 306 of 3,268 past-paper
-questions are machine-checked.
+\item \textbf{One institute.} The survey and interviews come from one institute,
+and students chose to take part.
+\item \textbf{Not yet measured.} Activation and return need weeks of real use.
+Cost per student and a prompt injection run need a real-model test at scale. The
+knowledge-base accuracy audit still needs its labels, and only 306 of 3,268
+past-paper questions are machine-checked.
 \end{itemize}

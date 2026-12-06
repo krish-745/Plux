@@ -7,7 +7,7 @@ source file. The graph is built to answer three questions fast: what does this
 need, who may take it, and which skills does it teach.}
 
 \subsection{Sources and coverage}
-Primary sources only: the institute's catalogue and ordinance, its course
+We used primary sources only: the institute's catalogue and ordinance, its course
 material and openly licensed resources. Four programmes are covered in depth
 (Table~\ref{tab:coverage}): 4,987 notes and 17,147 questions (bank v62), all
 retrieved 9 November to 3 December, so current as of 3 December 2026.
@@ -59,17 +59,17 @@ that uses it (Figure~\ref{fig:schema}).
 
 It all sits in PostgreSQL: items are nodes, relations are typed edges
 (\texttt{part\_of}, \texttt{requires}, \texttt{tests}, \texttt{covers}).
-``All prerequisites of this skill'' is one recursive query, so there is no
-second database to sync. The build rejects a \texttt{requires} cycle, a
+``All prerequisites of this skill'' is one recursive query, so there's no
+second database to keep in sync. The build rejects a \texttt{requires} cycle, a
 prerequisite taught later, and an optional elective used as a prerequisite.
 
 \aside{One fact, traced}{Course CSX06, Algorithms, is core for Computer Science
-and AI and Data Science: semester 3, 4.5 credits. The catalogue does not publish
+and AI and Data Science: semester 3, 4.5 credits. The catalogue doesn't publish
 its prerequisites, so the build \emph{derives} them. It follows the
 \texttt{requires} edges of the 61 skills CSX06 teaches back to the courses that
 teach those skills first: CSX02 and CSX03. The planner trusts a derived
 prerequisite only once reviewed. Its notes cite source \texttt{src\_06cb0dd871ed},
-the first twelve characters of the file's SHA-256, so the id cannot drift.}
+the first twelve characters of the file's SHA-256, so the id can't drift.}
 
 \subsection{How we check it}
 A broken link, unknown reference or duplicate id stops the graph load. When
@@ -94,7 +94,7 @@ G4 & a generated item's answer is recomputed by its code & 10,334 & 647$^\ast$ \
 
 So 12,772 of 17,147 questions (74\%) carry a machine-checked key: nearly all
 generated items, but only 306 of 3,268 past-paper items. People check what
-gates cannot: two blind reviewers judge a sample, and disagreements go to a
+gates can't: two blind reviewers judge a sample, and disagreements go to a
 third pass (Figure~\ref{fig:review}).
 
 \begin{figure*}[!t]
@@ -112,7 +112,7 @@ are marked proprietary, so redistribution needs clearance.}
 At onboarding Plux reads a transcript, PDF or phone photo, into course code,
 term, credits and grade; the student confirms each row (Figure~\ref{fig:ocr}).
 On made-up transcripts it read every field right. Heavy blur and tiny images
-break it, and those rows wait for the student.
+break it. Those rows wait for the student to confirm.
 
 \begin{figure}[!tb]
 \fig{\alOcr}

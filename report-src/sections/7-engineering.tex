@@ -4,15 +4,15 @@
 \weight{10\%}{engineering}
 \lede{One command starts everything, one database holds everything, and one
 door is the only way out to a model. When that door is shut, Plux still plans,
-grades and shows the next step; only the wording is lost.}
+grades and shows the next step. Only the wording is lost.}
 
 \subsection{Architecture and core models}
 \texttt{docker compose up} starts everything on linux/amd64 with no GPU
 (Figure~\ref{fig:system}). PostgreSQL 16 with pgvector is the only store. A
 FastAPI service holds the planner and verifier, the learning engine, the agent
 and the \emph{model door}, the one module allowed to call a model. The Next.js
-app serves the student; Adminer and an admin page serve data control; text to
-speech runs on CPU inside the network. Seed data ships as plain files with
+app serves the student, and Adminer and an admin page handle data control. Text
+to speech runs on CPU inside the network. Seed data ships as plain files with
 precomputed embeddings, and a reset restores it.
 
 \paragraph{Datastores} One database, about 115 tables in eight groups
@@ -20,18 +20,18 @@ precomputed embeddings, and a reset restores it.
 engine, agent memory, conversations and tool calls, plans and calendar, and
 every model call with its cache.
 
-\paragraph{Data flow} Sources parse into the graph, each fact keeping its
-source; answers, grades and claims become evidence that recomputes each skill;
-the planner builds and verifies the plan from profile, goal and graph; the
-agent explains it. An admin or database edit triggers re-processing, which is
+\paragraph{Data flow} Sources are parsed into the graph, and each fact keeps
+its source. Answers, grades and claims become evidence that recomputes each
+skill. The planner builds and verifies the plan from the profile, the goal and
+the graph, and the agent explains it. An admin or database edit triggers re-processing, which is
 how Adobe's eight cases run (Section~\ref{sec:adapt}).
 
 \subsection{The LLM versus deterministic split}
-What must be right every time, or identical on a re-run, is deterministic
-code; what needs language is the model (Figure~\ref{fig:whodecides},
+Anything that must be right every time, or identical on a re-run, is
+deterministic code. Anything that needs language goes to the model (Figure~\ref{fig:whodecides},
 Table~\ref{tab:split}). Rules are exact, mastery must be auditable, and grading
 must not be persuadable. A free-text plan request makes three model calls, each
-checked; with no model, none, and the same plan.
+checked. With no model it makes none and gives the same plan.
 
 
 \begin{table}[!tb]
@@ -56,21 +56,21 @@ Summaries, memory suggestions & Summary caps; the memory gate \\
 The door retries rate limits, timeouts and provider errors at most twice,
 honouring \texttt{Retry-After}, within 12 seconds for a waited-on call and 60
 for background work. A breaker opens for 30 seconds after five provider
-failures in a minute, sending calls straight to the code fallback: templates
+failures in a minute, sending calls straight to the code fallback. Templates
 answer while planning and grading carry on. Embeddings past 2.5 seconds fall
 back to word matching. Writes apply only after checks, so a slow turn never
 leaves half a change.
 
 \subsection{Safety, privacy and prompt injection}
-Against prompt injection, student and retrieved text is data, tools are
-allow-listed per lane, and turns with untyped text lose write tools. Before any
+Against prompt injection, student and retrieved text is treated as data, tools
+are allow-listed per lane, and turns with untyped text lose their write tools. Before any
 provider call, redaction replaces emails, phones, roll numbers, keys and a
 stated name with placeholders. The only outbound call is the model provider,
 through LiteLLM; the one paid service is that API, an OpenAI chat model and
 embeddings via OpenRouter, configured from the environment.
 
 \subsection{Speed, cost and re-runs}
-Same state, same plan: the plan hash is identical on every re-run, and 27
+The same state gives the same plan. The plan hash is identical on every re-run, and 27
 route snapshots were unchanged across the last engine merge. Cost is bounded by
 low reasoning effort, per-call token caps, a daily ceiling of 500 model and
 5,000 embedding calls, and precomputed embeddings. Latency on the latest smoke
@@ -87,8 +87,8 @@ and reports a timeout, never a partial plan. Nightly jobs take a lock, so they
 run once however many workers start.
 
 \subsection{Design decisions and trade-offs}
-Each design decision is a trade-off. A stricter proof rule costs questions;
-a false ``proven'' costs more. Stacking credits would reach goals sooner, but
+A stricter proof rule costs more questions, but a false ``proven'' costs
+more than that. Stacking credits would reach goals sooner, but
 overloaded plans get dropped. Skill-level mastery is precise and counts across
-courses, at the price of many more items. Code costs flexible wording; the
-model costs certainty; the split puts each cost where it hurts least.
+courses, at the price of many more items. Code gives up flexible wording and the
+model gives up certainty, so we put each where its cost hurts least.
