@@ -691,7 +691,9 @@ def submit_restart(w: World, sid: str, body: RestartAnswers) -> dict:
             key, _ = kg_read.key_for(kg_read.question_id(item_id))
             graded.append({"item_id": item_id, "seconds": answer.seconds,
                            "correct": not answer.dont_know and bool(grading.grade(key, answer.response))})
-        return w.apply_restart_check(sid, offer["topic"], body.check_id, graded, submission_hash)
+        receipt = w.apply_restart_check(sid, offer["topic"], body.check_id, graded, submission_hash)
+        bridge_answers(w, sid, graded, "diagnostic", body.check_id)
+        return receipt
 
 
 @router.post("/{draft_id}/check/answer")
@@ -823,6 +825,28 @@ def build_profile(w: World, facts: dict, cs: dict, student_id: str,
     return profile, answers
 
 
+def bridge_answers(w: World, sid: str, answers: list[dict], source: str, tag: str = "") -> None:
+    """Record each graded answer (diagnostic, test-out, restart check) in the core loop as evidence. Idempotent on
+    the draft/check tag and the question; never breaks the page."""
+    import logging
+
+    try:
+        from prototype.api import core_loop_runtime
+
+        if not core_loop_runtime.enabled():
+            return
+        for a in answers:
+            r = w.kg.resources.get(a["item_id"])
+            topic = a.get("micro") or (r.micro if r else None)
+            if not topic:
+                continue
+            core_loop_runtime.bridge(w, sid, topic, kg_read.question_id(a["item_id"]), source=source,
+                                     key=f"{tag}:{a['item_id']}", correct=bool(a.get("correct")),
+                                     seconds=a.get("seconds") or None)
+    except Exception:  # noqa: BLE001
+        logging.getLogger(__name__).warning("core loop: could not record %s answers", source, exc_info=True)
+
+
 def _next_id(taken: set[str] | frozenset[str] = frozenset()) -> str:
     """The next U-number. `taken` is the engine's own students: its event store can hold an id whose onboarding row
     is gone (a test run or an admin reset removed the row but not the student), and reusing it fails on insert."""
@@ -855,6 +879,9 @@ def finish(draft_id: str) -> dict:
             from prototype.api.engine2.levers_router import refusal_response
 
             return refusal_response(outcome)
+        ts_asked = ((facts.get("testout") or {}).get("value") or {}).get("asked") or []
+        bridge_answers(w, sid, ts_asked, "testout", f"onb{draft_id}")
+        bridge_answers(w, sid, cs.get("asked", []), "onboarding", f"onb{draft_id}")
         from prototype.api import planlog
 
         planlog.record(w, sid, {"changed": True, "version": outcome}, origin="system", kind="init",

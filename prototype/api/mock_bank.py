@@ -132,3 +132,32 @@ def active_bank(*, held=()):
     if row is None:
         raise HTTPException(503, "there is no active bank release")
     return _active(row["version"], row["sha"], frozenset(row["retired"]) | frozenset(held))
+
+
+def bridge_results(sid: str, source: str, attempt_key: str, results: dict, *, timed: bool = True) -> None:
+    """Record each graded item of a finished goal mock in the core loop (`results`: question id -> True, False or None).
+    The answers were given inside the attempt's time limit (a late answer is refused), so they count as timed. Items
+    that are not in the core loop's bank record nothing; unanswered items (None) are skipped. Never raises."""
+    import logging
+
+    from prototype.api import core_loop_runtime as cl
+
+    if not cl.enabled():
+        return
+    try:
+        from prototype.api.engine import world
+
+        w = world()
+        for qid, correct in results.items():
+            if correct is None:
+                continue
+            with db.cursor() as cur:
+                cur.execute("SELECT item_id FROM cl_item WHERE active AND right(item_id, %s) = %s LIMIT 1",
+                            (len(cl.SEP) + len(qid), f"{cl.SEP}{qid}"))
+                row = cur.fetchone()
+            if not row:
+                continue
+            cl.bridge(w, sid, row["item_id"].split(cl.SEP, 1)[0], qid, source=source,
+                      key=f"{attempt_key}:{qid}", correct=bool(correct), timed=timed)
+    except Exception:  # noqa: BLE001 - the grade is saved; a page never breaks on the core loop
+        logging.getLogger(__name__).warning("core loop: could not record %s answers", source, exc_info=True)

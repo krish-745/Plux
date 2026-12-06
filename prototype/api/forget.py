@@ -176,6 +176,7 @@ def forget_all(sid: str, include_notebook: bool = False) -> int:
             notebook.stop_agent_use(cur, sid)  # Plux stops reading the Notebook; the notes stay unless ticked
             if include_notebook:
                 notebook.forget_all(cur, sid)
+                forget_learning(sid)  # the whole-data delete takes the learning state too
             cur.execute("UPDATE p1_threads SET summary='', summary_upto=0, frozen=NULL WHERE student_id=%s", (sid,))
             vectors.forget(cur, sid, None)
             cur.execute("SELECT id FROM p1_threads WHERE student_id=%s AND status='open'", (sid,))
@@ -185,3 +186,15 @@ def forget_all(sid: str, include_notebook: bool = False) -> int:
     offrecord.forget_student(sid)
     _sqlite(sid)
     return len(rows)
+
+
+def forget_learning(sid: str) -> None:
+    """Delete this student's core loop rows: learner state, answers, week plans, exams, and the planner's profile."""
+    from prototype.api import core_loop_planner, core_loop_runtime
+
+    core_loop_runtime.reset_learners([sid])
+    with db.cursor() as cur:
+        cur.execute("SELECT to_regclass('cl_p2_student') AS t")
+        if cur.fetchone()["t"]:  # the planner's tables exist once it has run
+            cur.execute("DELETE FROM cl_p2_student WHERE student_id=%s", (sid,))
+    core_loop_planner.forget(sid)

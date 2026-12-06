@@ -1,5 +1,6 @@
 """The record entered on You and the one edit path shared with the admin viewer."""
 
+import logging
 from collections.abc import Callable
 from typing import Annotated, Literal
 
@@ -11,6 +12,8 @@ from experiments.prototype_1_3.academic_record import AcademicRecordConflict, Ac
 from experiments.prototype_1_3.macro import PlanningTimeout, RulesInfeasible
 from experiments.prototype_1_3.orchestrator import PlanInvalid
 from prototype.api.engine import World, _log_admin, world
+
+log = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/api/students/{sid}/record", tags=["academic record"])
 
@@ -128,6 +131,12 @@ def write_record(
             w.store.forget_cached(sid)
             raise
 
+        try:  # the core loop planner re-reads the record's grades (core_loop_planner.sync_student) on its next week
+            from prototype.api import core_loop_planner
+
+            core_loop_planner.forget(sid)
+        except Exception:  # noqa: BLE001
+            log.warning("core loop: could not refresh after a record change", exc_info=True)
         if source == "admin":
             _log_admin(w, sid, out)
         assert saved is not None

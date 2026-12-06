@@ -209,7 +209,7 @@ def _game(form: Form, actions: list[dict]) -> tuple[Game, list[dict]]:
     return game, fills
 
 
-def _state(form: Form, attempt: dict | None, now: float) -> dict:
+def _state(form: Form, attempt: dict | None, now: float, sid: str | None = None) -> dict:
     public = {"name": form.name, "label": form.label,
               "sections": [_section_summary(section, form.scenario) for section in form.sections]}
     if form.built["status"] != "full":
@@ -233,6 +233,8 @@ def _state(form: Form, attempt: dict | None, now: float) -> dict:
                   "market_score": grade["market_metrics"]}
         if reviews := wrong_reviews(grade["results"]):
             result["wrong_items"] = reviews
+        if sid is not None:  # the finished attempt's answers go to the core loop (idempotent per attempt and question)
+            mock_bank.bridge_results(sid, "quant_mock", f"quant{form.built['seed']}:{attempt['started_at']}", grade["results"])
         return result
     game, fills = _game(form, attempt["actions"])
     return {**public, "status": "market", "step": step, "section": len(form.sections) - 1,
@@ -277,7 +279,7 @@ def get_attempt(sid: str, form_id: FormId) -> dict:
         cur.execute("SELECT started_at, form_fingerprint, actions FROM p1_quant_mock WHERE student_id = %s AND form_id = %s",
                     (sid, int(form_id)))
         attempt = cur.fetchone()
-    return _state(form, attempt, _now())
+    return _state(form, attempt, _now(), sid)
 
 
 @router.post("/{form_id}")
@@ -296,7 +298,7 @@ def start_attempt(sid: str, form_id: FormId) -> dict:
             "SELECT started_at, form_fingerprint, actions FROM p1_quant_mock WHERE student_id = %s AND form_id = %s",
             (sid, int(form_id)),
         ).fetchone()
-    return _state(form, attempt, _now())
+    return _state(form, attempt, _now(), sid)
 
 
 @router.post("/{form_id}/action")
@@ -321,14 +323,14 @@ def submit(sid: str, form_id: FormId, action: Step) -> dict:
         except ValueError as exc:
             raise HTTPException(422, str(exc)) from exc
         if any({k: v for k, v in old.items() if k != "at"} == entry for old in attempt["actions"]):
-            return _state(form, attempt, now)
+            return _state(form, attempt, now, sid)
         step, section_index, _ = _current_round(form, attempt, now)
         if action.step != step or section_index is None:
             raise HTTPException(409, "the Quant mock moved on; reload to get the current step")
         attempt["actions"].append({**entry, "at": now})
         conn.execute("UPDATE p1_quant_mock SET actions = %s WHERE student_id = %s AND form_id = %s",
                      (Jsonb(attempt["actions"]), *params))
-        return _state(form, attempt, now)
+        return _state(form, attempt, now, sid)
 
 
 @arena_router.get("")

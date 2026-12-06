@@ -12,6 +12,7 @@ All of it is read from the engine's own states, with no model call and no new th
 
 from __future__ import annotations
 
+
 from experiments.prototype_1_3 import micro as engine_micro
 from experiments.prototype_1_3.kt_engine import GATE_N, proof_line
 from fastapi import APIRouter, HTTPException
@@ -60,6 +61,12 @@ def bar(raw, now) -> dict | None:
             "band": band(value), "words": COPY[band(value)]}
 
 
+def core_states(w, sid):
+    """Host topic states with the core loop's mastery and Proven level on them: World.states already lays the core
+    loop over every read (engine._core_loop_overlay), so this is that read."""
+    return w.states(sid)
+
+
 def known(s) -> bool:
     """Proven, or likely known by the engine's own line."""
     return bool(s.proficiency_demonstrated or engine_micro.r_orig(s) >= KNOWN_LINE)
@@ -67,7 +74,7 @@ def known(s) -> bool:
 
 def ready_next(w: World, sid: str, limit: int = 8) -> dict:
     """Topics not known yet whose every prerequisite is proven or likely known. Goal topics first."""
-    states = w.states(sid)
+    states = core_states(w, sid)
     p = w.profile(sid)
     if w.store.latest_plan(sid) is None:
         return {"topics": [], "total": 0, "title": COPY["ready_title"], "note": COPY["ready_note"],
@@ -95,7 +102,7 @@ def ready_next(w: World, sid: str, limit: int = 8) -> dict:
 
 
 def snapshot(w: World, sid: str, topic: str) -> dict:
-    return snapshot_of(w.states(sid)[topic])
+    return snapshot_of(core_states(w, sid)[topic])
 
 
 def snapshot_of(s) -> dict:

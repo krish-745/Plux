@@ -602,6 +602,8 @@ def submit(sid: str, topic: str, body: BlockAnswers) -> dict:
         correct = None if (k is None or was_shown) else grading.grade(k[0], a.response)
         behaviour.record(sid, "answer_given", a.session, item=a.item_id, correct=correct, seconds=a.seconds, attempts=1, hints=a.hints, dont_know=False, shown=was_shown)  # p1.1 C2
         events_v2.record_answer(sid, a, topic=topic, question_id=qid, correct=correct)  # R-030, never raises
+        core_loop_runtime.bridge(w, sid, topic, qid, source="block", correct=correct, shown=was_shown, hints=a.hints,
+                                 seconds=a.seconds, key=core_loop_runtime.digest(a.item_id, a.response, a.seconds, a.hints))
         results.append({"item_id": a.item_id, "correct": correct, "shown": was_shown, "held": qid in held_now,
                         **kg_read.item_reveal(a.item_id)})
         if correct is not None:

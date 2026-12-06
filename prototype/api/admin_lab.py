@@ -44,7 +44,7 @@ def readiness(student_id: str) -> dict:
 
 
 def _snapshot(w: World, sid: str, public_id: str) -> dict:
-    version, plan = w.store.latest_plan(sid) or (None, None)
+    version, plan = w.latest_or_none(sid) or (None, None)
     return {"student_id": public_id, "version": version, "plan": plan,
             "weekly_hours": w.profile(sid).weekly_hours_available,
             "readiness": views.readiness(w, sid), "estimates": ESTIMATES}
@@ -58,7 +58,7 @@ def snapshot(student_id: str) -> dict:
 
 
 def _first_week(w: World, sid: str) -> dict:
-    latest = w.store.latest_plan(sid)
+    latest = w.latest_or_none(sid)
     if latest is None:
         return {"first_plan_ready": False, "version": None, "week": None, "violations": []}
     version, plan = latest

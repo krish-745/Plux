@@ -41,6 +41,14 @@ def run() -> dict:
     w = engine.world()
     w.reset()
     admin_edit._state["kg"] = None  # the rebuilt graph has every question back; nothing is retired now
+    from prototype.api import core_loop_planner, core_loop_runtime
+
+    core_loop_runtime.reset_learners()  # cl_* learner rows (also cleared by w.reset(); a no-op then)
+    with db.cursor() as cur:
+        cur.execute("SELECT to_regclass('cl_p2_student') AS t")
+        if cur.fetchone()["t"]:  # the planner's tables exist once it has run
+            cur.execute("DELETE FROM cl_p2_student")  # its per-student rows (profile, goals, grades) cascade
+    core_loop_planner.forget()
     db.truncate(db.ADMIN_TABLES)
     db.truncate(db.P2_TABLES, restart=True)  # restart: the config, FSRS and item versions come back as version 1
     db.truncate(db.OTHER_TABLES)

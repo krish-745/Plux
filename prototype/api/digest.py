@@ -83,7 +83,7 @@ def student_facts(w: World, sid: str, beh: dict | None = None) -> dict:
         raise KeyError(sid)
     p = w.profile(sid)
     events = w.store.events(sid)
-    states = w.states(sid)
+    states = strength.core_states(w, sid)
     hist = w.store.plan_history(sid)
     now = w.clock(sid)
     right = sum(1 for e in events if e.raw_score >= 50)

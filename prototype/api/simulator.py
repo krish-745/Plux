@@ -240,7 +240,7 @@ def study_day(w: World, sim: SimStudent, d: int, rng: random.Random) -> dict:
                 sim.practise(topic, day0, hints)
             if not graded:
                 continue
-            w.submit_block(sid, topic, graded)
+            w.submit_block(sid, topic, graded, source="simulator")
             out["answers"] += len(graded)
             out["right"] += sum(1 for g in graded if g["correct"])
         behaviour.record(sid, "session_ended", session, planned_minutes=round(budget, 1), minutes=round(spent, 1))

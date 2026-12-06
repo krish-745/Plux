@@ -18,7 +18,7 @@ from datetime import date
 from fastapi import APIRouter, HTTPException
 from psycopg.types.json import Jsonb
 
-from prototype.api import calendar_research, challenges, db, goal_graphs, kg_read, progress, topic_course, views
+from prototype.api import calendar_research, challenges, db, goal_graphs, kg_read, progress, strength, topic_course, views
 from prototype.api.engine import world
 from prototype.api.explain import goal_name, topic_name
 
@@ -259,7 +259,7 @@ def goals_overview(w, sid: str) -> dict:
     """Every goal in the catalogue, the student's own first: how many of its target topics are proven. Interest and the
     evidence stay separate (the evidence is the only number here)."""
     p = w.profile(sid)
-    states = w.states(sid)
+    states = strength.core_states(w, sid)
     own = list(dict.fromkeys([p.goal_id, *p.goal_ids]))
     _claimed, checked = progress.outside_status(sid)  # an outside skill counts as proven once its return check passed
     out = []
@@ -286,7 +286,7 @@ def proof_days(w, sid: str) -> set[int]:
 
 def _shaky(w, sid: str, n: int = 3) -> list[str]:
     """Topic ids the student has been checked on and not yet proven, weakest first (ties by id, so it is stable)."""
-    states = w.states(sid)
+    states = strength.core_states(w, sid)
     pool = [(st.p_mastery, t) for t, st in states.items()
             if t in w.kg.micro and st.assessments_taken > 0 and not st.proficiency_demonstrated]
     return [t for _, t in sorted(pool)[:n]]

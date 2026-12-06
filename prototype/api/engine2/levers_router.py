@@ -342,7 +342,7 @@ def pull_lever(sid: str, kind: str, body: LeverBody) -> Any:
 @router.get("/{sid}/plan-or-blocked")
 def plan_or_blocked(sid: str) -> Any:
     w = _known(sid)
-    latest = w.store.latest_plan(sid)
+    latest = w.latest_or_none(sid)
     if latest is None:
         return {"status": "no_plan_yet", "say": "You have no plan yet.",
                 "first_step": {"action": "choose_goal",

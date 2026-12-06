@@ -609,6 +609,10 @@ class World:
 
         return core_loop_planner.with_core_loop_week(self, sid, r)
 
+    def latest_or_none(self, sid: str) -> tuple[int, dict] | None:
+        """`latest` (core loop week included), or None when the student has no plan yet."""
+        return None if self.store.latest_plan(sid) is None else self.latest(sid)
+
     def profile(self, sid: str):
         return self.store.profile(sid)
 
@@ -808,8 +812,16 @@ class World:
             return {"recorded": True, "score_before": round(prev.predicted_mean, 4),
                     "score_after": round(new.predicted_mean, 4), "proven": new.proficiency_demonstrated}
 
-    def submit_block(self, sid: str, micro: str, graded: list[dict]) -> dict:
-        """graded: [{item, correct: bool, attempts, minutes}] for one topic. One re-plan for the block."""
+    def submit_block(self, sid: str, micro: str, graded: list[dict], source: str | None = None) -> dict:
+        """graded: [{item, correct: bool, attempts, minutes}] for one topic. One re-plan for the block.
+        `source` (a label such as "block" or "livesim") also sends each graded answer to the core loop
+        (core_loop_runtime.bridge); the block route bridges itself, with the hints and seconds it knows."""
+        out = self._submit_block(sid, micro, graded)
+        if source:
+            _bridge_graded(self, sid, micro, graded, source)
+        return out
+
+    def _submit_block(self, sid: str, micro: str, graded: list[dict]) -> dict:
         with self.lock:
             now = self._at(sid)
             events = [
@@ -1355,6 +1367,22 @@ _world_lock = threading.Lock()
 def current_world() -> World | None:
     """Return the running engine without starting it or seeding its store."""
     return _world
+
+
+def _bridge_graded(w, sid: str, micro: str, graded: list[dict], source: str) -> None:
+    """Send graded block answers to the core loop. Never raises (the grade is already saved)."""
+    try:
+        from prototype.api import core_loop_runtime as cl
+
+        if not cl.enabled():
+            return
+        for g in graded:
+            iid = g["item"]["id"]
+            qid = kg_read.question_id(iid)
+            cl.bridge(w, sid, micro, qid, source=source, correct=bool(g["correct"]), hints=max(0, int(g.get("attempts", 1)) - 1),
+                      seconds=float(g.get("minutes") or 0) * 60 or None, key=cl.digest(iid, g.get("attempts"), g.get("minutes")))
+    except Exception:  # noqa: BLE001
+        log.warning("core loop: could not bridge %s answers", source, exc_info=True)
 
 
 def _core_loop_overlay(student_id: str, states: dict) -> dict:

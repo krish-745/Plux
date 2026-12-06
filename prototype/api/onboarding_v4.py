@@ -222,6 +222,7 @@ def testout_apply(draft_id: str) -> dict:
     receipt = w.apply_strength_check(
         sid, f"strength:{code}", [{"item_id": a["item_id"], "correct": a["correct"], "seconds": a["seconds"]} for a in asked],
         f"You took a {len(asked)}-question check on {name} and got {right} right.")
+    O.bridge_answers(w, sid, asked, "testout", f"strength:{code}:{draft_id}")
     return {**receipt, "student_id": sid, "code": code, "name": name}
 
 

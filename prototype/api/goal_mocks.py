@@ -138,6 +138,7 @@ def _state(form, attempt, *, release, now, section=None, section_deadline=None, 
 
 def _operate(sid, goal, *, start=False, ref=None, answer=None, submit=False, canvas=False, advance=False):
     late = False
+    graded_now = None
     with _student(sid), db.connect(autocommit=False) as conn:
         seed_goal = _seed_goal(goal)
         if advance and seed_goal != gre.GOAL:
@@ -191,6 +192,7 @@ def _operate(sid, goal, *, start=False, ref=None, answer=None, submit=False, can
             conn.execute("UPDATE p1_goal_mock SET result = %s, reason = %s WHERE student_id = %s AND goal = %s",
                          (Jsonb(result), reason, *params))
             attempt.update(result=result, reason=reason)
+            graded_now = result
         if answer is not None:
             qid, value = answer
             late = attempt["result"] is not None
@@ -214,6 +216,8 @@ def _operate(sid, goal, *, start=False, ref=None, answer=None, submit=False, can
                              (Jsonb(attempt["responses"]), *params))
         state = _state(form, attempt, release=release, now=now, section=section,
                        section_deadline=section_deadline, deadline=deadline)
+    if graded_now is not None:  # after the transaction: the answers go to the core loop as timed evidence
+        mock_bank.bridge_results(sid, "goal_mock", f"{seed_goal}:{attempt['attempt_id']}", graded_now.get("results") or {})
     if late:
         raise HTTPException(409, "this mock attempt is complete")
     return state

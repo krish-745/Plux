@@ -360,7 +360,20 @@ class _Impl:
             return {"entries": [{k: e[k] for k in ("version", "who", "what", "why", "status")}
                                 for e in planlog.view(w, sid, limit=6)["entries"]]}
         if what == "readiness":
-            return views.readiness(w, sid)
+            out = views.readiness(w, sid)
+            try:
+                from prototype.api import core_loop_runtime as clr
+                if clr.enabled():
+                    vs = clr.views_for(w, sid)
+                    out = {**out, "core_loop": {
+                        "note": "Mastery here is the core loop's: level is proven or advanced once certified.",
+                        "proven": sorted(k for k, v in vs.items() if v.get("status") == "proven"),
+                        "advanced": sorted(k for k, v in vs.items() if v.get("level") == "advanced"),
+                        "reviews_due": clr.due_topics(w, sid)}}
+            except Exception:  # noqa: BLE001
+                import logging
+                logging.getLogger(__name__).warning("core loop readiness unavailable", exc_info=True)
+            return out
         if what == "goals":  # 6.4: the model picks a goal from this list; it never makes an id up
             mine = w.profile(sid).goal_id
             return {"current": mine, "goals": [
