@@ -11,3 +11,7 @@ kg/releases/*.json text eol=lf
 # a CRLF shell script does not run
 kg/regen.sh text eol=lf
 scripts/*.sh text eol=lf
+# the shipped copy of the seed (prototype/seed_data, the ZIP path) must match seed_data byte for byte
+prototype/seed_data/** text eol=lf
+# shell scripts run inside Linux images: never CRLF
+*.sh text eol=lf
