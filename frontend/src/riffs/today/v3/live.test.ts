@@ -1,7 +1,17 @@
 import { describe, expect, it } from 'vitest'
-import { adaptDeck, adaptPacks, adaptTodos, dayLabels, liveExams, liveStep, noStepWords, proofWeek, weekCards, type RawDays } from './live'
+import { adaptDeck, adaptPacks, adaptTodos, dayLabels, liveExams, liveStep, noStepWords, proofWeek, stepLine, weekCards, type RawDays } from './live'
 
 describe('Today v3 live adapters', () => {
+  it('says where the student is on the step, never its title or reason again', () => {
+    const fresh = { topic: 'matrix_operations', topic_name: 'Matrix operations', reason: 'BRIDGE_VERIFY', why: 'You’ve done a course on this.', minutes: 6, assessed: 3, checks_left: 3 }
+    expect(stepLine(fresh)).toBe('First check on this one. Get tonight’s 3 questions right and it’s proven.')
+    expect(stepLine({ ...fresh, assessed: 1, checks_left: 2 })).toBe('You’ve taken 1 of its 3 checks. Tonight asks 1 more question.')
+    const gap = { topic: 'ai_applications', reason: 'GOAL_GAP', minutes: 12, assessed: 2 }
+    expect(stepLine(gap, { changes: [{ version: 15, trigger_words: 'an admin made an edit', inserted: ['ai_applications'] }] })).toBe('New in your plan at version 15, after an admin made an edit. 12 minutes, then 2 questions to show it.')
+    expect(stepLine({ topic: 'x' })).toBe('')
+    expect(liveStep({ step: fresh })?.line).not.toContain('Matrix operations')
+  })
+
   it('reads the step from the planner, and nothing when none is open', () => {
     expect(liveStep({ step: { topic: 'bst', topic_name: 'Search trees', reason_words: 'next in your courses', why: 'It comes next.', minutes: 20 } })).toMatchObject({ title: 'Search trees', rule: 'Next in your courses', min: 20 })
     expect(liveStep({ step: null })).toBeNull()
