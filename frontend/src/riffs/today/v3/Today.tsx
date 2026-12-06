@@ -49,8 +49,9 @@ import { Waiting, Week } from './Rows'
 import { KIND, SCENARIOS, WEEK_CARDS, type Kind, type Scenario } from './data'
 import { PackLayers, cardOf, type SetCard, type TaskKind } from '@/base/cards'
 import { findSkill, persona } from '@/base/journey'
-import { act, applyLive, cardDone, dayDone, dealt, liveOn, stepNone, stepOf, today } from './state'
-import { loadToday } from './api'
+import { act, applyLive, cardDone, dayDone, dealt, gated, liveOn, load, stepNone, stepOf, today } from './state'
+import { loadToday, reloadToday } from './api'
+import { onPlanChanged } from '@/base/planChanged'
 import OfflineNotice from '@/api/OfflineNotice'
 import LoadError from '@/api/LoadError'
 import { hideUnbuilt } from '@/base/demoFlags'
@@ -84,7 +85,8 @@ export function wheelItems(): WheelItem[] {
     ({ id: w.id, word: KIND[w.kind].word, title: w.title, kind: w.kind, skill: skillIn(w.title), done: when === 'past', when, day: w.day })
   /* live: this week's other days from the planner (a day with nothing is a Free card); the days behind you are "planned",
      because the plan doesn't say which of them were kept. The sample keeps its own Friday evening. */
-  const on = liveOn(s) && s.live.week.on
+  /* live with no /plan/days answer: no week cards, never the sample's */
+  const on = liveOn(s)
   const ahead = on ? s.live.week.ahead.map((w) => week(w, 'planned'))
     : WEEK_CARDS.filter((w) => w.day === 'Sat' || w.day === 'Sun').map((w) => week(w, 'coming'))
   const behind = on ? s.live.week.behind.map((w) => week(w, 'planned'))
@@ -131,6 +133,25 @@ function useView() {
     try { localStorage.setItem('funda.today.view', v) } catch { /* private window: the pick lasts this visit */ }
   }
   return [view, pick] as const
+}
+
+/** A real student's day before it has loaded, or when it couldn't: one line and a retry, never the sample day. */
+function Gate({ onRetry }: { onRetry: () => void }) {
+  useTrack(load)
+  const failed = load.state === 'failed'
+  return (
+    <main className="td-page" data-ready="">
+      <section className="td-hero td-hero-list" aria-label="Today" aria-busy={!failed}>
+        <div className="td-hero-play td-plan-play">
+          <div className="td-play">
+            <h1 className="td-h1">{failed ? 'Couldn’t load your day' : 'Loading your day'}</h1>
+            <p className="td-sub" role={failed ? 'alert' : 'status'}>{failed ? 'Check your connection, then try again.' : 'Reading your plan.'}</p>
+            {failed && <div className="td-acts td-main"><button type="button" className="pill accent" onClick={onRetry}>Try again</button></div>}
+          </div>
+        </div>
+      </section>
+    </main>
+  )
 }
 
 function Page({ run }: { run: number }) {
@@ -183,7 +204,8 @@ export default function Today() {
   const first = useRef(true)
   if (first.current) {
     first.current = false
-    if (url.sc) act.scenario(url.sc)
+    /* ?sc= picks a demo day: the dev sheet's, so development only (a live student never lands on a sample day) */
+    if (url.sc && process.env.NODE_ENV === 'development') act.scenario(url.sc)
     restart()
     /* back on Today after visiting elsewhere: no opening, the deck is simply there (placeNav.ts) */
     if (placeSeen('today')) stage.played = true
@@ -192,10 +214,23 @@ export default function Today() {
   const [tries, setTries] = useState(0)
   useEffect(() => {
     let alive = true
-    /* strict live mode: loadToday rejects (api/client.ts), and <LoadError> below speaks for it */
-    void loadToday(today.min).then((live) => { if (!alive) return; today.live = live; applyLive(live) }).catch(() => {})
+    if (!today.live) load.state = 'loading'
+    /* strict live mode: loadToday rejects (api/client.ts), and <LoadError> below speaks for it. Not reached (the
+       planner never answered) is a failed load too: outside strict mode loadToday never rejects. */
+    void loadToday(today.min).then((live) => {
+      if (!alive) return
+      today.live = live
+      applyLive(live)
+      load.state = live.reached ? 'done' : 'failed'
+    }).catch(() => { if (alive) load.state = 'failed' })
     return () => { alive = false }
   }, [tries])
+  /* The plan changed somewhere else (Plux ran a tool, Plan or You changed it): read the day again. Today's own changes
+     already reloaded, so its signal is skipped. Kept misses stay, so a hidden page doesn't clear another's notice. */
+  useEffect(() => onPlanChanged((d) => {
+    if (d.from === 'today') return
+    void reloadToday(today.min, true).catch(() => {})
+  }), [])
   useEffect(() => {
     const d = document.documentElement.dataset
     d.edition = 'mvp'
@@ -221,12 +256,20 @@ export default function Today() {
     restart()
     setRun((r) => r + 1)
   }
+  /* the opening plays when the day arrives, not while the gate was up */
+  const isGated = gated(today)
+  const wasGated = useRef(isGated)
+  useEffect(() => {
+    if (wasGated.current && !isGated && !stage.played) replay()
+    wasGated.current = isGated
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isGated])
   return (
     <Mvp.Provider value>
       {/* /mvp's own ground, exactly as App draws it on Today. */}
       <div className="app-stage" aria-hidden="true"><Sky /></div>
       <Surface top={<TopBar screen="today" />} look={mvpDials.surfaceLook}>
-        <Page run={run} />
+        {isGated ? <Gate onRetry={() => setTries((n) => n + 1)} /> : <Page run={run} />}
       </Surface>
       <AgentLayer look={mvpDials.surfaceLook} setLook={(l) => (mvpDials.surfaceLook = l)} />
       <PackLayers />

@@ -14,7 +14,8 @@ import { act, altsOf, boardHref, dayDone, dealt, left, liveOn, proofDays, stepNo
 import { isStored, isUnsent, notebook } from '@/mvp/notebook'
 import { goPlace } from '@/base/placeNav'
 import MathText from '@/base/MathText'
-import { liveLine, noStepWords } from './live'
+import { liveLine, noStepLink, noStepWords } from './live'
+import { placeHref } from '@/base/places'
 import { reloadStep } from './api'
 import { AutoHeight, FoldX, MorphPill } from './Morph'
 import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/react/segmented-control'
@@ -95,12 +96,17 @@ function useStepView(why: boolean, setWhy: (b: boolean) => void, alts: boolean, 
     ),
   }
 
+  const raw = liveOn(s) ? s.live.today : undefined
   if (stepNone(s) && !dayDone(s)) {
-    return { title: st.title, subKey: 'none', sub: noStepWords(liveOn(s) ? s.live.today : undefined), lead: undefined, primary: { label: 'Next card', onClick: () => act.next(), hidden: !dealt(s).length }, meta: undefined }
+    /* no step: a goal with no weekly plan gets a way out (the Board, or the outside steps on Plan) */
+    const out = noStepLink(raw)
+    const go = out ? <button className="td-link" onClick={() => void goPlace(placeHref(out.place))}>{out.label}</button> : null
+    return { title: st.title, subKey: 'none', sub: noStepWords(raw), lead: undefined, primary: { label: 'Next card', onClick: () => act.next(), hidden: !dealt(s).length }, secondary: go, meta: undefined }
   }
   if (dayDone(s)) {
     const choc = dealt(s).find((c) => c.optional && !(c.id in s.deck))
-    return { title: 'That’s today.', subKey: 'stop', sub: `${proofDays(s)} of ${WEEK.target} proof-days this week. Plux stops asking until tomorrow.`, lead, meta,
+    const target = liveOn(s) ? s.live.rewards?.target : WEEK.target
+    return { title: 'That’s today.', subKey: 'stop', sub: `${target ? `${proofDays(s)} of ${target}` : proofDays(s)} proof-days this week. Plux stops asking until tomorrow.`, lead, meta,
       primary: choc ? { label: 'One more, if you want', quiet: true, onClick: () => act.pick(choc.id) } : { label: 'Done', hidden: true } }
   }
   if (s.stepDone) {
@@ -239,6 +245,8 @@ export default function Play() {
         </div>
         {!card && v.meta && <div className={cx('td-fold', v.meta.open && 'open')}><div>{v.meta.node}</div></div>}
         {v.after && <div className="td-after">{v.after}</div>}
+        {/* why the deck is empty, in the server's terms (no graded questions, stopped, goal changed, switched off) */}
+        {!card && liveOn(today) && today.live.deck.note && <p className="td-faint">{today.live.deck.note}</p>}
       </div>
     </AutoHeight>
   )

@@ -1,4 +1,4 @@
-import { ApiError, get, post, sid, liveOr, missed, offAs } from '@/api/client'
+import { ApiError, get, post, sid, liveOr, missed, noteHit, offAs } from '@/api/client'
 import { DECK, stepFor, type Card, type Step, type Tier } from './data'
 import { adaptDeck, dayLabels, adaptPacks, adaptTodos, liveExams, SKIP_REASON, weekCards, type RawCalendar, type RawDays, type RawDeck, type RawPack, type RawToday, type RawTodos } from './live'
 import { applyLive, today } from './state'
@@ -48,23 +48,40 @@ export type LiveToday = Awaited<ReturnType<typeof loadToday>>
 let refreshing: Promise<RawTodos> | null = null
 const refreshTodos = (base: string) => (refreshing ??= post<RawTodos>(`${base}/todos/refresh`).finally(() => { refreshing = null }))
 
-export async function loadToday(minutes = 30, sample: { step: Step; cards: Card[] } = { step: stepFor(10), cards: DECK }) {
-  missed.clear() // a new page load starts with a clean slate: the notice only speaks for this page's calls
+export async function loadToday(minutes = 30, sample: { step: Step; cards: Card[] } = { step: stepFor(10), cards: DECK }, keepMisses = false) {
+  if (!keepMisses) missed.clear() // a new page load starts with a clean slate: the notice only speaks for this page's calls
   const student = sid()
   const base = `/api/students/${student}`
-  const [today, nudges, proposals, options, deck, todos, packs, days, rewards, calendar, planLog] = await Promise.all([
-    liveOr(() => get<TodayResponse>(`${base}/today?minutes=${minutes}`), {}, 'today'),
-    liveOr(() => get<Nudge[]>(`${base}/nudges`), [], 'nudges'),
-    liveOr(() => get<Proposal[]>(`${base}/proposals`), [], 'proposals'),
-    liveOr(() => get<Record<string, unknown>>(`${base}/options`), {}, 'options'),
-    liveOr(() => offAs(() => get<RawDeck>(`${base}/deck`), { status: 'disabled' }), {}, 'deck'),
-    liveOr(() => refreshTodos(base), {}, 'todos'),
-    liveOr(() => get<{ packs?: RawPack[] }>(`${base}/packs`), {}, 'packs'),
-    liveOr(() => get<RawDays>(`${base}/plan/days`), {}, 'plan/days'),
-    liveOr(() => get<{ streak?: { this_week?: { proof_days: number; target: number } }; stop_line?: { budget_minutes?: number } }>(`${base}/rewards`), {}, 'rewards'),
-    liveOr(() => get<RawCalendar & { reminders?: { kind?: string; message?: string }[] }>(`/api/calendar/student/${student}`), {}, 'calendar'),
-    liveOr(() => get<{ entries?: PlanLogRow[] }>(`${base}/plan-log`), { entries: [] }, 'plan-log'),
-  ])
+  /* A student with no plan yet gets /today's blocked answer (HTTP 200, the rule in words) while the plan's own routes
+     fail. Then those failures are the same news, not a broken page: they come back empty, so the rule shows. */
+  type Got<T> = { data: T; live: boolean }
+  const settle = <T,>(label: string, load: () => Promise<T>, empty: T) =>
+    liveOr(load, empty, label).then((r): { r: Got<T> } | { e: unknown; label: string; empty: T } => ({ r }), (e) => ({ e, label, empty }))
+  const [todayR, ...rest] = await Promise.all([
+    settle('today', () => get<TodayResponse>(`${base}/today?minutes=${minutes}`), {} as TodayResponse),
+    settle('nudges', () => get<Nudge[]>(`${base}/nudges`), [] as Nudge[]),
+    settle('proposals', () => get<Proposal[]>(`${base}/proposals`), [] as Proposal[]),
+    settle('options', () => get<Record<string, unknown>>(`${base}/options`), {} as Record<string, unknown>),
+    settle('deck', () => offAs(() => get<RawDeck>(`${base}/deck`), { status: 'disabled' }), {} as RawDeck),
+    settle('todos', () => refreshTodos(base), {} as RawTodos),
+    settle('packs', () => get<{ packs?: RawPack[] }>(`${base}/packs`), {} as { packs?: RawPack[] }),
+    settle('plan/days', () => get<RawDays>(`${base}/plan/days`), {} as RawDays),
+    settle('rewards', () => get<{ streak?: { this_week?: { proof_days: number; target: number } }; stop_line?: { budget_minutes?: number } }>(`${base}/rewards`), {} as { streak?: { this_week?: { proof_days: number; target: number } }; stop_line?: { budget_minutes?: number } }),
+    settle('calendar', () => get<RawCalendar & { reminders?: { kind?: string; message?: string }[] }>(`/api/calendar/student/${student}`), {} as RawCalendar & { reminders?: { kind?: string; message?: string }[] }),
+    settle('plan-log', () => get<{ entries?: PlanLogRow[] }>(`${base}/plan-log`), { entries: [] } as { entries?: PlanLogRow[] }),
+  ] as const)
+  if ('e' in todayR) throw todayR.e
+  const blocked = !!todayR.r.data.error
+  const got = <T,>(x: { r: Got<T> } | { e: unknown; label: string; empty: T }): Got<T> => {
+    if ('r' in x) return x.r
+    if (!blocked) throw x.e
+    noteHit(x.label) // no plan yet: this route has nothing to say either
+    return { data: x.empty, live: false }
+  }
+  const today = todayR.r
+  const [nudges, proposals, options, deck, todos, packs, days, rewards, calendar, planLog] = [
+    got(rest[0]), got(rest[1]), got(rest[2]), got(rest[3]), got(rest[4]), got(rest[5]), got(rest[6]), got(rest[7]), got(rest[8]), got(rest[9]),
+  ] as const
   return {
     today: today.data, data: adaptToday(today.data, sample), nudges: nudges.data, proposals: proposals.data, options: options.data,
     /** the planner answered: from here on the screen shows its answers, and an empty answer is an empty section */
@@ -81,8 +98,8 @@ export async function loadToday(minutes = 30, sample: { step: Step; cards: Card[
 }
 
 /** Ask again for another amount of time (the 5, 10 or 30 minute pick) and put the answer in the store. */
-export async function reloadToday(minutes = 30) {
-  const live = await loadToday(minutes)
+export async function reloadToday(minutes = 30, keepMisses = false) {
+  const live = await loadToday(minutes, undefined, keepMisses)
   today.live = live
   applyLive(live)
   return live
@@ -105,6 +122,7 @@ export const todoSkip = (id: number, why: string) => post(`/api/students/${sid()
 export const todoDone = (id: number) => post(`/api/students/${sid()}/todos/${id}/done`)
 /** "Add to plan": the server records the topic through the plan's normal change path (a change-log row). */
 export const addTopicToPlan = (topic: string) => post<{ changed: boolean; already?: boolean }>(`/api/students/${sid()}/plan/add`, { topic })
+export const getPacks = () => get<{ packs?: RawPack[] }>(`/api/students/${sid()}/packs`)
 export const openPackApi = (tier: Tier) => post(`/api/students/${sid()}/packs/${tier}/open`)
 export const putBackVersion = (version: number) => post(`/api/students/${sid()}/plan-log/${version}/put-back`)
 

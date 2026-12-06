@@ -7,9 +7,13 @@ import type { Card, Kind, Pack, Step, Tier, Todo, WeekCard, WeekDay } from './da
 
 /* ── raw shapes (only the fields read here) ── */
 export type RawBlock = { topic?: string; topic_name?: string; reason_words?: string; why?: string; minutes?: number }
-export type RawToday = { step?: RawBlock | null; alternatives?: RawBlock[]; holiday_off?: boolean; exam_week?: boolean; calendar_reminders?: { kind?: string; message?: string }[]; week_minutes?: number; blocks_open?: number; blocks_total?: number; status?: string }
+export type RawToday = { step?: RawBlock | null; alternatives?: RawBlock[]; holiday_off?: boolean; exam_week?: boolean; calendar_reminders?: { kind?: string; message?: string }[]; week_minutes?: number; blocks_open?: number; blocks_total?: number; status?: string
+  /** No plan yet (views.py blocked_answer, HTTP 200): the rule that stops it, in words. */
+  error?: string; detail?: { blocked_by?: string; rule_text?: string; nearest?: string | null }
+  /** What this build can plan for the student's goal (views.py coverage). */
+  coverage?: { covered?: boolean; missing?: string; goal_scope?: { plan_mode?: string; name?: string } } }
 export type RawDeckCard = { question_id: string; topic: string; topic_name?: string; kind: 'recall' | 'chocolate' | 'practice'; format?: string; text?: string; stem?: string | null; options?: string[] | null }
-export type RawDeck = { day?: number; status?: string; cards?: RawDeckCard[]; results?: { question_id: string; correct: boolean }[] }
+export type RawDeck = { day?: number; status?: string; reason?: string | null; cards?: RawDeckCard[]; results?: { question_id: string; correct: boolean }[] }
 export type RawTodoCard = { id: number; kind?: string; status?: string; title?: string; action?: string; minutes?: number; by?: string; why?: { goal?: string; card?: string }; source?: { label?: string; citation?: string }; check?: string }
 export type RawTodos = { status?: string; coming_up?: RawTodoCard[] }
 export type RawPack = { tier: Tier; word: string; every: string; have: number; need: number; ready: boolean; contents: string[] }
@@ -29,9 +33,33 @@ export function liveStep(raw: RawToday | undefined): Step | null {
 export const liveAlts = (raw: RawToday | undefined): Step[] =>
   (raw?.alternatives ?? []).map((b) => ({ id: `blk-${b.topic ?? ''}`, title: b.topic_name ?? b.topic ?? 'Another step', why: b.why ?? '', rule: cap(b.reason_words ?? 'Another way in'), min: b.minutes ?? 0, topic: b.topic }))
 
-/** What the page says when no step is open. */
-export const noStepWords = (raw: RawToday | undefined) =>
-  raw?.holiday_off ? 'Today is a holiday, so nothing is asked of you.' : 'Every check on this week’s plan is done.'
+/** What the page says when no step is open. In order: no plan at all (the server's own rule), a holiday, every block
+ *  of a real week done, a goal with no weekly plan (guidance or outside study), and a week with nothing planned. */
+export function noStepWords(raw: RawToday | undefined): string {
+  if (raw?.error) return raw.detail?.rule_text || 'Your plan isn’t ready yet.'
+  if (raw?.holiday_off) return 'Today is a holiday, so nothing is asked of you.'
+  if ((raw?.blocks_total ?? 0) > 0 && (raw?.blocks_open ?? 0) === 0) return 'Every check on this week’s plan is done.'
+  if (outsideGoal(raw)) return 'Nothing is mapped for your goal yet.'
+  return raw?.coverage?.missing || 'Nothing is planned this week yet.'
+}
+const outsideGoal = (raw: RawToday | undefined) => ['guidance', 'outside'].includes(raw?.coverage?.goal_scope?.plan_mode ?? '')
+
+/** Where to go when no step is open and the goal has no weekly plan: the outside steps (Plan) or the Board. */
+export function noStepLink(raw: RawToday | undefined): { label: string; place: 'map' | 'board' } | null {
+  if (raw?.error || raw?.holiday_off || (raw?.blocks_total ?? 0) > 0 || !outsideGoal(raw)) return null
+  return raw?.coverage?.goal_scope?.plan_mode === 'outside' ? { label: 'See your outside steps', place: 'map' } : { label: 'Open the Board', place: 'board' }
+}
+
+/** One line when the deck has no cards for a reason the server named (challenges.py _daily_view), else null. */
+export function deckWords(raw: RawDeck | undefined): string | null {
+  if (raw?.status === 'disabled') return 'Daily cards are off on this server.'
+  if (raw?.status === 'stopped') return 'You stopped today’s cards. More come tomorrow.'
+  if (raw?.status === 'goal_changed') return 'Your goal changed today. New cards come tomorrow.'
+  if (raw?.status === 'insufficient_cards') {
+    return raw.reason === 'goal_has_no_graded_topics' ? 'Your goal has no graded questions yet, so no cards today.' : 'Not enough graded questions for your goal yet.'
+  }
+  return null
+}
 
 /** The line under the step: the calendar's own reminder when there is one, else the week's numbers. */
 export function liveLine(raw: RawToday | undefined): string {
@@ -48,7 +76,7 @@ const KINDS: Record<RawDeckCard['kind'], { kind: Kind; line: (t: string) => stri
 }
 
 /** The deck's cards. Only multiple-choice cards can be drawn as buttons, so the rest are left out (the server still counts them). */
-export function adaptDeck(raw: RawDeck | undefined): { cards: Card[]; answered: Record<string, 'right' | 'wrong'>; day: number | null } {
+export function adaptDeck(raw: RawDeck | undefined): { cards: Card[]; answered: Record<string, 'right' | 'wrong'>; day: number | null; note: string | null } {
   const results = new Map((raw?.results ?? []).map((r) => [r.question_id, r.correct]))
   const cards: Card[] = []
   const answered: Record<string, 'right' | 'wrong'> = {}
@@ -61,7 +89,7 @@ export function adaptDeck(raw: RawDeck | undefined): { cards: Card[]; answered: 
     const r = results.get(c.question_id)
     if (r !== undefined) answered[`dk-${c.question_id}`] = r ? 'right' : 'wrong'
   }
-  return { cards, answered, day: raw?.day ?? null }
+  return { cards, answered, day: raw?.day ?? null, note: deckWords(raw) }
 }
 
 const TODO_TYPE: Record<string, Todo['type']> = { Join: 'campus', Visit: 'campus', Attend: 'campus', Meet: 'campus' }

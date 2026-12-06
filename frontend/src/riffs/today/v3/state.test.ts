@@ -2,7 +2,9 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { STAGE_W, arcPoint } from './Wheel'
 import { spinEase, spring } from './stage'
 import { DECK } from './data'
-import { act, boardHref, dayDone, dealt, ics, left, nextOpen, packSkill, proofDays, stepOf, today } from './state'
+import { act, boardHref, dayDone, dealt, gated, ics, left, nextOpen, packSkill, packsOf, proofDays, stepOf, today } from './state'
+import { PACKS } from './data'
+import { setStrictLive } from '@/api/client'
 
 describe('Today riff v2 rules', () => {
   beforeEach(() => act.scenario('normal'))
@@ -59,5 +61,22 @@ describe('Today riff v2 live pack and board', () => {
     const sk = packSkill({ ...today, live, scenario: 'normal' })
     expect(sk?.id).toBe('graphs')
     expect(boardHref('graphs')).toBe('/mvp#board/graphs')
+  })
+})
+
+describe('Today v3 never shows a live student the sample', () => {
+  it('a live day whose /packs failed has no packs, not the sample shelf', () => {
+    const live = { reached: true, today: {}, packs: { list: [], on: false } } as never
+    expect(packsOf({ live, scenario: 'normal' })).toEqual([])
+    expect(packsOf({ live: null, scenario: 'normal' })).toBe(PACKS) // a demo with the backend away
+  })
+  it('gates a strict build until the day loads; the dev demo days stay open', () => {
+    setStrictLive(true)
+    try {
+      expect(gated({ live: null, scenario: 'normal' })).toBe(true)
+      expect(gated({ live: { reached: true } as never, scenario: 'normal' })).toBe(false)
+      expect(gated({ live: null, scenario: 'exam' })).toBe(false)
+    } finally { setStrictLive(false) }
+    expect(gated({ live: null, scenario: 'normal' })).toBe(false) // a demo: no strict mode, nobody chosen
   })
 })
