@@ -3,6 +3,7 @@
 from collections import defaultdict
 from functools import lru_cache
 import json
+import re
 from math import ceil
 from pathlib import Path
 from typing import Literal
@@ -295,6 +296,39 @@ def notes_draft(skill_ids, graphs=GRAPHS):
     return {"status": "proposed" if blocks else "no_notes", "blocks": blocks, "missing_skill_ids": missing}
 
 
+FILE_EXT = re.compile(r"\.(pdf|pptx?|docx?|xlsx?|mp4|mov|ipynb|html?|txt|md|csv|zip)$", re.I)
+GENERIC_TITLE = re.compile(
+    r"(index|readme|overview|implementation|assignment|notes?|slides?|checklist|introduction|intro|summary|handout|"
+    r"worksheet|exercises?|problems?|problem set|untitled|document|file|"
+    r"(lecture|class|chapter|unit|week|part|module|lesson|session|section|topic|slides?|handout|notes?|ps|pset|"
+    r"problem set|hw|homework|assignment|lab|tutorial|quiz|video|reading)\s*[\w.-]*)", re.I)
+
+
+def human_title(title: str, topic: str = "") -> str:
+    """A resource's title as a person would write it: no file extension, underscores or trailing dots, sentence case
+    for bare slugs, and the topic added when the name alone says nothing (Lecture 6 -> Lecture 6, Matrix multiplication)."""
+    t = FILE_EXT.sub("", (title or "").strip()).strip()
+    if "_" in t or ("-" in t and " " not in t):
+        t = re.sub(r"[_-]+", " ", t)
+    if " " not in t:
+        t = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", t)  # UserOnboarding -> User Onboarding
+    t = re.sub(r"\s+", " ", t).strip().rstrip(".").rstrip("…").strip()
+    if t and t == t.lower():
+        t = t[0].upper() + t[1:]
+    words = {w.lower() for w in re.findall(r"[A-Za-z0-9]+", t)}
+    topic_words = {w.lower() for w in re.findall(r"[A-Za-z0-9]+", topic or "")}
+    if topic and (not t or words <= topic_words):
+        return topic
+    if topic and (GENERIC_TITLE.fullmatch(t) or len(words) <= 2) and not words & topic_words:
+        return f"{t}, {topic}"
+    return t or topic
+
+
+def _mmss(seconds: float) -> str:
+    m, s = divmod(int(seconds), 60)
+    return f"{m}:{s:02d}"
+
+
 def outside_steps(skill_id, preferred_modalities=()):
     """Select one teaching resource and one exercise with a recorded solution."""
     resources = _skill_resources().get(skill_id, ())
@@ -323,14 +357,18 @@ def outside_steps(skill_id, preferred_modalities=()):
         elif row.get("duration_s"):
             minutes = max(1, ceil(row["duration_s"] / 60))
         minutes = minutes or (15 if kind == "practise" else 10)
-        action = f"Spend {minutes} minutes with {row['title']}."
+        from prototype.api.explain import topic_name
+
+        title = human_title(row["title"], topic_name(skill_id))
+        verb = "Watch" if row["role"] == "video" else "Read"
+        action = f"{verb}: {title}, about {minutes} minutes"
         if kind == "practise":
-            action = f"Try an exercise from {row['title']}, then check the solution."
+            action = f"Practise: {title}, then check the solution"
         elif timed:
-            action = f"Watch {row['title']} from {start:g}s to {end:g}s."
+            action = f"Watch: {title}, {_mmss(start)} to {_mmss(end)}"
         elif pages:
-            action = f"Read pages {min(pages)}–{max(pages)} of {row['title']}."
-        steps.append(dict(kind=kind, resource_id=row["id"], source_id=row["source_id"], title=row["title"],
+            action = f"Read: {title}, pages {min(pages)}–{max(pages)}"
+        steps.append(dict(kind=kind, resource_id=row["id"], source_id=row["source_id"], title=title,
                           citation=passage.get("citation") or row["title"], url=row["url"], minutes=minutes,
                           action=action, licence=row.get("licence") or "unknown",
                           page_range=[min(pages), max(pages)] if pages else None, section=passage.get("section"),
