@@ -22,7 +22,7 @@ describe('admin demo helpers', () => {
     const a = snap({ plan: { goal_id: 'GOAL_SDE', semesters: { '5': ['CSX19', 'CSX20'] }, week: { minutes: 480, blocks: [{ micro: 'a' }, { micro: 'b' }] } } })
     const b = snap({ version: 2, weekly_hours: 4, plan: { goal_id: 'GOAL_SDE', semesters: { '5': ['CSX20'], '6': ['CSX19'] }, week: { minutes: 240, blocks: [{ micro: 'a' }] } } })
     expect(planDiff(a, b)).toEqual([
-      'Plan version 1 → 2', 'Hours a week 8 → 4', 'This week 480 min, 2 blocks → 240 min, 1 blocks', 'Week topics: 0 in, 1 out', 'Sem 5: −CSX19', 'Sem 6: +CSX19',
+      'Plan version 1 → 2', 'Hours a week 8 → 4', 'This week 480 min in 2 blocks → 240 min in 1 block', '1 topic moved out of this week, 1 stay', 'Sem 5: −CSX19', 'Sem 6: +CSX19',
     ])
     expect(planDiff(a, a)).toEqual([])
   })

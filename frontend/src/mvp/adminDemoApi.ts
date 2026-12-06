@@ -80,6 +80,7 @@ export function blockedOf(x: unknown): Blocked | null {
 
 /* ── before → after ── */
 /** What changed between two snapshots, in short lines: version, hours, goal, standing, the week, courses moved per semester. */
+const blocks = (k: number) => `${k} block${k === 1 ? '' : 's'}`
 export function planDiff(a: Snapshot | null, b: Snapshot | null): string[] {
   if (!a || !b) return []
   const out: string[] = []
@@ -90,11 +91,15 @@ export function planDiff(a: Snapshot | null, b: Snapshot | null): string[] {
   if (sa?.level !== sb?.level || sa?.cpi !== sb?.cpi) out.push(`Standing ${sa?.level ?? '—'} (CGPA ${sa?.cpi ?? '—'}) → ${sb?.level ?? '—'} (CGPA ${sb?.cpi ?? '—'})`)
   const wa = a.plan.week, wb = b.plan.week
   if ((wa?.minutes ?? 0) !== (wb?.minutes ?? 0) || (wa?.blocks?.length ?? 0) !== (wb?.blocks?.length ?? 0))
-    out.push(`This week ${wa?.minutes ?? 0} min, ${wa?.blocks?.length ?? 0} blocks → ${wb?.minutes ?? 0} min, ${wb?.blocks?.length ?? 0} blocks`)
+    out.push(`This week ${wa?.minutes ?? 0} min in ${blocks(wa?.blocks?.length ?? 0)} → ${wb?.minutes ?? 0} min in ${blocks(wb?.blocks?.length ?? 0)}`)
   const topics = (s: Snapshot) => new Set((s.plan.week?.blocks ?? []).map((x) => x.micro).filter(Boolean) as string[])
   const ta = topics(a), tb = topics(b)
   const inW = [...tb].filter((t) => !ta.has(t)), outW = [...ta].filter((t) => !tb.has(t))
-  if (inW.length || outW.length) out.push(`Week topics: ${inW.length} in, ${outW.length} out${inW.length ? ` (in: ${inW.slice(0, 3).join(', ')}${inW.length > 3 ? '…' : ''})` : ''}`)
+  const n = (k: number) => `${k} topic${k === 1 ? '' : 's'}`
+  const named = inW.length ? ` (${inW.slice(0, 3).join(', ')}${inW.length > 3 ? '…' : ''})` : ''
+  if (inW.length && outW.length) out.push(`${n(inW.length)} came into this week${named}; ${outW.length} moved out`)
+  else if (inW.length) out.push(`${n(inW.length)} came into this week${named}`)
+  else if (outW.length) out.push(`${n(outW.length)} moved out of this week${tb.size ? `, ${tb.size} stay` : ''}`)
   const semA = a.plan.semesters ?? {}, semB = b.plan.semesters ?? {}
   for (const k of [...new Set([...Object.keys(semA), ...Object.keys(semB)])].sort((x, y) => Number(x) - Number(y))) {
     const ca = new Set(semA[k] ?? []), cb = new Set(semB[k] ?? [])
