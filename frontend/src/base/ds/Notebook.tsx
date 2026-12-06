@@ -11,6 +11,7 @@ import { cx } from '@/base/cx'
 import { Book, Down, Lock, Undo } from './glyphs'
 import './arena-notebook.css'
 import { EmptyState } from '@/base/motion/EmptyState'
+import NoteText from '@/base/NoteText'
 
 /* ---------- Mastery dot: the engine's, never the notebook's (NB-06) ---------- */
 
@@ -168,7 +169,7 @@ export function BlockView({ b, className, tag, meta, after, id }: { b: Block; cl
             </div>
           </div>
         ))}
-        {b.kind === 'citation' && <blockquote className="an-quote an-sunk">{b.line}</blockquote>}
+        {b.kind === 'citation' && <blockquote className="an-quote an-sunk"><NoteText text={b.line} /></blockquote>}
         <span className="an-block-meta">
           {b.kind === 'side' ? `Side answer · ${b.from}` : b.kind === 'citation' ? `Word for word · ${b.from}` : b.from}
           {b.kind === 'question' && !live && (
@@ -713,9 +714,10 @@ export function DraftNotes({ title, parts, onAccept, onDecline }: { title: strin
             </h4>
             {p.lines.length ? (
               p.lines.map((l) => (
-                <p key={l.text} className="an-draft-line">
-                  <Claim src={l.src}>{l.text}</Claim>
-                </p>
+                <div key={l.text} className="an-draft-line an-claim">
+                  <NoteText text={l.text} />
+                  <Cite src={l.src} />
+                </div>
               ))
             ) : (
               <p className="an-meta">No class notes on {p.skill} yet, so this stays empty rather than made up.</p>

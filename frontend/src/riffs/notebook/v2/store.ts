@@ -47,6 +47,8 @@ export interface NbState {
   proposal: EditProposal | null
   /** Books Make me notes found no class notes for: it can't draft them (NB-10). */
   noNotes: BookId[]
+  /** Live: books checked when the notebook loads and found to have class notes. Make me notes shows on these only. */
+  hasNotes: BookId[]
   /** The engine's due skills, by skill: when the deck brings that skill's mistakes back (NB-07). Null until the engine's route is wired. */
   due: Record<string, string> | null
   tick: number
@@ -67,6 +69,7 @@ const fresh = (): NbState => ({
   removed: [],
   proposal: null,
   noNotes: [],
+  hasNotes: [],
   due: null,
   tick: 0,
   status: 'sample',
@@ -209,6 +212,7 @@ export async function hydrate() {
   const pending = readUnsent().filter((u) => !blocks.some((b) => b.src === u.src))
   set({ ...fresh(), status: 'live', mixes, blocks: [...blocks, ...pending], removed, versions: historyOf(hist, notebookNow()) })
   if (pending.length) armRetry()
+  checked = null
   return true
 }
 export const loadNotebook = hydrate
@@ -457,16 +461,55 @@ export function makeNotes(book: Book) {
   set({ ...state, draft: { book: book.id, title: book.kind === 'goal' ? `Notes for your ${book.title} route` : book.kind === 'mix' ? `One set across ${book.title}` : `Notes for ${book.title}`, parts: draft(book.order, state.blocks) } })
 }
 /** Live: POST /notebook/draft (the server's own cited passages). No notes for the book's skills: it says it can't draft it. */
-async function makeNotesLive(book: Book) {
+/** What Make me notes asks the server for: the book's first twelve topics, by id (the server drafts by topic id; the
+    book files by name, and carries both index for index). */
+function notesQuery(book: Book) {
   const order = book.kind === 'mix' ? mixOrder(book.of ?? [], allBooks(state)) : book.order
-  // the server drafts by topic id; the book files by name. Each book carries both, index for index.
   const idOf = new Map<string, string>()
   for (const b of allBooks(state)) b.order.forEach((name, i) => b.ids?.[i] && idOf.set(name, b.ids[i]!))
+  return { order, idOf, ids: order.slice(0, 12).map((name) => idOf.get(name) ?? name) }
+}
+/* the draft each book's check fetched, by its query, so pressing Make me notes after the check doesn't ask again */
+const drafted = new Map<string, Promise<Awaited<ReturnType<typeof draftRows>>>>()
+const draftFor = (ids: string[]) => {
+  const key = `${sid()}|${ids.join(',')}`
+  let p = drafted.get(key)
+  if (!p) {
+    p = draftRows(ids)
+    drafted.set(key, p)
+    p.catch(() => drafted.delete(key)) // a failed ask is asked again next time
+  }
+  return p
+}
+/** Live: once the books are on the shelf, ask which have class notes, so Make me notes shows only where it can draft.
+    One book at a time, course books first; a mix has notes when any of its books has. */
+let checked: string | null = null
+export async function checkNotes() {
+  if (state.status !== 'live' || checked === sid()) return
+  checked = sid()
+  const books = allBooks(state).filter((b) => b.kind !== 'mix')
+  for (const b of books) {
+    if (state.status !== 'live') return
+    try {
+      const out = await draftFor(notesQuery(b).ids)
+      const has = out.status !== 'no_notes' && out.blocks.length > 0
+      set({ ...state, hasNotes: has ? [...new Set([...state.hasNotes, b.id])] : state.hasNotes.filter((id) => id !== b.id), noNotes: has ? state.noNotes.filter((id) => id !== b.id) : [...new Set([...state.noNotes, b.id])] })
+    } catch {
+      /* the server didn't answer: the book stays unchecked, and its button stays hidden rather than promise a draft */
+    }
+  }
+  const mixes = allBooks(state).filter((b) => b.kind === 'mix' && (b.of ?? []).some((id) => state.hasNotes.includes(id)))
+  if (mixes.length) set({ ...state, hasNotes: [...new Set([...state.hasNotes, ...mixes.map((m) => m.id)])] })
+}
+/** Live: the button shows only on a book the load-time check found class notes for. Sample: the fixture notes. */
+export const canMakeNotes = (s: NbState, b: Book) => (s.status === 'live' ? s.hasNotes.includes(b.id) : !noClassNotes(s, b))
+async function makeNotesLive(book: Book) {
+  const { order, idOf, ids } = notesQuery(book)
   const nameOf = new Map([...idOf].map(([name, id]) => [id, name]))
   try {
-    const out = await draftRows(order.slice(0, 12).map((name) => idOf.get(name) ?? name))
+    const out = await draftFor(ids)
     if (out.status === 'no_notes' || !out.blocks.length) {
-      set({ ...state, noNotes: [...new Set([...state.noNotes, book.id])] })
+      set({ ...state, noNotes: [...new Set([...state.noNotes, book.id])], hasNotes: state.hasNotes.filter((id) => id !== book.id) })
       return say(`${book.title} has no class notes yet, so Make me notes can’t draft it.`)
     }
     const text = (b: (typeof out.blocks)[number]) => (typeof b.content.text === 'string' ? b.content.text : '')
@@ -479,7 +522,8 @@ async function makeNotesLive(book: Book) {
       }))
       .filter((p) => p.lines.length)
     feel('note')
-    set({ ...state, draft: { book: book.id, title: `Notes for ${book.title}`, parts } })
+    /* drafted: a "no class notes" left from an earlier try (the server was down, or had none then) no longer holds */
+    set({ ...state, noNotes: state.noNotes.filter((id) => id !== book.id), draft: { book: book.id, title: `Notes for ${book.title}`, parts } })
   } catch (e) {
     say(whyNot(e, 'No draft made'))
   }
