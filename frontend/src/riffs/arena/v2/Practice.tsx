@@ -17,7 +17,7 @@ import { toast } from '@/base/glass'
 import { AskRow, numberKey, rove } from '@/base/chat'
 import { Cells, HintStack, type CellState, type Opponent } from '@/base/arena'
 import { HINT_RUNGS } from '@/mvp/arena'
-import { checkAnswer, finishDesk, hintText, loadDesk, type ApiCheck, type ApiQuestion, type DeskMastery } from './api'
+import { checkAnswer, finishDesk, hintText, loadDesk, type ApiCheck, type ApiQuestion } from './api'
 import { Loading, Notice } from './Wait'
 
 type Try = { pick: number | null; rung: number; shown: boolean; ok: boolean }
@@ -51,7 +51,7 @@ function Desk({ o, room, qs, onLeave }: { o: Opponent; room: string; qs: ApiQues
   const [oops, setOops] = useState(false)
   const [log, setLog] = useState<Try[]>([])
   const [tries, setTries] = useState<{ item_id: string; response: number | null; shown: boolean; hints: number }[]>([])
-  const [done, setDone] = useState<{ alone: number; tried: number; mastery?: DeskMastery } | 'sending' | 'failed' | null>(null)
+  const [done, setDone] = useState<{ alone: number; tried: number } | 'sending' | 'failed' | null>(null)
   const list = useRef<HTMLDivElement>(null)
 
   const q = qs[at]!
@@ -83,7 +83,7 @@ function Desk({ o, room, qs, onLeave }: { o: Opponent; room: string; qs: ApiQues
   }
   const send = (all: typeof tries) => {
     setDone('sending')
-    finishDesk(room, all).then((d) => setDone({ alone: d.solo.alone, tried: d.solo.tried, mastery: d.mastery })).catch(() => setDone('failed'))
+    finishDesk(room, all).then((d) => setDone({ alone: d.solo.alone, tried: d.solo.tried })).catch(() => setDone('failed'))
   }
   const next = () => {
     if (!res) return
@@ -181,8 +181,7 @@ function Desk({ o, room, qs, onLeave }: { o: Opponent; room: string; qs: ApiQues
   )
 }
 
-function End({ qs, log, solo, onLeave }: { o: Opponent; room: string; qs: ApiQuestion[]; log: Try[]; solo: { alone: number; tried: number; mastery?: DeskMastery }; onLeave: () => void }) {
-  const m = solo.mastery
+function End({ qs, log, solo, onLeave }: { o: Opponent; room: string; qs: ApiQuestion[]; log: Try[]; solo: { alone: number; tried: number }; onLeave: () => void }) {
   const alone = log.filter((t) => t.ok && !t.rung).length
   const weak = qs.find((_, i) => !(log[i]!.ok && !log[i]!.rung))
   return (
@@ -203,9 +202,7 @@ function End({ qs, log, solo, onLeave }: { o: Opponent; room: string; qs: ApiQue
           <div className="ar1-end-block">
             <h2>What it changed</h2>
             <p className="ar1-solo"><b>{solo.alone} of {solo.tried}</b> solved alone, across all your practice</p>
-            {m && m.recorded > 0
-              ? <p>{m.recorded === 1 ? '1 answer' : `${m.recorded} answers`} counted toward your mastery{m.proven_now.length ? `. Proven now: ${m.proven_now.map((t) => t.name).join(', ')}` : ''}{m.plan_changed ? '. Your plan moved to match' : ''}. Arena levels don’t move in practice.</p>
-              : <p>Practice never moves an Arena level. It shows where you still need a nudge.</p>}
+            <p>Practice never moves a level. It shows where you still need a nudge.</p>
           </div>
           <div className="ar1-end-block">
             <h2>Next</h2>

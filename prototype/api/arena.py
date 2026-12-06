@@ -351,8 +351,7 @@ def practice_check(sid: str, room: str, body: Pick) -> dict:
 
 @router.post("/practice/{room}/finish")
 def practice_finish(sid: str, room: str, body: Finish) -> dict:
-    """Re-grade the desk from the item ids and picks, record it. Practice never moves an Arena level; it feeds the solo
-    rate, and its graded answers go to the mastery engine as evidence (_to_engine)."""
+    """Re-grade the desk from the item ids and picks, record it. Practice never moves a level; it feeds the solo rate."""
     _sid(sid)
     if room != "plan":  # the plan desk has no fixed config; what it served is checked below
         _practice(room)
@@ -365,41 +364,8 @@ def practice_finish(sid: str, room: str, body: Finish) -> dict:
                      detail={"alone": alone, "tried": len(rows), "items": [t.item_id for t in body.tries],
                              "tries": [{"correct": r["correct"], "hints": r["hints"], "shown": r["shown"]} for r in rows]})
     solo = _solo(_runs(sid))
-    mastery = _to_engine(sid, rows)
-    return {"run_id": rid, "alone": alone, "tried": len(rows), "solo": solo, "mastery": mastery,
+    return {"run_id": rid, "alone": alone, "tried": len(rows), "solo": solo,
             "results": [{"item_id": r["item_id"], "correct": r["correct"], "shown": r["shown"], "hints": r["hints"]} for r in rows]}
-
-
-def _to_engine(sid: str, rows: list[dict]) -> dict:
-    """6 Dec: a practice desk's graded answers are evidence for the mastery engine, through the same path as a Today
-    block (engine.submit_block: one re-plan per topic). A shown answer, or one revealed earlier this week, is never
-    evidence; a topic the student's graph doesn't hold is skipped. Arena levels stay separate (they never move here)."""
-    from prototype.api import explain, planlog, views
-
-    w = world()
-    shown_before = views.shown_this_week(w, sid)
-    by_topic: dict[str, list[dict]] = {}
-    for r in rows:
-        if r["correct"] is None or r["shown"] or kg_read.question_id(r["item_id"]) in shown_before:
-            continue
-        topic = r["item_id"].rsplit("__", 1)[-1]
-        if topic not in w.kg.micro:
-            continue
-        by_topic.setdefault(topic, []).append({"item": {"id": r["item_id"], "activity": "quiz_item", "minutes": 2},
-                                               "correct": bool(r["correct"]), "attempts": 1 + int(r["hints"] or 0),
-                                               "minutes": 2.0})
-    proven_before = views.proven_set(w, sid)
-    recorded, changed = 0, False
-    for topic, graded in by_topic.items():
-        try:
-            out = w.submit_block(sid, topic, graded)
-            planlog.record(w, sid, out, origin="evidence", kind="evidence", control="log_only")
-            recorded += len(graded)
-            changed = changed or bool(out.get("changed"))
-        except Exception:  # noqa: BLE001 - the run is already recorded; evidence failing must not lose it
-            log.warning("arena practice: evidence for %s/%s failed", sid, topic, exc_info=True)
-    return {"recorded": recorded, "topics": len(by_topic), "plan_changed": changed,
-            "proven_now": [{"id": t, "name": explain.topic_name(t)} for t in sorted(views.proven_set(w, sid) - proven_before)]}
 
 
 # ---------------------------------------------------------------------------------------------- a timed past paper

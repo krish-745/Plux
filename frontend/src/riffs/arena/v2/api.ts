@@ -82,10 +82,8 @@ export const checkAnswer = (room: string, item_id: string, response: number | nu
 export const hintText = (item_id: string, rung: 1 | 2) =>
   post<{ rung: number; text: string }>(`/api/items/${encodeURIComponent(item_id)}/hint`, { rung, student_id: sid() })
 export interface DeskTry { item_id: string; response: number | null; shown: boolean; hints: number }
-/** what a desk's graded answers did to the mastery engine (6 Dec): answers recorded as evidence, topics proven by them */
-export type DeskMastery = { recorded: number; topics: number; plan_changed: boolean; proven_now: { id: string; name: string }[] }
 export const finishDesk = (room: string, tries: DeskTry[]) =>
-  post<{ alone: number; tried: number; solo: { alone: number; tried: number }; mastery?: DeskMastery }>(`${base()}/practice/${encodeURIComponent(room)}/finish`, { tries })
+  post<{ alone: number; tried: number; solo: { alone: number; tried: number } }>(`${base()}/practice/${encodeURIComponent(room)}/finish`, { tries })
 
 /* ── a talk room ───────────────────────────────────────────────────── */
 export interface ApiCriterion { k: string; level: number; quote: string; why: string; better?: string; fix?: boolean }

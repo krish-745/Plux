@@ -130,27 +130,9 @@ def test_the_plan_desk_draws_from_the_students_own_plan(client, monkeypatch):
     assert client.post(f"{URL}/practice/plan/check", json={"item_id": q["item_id"], "shown": True}).status_code == 200
     fin = client.post(f"{URL}/practice/plan/finish", json={"tries": [{"item_id": q["item_id"], "shown": True}]}).raise_for_status().json()
     assert fin["tried"] == 1 and client.get(URL).json()["played"][-1]["room"] == "plan"
-    assert fin["mastery"]["recorded"] == 0  # a shown answer is never evidence
     # a student with no plan gets an empty plan line, never a 500
     monkeypatch.setattr(arena, "_plan_skills", lambda sid, limit=12: [])
     assert client.get(URL).raise_for_status().json()["plan"] == {"topics": [], "n": 0}
-
-
-def test_a_graded_practice_answer_reaches_the_mastery_engine(client):
-    """6 Dec: right/wrong practice answers are evidence for the deterministic engine (same path as a Today block)."""
-    _clear()
-    from prototype.api.engine import world
-
-    w = world()
-    desk = client.get(f"{URL}/practice/plan").raise_for_status().json()["questions"]
-    q = desk[-1]
-    topic = q["item_id"].rsplit("__", 1)[-1]
-    before = len([e for e in w.store.events(SID) if e.node_id == topic])
-    key = kg_read.key_for(kg_read.question_id(q["item_id"]))[0]
-    right = next(i for i in range(len(q["options"])) if grading.grade(key, i))
-    fin = client.post(f"{URL}/practice/plan/finish", json={"tries": [{"item_id": q["item_id"], "response": right}]}).raise_for_status().json()
-    assert fin["mastery"]["recorded"] == 1 and fin["mastery"]["topics"] == 1
-    assert len([e for e in w.store.events(SID) if e.node_id == topic]) == before + 1
 
 
 def test_past_paper_is_marked_by_code_and_recorded_as_practice(client):
