@@ -1,0 +1,81 @@
+% 1b-research: research methods and product frameworks (Product Thinking), budget 1.5 pages
+\section{Research methods and product frameworks}
+\label{sec:research}
+
+\begin{figure*}[t]\centering\lnDiamond
+\caption{Four stages, each handing the next only counts: interviews find what hurts, the survey sizes it, and the build is tested with students. Dashed arrow: test results feed back into the problem definition.}
+\label{fig:research}
+\end{figure*}
+
+\subsection{Design}
+We used a mixed-methods design on the Double Diamond (discover, define,
+develop, deliver; Figure~\ref{fig:research}). Qualitative interviews found what
+hurts, a survey sized it, and a task-based usefulness check tests the build.
+Each stage hands the next counts, never raw answers; no transcript or individual
+response is in this report.
+
+\subsection{Sample and instruments}
+\emph{Interviews.} Thirty semi-structured interviews in two rounds (20 and 10),
+run before any design was fixed. Prompts asked what the student had done towards
+their goal, what they did when stuck, and how they checked they had learned
+something. \emph{Survey.} An anonymous, opt-in questionnaire for students aged 18
+or over: 97 responses, 92 with consent (Table~\ref{tab:survey}). \emph{Usefulness
+check.} A 20-minute, four-task session with five to eight consenting adults:
+choose a goal and find a first plan; find why a recommendation fits; finish a
+practice check and find the next action; cut the time budget and find the revised
+plan. Each task is scored done without help, with help or not done, and five
+statements are rated from 1 to 5. We chose tasks over a single satisfaction score
+because they show whether the plan, reason, practice and replan steps work.
+
+\subsection{Analysis}
+We coded the interviews thematically into 19 pain patterns (P1 to P19) and
+counted students per pattern; only counts are kept. The patterns with most design
+weight (Figure~\ref{fig:pain}) are that goals move (10 of 30, P3), practice
+stops when the week fills (P1), almost nobody takes a mock test (0 of 7 asked,
+P6), AI is the first tutor and it disappoints (7 of 10, P9), and real progress
+happens off-system (23 described work no course or app records, P8). Nine of
+thirty were branch switchers, so switching branch is a persona, not an edge
+case. The interviews also set the goal families we build deeply: software (12 of
+30), quant (8) and founder (4). The survey then tested whether the patterns held at larger scale. The
+main ones did: 53\% had changed goal and 70\% had dropped a plan, against 9 of 10
+in round two who had dropped something they started. Survey marginals became the
+targets the synthetic profile set must match (Section~\ref{sec:data}). For the
+usefulness check only batch totals are kept, and totals under five are not shown.
+
+\begin{inl}\lnPain
+\captionof{figure}{Goals move and real progress leaves no record. Pain patterns from 30 interviews in two rounds; bars count students who raised a topic, not prevalence.}\label{fig:pain}
+\end{inl}
+
+\subsection{Frameworks and how they shaped the design}
+Table~\ref{tab:frameworks} maps each framework to the decision it informed. They
+are lenses for argument, not proof; each decision also rests on the evidence
+above.
+
+\begin{table}[!t]\centering
+\caption{Frameworks and the design decision each informed.}
+\label{tab:frameworks}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.28\columnwidth}>{\raggedright\arraybackslash}p{0.64\columnwidth}@{}}
+\toprule
+Framework & Decision \\
+\midrule
+Jobs to be done & Job: ``help me reach a goal that may change, with proof I can do it''; sets goal-first plans over course catalogues \\
+Ideal customer profile & Core-branch and switcher students aiming at tech first, then other goals \\
+Personas, journeys & Three fixed personas anchor every design review \\
+Self-determination & Student override and interest weighting (autonomy); small timed proofs (competence) \\
+Behaviour change model & Replan instead of remind: the barrier is opportunity (a full week), not knowledge \\
+Spaced retrieval & Review schedule in Section~\ref{sec:mastery} \\
+Nielsen heuristics & Visibility and explanation: every recommendation shows its reason \\
+North-star metric & Proofs that survive their first review, per active student-week \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Limits}
+Interview counts are of students who raised a topic, not of everyone asked, so
+they show what exists, not how common it is. The survey is one institute and
+self-selected, and its counts below five are suppressed. The usefulness check has
+not been run: task success and ratings were not measured at submission, so we
+make no usability claim.
+
+\textbf{Takeaway.} Interviews and survey agree on the pain; the build test that
+would show whether Plux relieves it is still to come.

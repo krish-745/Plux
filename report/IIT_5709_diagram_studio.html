@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Diagram studio: pick the figures for the report</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--navy:#254B84;--pine:#457958;--amber:#D8A25E;--ink:#1E1E1E;--paper:#F4F1EC;--grey:#6B6A66;--rule:#BDB9B0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:28px 32px 12px;max-width:1200px;margin:auto}
+h1{margin:0 0 6px;font-size:26px}
+header p{margin:4px 0;color:var(--grey);max-width:860px}
+.bar{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule);padding:10px 32px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{border:1px solid var(--rule);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer;font:inherit}
+.chip[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.spacer{flex:1}
+button.act{border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:6px;padding:6px 12px;cursor:pointer;font:inherit}
+button.act.primary{background:var(--navy);color:#fff}
+main{max-width:1000px;margin:auto;padding:18px 32px 60px;display:grid;grid-template-columns:1fr;gap:22px}
+article{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+article.picked{outline:3px solid var(--pine)}
+.tag{display:inline-block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:4px;color:#fff;margin-right:6px}
+.t-Engineering{background:var(--navy)}.t-Maths{background:var(--pine)}.t-Statistics{background:#8a6a2f}.t-Product{background:#5a4a7a}
+h2{font-size:17px;margin:2px 0 0}
+.fig{background:#fff;border:1px solid #e7e3da;border-radius:6px;padding:6px;overflow:auto}
+svg{width:100%;height:auto;display:block;font-family:system-ui,sans-serif}
+details{border-top:1px solid #eee;padding-top:6px}
+summary{cursor:pointer;font-weight:600;color:var(--navy)}
+details p,details ul{margin:6px 0;color:#333;font-size:14px}
+.pick{display:flex;gap:12px;align-items:center;margin-top:2px}
+.pick label{display:flex;gap:6px;align-items:center;cursor:pointer;font-weight:600}
+.pick select,.pick input[type=text]{font:inherit;border:1px solid var(--rule);border-radius:6px;padding:4px 8px}
+.pick input[type=text]{flex:1}
+.ctrl{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:14px;color:#333}
+.ctrl input[type=range]{width:150px}
+footer{max-width:1200px;margin:auto;padding:0 32px 40px;color:var(--grey);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Diagram studio</h1>
+  <p>Twenty-odd figures in different types: engineering, maths, statistics and product thinking. Tick the ones you want in the report, choose a size, add a note. Every card has an <b>Explain it to a judge</b> panel: what it shows, how to read it, the source of each number and what it does not prove.</p>
+  <p>All numbers come from our own files (survey counts, review-page rating files, the FSRS-7 and IRT reports, the report text). Figures marked <i>illustrative</i> or <i>simulated</i> say so on the card.</p>
+</header>
+<div class="bar" id="bar"></div>
+<main id="grid"></main>
+<footer>Picks are saved in this browser only. Use “Copy my picks” and paste the list back to the team. No network calls are made.</footer>
+
+<script>
+const C={navy:'#254B84',pine:'#457958',amber:'#D8A25E',ink:'#1E1E1E',grey:'#6B6A66',rule:'#BDB9B0',paper:'#F4F1EC'};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+// ---- svg helpers
+const svg=(w,h,body)=>`<svg viewBox="0 0 ${w} ${h}" role="img" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="${C.ink}"/></marker>
+<marker id="ahp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="${C.pine}"/></marker></defs>${body}</svg>`;
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.size||13}" fill="${o.fill||C.ink}" font-weight="${o.bold?700:400}" text-anchor="${o.anchor||'start'}" ${o.mono?'font-family="ui-monospace,Consolas,monospace"':''}>${esc(s)}</text>`;
+const Ls=(x,y,lines,o={})=>lines.map((l,i)=>T(x,y+i*(o.lh||16),l,Object.assign({},o,{bold:o.bold&&i===0}))).join('');
+const B=(x,y,w,h,lines,o={})=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="${o.fill||'#fff'}" stroke="${o.stroke||C.grey}" stroke-width="${o.sw||1.2}" ${o.dash?'stroke-dasharray="5 4"':''}/>`+Ls(x+8,y+18,lines,{bold:true,size:o.size||12.5,fill:o.tfill});
+const A=(x1,y1,x2,y2,o={})=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${o.stroke||C.ink}" stroke-width="1.4" ${o.dash?'stroke-dasharray="5 4"':''} marker-end="url(#${o.pine?'ahp':'ah'})"/>`;
+const P=(d,o={})=>`<path d="${d}" fill="none" stroke="${o.stroke||C.ink}" stroke-width="${o.sw||1.4}" ${o.dash?'stroke-dasharray="5 4"':''} ${o.end?`marker-end="url(#${o.pine?'ahp':'ah'})"`:''}/>`;
+const wilson=(k,n)=>{const z=1.96,p=k/n,d=1+z*z/n,c=p+z*z/(2*n),m=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n));return[(c-m)/d,(c+m)/d]};
+const sigm=x=>1/(1+Math.exp(-x));
+
+// ---- diagrams
+const D=[];
+const add=d=>D.push(d);
+
+// 1 Engineering: three layers
+add({id:'arch',type:'Engineering',title:'Who decides: model proposes, code decides, verifier checks',
+fig:()=>svg(860,420,
+`<rect x="10" y="10" width="840" height="120" fill="${C.paper}"/><rect x="10" y="140" width="840" height="130" fill="${C.navy}" opacity=".07"/><rect x="10" y="280" width="840" height="120" fill="${C.pine}" opacity=".09"/>`+
+T(20,30,'MODEL PROPOSES',{bold:true,fill:C.grey})+T(20,160,'CODE DECIDES',{bold:true,fill:C.navy})+T(20,300,'VERIFIER CHECKS',{bold:true,fill:C.pine})+
+B(40,45,230,70,['Reads the request','free text into schema fields'],{stroke:C.grey})+B(300,45,240,70,['Tool loop','look up, read the plan,','propose a change'],{stroke:C.grey})+B(570,45,260,70,['Words the reply','explanations, hints'],{stroke:C.grey})+
+B(40,175,170,80,['Guard','fixed replies, no','model call'],{stroke:C.navy,fill:'#eef2f9'})+B(225,175,170,80,['Lane','tools per lane,','capped prompt'],{stroke:C.navy,fill:'#eef2f9'})+B(410,175,200,80,['Planner','CP-SAT solves','every rule'],{stroke:C.navy,fill:'#eef2f9'})+B(625,175,205,80,['Core loop','grades, belief, proof'],{stroke:C.navy,fill:'#eef2f9'})+
+B(40,315,230,70,['Item checks','nine code checks on','generated questions'],{stroke:C.pine,fill:'#eef5f0'})+B(300,315,240,70,['Plan verifier','re-checks every rule','from scratch'],{stroke:C.pine,fill:'#eef5f0'})+B(570,315,260,70,['Claims check','blocks a course or step','absent from the graph'],{stroke:C.pine,fill:'#eef5f0'})+
+A(155,115,125,175)+A(420,115,500,175)+A(520,255,430,315,{pine:true})+A(720,175,700,115,{dash:true}),
+),
+what:'The system is split into three layers. Only the top layer talks to a language model, and it only proposes. Code makes every decision. A separate verifier checks every plan and claim before a student sees it.',
+read:'Read top to bottom. Arrows show a request going down for a decision and a checked answer coming back up. Dashed arrows are text that code has already decided, which the model only words.',
+src:'Report section 8 (architecture), Fig 19. A turn ends at 20 s with a fixed reply; only the model door reaches the provider, through LiteLLM.',
+limit:'Shows structure, not latency or cost. Real-model latency and cost are not measured at submission.',
+judge:'Answers “can the model make things up?”: it cannot decide anything, and a verifier re-checks.'});
+
+// 2 Engineering: mastery state machine
+add({id:'state',type:'Engineering',title:'Mastery as a state machine with its gate formulas',
+fig:()=>svg(860,330,
+B(20,120,150,70,['New','first estimate','from placement'])+B(210,110,200,90,['Practising','questions aimed at','a 70% chance of success'],{stroke:C.navy,fill:'#eef2f9'})+
+`<polygon points="470,155 490,135 510,155 490,175" fill="#fff" stroke="${C.navy}" stroke-width="1.6"/>`+T(490,127,'gate',{anchor:'middle',size:12,fill:C.navy})+
+B(560,110,270,90,['Proven','one review card;','the first grade is Good'],{stroke:C.navy,fill:C.navy,tfill:'#fff'})+
+A(170,155,210,155)+A(410,155,470,155)+A(510,155,560,155)+
+B(150,15,560,70,['Proof gate: all three','[1] score s ≥ 0.75, n_eff ≥ 3    [2] C ≥ 2 clean passes, |F| ≥ 2 families','[3] a fresh question, first try, no hint'],{stroke:C.navy,size:12})+A(490,85,490,135,{dash:true})+
+B(560,240,270,70,['At risk','one more fresh question'],{stroke:C.pine,fill:'#eef5f0'})+A(760,200,760,240,{pine:true})+T(770,225,'review missed',{size:11,fill:C.grey})+
+P('M830,240 L845,240 L845,155 L832,155',{stroke:C.pine,end:true,pine:true})+T(800,262,'',{})+
+P('M560,275 L330,275 L330,200',{stroke:C.grey,dash:true,end:true})+T(335,268,'second miss: score resets, card kept',{size:11,fill:C.grey})+
+P('M490,175 L490,215 L350,215 L350,200',{stroke:C.grey,dash:true,end:true})+T(360,232,'miss at the gate: back to practice',{size:11,fill:C.grey}),
+),
+what:'A skill moves from New to Practising to Proven only through a three-part gate. A missed review puts it At risk, and a second miss sends it back to practice with the card kept.',
+read:'Boxes are states, arrows are transitions, the diamond is the gate. The three conditions on top must all hold at once.',
+src:'Report section 6 (mastery criteria, Eq. 13, Fig 14). In simulation a score-only rule falsely proved 6.7% of skills; the three-part gate 2.7%.',
+limit:'The false-proof rates are from simulated students, not real learners.',
+judge:'Shows that “proven” is a rule you can audit, with a measured false-proof rate.'});
+
+// 3 Engineering: nightly FSRS pipeline with pseudo-code
+add({id:'nightly',type:'Engineering',title:'Nightly weight learning with three safety checks (pseudo-code)',
+fig:()=>svg(860,360,
+B(20,20,170,70,['Answer graded','Again / Hard / Good','kept on the card'])+B(215,20,170,70,['Nightly batch','once, after 03:00 IST'])+B(410,20,170,70,['Count reviews','stop if fewer than 1,000'],{stroke:C.navy,fill:'#eef2f9'})+B(605,20,230,70,['Split by id hash','75% fit, 25% held out'],{stroke:C.navy,fill:'#eef2f9'})+
+A(190,55,215,55)+A(385,55,410,55)+A(580,55,605,55)+
+B(20,130,240,90,['Fit 31 of 34 weights','start at live weights,','pulled to the standard ones'],{stroke:C.navy,fill:'#eef2f9'})+
+B(290,125,300,110,['Three checks on held-out students','(1) at least 1,000 reviews','(2) beats live weights by 0.002','(3) recall at 30 d ≥ 0.05 below day 1'],{stroke:C.pine,fill:'#eef5f0'})+
+B(620,130,215,90,['All pass','new numbered version;','every due date recomputed'],{stroke:C.pine})+
+P('M720,90 L720,110 L140,110 L140,130',{end:true})+A(260,175,290,175)+A(590,175,620,175,{pine:true})+
+B(290,265,300,50,['Any fails: nothing changes, retry tomorrow'],{stroke:C.grey,dash:true})+A(440,235,440,265,{dash:true})+
+`<rect x="620" y="240" width="215" height="105" rx="5" fill="${C.paper}" stroke="${C.rule}"/>`+Ls(630,260,['if reviews < 1000: stop','fit on 75% of learners','ll_new < ll_live - 0.002','and R(30) <= R(1) - 0.05','then publish v+1'],{mono:true,size:11.5,lh:16}),
+),
+what:'Memory-model weights relearn from our own students every night, but a new set goes live only if it passes three checks on students the fit never saw.',
+read:'Follow the top row left to right, then the second row. The dashed branch is the safe default: change nothing.',
+src:'FSRS-7 report, section 7. On the public data the checks refused the tuned weights: they forgot only 0.023 in a month.',
+limit:'Needs 1,000 real reviews before it does anything; no real logs yet.',
+judge:'Shows the system learns without being able to drift or break itself.'});
+
+// 4 Maths: IRT curves
+add({id:'irt',type:'Maths',title:'Chance of a right answer: IRT with a guessing floor',
+ctrl:`<div class="ctrl"><label>ability θ <input type="range" min="-3" max="3" step="0.1" value="0.4" data-k="th"> <b data-o="th">0.4</b></label><label>guess g <input type="range" min="0" max="0.5" step="0.05" value="0.25" data-k="g"> <b data-o="g">0.25</b></label></div>`,
+fig:(s)=>{const th=+s.th,g=+s.g;const X=b=>60+(b+4)/8*740,Y=p=>270-p*230;let body='';
+for(let p=0;p<=1;p+=.25)body+=`<line x1="60" x2="800" y1="${Y(p)}" y2="${Y(p)}" stroke="#e7e3da"/>`+T(52,Y(p)+4,Math.round(p*100)+'%',{anchor:'end',size:11,fill:C.grey});
+for(let b=-4;b<=4;b+=2)body+=T(X(b),292,String(b),{anchor:'middle',size:11,fill:C.grey});
+body+=T(430,312,'question difficulty b (logits)',{anchor:'middle',size:12,fill:C.grey});
+let d='';for(let b=-4;b<=4.01;b+=.1){d+=(d?'L':'M')+X(b).toFixed(1)+','+Y(g+(1-g)*sigm(th-b)).toFixed(1)}
+body+=P(d,{stroke:C.navy,sw:2.4})+`<line x1="60" x2="800" y1="${Y(.7)}" y2="${Y(.7)}" stroke="${C.pine}" stroke-dasharray="6 4" stroke-width="1.6"/>`+T(805,Y(.7)+4,'target 70%',{size:11,fill:C.pine});
+body+=`<line x1="60" x2="800" y1="${Y(g)}" y2="${Y(g)}" stroke="${C.amber}" stroke-dasharray="3 3"/>`+T(64,Y(g)-5,'guess floor g',{size:11,fill:C.amber});
+// difficulty where P=0.7
+if(.7>g){const b=th-Math.log((1-g)/(.7-g)-1);if(b>-4&&b<4){body+=`<circle cx="${X(b)}" cy="${Y(.7)}" r="5" fill="${C.pine}"/>`+T(X(b),Y(.7)-10,'b = '+b.toFixed(2),{anchor:'middle',size:12,fill:C.pine,bold:true})}}
+body+=T(70,30,'P = g + (1 − g) · σ(θ − b)',{size:15,bold:true,fill:C.navy});
+return svg(860,325,body)},
+what:'For a student of ability θ, the chance of answering a question right falls as the question gets harder. A guessing floor stops it falling below the chance of guessing. Plux picks the question whose chance is closest to 70%.',
+read:'Move the sliders. The green dot is the difficulty where this student has a 70% chance, which is what practice aims at.',
+src:'IRT report, section on the model; report section 6 (target 70%).',
+limit:'A one-parameter model: all questions discriminate equally. Day-one difficulty is only the teacher’s three levels.',
+judge:'The maths behind “not too easy, not too hard”, with a live check you can try.'});
+
+// 5 Maths: ability update worked example
+add({id:'update',type:'Maths',title:'One answer moves the ability estimate (worked example)',
+ctrl:`<div class="ctrl"><label>ability θ <input type="range" min="-3" max="3" step="0.1" value="0" data-k="th"> <b data-o="th">0</b></label><label>difficulty b <input type="range" min="-3" max="3" step="0.1" value="0.5" data-k="b"> <b data-o="b">0.5</b></label><label>answer <select data-k="y"><option value="1">right (1)</option><option value="0">wrong (0)</option></select></label></div>`,
+fig:(s)=>{const th=+s.th,b=+s.b,y=+s.y;const p=sigm(th-b),e=y-p;
+return svg(860,260,
+B(20,20,200,90,['Predict','P(correct) = σ(θ − b)','= σ('+(th-b).toFixed(1)+') = '+p.toFixed(2)],{stroke:C.navy,fill:'#eef2f9'})+A(220,65,270,65)+
+B(270,20,200,90,['Observe','y = '+y,'error e = y − P = '+e.toFixed(2)],{stroke:C.grey})+A(470,65,520,65)+
+B(520,20,320,90,['Update','θ ← θ + K·w·(y − P)','direction: '+(e>0?'up':'down')+', size ∝ |e| = '+Math.abs(e).toFixed(2)],{stroke:C.pine,fill:'#eef5f0'})+
+`<rect x="20" y="140" width="820" height="26" fill="#eee3"/>`+
+`<line x1="40" x2="820" y1="190" y2="190" stroke="${C.rule}" stroke-width="2"/>`+
+`<circle cx="${430+th*80}" cy="190" r="7" fill="${C.navy}"/>`+T(430+th*80,176,'θ now',{anchor:'middle',size:12,fill:C.navy})+
+`<circle cx="${430+(th+0.6*e)*80}" cy="190" r="7" fill="none" stroke="${C.pine}" stroke-width="2.5"/>`+T(430+(th+0.6*e)*80,222,'θ after (step shown for K·w = 0.6)',{anchor:'middle',size:12,fill:C.pine})+
+`<circle cx="${430+b*80}" cy="190" r="4" fill="${C.amber}"/>`+T(430+b*80,166,'b',{anchor:'middle',size:12,fill:C.amber,bold:true})+
+T(20,250,'A surprise (a hard question answered right, an easy one missed) moves the estimate most.',{size:12,fill:C.grey}))},
+what:'After each graded answer the ability estimate moves in proportion to how surprising the answer was.',
+read:'Pick a student, a question and a result. The top row shows predict, observe, update; the line below shows the move.',
+src:'Report section 6, Eq. 12 (ability update). The step size K·w is set in code; 0.6 here is for drawing only.',
+limit:'The 0.6 step is illustrative, not the production value.',
+judge:'Makes the update rule concrete: a judge can try an easy and a hard case.'});
+
+// 6 Maths: forgetting curve
+add({id:'forget',type:'Maths',title:'Spaced review keeps recall near 90% (simulated card)',
+fig:()=>{const X=d=>70+d/120*730,Y=r=>270-r*230;const days=[0,1,4,11,25,55,115];let body='';
+for(let p=0;p<=1;p+=.25)body+=`<line x1="70" x2="800" y1="${Y(p)}" y2="${Y(p)}" stroke="#e7e3da"/>`+T(62,Y(p)+4,Math.round(p*100)+'%',{anchor:'end',size:11,fill:C.grey});
+[0,30,60,90,120].forEach(d=>body+=T(X(d),292,String(d),{anchor:'middle',size:11,fill:C.grey}));
+body+=T(435,312,'days since first learning',{anchor:'middle',size:12,fill:C.grey});
+let d0='M'+X(0)+','+Y(1);for(let t=.5;t<=120;t+=.5)d0+='L'+X(t).toFixed(1)+','+Y(Math.pow(1+0.0555*t/0.6,-1)*1).toFixed(1);body+=P(d0,{stroke:C.rule,sw:2});
+let S=1.2,path='';for(let i=0;i<days.length;i++){const t0=days[i],t1=i<days.length-1?days[i+1]:120;
+ for(let t=t0;t<=t1+.01;t+=.25){const r=Math.pow(1+0.0555*(t-t0)/S,-1);path+=(path?'L':'M')+X(t).toFixed(1)+','+Y(r).toFixed(1)}
+ body+=`<circle cx="${X(t0)}" cy="${Y(1)}" r="4" fill="${C.pine}"/>`;S*=2.4}
+body+=P(path,{stroke:C.pine,sw:2.4})+`<line x1="70" x2="800" y1="${Y(.9)}" y2="${Y(.9)}" stroke="${C.navy}" stroke-dasharray="5 4"/>`+T(804,Y(.9)+4,'due at 90%',{size:11,fill:C.navy});
+body+=T(80,28,'reviewed at days 1, 4, 11, 25, 55, 115',{size:12,fill:C.pine,bold:true})+T(520,Y(.2)-6,'never reviewed',{size:12,fill:C.grey});
+return svg(860,325,body)},
+what:'Each review resets recall to 100% and makes the next gap longer, so a skill is brought back just before it would be forgotten. Without review recall keeps falling.',
+read:'The green line is one card with reviews; the grey line is the same card never reviewed. A review is due when the line touches the dashed 90% level.',
+src:'Report section 6, Fig 18 (schedule 1, 4, 11, 25, 55, 115). Shape drawn from a power-law recall curve.',
+limit:'Simulated and illustrative, not student data. FSRS-7 uses two memory traces; this draws one curve for clarity.',
+judge:'Why reviews are timed the way they are, in one picture.'});
+
+// 7 Statistics: agreement with Wilson CIs
+add({id:'agree',type:'Statistics',title:'How often the two answer sets agree, with 95% intervals',
+fig:()=>{const rows=[['Answer keys',6021,6166],['Audit rows',181,187],['Prerequisite links',173,200],['Question drafts',406,494],['Tag sets',20,20]];
+const X=p=>260+(p-.7)/.3*480;let body=T(20,24,'agreement of two answer sets (Wilson 95% interval)',{bold:true,fill:C.navy,size:13});
+[.7,.8,.9,1].forEach(p=>body+=`<line x1="${X(p)}" x2="${X(p)}" y1="40" y2="236" stroke="#e7e3da"/>`+T(X(p),254,Math.round(p*100)+'%',{anchor:'middle',size:11,fill:C.grey}));
+rows.forEach((r,i)=>{const y=70+i*38,p=r[1]/r[2],[lo,hi]=wilson(r[1],r[2]);body+=T(250,y+4,r[0],{anchor:'end'})+`<line x1="${X(Math.max(lo,.7))}" x2="${X(hi)}" y1="${y}" y2="${y}" stroke="${C.navy}" stroke-width="3"/><circle cx="${X(p)}" cy="${y}" r="6" fill="${C.navy}"/>`+T(X(1)+14,y+4,r[1]+' / '+r[2]+'  ('+(p*100).toFixed(1)+'%)',{size:12})});
+body+=T(20,286,'Chance-corrected kappa is about 0 on every set because the second answer set is almost all one label, so raw agreement is the number to read.',{size:12,fill:C.grey});
+return svg(860,300,body)},
+what:'Out of 7,496 items judged twice, how often both answer sets match, with an interval that says how sure we can be given the number of items.',
+read:'The dot is the observed agreement; the bar is the plausible range. Short bars (the 6,166 keys) mean a precise estimate; long bars (20 tags) mean a small sample.',
+src:'Rating files of the review page (counted per set). Intervals are Wilson 95% intervals computed here from the counts.',
+limit:'Kappa is about 0 because the second set is nearly uniform; we report raw agreement and say so.',
+judge:'Honest statistics: the weakness (kappa) is stated and the interval width is shown.'});
+
+// 8 Statistics: forest plot of paired differences
+add({id:'forest',type:'Statistics',title:'Forest plot: how much better is each choice? (paired differences, 95% interval)',
+fig:()=>{const rows=[['FSRS-7 vs FSRS-6, standard weights',-0.031,-0.036,-0.026],['FSRS-7 vs FSRS-6, tuned (9 weights)',-0.038,-0.044,-0.032],['FSRS-6 vs old ladder, standard',-0.045,-0.051,-0.040],['FSRS-7 tuned: same-day vs without',-0.006,-0.008,-0.004],['IRT vs LKT opener (log loss)',-0.0111,-0.0125,-0.0097],['LKT refit vs LKT opener',-0.0096,-0.0105,-0.0086]];
+const X=v=>500+v/0.05*440;let body=T(20,24,'difference in log loss (negative = first choice is better)',{bold:true,fill:C.navy,size:13})+`<line x1="${X(0)}" x2="${X(0)}" y1="38" y2="250" stroke="${C.ink}"/>`;
+[-.05,-.04,-.03,-.02,-.01,0].forEach(v=>body+=T(X(v),268,v.toFixed(2),{anchor:'middle',size:11,fill:C.grey}));
+rows.forEach((r,i)=>{const y=78+i*36;body+=T(20,y-12,r[0],{size:12.5})+`<line x1="${X(r[2])}" x2="${X(r[3])}" y1="${y}" y2="${y}" stroke="${C.pine}" stroke-width="3"/><circle cx="${X(r[1])}" cy="${y}" r="5.5" fill="${C.pine}"/>`+T(X(0)+10,y+4,r[1].toFixed(4).replace(/0+$/,'').replace(/\.$/,''),{size:11,fill:C.grey})});
+return svg(860,300,body)},
+what:'Each row is one head-to-head comparison. A bar that stays well left of zero means the first choice is reliably better, not a fluke.',
+read:'The dot is the average difference; the bar is a 95% interval from resampling whole students. No bar touches zero.',
+src:'FSRS-7 report, table 4.2; IRT report, experiment 1 and 2 (intervals from resampling students).',
+limit:'One course, one subject. The ranking transfers; the absolute forgetting rate may not.',
+judge:'Every design choice has a size and an uncertainty, not just “it was better”.'});
+
+// 9 Statistics: model log loss lollipop
+add({id:'logloss',type:'Statistics',title:'Memory models and question models on one scale: log loss',
+fig:()=>{const g1=[['Old fixed ladder',.6450,C.amber],['FSRS-6, standard',.5996,C.grey],['FSRS-7, standard',.5687,C.navy],['FSRS-7 + same-day (shipped)',.5508,C.pine],['Flat guess',.5442,C.ink]];
+const g2=[['IRT, learner prior (shipped)',.4291,C.pine],['LKT refitted',.4306,C.grey],['LKT opener',.4402,C.amber],['Question difficulty only',.4443,C.grey],['Flat pass rate',.5395,C.ink]];
+const X1=v=>330+(v-.5)/.16*220,X2=v=>330+ (v-.42)/.14*220;let body=T(20,22,'Spaced review (DBE-KT22)',{bold:true,fill:C.navy})+T(20,172,'Question choice (DBE-KT22)',{bold:true,fill:C.navy});
+g1.forEach((r,i)=>{const y=44+i*24;body+=T(310,y+4,r[0],{anchor:'end',size:12})+`<line x1="${X1(.5)}" x2="${X1(r[1])}" y1="${y}" y2="${y}" stroke="${r[2]}" stroke-width="2"/><circle cx="${X1(r[1])}" cy="${y}" r="5" fill="${r[2]}"/>`+T(X1(r[1])+10,y+4,r[1].toFixed(4),{size:11})});
+g2.forEach((r,i)=>{const y=194+i*24;body+=T(310,y+4,r[0],{anchor:'end',size:12})+`<line x1="${X2(.42)}" x2="${X2(r[1])}" y1="${y}" y2="${y}" stroke="${r[2]}" stroke-width="2"/><circle cx="${X2(r[1])}" cy="${y}" r="5" fill="${r[2]}"/>`+T(X2(r[1])+10,y+4,r[1].toFixed(4),{size:11})});
+body+=T(640,70,'lower is better',{size:12,fill:C.grey})+T(640,92,'a flat guess is the bar',{size:12,fill:C.grey})+T(640,110,'every model must beat',{size:12,fill:C.grey});
+return svg(860,330,body)},
+what:'Log loss measures how far predicted chances are from what happened. Lower is better. Every model has to beat a flat guess to earn a place.',
+read:'Each row is one model; the dot’s position is its log loss. The two panels use different scales because they predict different things.',
+src:'FSRS-7 report table 4.1 (5-fold); IRT report experiment 1 (5-fold, 299,566 answers).',
+limit:'The two panels are not comparable with each other. Public data only.',
+judge:'Shows we compared against alternatives and a do-nothing baseline.'});
+
+// 10 Statistics: survey funnel
+add({id:'survey',type:'Statistics',title:'What 92 students told us: three numbers behind the design',
+fig:()=>{const rows=[['Dropped a plan (Q15)',64],['No timed practice in 3 months (Q16)',58],['Changed their main goal (Q9)',49]];let body=T(20,24,'of 92 included survey answers (97 forms came in, 5 excluded)',{bold:true,fill:C.navy});
+rows.forEach((r,i)=>{const y=60+i*70,w=r[1]/92*620;body+=T(20,y,r[0],{size:13})+`<rect x="20" y="${y+10}" width="620" height="26" fill="${C.rule}" opacity=".35"/><rect x="20" y="${y+10}" width="${w}" height="26" fill="${C.navy}" opacity=".85"/>`+T(24+w,y+29,r[1]+' of 92  ('+Math.round(r[1]/92*100)+'%)',{size:13,fill:w>500?'#fff':C.ink,anchor:w>500?'end':'start'}).replace(`x="${24+w}"`,`x="${w>500?w+10:24+w}"`)});
+body+=T(660,80,'Interviews agree:',{bold:true,size:12,fill:C.pine})+Ls(660,98,['9 of 10 dropped something','10 of 30 changed goal','0 of 7 took a mock'],{size:12,lh:18});
+return svg(860,270,body)},
+what:'Three behaviours from the survey that shaped the product: plans break, timed practice rarely happens, and goals move.',
+read:'Bar length is the share of 92 students. The note on the right gives the interview counts that agree in direction.',
+src:'Student survey counts (I-508): 97 forms, 92 included. Interviews: 30 students in two rounds, coded counts only.',
+limit:'Self-selected sample; the two sources differ in size, so read direction, not exact gaps.',
+judge:'Links numbers to decisions without overclaiming.'});
+
+// 11 Product: evidence -> decision map
+add({id:'trace',type:'Product',title:'From evidence to decision: why each feature exists',
+fig:()=>{const rows=[['Goals move','49 of 92 changed goal; 10 of 30','Goal is an editable input'],['Plans break','64 of 92 dropped a plan; 9 of 10','Cheap restart; replan, do not remind'],['Timed practice is rare','58 of 92 had no mock; 0 of 7 took one','Timed proofs in every journey'],['AI is the first tutor','72 of 92 use AI chat; 7 of 10','Practise in the course’s own pattern']];
+let body=T(30,22,'Survey and interview finding',{bold:true,fill:C.grey,size:12})+T(330,22,'Evidence',{bold:true,fill:C.grey,size:12})+T(630,22,'Plux decision',{bold:true,fill:C.grey,size:12});
+rows.forEach((r,i)=>{const y=40+i*62;body+=B(20,y,260,48,[r[0]],{stroke:C.grey})+B(320,y,260,48,[r[1]],{stroke:C.navy,fill:'#eef2f9',size:11.5})+B(620,y,220,48,[r[2]],{stroke:C.pine,fill:'#eef5f0',size:11.5})+A(280,y+24,320,y+24)+A(580,y+24,620,y+24,{pine:true})});
+return svg(860,290,body)},
+what:'Each product decision is tied to a survey number and an interview reason, so no feature rests on opinion.',
+read:'Left to right: what students said, the numbers behind it, what we built.',
+src:'Report decision table (survey counts out of 92; interview bases shown).',
+limit:'Direction agrees across both sources; the sizes differ. Real-student results are still to come.',
+judge:'Traceability: any feature can be followed back to evidence.'});
+
+// 12 Product: what we know vs not
+add({id:'honest',type:'Product',title:'Measured, rate or not measured: an honest status board',
+fig:()=>{const items=[['Adaptation','422/422 runs pass','p'],['Conversation','60/60 runs pass','p'],['Memory','18/18 pass','p'],['Mastery','false proofs 6.7% (old rule)','r'],['Engineering: hash, p95 184 ms','pass','p'],['Real-model latency and cost','not measured','n'],['Knowledge-base accuracy audit','not measured','n'],['Activation and return','needs real students','n']];
+let body=T(20,22,'17 checks: 13 pass in every counted run, 1 is a rate, 3 not measured yet',{bold:true,fill:C.navy,size:13});
+items.forEach((r,i)=>{const x=20+(i%2)*420,y=40+Math.floor(i/2)*58,c=r[2]==='p'?C.pine:r[2]==='r'?C.amber:C.grey;body+=B(x,y,400,46,[r[0],r[1]],{stroke:c,fill:r[2]==='n'?'#f4f4f4':'#fff',dash:r[2]==='n',size:12})});
+return svg(860,285,body)},
+what:'A plain list of what has been tested, what is only a rate, and what has not been measured yet.',
+read:'Solid green box: passes in every counted run. Amber: reported as a rate. Dashed grey: not measured.',
+src:'Report section 9 (recorded evaluation results and limitations).',
+limit:'Counts are from scripted and simulated runs, not real students.',
+judge:'Shows we separate what we know from what we hope.'});
+
+// 13 Product: human review double pass strip
+add({id:'review',type:'Product',title:'Human review: every set judged twice (7,496 items)',
+fig:()=>{const parts=[['6,166 answer keys',6166,C.navy],['429 queue',429,C.grey],['494 drafts',494,C.navy],['200 links',200,C.navy],['187 audit',187,C.pine],['20 tags',20,C.navy]];let x=20,body=T(20,24,'items with two sets of verdicts',{bold:true,fill:C.navy});
+parts.forEach(p=>{const w=Math.max(p[1]/7496*820,6);body+=`<rect x="${x}" y="40" width="${w}" height="36" fill="${p[2]}" opacity=".22" stroke="${p[2]}"/>`;x+=w});
+body+=Ls(20,110,['Left to right: 6,166 answer keys · 429 review-queue items · 494 question drafts · 200 prerequisite links · 187 audit rows · 20 tag sets'],{size:12,fill:C.grey});
+body+=B(20,140,250,70,['Still open','710 answer keys held back','23 figure matches held back'],{stroke:C.grey,dash:true})+B(290,140,270,70,['Found real faults','88 of 494 drafts rejected','2 of 4 programmes missed the link bar'],{stroke:C.amber,fill:'#fff8ee'})+B(580,140,260,70,['Reviewed on a page we built','one key, one verdict, saved at','every click; own answers only'],{stroke:C.pine,fill:'#eef5f0'});
+return svg(860,235,body)},
+what:'The scale of human checking behind the gated claims, what it found, and what is still open.',
+read:'The strip is proportional: the 6,166 keys dominate. The three boxes underneath say what the review found and what is left.',
+src:'Rating files of the review page (7,496 = 6,166 + 429 + 494 + 200 + 187 + 20).',
+limit:'Agreement between the two sets is raw agreement; kappa is not informative here.',
+judge:'Not only models: people checked what the claims rest on.'});
+
+// 14 Engineering: data flow / provenance chain
+add({id:'prov',type:'Engineering',title:'Every claim traces back to a source (provenance chain)',
+fig:()=>svg(860,230,
+B(20,20,150,64,['Source','institute catalogue,','past papers'])+B(205,20,150,64,['Parse','course graph with','source, date, licence'])+B(390,20,150,64,['Check','gates G1 to G3:','shape, key, source'],{stroke:C.navy,fill:'#eef2f9'})+B(575,20,150,64,['Human review','people verify what','gates a claim'],{stroke:C.pine,fill:'#eef5f0'})+B(745,20,95,64,['Student','sees it'],{stroke:C.navy,fill:C.navy,tfill:'#fff'})+
+A(170,52,205,52)+A(355,52,390,52)+A(540,52,575,52,{pine:true})+A(725,52,745,52)+
+B(20,115,820,100,['Rules the chain enforces','a plan may only name a course or prerequisite that exists in the graph','an answer key is held back if it has no usable format or conflicts (710 held)','generated questions reach students only after code checks and review'],{stroke:C.grey,dash:true,size:12}),),
+what:'Nothing reaches a student unless it can be traced to a dated source and has passed code checks and, where a claim rests on it, a person.',
+read:'Left to right is the path of one fact; the dashed box is what the chain refuses to let through.',
+src:'Report sections 3 and 9 (knowledge base, gates, human review).',
+limit:'Only 9.4% of past-paper questions (306 of 3,268) are machine-checked so far.',
+judge:'Directly answers “where did this come from and who checked it?”'});
+
+// 15 Maths: log loss intuition
+add({id:'logloss2',type:'Maths',title:'Log loss in one picture: confident and wrong costs the most',
+ctrl:`<div class="ctrl"><label>predicted chance p <input type="range" min="0.05" max="0.95" step="0.05" value="0.7" data-k="p"> <b data-o="p">0.7</b></label></div>`,
+fig:(s)=>{const p=+s.p,X=q=>60+q*740,Y=l=>260-l*45;let d1='',d0='';for(let q=.02;q<=.98;q+=.02){d1+=(d1?'L':'M')+X(q).toFixed(1)+','+Y(-Math.log(q)).toFixed(1);d0+=(d0?'L':'M')+X(q).toFixed(1)+','+Y(-Math.log(1-q)).toFixed(1)}
+let body=P(d1,{stroke:C.pine,sw:2.4})+P(d0,{stroke:C.amber,sw:2.4})+T(300,40,'loss if the answer was right: −ln p',{fill:C.pine,size:13,bold:true})+T(560,40,'loss if wrong: −ln(1 − p)',{fill:C.amber,size:13,bold:true});
+[0,.25,.5,.75,1].forEach(q=>body+=T(X(q),284,Math.round(q*100)+'%',{anchor:'middle',size:11,fill:C.grey}));
+body+=`<line x1="${X(p)}" x2="${X(p)}" y1="30" y2="260" stroke="${C.navy}" stroke-dasharray="4 3"/><circle cx="${X(p)}" cy="${Y(-Math.log(p))}" r="5" fill="${C.pine}"/><circle cx="${X(p)}" cy="${Y(-Math.log(1-p))}" r="5" fill="${C.amber}"/>`+T(X(p)+8,Y(-Math.log(p))-8,(-Math.log(p)).toFixed(2),{size:12,fill:C.pine,bold:true})+T(X(p)+8,Y(-Math.log(1-p))-8,(-Math.log(1-p)).toFixed(2),{size:12,fill:C.amber,bold:true});
+return svg(860,310,body)},
+what:'The score used to rank models. A confident wrong prediction is punished far more than a cautious one.',
+read:'Slide the predicted chance. The green number is the loss if the student turns out right; the amber number if wrong.',
+src:'Standard definition of log loss; used in the FSRS-7 and IRT reports.',
+limit:'Teaching figure, no study data. The note at the bottom compares only to numbers in the reports.',
+judge:'Explains the main metric so the tables make sense.'});
+
+// 16 Product: decision ledger
+add({id:'ledger',type:'Product',title:'Decision ledger: what we chose and what we rejected',
+fig:()=>{const rows=[['Code builds and verifies every plan','Model drafts a plan and code checks it'],['Proof needs distinct passes and a fresh confirm','A single score threshold (falsely proved 6.7% of skills)'],['Spaced review on FSRS-7','Fixed ladder (worse than a flat guess)'],['Questions picked by IRT alone','LKT opener plus a switch (fired on 14 of 299,566 answers)'],['Interest orders the week; evidence proves','Let interest raise mastery']];
+let body=T(30,22,'We chose',{bold:true,fill:C.pine,size:12})+T(450,22,'We rejected, and why',{bold:true,fill:C.amber,size:12});
+rows.forEach((r,i)=>{const y=36+i*54;body+=B(20,y,400,44,[r[0]],{stroke:C.pine,fill:'#eef5f0',size:12})+B(440,y,400,44,[r[1]],{stroke:C.amber,fill:'#fff8ee',size:12})+A(420,y+22,440,y+22)});
+return svg(860,310,body)},
+what:'The big decisions as pairs: what we picked and the alternative we dropped, with the reason in numbers.',
+read:'Green is the choice, amber the rejected alternative.',
+src:'Report decision table; FSRS-7 and IRT reports.',
+limit:'All numbers are from public-data or simulated tests.',
+judge:'Shows design was a set of tested trade-offs, not a first guess.'});
+
+// ---- UI
+const state=JSON.parse(localStorage.getItem('diagram-studio')||'{}');
+const save=()=>localStorage.setItem('diagram-studio',JSON.stringify(state));
+let filter='All';
+const types=['All','Engineering','Maths','Statistics','Product','Picked'];
+const bar=document.getElementById('bar');
+bar.innerHTML=types.map(t=>`<button class="chip" data-t="${t}" aria-pressed="${t===filter}">${t}</button>`).join('')+'<span class="spacer"></span><button class="act" id="clear">Clear picks</button><button class="act primary" id="copy">Copy my picks</button>';
+const grid=document.getElementById('grid');
+function sliderState(d,card){const s={};card.querySelectorAll('[data-k]').forEach(e=>{s[e.dataset.k]=e.value});return s}
+function renderFig(d,card){const s=sliderState(d,card);card.querySelector('.fig').innerHTML=d.fig(s);card.querySelectorAll('[data-o]').forEach(o=>{const e=card.querySelector(`[data-k="${o.dataset.o}"]`);if(e)o.textContent=e.value})}
+function build(){grid.innerHTML='';D.forEach(d=>{const st=state[d.id]||{};const card=document.createElement('article');card.dataset.id=d.id;if(st.pick)card.classList.add('picked');
+card.innerHTML=`<div><span class="tag t-${d.type}">${d.type}</span></div><h2>${esc(d.title)}</h2>${d.ctrl||''}<div class="fig"></div>
+<details><summary>Explain it to a judge</summary><p><b>What it shows.</b> ${esc(d.what)}</p><p><b>How to read it.</b> ${esc(d.read)}</p><p><b>Where the numbers come from.</b> ${esc(d.src)}</p><p><b>What it does not show.</b> ${esc(d.limit)}</p><p><b>Why it matters.</b> ${esc(d.judge)}</p></details>
+<div class="pick"><label><input type="checkbox" ${st.pick?'checked':''}> Include</label><select><option ${st.size==='one column'?'selected':''}>one column</option><option ${(!st.size||st.size==='double column')?'selected':''}>double column</option></select><input type="text" placeholder="note for the team" value="${esc(st.note||'')}"><button class="act" data-dl>Download SVG</button></div>`;
+grid.appendChild(card);renderFig(d,card);
+card.querySelectorAll('[data-k]').forEach(e=>e.addEventListener('input',()=>renderFig(d,card)));
+const cb=card.querySelector('input[type=checkbox]'),sel=card.querySelector('select'),note=card.querySelector('input[type=text]');
+const upd=()=>{state[d.id]={pick:cb.checked,size:sel.value,note:note.value};card.classList.toggle('picked',cb.checked);save();applyFilter()};
+cb.addEventListener('change',upd);sel.addEventListener('change',upd);note.addEventListener('input',upd);
+card.querySelector('[data-dl]').addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([card.querySelector('svg').outerHTML],{type:'image/svg+xml'}));a.download=d.id+'.svg';a.click()});
+})}
+function applyFilter(){[...grid.children].forEach(c=>{const d=D.find(x=>x.id===c.dataset.id);const st=state[d.id]||{};c.style.display=(filter==='All'||d.type===filter||(filter==='Picked'&&st.pick))?'':'none'})}
+bar.addEventListener('click',e=>{const t=e.target.closest('.chip');if(t){filter=t.dataset.t;bar.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===t));applyFilter()}
+ if(e.target.id==='clear'){Object.keys(state).forEach(k=>delete state[k]);save();build();applyFilter()}
+ if(e.target.id==='copy'){const out=D.filter(d=>(state[d.id]||{}).pick).map(d=>`- ${d.id}: ${d.title} [${state[d.id].size}]${state[d.id].note?' - '+state[d.id].note:''}`).join('\n')||'(nothing picked)';navigator.clipboard.writeText(out).then(()=>{e.target.textContent='Copied';setTimeout(()=>e.target.textContent='Copy my picks',1500)},()=>prompt('Copy this list',out))}});
+build();applyFilter();
+</script>
+</body>
+</html>
