@@ -1382,3 +1382,11 @@ html[data-edition='mvp'], html[data-edition='mvp'] body { overflow-x: clip; }
 .board-sayback { position: absolute; left: 0; right: 0; margin-inline: auto; width: max-content; bottom: 178px; z-index: 33; display: flex; gap: 8px; }
 .bp-said { margin: 0 0 12px; font-size: 14px; line-height: 1.5; color: rgb(var(--paper-rgb) / 0.8); }
 .bp-q .katex, .bp-opt .katex, .bp-sol .katex, .bp-said .katex { font-size: 1.05em; }
+
+/* Board tour (6 Dec): two try-it steps, kept small. */
+.mv-demo-space .ui-kbd.on { background: rgb(76 175 125 / 0.22); border-color: #4caf7d; }
+.mv-demo.mv-demo-check { display: grid; grid-template-columns: 1fr; gap: 10px; justify-items: center; width: min(340px, 100%); margin-inline: auto; }
+.mv-demo-check p { margin: 0; font-size: 15px; color: rgb(var(--paper-rgb) / 0.85); }
+.mv-demo-check > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; }
+.mv-demo-check .bp-opt { justify-content: center; padding: 9px 10px; }
+.mv-demo-check small { font-size: 12.5px; color: rgb(var(--paper-rgb) / 0.62); min-height: 1.4em; text-align: center; }

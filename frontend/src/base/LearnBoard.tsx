@@ -114,6 +114,8 @@ function createBoard(mvp = false, showTour = true) {
     drawingOut: false,
     loadingSteps: [] as string[],
     introAt: 0,
+    /** The tour's two try-it steps: Space or / pressed on step 2, the sample question answered on step 4. */
+    introTried: { talk: false, pick: null as number | null },
     stage: 'none' as Stage,
     boardsOpen: false,
     drawerOpen: false,
@@ -216,10 +218,10 @@ function createBoard(mvp = false, showTour = true) {
   /* /mvp: one short line a step; the demo under it does the explaining (taste.md: objects, not paragraphs). */
   const INTRO = mvp
     ? [
-        { art: 'book', t: 'I teach out loud', s: 'Sound on.' },
-        { art: 'query', t: 'Cut in any time', s: 'Hold Space, or type.' },
-        { art: 'tree', t: 'Ask anything', s: 'Why, lost, or a new topic.' },
-        { art: 'shield', t: 'Then you prove it', s: 'One on your own moves the card.' }
+        { art: 'book', t: 'I teach out loud', s: 'I ask, then answer. Sound on.' },
+        { art: 'query', t: 'Cut in any time', s: 'Try it: hold Space, or press /.' },
+        { art: 'tree', t: 'Just say it', s: 'Plain words work.' },
+        { art: 'shield', t: 'Then a quick check', s: 'Try one: tap an answer.' }
       ]
     : [
         { art: 'book', t: 'I talk to you', s: 'Turn your sound on. I teach out loud and write as I go.' },
@@ -1856,6 +1858,23 @@ function createBoard(mvp = false, showTour = true) {
   const inField = (e: KeyboardEvent) => ['INPUT', 'TEXTAREA'].includes((e.target as HTMLElement).tagName)
 
   function onKeyDown(e: KeyboardEvent) {
+    if (S.phase === 'intro' && mvp) {
+      if (S.introAt === 1 && (e.code === 'Space' || e.key === '/')) {
+        e.preventDefault()
+        S.introTried.talk = true
+        face.current?.react('nod')
+        return
+      }
+      if (S.introAt === 3 && /^[abc]$/i.test(e.key)) {
+        S.introTried.pick = e.key.toLowerCase().charCodeAt(0) - 97
+        return
+      }
+      if (e.key === 'Enter' || e.key === 'ArrowRight') {
+        e.preventDefault()
+        nextIntro()
+      }
+      return
+    }
     if (e.key === 'Escape') {
       if (S.reply && !S.typing) S.reply = null
       else if (S.browsing) backToLesson()
@@ -2265,7 +2284,7 @@ export default function LearnBoard({ card }: { card?: string }) {
               </p>
               <h2>{INTRO[S.introAt]!.t}</h2>
               <p className="mv-intro-hand">{INTRO[S.introAt]!.s}</p>
-              <IntroDemo art={INTRO[S.introAt]!.art} />
+              <IntroDemo art={INTRO[S.introAt]!.art} talked={S.introTried.talk} picked={S.introTried.pick} onPick={(k) => (S.introTried.pick = k)} />
               <div className="mv-intro-acts">
                 <button className="pill accent" onClick={b.nextIntro} autoFocus>
                   {S.introAt < INTRO.length - 1 ? 'Next' : 'Let’s go'} <Icon name="arrow" size={16} />
@@ -2817,7 +2836,7 @@ export default function LearnBoard({ card }: { card?: string }) {
         )}
 
         {/* Plux's answer to what the student just typed or said: on the Board until closed. */}
-        {S.reply && !S.browsing && (
+        {S.reply && !S.browsing && phase !== 'intro' && (
           <div className="board-reply" role="status" aria-live="polite">
             <button className="board-reply-x" aria-label="Close" onClick={() => (S.reply = null)}>
               <Icon name="close" size={16} />
@@ -3748,7 +3767,7 @@ function SceneEnd({ b }: { b: Board }) {
 }
 
 /** The Board intro's live demos (/mvp): each is the thing itself, small. Pure CSS motion; still under reduced motion. */
-function IntroDemo({ art }: { art: string }) {
+function IntroDemo({ art, talked, picked, onPick }: { art: string; talked: boolean; picked: number | null; onPick: (k: number) => void }) {
   if (art === 'book')
     return (
       <div className="mv-demo mv-demo-voice" aria-hidden="true">
@@ -3759,28 +3778,34 @@ function IntroDemo({ art }: { art: string }) {
     )
   if (art === 'query')
     return (
-      <div className="mv-demo mv-demo-space" aria-hidden="true">
-        <kbd className="ui-kbd">Hold Space</kbd>
-        <span>“wait, why log n?”</span>
+      <div className="mv-demo mv-demo-space">
+        <kbd className={cx('ui-kbd', { on: talked })}>{talked ? 'Got it' : 'Space'}</kbd>
+        <span>{talked ? 'That’s all it takes. I stop and listen.' : 'or  /  to type'}</span>
       </div>
     )
   if (art === 'tree')
     return (
       <div className="mv-demo mv-demo-chips" aria-hidden="true">
-        {['Why?', 'I’m lost', 'Show an example', 'Can we do graphs?'].map((t, i) => (
+        {['pause', 'next', 'slower', 'why?', 'show me'].map((t, i) => (
           <span key={t} className="pill small" style={{ '--i': i } as CSSProperties}>
-            {t}
+            “{t}”
           </span>
         ))}
       </div>
     )
+  const opts = ['10', '11', '01']
   return (
-    <div className="mv-demo mv-demo-prove" aria-hidden="true">
-      {['Lesson', 'Practice', 'On your own'].map((t, i) => (
-        <span key={t} className={i === 2 ? 'ui-status' : undefined} data-state={i === 2 ? 'done' : undefined} style={{ '--i': i } as CSSProperties} data-last={i === 2 || undefined}>
-          {t}
-        </span>
-      ))}
+    <div className="mv-demo mv-demo-check">
+      <p>2 in binary is…</p>
+      <div>
+        {opts.map((o, k) => (
+          <button key={o} className={cx('bp-opt', { right: picked !== null && k === 0, wrong: picked === k && k !== 0 })} disabled={picked !== null} onClick={() => onPick(k)}>
+            <b>{'ABC'[k]}</b>
+            <span>{o}</span>
+          </button>
+        ))}
+      </div>
+      <small>{picked === null ? 'Or press A, B or C. You can say it too.' : picked === 0 ? 'Right. That’s how every check works.' : 'Not quite: it’s 10. I always show why.'}</small>
     </div>
   )
 }
