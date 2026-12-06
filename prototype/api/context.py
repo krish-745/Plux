@@ -41,7 +41,7 @@ MSG_OVERHEAD = 4  # tokens per message for role and framing
 
 # Section caps in estimated tokens (§2.5). H and passages come from settings.
 CAPS = {"S0": 1200, "S1": 250, "S2": 800, "S3_index": 600, "S3_notes": 200, "S4": 2000, "gap": 200,
-        "V_plan": 1100, "V_page": 150, "V_focus": 250, "V_memory": 400, "V_message": 400,
+        "V_plan": 1500, "V_page": 150, "V_focus": 250, "V_memory": 400, "V_message": 400,
         "habits": 120, "notebook": 300}  # T227 (G-5): weekly habit facts, context only
 NEVER_CUT = ("S0", "S1", "S2", "V_plan", "V_page", "V_message")
 PASSAGE_FLOOR = 600
@@ -674,6 +674,32 @@ def path_ahead(w, sid: str, plan: dict) -> list[dict]:
             for s, cs in sorted(plan.get("semesters", {}).items(), key=lambda x: int(x[0])) if int(s) >= cur]
 
 
+def week_days(w, sid: str, plan: dict) -> dict:
+    """6 Dec: the week day by day, from the same riff_pages.plan_days the Plan page draws, so "what's on Tuesday" gets the
+    sessions the student sees there. Today first, then the next six days. Falls back to the week's topic names if the
+    day placement fails, so a turn never loses the plan."""
+    from datetime import date
+
+    from prototype.api import riff_pages
+
+    try:
+        pd = riff_pages.plan_days(w, sid)
+    except Exception as e:  # noqa: BLE001 - the plan still goes in, without days
+        log.warning("context: plan_days failed for %s: %s", sid, e)
+        return {"topics": [b["micro"] for b in plan.get("week", {}).get("blocks", [])][:12]}
+
+    def label(on: str) -> str:
+        d = date.fromisoformat(on)
+        return f"{riff_pages.WEEKDAYS[d.weekday()]} {d.day} {d.strftime('%b')}"
+
+    out: dict = {"today": label(pd["today"]),
+                 "days": [{"day": label(d["on"]), "sessions": [{"t": s["t"][:48], "m": s["m"]} for s in d["sessions"]]}
+                          for d in pd["days"]]}
+    if pd.get("unscheduled"):
+        out["not_placed"] = [u["name"][:48] for u in pd["unscheduled"]][:6]
+    return out
+
+
 def plan_of(w, sid: str) -> dict:
     from prototype.api import practice_gap, views
 
@@ -682,7 +708,7 @@ def plan_of(w, sid: str) -> dict:
     r = views.readiness(w, sid)
     evs = w.store.events(sid)[-3:]
     return {"plan_version": v, "this_semester_courses": plan["semesters"].get(sem, []),
-            "this_week_topics": [b["micro"] for b in plan.get("week", {}).get("blocks", [])][:12],
+            "this_week_days": week_days(w, sid, plan),
             "path_ahead": path_ahead(w, sid, plan),
             "goal_coverage": (plan.get("coverage") or {}).get("level"),
             "gaps": practice_gap.gaps_for(w, sid),  # X5: good in practice, weak in recent exams
