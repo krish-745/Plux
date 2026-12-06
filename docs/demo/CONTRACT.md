@@ -28,6 +28,8 @@ Demo date Wed 21 Oct 2026 (`FUNDA_DEMO_DATE=2026-10-21`). Mon 19 and Tue 20 are 
   The core loop's semester planner is the default and carries the elective-slot and remaining-credits ceilings
   (core_loop_semester, 6 Dec): S037 at 0 slots has no CBX course, and 0 credits is blocked (nearest 121), as the old
   solver did (`test_core_loop_semester.py -k s037`). `P1_SEMESTER_PLANNER=p1_3` still selects the old solver.
+  `P1_WEEK_PLANNER=p1_3` (6 Dec): with the core loop's week planner N01's week read 120 of 480 min; with the flag the
+  weeks match section 4 again (N01 479 min in 42 sessions; S037 at 4 h, 240 min in 21).
   Then `POST /api/admin/reset` once (about 5 minutes; with DEMO_HISTORY=1 it replays two weeks of history).
 - Web: `FUNDA_API=<api> NEXT_PUBLIC_STRICT_LIVE=1 NEXT_PUBLIC_DEMO_HIDE_UNBUILT=1 next build && next start`.
 - One warm-up ask after any API start (the first model turn can hit the round cutoff). Then a New chat.
@@ -171,8 +173,8 @@ v2-final's "onboarding when nobody is chosen" applies only when the lock is off.
     base-conversion topic) and asks "say it back in one line" at once.
   - Plan for the demo: teach from a written "For your goal" lesson, then one "your turn" at the end.
   - Proposed fixes: a review opens as a check card; no borrowed scene; a reply line on the board.
-- Admin case 8 shows the engine's "source: unsourced, needs confirmation". That's deliberate (`engine2/rule_levers.py`,
-  and its test pins it). Proposed: hide that line on Admin only.
+- Admin case 8: the engine's "source: unsourced, needs confirmation" stays in the engine (`engine2/rule_levers.py`,
+  its test pins it); Admin shows the rule without it (`ruleWords` in AdminCases.tsx, 6 Dec).
 - Plan week: on a busy week the line "69 min a day keeps the week at 8 h" overlaps the minute labels for Today and Thu.
 - Plan's side list: the Goals and Every card links didn't respond to a scripted click by exact text (they did by hand).
 - Today's 4th pack tile has no backend field. A course's feeds list only 6 topics, so a 7th-topic notebook entry files
