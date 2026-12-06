@@ -1036,6 +1036,9 @@ class World:
         out: dict[str, dict] = {}
         with self.lock:
             for sid in sids:
+                if self.store.latest_plan(sid) is None:  # no plan to rebuild (e.g. past the planning horizon)
+                    out[sid] = {"status": "no_plan", "version": None}
+                    continue
                 try:
                     self._at(sid)
                     r = self.buddy._replan_macro(sid, triggers.T7, reason)

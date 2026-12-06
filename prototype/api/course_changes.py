@@ -1073,9 +1073,13 @@ def _registration_updates(cs: ChangeSet, sids: list[str]) -> tuple[dict[str, lis
 
 
 def _kept_registered(cs: ChangeSet, sids: list[str]) -> list[str]:
-    """Keep a student's current plan when a course is removed or hidden mid-semester."""
+    """Keep a student's current plan when a course she is registered for this semester is removed, hidden or moved
+    to another semester mid-semester: the registration holds until the semester ends (a hard rule in the planner),
+    so re-planning her against the moved course is infeasible (found 6 Dec: CSX19 to semester 6 left 13 semester-5
+    students with RulesInfeasible OFFERED_CSX19)."""
     affected = {op.id for op in cs.ops if isinstance(op, RemoveCourse)
-                or isinstance(op, SetAvailable) and not op.available}
+                or isinstance(op, SetAvailable) and not op.available
+                or isinstance(op, SetCourse) and op.semester is not None}
     if not affected or not sids:
         return []
     with db.cursor() as cur:
@@ -1119,6 +1123,9 @@ def apply(cs: ChangeSet, follow_up: bool = True) -> dict:
         if follow_up:
             out["follow_up"] = _safe_after(cs.graph, out["planner"]["reload"], sids,
                                            f"the catalogue changed: {cs.title}", registrations_after)
+            failed = ((out["follow_up"] or {}).get("replan_summary") or {}).get("message")
+            if failed:  # never silent: the apply answer names the students left on their old plan
+                out["warnings"] = [*(out.get("warnings") or []), failed]
         return out
 
 
@@ -1287,8 +1294,22 @@ def after_change(graph: str, planner: bool, sids: list[str], reason: str,
         if sids:
             w = _world()
             out["replans"] = w.admin_replan([s for s in sids if s in w.student_ids], reason)
+            out["replan_summary"] = replan_summary(out["replans"])
     out["seconds"] = round(time.monotonic() - t0, 2)
     return out
+
+
+def replan_summary(replans: dict[str, dict]) -> dict:
+    """Counts by outcome and every student whose plan could not be rebuilt, with why (kept on the old plan)."""
+    counts: dict[str, int] = {}
+    for r in replans.values():
+        counts[r.get("status") or "failed"] = counts.get(r.get("status") or "failed", 0) + 1
+    failed = [{"student": sid, "status": r.get("status"), "error": r.get("error")}
+              for sid, r in sorted(replans.items()) if r.get("status") in ("failed", "invalid")]
+    line = (f"{len(failed)} student plan{'s' if len(failed) != 1 else ''} could not be rebuilt and kept the old plan: "
+            + ", ".join(f"{f['student']} ({f['error']})" for f in failed[:5]) + ("..." if len(failed) > 5 else "")
+            ) if failed else None
+    return {"counts": counts, "failed": failed, "message": line}
 
 
 def refresh_readers() -> None:
@@ -1493,8 +1514,12 @@ def _log_edit(change_id: int, title: str, what: str, status: str, follow_up: dic
     """T256: every apply and undo from the admin console leaves a row in the admin edit log (p1_admin_edits). Source
     'course-changes' keeps reset from trying to restore it: reset undoes the change sets themselves."""
     try:
-        rp = [{"student": sid, "status": r.get("status"), "version": r.get("version")}
+        rp = [{"student": sid, "status": r.get("status"), "version": r.get("version"),
+               **({"error": r["error"]} if r.get("error") else {})}
               for sid, r in ((follow_up or {}).get("replans") or {}).items() if isinstance(r, dict)][:300]
+        failed = ((follow_up or {}).get("replan_summary") or {}).get("message")
+        if failed:  # the status stays (readers filter on it); the message names who kept the old plan
+            title = f"{title}. {failed}"
         with db.cursor() as cur:
             cur.execute("INSERT INTO p1_admin_edits (source, kind, target, what, before, after, replans, status, message) "
                         "VALUES ('course-changes','course',%s,%s,NULL,%s,%s,%s,%s)",
