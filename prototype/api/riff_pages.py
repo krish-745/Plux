@@ -18,7 +18,7 @@ from datetime import date
 from fastapi import APIRouter, HTTPException
 from psycopg.types.json import Jsonb
 
-from prototype.api import calendar_research, calendar_student, challenges, db, goal_graphs, kg_read, progress, topic_course, views
+from prototype.api import calendar_research, challenges, db, goal_graphs, kg_read, progress, topic_course, views
 from prototype.api.engine import world
 from prototype.api.explain import goal_name, topic_name
 
