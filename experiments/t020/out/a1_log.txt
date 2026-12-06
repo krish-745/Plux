@@ -1,10 +1,10 @@
 Traceback (most recent call last):
   File "<frozen runpy>", line 203, in _run_module_as_main
   File "<frozen runpy>", line 88, in _run_code
-  File "/home/sarvesh/funda-interiit/experiments/t020/a1_mastery.py", line 170, in <module>
+  File "experiments/t020/a1_mastery.py", line 170, in <module>
     main()
     ~~~~^^
-  File "/home/sarvesh/funda-interiit/experiments/t020/a1_mastery.py", line 157, in main
+  File "experiments/t020/a1_mastery.py", line 157, in main
     res["arms"][n] = {"complexity": M.A1_COMPLEXITY[n], "metrics": met}
                                     ~~~~~~~~~~~~~~~^^^
 KeyError: 'kt_v6'

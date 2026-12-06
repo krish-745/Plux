@@ -52,7 +52,7 @@ class EmpiricalWorldTest(unittest.TestCase):
         self.assertEqual(ew.diagnostics(ref, ref)["conditional_score_mean_absolute_error"], 0)
 
     def test_real_data_smoke_if_available(self):
-        path = Path("/home/sarvesh/Downloads/forget_se.csv")
+        path = Path.home() / "Downloads" / "forget_se.csv"
         if not path.exists():
             self.skipTest("supplied FORGET-SE file unavailable")
         report = ew.run(path, 17)
