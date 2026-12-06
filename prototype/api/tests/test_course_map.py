@@ -333,7 +333,7 @@ def test_a_topic_added_to_a_course_of_the_same_set_is_mapped(client, monkeypatch
 
 
 def test_skill_name_seed_is_read_without_calling_the_embedder(tmp_path, monkeypatch):
-    import base64, gzip, struct
+    import base64, struct
 
     import numpy as np
     from kb import vectors
@@ -344,9 +344,11 @@ def test_skill_name_seed_is_read_without_calling_the_embedder(tmp_path, monkeypa
     monkeypatch.setattr(course_map, "_cache", {})
     monkeypatch.setattr(course_map, "_seeded", set())
     (tmp_path / model).mkdir()
-    with gzip.open(course_map.seed_path(model), "wt", encoding="utf-8") as f:
-        f.write(f"# {model}\n")
-        f.write(f"{vectors.sha('Known')}\t{base64.b64encode(struct.pack('<3e', 1, 0, 0)).decode()}\n")
+    seed_vec = np.asarray([1, 0, 0], dtype=np.float32).astype(np.float16)
+    path = course_map.seed_path(model)
+    path.write_text(json.dumps({"model": model, "vectors": {
+        vectors.sha("Known"): base64.b64encode(struct.pack("<3e", *seed_vec)).decode(),
+    }}), encoding="utf-8")
     calls = []
     from prototype.api import retrieve
 
@@ -356,18 +358,25 @@ def test_skill_name_seed_is_read_without_calling_the_embedder(tmp_path, monkeypa
 
     monkeypatch.setattr(retrieve, "door_embedder", door_embedder)
     out = course_map._embed(["Known"])
-    assert calls == [] and np.allclose(out[0], [1, 0, 0])
+    assert calls == [] and np.array_equal(out[0], seed_vec.astype(np.float32))
     out = course_map._embed(["Known", "New"])  # only the text the seed lacks is embedded
     assert calls == [["New"]] and np.allclose(out[1], [0, 1, 0])
 
 
 def test_a_seed_for_another_model_is_ignored(tmp_path, monkeypatch, caplog):
+    import json
+
     from kb import vectors
 
     monkeypatch.setattr(vectors, "PART_SEED_DIR", tmp_path)
     monkeypatch.setattr(course_map, "_seeded", set())
     assert course_map._load_seed("absent@3") == 0
     assert "no skill-name vector seed" in caplog.text
+    mismatch = course_map.seed_path("expected@3")
+    mismatch.parent.mkdir()
+    mismatch.write_text(json.dumps({"model": "other@3", "vectors": {}}), encoding="utf-8")
+    assert course_map._load_seed("expected@3") == 0
+    assert "is not for expected@3" in caplog.text
 
 
 def test_a_course_says_which_goals_need_its_skills_and_when_none_do(client):

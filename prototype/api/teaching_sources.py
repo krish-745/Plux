@@ -17,22 +17,21 @@ REQUIRED = FIELDS - {"item_source", "passage_id", "method", "page", "span", "url
 def _published(path, revision):
     by_item = {}
     try:
-        with path.open(encoding="utf-8") as stream:
-            for line in stream:
-                if not line.strip():
-                    continue
-                row = json.loads(line)
-                if row.get("_sample_placeholder") or not REQUIRED <= row.keys():
-                    continue
-                role = row["role"]
-                allowed = ("auto", "approved") if role == "teach" else ("approved",)
-                if (role not in ROLES or row["review_state"] not in allowed or row["provenance"] not in PROVENANCE
-                        or row["status"] not in {"internal", "ship", "ship_nc", "link"}
-                        or type(row["confidence"]) not in {int, float} or not 0 <= row["confidence"] <= 1
-                        or not isinstance(row["item_id"], str) or not isinstance(row["source_id"], str)):
-                    continue
-                public = {key: value for key, value in row.items() if key in FIELDS}
-                by_item.setdefault(row["item_id"], []).append(public)
+        rows = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(rows, list):
+            raise ValueError("Teaching source export must be a JSON array")
+        for row in rows:
+            if row.get("_sample_placeholder") or not REQUIRED <= row.keys():
+                continue
+            role = row["role"]
+            allowed = ("auto", "approved") if role == "teach" else ("approved",)
+            if (role not in ROLES or row["review_state"] not in allowed or row["provenance"] not in PROVENANCE
+                    or row["status"] not in {"internal", "ship", "ship_nc", "link"}
+                    or type(row["confidence"]) not in {int, float} or not 0 <= row["confidence"] <= 1
+                    or not isinstance(row["item_id"], str) or not isinstance(row["source_id"], str)):
+                continue
+            public = {key: value for key, value in row.items() if key in FIELDS}
+            by_item.setdefault(row["item_id"], []).append(public)
         for rows in by_item.values():
             rows.sort(key=lambda row: (ROLES[row["role"]], PROVENANCE[row["provenance"]],
                                        -row["confidence"], row["source_id"]))
