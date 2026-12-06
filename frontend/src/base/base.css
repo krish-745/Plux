@@ -1390,3 +1390,14 @@ html[data-edition='mvp'], html[data-edition='mvp'] body { overflow-x: clip; }
 .mv-demo-check > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; }
 .mv-demo-check .bp-opt { justify-content: center; padding: 9px 10px; }
 .mv-demo-check small { font-size: 12.5px; color: rgb(var(--paper-rgb) / 0.62); min-height: 1.4em; text-align: center; }
+
+/* Board glass pass (6 Dec): quiet pills that float over the drawing get a real surface (tint + blur), so the board and
+   the ASCII ground never show through their words; a bubble pushed behind a side question steps away instead of
+   sitting half see-through under the panel. */
+.board-ask .pill.ghosted, .board-sayback .pill.ghosted, .board-sayback .pill { background: rgb(var(--ground-rgb) / 0.72); border: 1px solid rgb(var(--paper-rgb) / 0.12); box-shadow: var(--glass-near); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
+@media (hover: hover) { .board-ask .pill.ghosted:hover, .board-sayback .pill:hover { background: rgb(var(--ground-rgb) / 0.86); color: var(--text); } }
+.bubble.behind { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 200ms ease, visibility 0s linear 200ms, transform 280ms var(--ease-settle); }
+.board-coach { text-shadow: 0 1px 8px rgb(var(--ground-rgb) / 0.9); }
+
+/* Say it back (6 Dec fix): one row only, where Check my answer used to sit; nothing else stacks on it. */
+.board-sayback { bottom: 128px; }

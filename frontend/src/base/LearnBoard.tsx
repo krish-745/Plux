@@ -45,9 +45,8 @@ import { Voice } from '@/agent/fx'
 import { missStart, stampFor, type Stamp } from '@/scenes/arc'
 import { isCached, loadScene, prewarm, type Generate, type Loaded, type LoadStep } from '@/scenes/source'
 import { STOCK, stockFor } from '@/scenes/stock'
-import LiveWait from './LiveWait'
-import { SkillCoin, cardOf, familyArt, kindArt, topicFamily, type Course, type FamilyKey } from '@/base/cards'
-import { SET, type SetCard } from '@/base/cards/set'
+import { SkillCoin, cardOf } from '@/base/cards'
+import { SET } from '@/base/cards/set'
 import { boardHref } from '@/live/href'
 import { gradeSayBack } from '@/scenes/validate'
 import { SOURCES, acceptNotes, declineNotes, draftNotes, isSaved, isStored, isUnsent, makeNotes, notebook, notes, saveLessonLine, saveScene, saveSide } from '@/mvp/notebook'
@@ -2020,8 +2019,6 @@ export default function LearnBoard({ card }: { card?: string }) {
   const [b] = useState(() => createBoard(mvp, !card))
   const S = b.S
   const starts = S.phase === 'idle' && mvp ? lessonCards() : { rows: [], starters: [] }
-  const liveStarts = useLiveStarts(!!mvp && !card)
-  const mine = liveStarts.rows
   /* a chosen student's own counts (rewards: weeks kept, chalk to spend), never the demo persona's */
   const own = !!chosenSid() && strictLive()
   useTrack(top)
@@ -2328,46 +2325,16 @@ export default function LearnBoard({ card }: { card?: string }) {
           </section>
         ) : phase === 'idle' ? (
           /* Empty board: also the new-board screen. Image, text or voice all start from the dock. */
-          <section className="idle">
+          <section className={cx('idle', { 'idle-hero': mvp && own })}>
             <h2 className="board-q fade-up">What are we working out?</h2>
             <p className="fade-up idle-sub" style={{ '--i': 1 } as CSSProperties}>
-              Snap a problem, type it or just say it. Or pick up where you left off.
+              {mvp && own ? 'Pick a lesson and I’ll teach it out loud. Or just ask me anything.' : 'Snap a problem, type it or just say it. Or pick up where you left off.'}
             </p>
             {mvp ? (
               <>
-                {mine ? <>
-                <div className="cards">
-                  {mine.slice(0, 3).map((l, i) => (
-                    <a key={l.topic} className="fade-up card row-card" style={{ '--i': i + 2 } as CSSProperties} href={`#board/${encodeURIComponent(l.topic)}`}>
-                      <span className={cx('tile art', ['blue', 'pis', 'lav', 'mar'][i % 4])} style={!l.card && l.family ? { background: `url(${familyArt(l.family)}) center / cover` } : undefined}>
-                        {l.card ? <SkillCoin c={l.card} s={64} /> : <img src={kindArt('step')} alt="" width={64} height={64} style={{ objectFit: 'contain' }} />}
-                      </span>
-                      <span className="row-copy">
-                        <b>
-                          {l.name}
-                          <em className={cx('mv-row-why', { first: i === 0 })}>{l.why}</em>
-                        </b>
-                        <small>{l.line}</small>
-                      </span>
-                      <span className="row-c">
-                        <Icon name="chev" size={16} />
-                      </span>
-                    </a>
-                  ))}
-                </div>
-                <LessonCatalogue />
-                {mine.length > 3 && (
-                  <div className="any fade-up" style={{ '--i': 7 } as CSSProperties}>
-                    {mine.slice(3).map((t) => <a key={t.topic} href={`#board/${encodeURIComponent(t.topic)}`}>{t.name}</a>)}
-                  </div>
-                )}
-                </> : own ? (
-                  /* strict live, a chosen student: their own steps or a wait, never the demo persona's lessons */
-                  liveStarts.failed ? (
-                    <p className="fade-up idle-sub" role="alert" style={{ '--i': 2 } as CSSProperties}>
-                      Your lessons didn’t load. <button type="button" className="pill small ghosted" onClick={liveStarts.retry}>Try again</button>
-                    </p>
-                  ) : <LiveWait what="your lessons" compact />
+                {own ? (
+                  /* a chosen student: only the drawn lessons, by group, in the middle of the Board (6 Dec, product lead) */
+                  <LessonCatalogue hero />
                 ) : <>
                 <div className="cards">
                   {starts.rows.map((l, i) => (
@@ -2626,7 +2593,7 @@ export default function LearnBoard({ card }: { card?: string }) {
             </>
             )}
 
-            {stage === 'sayback' && !S.practice && (
+            {stage === 'sayback' && !S.practice && !mvp && (
               <button className={cx('pill accent check-my fade-up', { dull: !S.draft.trim() })} onClick={b.submit}>
                 Check my answer
               </button>
@@ -2828,7 +2795,7 @@ export default function LearnBoard({ card }: { card?: string }) {
         {/* Say it back in a full lesson: a way forward by click too (Check, or Skip). */}
         {stage === 'sayback' && phase === 'lesson' && !S.practice && S.scene && !S.browsing && (
           <div className="board-sayback">
-            <button className={cx('pill small', { dull: !S.draft.trim() })} onClick={() => (S.draft.trim() ? b.submit() : b.openTyping())}>
+            <button className={cx('pill small accent', { dull: !S.draft.trim() && S.typing })} onClick={() => (S.draft.trim() ? b.submit() : b.openTyping())}>
               {S.draft.trim() ? 'Check my answer' : 'Type my answer'}
             </button>
             <button className="pill small ghosted" onClick={() => b.command('skip')}>Skip</button>
@@ -2850,7 +2817,7 @@ export default function LearnBoard({ card }: { card?: string }) {
         )}
 
         {/* Ask the professor: a plan change Plux proposed (the student decides), and one-tap asks once a lesson is said back. */}
-        {(S.change || ((phase === 'done' || stage === 'sayback') && !S.browsing && !S.practice)) && (
+        {(S.change || (phase === 'done' && !S.browsing && !S.practice)) && (
           <div className="board-ask" style={{ position: 'absolute', left: '50%', bottom: phase === 'done' ? 40 : 128, transform: 'translateX(-50%)', zIndex: 30, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10, maxWidth: 'min(640px, calc(100vw - 32px))' }}>
             {S.change && (
               <div className="bubble" role="status" style={{ display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'flex-start' }}>
@@ -2863,7 +2830,7 @@ export default function LearnBoard({ card }: { card?: string }) {
                 )}
               </div>
             )}
-            {(phase === 'done' || stage === 'sayback') && !S.change && !S.practice && (
+            {phase === 'done' && !S.change && !S.practice && (
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', justifyContent: 'center' }}>
                 {['Explain it another way', 'Give me a practice question', 'Add this to my plan'].map((q) => (
                   <button key={q} className="pill small ghosted" onClick={() => b.liveTurn(q)}>
@@ -3298,8 +3265,6 @@ const STRENGTH: Record<Strength, string> = { strong: 'Strong', medium: 'Medium',
 /** A chosen student's own starts (strict live): tonight's step and the other open steps from GET /today, each drawn with
  *  its skill card's art from /model `card`, or the step kind's art when no card covers the topic. A row opens that topic's
  *  lesson over the live channel (the card effect below). */
-type LiveStart = { topic: string; name: string; why: string; line: string; card: SetCard | null; family?: FamilyKey }
-type LiveStep = { topic?: string; topic_name?: string; why?: string; reason_words?: string; minutes?: number }
 const liveNames = new Map<string, string>()
 type ModelTopic = { topic: string; card?: string | null; for_goal?: boolean; claimed_level?: string | null; diagnostic_pct?: number | null }
 let modelAsk: { sid: string; p: Promise<{ topics?: ModelTopic[] }> } | null = null
@@ -3312,40 +3277,6 @@ function studentModel(sid: string) {
   }
   return modelAsk.p
 }
-function useLiveStarts(on: boolean): { rows: LiveStart[] | null; failed: boolean; retry: () => void } {
-  const [rows, setRows] = useState<LiveStart[] | null>(null)
-  const [failed, setFailed] = useState(false)
-  const [tries, setTries] = useState(0)
-  useEffect(() => {
-    const sid = chosenSid()
-    if (!on || !sid || !strictLive()) return
-    let off = false
-    setFailed(false)
-    const base = `/api/students/${encodeURIComponent(sid)}`
-    void Promise.all([
-      get<{ step?: LiveStep | null; alternatives?: LiveStep[] }>(`${base}/today?minutes=10`),
-      studentModel(sid),
-      /* the week's sessions name their courses: a card-less step's subject field (base/cards/family.ts); a failure leaves the kind's own look */
-      get<{ days?: { sessions: { t: string; card?: string; course?: string | null; course_code?: string | null }[] }[] }>(`${base}/plan/days`).catch(() => null),
-    ]).then(([t, m, wk]) => {
-      const courses: Course[] = (wk?.days ?? []).flatMap((d) => d.sessions.filter((x) => x.course || x.course_code).map((x) => ({ code: x.course_code, name: x.course, feeds: [x.t, ...(x.card ? [x.card] : [])] })))
-      if (off) return
-      const cards = new Map((m.topics ?? []).filter((x) => x.card).map((x) => [x.topic, x.card!]))
-      const seen = new Set<string>()
-      const steps = [t.step, ...(t.alternatives ?? [])].filter((x): x is LiveStep & { topic: string } => !!x?.topic && !seen.has(x.topic) && !!seen.add(x.topic))
-      setRows(steps.slice(0, 6).map((x, i) => {
-        const name = x.topic_name ?? x.topic.replace(/_/g, ' ')
-        liveNames.set(x.topic, name)
-        const id = cards.get(x.topic)
-        const full = !!stockFor(x.topic) || Object.values(SKILL_OF).includes(x.topic)
-        return { topic: x.topic, name, why: i === 0 ? 'Tonight’s step' : 'Also open', line: [x.reason_words ? x.reason_words[0]!.toUpperCase() + x.reason_words.slice(1) : x.why ?? 'Start from the first step', x.minutes ? `${x.minutes} min` : '', full ? 'Full lesson' : 'Explain + practice'].filter(Boolean).join(' · '), card: (id && SET.find((k) => k.id === id)) || null, family: topicFamily({ card: id, topic: x.topic, name }, courses) }
-      }))
-    }).catch(() => { if (!off) setFailed(true) })
-    return () => void (off = true)
-  }, [on, tries])
-  return { rows, failed, retry: () => setTries((n) => n + 1) }
-}
-
 /** The new-board list on /mvp (review B5): the chosen student's own cards that a lesson teaches, the plan's pick first,
  * then the ones that need work (fading, practising, new). Each row is titled by the topic, the question as the line
  * under it, and one tag says why this one now. What's left over become the starter questions. */
@@ -3420,9 +3351,9 @@ function catalogue(liveCards: ReadonlySet<string>, lean?: Leaning): CatalogueGro
 }
 
 /** The start screen's full list: a count per family and a total; a family opens in place, so the screen never scrolls. */
-function LessonCatalogue() {
+function LessonCatalogue({ hero = false }: { hero?: boolean }) {
   const [live, setLive] = useState<ReadonlySet<string>>(new Set())
-  const [open, setOpen] = useState<string | null>(null)
+  const [picked, setOpen] = useState<string | null | undefined>(undefined)
   const [lean, setLean] = useState<Leaning | undefined>(undefined)
   useEffect(() => {
     let off = false
@@ -3433,15 +3364,17 @@ function LessonCatalogue() {
   }, [])
   const groups = useMemo(() => catalogue(live, lean), [live, lean])
   const total = groups.filter((g) => g.id !== 'goal').reduce((n, g) => n + g.lessons.length, 0)
+  /* on the centred list the first group ("For your goal" when there is one) is open until the student picks another */
+  const open = picked === undefined ? (hero ? groups[0]?.id ?? null : null) : picked
   const shown = groups.find((g) => g.id === open)
   return (
-    <section className="mv-cat fade-up" style={{ '--i': 6 } as CSSProperties} aria-label="All lessons">
+    <section className={cx('mv-cat fade-up', { hero })} style={{ '--i': hero ? 2 : 6 } as CSSProperties} aria-label="All lessons">
       <p className="mv-cat-head">
         <b>All lessons</b> · {total} in {groups.filter((g) => g.id !== 'goal').length} groups{live.size ? `, ${live.size} written live` : ''}
       </p>
       <div className="mv-cat-groups" role="group" aria-label="Lesson groups">
         {groups.map((g) => (
-          <button key={g.id} type="button" className={cx('mv-cat-g', { on: g.id === open })} aria-expanded={g.id === open} onClick={() => setOpen(g.id === open ? null : g.id)}>
+          <button key={g.id} type="button" className={cx('mv-cat-g', { on: g.id === open, goal: g.id === 'goal' })} aria-expanded={g.id === open} onClick={() => setOpen(g.id === open ? null : g.id)}>
             {g.name} <em>{g.lessons.length}</em>
           </button>
         ))}

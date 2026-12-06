@@ -1254,3 +1254,34 @@ html:has(.mv-intro[data-step='0']) .bar button[title='Voice']::after { content: 
 .mv-notes-acts { display: flex; gap: 8px; }
 /* Say-it-back: the check button floats just above the dock instead of being pushed under it by the drawing. */
 [data-edition='mvp'] .check-my { position: absolute; left: 50%; bottom: 118px; translate: -50% 0; margin: 0; z-index: 3; }
+
+/* Board start, a chosen student (6 Dec): the drawn lessons by group, centred on the Board. Every chip and row is real
+   glass (blur + a solid enough tint) so the ASCII ground never shows through the text. */
+[data-edition='mvp'] .idle.idle-hero { display: flex; flex-direction: column; align-items: center; justify-content: safe center; padding: 150px 24px 180px; }
+[data-edition='mvp'] .idle.idle-hero .board-q { margin: 0; }
+.mv-cat .mv-cat-g, .mv-cat .mv-cat-list a { background: rgb(var(--ground-rgb) / 0.55); border: 1px solid rgb(var(--paper-rgb) / 0.1); box-shadow: var(--glass-near); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
+.mv-cat .mv-cat-g.on { background: rgb(var(--ground-rgb) / 0.8); border-color: rgb(var(--paper-rgb) / 0.28); color: var(--text); }
+@media (hover: hover) {
+  .mv-cat .mv-cat-g:hover { background: rgb(var(--ground-rgb) / 0.75); color: var(--text); }
+  .mv-cat .mv-cat-list a:hover { background: rgb(var(--ground-rgb) / 0.8); border-color: rgb(var(--paper-rgb) / 0.2); }
+}
+.mv-cat.hero { width: min(940px, 100%); margin: 30px auto 0; gap: 18px; }
+.mv-cat.hero .mv-cat-head { margin: 0; letter-spacing: 0.01em; }
+.mv-cat.hero .mv-cat-groups { gap: 10px; max-width: 940px; }
+.mv-cat.hero .mv-cat-list { width: min(840px, 100%); }
+.mv-cat.hero .mv-cat-g { height: 42px; padding: 0 18px; gap: 9px; font-size: 15px; font-weight: 650; transition: background var(--press) ease, color var(--press) ease, border-color var(--press) ease, transform 160ms var(--ease-settle, ease); }
+.mv-cat.hero .mv-cat-g em { min-width: 20px; height: 20px; display: inline-grid; place-items: center; padding: 0 6px; border-radius: 10px; background: rgb(var(--paper-rgb) / 0.08); color: var(--soft); font-size: 12px; }
+.mv-cat.hero .mv-cat-g:active { transform: scale(0.97); }
+.mv-cat.hero .mv-cat-g.goal { border-color: rgb(240 179 106 / 0.35); }
+.mv-cat.hero .mv-cat-g.goal.on { background: rgb(240 179 106 / 0.16); border-color: rgb(240 179 106 / 0.6); }
+.mv-cat.hero .mv-cat-g.goal em { background: rgb(240 179 106 / 0.22); color: var(--text); }
+.mv-cat.hero .mv-cat-list { gap: 8px 10px; margin-top: 4px; animation: mv-cat-in 260ms var(--ease-settle, ease-out) both; }
+.mv-cat.hero .mv-cat-list a { min-height: 48px; align-items: center; padding: 10px 14px; border-radius: 16px; font-size: 14.5px; text-decoration: none; }
+@keyframes mv-cat-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .mv-cat.hero .mv-cat-list { animation: none; } }
+@media (max-width: 720px) {
+  [data-edition='mvp'] .idle.idle-hero { justify-content: flex-start; padding: 170px 16px 170px; }
+  .mv-cat.hero .mv-cat-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mv-cat.hero .mv-cat-g { height: 38px; padding: 0 14px; font-size: 14px; }
+}
+@media (max-width: 440px) { .mv-cat.hero .mv-cat-list { grid-template-columns: 1fr; } }

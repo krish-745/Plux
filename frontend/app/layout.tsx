@@ -14,7 +14,7 @@ export const viewport: Viewport = { width: 'device-width', initialScale: 1 }
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body>
         <div id="app">
           <DemoGate><PlaceKeep>{children}</PlaceKeep></DemoGate>
