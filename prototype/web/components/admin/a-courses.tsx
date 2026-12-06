@@ -348,7 +348,7 @@ export function CoursesView() {
       : null
 
   return (
-    <div className="funda-admin flex flex-col gap-4">
+    <div className="plux-admin flex flex-col gap-4">
       <PageHead
         title="Courses"
         line="Add, edit or move a course. You always see who it changes before anything is saved."
