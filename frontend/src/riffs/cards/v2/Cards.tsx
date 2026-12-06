@@ -8,7 +8,7 @@
  */
 import { useEffect, useState } from 'react'
 import Sky from '@/base/Sky'
-import { Pack, PackLayers, PROOFS, PROOF_WORD, SkillCard, TaskCard, skill, type Proof, type Task, type Tier } from '@/base/cards'
+import { Pack, PackLayers, PROOFS, PROOF_WORD, SkillCard, TaskCard, skill, topicFamily, type Course, type Proof, type Task, type Tier } from '@/base/cards'
 import { get, liveOr, sid, strictLive } from '@/api/client'
 import LoadError from '@/api/LoadError'
 import { GROUP_WORD, leadCard, setCards, stateWord, type OwnCard, type RawModelTopic, type RawPack, type SetGroup } from './live'
@@ -42,14 +42,17 @@ export default function Cards() {
 
 /** The student's own cards: the lead one large, the next few to pick from, then every card by group, then their packs. */
 function LiveCards() {
-  const [data, setData] = useState<{ cards: SetGroup[]; loose: OwnCard[]; packs: RawPack[] } | null>(null)
+  const [data, setData] = useState<{ cards: SetGroup[]; loose: OwnCard[]; packs: RawPack[]; courses?: Course[] } | null>(null)
   const [pick, setPick] = useState<string | null>(null)
   useEffect(() => {
     const base = `/api/students/${sid()}`
     void Promise.all([
       liveOr(() => get<{ topics?: RawModelTopic[] }>(`${base}/model`), { topics: [] }, 'model'),
       liveOr(() => get<{ packs?: RawPack[] }>(`${base}/packs`), { packs: [] }, 'packs'),
-    ]).then(([m, p]) => setData({ ...setCards(m.data.topics), packs: p.data.packs ?? [] }))
+      /* the week's sessions name their courses: a card-less topic's subject field; a failure keeps the class-card look */
+      get<{ days?: { sessions?: { t: string; card?: string; course?: string | null; course_code?: string | null }[] }[] }>(`${base}/plan/days`).catch(() => null),
+    ]).then(([m, p, wk]) => setData({ ...setCards(m.data.topics), packs: p.data.packs ?? [],
+      courses: (wk?.days ?? []).flatMap((d) => (d.sessions ?? []).filter((x) => x.course || x.course_code).map((x) => ({ code: x.course_code, name: x.course, feeds: [x.t, ...(x.card ? [x.card] : [])] }))) }))
   }, [])
   const cards = data?.cards ?? []
   const hero = cards.find((c) => c.id === pick) ?? (leadCard(cards) as SetGroup | undefined)
@@ -103,7 +106,7 @@ function LiveCards() {
             <div className="c2-deck c2-tasks">
               {loose.map((c, i) => (
                 <div key={`${c.id}-${i}`} className="c2-own">
-                  <TaskCard t={{ kind: 'recap', title: c.t }} size="deck" w={160} still />
+                  <TaskCard t={{ kind: 'recap', title: c.t, family: topicFamily({ topic: c.id, name: c.t }, data?.courses) }} size="deck" w={160} still />
                   <span>{stateWord(c, PROOF_WORD[c.proof])}{c.group === 'goal' ? ' · for your goal' : ''}</span>
                 </div>
               ))}
