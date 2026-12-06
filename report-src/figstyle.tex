@@ -16,7 +16,7 @@
 \definecolor{fsRuleP}{HTML}{D6D0C6}   % the rare hairline
 \definecolor{fsBlueP}{HTML}{96C5F9}   % --c-blue
 \definecolor{fsBlueInkP}{HTML}{10264A}% --c-blue-ink
-\definecolor{fsSkyP}{HTML}{2F66B8}    % --sky-2 (strong blue)
+\definecolor{fsSkyP}{HTML}{3A5F94}    % --sky-2 (strong blue)
 \definecolor{fsLavP}{HTML}{C8B3D3}    % --c-lav
 \definecolor{fsLavInkP}{HTML}{40242B} % --c-lav-ink
 \definecolor{fsLavDeepP}{HTML}{9A6FB0}
@@ -77,22 +77,22 @@
 \newcommand{\fsNum}[1]{{\addfontfeatures{Numbers=Monospaced}#1}}
 
 % ---------- shape ----------
-% Corners: cards 1.6 mm, zones 2.2 mm, bars 0.6 mm (a small radius, never a round cap). Full pills only for true chips.
+% Corners: cards 0.5 mm, zones 0.7 mm, bars square (a small radius, never a round cap). Full pills only for true chips.
 % Cards are filled, not outlined: a pastel fill in the role colour with ink text. One card per figure may be
 % "loud" (strong fill, white text). Lines are soft: round caps and joins, 0.9 pt arrows, 0.5 pt leaders.
 % No shadows, gradients, glow or gloss (matte, like the app); no thick left stripes.
 \tikzset{
  fs/.style={font=\normalsize,text=fsInk,line cap=round,line join=round},
- fs r/.style={rounded corners=1.6mm},
+ fs r/.style={rounded corners=0.5mm},
  fs hair/.style={draw=fsRule,line width=0.5pt},
  fs leader/.style={draw=fsInk2!70,line width=0.5pt},
  % cards: fs card=<role> uses <role>Soft fill and <role>Ink text
- fs card/.style={fill=#1Soft,text=#1Ink,draw=none,rounded corners=1.6mm,inner xsep=3.2mm,inner ysep=2.4mm,align=left},
+ fs card/.style={fill=#1Soft,text=#1Ink,draw=none,rounded corners=0.5mm,inner xsep=3.2mm,inner ysep=2.4mm,align=left},
  fs card/.default=fsDecide,
- fs loud/.style={fill=#1,text=white,draw=none,rounded corners=1.6mm,inner xsep=3.2mm,inner ysep=2.4mm,align=left},
+ fs loud/.style={fill=#1,text=white,draw=none,rounded corners=0.5mm,inner xsep=3.2mm,inner ysep=2.4mm,align=left},
  fs loud/.default=fsDecide,
- fs plain/.style={fill=white,text=fsInk,draw=fsRule,line width=0.6pt,rounded corners=1.6mm,inner xsep=3.2mm,inner ysep=2.4mm,align=left},
- fs zone/.style={fill=fsPaper,draw=none,rounded corners=2.2mm},
+ fs plain/.style={fill=white,text=fsInk,draw=fsRule,line width=0.6pt,rounded corners=0.5mm,inner xsep=3.2mm,inner ysep=2.4mm,align=left},
+ fs zone/.style={fill=fsPaper,draw=none,rounded corners=0.7mm},
  % compatibility with the first pass of this file
  fs box/.style={fs card=#1},
  fs box/.default=fsDecide,

@@ -8,10 +8,10 @@
 % \alCell{x}{y}{ok=1 or refused=0}{text}
 \newcommand{\alCell}[4]{%
  \ifnum#3=1
-  \fill[fsCheckSoft,rounded corners=1.2mm] (#1,#2-4.8) rectangle ++(45,9.6);
+  \fill[fsCheckSoft,rounded corners=0.6mm] (#1,#2-4.8) rectangle ++(45,9.6);
   \fill[fsCheck] (#1+3.4,#2) circle(1.1);
  \else
-  \fill[fsStopSoft,rounded corners=1.2mm] (#1,#2-4.8) rectangle ++(45,9.6);
+  \fill[fsStopSoft,rounded corners=0.6mm] (#1,#2-4.8) rectangle ++(45,9.6);
   \draw[fsStop,line width=0.9pt] (#1+2.4,#2-1)--(#1+4.4,#2+1) (#1+2.4,#2+1)--(#1+4.4,#2-1);
  \fi
  \node[anchor=west,inner sep=0pt,text width=38.5mm,align=left] at (#1+6,#2) {#4};}
@@ -242,7 +242,7 @@
 % facts: docs/demo/CONTRACT.md section 3 (S037, real model): card text, Approve reply, Sat 24 kept free,
 % 1 h 8 of study moves to Fri 23 and Sun 25, after: Fri 1 h 42, Sun 1 h 39, week stays 480 of 480 min
 \newcommand{\alDay}[4]{% x, day, minutes (0 = kept free), value label: a 26 mm paper tile, bar at 0.2 mm a minute
- \fill[fsPaper,rounded corners=1.6mm] (#1,-4) rectangle (#1+26,34);
+ \fill[fsPaper,rounded corners=0.6mm] (#1,-4) rectangle (#1+26,34);
  \node[anchor=north west,inner sep=0pt] at (#1+3,31) {\textbf{#2}};
  \node[anchor=north east,inner sep=0pt] at (#1+23,31) {\fsNum{#4}};
  \ifnum#3>0 \fill[fsS1,rounded corners=0.6mm] (#1+8,3) rectangle (#1+18,3+#3*0.2);\fi}
@@ -251,8 +251,8 @@
 \node[fs card=fsPeople,anchor=north east,text width=50mm] (ask) at (84,80) {I have a hackathon this Saturday, can you move my plan around it?};
 \fill[fsPeopleSoft] ([xshift=-6mm]ask.south east) -- ++(0,-2.6) -- ++(-3.6,2.6) -- cycle;
 % 2. Plux's proposal card, the one thing at full strength
-\fill[white,rounded corners=1.6mm] (0,64) rectangle (62,41);
-\draw[fsDecide,line width=1pt,rounded corners=1.6mm] (0,64) rectangle (62,41);
+\fill[white,rounded corners=0.6mm] (0,64) rectangle (62,41);
+\draw[fsDecide,line width=1pt,rounded corners=0.6mm] (0,64) rectangle (62,41);
 \node[anchor=north west,inner sep=0pt,text width=56mm,align=left] at (3.2,60.6) {\textbf{Sat 24 kept free for Hackathon}\\[1.5pt]\fsNote{1 h 8 moves to Fri and Sun}};
 \node[rounded rectangle,fill=fsDecide,text=white,font=\fsSmall,inner xsep=3mm,inner ysep=1.3mm,anchor=south west] (ok) at (3.2,44) {Approve};
 \node[fs pill plain,anchor=south west] at (25,44) {Not now};

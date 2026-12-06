@@ -1,0 +1,47 @@
+% One agent turn: what the model sees (context), what it may do (tools by lane), what it may keep (memory), and where
+% everything lives (one PostgreSQL database). Sources: prototype/api/context.py (CAPS, order), plux/lanes.py and
+% plux/tools.py (15 tools, lanes, untrusted turns), memory.py and memory_store.py (gate, caps, read path), vectors.py,
+% and the CREATE TABLE statements under prototype/api and kb/ (v2-final-demo).
+\newcommand{\agHead}[3]{\node[anchor=north west,inner sep=0,font=\plxLabel,text=fsInk] at (#1,#2) {#3};}
+\newcommand{\agBar}[5]{% x y w label cap  (one context layer)
+ \fill[#5Soft,rounded corners=.5mm] (#1,#2) rectangle (#1+#3,#2-5.2);
+ \node[anchor=west,inner sep=0,font=\normalsize,text=#5Ink] at (#1+2,#2-2.6) {#4};}
+\newcommand{\agCap}[3]{\node[anchor=east,inner sep=0,font=\normalsize,text=fsInk2] at (#1,#2-2.6) {#3};}
+\newcommand{\agGroup}[6]{% x y w h title body
+ \fill[fsPaper,rounded corners=.6mm] (#1,#2) rectangle (#1+#3,#2-#4);
+ \node[anchor=north west,inner sep=0,font=\plxLabel,text=fsInk] at (#1+2.4,#2-2.2) {#5};
+ \node[anchor=north west,inner sep=0,text width=#3mm-4.8mm,align=left,font=\normalsize,text=fsInk] at (#1+2.4,#2-7.6) {#6};}
+\newcommand{\tw}{\textcolor{fsPeople}{$\bullet$}}  % a write tool
+\newcommand{\tr}{\textcolor{fsInk2!70}{$\circ$}}   % a read tool
+\newcommand{\figAgentTurn}{\begin{tikzpicture}[x=1mm,y=1mm,fs]
+% ---------------- context ----------------
+\agHead{0}{0}{Context, rebuilt every turn, stable first}
+\foreach \y/\l/\c/\r in {7/{S0 rules}/{1,200}/fsDecide, 13/{S1 tone}/250/fsDecide, 19/{S2 student card}/800/fsDecide,
+  25/{S3 memory index + notes}/{600 + 200}/fsModel, 31/{S4 thread summary}/{2,000}/fsModel,
+  37/{H recent turns, word for word}/{rest}/fsCheck, 43/{V plan, page, passages, notes}/{this turn}/fsPeople}
+ {\agBar{0}{-\y}{84}{\l}{\r}\agCap{82}{-\y}{\c}}
+\node[anchor=north west,inner sep=0,text width=84mm,align=left,font=\normalsize,text=fsInk2] at (0,-50)
+ {Target 50,000 tokens. Over it, layers shrink in a fixed order; rules, tone, card, plan, page and message never do.};
+% ---------------- memory ----------------
+\agHead{92}{0}{Memory: one gate in}
+\node[fs card=fsModel,anchor=north west,text width=78mm] (g) at (92,-7) {\textbf{Three ways to write:} ``remember that'',
+ a check after each reply, and the summary at compaction. Nothing is written inside the reply call.};
+\node[fs card=fsStop,anchor=north west,text width=78mm] (gate) at ([yshift=-2mm]g.south west) {\textbf{The gate:} shape, never-stored
+ (names, contacts, grades, health, secrets), forgotten names, trust (pasted text only proposes), duplicates supersede.};
+\node[anchor=north west,inner sep=0,text width=84mm,align=left,font=\normalsize,text=fsInk2] at ([yshift=-2mm]gate.south west)
+ {40 live notes, 5 saves a turn. Read back: the index every turn, up to 3 notes by full-text search.};
+% ---------------- tools ----------------
+\agHead{0}{-67}{Tools: code picks the lane, the lane offers the tools \quad \tw\ writes, staged \quad \tr\ reads}
+\agGroup{0}{-73}{42}{29}{Plan and profile}{\tw\ update\_profile\\\tw\ propose\_change\\\tr\ rehearse\_switch\\\tr\ explain\_path}
+\agGroup{44.5}{-73}{42}{29}{Learning}{\tr\ start\_check\\\tr\ open\_lesson\\\tr\ show\_cards\\\tr\ ask\_choice}
+\agGroup{89}{-73}{42}{29}{Practice and notes}{\tr\ start\_modality\\\tr\ end\_roleplay\\\tr\ search\_notes\\\tr\ attach\_figure}
+\agGroup{133.5}{-73}{42}{29}{Memory}{\tw\ remember\\\tr\ recall\\\tw\ forget}
+% ---------------- data ----------------
+\agHead{0}{-107}{Where it lives: one PostgreSQL 16 database}
+\foreach \i/\t/\b in {0/{Course graph}/{courses, skills, notes}, 1/{Retrieval}/{pgvector passages}, 2/{Question bank}/{items, keys, sources},
+  3/{Learner engine}/{answers, fits, FSRS}}
+ {\node[fs card=fsDecide,anchor=north west,text width=36mm,minimum height=13mm] at (\i*44.5,-113) {\textbf{\t}\\\b};}
+\foreach \i/\t/\b in {0/{Agent memory}/{notes, log, forgets}, 1/{Conversation}/{turns, tool calls}, 2/{Plans}/{versions, calendar},
+  3/{Model calls}/{call log, cache}}
+ {\node[fs card=fsModel,anchor=north west,text width=36mm,minimum height=13mm] at (\i*44.5,-130) {\textbf{\t}\\\b};}
+\end{tikzpicture}}

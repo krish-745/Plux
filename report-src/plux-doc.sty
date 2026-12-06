@@ -141,10 +141,10 @@
 % frame with a hairline, its label underneath. Shots are 16:10.
 \newcommand{\screen}[3]{\begin{tikzpicture}[baseline]
   \begin{scope}
-  \clip[rounded corners=1.2mm] (0,0) rectangle (#1,0.625*#1);
+  \clip[rounded corners=0.6mm] (0,0) rectangle (#1,0.625*#1);
   \node[anchor=north west,inner sep=0pt] at (0,0.625*#1) {\includegraphics[width=#1]{#2}};
   \end{scope}
-  \draw[fsInk!35,line width=0.4pt,rounded corners=1.2mm] (0,0) rectangle (#1,0.625*#1);
+  \draw[fsInk!35,line width=0.4pt,rounded corners=0.6mm] (0,0) rectangle (#1,0.625*#1);
   \if\relax\detokenize{#3}\relax\else
   \node[anchor=north,inner sep=0pt,text width=#1,align=center,font=\plxNote,text=fsInk2] at (0.5*#1,-1.6mm) {#3};\fi
 \end{tikzpicture}}
@@ -152,10 +152,10 @@
 % detail crop of a shot (shift and scale the image under a fixed frame).
 \newcommand{\screencrop}[7]{\begin{tikzpicture}[baseline]
   \begin{scope}
-  \clip[rounded corners=1.2mm] (0,0) rectangle (#1,#2);
+  \clip[rounded corners=0.6mm] (0,0) rectangle (#1,#2);
   \node[anchor=north west,inner sep=0pt] at (#4,#2+#5) {\includegraphics[width=#6]{#3}};
   \end{scope}
-  \draw[fsInk!35,line width=0.4pt,rounded corners=1.2mm] (0,0) rectangle (#1,#2);
+  \draw[fsInk!35,line width=0.4pt,rounded corners=0.6mm] (0,0) rectangle (#1,#2);
   \if\relax\detokenize{#7}\relax\else
   \node[anchor=north,inner sep=0pt,text width=#1,align=center,font=\plxNote,text=fsInk2] at (0.5*#1,-1.6mm) {#7};\fi
 \end{tikzpicture}}

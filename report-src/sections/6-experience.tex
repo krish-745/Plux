@@ -81,12 +81,13 @@ a word and a value, so it never depends on colour alone (Figure~\ref{fig:glyphs}
 A message is one request whose reply streams back sentence by sentence. A
 \emph{guard} first catches abuse, distress and ``are you an AI?'' with fixed,
 safe replies and no model call; a distress message also surfaces campus support.
-Code then picks a \emph{lane} (main, side question, off the record, system), and
-each lane has its own short list of tools. The context is assembled within a
-fixed budget, and anything the student typed or a document said is marked as
-data, not instructions. In the tool loop the model may look up a course, read
-the plan or propose a change, for at most four rounds within 20 seconds. Writes
-are only staged; code applies them after checks. Finally every sentence is
+Code then picks a \emph{lane} (main, side question, off the record, system).
+The agent has 15 tools in four groups, and each lane offers only its own
+(Figure~\ref{fig:agent}). Anything the student typed or a document said is
+marked as data, not instructions. In the tool loop the model
+may look up a course, read the plan or propose a change, for at most four rounds
+within 20 seconds. Writes are only staged; code applies them after checks. On a
+turn that carries text the student did not type, the write tools are removed. Finally every sentence is
 \emph{validated} before it streams: one that names a course or prerequisite the
 graph does not hold is blocked.
 
@@ -120,6 +121,12 @@ turn goes to the model provider.
 \end{figure}
 
 \begin{figure*}[!t]
+\fig{\figAgentTurn}
+\caption{One agent turn: what the model sees, what it may do, what it may keep, and where it all lives.}
+\label{fig:agent}
+\end{figure*}
+
+\begin{figure*}[!t]
 \fig{\figSysVtwo}
 \caption{One Compose project on one host; only the model call leaves.}
 \label{fig:system}
@@ -128,17 +135,22 @@ turn goes to the model provider.
 \subsection{Memory across sessions}
 Plux remembers five kinds of thing: the profile, the append-only evidence history, plan
 versions with their reasons, past decisions (rules, rejected courses),
-and short memory notes about the student, their goals and how they learn. Memory
-is capped at 40 live notes and five saves a turn, and sensitive topics are refused
-before anything is stored. The student can pause memory, export it, or forget a
+and short memory notes about the student, their goals and how they learn. Notes are
+written three ways, never inside the reply call: when the student says ``remember
+that'', by a check after each reply, and from the summary at compaction. All three
+pass one gate (Figure~\ref{fig:agent}). Pasted or untrusted text can only propose a
+note, a forgotten name is never learned again, and an update supersedes the old
+note instead of overwriting it. Memory is capped at 40 live notes and five saves a
+turn, and sensitive topics are refused before anything is stored.
+
+The student can pause memory, export it, or forget a
 note; a forget removes it from turns, notes and the search index. A new session
 opens with the memory index, the last session's notes, a rolling summary and the
 notes that match the new message. In testing, no bait fact offered in chat was
 stored (0 of 9), and no forgotten fact stayed readable anywhere (0 of 9).
 
-\paragraph{Context management} The context size is fixed per call type. A turn may use up to 50,000 input tokens: up to 35,000 for
-recent turns kept word for word, 2,000 for the summary, 1,200 for rules and 600
-for the memory index. When a turn runs over, blocks shrink in a fixed order,
-passages first and the summary last. Older turns fold into a summary under eight
+\paragraph{Context management} The context size is fixed per call type. It is rebuilt every turn, stable parts
+first, each with its own cap (Figure~\ref{fig:agent}). Over 50,000 tokens,
+blocks shrink in a fixed order, passages first and the summary last. Older turns fold into a summary under eight
 headings, capped at 1,500 words, and code checks that every course code in it is
 real.

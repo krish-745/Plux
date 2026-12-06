@@ -19,6 +19,12 @@ data control; speech services run on CPU inside the network. Host ports bind to
 localhost. Seed data ships as plain files with precomputed embeddings, and a
 reset command restores it.
 
+\paragraph{Datastores} One database, about 115 tables, in eight groups
+(Figure~\ref{fig:agent}): the course graph and notes; retrieval vectors in
+pgvector; the question bank; the learner engine (answers, item fits, review
+weights); agent memory with its log and tombstones; conversations, turns and tool
+calls; plan versions and the calendar; and every model call with its cache.
+
 \paragraph{Data flow} Course pages, rules and notes are parsed into the graph,
 each fact keeping its source. Answers, placement, grades and onboarding claims are
 written as evidence, from which the engine recomputes each skill. The planner
@@ -78,7 +84,9 @@ tools are removed, so a document with an instruction in it cannot edit the plan.
 Before any provider call, redaction replaces emails, phone numbers, roll numbers,
 pasted keys and a stated name with labelled placeholders; grades, course codes
 and dates pass untouched so the sentence check still works. The only outbound
-call is to the configured model provider, through LiteLLM; model, key and
+call is to the configured model provider, through LiteLLM. The one paid
+service is that API: we run an OpenAI chat model and OpenAI embeddings through
+OpenRouter. Model, key and
 endpoint come from the environment.
 
 \subsection{Speed, cost and re-runs}
