@@ -271,8 +271,7 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
             elif leaked:
                 out.blocked.append({"validator": "leak", "sentence": s})
             elif (kept := claims.keep(s, vctx)) != s:
-                lines = lambda t: [x for x in t.split("
-") if x.strip()]  # noqa: E731
+                lines = lambda t: [x for x in t.split("\n") if x.strip()]  # noqa: E731
                 if kept:
                     out.sentences.append(kept)  # a list keeps its backed lines
                 if len(lines(kept)) < len(lines(s)):  # only a dropped line earns the back-off
