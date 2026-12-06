@@ -1,0 +1,1089 @@
+{
+ "config": {
+  "n_learners": 300,
+  "days": 30,
+  "seeds": [
+   20261205,
+   20261206,
+   20261207
+  ],
+  "cut": 0.7,
+  "learner_model": "prototype_2.simulated_learner_suite_4x.learner_model (durable recall)"
+ },
+ "proven": {
+  "s2_075": {
+   "proofs": 1600,
+   "false": 31,
+   "false_share": 0.019375,
+   "false_ci95": [
+    0.011362789342440506,
+    0.02860901686536495
+   ],
+   "masters": 1708,
+   "caught": 1547,
+   "caught_share": 0.9057377049180327,
+   "q_to_proof_median": 7.0,
+   "q_to_proof_mean": 10.700625,
+   "skills_proven_per_learner": 2.63
+  },
+  "s2_080": {
+   "proofs": 1477,
+   "false": 18,
+   "false_share": 0.012186865267433988,
+   "false_ci95": [
+    0.006040066034510678,
+    0.019465333372576717
+   ],
+   "masters": 1649,
+   "caught": 1442,
+   "caught_share": 0.8744693753790176,
+   "q_to_proof_median": 8.0,
+   "q_to_proof_mean": 13.073121191604605,
+   "skills_proven_per_learner": 2.4316666666666666
+  },
+  "b1pl_080": {
+   "proofs": 1828,
+   "false": 110,
+   "false_share": 0.060175054704595186,
+   "false_ci95": [
+    0.04700800136193395,
+    0.07547169811320754
+   ],
+   "masters": 1786,
+   "caught": 1664,
+   "caught_share": 0.9316909294512878,
+   "q_to_proof_median": 10.0,
+   "q_to_proof_mean": 20.23522975929978,
+   "skills_proven_per_learner": 2.9466666666666668
+  },
+  "b1pl_090": {
+   "proofs": 1750,
+   "false": 69,
+   "false_share": 0.03942857142857143,
+   "false_ci95": [
+    0.029259146922549266,
+    0.0504939261129631
+   ],
+   "masters": 1757,
+   "caught": 1648,
+   "caught_share": 0.9379624359704041,
+   "q_to_proof_median": 13.0,
+   "q_to_proof_mean": 26.261714285714287,
+   "skills_proven_per_learner": 2.8566666666666665
+  },
+  "b1pl_080_rw": {
+   "proofs": 1969,
+   "false": 161,
+   "false_share": 0.08176739461655663,
+   "false_ci95": [
+    0.06493392171209073,
+    0.09886370988612835
+   ],
+   "masters": 1861,
+   "caught": 1717,
+   "caught_share": 0.922622246104245,
+   "q_to_proof_median": 7.0,
+   "q_to_proof_mean": 10.105129507364143,
+   "skills_proven_per_learner": 3.1066666666666665
+  }
+ },
+ "proven_by_seed": {
+  "s2_075": {
+   "20261205": {
+    "proofs": 519,
+    "false": 11,
+    "false_share": 0.02119460500963391,
+    "false_ci95": [
+     0.005714285714285714,
+     0.04119946716089423
+    ],
+    "masters": 554,
+    "caught": 500,
+    "caught_share": 0.9025270758122743,
+    "q_to_proof_median": 7.0,
+    "q_to_proof_mean": 10.691714836223507,
+    "skills_proven_per_learner": 2.555
+   },
+   "20261206": {
+    "proofs": 522,
+    "false": 8,
+    "false_share": 0.01532567049808429,
+    "false_ci95": [
+     0.004308969185619956,
+     0.027986850566805242
+    ],
+    "masters": 557,
+    "caught": 510,
+    "caught_share": 0.9156193895870736,
+    "q_to_proof_median": 7.0,
+    "q_to_proof_mean": 10.348659003831418,
+    "skills_proven_per_learner": 2.59
+   },
+   "20261207": {
+    "proofs": 559,
+    "false": 12,
+    "false_share": 0.02146690518783542,
+    "false_ci95": [
+     0.008663650115837933,
+     0.03711701477465982
+    ],
+    "masters": 597,
+    "caught": 537,
+    "caught_share": 0.8994974874371859,
+    "q_to_proof_median": 7.0,
+    "q_to_proof_mean": 11.037567084078711,
+    "skills_proven_per_learner": 2.745
+   }
+  },
+  "s2_080": {
+   "20261205": {
+    "proofs": 478,
+    "false": 7,
+    "false_share": 0.014644351464435146,
+    "false_ci95": [
+     0.002231894841269841,
+     0.028514693046261266
+    ],
+    "masters": 534,
+    "caught": 463,
+    "caught_share": 0.8670411985018727,
+    "q_to_proof_median": 9.0,
+    "q_to_proof_mean": 13.604602510460252,
+    "skills_proven_per_learner": 2.345
+   },
+   "20261206": {
+    "proofs": 484,
+    "false": 5,
+    "false_share": 0.010330578512396695,
+    "false_ci95": [
+     0.0021782955606485022,
+     0.02000223214285713
+    ],
+    "masters": 536,
+    "caught": 474,
+    "caught_share": 0.8843283582089553,
+    "q_to_proof_median": 8.0,
+    "q_to_proof_mean": 11.964876033057852,
+    "skills_proven_per_learner": 2.395
+   },
+   "20261207": {
+    "proofs": 515,
+    "false": 6,
+    "false_share": 0.011650485436893204,
+    "false_ci95": [
+     0.0019046713742531232,
+     0.024260595606871268
+    ],
+    "masters": 579,
+    "caught": 505,
+    "caught_share": 0.8721934369602763,
+    "q_to_proof_median": 9.0,
+    "q_to_proof_mean": 13.62135922330097,
+    "skills_proven_per_learner": 2.555
+   }
+  },
+  "b1pl_080": {
+   "20261205": {
+    "proofs": 579,
+    "false": 43,
+    "false_share": 0.07426597582037997,
+    "false_ci95": [
+     0.04536680871804668,
+     0.10297463737018278
+    ],
+    "masters": 560,
+    "caught": 516,
+    "caught_share": 0.9214285714285714,
+    "q_to_proof_median": 9.0,
+    "q_to_proof_mean": 18.317789291882555,
+    "skills_proven_per_learner": 2.79
+   },
+   "20261206": {
+    "proofs": 603,
+    "false": 22,
+    "false_share": 0.03648424543946932,
+    "false_ci95": [
+     0.020533900764097106,
+     0.05670291907405309
+    ],
+    "masters": 604,
+    "caught": 569,
+    "caught_share": 0.9420529801324503,
+    "q_to_proof_median": 11.0,
+    "q_to_proof_mean": 24.41127694859038,
+    "skills_proven_per_learner": 2.945
+   },
+   "20261207": {
+    "proofs": 646,
+    "false": 45,
+    "false_share": 0.0696594427244582,
+    "false_ci95": [
+     0.0457199968948921,
+     0.09785932721712538
+    ],
+    "masters": 622,
+    "caught": 579,
+    "caught_share": 0.9308681672025724,
+    "q_to_proof_median": 9.0,
+    "q_to_proof_mean": 18.055727554179565,
+    "skills_proven_per_learner": 3.105
+   }
+  },
+  "b1pl_090": {
+   "20261205": {
+    "proofs": 549,
+    "false": 28,
+    "false_share": 0.051001821493624776,
+    "false_ci95": [
+     0.03180145966117367,
+     0.07115003865858327
+    ],
+    "masters": 549,
+    "caught": 510,
+    "caught_share": 0.9289617486338798,
+    "q_to_proof_median": 13.0,
+    "q_to_proof_mean": 23.9143897996357,
+    "skills_proven_per_learner": 2.685
+   },
+   "20261206": {
+    "proofs": 573,
+    "false": 17,
+    "false_share": 0.029668411867364748,
+    "false_ci95": [
+     0.013791413116970927,
+     0.04833164567497085
+    ],
+    "masters": 584,
+    "caught": 548,
+    "caught_share": 0.9383561643835616,
+    "q_to_proof_median": 15.0,
+    "q_to_proof_mean": 31.835951134380455,
+    "skills_proven_per_learner": 2.825
+   },
+   "20261207": {
+    "proofs": 628,
+    "false": 24,
+    "false_share": 0.03821656050955414,
+    "false_ci95": [
+     0.022257551669316374,
+     0.05873504167698272
+    ],
+    "masters": 624,
+    "caught": 590,
+    "caught_share": 0.9455128205128205,
+    "q_to_proof_median": 12.0,
+    "q_to_proof_mean": 23.227707006369428,
+    "skills_proven_per_learner": 3.06
+   }
+  },
+  "b1pl_080_rw": {
+   "20261205": {
+    "proofs": 645,
+    "false": 58,
+    "false_share": 0.08992248062015504,
+    "false_ci95": [
+     0.06195900119278755,
+     0.11887515035731971
+    ],
+    "masters": 596,
+    "caught": 542,
+    "caught_share": 0.9093959731543624,
+    "q_to_proof_median": 6.0,
+    "q_to_proof_mean": 10.010852713178295,
+    "skills_proven_per_learner": 2.98
+   },
+   "20261206": {
+    "proofs": 626,
+    "false": 31,
+    "false_share": 0.04952076677316294,
+    "false_ci95": [
+     0.03203818241572338,
+     0.07048627064133402
+    ],
+    "masters": 616,
+    "caught": 583,
+    "caught_share": 0.9464285714285714,
+    "q_to_proof_median": 7.0,
+    "q_to_proof_mean": 10.688498402555911,
+    "skills_proven_per_learner": 3.06
+   },
+   "20261207": {
+    "proofs": 698,
+    "false": 72,
+    "false_share": 0.10315186246418338,
+    "false_ci95": [
+     0.07356806656956356,
+     0.13661669395169426
+    ],
+    "masters": 649,
+    "caught": 592,
+    "caught_share": 0.9121725731895224,
+    "q_to_proof_median": 6.0,
+    "q_to_proof_mean": 9.669054441260744,
+    "skills_proven_per_learner": 3.28
+   }
+  }
+ },
+ "advanced": {
+  "b1pl_080": {
+   "proofs": 1828,
+   "fired": 533,
+   "reached_share": 0.29157549234135666,
+   "false": 78,
+   "false_share": 0.14634146341463414,
+   "q_proof_to_adv_median": 0.0,
+   "fired_at_proof": 484,
+   "proofs_with_hard_truth_ok": 1049,
+   "hard_truth_at_proof_mean": 0.7278497078821582,
+   "hard_truth_at_adv_mean": 0.8002460805475087,
+   "hard_truth_at_proof_of_fired_mean": 0.8017491401495589,
+   "hard_truth_at_proof_share_ok": 0.5738512035010941,
+   "truth_at_proof_mean": 0.8348828527362444
+  },
+  "b1pl_090": {
+   "proofs": 1750,
+   "fired": 414,
+   "reached_share": 0.23657142857142857,
+   "false": 43,
+   "false_share": 0.10386473429951691,
+   "q_proof_to_adv_median": 0.0,
+   "fired_at_proof": 388,
+   "proofs_with_hard_truth_ok": 1073,
+   "hard_truth_at_proof_mean": 0.7426741319691138,
+   "hard_truth_at_adv_mean": 0.826966301746057,
+   "hard_truth_at_proof_of_fired_mean": 0.8268538214521445,
+   "hard_truth_at_proof_share_ok": 0.6131428571428571,
+   "truth_at_proof_mean": 0.8466097174240936
+  },
+  "b1pl_080_rw": {
+   "proofs": 1969,
+   "fired": 683,
+   "reached_share": 0.34687658710005076,
+   "false": 174,
+   "false_share": 0.2547584187408492,
+   "q_proof_to_adv_median": 0.0,
+   "fired_at_proof": 610,
+   "proofs_with_hard_truth_ok": 930,
+   "hard_truth_at_proof_mean": 0.6986744928907996,
+   "hard_truth_at_adv_mean": 0.7713470552870256,
+   "hard_truth_at_proof_of_fired_mean": 0.7733541535498318,
+   "hard_truth_at_proof_share_ok": 0.4723209751142712,
+   "truth_at_proof_mean": 0.8196361072728553
+  }
+ },
+ "advanced_by_seed": {
+  "b1pl_080": {
+   "20261205": {
+    "proofs": 579,
+    "fired": 173,
+    "reached_share": 0.2987910189982729,
+    "false": 18,
+    "false_share": 0.10404624277456648,
+    "q_proof_to_adv_median": 0.0,
+    "fired_at_proof": 162,
+    "proofs_with_hard_truth_ok": 332,
+    "hard_truth_at_proof_mean": 0.7305525823103072,
+    "hard_truth_at_adv_mean": 0.8072358142165139,
+    "hard_truth_at_proof_of_fired_mean": 0.8070141659063569,
+    "hard_truth_at_proof_share_ok": 0.5734024179620034,
+    "truth_at_proof_mean": 0.8299607397002837
+   },
+   "20261206": {
+    "proofs": 603,
+    "fired": 141,
+    "reached_share": 0.23383084577114427,
+    "false": 18,
+    "false_share": 0.1276595744680851,
+    "q_proof_to_adv_median": 0.0,
+    "fired_at_proof": 128,
+    "proofs_with_hard_truth_ok": 308,
+    "hard_truth_at_proof_mean": 0.7162060722916527,
+    "hard_truth_at_adv_mean": 0.8075046679036264,
+    "hard_truth_at_proof_of_fired_mean": 0.8103497902278721,
+    "hard_truth_at_proof_share_ok": 0.5107794361525705,
+    "truth_at_proof_mean": 0.846185404944477
+   },
+   "20261207": {
+    "proofs": 646,
+    "fired": 219,
+    "reached_share": 0.33900928792569657,
+    "false": 42,
+    "false_share": 0.1917808219178082,
+    "q_proof_to_adv_median": 0.0,
+    "fired_at_proof": 194,
+    "proofs_with_hard_truth_ok": 409,
+    "hard_truth_at_proof_mean": 0.7362957573669515,
+    "hard_truth_at_adv_mean": 0.7900511730500179,
+    "hard_truth_at_proof_of_fired_mean": 0.7920526053688823,
+    "hard_truth_at_proof_share_ok": 0.6331269349845201,
+    "truth_at_proof_mean": 0.8287442528388094
+   }
+  },
+  "b1pl_090": {
+   "20261205": {
+    "proofs": 549,
+    "fired": 143,
+    "reached_share": 0.2604735883424408,
+    "false": 17,
+    "false_share": 0.11888111888111888,
+    "q_proof_to_adv_median": 0.0,
+    "fired_at_proof": 133,
+    "proofs_with_hard_truth_ok": 336,
+    "hard_truth_at_proof_mean": 0.7469134259816314,
+    "hard_truth_at_adv_mean": 0.8223031219175528,
+    "hard_truth_at_proof_of_fired_mean": 0.8221770193398434,
+    "hard_truth_at_proof_share_ok": 0.6120218579234973,
+    "truth_at_proof_mean": 0.8435256508896897
+   },
+   "20261206": {
+    "proofs": 573,
+    "fired": 115,
+    "reached_share": 0.2006980802792321,
+    "false": 13,
+    "false_share": 0.11304347826086956,
+    "q_proof_to_adv_median": 0.0,
+    "fired_at_proof": 109,
+    "proofs_with_hard_truth_ok": 312,
+    "hard_truth_at_proof_mean": 0.7274519669112154,
+    "hard_truth_at_adv_mean": 0.8253450594496281,
+    "hard_truth_at_proof_of_fired_mean": 0.8250452023248296,
+    "hard_truth_at_proof_share_ok": 0.5445026178010471,
+    "truth_at_proof_mean": 0.8514026546602369
+   },
+   "20261207": {
+    "proofs": 628,
+    "fired": 156,
+    "reached_share": 0.2484076433121019,
+    "false": 13,
+    "false_share": 0.08333333333333333,
+    "q_proof_to_adv_median": 0.0,
+    "fired_at_proof": 146,
+    "proofs_with_hard_truth_ok": 425,
+    "hard_truth_at_proof_mean": 0.7528571386017628,
+    "hard_truth_at_adv_mean": 0.8324360298201947,
+    "hard_truth_at_proof_of_fired_mean": 0.8324741669758637,
+    "hard_truth_at_proof_share_ok": 0.6767515923566879,
+    "truth_at_proof_mean": 0.8449326465500135
+   }
+  },
+  "b1pl_080_rw": {
+   "20261205": {
+    "proofs": 645,
+    "fired": 230,
+    "reached_share": 0.35658914728682173,
+    "false": 53,
+    "false_share": 0.23043478260869565,
+    "q_proof_to_adv_median": 0.0,
+    "fired_at_proof": 208,
+    "proofs_with_hard_truth_ok": 305,
+    "hard_truth_at_proof_mean": 0.6977139810328291,
+    "hard_truth_at_adv_mean": 0.7757161080792877,
+    "hard_truth_at_proof_of_fired_mean": 0.776630691899068,
+    "hard_truth_at_proof_share_ok": 0.4728682170542636,
+    "truth_at_proof_mean": 0.8140518033155566
+   },
+   "20261206": {
+    "proofs": 626,
+    "fired": 180,
+    "reached_share": 0.28753993610223644,
+    "false": 44,
+    "false_share": 0.24444444444444444,
+    "q_proof_to_adv_median": 0.0,
+    "fired_at_proof": 159,
+    "proofs_with_hard_truth_ok": 265,
+    "hard_truth_at_proof_mean": 0.6908308810064223,
+    "hard_truth_at_adv_mean": 0.7749942116558504,
+    "hard_truth_at_proof_of_fired_mean": 0.7782408982907807,
+    "hard_truth_at_proof_share_ok": 0.4233226837060703,
+    "truth_at_proof_mean": 0.8329577011236916
+   },
+   "20261207": {
+    "proofs": 698,
+    "fired": 273,
+    "reached_share": 0.39111747851002865,
+    "false": 77,
+    "false_share": 0.28205128205128205,
+    "q_proof_to_adv_median": 0.0,
+    "fired_at_proof": 243,
+    "proofs_with_hard_truth_ok": 360,
+    "hard_truth_at_proof_mean": 0.7065966006100137,
+    "hard_truth_at_adv_mean": 0.7652614498342466,
+    "hard_truth_at_proof_of_fired_mean": 0.7673716704960036,
+    "hard_truth_at_proof_share_ok": 0.5157593123209169,
+    "truth_at_proof_mean": 0.8128489415161706
+   }
+  }
+ },
+ "runs": [
+  {
+   "rule": "s2_075",
+   "seed": 20261205,
+   "runtime_s": 237.5,
+   "metrics": {
+    "false_proof": {
+     "share": 0.02119460500963391,
+     "ci95": [
+      0.0059049328392774434,
+      0.040783554131394735
+     ],
+     "proofs": 519,
+     "false": 11
+    },
+    "masters_caught": {
+     "share": 0.9025270758122743,
+     "caught": 500,
+     "runs_reaching_cut": 554,
+     "skill_runs": 555
+    },
+    "questions_to_proof": {
+     "mean": 10.691714836223507,
+     "median": 7.0
+    },
+    "skills_proven_per_learner": {
+     "mean": 2.555,
+     "median": 2.0,
+     "at_end_mean": 2.42
+    },
+    "questions_per_learner_mean": 135.48,
+    "reviews": {
+     "review_questions": 2729,
+     "per_proof": 5.258188824662813,
+     "lapses": 35,
+     "lapses_truth_at_or_above_cut": 33
+    }
+   }
+  },
+  {
+   "rule": "s2_075",
+   "seed": 20261206,
+   "runtime_s": 239.7,
+   "metrics": {
+    "false_proof": {
+     "share": 0.01532567049808429,
+     "ci95": [
+      0.005211748535050279,
+      0.02863007501721584
+     ],
+     "proofs": 522,
+     "false": 8
+    },
+    "masters_caught": {
+     "share": 0.9156193895870736,
+     "caught": 510,
+     "runs_reaching_cut": 557,
+     "skill_runs": 560
+    },
+    "questions_to_proof": {
+     "mean": 10.348659003831418,
+     "median": 7.0
+    },
+    "skills_proven_per_learner": {
+     "mean": 2.59,
+     "median": 2.0,
+     "at_end_mean": 2.49
+    },
+    "questions_per_learner_mean": 115.5,
+    "reviews": {
+     "review_questions": 1610,
+     "per_proof": 3.0842911877394634,
+     "lapses": 24,
+     "lapses_truth_at_or_above_cut": 23
+    }
+   }
+  },
+  {
+   "rule": "s2_075",
+   "seed": 20261207,
+   "runtime_s": 304.3,
+   "metrics": {
+    "false_proof": {
+     "share": 0.02146690518783542,
+     "ci95": [
+      0.008710801393728223,
+      0.036843382728666316
+     ],
+     "proofs": 559,
+     "false": 12
+    },
+    "masters_caught": {
+     "share": 0.8994974874371859,
+     "caught": 537,
+     "runs_reaching_cut": 597,
+     "skill_runs": 599
+    },
+    "questions_to_proof": {
+     "mean": 11.037567084078711,
+     "median": 7.0
+    },
+    "skills_proven_per_learner": {
+     "mean": 2.745,
+     "median": 2.0,
+     "at_end_mean": 2.615
+    },
+    "questions_per_learner_mean": 144.12,
+    "reviews": {
+     "review_questions": 2558,
+     "per_proof": 4.5760286225402504,
+     "lapses": 36,
+     "lapses_truth_at_or_above_cut": 35
+    }
+   }
+  },
+  {
+   "rule": "s2_080",
+   "seed": 20261205,
+   "runtime_s": 301.2,
+   "metrics": {
+    "false_proof": {
+     "share": 0.014644351464435146,
+     "ci95": [
+      0.003889376613521215,
+      0.028986208056513325
+     ],
+     "proofs": 478,
+     "false": 7
+    },
+    "masters_caught": {
+     "share": 0.8670411985018727,
+     "caught": 463,
+     "runs_reaching_cut": 534,
+     "skill_runs": 535
+    },
+    "questions_to_proof": {
+     "mean": 13.604602510460252,
+     "median": 9.0
+    },
+    "skills_proven_per_learner": {
+     "mean": 2.345,
+     "median": 2.0,
+     "at_end_mean": 2.255
+    },
+    "questions_per_learner_mean": 165.535,
+    "reviews": {
+     "review_questions": 1748,
+     "per_proof": 3.6569037656903767,
+     "lapses": 27,
+     "lapses_truth_at_or_above_cut": 25
+    }
+   }
+  },
+  {
+   "rule": "s2_080",
+   "seed": 20261206,
+   "runtime_s": 286.0,
+   "metrics": {
+    "false_proof": {
+     "share": 0.010330578512396695,
+     "ci95": [
+      0.0021320827473574376,
+      0.01991172478228678
+     ],
+     "proofs": 484,
+     "false": 5
+    },
+    "masters_caught": {
+     "share": 0.8843283582089553,
+     "caught": 474,
+     "runs_reaching_cut": 536,
+     "skill_runs": 537
+    },
+    "questions_to_proof": {
+     "mean": 11.964876033057852,
+     "median": 8.0
+    },
+    "skills_proven_per_learner": {
+     "mean": 2.395,
+     "median": 2.0,
+     "at_end_mean": 2.335
+    },
+    "questions_per_learner_mean": 143.64,
+    "reviews": {
+     "review_questions": 993,
+     "per_proof": 2.0516528925619837,
+     "lapses": 17,
+     "lapses_truth_at_or_above_cut": 17
+    }
+   }
+  },
+  {
+   "rule": "s2_080",
+   "seed": 20261207,
+   "runtime_s": 258.4,
+   "metrics": {
+    "false_proof": {
+     "share": 0.011650485436893204,
+     "ci95": [
+      0.0018972646879810964,
+      0.024483264044344945
+     ],
+     "proofs": 515,
+     "false": 6
+    },
+    "masters_caught": {
+     "share": 0.8721934369602763,
+     "caught": 505,
+     "runs_reaching_cut": 579,
+     "skill_runs": 582
+    },
+    "questions_to_proof": {
+     "mean": 13.62135922330097,
+     "median": 9.0
+    },
+    "skills_proven_per_learner": {
+     "mean": 2.555,
+     "median": 2.0,
+     "at_end_mean": 2.475
+    },
+    "questions_per_learner_mean": 169.69,
+    "reviews": {
+     "review_questions": 910,
+     "per_proof": 1.766990291262136,
+     "lapses": 20,
+     "lapses_truth_at_or_above_cut": 20
+    }
+   }
+  },
+  {
+   "rule": "b1pl_080",
+   "seed": 20261205,
+   "runtime_s": 360.6,
+   "metrics": {
+    "false_proof": {
+     "share": 0.07426597582037997,
+     "ci95": [
+      0.047774128104970864,
+      0.10277360158243858
+     ],
+     "proofs": 579,
+     "false": 43
+    },
+    "masters_caught": {
+     "share": 0.9214285714285714,
+     "caught": 516,
+     "runs_reaching_cut": 560,
+     "skill_runs": 578
+    },
+    "questions_to_proof": {
+     "mean": 18.317789291882555,
+     "median": 9.0
+    },
+    "skills_proven_per_learner": {
+     "mean": 2.79,
+     "median": 2.0,
+     "at_end_mean": 2.785
+    },
+    "questions_per_learner_mean": 90.365,
+    "reviews": {
+     "review_questions": 1062,
+     "per_proof": 1.83419689119171,
+     "lapses": 22,
+     "lapses_truth_at_or_above_cut": 21
+    }
+   }
+  },
+  {
+   "rule": "b1pl_080",
+   "seed": 20261206,
+   "runtime_s": 381.0,
+   "metrics": {
+    "false_proof": {
+     "share": 0.03648424543946932,
+     "ci95": [
+      0.02027002581452654,
+      0.05500263371150728
+     ],
+     "proofs": 603,
+     "false": 22
+    },
+    "masters_caught": {
+     "share": 0.9420529801324503,
+     "caught": 569,
+     "runs_reaching_cut": 604,
+     "skill_runs": 609
+    },
+    "questions_to_proof": {
+     "mean": 24.41127694859038,
+     "median": 11.0
+    },
+    "skills_proven_per_learner": {
+     "mean": 2.945,
+     "median": 2.0,
+     "at_end_mean": 2.94
+    },
+    "questions_per_learner_mean": 111.615,
+    "reviews": {
+     "review_questions": 1089,
+     "per_proof": 1.8059701492537314,
+     "lapses": 15,
+     "lapses_truth_at_or_above_cut": 14
+    }
+   }
+  },
+  {
+   "rule": "b1pl_080",
+   "seed": 20261207,
+   "runtime_s": 396.4,
+   "metrics": {
+    "false_proof": {
+     "share": 0.0696594427244582,
+     "ci95": [
+      0.046508033499874195,
+      0.09618738507828604
+     ],
+     "proofs": 646,
+     "false": 45
+    },
+    "masters_caught": {
+     "share": 0.9308681672025724,
+     "caught": 579,
+     "runs_reaching_cut": 622,
+     "skill_runs": 642
+    },
+    "questions_to_proof": {
+     "mean": 18.055727554179565,
+     "median": 9.0
+    },
+    "skills_proven_per_learner": {
+     "mean": 3.105,
+     "median": 3.0,
+     "at_end_mean": 3.08
+    },
+    "questions_per_learner_mean": 96.93,
+    "reviews": {
+     "review_questions": 1148,
+     "per_proof": 1.7770897832817338,
+     "lapses": 30,
+     "lapses_truth_at_or_above_cut": 27
+    }
+   }
+  },
+  {
+   "rule": "b1pl_090",
+   "seed": 20261205,
+   "runtime_s": 365.7,
+   "metrics": {
+    "false_proof": {
+     "share": 0.051001821493624776,
+     "ci95": [
+      0.03290676416819013,
+      0.07024029574861368
+     ],
+     "proofs": 549,
+     "false": 28
+    },
+    "masters_caught": {
+     "share": 0.9289617486338798,
+     "caught": 510,
+     "runs_reaching_cut": 549,
+     "skill_runs": 562
+    },
+    "questions_to_proof": {
+     "mean": 23.9143897996357,
+     "median": 13.0
+    },
+    "skills_proven_per_learner": {
+     "mean": 2.685,
+     "median": 2.0,
+     "at_end_mean": 2.68
+    },
+    "questions_per_learner_mean": 109.085,
+    "reviews": {
+     "review_questions": 830,
+     "per_proof": 1.51183970856102,
+     "lapses": 13,
+     "lapses_truth_at_or_above_cut": 12
+    }
+   }
+  },
+  {
+   "rule": "b1pl_090",
+   "seed": 20261206,
+   "runtime_s": 423.4,
+   "metrics": {
+    "false_proof": {
+     "share": 0.029668411867364748,
+     "ci95": [
+      0.013909028786196294,
+      0.04770513995586053
+     ],
+     "proofs": 573,
+     "false": 17
+    },
+    "masters_caught": {
+     "share": 0.9383561643835616,
+     "caught": 548,
+     "runs_reaching_cut": 584,
+     "skill_runs": 594
+    },
+    "questions_to_proof": {
+     "mean": 31.835951134380455,
+     "median": 15.0
+    },
+    "skills_proven_per_learner": {
+     "mean": 2.825,
+     "median": 2.0,
+     "at_end_mean": 2.815
+    },
+    "questions_per_learner_mean": 138.96,
+    "reviews": {
+     "review_questions": 840,
+     "per_proof": 1.4659685863874345,
+     "lapses": 10,
+     "lapses_truth_at_or_above_cut": 10
+    }
+   }
+  },
+  {
+   "rule": "b1pl_090",
+   "seed": 20261207,
+   "runtime_s": 400.9,
+   "metrics": {
+    "false_proof": {
+     "share": 0.03821656050955414,
+     "ci95": [
+      0.02148671685350353,
+      0.057010954775227746
+     ],
+     "proofs": 628,
+     "false": 24
+    },
+    "masters_caught": {
+     "share": 0.9455128205128205,
+     "caught": 590,
+     "runs_reaching_cut": 624,
+     "skill_runs": 635
+    },
+    "questions_to_proof": {
+     "mean": 23.227707006369428,
+     "median": 12.0
+    },
+    "skills_proven_per_learner": {
+     "mean": 3.06,
+     "median": 3.0,
+     "at_end_mean": 3.04
+    },
+    "questions_per_learner_mean": 115.245,
+    "reviews": {
+     "review_questions": 1012,
+     "per_proof": 1.6114649681528663,
+     "lapses": 20,
+     "lapses_truth_at_or_above_cut": 16
+    }
+   }
+  },
+  {
+   "rule": "b1pl_080_rw",
+   "seed": 20261205,
+   "runtime_s": 330.3,
+   "metrics": {
+    "false_proof": {
+     "share": 0.08992248062015504,
+     "ci95": [
+      0.06162966675143736,
+      0.11881389686199889
+     ],
+     "proofs": 645,
+     "false": 58
+    },
+    "masters_caught": {
+     "share": 0.9093959731543624,
+     "caught": 542,
+     "runs_reaching_cut": 596,
+     "skill_runs": 610
+    },
+    "questions_to_proof": {
+     "mean": 10.010852713178295,
+     "median": 6.0
+    },
+    "skills_proven_per_learner": {
+     "mean": 2.98,
+     "median": 2.0,
+     "at_end_mean": 2.96
+    },
+    "questions_per_learner_mean": 66.85,
+    "reviews": {
+     "review_questions": 2285,
+     "per_proof": 3.5426356589147288,
+     "lapses": 53,
+     "lapses_truth_at_or_above_cut": 50
+    }
+   }
+  },
+  {
+   "rule": "b1pl_080_rw",
+   "seed": 20261206,
+   "runtime_s": 269.2,
+   "metrics": {
+    "false_proof": {
+     "share": 0.04952076677316294,
+     "ci95": [
+      0.031248839153046062,
+      0.0680435099580939
+     ],
+     "proofs": 626,
+     "false": 31
+    },
+    "masters_caught": {
+     "share": 0.9464285714285714,
+     "caught": 583,
+     "runs_reaching_cut": 616,
+     "skill_runs": 626
+    },
+    "questions_to_proof": {
+     "mean": 10.688498402555911,
+     "median": 7.0
+    },
+    "skills_proven_per_learner": {
+     "mean": 3.06,
+     "median": 2.0,
+     "at_end_mean": 3.06
+    },
+    "questions_per_learner_mean": 60.55,
+    "reviews": {
+     "review_questions": 879,
+     "per_proof": 1.404153354632588,
+     "lapses": 14,
+     "lapses_truth_at_or_above_cut": 13
+    }
+   }
+  },
+  {
+   "rule": "b1pl_080_rw",
+   "seed": 20261207,
+   "runtime_s": 352.6,
+   "metrics": {
+    "false_proof": {
+     "share": 0.10315186246418338,
+     "ci95": [
+      0.07389703874614313,
+      0.13651374638253086
+     ],
+     "proofs": 698,
+     "false": 72
+    },
+    "masters_caught": {
+     "share": 0.9121725731895224,
+     "caught": 592,
+     "runs_reaching_cut": 649,
+     "skill_runs": 669
+    },
+    "questions_to_proof": {
+     "mean": 9.669054441260744,
+     "median": 6.0
+    },
+    "skills_proven_per_learner": {
+     "mean": 3.28,
+     "median": 3.0,
+     "at_end_mean": 3.26
+    },
+    "questions_per_learner_mean": 67.435,
+    "reviews": {
+     "review_questions": 2093,
+     "per_proof": 2.998567335243553,
+     "lapses": 46,
+     "lapses_truth_at_or_above_cut": 38
+    }
+   }
+  }
+ ]
+}

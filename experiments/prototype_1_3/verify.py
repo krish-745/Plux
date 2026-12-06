@@ -364,3 +364,18 @@ def _coverage_violations(plan: dict, profile: StudentProfile, kg: KnowledgeGraph
     for group in cov.get("topics", {}).values():
         v += [f"coverage names unknown topic {t}" for t in group if t not in kg.micro]
     return v
+
+
+# The app installs the core loop's degree-rules verifier here (prototype/api/programmes.install), so every plan the
+# orchestrator saves is checked by experiments/core_loop_final/degree_rules/verify.py. P1_SEMESTER_PLANNER=p1_3 brings
+# back this module's verify_plan, together with the old semester planner.
+PLAN_VERIFIER = None
+
+
+def check_plan(plan: dict, profile: StudentProfile, kg: KnowledgeGraph, states: dict[str, SkillKTState],
+               rules: dict) -> list[str]:
+    import os
+
+    if PLAN_VERIFIER is not None and os.environ.get("P1_SEMESTER_PLANNER", "").strip().lower() != "p1_3":
+        return PLAN_VERIFIER(plan, profile, kg, states, rules)
+    return verify_plan(plan, profile, kg, states, rules)

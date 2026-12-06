@@ -554,6 +554,16 @@ class World:
         from prototype.api.calendar_student import frozen_days
         return frozen_days(self, sid, first, last)
 
+    def week_of(self, sid: str, plan: dict) -> dict:
+        """The week the app serves for this saved plan: the core loop planner's (core_loop_planner), or the plan's own
+        week under P1_WEEK_PLANNER=p1_3 or when the planner fails."""
+        from prototype.api import core_loop_planner
+
+        week = plan.get("week", {})
+        if week.get("source") == core_loop_planner.MARK and core_loop_planner.enabled():
+            return week  # World.latest already put the core loop's week in
+        return core_loop_planner.serve(self, sid, week)
+
     def calendar_blocks(self, sid: str, week: dict, context: dict | None = None) -> tuple[list[dict], list[str]]:
         from prototype.api import calendar_student
         from experiments.prototype_1_3.micro import bridge
@@ -590,10 +600,18 @@ class World:
         return now
 
     def latest(self, sid: str) -> tuple[int, dict]:
+        """The saved plan, with the week every screen reads coming from the core loop's planner (core_loop_planner;
+        P1_WEEK_PLANNER=p1_3 or a planner failure keeps the saved week)."""
         r = self.store.latest_plan(sid)
         if r is None:
             raise KeyError(sid)
-        return r
+        from prototype.api import core_loop_planner
+
+        return core_loop_planner.with_core_loop_week(self, sid, r)
+
+    def latest_or_none(self, sid: str) -> tuple[int, dict] | None:
+        """`latest` (core loop week included), or None when the student has no plan yet."""
+        return None if self.store.latest_plan(sid) is None else self.latest(sid)
 
     def profile(self, sid: str):
         return self.store.profile(sid)
@@ -794,8 +812,16 @@ class World:
             return {"recorded": True, "score_before": round(prev.predicted_mean, 4),
                     "score_after": round(new.predicted_mean, 4), "proven": new.proficiency_demonstrated}
 
-    def submit_block(self, sid: str, micro: str, graded: list[dict]) -> dict:
-        """graded: [{item, correct: bool, attempts, minutes}] for one topic. One re-plan for the block."""
+    def submit_block(self, sid: str, micro: str, graded: list[dict], source: str | None = None) -> dict:
+        """graded: [{item, correct: bool, attempts, minutes}] for one topic. One re-plan for the block.
+        `source` (a label such as "block" or "livesim") also sends each graded answer to the core loop
+        (core_loop_runtime.bridge); the block route bridges itself, with the hints and seconds it knows."""
+        out = self._submit_block(sid, micro, graded)
+        if source:
+            _bridge_graded(self, sid, micro, graded, source)
+        return out
+
+    def _submit_block(self, sid: str, micro: str, graded: list[dict]) -> dict:
         with self.lock:
             now = self._at(sid)
             events = [
@@ -851,7 +877,7 @@ class World:
         with self.lock:
             v0, plan = self.latest(sid)
             rng = random.Random(f"{sid}-{v0}-{quality}-{seed}")
-            blocks, _ = self.calendar_blocks(sid, plan["week"])
+            blocks, _ = self.calendar_blocks(sid, self.week_of(sid, plan))
             items = [(b["micro"], it) for b in blocks for it in b["items"]
                      if it["activity"] in ACTIVITY_SIGNAL]
             outs, block, cur = [], [], None
@@ -1341,6 +1367,22 @@ _world_lock = threading.Lock()
 def current_world() -> World | None:
     """Return the running engine without starting it or seeding its store."""
     return _world
+
+
+def _bridge_graded(w, sid: str, micro: str, graded: list[dict], source: str) -> None:
+    """Send graded block answers to the core loop. Never raises (the grade is already saved)."""
+    try:
+        from prototype.api import core_loop_runtime as cl
+
+        if not cl.enabled():
+            return
+        for g in graded:
+            iid = g["item"]["id"]
+            qid = kg_read.question_id(iid)
+            cl.bridge(w, sid, micro, qid, source=source, correct=bool(g["correct"]), hints=max(0, int(g.get("attempts", 1)) - 1),
+                      seconds=float(g.get("minutes") or 0) * 60 or None, key=cl.digest(iid, g.get("attempts"), g.get("minutes")))
+    except Exception:  # noqa: BLE001
+        log.warning("core loop: could not bridge %s answers", source, exc_info=True)
 
 
 def _core_loop_overlay(student_id: str, states: dict) -> dict:

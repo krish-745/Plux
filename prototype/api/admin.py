@@ -156,7 +156,7 @@ def _runs(scores: list[bool]) -> int:
 def _problems(w: World, sid: str) -> list[tuple[str, str]]:
     """Every problem this student has, as (kind, one plain reason). Code only, no model."""
     out: list[tuple[str, str]] = []
-    latest = w.store.latest_plan(sid)
+    latest = w.latest_or_none(sid)
     if latest is None or not latest[1].get("week", {}).get("blocks"):
         out.append(("no_plan", "No plan this week" if latest else "No plan yet"))
     # a NO_TRIGGER version caused by answers has a trigger event; only one with neither a trigger nor an event is unexplained

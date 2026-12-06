@@ -469,6 +469,20 @@ def plan_week(sid: str) -> dict:
     return out
 
 
+class SplitPresetIn(BaseModel):
+    preset: Literal["PROTECT_CPI", "BALANCED", "GOAL_SPRINT"]
+
+
+@app.put("/api/students/{sid}/plan/week/preset")
+def plan_week_preset(sid: str, body: SplitPresetIn) -> dict:
+    """The student's pick between protecting the CPI, a balance and a goal sprint: saved, then the week is read again."""
+    from prototype.api import core_loop_planner
+
+    _sid(sid)
+    core_loop_planner.set_preset(world(), sid, body.preset)
+    return plan_week(sid)
+
+
 @app.get("/api/students/{sid}/history")
 def plan_history(sid: str, limit: int = Query(50, ge=1, le=500)) -> list[dict]:
     """The newest versions (50 by default), newest first, each as a change card. Only the newest few get the
@@ -557,7 +571,7 @@ def submit(sid: str, topic: str, body: BlockAnswers) -> dict:
     w = world()
     _sid(sid)
     _, plan = w.latest(sid)
-    blocks, _ = w.calendar_blocks(sid, plan["week"])
+    blocks, _ = w.calendar_blocks(sid, w.week_of(sid, plan))
     items = {it["id"]: it for b in blocks if b["micro"] == topic for it in b["items"]}
     if not items:
         raise HTTPException(409, "this block is no longer in the plan; reload the week")
@@ -588,6 +602,8 @@ def submit(sid: str, topic: str, body: BlockAnswers) -> dict:
         correct = None if (k is None or was_shown) else grading.grade(k[0], a.response)
         behaviour.record(sid, "answer_given", a.session, item=a.item_id, correct=correct, seconds=a.seconds, attempts=1, hints=a.hints, dont_know=False, shown=was_shown)  # p1.1 C2
         events_v2.record_answer(sid, a, topic=topic, question_id=qid, correct=correct)  # R-030, never raises
+        core_loop_runtime.bridge(w, sid, topic, qid, source="block", correct=correct, shown=was_shown, hints=a.hints,
+                                 seconds=a.seconds, key=core_loop_runtime.digest(a.item_id, a.response, a.seconds, a.hints))
         results.append({"item_id": a.item_id, "correct": correct, "shown": was_shown, "held": qid in held_now,
                         **kg_read.item_reveal(a.item_id)})
         if correct is not None:
@@ -1740,8 +1756,9 @@ def sim_week(sid: str, body: Sim) -> dict:
 @app.post("/api/admin/reset")
 def reset() -> dict:
     """Back to the initial seed, everything included (T153, DECISIONS Reset-1): prototype/api/reset.py."""
-    from prototype.api import reset as judge_reset
+    from prototype.api import core_loop_planner, reset as judge_reset
 
+    core_loop_planner.forget()
     return judge_reset.run()
 
 

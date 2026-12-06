@@ -257,6 +257,18 @@ def _score(form: Form, responses: dict) -> dict:
             "sections": [{"name": name, "marks": _marks(points[name]), **summary} for name, summary in sections.items()]}
 
 
+def _outcomes(form: Form, responses: dict) -> dict:
+    """question id -> right or wrong for each answered question (the same test as `_score`; unanswered are left out)."""
+    out = {}
+    for position, question in enumerate(form.questions, 1):
+        response = responses.get(str(position))
+        if response is None:
+            continue
+        answer = _answer_value(question, response)
+        out[question.item_id] = bool(answer == question.key if question.format == "nat" else grading.grade(question.key, answer))
+    return out
+
+
 def _now() -> float:
     return time.time()
 
@@ -289,6 +301,7 @@ def _operate(sid: str, form: Form, *, start: bool = False, ref: AttemptRef | Non
              answer: tuple[int, Answer] | None = None, submit: bool = False) -> dict:
     params = (sid, int(form.id))
     late_answer = False
+    graded_now = None
     with _student(sid), db.connect(autocommit=False) as conn:
         if start:
             conn.execute(
@@ -319,6 +332,7 @@ def _operate(sid: str, form: Form, *, start: bool = False, ref: AttemptRef | Non
                     (submitted_at, reason, Jsonb(result), *params),
                 )
                 attempt.update(submitted_at=submitted_at, reason=reason, result=result)
+                graded_now = _outcomes(form, attempt["responses"])
             if answer is not None:
                 late_answer = attempt["result"] is not None
                 if not late_answer:
@@ -332,6 +346,10 @@ def _operate(sid: str, form: Form, *, start: bool = False, ref: AttemptRef | Non
                     conn.execute("UPDATE p1_gate_mock SET responses = %s WHERE student_id = %s AND form_id = %s",
                                  (Jsonb(attempt["responses"]), *params))
         state = _state(form, attempt, now)
+    if graded_now:  # after the transaction: answers given inside the time limit are timed evidence for the core loop
+        from prototype.api import mock_bank
+
+        mock_bank.bridge_results(sid, "gate_mock", f"gate{form.id}:{attempt['attempt_id']}", graded_now)
     if late_answer:
         raise HTTPException(409, "this GATE draft attempt is complete")
     return state

@@ -11,6 +11,8 @@ micro trigger leaves it alone), T2's remediation paths, and the student's decisi
 
 from __future__ import annotations
 
+import logging
+
 from collections import Counter
 
 import copy
@@ -32,7 +34,7 @@ from experiments.prototype_1_3.outcomes import (
 )
 from experiments.prototype_1_3.rules import DEFAULT_RULES, T3_UNLOCK_MODES
 from experiments.prototype_1_3.schemas import EvidenceEvent, PlanDelta, SkillKTState, StudentProfile
-from experiments.prototype_1_3.verify import verify_plan
+from experiments.prototype_1_3.verify import check_plan as verify_plan
 
 
 class PlanInvalid(RuntimeError):
@@ -85,7 +87,7 @@ class Buddy:
         placements = [macro.Request(code, term) for code, term in sorted(profile.placement_requests.items())
                       if term >= profile.current_semester and code not in profile.completed_courses
                       and code not in overridden]
-        return macro.solve_macro(
+        res = macro.solve_semester(
             profile,
             self._goal(profile),
             self.kg,
@@ -93,19 +95,22 @@ class Buddy:
             requests=placements + explicit,
             rules=self.rules,
         )
+        return res
 
     def _kept_macro(self, sid: str, old: dict) -> macro.MacroResult:
         """Keep the semester projection unless the recorded academic rules have changed."""
         release = self.rules.get("academic_rules")
         if release and old.get("academic_rules") != release.report(old["excluded"]):
             return self._macro(sid)
-        return macro.MacroResult(
+        kept = macro.MacroResult(
             "OK",
             {int(s): cs for s, cs in old["semesters"].items()},
             old["excluded"],
             old["self_paced"],
             programme=old.get("programme", {}),
         )
+        kept.planner = old.get("semester_planner", "p1_3")
+        return kept
 
     def sprint_reason(self, profile: StudentProfile) -> str | None:
         policy = self.rules.get("sprint_trigger", "weak_mock")
@@ -162,6 +167,7 @@ class Buddy:
             "coverage": coverage.coverage(goal, self.kg, p, mres.semesters, mres.excluded,
                                           registration=registration),
             "standing": ordinance.standing(p.cgpa if p.cgpa_known else None, p.consecutive_low_cpi_semesters),
+            "semester_planner": getattr(mres, "planner", "p1_3"),
             "semesters": {str(s): cs for s, cs in mres.semesters.items()},
             "programme": mres.programme,
             "excluded": mres.excluded,

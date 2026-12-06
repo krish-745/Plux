@@ -628,3 +628,26 @@ def _programme_report(model: _Model, plan, excluded, dropped, profile, kg) -> di
         "backlog_cores": req.backlog_cores,
         "missed_slots": req.missed_slots,
     }
+
+
+# The semester planner the host app installs (prototype/api/core_loop_semester.py via programmes.install). None, or
+# P1_SEMESTER_PLANNER=p1_3, means this module's own solver. A failure of the installed one falls back to it.
+SEMESTER_SOLVER = None
+
+
+def solve_semester(profile, goal, kg, states, requests=None, rules=None) -> MacroResult:
+    import logging
+    import os
+
+    solver = SEMESTER_SOLVER
+    if solver is not None and os.environ.get("P1_SEMESTER_PLANNER", "").strip().lower() != "p1_3":
+        try:
+            res = solver(profile, goal, kg, states, requests=requests, rules=rules)
+            res.planner = "core_loop"
+            return res
+        except Exception as error:  # noqa: BLE001 - any failure of the new planner falls back to the old one
+            logging.getLogger("funda.semester").warning(
+                "core loop semester planner failed (%s: %s); using the prototype_1_3 planner", type(error).__name__, error)
+    res = solve_macro(profile, goal, kg, states, requests=requests, rules=rules)
+    res.planner = "p1_3"
+    return res

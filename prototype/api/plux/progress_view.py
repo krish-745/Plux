@@ -13,7 +13,7 @@ def read_cards(student_id: str, ids: list[str], overview: bool) -> dict:
     if world is None:
         return result
 
-    from prototype.api import flags, kg_read, views
+    from prototype.api import core_loop_runtime, flags, kg_read, strength, views
 
     with world.lock:
         try:
@@ -38,7 +38,7 @@ def read_cards(student_id: str, ids: list[str], overview: bool) -> dict:
                 "not_started": readiness["course_topics"] - readiness["practising"],
             }
 
-        states, now = world.states(student_id), world.clock(student_id)
+        states, now = strength.core_states(world, student_id), world.clock(student_id)
         assessed = {card_id for card_id in ids if card_id in states and states[card_id].assessments_taken}
         last_checks: dict[str, float] = {}
         if assessed:
@@ -49,6 +49,10 @@ def read_cards(student_id: str, ids: list[str], overview: bool) -> dict:
                 ):
                     last_checks[event.node_id] = max(last_checks.get(event.node_id, 0), event.timestamp_days)
 
+        try:
+            loop = core_loop_runtime.views_for(world, student_id) if core_loop_runtime.enabled() else {}
+        except Exception:  # noqa: BLE001
+            loop = {}
         cards = []
         for card_id in ids:
             state = states.get(card_id)
@@ -59,6 +63,8 @@ def read_cards(student_id: str, ids: list[str], overview: bool) -> dict:
                 "last_check_day": last_checks.get(card_id),
                 "next_check_day": state.next_review_day if proof in ("proven", "review_due") else None,
                 "check_due": proof == "review_due",
+                **({"core_loop_level": loop[card_id].get("level") or loop[card_id].get("status"),
+                    "core_loop_review_due": bool(loop[card_id].get("review_due_now"))} if card_id in loop else {}),
             })
         result["cards"] = cards
     return result

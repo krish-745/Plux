@@ -113,7 +113,7 @@ def _one_week(w: World, sid: str, quality: str, seed: str) -> dict:
     rng = random.Random(seed)
     start = w.clock(sid)
     v0, plan = w.latest(sid)
-    blocks, _ = w.calendar_blocks(sid, plan.get("week", {}))
+    blocks, _ = w.calendar_blocks(sid, w.week_of(sid, plan))
     from prototype.api import calendar_student
     calendar_week = calendar_student.week(w, sid, at_clock=start, aligned=False)
     targets = calendar_student.day_budgets(calendar_week, int(w.profile(sid).weekly_hours_available * 60))
@@ -142,7 +142,7 @@ def _one_week(w: World, sid: str, quality: str, seed: str) -> dict:
         if graded:
             offset = available[min(len(available) - 1, k * len(available) // n)]
             w.set_clock(sid, max(w.clock(sid), math.floor(start) + offset + 0.5))
-            out = w.submit_block(sid, b["micro"], graded)
+            out = w.submit_block(sid, b["micro"], graded, source="livesim")
             triggers |= {t for t in out.get("triggers", []) if t not in ("NO_TRIGGER", "NO_EVIDENCE")}
         logged.append({"topic": b["micro"], "name": topic_name(b["micro"]), "reason": b.get("reason"),
                        "minutes": round(sum(i["minutes"] for i in b["items"])), "items": items,
