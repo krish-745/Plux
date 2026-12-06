@@ -86,14 +86,20 @@ export function adaptDeck(raw: RawDeck | undefined): { cards: Card[]; answered: 
   return { cards, answered, day: raw?.day ?? null }
 }
 
+/** "2026-10-25" → "Sun 25 Oct"; anything else as it came. */
+export function dayWords(iso: string): string {
+  const d = /^\d{4}-\d{2}-\d{2}$/.test(iso) ? new Date(`${iso}T12:00:00`) : null
+  if (!d || Number.isNaN(d.getTime())) return iso
+  return `${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()]} ${d.getDate()} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()]}`
+}
 const TODO_TYPE: Record<string, Todo['type']> = { Join: 'campus', Visit: 'campus', Attend: 'campus', Meet: 'campus' }
 /** A to-do card as the row draws it. The planner gives a title, an action, minutes and a date; the rest is said plainly. */
 export function adaptTodos(raw: RawTodos | undefined): Todo[] {
   if (raw?.status !== 'ready') return []
   return (raw.coming_up ?? []).map((c) => ({
-    id: `td-${c.id}`, liveId: c.id, liveStatus: c.status, type: TODO_TYPE[c.kind ?? ''] ?? 'plux', kind: c.kind ?? 'To do', t: c.action ?? c.title ?? 'A step outside',
+    id: `td-${c.id}`, liveId: c.id, liveStatus: c.status, type: TODO_TYPE[c.kind ?? ''] ?? 'plux', kind: cap(c.kind ?? 'To do'), t: c.action ?? c.title ?? 'A step outside',
     path: [c.why?.goal, c.why?.card].filter((x): x is string => !!x), source: c.source?.citation ?? c.source?.label ?? 'Your plan',
-    where: `Anywhere, ${c.minutes ?? 20} min`, when: c.by ? `By ${c.by}` : 'This week', check: `A 2-minute check on ${c.why?.card ?? 'it'}`,
+    where: `Anywhere, ${c.minutes ?? 20} min`, when: c.by ? `By ${dayWords(c.by)}` : 'This week', check: `A 2-minute check on ${c.why?.card ?? 'it'}`,
   }))
 }
 export const todoStatus = (s?: string): 'open' | 'added' | 'skipped' | 'proven' =>

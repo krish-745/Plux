@@ -106,7 +106,7 @@ function TodoRow({ t }: { t: Todo }) {
     : st === 'added' ? <><span className="td-note">On your plan for {t.when.toLowerCase()}.</span>{t.liveId ? <button className="pill small accent" onClick={() => act.todo(t.id, 'proven')}>Mark done</button> : <button className="td-link" onClick={() => act.todo(t.id, 'open')}>Take it off</button>}</>
     : <span className="td-note">Proven. It counts toward this week.</span>
   return (
-    <Row id={t.id} icon={t.type === 'campus' ? 'megaphone' : t.kind === 'Read' ? 'book' : 'code'} tint={t.type === 'campus' ? 'var(--c-pis)' : 'var(--c-lav)'}
+    <Row id={t.id} icon={t.type === 'campus' ? 'megaphone' : t.kind === 'Read' || t.kind === 'Learn' ? 'book' : 'code'} tint={t.type === 'campus' ? 'var(--c-pis)' : 'var(--c-lav)'}
       title={t.t} meta={<>{t.kind} · {t.when}{minutes ? ` · ${minutes}` : ''}</>} status={status} dim={st === 'skipped'}
       quick={st === 'open' && <button className="td-t-add" aria-label={`Add ${t.t} to your plan`} onClick={add}><Icon name="plus" size={16} /></button>}
       kicker={TYPE_WORD[t.type]} heading={`${t.kind}: ${t.t}`} foot={foot}>
@@ -207,8 +207,8 @@ export function Waiting() {
         {!hideUnbuilt && <AddOwn />}
       </ul>
       <ul className="td-list td-list-quiet">
-        <Row id="changes" icon="cycle" tint="var(--brand-amber)" title={live.length ? `Plux changed ${live.length} ${live.length === 1 ? 'thing' : 'things'}` : 'Changes undone'}
-          meta={live.length ? live.map((c) => c.what).join(' · ') : 'Your plan is as you left it'} kicker="Plux’s changes" heading="What Plux changed">
+        <Row id="changes" icon="cycle" tint="var(--brand-amber)" title={live.length ? `Plux changed ${live.length} ${live.length === 1 ? 'thing' : 'things'}` : applied.length ? 'Changes undone' : 'No changes from Plux yet'}
+          meta={live.length ? live.map((c) => c.what).join(' · ') : applied.length ? 'Your plan is as you left it' : 'When Plux moves something in your plan, it shows here with an undo'} kicker="Plux’s changes" heading="What Plux changed">
           {applied.map((c) => (
             <div key={c.id} className={cx('td-change', s.changes[c.id] === 'undone' && 'dim')}>
               <div><p>{c.what}</p><p className="td-faint">{c.why}{c.source ? ` From ${c.source.toLowerCase()}.` : ''}</p></div>

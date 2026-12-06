@@ -36,7 +36,7 @@ describe('Today v3 live adapters', () => {
   it('shows to-dos only when the list is ready', () => {
     expect(adaptTodos({ status: 'disabled' })).toEqual([])
     const t = adaptTodos({ status: 'ready', coming_up: [{ id: 7, status: 'accepted', action: 'Read chapter 6', minutes: 20, by: '2026-12-10', why: { goal: 'Backend engineer', card: 'Trees' }, source: { citation: 'Open Data Structures' } }] })
-    expect(t[0]).toMatchObject({ id: 'td-7', liveId: 7, liveStatus: 'accepted', t: 'Read chapter 6', when: 'By 2026-12-10' })
+    expect(t[0]).toMatchObject({ id: 'td-7', liveId: 7, liveStatus: 'accepted', t: 'Read chapter 6', when: 'By Thu 10 Dec' })
   })
 
   it('turns packs, week days and exams into what the screen draws', () => {
