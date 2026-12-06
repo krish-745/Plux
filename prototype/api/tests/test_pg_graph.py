@@ -96,6 +96,27 @@ def test_the_adapter_has_the_kglib_shape(conn):
     assert any(c["course_id"].startswith("CEX") for c in g["courses"]), "a cs load includes the common part"
 
 
+def test_the_merged_planner_keeps_goal_weights_for_other_programmes_electives(conn):
+    rows = conn.execute(
+        "SELECT dst, w FROM kg_edges WHERE src = 'goal_software_engineer' AND type = 'needs'"
+    )
+    published = {row["dst"]: round(float(row["w"]), 4) for row in rows}
+    kg, _ = pg_graph.make_world(conn=conn)
+    weights = kg.goals["GOAL_SDE"].weights
+    expected, actual = {}, {}
+    for code, minimum in (("CSX17", 21), ("CSX47", 9)):
+        taught = kg.courses[code].teaches.keys()
+        expected[code] = {skill: published[skill] for skill in taught & published.keys()}
+        assert len(expected[code]) >= minimum, f"{code} is missing published Software Engineer links"
+        actual[code] = {skill: weights[skill] for skill in taught & weights.keys()}
+
+    cse_nodes = {n["id"] for n in pg_graph.load("cse", conn)["nodes"]}
+    me_nodes = {n["id"] for n in pg_graph.load("me", conn)["nodes"]}
+    assert "goal_software_engineer" in cse_nodes - me_nodes
+    assert expected["CSX47"].keys() & (me_nodes - cse_nodes)
+    assert actual == expected
+
+
 def test_no_runtime_code_in_the_api_reads_a_graph_file():
     hits = []
     for f in (ROOT / "prototype" / "api").rglob("*.py"):
