@@ -5,7 +5,8 @@
 import { ENTER, Entering } from './Entering'
 import { placeHref } from './places'
 import { goPlace } from './placeNav'
-import { chosenSid } from '@/api/client'
+import { chosenSid, get, strictLive } from '@/api/client'
+import { loadTopCounts, top } from '@/base/topCounts'
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { AssistantRuntimeProvider, ComposerPrimitive, ThreadPrimitive, useAui, useAuiState, useExternalStoreRuntime, type ThreadMessageLike } from '@assistant-ui/react'
 import { proxy } from 'valtio/vanilla'
@@ -42,7 +43,8 @@ import { Voice } from '@/agent/fx'
 import { missStart, stampFor, type Stamp } from '@/scenes/arc'
 import { isCached, loadScene, prewarm, type Generate, type Loaded, type LoadStep } from '@/scenes/source'
 import { STOCK, stockFor } from '@/scenes/stock'
-import { SkillCoin, cardOf } from '@/base/cards'
+import { SkillCoin, cardOf, kindArt } from '@/base/cards'
+import { SET, type SetCard } from '@/base/cards/set'
 import { boardHref } from '@/live/href'
 import { gradeSayBack } from '@/scenes/validate'
 import { SOURCES, acceptNotes, declineNotes, draftNotes, isSaved, isStored, isUnsent, makeNotes, notebook, notes, saveLine, saveScene, saveSide } from '@/mvp/notebook'
@@ -1734,6 +1736,11 @@ export default function LearnBoard({ card }: { card?: string }) {
   const [b] = useState(() => createBoard(mvp, !card))
   const S = b.S
   const starts = S.phase === 'idle' && mvp ? lessonCards() : { rows: [], starters: [] }
+  const mine = useLiveStarts(!!mvp && !card)
+  /* a chosen student's own counts (rewards: weeks kept, chalk to spend), never the demo persona's */
+  const own = !!chosenSid() && strictLive()
+  useTrack(top)
+  useEffect(() => { if (own) void loadTopCounts(chosenSid()!) }, [own])
   /* NB-04, NAV-05: the notes pane stays shut while a check is answered alone (the opening check, the unseen one). */
   const closedForCheck = S.stage === 'ask' && (S.sCheck || S.sVar)
   useEffect(() => {
@@ -1755,7 +1762,9 @@ export default function LearnBoard({ card }: { card?: string }) {
     }
     /* A card the backend teaches comes over the live channel (or its mock), beat by beat; anything else, or a channel
        that sends nothing, opens the checked stock lesson here. */
-    if (!gen && (SKILL_OF[card] || mockLessonFor(card))) void b.openLive(card, TOPIC_OF[card] ?? MOCK_LESSONS.get(card)?.title ?? card).then((ok) => live && !ok && local())
+    /* a chosen student's own topic (Today's step, a row below) has no stock scene: the live channel teaches it */
+    const own = !!chosenSid() && strictLive() && !stockFor(card)
+    if (!gen && (SKILL_OF[card] || mockLessonFor(card) || own)) void b.openLive(card, TOPIC_OF[card] ?? MOCK_LESSONS.get(card)?.title ?? liveNames.get(card) ?? card.replace(/_/g, ' ')).then((ok) => live && !ok && local())
     else local()
     return () => {
       live = false
@@ -1944,11 +1953,11 @@ export default function LearnBoard({ card }: { card?: string }) {
               <span className="meters board-meters">
                 <span>
                   <Icon name="flame" bold size={18} />
-                  <Count value={journey.streak} />
+                  <Count value={own ? top.weeks : journey.streak} />
                 </span>
                 <span className="xp">
                   <Icon name="bolt" bold size={18} />
-                  <Count value={journey.points} />
+                  <Count value={own ? top.wallet : journey.points} />
                   {S.gain && <em className="gain">{S.gain}</em>}
                 </span>
               </span>
@@ -2040,6 +2049,33 @@ export default function LearnBoard({ card }: { card?: string }) {
             </p>
             {mvp ? (
               <>
+                {mine ? <>
+                <div className="cards">
+                  {mine.slice(0, 3).map((l, i) => (
+                    <a key={l.topic} className="fade-up card row-card" style={{ '--i': i + 2 } as CSSProperties} href={`#board/${encodeURIComponent(l.topic)}`}>
+                      <span className={cx('tile art', ['blue', 'pis', 'lav', 'mar'][i % 4])}>
+                        {l.card ? <SkillCoin c={l.card} s={64} /> : <img src={kindArt('step')} alt="" width={64} height={64} style={{ objectFit: 'contain' }} />}
+                      </span>
+                      <span className="row-copy">
+                        <b>
+                          {l.name}
+                          <em className={cx('mv-row-why', { first: i === 0 })}>{l.why}</em>
+                        </b>
+                        <small>{l.line}</small>
+                      </span>
+                      <span className="row-c">
+                        <Icon name="chev" size={16} />
+                      </span>
+                    </a>
+                  ))}
+                </div>
+                <LessonCatalogue />
+                {mine.length > 3 && (
+                  <div className="any fade-up" style={{ '--i': 7 } as CSSProperties}>
+                    {mine.slice(3).map((t) => <a key={t.topic} href={`#board/${encodeURIComponent(t.topic)}`}>{t.name}</a>)}
+                  </div>
+                )}
+                </> : <>
                 <div className="cards">
                   {starts.rows.map((l, i) => (
                     <a key={l.card} className="fade-up card row-card" style={{ '--i': i + 2 } as CSSProperties} href={l.href}>
@@ -2069,6 +2105,7 @@ export default function LearnBoard({ card }: { card?: string }) {
                     ))}
                   </div>
                 )}
+                </>}
               </>
             ) : (
             <div className="cards">
@@ -2852,6 +2889,39 @@ function DraftSync({ b }: { b: Board }) {
 
 const ART: Record<string, string> = { tree: 'tree', funnel: 'chart', stack: 'stack', table: 'code', equation: 'exam', contrast: 'sprout', schedule: 'schedule', matrix: 'stack', graph: 'globe', sort: 'stack', probtree: 'tree', confusion: 'chart' }
 const STRENGTH: Record<Strength, string> = { strong: 'Strong', medium: 'Medium', weak: 'Weak' }
+
+/** A chosen student's own starts (strict live): tonight's step and the other open steps from GET /today, each drawn with
+ *  its skill card's art from /model `card`, or the step kind's art when no card covers the topic. A row opens that topic's
+ *  lesson over the live channel (the card effect below). */
+type LiveStart = { topic: string; name: string; why: string; line: string; card: SetCard | null }
+type LiveStep = { topic?: string; topic_name?: string; why?: string; reason_words?: string; minutes?: number }
+const liveNames = new Map<string, string>()
+function useLiveStarts(on: boolean): LiveStart[] | null {
+  const [rows, setRows] = useState<LiveStart[] | null>(null)
+  useEffect(() => {
+    const sid = chosenSid()
+    if (!on || !sid || !strictLive()) return
+    let off = false
+    const base = `/api/students/${encodeURIComponent(sid)}`
+    void Promise.all([
+      get<{ step?: LiveStep | null; alternatives?: LiveStep[] }>(`${base}/today?minutes=10`),
+      get<{ topics?: { topic: string; card?: string | null }[] }>(`${base}/model`),
+    ]).then(([t, m]) => {
+      if (off) return
+      const cards = new Map((m.topics ?? []).filter((x) => x.card).map((x) => [x.topic, x.card!]))
+      const seen = new Set<string>()
+      const steps = [t.step, ...(t.alternatives ?? [])].filter((x): x is LiveStep & { topic: string } => !!x?.topic && !seen.has(x.topic) && !!seen.add(x.topic))
+      setRows(steps.slice(0, 6).map((x, i) => {
+        const name = x.topic_name ?? x.topic.replace(/_/g, ' ')
+        liveNames.set(x.topic, name)
+        const id = cards.get(x.topic)
+        return { topic: x.topic, name, why: i === 0 ? 'Tonight’s step' : 'Also open', line: [x.reason_words ? x.reason_words[0]!.toUpperCase() + x.reason_words.slice(1) : x.why ?? 'Start from the first step', x.minutes ? `${x.minutes} min` : ''].filter(Boolean).join(' · '), card: (id && SET.find((k) => k.id === id)) || null }
+      }))
+    }).catch(() => {})
+    return () => void (off = true)
+  }, [on])
+  return rows
+}
 
 /** The new-board list on /mvp (review B5): the chosen student's own cards that a lesson teaches, the plan's pick first,
  * then the ones that need work (fading, practising, new). Each row is titled by the topic, the question as the line

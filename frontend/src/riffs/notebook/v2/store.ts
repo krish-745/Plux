@@ -12,7 +12,7 @@
  * "Bring back" returns it. A save that fails stays on screen as "Not saved yet" and retries. One dock request with a notebook
  * open makes one edit proposal (proposal.ts). Only courses with a saved block are books. The notebook closes during checks.
  */
-import { loadMastery } from './mastery'
+import { loadBooks, loadMastery } from './mastery'
 import { ApiError, noteHit, noteMiss, sid, strictLive } from '@/api/client'
 import { useSyncExternalStore } from 'react'
 import { feel } from '@/base/theme'
@@ -23,7 +23,7 @@ import {
   type Row, type Save,
 } from './api'
 import {
-  BOOKS, INCOMING, NOTES, PROPOSALS, START, VERSIONS, afterText, blocksIn, booksFor, draft, fileBook, guessSkill, masteryOf, mixOrder,
+  BOOKS, booksLive, setLiveBooks, INCOMING, NOTES, PROPOSALS, START, VERSIONS, afterText, blocksIn, booksFor, draft, fileBook, guessSkill, masteryOf, mixOrder,
   type Blk, type Book, type BookId, type By, type DraftPart, type Version,
 } from './data'
 import { isNotebookLocked } from '@/mvp/notebook-lock'
@@ -122,8 +122,9 @@ const sub = (f: () => void) => (subs.add(f), () => subs.delete(f))
 export const useNb = () => useSyncExternalStore(sub, () => state, () => state)
 
 export const allBooks = (s: NbState) => [...BOOKS, ...s.mixes].map((b) => (b.kind === 'mix' ? { ...b, order: mixOrder(b.of ?? [], BOOKS) } : b))
-/** The books on the shelf: a course appears only once something is saved to it (NB-10); goals and mixes the student made stay. */
-export const shelfBooks = (s: NbState) => allBooks(s).filter((b) => b.kind !== 'course' || inBook(s, b).length > 0)
+/** The books on the shelf: a course appears only once something is saved to it (NB-10); goals and mixes the student made stay.
+ *  Live, the student's own courses this semester all stand on the shelf, kept in or not (demo, 6 Dec: the shelf is never bare). */
+export const shelfBooks = (s: NbState) => allBooks(s).filter((b) => b.kind !== 'course' || booksLive || inBook(s, b).length > 0)
 export const bookById = (s: NbState, id: BookId) => allBooks(s).find((b) => b.id === id) ?? BOOKS[0]!
 export const where = (s: NbState, b: Blk) => booksFor(b, allBooks(s)).filter((k) => k.kind !== 'mix')
 export const filed = (s: NbState, book: Book) => fileBook(book, s.blocks, allBooks(s))
@@ -193,6 +194,7 @@ export async function hydrate() {
   }
   noteHit('notebook')
   await loadMastery() // the dots read the student's own levels, ready before the first draw
+  setLiveBooks(await loadBooks()) // the shelf holds the student's own courses and goal
   rows.clear()
   // One GET for the whole History; if it fails, each block's latest row stands in, so the blocks still show.
   hist = await historyRows().catch(() => r)

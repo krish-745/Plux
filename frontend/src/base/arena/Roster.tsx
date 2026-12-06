@@ -27,7 +27,7 @@ export function LeanMark({ axes }: { axes: Axis[] }) {
   )
 }
 
-export function Roster({ groups, sel, onPick, axes, more, label = 'Who you face' }: {
+export function Roster({ groups, sel, onPick, axes, more, why, label = 'Who you face' }: {
   groups: RosterGroup[]
   sel: string
   onPick: (id: string) => void
@@ -35,6 +35,8 @@ export function Roster({ groups, sel, onPick, axes, more, label = 'Who you face'
   axes: (o: Opponent) => Axis[]
   /** a fold at the end: the rooms only offered on request */
   more?: { n: number; open: boolean; onToggle: () => void }
+  /** one short line under a room's name: why it's on this student's roster */
+  why?: (o: Opponent) => string | null | undefined
   label?: string
 }) {
   const box = useRef<HTMLDivElement>(null)
@@ -67,13 +69,13 @@ export function Roster({ groups, sel, onPick, axes, more, label = 'Who you face'
                   aria-checked={on}
                   tabIndex={on ? 0 : -1}
                   data-id={o.id}
-                  className={cx('ak-who', on && 'on')}
+                  className={cx('ak-who', on && 'on', !!why?.(o) && 'has-why')}
                   style={{ '--ak-tint': TINT(o.tint) } as CSSProperties}
                   data-tip={gaps.length ? `Leans on ${gaps.slice(0, 2).join(' and ')}${gaps.length > 2 ? `, +${gaps.length - 2}` : ''}` : 'Nothing past you'}
                   onClick={() => onPick(o.id)}
                 >
                   <span className="ak-who-ic"><Icon name={o.icon} size={16} /></span>
-                  <b>{o.title}</b>
+                  {why?.(o) ? <span className="ak-who-t"><b>{o.title}</b><em>{why(o)}</em></span> : <b>{o.title}</b>}
                   <LeanMark axes={ax} />
                   <small>{o.mins} min</small>
                 </button>

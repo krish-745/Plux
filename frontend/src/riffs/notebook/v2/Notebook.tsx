@@ -56,7 +56,8 @@ import {
   BlockView, CheatSheet, Cite, DiffProposal, DraftNotes, MasteryDot, NotebookContents, NotebookEmpty, NotebookLog, VersionHistory,
   type LogItem,
 } from '@/base/ds/Notebook'
-import { INCOMING, KIND_WORD, PAPER, PROPOSALS, afterText, blocksIn, masteryOf, type Blk, type Book } from './data'
+import { BOOKS, booksLive, INCOMING, KIND_WORD, PAPER, PROPOSALS, afterText, blocksIn, masteryOf, type Blk, type Book } from './data'
+import { nextStep } from './mastery'
 import {
   accept, acceptNotes, allBooks, bookById, bringBack, byNewest, canEdit, canRemove, capture, decline, declineNotes,
   discardUnsent, dueIn, editBlock, filed, flushUnsent, hydrate, makeMix, makeNotes, newIn, noClassNotes, ready,
@@ -107,6 +108,20 @@ function shelfBook(s: NbState, b: Book): ShelfBook {
   }
 }
 
+/** An empty notebook points at the student's own next step: the lesson where their first line or missed question comes from. */
+function FirstKeep() {
+  const st = nextStep()
+  if (!st) return <NotebookEmpty onOpen={() => { location.href = '/mvp#board' }} />
+  return (
+    <div className="nbr-empty">
+      <EmptyState scene="tray" title="Nothing kept yet"
+        action={<button type="button" className="pill small" onClick={() => { location.href = `/mvp#board/${encodeURIComponent(st.topic)}` }}>Open {st.name}</button>}>
+        Your next step is {st.name}. Save a line from it, or a question you miss, and it files itself into the right book on the shelf.
+      </EmptyState>
+    </div>
+  )
+}
+
 /* ── The page ──────────────────────────────────────────────────────────── */
 
 function Page() {
@@ -154,8 +169,8 @@ function Page() {
             <Contents book={book} onJump={(blk) => setOpen({ id: book.id, blk })} />
           </aside>
         )}
-        {/* strict live (the demo build): the shelf's books, skills and dots are still the sample library, so it isn't drawn */}
-        {!book && !strictLive() && (
+        {/* strict live (the demo build) draws the shelf once it holds the student's own books */}
+        {!book && (booksLive || !strictLive()) && (
           <aside className={cx('nbr-lib', { 'is-leaving': leaving })} aria-label="Library">
             <Shelf
               books={shelf.map((b) => shelfBook(s, b))}
@@ -264,9 +279,9 @@ function Home({ lit, onOpen }: { lit: Book | null; onOpen: (id: string, blk?: st
         <p>{plural(s.blocks.length, 'thing')}, filed into your notebooks by syllabus</p>
         {s.status === 'loading' && <p className="nbr-key" role="status">Opening your notebook</p>}
         {s.status === 'sample' && <p className="nbr-key" role="status">Couldn’t reach the server, so this is a sample notebook.</p>}
-        {s.status === 'live' && !strictLive() && <p className="nbr-key" role="note">The books, skills and dots on the shelf are a preview. What you keep below is real.</p>}
+        {s.status === 'live' && !strictLive() && !booksLive && <p className="nbr-key" role="note">The books, skills and dots on the shelf are a preview. What you keep below is real.</p>}
       </header>
-      <Capture home={lit ? (lit.kind === 'mix' ? lit.of![0]! : lit.id) : 'ds'} label={lit ? `Add a line to ${lit.title}` : undefined} />
+      <Capture home={lit ? (lit.kind === 'mix' ? lit.of![0]! : lit.id) : BOOKS[0]!.id} label={lit ? `Add a line to ${lit.title}` : undefined} />
       <Download />
       {fresh.length > 0 && (
         <p className="nbr-fresh ui-status" data-state="done" role="status">
@@ -274,7 +289,7 @@ function Home({ lit, onOpen }: { lit: Book | null; onOpen: (id: string, blk?: st
         </p>
       )}
       {s.status === 'live' && <Upload />}
-      {s.status === 'failed' ? <NotebookEmpty state="failed" reason={s.error} onRetry={() => void hydrate()} /> : ready(s) && s.blocks.length === 0 ? <NotebookEmpty onOpen={() => { location.href = '/mvp#board' }} /> : s.status === 'loading' ? null : <NotebookLog items={items} onOpen={openBlock} />}
+      {s.status === 'failed' ? <NotebookEmpty state="failed" reason={s.error} onRetry={() => void hydrate()} /> : ready(s) && s.blocks.length === 0 ? <FirstKeep /> : s.status === 'loading' ? null : <NotebookLog items={items} onOpen={openBlock} />}
     </div>
   )
 }

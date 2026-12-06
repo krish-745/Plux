@@ -14,8 +14,8 @@ export type RawDeck = { day?: number; status?: string; cards?: RawDeckCard[]; re
 export type RawTodoCard = { id: number; kind?: string; status?: string; title?: string; action?: string; minutes?: number; by?: string; why?: { goal?: string; card?: string }; source?: { label?: string; citation?: string }; check?: string }
 export type RawTodos = { status?: string; coming_up?: RawTodoCard[] }
 export type RawPack = { tier: Tier; word: string; every: string; have: number; need: number; ready: boolean; contents: string[] }
-export type RawDay = { on: string; d: string; date: string; label: { word: string; kind: 'event' | 'exam' | 'holiday' } | null; sessions: { id: string; t: string; kind: 'review' | 'practice' | 'new' | 'revision'; m: number; card?: string }[] }
-export type RawDays = { today?: string; days?: RawDay[] }
+export type RawDay = { on: string; d: string; date: string; label: { word: string; kind: 'event' | 'exam' | 'holiday' } | null; sessions: { id: string; t: string; kind: 'review' | 'practice' | 'new' | 'revision'; m: number; card?: string; at?: string }[] }
+export type RawDays = { today?: string; days?: RawDay[]; budget_minutes?: number; minutes?: number; unscheduled?: { topic: string; name: string; reason?: string }[] }
 export type RawCalendar = { today?: string; exams?: { id: string; exam_date: string; course_id: string }[]; days?: { on: string }[] }
 
 const cap = (s: string) => (s ? s[0]!.toUpperCase() + s.slice(1) : s)
@@ -154,4 +154,19 @@ export function dayLabels(raw: RawDays | undefined): Record<number, { word: stri
   const out: Record<number, { word: string; kind: 'event' | 'exam' | 'holiday' }> = {}
   ;(raw?.days ?? []).forEach((d, i) => { if (d.label) out[i] = d.label })
   return out
+}
+
+/** The planner's week in numbers, for the "This week's plan" row: sessions placed, their minutes against the budget,
+ *  what didn't fit (and why), tonight's first slot, and the days labelled (holidays, fests) with nothing on them. */
+export function weekPlan(raw: RawDays | undefined) {
+  const days = raw?.days ?? []
+  const sessions = days.reduce((n, d) => n + d.sessions.length, 0)
+  const tonight = days.find((d) => d.on === raw?.today)?.sessions ?? []
+  const off = days.filter((d) => d.label && !d.sessions.length).map((d) => ({ day: SHORT[(new Date(`${d.on}T12:00:00`).getDay() + 6) % 7]!, word: d.label!.word, kind: d.label!.kind }))
+  return {
+    sessions, minutes: raw?.minutes ?? 0, budget: raw?.budget_minutes ?? 0,
+    unfit: raw?.unscheduled ?? [],
+    tonight: tonight[0]?.at ? { at: tonight[0].at, n: tonight.length } : null,
+    off,
+  }
 }
