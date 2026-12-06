@@ -34,7 +34,7 @@ it, and where it is still thin.}
 \setlength{\columnsep}{7mm}\begin{multicols}{2}
 \thispagestyle{plain}
 \section{What we collected}
-We used primary sources only: the institute's course catalogue and academic
+\textbf{Sources.}\enspace We used primary sources only: the institute's course catalogue and academic
 ordinance, its course material (lecture notes, past papers, tutorials,
 assignments), and openly licensed resources. Every source was retrieved between
 9 November and 3 December 2026. Table~\ref{tab:d-graphs} shows what the seed
@@ -79,7 +79,7 @@ Economics & 108 & 24 & 21 & 8 & 8 \\
 \endgroup\par\vspace{2mm}
 
 \subsection{The source registry}
-Each source has one row in \texttt{data/sources.csv}: title, section or page,
+\textbf{Registry.}\enspace Each source has one row in \texttt{data/sources.csv}: title, section or page,
 retrieval date, SHA-256, locator, licence and access. There are 321 rows. Rows for
 the institute's own documents are grouped by type, with per-file hashes in a
 linked list; rows for outside sites are marked \emph{link only} and hold no copy.
@@ -106,7 +106,7 @@ CC-BY-4.0 & 17 & CC-BY-SA-3.0 and others & 45 \\
 \section{How it is shaped}
 
 
-A \emph{course} holds ordered \emph{topics}; a topic holds \emph{skills}. A skill
+\textbf{Shape.}\enspace A \emph{course} holds ordered \emph{topics}; a topic holds \emph{skills}. A skill
 is the smallest thing one short question can test, and mastery lives there, not
 on courses (Figure~\ref{fig:d-schema}). Each skill is defined once, in the course
 that first teaches it, and later courses point to it. Questions and notes link
@@ -139,7 +139,7 @@ only to leaf skills, with weights that sum to at most one.
 \label{fig:d-schema}
 \endgroup\par\vspace{2mm}
 
-In PostgreSQL every item is one row in a node table plus one in its kind's table,
+\textbf{Storage.}\enspace In PostgreSQL every item is one row in a node table plus one in its kind's table,
 and every relation is a typed edge (\texttt{part\_of}, \texttt{requires},
 \texttt{tests}, \texttt{covers}, \texttt{needs}, \texttt{derived\_from}). ``All
 prerequisites of this skill'' is one recursive query over an indexed edge table.
@@ -159,7 +159,7 @@ prerequisite only once it is reviewed. A note in this course points to source ro
 \texttt{src\_06cb0dd871ed}; the id is the first twelve characters of the file's
 SHA-256, so the id cannot drift from the file.}
 
-The build refuses a graph that breaks its own rules: a \texttt{requires} cycle, a
+\textbf{Guard.}\enspace The build refuses a graph that breaks its own rules: a \texttt{requires} cycle, a
 prerequisite taught in a later semester, an unknown reference, a duplicate id, a
 topic that holds anything but skills, and an optional elective's skill used as a
 prerequisite elsewhere (a student may skip any elective). One broken link stops the
@@ -169,7 +169,7 @@ load.
 
 
 \subsection{Release gates on every question}
-When the bank is packaged, each item passes gates (Table~\ref{tab:d-gates}). G1 is a
+\textbf{Gates.}\enspace When the bank is packaged, each item passes gates (Table~\ref{tab:d-gates}). G1 is a
 shape check: the item parses, a choice item has options and a key that names one of
 them, a numeric item has a numeric answer, nothing depends on a missing figure, and
 neither the key nor a solution is printed in the stem. G3 has two solvers answer
@@ -194,7 +194,7 @@ G2, G5--G9 & not built & \multicolumn{2}{r}{no result} \\
 \src{\texttt{kg/releases/bank\_v62.json} (v2-final).}
 \endgroup\par\vspace{2mm}
 
-In all, 12,772 of 17,147 questions carry a machine-checked key and 4,375 are only
+\textbf{Keys.}\enspace In all, 12,772 of 17,147 questions carry a machine-checked key and 4,375 are only
 proposed. The share is uneven. Generated items are almost all checked (10,960 of
 10,981) and derived items mostly (1,482 of 1,635). Course-sourced items are not:
 306 of 3,268 past-paper questions, 21 of 507 tutorial questions and 3 of 756
@@ -203,7 +203,7 @@ assignment questions. 1,141 past-paper questions have no exam year.
 \subsection{People on top of the gates}
 
 
-Gates check shape and agreement; people check sense. On the review page two
+\textbf{People.}\enspace Gates check shape and agreement; people check sense. On the review page two
 reviewers judge each sampled item blind to each other, one key press per verdict
 (Figure~\ref{fig:d-reviewpage}), and disagreements go to a third pass.
 Figure~\ref{fig:d-review} shows what the two passes found.
@@ -221,7 +221,7 @@ Figure~\ref{fig:d-review} shows what the two passes found.
 \endgroup\par\vspace{2mm}
 
 \subsection{How much of the archive reached the seed}
-The institute's source archive is large, and we say how much of it the seed uses.
+\textbf{Archive.}\enspace The institute's source archive is large, and we say how much of it the seed uses.
 A full scan hashed 231,682 files. The campus manifest names 2,304 course files and
 13 institute files, and all 2,317 hashes match real archive bytes. 141 of the campus
 files have material in the seed by exact hash: 90 of 1,016 past papers, 43 of 432
@@ -232,7 +232,7 @@ publisher, licence and retrieval date.
 \src{\texttt{docs/data-completeness-report.md} (v2-final, 2 December 2026; archive counts from its source scan).}
 
 \subsection{Reading a student's record}
-A student's record comes from their transcript. At onboarding Plux reads a PDF or a
+\textbf{Records.}\enspace A student's record comes from their transcript. At onboarding Plux reads a PDF or a
 phone photo into course code, term, credits and grade, and the student confirms
 each row before it counts (Figure~\ref{fig:d-ocr}).
 
@@ -262,14 +262,14 @@ stem rows have empty text; the export now stops instead of writing empty text.
 \src{\texttt{docs/data-completeness-report.md}, \texttt{kg/releases/bank\_v62.json}, \texttt{data/sources.csv} (v2-final).}
 
 \section{Student profiles}
-No real student's data is in the submission. \texttt{data/student\_profiles.json}
+\textbf{Truth first.}\enspace No real student's data is in the submission. \texttt{data/student\_profiles.json}
 holds 169 synthetic profiles, built \emph{truth first}: each starts from a hidden
 mastery per skill, and its grades, CGPA, claims and placement answers are sampled
 from that truth. Because the truth is known, tests can catch Plux being confidently
 wrong. The survey set the quotas; no answer was copied. The first 144 are the set
 the student evaluations ran on; 25 more were added for this export.
 
-Every evidence field carries its source (transcript, diagnostic, self-declared,
+\textbf{Evidence.}\enspace Every evidence field carries its source (transcript, diagnostic, self-declared,
 assumed), a strength (strong, medium, weak) and a date, so the buddy can weigh it.
 A profile holds the programme and whether Plux covers it in depth, year and
 semester, CGPA and grades when shared, completed courses with knowledge-base codes,
@@ -296,7 +296,7 @@ Finance and consulting & 12 & Robotics; medical PG & 1 each & Programme outside 
 \src{\texttt{data/student\_profiles.json}, \texttt{data/profile\_edge\_tags.csv}, \texttt{data/student\_profiles\_dictionary.md} (v2-final).}
 \endgroup\par\vspace{2mm}
 
-The set also holds twin pairs that differ in one lever (a score, hours, a course,
+\textbf{Twin pairs.}\enspace The set also holds twin pairs that differ in one lever (a score, hours, a course,
 the goal, a backlog, a CGPA across a cut-off), so a test can check that the plan
 moves for that lever alone. A validator (\texttt{data/tools/validate\_profiles.py})
 checks ids, the synthetic flag, value ranges, that every course code exists in the
@@ -306,6 +306,19 @@ The set under-represents goal change: 23 of 169 profiles against 49 of 92 survey
 respondents.
 
 \section{Where each kind of data lives}
+
+\textbf{One home per kind.} Knowledge graphs, course facts and embeddings are plain files under \texttt{prototype/seed\_data/}. Sources and student profiles are plain files under \texttt{data/}. Everything that changes lives in PostgreSQL 16 with pgvector.
+
+\textbf{Live state.} The database holds the graph and bank tables, student state, the evidence log, plan versions, memory and the log of every model call.
+
+\textbf{Embeddings.} Each 768-dimension vector stores the hash of its text, so a stale vector is detected and nothing is re-embedded at start.
+
+\textbf{Editing and reset.} A person can edit the data in Adminer or on the admin page, and either edit triggers re-processing, so the next plan reflects it. One reset call restores the initial seed.
+
+\textbf{Where to look.} Source counts and licences are in Section 1. The shape of the graph and the guard that protects it are in Section 2. Release gates, the people checks and archive coverage are in Section 3. What we have not measured is in Section 4, and the student profiles are in Section 5.
+
+\textbf{In short.} The bank holds 17,147 questions, and 12,772 of them carry a machine-checked key. The sources are 321 rows, each with a date and a hash or a locator. The profiles are 169, built truth first.
+
 \par\needspace{45mm}\vspace{2mm}\begingroup\makeatletter\def\@captype{table}
 \caption{A guide to the data in the submission.}
 \label{tab:d-where}
