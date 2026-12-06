@@ -888,7 +888,9 @@ def prepare_messages(model: str, messages: list[dict], markers: bool) -> list[di
     out = []
     for m in messages:
         c = m.get("content")
-        if isinstance(c, list):
+        if isinstance(c, list) and any(b.get("type") == "image_url" for b in c):
+            pass  # a photo goes to the provider as it is; joining the text parts would drop it (transcript_read)
+        elif isinstance(c, list):
             blocks = [b for b in c if b.get("text")]
             if markers:
                 stable = [i for i, b in enumerate(blocks) if b.get("section") in CACHE_SECTIONS]

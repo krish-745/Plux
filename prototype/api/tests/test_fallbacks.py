@@ -290,6 +290,14 @@ def off_kb_rows(counts, monkeypatch):
     assert _off(counts, "kb_rows", "embedding") == 1
 
 
+def off_transcript_read(counts, monkeypatch):
+    from prototype.api import transcript_read
+
+    with pytest.raises(RuntimeError):
+        transcript_read.read_page(b"x", "any/model")  # no door: the caller falls back to typing
+    assert _off(counts, "transcript_read") == 1
+
+
 OFF = {name[4:]: fn for name, fn in dict(globals()).items() if name.startswith("off_") and callable(fn)}
 
 

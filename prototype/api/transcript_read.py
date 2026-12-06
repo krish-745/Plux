@@ -266,7 +266,9 @@ def vision_switched_off() -> bool:
 
 def _is_image_refusal(exc: Exception) -> bool:
     status = getattr(exc, "status_code", None)
-    bad_request = status == 400 or type(exc).__name__ in ("BadRequestError", "UnsupportedParamsError")
+    names = ("BadRequestError", "UnsupportedParamsError")
+    # the door reports a provider error as the string "<ErrorClass>: ..." in a RuntimeError
+    bad_request = status == 400 or type(exc).__name__ in names or str(exc).startswith(names)
     return bad_request and any(w in str(exc).lower() for w in _REFUSAL_WORDS)
 
 
@@ -275,37 +277,43 @@ def read_page(
     name: str = "transcript", ask: str = "Read this transcript page and return the JSON.", key: str | None = "rows",
 ) -> tuple[Any, Any]:
     """One image, one model call. Returns the `key` list (or the whole JSON when key is None) and the raw reply."""
-    import litellm
-
-    completion = completion or litellm.completion
     url = "data:image/jpeg;base64," + base64.b64encode(image).decode()
-    kwargs: dict[str, Any] = {}
-    if os.environ.get("LLM_API_KEY"):
-        kwargs["api_key"] = os.environ["LLM_API_KEY"]
-    resp = completion(
-        model=model,
-        messages=[
-            {"role": "system", "content": system},
-            {"role": "user", "content": [
-                {"type": "text", "text": ask},
-                {"type": "image_url", "image_url": {"url": url}},
-            ]},
-        ],
-        temperature=0,
-        drop_params=True,
-        response_format={"type": "json_schema",
-                         "json_schema": {"name": name, "strict": True, "schema": schema}},
-        max_tokens=int(os.environ.get("TRANSCRIPT_MAX_TOKENS", "4000")),  # else it reserves the whole window
-        timeout=float(os.environ.get("TRANSCRIPT_TIMEOUT_S", "90")),
-        **kwargs,
-    )
-    content = resp.choices[0].message.content or "{}"
+    messages = [
+        {"role": "system", "content": system},
+        {"role": "user", "content": [
+            {"type": "text", "text": ask},
+            {"type": "image_url", "image_url": {"url": url}},
+        ]},
+    ]
+    if completion is not None:  # tests inject a fake provider call; real traffic always goes through the door
+        resp = completion(
+            model=model, messages=messages, temperature=0, drop_params=True,
+            response_format={"type": "json_schema", "json_schema": {"name": name, "strict": True, "schema": schema}},
+            max_tokens=int(os.environ.get("TRANSCRIPT_MAX_TOKENS", "4000")),
+            timeout=float(os.environ.get("TRANSCRIPT_TIMEOUT_S", "90")),
+            **({"api_key": os.environ["LLM_API_KEY"]} if os.environ.get("LLM_API_KEY") else {}),
+        )
+        content = resp.choices[0].message.content or "{}"
+    else:
+        # Through the door so the daily cap, the call log and LLM_FAKE apply (it used to call litellm directly).
+        from prototype.api.llm import get_llm, note_off
+
+        llm = get_llm()
+        if llm is None:
+            note_off("transcript_read")
+            raise RuntimeError("no model door configured")
+        resp, _ = llm.messages("transcript_read", messages, schema=schema, name=name)
+        if not resp.ok:
+            raise RuntimeError(resp.error or "the model gave no reply")
+        content = resp.text or "{}"
     content = re.sub(r"^```(?:json)?|```$", "", content.strip()).strip()
     data = json.loads(content)
     return (data if key is None else data.get(key, [])), resp
 
 
 def _usage(resp: Any) -> tuple[int, int, float | None]:
+    if hasattr(resp, "input_tokens"):  # a door CallResult already carries the cost
+        return resp.input_tokens or 0, resp.output_tokens or 0, resp.cost_usd
     u = getattr(resp, "usage", None)
     p = getattr(u, "prompt_tokens", 0) or 0
     c = getattr(u, "completion_tokens", 0) or 0
@@ -323,6 +331,7 @@ def _usage(resp: Any) -> tuple[int, int, float | None]:
 # ---------- the pipeline ----------
 
 TYPE_MESSAGE = "We couldn't read this here, please type your courses."
+FAILED_MESSAGE = "Couldn't read that transcript. Try a clearer photo or type your grades."
 
 
 def read_transcript(data: bytes, mime: str | None = None, *, current_semester: int | None = None,
@@ -355,7 +364,8 @@ def read_transcript(data: bytes, mime: str | None = None, *, current_semester: i
             if result.rows:
                 return result
         except Exception as exc:  # noqa: BLE001 - any model or image failure falls back below
-            failure = type(exc).__name__
+            failure = "model error"
+            log.warning("transcript: the model read failed: %s: %s", type(exc).__name__, str(exc)[:300])
             if _is_image_refusal(exc):
                 _VISION_REFUSED = True
                 log.warning("transcript: the model refused image input; reading PDFs as text from now on")
@@ -368,7 +378,8 @@ def read_transcript(data: bytes, mime: str | None = None, *, current_semester: i
         try:
             raw = parse_text_rows(pdf_text(data))
             if raw:
-                return done("pdf_text", raw, message=f"Read as text ({failure}).")
+                return done("pdf_text", raw, message="Read as text.")
         except Exception:  # noqa: BLE001, S110 - fall through to typing
             pass
-    return done("type", [], message=f"{TYPE_MESSAGE} ({failure})")
+    log.info("transcript: falling back to typing (%s)", failure)  # the reason stays in the log, not on the student's screen
+    return done("type", [], message=FAILED_MESSAGE if failure == "model error" else f"{TYPE_MESSAGE} ({failure})")
