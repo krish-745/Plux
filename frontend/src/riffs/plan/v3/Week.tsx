@@ -183,8 +183,8 @@ function Block({ s, day, k, px, clash, dim }: { s: Sess; day: number; k: number;
   const open = () => (!s.more && s.card && stop(s.card) ? act.open({ k: 'card', id: s.card }) : act.open({ k: 'day', i: day }))
   const h = Math.max(MIN_H, s.m * px)
   const kind: TaskKind = s.added ? 'quest' : TASK[s.kind]
-  /* a name and its minutes need 40px to read; below that a block shows its name alone */
-  const size = h < 40 ? 'short' : h < 60 ? 'mid' : 'tall'
+  /* a name and its minutes need 40px to read (below that, the name alone); the emblem on top needs 78px */
+  const size = h < 40 ? 'short' : h < 78 ? 'mid' : 'tall'
   return (
     <button type="button" className={cx('pw-blk', `k-${kind}`, s.added && 'added', clash && 'clash', size, dim && 'dim')} data-c={s.course}
       style={{ height: h, '--pl-tint': COURSE_TINT[s.course] ?? 'var(--soft)', '--pw-k': k } as CSSProperties}
