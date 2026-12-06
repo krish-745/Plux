@@ -11,6 +11,7 @@ const OF: Record<string, Mastery> = { proven: 'proven', practising: 'practised',
 const live = new Map<string, Mastery>()
 /** the goal's topics by name, the ones it weighs most first (/model for_goal, goal_level) */
 let goalRoute: string[] = []
+let goalRouteIds: string[] = []
 export const goalTopics = () => goalRoute
 export const liveMastery = (id: string): Mastery | undefined => live.get(id)
 /* The server files a block under a topic id and a home book id (notebook_filing.home_for, 7.21); the shelf's
@@ -26,7 +27,9 @@ export async function loadMastery(): Promise<void> {
   if (!r.live) return
   live.clear()
   names.clear()
-  goalRoute = (r.data.topics ?? []).filter((t) => t.for_goal && t.name).sort((a, b) => (b.goal_level ?? 0) - (a.goal_level ?? 0)).slice(0, 8).map((t) => t.name!)
+  const route = (r.data.topics ?? []).filter((t) => t.for_goal && t.name).sort((a, b) => (b.goal_level ?? 0) - (a.goal_level ?? 0)).slice(0, 8)
+  goalRoute = route.map((t) => t.name!)
+  goalRouteIds = route.map((t) => t.topic)
   for (const t of r.data.topics ?? []) {
     const m = OF[t.state] ?? 'new'
     live.set(t.topic, m)
@@ -49,7 +52,7 @@ export function spineTitle(t: string, max = 18): string {
   const abbr = `${w[0]!.slice(0, w[0]!.length > 5 ? 4 : w[0]!.length)}. ${w[1] ?? ''}`.trim()
   return abbr.length <= max + 1 ? abbr : w[0]!
 }
-type Semester = { goal?: string; goal_id?: string; semesters?: { semester: number; courses: { code: string; name: string; feeds?: string[] }[] }[] }
+type Semester = { goal?: string; goal_id?: string; semesters?: { semester: number; courses: { code: string; name: string; feeds?: string[]; feed_ids?: string[] }[] }[] }
 /** The student's books: this semester's courses (code, name, the topics each feeds, in order) and their goal's route. */
 /** the student's next step (GET /today), so an empty notebook points at their own next thing, not a generic line */
 let step: { topic: string; name: string } | null = null
@@ -65,7 +68,7 @@ export async function loadBooks(): Promise<Book[]> {
   goalHome = r.data.goal_id ?? null
   const now = r.data.semesters?.[0]?.courses ?? []
   /* a course with no syllabus topics has nothing to file under; the shelf holds five courses and the goal (it is sized for six) */
-  const books: Book[] = now.filter((c) => c.feeds?.length).slice(0, 5).map((c) => ({ id: c.code, title: spineTitle(c.name), kind: 'course', code: c.code.replace(/^([A-Z]+)(\d+)$/, '$1 $2'), order: c.feeds ?? [] }))
-  if (r.data.goal && goalRoute.length) books.push({ id: 'goal', title: spineTitle(r.data.goal), kind: 'goal', code: 'Goal', order: goalRoute })
+  const books: Book[] = now.filter((c) => c.feeds?.length).slice(0, 5).map((c) => ({ id: c.code, title: spineTitle(c.name), kind: 'course', code: c.code.replace(/^([A-Z]+)(\d+)$/, '$1 $2'), order: c.feeds ?? [], ids: c.feed_ids?.length === c.feeds?.length ? c.feed_ids : undefined }))
+  if (r.data.goal && goalRoute.length) books.push({ id: 'goal', title: spineTitle(r.data.goal), kind: 'goal', code: 'Goal', order: goalRoute, ids: goalRouteIds })
   return books
 }

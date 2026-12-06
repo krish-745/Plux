@@ -18,6 +18,8 @@ export interface Book {
   code: string
   /** Course: its syllabus in order. Goal: its route in order. Mix: built from `of`. */
   order: string[]
+  /** Live: the same topics by id, index for index with `order` (Make me notes drafts by id). */
+  ids?: string[]
   /** Mix only: the books it merges. */
   of?: BookId[]
   exam?: string

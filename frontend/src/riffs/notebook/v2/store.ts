@@ -459,8 +459,12 @@ export function makeNotes(book: Book) {
 /** Live: POST /notebook/draft (the server's own cited passages). No notes for the book's skills: it says it can't draft it. */
 async function makeNotesLive(book: Book) {
   const order = book.kind === 'mix' ? mixOrder(book.of ?? [], allBooks(state)) : book.order
+  // the server drafts by topic id; the book files by name. Each book carries both, index for index.
+  const idOf = new Map<string, string>()
+  for (const b of allBooks(state)) b.order.forEach((name, i) => b.ids?.[i] && idOf.set(name, b.ids[i]!))
+  const nameOf = new Map([...idOf].map(([name, id]) => [id, name]))
   try {
-    const out = await draftRows(order.slice(0, 12))
+    const out = await draftRows(order.slice(0, 12).map((name) => idOf.get(name) ?? name))
     if (out.status === 'no_notes' || !out.blocks.length) {
       set({ ...state, noNotes: [...new Set([...state.noNotes, book.id])] })
       return say(`${book.title} has no class notes yet, so Make me notes can’t draft it.`)
@@ -471,7 +475,7 @@ async function makeNotesLive(book: Book) {
         skill,
         mastery: masteryOf(skill),
         saved: state.blocks.filter((b) => b.skill === skill).length,
-        lines: out.blocks.filter((b) => b.skill_id === skill && text(b)).map((b) => ({ text: text(b), cite: String(b.content.passage_id ?? b.source_id ?? skill), label: typeof b.content.citation === 'string' ? b.content.citation : 'Class notes' })),
+        lines: out.blocks.filter((b) => (b.skill_id ? nameOf.get(b.skill_id) ?? b.skill_id : null) === skill && text(b)).map((b) => ({ text: text(b), cite: String(b.content.passage_id ?? b.source_id ?? skill), label: typeof b.content.citation === 'string' ? b.content.citation : 'Class notes' })),
       }))
       .filter((p) => p.lines.length)
     feel('note')
