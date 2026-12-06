@@ -92,3 +92,10 @@ def test_label_names_the_diagnostic_and_its_date():
 
     assert diagnostic_label("2026-11-01") == "from your diagnostic, 1 Nov 2026"
     assert diagnostic_label(None) == "from your diagnostic"
+
+
+def test_claim_against_a_lower_diagnostic_says_both():
+    from prototype.api.views import claim_gap_label, claim_word
+
+    assert claim_word(0.55) == "intermediate" and claim_word(0.85) == "advanced" and claim_word(None) is None
+    assert claim_gap_label("intermediate", "2026-11-01", 41) == "You said intermediate; your diagnostic on 1 Nov showed 41%"

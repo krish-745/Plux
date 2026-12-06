@@ -468,6 +468,15 @@ class World:
         return sorted({s for cl in self.raw[sid].get("skill_claims") or []
                        for s in self.card_outside.get(cl["card"], [])})
 
+    def outside_claim_levels(self, sid: str) -> dict[str, float]:
+        """The seed profile's claimed level (realdata.CLAIM_LEVEL) on each outside skill, the highest when several."""
+        out: dict[str, float] = {}
+        for cl in (self.raw.get(sid) or {}).get("skill_claims") or []:
+            lvl = R.CLAIM_LEVEL.get(cl.get("level"))
+            for s in self.card_outside.get(cl["card"], []) if lvl is not None else []:
+                out[s] = max(out.get(s, 0.0), lvl)
+        return out
+
     def outside_diagnostic(self, sid: str) -> dict[str, dict]:
         """The seed profile's diagnostic on outside skills (card -> its outside skills): skill -> {score, strong, as_of}.
         A skill under several diagnosed cards takes the mean score; strong only when every one of them is strong."""
