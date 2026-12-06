@@ -13,6 +13,7 @@ A put-back is a `revert` proposal that runs the inverse change through the same 
 from __future__ import annotations
 
 import logging
+from datetime import date
 from typing import Any
 
 from psycopg.types.json import Jsonb
@@ -108,7 +109,8 @@ def card(row: dict) -> dict:
             "surprise": row.get("surprise") or [], "surprise_words": control.surprise_words(
                 row["kind"], row["payload"], row.get("surprise") or [], _name),
             "preview": control.preview_summary(pv.get("delta"), _name), "applied_version": row.get("applied_version"),
-            "only_you": row["tier"] >= 3, "decline_reasons": DECLINE_REASONS}
+            "only_you": row["tier"] >= 3, "decline_reasons": DECLINE_REASONS,
+            **({"busy": pv["busy"]} if pv.get("busy") else {})}  # busy_day: the day kept free, where its study goes
 
 
 def _refuse(sid: str, kind: str, payload: dict, origin: str, reason: str, why: str, thread_id, turn_id,
@@ -158,6 +160,9 @@ def create(w, sid: str, kind: str, payload: dict, *, origin: str, reason: str = 
             if origin == "professor":
                 return {"status": "refused", "blocked_by": "a change of this kind is already waiting for you"}
             cur.execute("UPDATE p1_proposals SET status='stale', decided_at=now() WHERE id=%s", (same["id"],))
+    if kind == "busy_day":
+        return _create_busy(w, sid, payload, origin=origin, reason=reason, thread_id=thread_id, turn_id=turn_id,
+                            base_version=base_version, day=day)
     pv = w.preview(sid, run_kind, run_payload)
     check = {"valid": pv["valid"], "blocked_by": pv.get("blocked_by"), "nearest": pv.get("nearest")}
     if not pv["valid"]:
@@ -184,6 +189,54 @@ def create(w, sid: str, kind: str, payload: dict, *, origin: str, reason: str = 
     return {"status": "proposed", "id": row["id"], "card": card(row)}
 
 
+def _busy_args(payload: dict) -> tuple[date, int, str]:
+    return (date.fromisoformat(str(payload["date"])), int(payload.get("minutes_free") or 0),
+            str(payload.get("label") or "busy").strip()[:60] or "busy")
+
+
+def _create_busy(w, sid: str, payload: dict, *, origin: str, reason: str, thread_id, turn_id, base_version: int,
+                 day: float) -> dict:
+    """A busy day is a calendar change, not a plan change: the preview is what moves in that week, the card's reason
+    says it in numbers, and it always waits for the student's yes (a tap in the app applies it at once)."""
+    from prototype.api import calendar_busy
+
+    try:
+        on, free, label = _busy_args(payload)
+    except (KeyError, TypeError, ValueError):
+        return {"status": "invalid", "blocked_by": "a busy day needs a date like 2026-10-24"}
+    why = calendar_busy.refusal(w, sid, on)
+    payload = {"date": on.isoformat(), "minutes_free": free, "label": label}
+    if why:
+        return _refuse(sid, "busy_day", payload, origin, reason, why, thread_id, turn_id, base_version, day)
+    pv = calendar_busy.preview(w, sid, on, free, label)
+    ctl = "apply" if origin == "student_ui" else "ask"
+    with db.cursor() as cur:
+        cur.execute(f"INSERT INTO p1_proposals (student_id, thread_id, turn_id, origin, tier, kind, payload, reason, "
+                    f"base_version, check_result, preview, control, surprise, day) "
+                    f"VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) RETURNING {COLS}",
+                    (sid, thread_id, turn_id, origin, control.TIER["busy_day"], "busy_day", Jsonb(payload),
+                     pv["words"], base_version, Jsonb({"valid": True}), Jsonb({"busy": pv}), ctl, Jsonb([]), day))
+        row = dict(cur.fetchone())
+    if ctl == "apply":
+        return apply_row(w, row)
+    return {"status": "proposed", "id": row["id"], "card": card(row)}
+
+
+def _apply_busy(w, row: dict) -> dict:
+    from prototype.api import calendar_busy
+
+    on, free, label = _busy_args(row["payload"])
+    try:
+        out = calendar_busy.mark(w, row["student_id"], on, free, label)
+    except ValueError as e:
+        _set(row["id"], status="invalid", check_result={"valid": False, "blocked_by": str(e)}, decided_at="now")
+        return {"status": "invalid", "id": row["id"], "blocked_by": str(e)}
+    with db.cursor() as cur:
+        cur.execute("UPDATE p1_proposals SET status='applied', decided_at=now() WHERE id=%s", (row["id"],))
+    return {"status": "applied", "id": row["id"], "changed": False, "busy": out["busy"], "week": out["week"],
+            "card": card(get(row["id"]))}
+
+
 def _aliases(w) -> dict[str, str]:
     """Course names a student may type for a code ('data structures' for CSX06): the catalogue titles."""
     out = {}
@@ -197,6 +250,8 @@ def _aliases(w) -> dict[str, str]:
 def apply_row(w, row: dict) -> dict:
     """Run a stored proposal on the live student. A moved plan makes it stale and previews again."""
     sid = row["student_id"]
+    if row["kind"] == "busy_day":  # the calendar, not the plan: a newer plan version doesn't make it stale
+        return _apply_busy(w, row)
     if w.latest(sid)[0] != row["base_version"]:
         _set(row["id"], status="stale", decided_at="now")
         fresh = create(w, sid, row["kind"], {k: v for k, v in row["payload"].items() if k not in ("run_kind",

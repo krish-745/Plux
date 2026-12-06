@@ -5,6 +5,7 @@ from copy import deepcopy
 from datetime import date, datetime, timedelta
 from math import ceil, floor
 
+from prototype.api import calendar_busy
 from prototype.api import calendar_research as calendar
 from prototype.api.calendar_rules import CALENDAR_RULES
 from prototype.api.calendar_routes import _overrides
@@ -166,7 +167,7 @@ def week(w, sid: str, *, at_clock: float | None = None, aligned: bool = True) ->
             "days": serialized_days, "exam_blocks": exam_blocks, "reminders": reminders,
             "exam_schedule_known": schedule_known,
             "exams": [{**row, "exam_date": row["exam_date"].isoformat()} for row in exams],
-            "slots": personal_slots(sid)}
+            "slots": personal_slots(sid), "busy": calendar_busy.busy_days(sid, monday, monday + timedelta(days=6))}
 
 
 def personal_exams(sid: str) -> list[dict]:
@@ -533,7 +534,7 @@ def day_budgets(calendar_week: dict, weekly_budget: int) -> list[dict]:
             for _, _, target in items:
                 target["minutes"] = int(target["minutes"] * scale)
                 target["reasons"].append("fest weekend cap")
-    return out
+    return calendar_busy.reflow(calendar_week, out)  # the student's own busy days (calendar_busy)
 
 
 def allocate_sessions(calendar_week: dict, targets: list[dict], blocks: list[dict],

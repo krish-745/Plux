@@ -675,7 +675,7 @@ def plan_of(w, sid: str) -> dict:
     sem = str(w.profile(sid).current_semester)
     r = views.readiness(w, sid)
     evs = w.store.events(sid)[-3:]
-    return {"plan_version": v, "this_semester_courses": plan["semesters"].get(sem, []),
+    return {"today": _today_words(w, sid), "plan_version": v, "this_semester_courses": plan["semesters"].get(sem, []),
             "this_week_topics": [b["micro"] for b in plan.get("week", {}).get("blocks", [])][:12],
             "path_ahead": path_ahead(w, sid, plan),
             "goal_coverage": (plan.get("coverage") or {}).get("level"),
@@ -684,6 +684,17 @@ def plan_of(w, sid: str) -> dict:
             "readiness": {k: r.get(k) for k in ("goal", "proven", "practising", "topics", "has_topic_map")},
             "recent_evidence": [{"topic": e.node_id, "score": round(float(e.raw_score), 2),
                                  "day": round(float(e.timestamp_days), 1)} for e in reversed(evs)]}
+
+
+def _today_words(w, sid: str) -> str | None:
+    """The student's calendar today with its weekday ("Wednesday 2026-10-21"), so "this Saturday" has a date."""
+    from prototype.api import calendar_busy
+
+    try:
+        d = calendar_busy.today_of(w, sid)
+    except Exception:  # noqa: BLE001 - no calendar: the plan block goes on without a date
+        return None
+    return f"{d.strftime('%A')} {d.isoformat()}"
 
 
 RECALL_TOKENS, EXTRA_TOKENS = 500, 300

@@ -759,6 +759,8 @@ def change_words(w: World, c: dict) -> str:
         return f"{p.get('code')} is out of your plan"
     if kind == "choose_option":
         return f"you took option {p.get('choice')}"
+    if kind == "busy_day":  # the card's reason already says the day and where its study went
+        return str(c.get("reason") or "the day is kept free").rstrip(".")
     return str(c.get("reason") or "the change is made")
 
 
@@ -790,6 +792,7 @@ def answer_change(w: World, t: Turn) -> dict:
         v = out.get("version")
         what = change_words(w, c)
         r = reply("change", f"Done: {what}. Your plan is now version {v}." if out.get("changed") else
+                  f"Done: {what}." if c.get("kind") == "busy_day" else
                   f"Done: {what}. Your plan didn't need to move.", intent=t.intent,
                   actions=[{"type": "open", "label": "See what changed", "target": "plan?tab=history"},
                            {"type": "open", "label": "See this week", "target": "plan?tab=week"}])
