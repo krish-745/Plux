@@ -226,7 +226,7 @@ export default function Today() {
       <div className="app-stage" aria-hidden="true"><Sky /></div>
       <Surface top={<TopBar screen="today" />} look={mvpDials.surfaceLook}>
         {/* strict live: the student's own day or nothing, never the sample's while it loads or after a failed load */}
-        {waiting ? <LiveWait what="your day" /> : <Page run={run} />}
+        {waiting ? <LiveWait what="your day" dots /> : <Page run={run} />}
       </Surface>
       <AgentLayer look={mvpDials.surfaceLook} setLook={(l) => (mvpDials.surfaceLook = l)} />
       {!waiting && <PackLayers />}
