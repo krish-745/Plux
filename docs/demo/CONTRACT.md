@@ -1,9 +1,13 @@
 # Demo contract: what must stay true after the merge into v2-final
 
-This is the demo branch (`v2-final-demo`) distilled for whoever merges it into `v2-final`. The walkthrough is the
+This is the demo branch (`v2-final-demo`) distilled for whoever integrates `v2-final` with it. **Direction: `v2-final`
+merges INTO `v2-final-demo`** (a branch cut from `origin/v2-final-demo`, then `git merge origin/v2-final`), never the
+other way round. On a clash the demo's version wins; v2-final adds only what helps the walkthrough or fixes a real bug.
+Once every check below holds, the result is pushed to `v2-final-demo`, and `v2-final` is then fast-forwarded to it.
+The students are described in [PROFILES.md](PROFILES.md). The walkthrough is the
 product's purpose on the day: three students, live from their own data, on the judges' build. Merging may add to it.
 It must not change what is below. Every line here was seen on screen or returned by the API on 6 Dec, on
-`v2-final-demo` at 434519af or later. If a number here moves after the merge, the merge broke something: fix the
+`v2-final-demo` at 50efbffc or later. If a number here moves after the merge, the merge broke something: fix the
 merge, not this file. When something changes on purpose, update this file in the same commit and say why.
 
 ## The three students and the clock
@@ -83,21 +87,36 @@ Check: `scripts/demo/proof/proof.py <api> <web> <outdir>` (reset per case, shoot
 `sidebyside.py` builds the page. Env: `DEMO_TOOLS=scripts/demo/proof DEMO_OUT=<outdir> DEMO_REPO=<repo root>
 DEMO_PY=<the API's python>`.
 
-### 5. Onboarding replay with a live "Prove it" (all three)
+### 5. Onboarding replay with a live "Prove it" that counts (all three)
 `/riffs/onboarding/v4` → "Replay <ID>'s answers". The replay fills each step from the student's own row, then:
 - Teach step: N01 offers Calculus and Linear Algebra, C011 Probability and Stochastic Processes, S037 Data Structure
-  (`PROVE` in `autopilot.ts`).
-- Prove it is pressed for them. The three questions are live from the bank (`/teachable`, `/teach`, `/testout/*`), on a
-  draft that belongs to the replay and is never finished. So the answers never reach the student's record: their
-  `/model` and `/plan/week` are byte-identical before and after.
-- `replay_of` (only a `DEMO_STUDENTS` id) fixes the question order, so the presenter can rehearse. The answers are in
-  [prove-it-answers.md](prove-it-answers.md), which `scripts/demo/prove_sheet.py` regenerates.
-- 3 of 3 right → "<course>: proven. You hold a proof before telling me a single plan." The pass shows "Proven · can
-  teach". The replay then lands on that student's Today.
+  (`PROVE` in `autopilot.ts`). Prove it is pressed for them; whoever presents answers three live questions from the
+  bank (`/teachable`, `/teach`, `/testout/*`). `replay_of` (only a `DEMO_STUDENTS` id) keeps the questions and their
+  order the same on every replay. The answers are in [prove-it-answers.md](prove-it-answers.md), which
+  `scripts/demo/prove_sheet.py` regenerates.
+- 3 of 3 → "<course>: proven. You hold a proof before telling me a single plan." The pass shows "Proven · can teach".
+- Then the answers go on the student's own record: `POST /api/onboarding/{draft}/testout/apply` →
+  `World.apply_strength_check`. Each answer becomes graded check evidence on its question's topic, dated the student's
+  today (the same path as the restart check). It moves the estimate, never practice proof. Then the plan is
+  re-composed and the plan log gets an entry ("From your answers"). It applies once per student and course until the
+  next reset; a second replay returns the first receipt. Plux says: "That's on your record now, and your plan has taken
+  it in. History shows the change." Then the replay lands on that student's Today.
+- Measured on the clean state (`scripts/demo/prove_effect.py`):
+  - **N01:** "Double and triple integrals" belief goes from 0.662 to 0.762; plan version 3 → 4; the week swaps two
+    sessions (recursion and Taylor out, logic gates and programming paradigms in). History: "Your week changed (6 steps)".
+  - **C011:** "Binomial distribution" goes from 0.658 to 0.791 and "Random variables (PMF and PDF)" from 0.704 to 0.791;
+    plan version 3 → 4; the week is unchanged.
+  - **S037:** plan version 1 → 2 ("Your plan was re-checked"); none of their goal-map topics move, because the three
+    questions are data-structure topics outside the founder goal map.
+- The order on the day: cases and the hackathon first (they are measured from the reset state), Prove it last, or
+  reset after it.
 - The quick check ("Start the check") still takes the skip answer in the replay.
 
-Check: `node scripts/demo/onboarding_prove.mjs <web> <outdir>` → `proven: true`, lands on `/riffs/today/v3`, no API
-errors, for all three. Test: `prototype/api/tests/test_onboarding_v4.py::test_a_walk_through_replay_asks_the_same_test_out_and_leaves_the_student_alone`.
+Checks:
+- `node scripts/demo/onboarding_prove.mjs <web> <outdir>`: for all three, `proven: true`, `onRecord: true`, lands on
+  `/riffs/today/v3`, no API errors. This changes the records, so reset after it.
+- Tests in `prototype/api/tests/test_onboarding_v4.py`: `test_a_walk_through_replay_asks_the_same_test_out_and_leaves_the_student_alone`
+  (the draft alone changes nothing) and `test_a_replay_test_out_goes_on_the_replayed_students_record_once`.
 
 ### 6. Same answers before and after the engine merge
 After the tech lead's engine merge, 27 route snapshots across the three were identical: today, plan_days, semester,
@@ -107,7 +126,7 @@ Only intended differences may appear, and each one is named.
 ## Tests that must stay green
 
 - Frontend: `pnpm typecheck`; `pnpm test` (onboarding: 72 passed, 2 skipped); `pnpm build` with both judge flags.
-- Backend: `prototype/api/tests/test_onboarding_v4.py` (4 passed), the demo history tests (`test_demo_history`), the
+- Backend: `prototype/api/tests/test_onboarding_v4.py` (5 passed), the demo history tests (`test_demo_history`), the
   busy-day, proposal and kept_free tests on the 7.21 line, and `test_levers_router.py`.
 - Known failures that came from the base branch before this work (not regressions): 3 plux tests, and the NB-07 notebook test.
 
@@ -125,7 +144,8 @@ v2-final's "onboarding when nobody is chosen" applies only when the lock is off.
   line goes at the end of the reply only. Then rerun invariant 3.
 - `onboarding/v4/Flow.tsx` and `autopilot.ts`: keep the autopilot with `pilotDraft`, `PROVE` and `replay_of`. Take
   v2-final's server-provided goal and programme pickers, as long as a replay still lands on the student's Today.
-- `prototype/api/onboarding_v4.py`: keep `replay_of` and the replay seed in `testout_next`.
+- `prototype/api/onboarding_v4.py` and `engine.py`: keep `replay_of`, the replay seed in `testout_next`, `testout/apply`,
+  and `World.apply_strength_check` and `strength_receipt`.
 
 ## Rules the work followed (keep them)
 
@@ -133,7 +153,7 @@ v2-final's "onboarding when nobody is chosen" applies only when the lock is off.
 - No "synthetic", "made up", "estimate" or "placeholder" labels in data, copy or reports.
 - Students by ID only; no names. No new outbound calls beyond the LLM through LiteLLM. No Docker. Never print keys.
 - The Board's chrome is frozen (dock, top bar, side): only the canvas changes.
-- Onboarding replays never create or change a student.
+- Onboarding replays never create a student. Only the Prove it's answers go on the replayed student's record, through `testout/apply`.
 
 ## Known open items (not regressions; decide before changing)
 
@@ -148,4 +168,6 @@ v2-final's "onboarding when nobody is chosen" applies only when the lock is off.
 - Plan's side list: the Goals and Every card links didn't respond to a scripted click by exact text (they did by hand).
 - Today's 4th pack tile has no backend field. A course's feeds list only 6 topics, so a 7th-topic notebook entry files
   as Loose.
+- `GET /api/students` rows carry a field named `synthetic` (from the base). It's not shown on any screen; rename it
+  before anything judge-facing reads it.
 - Closing a chat thread via `POST /api/threads/{id}/close` returned 422 once; use New chat.

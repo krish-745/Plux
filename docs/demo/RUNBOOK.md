@@ -31,8 +31,9 @@ Don't ask it twice in the same chat.
 /riffs/onboarding/v4 → "Replay <ID>'s answers". The replay fills the steps in, offers the student's course (N01
 Calculus and Linear Algebra, C011 Probability and Stochastic Processes, S037 Data Structure) and presses Prove it.
 You answer the three questions live (keys A–D work). The right options are in [prove-it-answers.md](prove-it-answers.md),
-and they come in the same order every time. 3 of 3 → "proven on day one", the pass shows "Proven · can teach", and the
-replay lands on that student's Today. It never changes the student's record.
+and they come in the same order every time. 3 of 3 → "proven on day one", and the pass shows "Proven · can teach". The answers then
+go on the student's own record ("That's on your record now…"), the plan re-plans, and History shows it. Then the
+replay lands on that student's Today. Do it after the cases, or reset afterwards: it changes the week.
 
 ## The 8 Adobe cases
 The [side-by-side proof](case-proofs/index.html) covers N01, C011 and S037. Use a fresh reset per case for a clean demonstration.
