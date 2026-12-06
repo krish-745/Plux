@@ -28,6 +28,11 @@ class TurnBody(BaseModel):
     end: bool = False   # the role play's End button (T172; ignored outside a role play)
     off_record: bool = False
     deeper_of: str | None = Field(default=None, max_length=64)  # 6 Dec: the turn whose reply this deeper pass may replace
+    # 6 Dec (PRD v2 §3.4): how the words arrived and whether the reply is spoken. The browser turns speech into text
+    # (Parakeet, VOX-06), so a spoken turn is text plus mode. `voice` adds a `reflex` event first (R-101) and one `say`
+    # event {say, ref} per reply sentence; the client plays each ref from GET /api/students/{sid}/speech/tts.
+    mode: Literal["type", "ptt", "call"] = "type"
+    voice: bool = False
 
 
 def _ev(type_: str, **data) -> str:
@@ -41,9 +46,36 @@ def _source(fallback: bool) -> dict:
     return {"source": "fallback" if fallback else ("fake" if fake else "agent"), "fake": fake}
 
 
+REFLEX_KEYS = ("reflex.one_moment", "reflex.thinking", "reflex.got_it", "reflex.let_me_see")
+
+
+def reflex_ref(text: str) -> str:
+    """R-101: a fixed line from the phrase bank (speech/lines.py), true whatever the answer is. Picked by the
+    question so it varies but a retry hears the same one."""
+    return "tpl:" + REFLEX_KEYS[sum(map(ord, text)) % len(REFLEX_KEYS)]
+
+
+def _say_events(sid: str, turn_id: str | None, sentences: list[str]) -> Iterator[str]:
+    """One `say` per spoken sentence, stored first so the voice says only server-held text (§5.3). A failed store
+    (database down) leaves the reply as captions only (VOX-05)."""
+    if not turn_id or not sentences:
+        return
+    try:
+        from prototype.api.speech import spoken
+        said = spoken.put_text(f"turn:p{turn_id}", sid, " ".join(sentences))
+    except Exception:  # noqa: BLE001
+        return
+    for s in said:
+        yield _ev("say", say=s["say"], ref=s["ref"])
+
+
 def events(body: TurnBody) -> Iterator[str]:
     deep = bool(body.deeper_of) and body.lane != "side" and not body.off_record
+    # off the record nothing is stored, so nothing is spoken by reference: captions only
+    voice = body.voice and not body.off_record and not deep
     yield _ev("status", line="Searching your notes" if deep else "Thinking")
+    if voice and body.mode != "type" and body.text.strip():
+        yield _ev("reflex", ref=reflex_ref(body.text))
     ctx = {"page": body.page, "btw": body.lane == "side", "end": body.end, "off_record": body.off_record}
     if "goal" in body.page:  # null means "no goal yet": the talk lane's front door (YAP-01)
         ctx["goal"] = body.page["goal"]
@@ -78,6 +110,8 @@ def events(body: TurnBody) -> Iterator[str]:
         yield _ev("show", kind=s["kind"], data=s["data"])
     for s in out.sentences:
         yield _ev("text", delta=s + " ")
+    if voice:
+        yield from _say_events(body.student_id, out.turn_id, out.sentences)
     if out.lane == "side":
         yield _ev("resume")
     if out.roleplay:  # turns left, or how it ended and the transcript's hand-off to grade_open
