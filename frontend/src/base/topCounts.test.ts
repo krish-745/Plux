@@ -27,6 +27,25 @@ describe('top bar counts', () => {
     expect(top.has).toEqual({ rewards: false, calendar: false })
   })
 
+  it('keeps the topic of Today\'s step for the dock\'s chip', async () => {
+    get.mockImplementation(async (p: string) => (p.includes('/today') ? { step: { topic: 'limits', topic_name: 'Epsilon-delta definition of a limit' } } : {}))
+    const { top, loadTopCounts } = await import('./topCounts')
+    await loadTopCounts('s-t')
+    expect(get).toHaveBeenCalledWith('/api/students/s-t/today?minutes=30')
+    expect(top.topic).toBe('Epsilon-delta definition of a limit')
+  })
+
+  it('makes a short "Explain" chip from a topic name, or none', async () => {
+    const { topicChip } = await import('./topCounts')
+    expect(topicChip('Matrix addition, multiplication and transpose')).toBe('Explain matrix addition')
+    expect(topicChip('SQL joins')).toBe('Explain SQL joins')
+    expect(topicChip('Agent types: reflex, model-based')).toBe('Explain agent types')
+    expect(topicChip('Rate of change of angular momentum of a system of particles')).toBe('Explain rate of change of angular momentum')
+    expect(topicChip('Epsilon-delta definition of a limit')).toBe('Explain epsilon-delta definition')
+    expect(topicChip(null)).toBe(null)
+    expect(topicChip('')).toBe(null)
+  })
+
   it('a different student gets their own counts', async () => {
     get.mockImplementation(async (p: string) => (p.includes('/rewards') ? { wallet: p.includes('s-a') ? 10 : 99 } : {}))
     const { top, loadTopCounts } = await import('./topCounts')
