@@ -52,8 +52,22 @@ def busy_days(sid: str, start: date, end: date) -> list[dict]:
     with db.cursor() as cur:
         cur.execute("SELECT day, minutes_free, label FROM p1_calendar_busy "
                     "WHERE student_id=%s AND day BETWEEN %s AND %s ORDER BY day", (sid, start, end))
-        return [{"on": r["day"].isoformat(), "minutes_free": r["minutes_free"], "label": r["label"]}
-                for r in cur.fetchall()]
+        return [{"on": r["day"].isoformat(), "minutes_free": r["minutes_free"], "label": r["label"],
+                 "word": display(r["label"])} for r in cur.fetchall()]
+
+
+def display(label: str) -> str:
+    """The label as the student said it, with a capital first letter for the calendar ("hackathon" -> "Hackathon")."""
+    label = (label or "").strip() or "Busy"
+    return label[:1].upper() + label[1:]
+
+
+def mark_days(days: list[dict], busy: list[dict]) -> None:
+    """Put each kept-free day on its calendar day as `kept_free` {label, word, minutes_free}, in place."""
+    by_day = {b["on"]: b for b in busy}
+    for d in days:
+        b = by_day.get(d["on"])
+        d["kept_free"] = {"label": b["label"], "word": b["word"], "minutes_free": b["minutes_free"]} if b else None
 
 
 def refusal(w, sid: str, day: date) -> str | None:

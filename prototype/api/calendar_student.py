@@ -162,12 +162,14 @@ def week(w, sid: str, *, at_clock: float | None = None, aligned: bool = True) ->
     serialized_days = [day.to_json() for day in days]
     for row in serialized_days:
         row["ramp"] = ramp_targets(row["on"], exam_blocks)
+    busy = calendar_busy.busy_days(sid, monday, monday + timedelta(days=6))
+    calendar_busy.mark_days(serialized_days, busy)  # a day the student keeps free names itself like a holiday
     return {"today": today.isoformat(), "week_start": monday.isoformat(),
             "study_holidays": config["study_holidays"], "cohort": config["cohort"],
             "days": serialized_days, "exam_blocks": exam_blocks, "reminders": reminders,
             "exam_schedule_known": schedule_known,
             "exams": [{**row, "exam_date": row["exam_date"].isoformat()} for row in exams],
-            "slots": personal_slots(sid), "busy": calendar_busy.busy_days(sid, monday, monday + timedelta(days=6))}
+            "slots": personal_slots(sid), "busy": busy}
 
 
 def personal_exams(sid: str) -> list[dict]:

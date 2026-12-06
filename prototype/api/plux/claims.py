@@ -7,7 +7,11 @@
   memories, the conversation) or the student's own message. Numbers compare as numbers (6 = 6.0; 70% = 0.7). A
   number with no record word near it (a worked example: "insert 8, 3 and 1") is teaching, not a claim, and passes.
   (6 Dec: before this, only tool results counted, so a CGPA read off the student card was dropped.)
-On a failure the sentence is dropped and the student sees BACK_OFF instead."""
+- Only a sentence about the student states their figures: one that says you/your, or names a figure only a student
+  has (CGPA, SGPA, CPI, backlogs). A question, or a sentence that sets up a case ("If you had 40 hours", "Suppose
+  ..."), is teaching too. So a worked example's "a table takes 4 hours; 40 hours are free" passes (6 Dec: an LP lesson
+  lost its 40-hour line to BACK_OFF).
+On a failure the sentence is dropped. The agent adds BACK_OFF at the end of the reply, never inside a lesson."""
 from __future__ import annotations
 
 import json
@@ -65,8 +69,17 @@ def _nums(text: str) -> set[float]:
     return out
 
 
+# a sentence about the student: second person, or a figure only a student has
+ABOUT_THEM = re.compile(r"\b(?:you|your|yours|yourself|you['’](?:ve|re|d|ll)|c?gpa|sgpa|cpi|backlogs?)\b", re.I)
+# a sentence that sets up a case rather than reporting one
+SETS_UP = re.compile(r"^\W*(?:if|suppose|say|imagine|assume|let'?s say|consider|for example|e\.g\.|example)\b", re.I)
+
+
 def record_numbers(sentence: str) -> list[float]:
-    """The numbers in a sentence that sit within NEAR words of a record word."""
+    """The numbers in a sentence about the student that sit within NEAR words of a record word."""
+    s = sentence.strip()
+    if not ABOUT_THEM.search(s) or s.endswith("?") or SETS_UP.match(s):
+        return []
     toks = TOKEN.findall(sentence)
     out = []
     for i, t in enumerate(toks):

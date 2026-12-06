@@ -96,6 +96,8 @@ def _label(day: dict) -> dict | None:
     for item in day.get("assessments") or []:
         if item.get("kind") == "exam":
             return {"word": "Exam", "kind": "exam"}
+    if day.get("kept_free"):  # a day the student keeps free (calendar_busy): its own word, like a holiday's
+        return {"word": day["kept_free"]["word"], "kind": "event"}
     for event in day.get("events") or []:
         word = event.get("label") or event.get("event")
         if word:
@@ -188,7 +190,8 @@ def plan_days(w, sid: str) -> dict:
         on = date.fromisoformat(d["on"])
         days.append({"on": d["on"], "d": "Today" if d["on"] == today else WEEKDAYS[on.weekday()],
                      "date": f"{WEEKDAYS[on.weekday()]} {on.day}" if d["on"] == today else str(on.day),
-                     "label": _label(d), "busy": _busy(cal.get("slots") or [], d), "sessions": placed[d["on"]],
+                     "label": _label(d), "busy": _busy(cal.get("slots") or [], d), "kept_free": d.get("kept_free"),
+                     "sessions": placed[d["on"]],
                      # free time left that day (today: from now on), e.g. [{"from": "20:30", "minutes": 25}]
                      "free_windows": [] if d["on"] < today else free_windows(
                          slots, d["on"], booked[d["on"]], now if d["on"] == today else None)})
