@@ -38,9 +38,9 @@ def teaching_sources_sha(graphs, seed=release.SEED):
     """Digest the teaching sidecars independently of bank_sha."""
     digest = hashlib.sha256()
     for graph in sorted(graphs):
-        path = seed / graph / "teaching_sources.jsonl"
+        path = seed / graph / "teaching_sources.json"
         if path.is_file():
-            digest.update(f"{graph}/teaching_sources.jsonl\n".encode())
+            digest.update(f"{graph}/teaching_sources.json\n".encode())
             digest.update(path.read_bytes().replace(b"\r\n", b"\n"))
     return digest.hexdigest()
 
@@ -245,11 +245,10 @@ class Corpus:
 @lru_cache(maxsize=6)
 def _teaching_index(path, graph):
     index = defaultdict(list)
-    with path.open(encoding="utf-8") as stream:
-        rows = (json.loads(line) for line in stream if line.strip())
-        for row in rows:
-            if row["graph"] == graph and row["role"] == "teach" and row["review_state"] in {"auto", "approved"}:
-                index[row["item_id"]].append(row)
+    rows = json.loads(path.read_text(encoding="utf-8"))
+    for row in rows:
+        if row["graph"] == graph and row["role"] == "teach" and row["review_state"] in {"auto", "approved"}:
+            index[row["item_id"]].append(row)
     return dict(index)
 
 
@@ -257,7 +256,7 @@ def links_for_item(graph, item_id, seed=release.SEED):
     """Read release-bound teaching links after the caller authorizes a served item ID."""
     if graph not in {"common", "cs", "design", "econ", "founder", "me"}:
         return []
-    path = seed / graph / "teaching_sources.jsonl"
+    path = seed / graph / "teaching_sources.json"
     if not path.is_file():
         return []
     return _teaching_index(path, graph).get(item_id, [])
@@ -272,7 +271,8 @@ def rebuild(seed=release.SEED, *, search=None, chunk_dir=None):
         if row := corpus.teaching_row(item, search):
             rows[row["graph"]].append(row)
     for graph in corpus.graphs:
-        path = Path(seed) / graph / "teaching_sources.jsonl"
-        path.write_text("".join(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n" for row in rows[graph]),
-                        encoding="utf-8")
+        path = Path(seed) / graph / "teaching_sources.json"
+        body = ",\n".join(json.dumps(row, ensure_ascii=False, sort_keys=True) for row in rows[graph])
+        contents = f"[\n{body}\n]\n" if body else "[]\n"
+        path.write_text(contents, encoding="utf-8", newline="\n")
     return {graph: len(rows[graph]) for graph in corpus.graphs}

@@ -9,7 +9,7 @@ import { Toaster } from "@/components/ui/sonner"
 import { DevAgentation } from "@/components/dev-agentation"
 
 export const metadata: Metadata = {
-  title: "Funda",
+  title: "Plux",
   description: "A study buddy that plans from what you've shown, and says why.",
 }
 
