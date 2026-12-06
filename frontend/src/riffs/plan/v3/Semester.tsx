@@ -15,6 +15,7 @@ import { COURSE_TINT, COURSES, ELECTIVES, EXAMS, liveSem, PROOF_WORD, REGISTRATI
 import { act, plan, versions, sampleOnly, SAMPLE_WHY } from './state'
 import { Head } from './parts'
 import { Creature } from './Week'
+import { kindArt } from '@/base/cards/TaskCard'
 import { Tally } from './Today'
 import './semester.css'
 
@@ -56,6 +57,10 @@ const fmtDate = (iso: string) => dayOf(iso).toLocaleDateString('en-GB', { day: '
  * own; each course's topics split its bar in syllabus order across the teaching weeks (the route has no week per topic),
  * each filled by its proof state from /model and wearing its skill card's creature where it feeds one.
  */
+/** a topic's short name for a chip: no brackets, nothing after a colon or the first comma */
+export const shortTopic = (n: string) => n.replace(/\s*\([^)]*\)/g, '').split(/[:;]|,\s/)[0]!.trim() || n
+/** how many topic chips a course row shows; the rest go under "+N more" */
+const CHIPS = 4
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 function LiveSemester() {
   const lv = plan.live!
@@ -103,7 +108,12 @@ function LiveSemester() {
           const feeds = (c.feeds ?? []).map((n) => ({ n, t: byName.get(n.toLowerCase()) }))
           const proven = feeds.filter((f) => f.t?.state === 'proven').length
           const fan = [...new Set(feeds.map((f) => f.t?.card).filter((x): x is string => !!x))]
-          const span = (t1 - t0 + 1) / Math.max(1, feeds.length)
+          /* a few chips that read whole: the ones with a card or a claim first, then syllabus order, shown in syllabus order */
+          const pick = new Set(feeds.map((f, k) => ({ k, w: (f.t?.card ? 2 : 0) + (f.t && f.t.state !== 'not_started' ? 1 : 0) }))
+            .sort((a, b) => b.w - a.w || a.k - b.k).slice(0, CHIPS).map((x) => x.k))
+          const shown = feeds.filter((_, k) => pick.has(k))
+          const more = feeds.length - shown.length
+          const span = (t1 - t0 + 1) / Math.max(1, shown.length + (more ? 1 : 0))
           const tint = ['var(--c-pis)', 'var(--c-lav)', 'var(--c-blue)', 'var(--brand-amber)'][ci % 4]
           return (
             <div key={c.code} className="ps-grid ps-row" style={{ '--pl-tint': tint } as CSSProperties} onClick={() => act.open({ k: 'course', code: c.code })}>
@@ -113,16 +123,26 @@ function LiveSemester() {
                 <span className="ps-sub">{feeds.length ? <Tally n={proven} of={Math.min(feeds.length, 8)}>{proven} of {feeds.length} proven</Tally> : 'No syllabus yet'}</span>
               </button>
               <div className="ps-lane"><div className="ps-bar">
-                {feeds.length ? feeds.map((f, k) => {
+                {feeds.length ? <>{shown.map((f, k) => {
                   const a = t0 + k * span
                   const state: ProofState = f.t?.state ?? 'not_started'
                   return (
                     <span key={f.n} className="ps-seg" data-p={state} title={f.n}
                       style={{ left: wPos(a), width: `calc(${(wAt(a + span) - wAt(a)) * 100}% - 4px)`, '--pl-ink': 'var(--c-pis-ink)', '--ps-a': wAt(a) } as CSSProperties}>
-                      {f.t?.card && <Creature skill={f.t.card} s={40} />}<span className="ps-seg-t"><b>{f.n}</b><span>{state === 'you_said_so' ? 'You said so' : PROOF_WORD[state]}</span></span>
+                      {f.t?.card ? <Creature skill={f.t.card} s={36} /> : <img className="ps-kind" src={kindArt('recap')} alt="" />}
+                      <span className="ps-seg-t"><b>{shortTopic(f.n)}</b><span>{state === 'you_said_so' ? 'You said so' : PROOF_WORD[state]}</span></span>
                     </span>
                   )
-                }) : <span className="ps-none">Its topics can’t be placed until the syllabus is loaded.</span>}
+                })}
+                {more > 0 && (() => {
+                  const a = t0 + shown.length * span
+                  return (
+                    <button type="button" className="ps-seg ps-more" data-p="not_started" onClick={(e) => { e.stopPropagation(); act.open({ k: 'course', code: c.code }) }}
+                      style={{ left: wPos(a), width: `calc(${(wAt(a + span) - wAt(a)) * 100}% - 4px)`, '--ps-a': wAt(a) } as CSSProperties}>
+                      <span className="ps-seg-t"><b>+{more} more</b><span>{more === 1 ? 'topic' : 'topics'} in this course</span></span>
+                    </button>
+                  )
+                })()}</> : <span className="ps-none">Its topics can’t be placed until the syllabus is loaded.</span>}
                 {ci === 0 && flags.map((f) => (
                   <span key={f.kind} className="ps-flag" style={{ left: wPos(f.start_week) }}><span><Icon name="flag" size={12} />{f.label.replace('-semester', '-sem')} · {fmtDate(f.start)}</span></span>
                 ))}
