@@ -18,6 +18,14 @@ export function sid(): string {
   }
 }
 
+/** The student someone chose (?sid=… or the one onboarding or the dev tools saved), or null. No dev default: callers
+ *  that can follow a demo persona instead (the Board) use this to tell a real student from "nobody picked". */
+export function chosenSid(): string | null {
+  if (typeof window === 'undefined') return null
+  const fromUrl = new URLSearchParams(window.location.search).get('sid')
+  try { return fromUrl ?? localStorage.getItem('funda.sid') } catch { return fromUrl }
+}
+
 export class ApiError extends Error {
   constructor(public status: number, public path: string, public body: string) {
     super(`${status} ${path}`)

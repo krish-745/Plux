@@ -5,6 +5,7 @@
 import { ENTER, Entering } from './Entering'
 import { placeHref } from './places'
 import { goPlace } from './placeNav'
+import { chosenSid } from '@/api/client'
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { AssistantRuntimeProvider, ComposerPrimitive, ThreadPrimitive, useAui, useAuiState, useExternalStoreRuntime, type ThreadMessageLike } from '@assistant-ui/react'
 import { proxy } from 'valtio/vanilla'
@@ -1503,13 +1504,15 @@ function createBoard(mvp = false, showTour = true) {
     X.client = client
     client.on(onLive)
     voice.bindClient(client, { seqOf: (t) => X.live?.seqOf(t), turn: (t, mode) => void spoken(t, mode) })
-    const st = studentFor(journey.personaId, await client.students())
+    /* The student onboarding or the dev tools chose; a demo persona only when nobody has been picked. */
+    const mine = chosenSid()
+    const st = mine ? { id: mine } : studentFor(journey.personaId, await client.students())
     S.via = (st ? await client.setStudent(st.id) : null) ?? (await client.connect())
     return client
   }
   async function followPersona(personaId: string) {
     const client = X.client
-    if (!client) return
+    if (!client || chosenSid()) return // a real student stays; personas only steer the demo
     const st = studentFor(personaId, await client.students())
     if (st) S.via = (await client.setStudent(st.id)) ?? S.via
   }
