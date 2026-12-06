@@ -16,6 +16,7 @@ import Count from './Count'
 import Dim from './Dim'
 import Guide, { type GuideHandle } from './Guide'
 import Icon from './Icon'
+import MathText from './MathText'
 import PlayMark from './PlayMark'
 import Sky from './Sky'
 import StepPlayer from './StepPlayer'
@@ -76,6 +77,24 @@ export function btwQuestion(text: string): string | null {
 /** The student plainly asks to learn a topic: that turn may open or switch a lesson (everything else is an aside). */
 const TEACH_WORDS = /^(please\s+)?(teach|show|explain|walk me through|take me through|let'?s learn|i want to learn|help me learn)\b/i
 
+type PracticeQ = { item_id: string; text: string; stem?: string | null; options: string[] }
+type Practice = { topic: string; qs: PracticeQ[]; i: number; picked: number | null; right: number | null; solution: string; correct: boolean | null; score: number; state: 'loading' | 'ask' | 'busy' | 'shown' | 'empty'; said?: string; unmatched?: boolean }
+/** Bank text (TeX, markdown) as plain words, for matching a dictated answer. */
+const plainOf = (t: string) => t.replace(/\\(frac|dfrac)\{([^{}]*)\}\{([^{}]*)\}/g, '$2/$3').replace(/\\[a-zA-Z]+/g, ' ').replace(/[$\\{}*`]/g, ' ').replace(/\s+/g, ' ').trim()
+const LETTERS = 'ABCDEFGH'
+/** A typed or spoken pick: "a", "b)", "option 2", "2", or the option's own words. */
+export function pickOf(text: string, options: string[]): number | null {
+  const t = text.toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim()
+  const m = /^(?:option |answer |its |it s |the )?([a-h])$/.exec(t) || /^(?:option |answer )?([1-8])$/.exec(t)
+  if (m) {
+    const k = /[a-h]/.test(m[1]!) ? m[1]!.charCodeAt(0) - 97 : Number(m[1]) - 1
+    return k >= 0 && k < options.length ? k : null
+  }
+  const norm = (x: string) => x.toLowerCase().replace(/[^a-z0-9]/g, '')
+  const hits = options.map((o) => plainOf(o)).map((o, k) => (norm(o) && (norm(o) === norm(t) || (norm(t).length > 3 && norm(o).includes(norm(t))) || (norm(o).length > 3 && norm(t).includes(norm(o)))) ? k : -1)).filter((k) => k >= 0)
+  return hits.length === 1 ? hits[0]! : null
+}
+
 function createBoard(mvp = false, showTour = true) {
   function seenIntro() {
     try {
@@ -110,6 +129,10 @@ function createBoard(mvp = false, showTour = true) {
     line: '',
     /** The student's last ask and Plux's whole answer, on the Board until closed (typing always shows something). */
     reply: null as null | { id: string; q: string; a: string; state: 'thinking' | 'done' },
+    /** Where the live lesson came from (stock, cache, model, explain, explain+plux): only stock and cache are full lessons. */
+    liveSource: '',
+    /** Practice from the question bank after a lesson that isn't a full one: graded on the server, one click a step. */
+    practice: null as null | Practice,
     /** A plan change Plux proposed: the student decides (Accept or Not now). */
     change: null as null | { id: number | null; text: string; state: 'open' | 'busy' | 'done'; result?: string },
     lineKey: 0,
@@ -415,6 +438,7 @@ function createBoard(mvp = false, showTour = true) {
   }
 
   function reset() {
+    S.paused = false
     run += 1
     S.stage = 'none'
     S.line = ''
@@ -833,7 +857,18 @@ function createBoard(mvp = false, showTour = true) {
         if (i >= 2 && !X.live?.explain) S.showRule = true
       }
       S.sMark = []
-      if (X.live?.explain) return
+      if (X.live?.explain) {
+        /* An explain lesson has nothing to answer: once its last beat is in (Plux's words on the Board), practice from
+           the question bank takes over, so the student always has something to click. */
+        const lv = X.live
+        for (let t = 0; t < 160 && X.live === lv && !lv.beats.some((x) => x?.name === 'say_back'); t++) await wait(250, id)
+        if (X.live !== lv) return
+        await wait(1200, id)
+        /* no say-back prompt: Plux already asked and answered every goal; practice follows on its own */
+        S.typing = false
+        void startPractice(lv.skillId)
+        return
+      }
       revealAll()
       liveBeat('your_turn')
       S.stage = 'ask'
@@ -1173,6 +1208,16 @@ function createBoard(mvp = false, showTour = true) {
   }
 
   async function sayBack(id: number) {
+    /* A lesson that isn't a full one (Plux's explanation): practice from the question bank instead of a say-back
+       nobody knows how to answer. Every step is a click. */
+    if (X.live && !['stock', 'cache'].includes(S.liveSource)) {
+      S.typing = false
+      S.showWhy = false
+      beat(6)
+      liveBeat('say_back')
+      void startPractice(X.live.skillId)
+      return
+    }
     S.stage = 'sayback'
     S.typing = true
     S.showWhy = false
@@ -1356,6 +1401,87 @@ function createBoard(mvp = false, showTour = true) {
     return hits.length === 1 ? hits[0]!.id : null
   }
 
+  /* ── practice: bank questions on the Board ───────────────────────────────────────────── */
+  /** Plux reads a practice line aloud (server voice over the open socket); captions only when it can't. */
+  function speakPractice(text: string) {
+    const sid = chosenSid()
+    if (!sid || S.muted || !text.trim()) return
+    void post('/api/board/live/say', { student_id: sid, text: text.slice(0, 1200) }).catch(() => {})
+  }
+  function readQuestion(p: Practice) {
+    const q = p.qs[p.i]
+    if (!q) return
+    speakPractice(`Question ${p.i + 1}. ${plainOf(q.text)} ${q.options.map((o, k) => `${LETTERS[k]}: ${plainOf(o)}.`).join(' ')}`)
+  }
+  async function startPractice(topic: string) {
+    const sid = chosenSid()
+    if (!sid) return void finishPractice()
+    S.practice = { topic, qs: [], i: 0, picked: null, right: null, solution: '', correct: null, score: 0, state: 'loading' }
+    let qs: PracticeQ[] = []
+    try {
+      const r = await get<{ questions?: { item_id: string; text: string; stem?: string | null; options?: string[] | null }[] }>(`/api/students/${encodeURIComponent(sid)}/topics/${encodeURIComponent(topic)}/check`)
+      qs = (r.questions ?? []).filter((q) => (q.options?.length ?? 0) >= 2).map((q) => ({ item_id: q.item_id, text: q.text, stem: q.stem, options: q.options! }))
+    } catch {
+      qs = []
+    }
+    if (S.practice?.topic !== topic) return
+    S.practice = { ...S.practice, qs, state: qs.length ? 'ask' : 'empty' }
+    if (qs.length) {
+      speakPractice(`Now a quick check, ${qs.length === 1 ? 'one question' : `${qs.length} questions`}. Tap or say your answer.`)
+      readQuestion(S.practice)
+    } else speakPractice('No practice questions for this one yet.')
+  }
+  async function answerPractice(k: number | null, shown = false) {
+    const p = S.practice
+    const sid = chosenSid()
+    const q = p?.qs[p.i]
+    if (!p || !q || !sid || p.state !== 'ask') return
+    p.state = 'busy'
+    p.picked = k
+    try {
+      const r = await post<{ results?: { correct: boolean | null; answer?: string | null; solution?: string | null }[] }>(
+        `/api/students/${encodeURIComponent(sid)}/topics/${encodeURIComponent(p.topic)}/check/answers`,
+        { answers: [{ item_id: q.item_id, response: shown ? null : k, shown }] })
+      const res = r.results?.[0]
+      const letter = (res?.answer ?? '').trim().charAt(0).toUpperCase()
+      p.right = LETTERS.includes(letter) && letter ? LETTERS.indexOf(letter) : null
+      p.correct = shown ? null : (res?.correct ?? (p.right !== null ? p.right === k : null))
+      p.solution = (res?.solution ?? '').trim()
+      if (p.correct) p.score += 1
+      face.current?.feel(p.correct ? 'right' : 'almost')
+      const said = (S.interject = p.correct ? 'Right.' : shown ? 'Here it is.' : `Not quite. It’s ${plainOf(res?.answer ?? 'the marked one')}.`)
+      setTimeout(() => S.interject === said && (S.interject = ''), 3200)
+      const why = plainOf(p.solution).split(/(?<=[.!?])\s+/)[0] ?? ''
+      speakPractice(`${said} ${why}`)
+    } catch {
+      p.correct = null
+      p.solution = 'That didn’t reach the server. Tap Next to go on.'
+    }
+    p.state = 'shown'
+  }
+  function nextPractice() {
+    const p = S.practice
+    if (!p) return
+    if (p.i + 1 < p.qs.length) {
+      S.practice = { ...p, i: p.i + 1, picked: null, right: null, solution: '', correct: null, state: 'ask', said: undefined, unmatched: false }
+      readQuestion(S.practice)
+    } else {
+      speakPractice(`That's it. ${p.score} of ${p.qs.length} right.`)
+      finishPractice()
+    }
+  }
+  /** A card with no lesson anywhere (the channel sent nothing, no stock): never a dead loading screen. */
+  function noLesson(card: string) {
+    S.phase = 'idle'
+    void startPractice(skillOf(card))
+  }
+  function finishPractice() {
+    S.practice = null
+    S.interject = ''
+    if (S.scene) void endScene(S.draft.trim())
+    else S.phase = 'idle'
+  }
+
   /** The student's call on a change card: the Professor's own approve/decline routes. */
   async function decideChange(yes: boolean) {
     const c = S.change
@@ -1376,8 +1502,18 @@ function createBoard(mvp = false, showTour = true) {
   /** Voice control: a short line that is only a command runs the Board's own action (never sent to Plux). */
   function command(cmd: BoardCmd) {
     switch (cmd) {
+      case 'skip':
+        if (S.practice) finishPractice()
+        else if (S.stage === 'sayback' && S.scene) void endScene('')
+        break
+      case 'show':
+        if (S.practice?.state === 'ask') void answerPractice(null, true)
+        else showMe()
+        break
       case 'next':
-        if (S.stage === 'ladder') stepScene()
+        if (S.practice?.state === 'shown') nextPractice()
+        else if (S.practice?.state === 'empty') finishPractice()
+        else if (S.stage === 'ladder') stepScene()
         else if (S.paused) S.paused = false
         break
       case 'pause':
@@ -1427,6 +1563,14 @@ function createBoard(mvp = false, showTour = true) {
     composer.clear()
     const cmd = boardCommand(text)
     if (cmd) return void command(cmd)
+    if (S.practice?.state === 'ask') {
+      const k = pickOf(text, S.practice.qs[S.practice.i]!.options)
+      S.practice.said = text
+      S.practice.unmatched = k === null
+      if (k !== null) return void answerPractice(k)
+      speakPractice('Which option is that? Say A, B, C or D.')
+      return
+    }
     const side = btwQuestion(text)
     if (side !== null) {
       if (side) sideTalk(side)
@@ -1472,6 +1616,15 @@ function createBoard(mvp = false, showTour = true) {
   function spoken(t: string, mode: TurnMode) {
     const cmd = boardCommand(t)
     if (cmd) return void command(cmd)
+    if (S.practice?.state === 'ask') {
+      const k = pickOf(t, S.practice.qs[S.practice.i]!.options)
+      S.practice.said = t
+      S.practice.unmatched = k === null
+      if (k !== null) return void answerPractice(k)
+      speakPractice('Which option is that? Say A, B, C or D.')
+      return
+    }
+    if (S.stage === 'sayback' && S.scene && !S.practice) return void endScene(t)
     const side = btwQuestion(t)
     if (side !== null) return void (side && sideTalk(side, mode))
     if (S.phase === 'idle') return void liveTurn(t, mode)
@@ -1513,7 +1666,10 @@ function createBoard(mvp = false, showTour = true) {
         if (m) m.text = chat.text
         if (chat.side && S.btw) S.btw.a = chat.text
         else if (S.reply?.id === chat.id) S.reply.a = chat.text
-        else if (S.phase !== 'loading') S.interject = tail(chat.text)
+        else if (S.phase !== 'loading') {
+          const said = (S.interject = tail(chat.text))
+          setTimeout(() => S.interject === said && (S.interject = ''), 20000) // a dropped socket never holds the lesson
+        }
         return
       }
       case 'change': {
@@ -1524,6 +1680,8 @@ function createBoard(mvp = false, showTour = true) {
       case 'scene_start': {
         X.live = new LiveLesson(e)
         S.reply = null
+        S.liveSource = e.source ?? ''
+        S.practice = null
         S.made = [...turnTools, e.source === 'model' ? 'Written for you, every answer checked' : e.source === 'cache' ? 'Written for you earlier, opened from cache' : 'Checked ahead of time']
         if (chat) S.interject = ''
         if (S.phase !== 'loading') {
@@ -1779,7 +1937,10 @@ function createBoard(mvp = false, showTour = true) {
     const talk = voice.state.sttUp ? 'hold Space to talk' : 'press / to type'
     if (S.phase === 'idle') return `Pick a lesson below, or ask Plux anything: ${talk}.`
     if (S.phase === 'done') return 'Pick what’s next below, or ask Plux anything.'
+    if (S.practice?.state === 'ask') return 'Tap an answer, or say “a”, “b” or “c”.'
+    if (S.practice?.state === 'shown') return 'Tap Next, or say “next”.'
     if (S.phase !== 'lesson') return ''
+    if (X.live?.explain) return ''
     if (S.stage === 'ask') return 'Tap an answer on the Board, or say it.'
     if (S.stage === 'ladder') return 'Say “next” to go on.'
     if (S.stage === 'sayback') return 'Say what it’s for in one line, then tap Check.'
@@ -1815,7 +1976,7 @@ function createBoard(mvp = false, showTour = true) {
     submit, closeDrawer, openTyping, cycleSpeed, sendFlag, help, toggleHelp, showMe, onKeyDown, onKeyUp, measure, exitBoard,
     phone, guideSize, guideTransform, mood, micRight, bubble, placeholder, coach,
     X, sc, comp, sData, sAsk, sWalkLines, startScene, answerScene, stepScene,
-    connectLive, openLive, followPersona, liveTurn, decideChange,
+    connectLive, openLive, followPersona, liveTurn, decideChange, startPractice, answerPractice, nextPractice, finishPractice, noLesson, command,
     /** For the voice lane (src/voice/): the live client (setAudioSink, interrupt) and a spoken line's seq. */
     liveClient: () => X.client,
     seqOf: (text: string) => X.live?.seqOf(text)
@@ -1861,6 +2022,7 @@ export default function LearnBoard({ card }: { card?: string }) {
       loadScene(card, student, gen, gen && !isCached(card, student) ? b.onLoadStep : undefined).then((l) => {
         done()
         if (live && l) void b.startScene(l)
+        else if (live && !l) b.noLesson(card)
         /* R-139: write the next two cards ahead while this one is played. */
         if (live) void prewarm(rank(candidates(), 30, exploring()).map((p) => p.id).filter((id) => id !== card), student, gen)
       })
@@ -2048,7 +2210,7 @@ export default function LearnBoard({ card }: { card?: string }) {
               chapters={S.browsing}
               onChapters={() => (S.browsing ? b.backToLesson() : b.browse())}
               onJump={b.jump}
-              onToggle={() => (phase === 'lesson' ? (S.paused = !S.paused) : void b.startLesson())}
+              onToggle={() => (phase === 'lesson' ? (S.paused = !S.paused) : phase === 'done' ? (location.hash = '#board') : void b.startLesson())}
             >
               {S.scene && b.X.loaded ? topicOf(b.sc().card, b.sc().title) : 'Search trees'}
             </StepPlayer>
@@ -2445,7 +2607,7 @@ export default function LearnBoard({ card }: { card?: string }) {
             </>
             )}
 
-            {stage === 'sayback' && (
+            {stage === 'sayback' && !S.practice && (
               <button className={cx('pill accent check-my fade-up', { dull: !S.draft.trim() })} onClick={b.submit}>
                 Check my answer
               </button>
@@ -2584,6 +2746,76 @@ export default function LearnBoard({ card }: { card?: string }) {
           <Guide ref={b.face} mood={b.mood()} size={guideSize} tone="Moon" />
         </div>
 
+        {/* Practice from the question bank: every step is a click (or a word), graded on the server. */}
+        {S.practice && !S.browsing && (() => {
+          const p = S.practice
+          const q = p.qs[p.i]
+          return (
+            <section className="board-practice" aria-label="Practice">
+              <header>
+                <span>{p.state === 'empty' ? 'Practice' : `Practice · ${p.i + 1} of ${p.qs.length}`}</span>
+                {p.qs.length > 0 && <span>{p.score} right</span>}
+              </header>
+              {p.state === 'loading' && <p className="bp-q">Finding questions from your course…</p>}
+              {p.state === 'empty' && (
+                <>
+                  <p className="bp-q">No practice questions for this one yet. You’ve got the idea on the Board.</p>
+                  <div className="bp-row">
+                    <button className="pill small" onClick={b.finishPractice}>Done</button>
+                  </div>
+                </>
+              )}
+              {q && p.state !== 'loading' && p.state !== 'empty' && (
+                <>
+                  {q.stem && <p className="bp-stem"><MathText text={q.stem} /></p>}
+                  <p className="bp-q"><MathText text={q.text} /></p>
+                  <ol className="bp-opts">
+                    {q.options.map((o, k) => (
+                      <li key={k}>
+                        <button
+                          className={cx('bp-opt', { right: p.state === 'shown' && p.right === k, wrong: p.state === 'shown' && p.picked === k && p.right !== k, picked: p.picked === k })}
+                          disabled={p.state !== 'ask'}
+                          onClick={() => void b.answerPractice(k)}
+                        >
+                          <b>{LETTERS[k]}</b>
+                          <span><MathText text={o} /></span>
+                        </button>
+                      </li>
+                    ))}
+                  </ol>
+                  {p.said && (
+                    <p className="bp-said">
+                      {p.unmatched && p.state === 'ask' ? 'I heard: ' : 'You said: '}
+                      <MathText text={p.said} />
+                      {p.unmatched && p.state === 'ask' ? ' Which option is that?' : ''}
+                    </p>
+                  )}
+                  {p.state === 'shown' && p.solution && <p className="bp-sol"><MathText text={p.solution} /></p>}
+                  <div className="bp-row">
+                    {p.state === 'ask' && (
+                      <button className="pill small ghosted" onClick={() => void b.answerPractice(null, true)}>Show me the answer</button>
+                    )}
+                    {p.state === 'shown' && (
+                      <button className="pill small" onClick={b.nextPractice}>{p.i + 1 < p.qs.length ? 'Next question' : 'Finish'}</button>
+                    )}
+                    <button className="pill small ghosted" onClick={b.finishPractice}>Skip</button>
+                  </div>
+                </>
+              )}
+            </section>
+          )
+        })()}
+
+        {/* Say it back in a full lesson: a way forward by click too (Check, or Skip). */}
+        {stage === 'sayback' && phase === 'lesson' && !S.practice && S.scene && !S.browsing && (
+          <div className="board-sayback">
+            <button className={cx('pill small', { dull: !S.draft.trim() })} onClick={() => (S.draft.trim() ? b.submit() : b.openTyping())}>
+              {S.draft.trim() ? 'Check my answer' : 'Type my answer'}
+            </button>
+            <button className="pill small ghosted" onClick={() => b.command('skip')}>Skip</button>
+          </div>
+        )}
+
         {/* Plux's answer to what the student just typed or said: on the Board until closed. */}
         {S.reply && !S.browsing && (
           <div className="board-reply" role="status" aria-live="polite">
@@ -2599,7 +2831,7 @@ export default function LearnBoard({ card }: { card?: string }) {
         )}
 
         {/* Ask the professor: a plan change Plux proposed (the student decides), and one-tap asks once a lesson is said back. */}
-        {(S.change || ((phase === 'done' || stage === 'sayback') && !S.browsing)) && (
+        {(S.change || ((phase === 'done' || stage === 'sayback') && !S.browsing && !S.practice)) && (
           <div className="board-ask" style={{ position: 'absolute', left: '50%', bottom: phase === 'done' ? 40 : 128, transform: 'translateX(-50%)', zIndex: 30, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10, maxWidth: 'min(640px, calc(100vw - 32px))' }}>
             {S.change && (
               <div className="bubble" role="status" style={{ display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'flex-start' }}>
@@ -2612,7 +2844,7 @@ export default function LearnBoard({ card }: { card?: string }) {
                 )}
               </div>
             )}
-            {(phase === 'done' || stage === 'sayback') && !S.change && (
+            {(phase === 'done' || stage === 'sayback') && !S.change && !S.practice && (
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', justifyContent: 'center' }}>
                 {['Explain it another way', 'Give me a practice question', 'Add this to my plan'].map((q) => (
                   <button key={q} className="pill small ghosted" onClick={() => b.liveTurn(q)}>
@@ -3086,7 +3318,8 @@ function useLiveStarts(on: boolean): { rows: LiveStart[] | null; failed: boolean
         const name = x.topic_name ?? x.topic.replace(/_/g, ' ')
         liveNames.set(x.topic, name)
         const id = cards.get(x.topic)
-        return { topic: x.topic, name, why: i === 0 ? 'Tonight’s step' : 'Also open', line: [x.reason_words ? x.reason_words[0]!.toUpperCase() + x.reason_words.slice(1) : x.why ?? 'Start from the first step', x.minutes ? `${x.minutes} min` : ''].filter(Boolean).join(' · '), card: (id && SET.find((k) => k.id === id)) || null, family: topicFamily({ card: id, topic: x.topic, name }, courses) }
+        const full = !!stockFor(x.topic) || Object.values(SKILL_OF).includes(x.topic)
+        return { topic: x.topic, name, why: i === 0 ? 'Tonight’s step' : 'Also open', line: [x.reason_words ? x.reason_words[0]!.toUpperCase() + x.reason_words.slice(1) : x.why ?? 'Start from the first step', x.minutes ? `${x.minutes} min` : '', full ? 'Full lesson' : 'Explain + practice'].filter(Boolean).join(' · '), card: (id && SET.find((k) => k.id === id)) || null, family: topicFamily({ card: id, topic: x.topic, name }, courses) }
       }))
     }).catch(() => { if (!off) setFailed(true) })
     return () => void (off = true)

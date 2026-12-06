@@ -877,6 +877,9 @@ class Turn:
         # lesson on screen (or a by-the-way) never swaps it out.
         teach = not req.aside and (not board or bool(LEARN.search(req.text)))
         page: dict = {"screen": "board", "ask": TEACH_ASK if teach else ASIDE_ASK}
+        if teach:  # an outline lesson is written from this reply (teach_scene): three short parts, in order
+            page["ask"] += (" Answer in three short parts, one or two plain sentences each, no code or lists: what it "
+                            "is; one small example; what it is for.")
         if board:
             page.update(topic=board["skill"], board=f"The Board is showing a lesson on {board['name']}.")
         if req.voice:
@@ -1132,34 +1135,49 @@ def _raw_first_beat(scene: CompiledScene) -> dict:
     raise ValueError("beat 0 has no draft")
 
 
+GOALS = (("what", "What is it?", "key"), ("eg", "Can you show an example?", "note"), ("use", "What is it for?", "note"))
+
+
+def _say_clip(text: str, words: int = 22) -> str:
+    """A spoken line within the G2 rule: at most two sentences and 24 words, no markup."""
+    text = re.sub(r"\s+", " ", re.sub(r"[<>\n*_`#$\\{}]", " ", text)).strip()
+    parts = re.split(r"(?<=[.!?])\s+", text)
+    out = " ".join(parts[:2])
+    w = out.split()
+    if len(w) > words:
+        out = " ".join(w[:words]).rstrip(",;:") + "."
+    return out
+
+
 def teach_scene(scene: CompiledScene, reply: str) -> CompiledScene | None:
-    """Demo (6 Dec): an outline lesson made whole from Plux's reply (grounded in the class notes): beat 0 as it was,
-    then "What it is" and "Example" written on the Board, then say it back. Compiled through the same lints; None when
-    the reply is empty or anything fails (the outline plays on)."""
+    """Demo (6 Dec): an outline lesson made whole from Plux's reply (grounded in the class notes). Plux asks and answers
+    three goals himself, each in the bubble (the question, then its answer) and written on the Board: what it is, an
+    example, what it is for. No say-back prompt; practice follows on the Board. Compiled through the same lints; None
+    when the reply is empty or anything fails (the outline plays on)."""
     from .gen.compile import compile_draft
 
     sentences = [x.strip() for x in re.split(r"(?<=[.!?])\s+", lev.shown(reply) if reply else "") if x.strip()]
     canned = ("I'll have that in a moment", "I couldn't answer that", "Here it is on the Board", "I can’t reach")
     if not sentences or not scene.beats or any(sentences[0].startswith(c) for c in canned):
         return None
-    half = max(1, (len(sentences) + 1) // 2)
-    what, example = " ".join(sentences[:half]), " ".join(sentences[half:])
-    blocks = [{"type": "label", "id": "head", "text": _clip(scene.title, 40), "variant": "title"},
-              {"type": "callout", "id": "what", "title": "What it is", "text": _clip(what, 120), "tone": "key"}]
-    if example:
-        blocks.append({"type": "callout", "id": "eg", "title": "Example", "text": _clip(example, 120)})
-    blocks.append({"type": "step", "id": "back", "text": "Say what it is for, in one line", "state": "now"})
-    draft = {"v": 1, "skill_id": scene.skill_id, "title": _clip(scene.title, 60), "beats": [
-        _raw_first_beat(scene),
-        {"name": "build", "commands": [
-            {"command": "board_clear", "region": "all"},
-            {"command": "board_draw", "id": "teach", "slot": "main",
-             "data": {"component": "compose", "template": "stack", "blocks": blocks}},
-            {"command": "board_point", "target": "teach.what"},
-            {"command": "board_say", "text": "Here it is on the Board, in short."}]},
-        {"name": "say_back", "commands": [
-            {"command": "board_point", "target": "teach.back"},
-            {"command": "board_say", "text": "Now say it back in one line: what is it for?"}]}]}
+    n = len(sentences)
+    cuts = [0, max(1, round(n / 3)), max(1, round(2 * n / 3)), n] if n >= 3 else [0, 1, min(2, n), n]
+    parts = [" ".join(sentences[cuts[i]:cuts[i + 1]]) for i in range(3)]
+    parts = [p or parts[0] for p in parts]
+    blocks = [{"type": "label", "id": "head", "text": _clip(scene.title, 40), "variant": "title"}]
+    beats = [_raw_first_beat(scene)]
+    names = ("build", "rule", "say_back")
+    for k, ((bid, question, tone), part) in enumerate(zip(GOALS, parts, strict=True)):
+        blocks = blocks + [{"type": "callout", "id": bid, "title": question[:24], "text": _clip(part, 120), "tone": tone}]
+        cmds = [{"command": "board_clear", "region": "all"}] if k == 0 else []
+        cmds += [{"command": "board_draw", "id": f"teach{k}", "slot": "main",
+                  "data": {"component": "compose", "template": "stack", "blocks": list(blocks)}},
+                 {"command": "board_say", "text": question},
+                 {"command": "board_say", "text": _say_clip(part)}]
+        if k:
+            cmds.insert(0, {"command": "board_clear", "region": "all"})
+        beats.append({"name": names[k], "commands": cmds})
+    draft = {"v": 1, "skill_id": scene.skill_id, "title": _clip(scene.title, 60), "beats": beats}
     try:
         return compile_draft(draft, mode="explain")
     except Exception:  # noqa: BLE001 - the outline plays on
@@ -1315,6 +1333,23 @@ class SseAnswer(BaseModel):
     response: Any = None
 
 
+class SseSay(BaseModel):
+    student_id: str = Field(min_length=1, max_length=64)
+    text: str = Field(min_length=1, max_length=1200)
+
+
+OPEN: dict[str, Channel] = {}  # the student's open Board socket (the latest), for practice lines read aloud
+
+
+def speakable(text: str) -> str:
+    """Bank text as words to say: TeX and markdown dropped to plain words."""
+    t = re.sub(r"\\(frac|dfrac)\{([^{}]*)\}\{([^{}]*)\}", r"\2 over \3", text)
+    t = re.sub(r"\\(times|cdot)", " times ", t)
+    t = re.sub(r"\\[a-zA-Z]+", " ", t)
+    t = re.sub(r"[$\\{}^_*`#<>|~\[\]]", " ", t)
+    return re.sub(r"\s+", " ", t).strip()
+
+
 class SseInterrupt(BaseModel):
     student_id: str = Field(min_length=1, max_length=64)
     seq: int = Field(ge=1)
@@ -1366,6 +1401,7 @@ def mount_live(app: FastAPI, *, proposer: Proposer | None = None) -> None:
             loop.call_soon_threadsafe(out.put_nowait, item)
 
         chan = await asyncio.to_thread(Channel, student_id, send, True)
+        OPEN[student_id] = chan
 
         async def sender() -> None:
             while True:
@@ -1426,6 +1462,8 @@ def mount_live(app: FastAPI, *, proposer: Proposer | None = None) -> None:
         except WebSocketDisconnect:
             pass
         finally:
+            if OPEN.get(student_id) is chan:
+                OPEN.pop(student_id, None)
             chan.close()
             if chan.current:
                 chan.current.superseded = True
@@ -1467,6 +1505,21 @@ def mount_live(app: FastAPI, *, proposer: Proposer | None = None) -> None:
         chan = Channel(body.student_id, lambda item: got.append(item) if isinstance(item, dict) else None, audio=False)
         answer(chan, body.session_id, body.beat, body.response, voice=False)
         return {"events": got}
+
+    @router.post("/live/say")
+    def live_say(body: SseSay) -> dict:
+        """Board practice: Plux reads a question or its feedback aloud over the student's open socket (server voice)."""
+        chan = OPEN.get(body.student_id)
+        if chan is None:
+            return {"spoken": 0}
+        spoken = 0
+        for line in lev.say_lines(speakable(body.text)):
+            try:
+                chan.say(None, "practice", None, line, voice=True)
+                spoken += 1
+            except ValueError:
+                continue
+        return {"spoken": spoken}
 
     @router.post("/live/interrupt")
     def live_interrupt(body: SseInterrupt) -> dict:

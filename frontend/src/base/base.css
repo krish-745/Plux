@@ -1352,14 +1352,33 @@ html[data-edition='mvp'], html[data-edition='mvp'] body { overflow-x: clip; }
 /* Demo board pass (6 Dec): calmer bubbles, Plux's reply card, and the coach line. */
 .speech { max-width: min(520px, calc(100% - 40px)); }
 .bubble { max-height: 38vh; overflow: auto; font-size: var(--t-body, 17px); line-height: 1.45; padding: 12px 18px 13px; border-radius: 22px 22px 22px 8px; text-wrap: pretty; overscroll-behavior: contain; }
-.board-reply { position: absolute; right: 28px; bottom: 128px; z-index: 34; width: min(440px, calc(100% - 56px)); max-height: 46vh; overflow: auto; padding: 14px 44px 16px 18px; border-radius: 22px; background: rgb(var(--ground-rgb) / 0.94); border: 1px solid var(--pane-line); box-shadow: var(--glass-near); -webkit-backdrop-filter: var(--pane-blur); backdrop-filter: var(--pane-blur); color: var(--ink); animation: pop-in var(--dur-pop) var(--ease-pop) both; overscroll-behavior: contain; }
-.board-reply-q { margin: 0 0 8px; font-size: 13px; line-height: 1.4; color: rgb(var(--ink-rgb) / 0.6); }
+.board-reply { position: absolute; right: 28px; bottom: 128px; z-index: 34; width: min(440px, calc(100% - 56px)); max-height: 46vh; overflow: auto; padding: 14px 44px 16px 18px; border-radius: 22px; background: rgb(var(--ground-rgb) / 0.94); border: 1px solid var(--pane-line); box-shadow: var(--glass-near); -webkit-backdrop-filter: var(--pane-blur); backdrop-filter: var(--pane-blur); color: var(--paper); animation: pop-in var(--dur-pop) var(--ease-pop) both; overscroll-behavior: contain; }
+.board-reply-q { margin: 0 0 8px; font-size: 13px; line-height: 1.4; color: rgb(var(--paper-rgb) / 0.6); }
 .board-reply-a { margin: 0; font-size: 15.5px; line-height: 1.55; text-wrap: pretty; white-space: pre-wrap; }
-.board-reply-x { position: absolute; top: 10px; right: 10px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; border: 0; background: transparent; color: rgb(var(--ink-rgb) / 0.6); cursor: pointer; }
-.board-reply-x:hover { background: rgb(var(--ink-rgb) / 0.08); color: var(--ink); }
-.board-coach { position: absolute; left: 50%; bottom: 102px; transform: translateX(-50%); z-index: 29; margin: 0; max-width: calc(100% - 48px); text-align: center; font-size: 13px; line-height: 1.4; color: rgb(var(--ink-rgb) / 0.62); pointer-events: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.board-reply-x { position: absolute; top: 10px; right: 10px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; border: 0; background: transparent; color: rgb(var(--paper-rgb) / 0.6); cursor: pointer; }
+.board-reply-x:hover { background: rgb(var(--paper-rgb) / 0.08); color: var(--paper); }
+.board-coach { position: absolute; left: 50%; bottom: 102px; transform: translateX(-50%); z-index: 29; margin: 0; max-width: calc(100% - 48px); text-align: center; font-size: 13px; line-height: 1.4; color: rgb(var(--paper-rgb) / 0.62); pointer-events: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .board-coach.low { bottom: 88px; }
 @media (max-width: 640px) {
   .board-reply { right: 16px; left: 16px; width: auto; bottom: 150px; }
   .board-coach { white-space: normal; }
 }
+
+/* Practice from the question bank on the Board (6 Dec): every step a click. */
+.board-practice { position: absolute; left: 0; right: 0; margin-inline: auto; top: 84px; z-index: 36; width: min(660px, calc(100% - 32px)); max-height: calc(100% - 230px); overflow: auto; padding: 18px 20px 16px; border-radius: 24px; background: rgb(var(--ground-rgb) / 0.96); border: 1px solid var(--pane-line); box-shadow: var(--glass-near); -webkit-backdrop-filter: var(--pane-blur); backdrop-filter: var(--pane-blur); color: var(--paper); animation: pop-in var(--dur-pop) var(--ease-pop) both; overscroll-behavior: contain; }
+.board-practice header { display: flex; justify-content: space-between; font-size: 12.5px; letter-spacing: 0.02em; color: rgb(var(--paper-rgb) / 0.6); margin-bottom: 10px; }
+.bp-stem { margin: 0 0 8px; font-size: 14px; line-height: 1.5; color: rgb(var(--paper-rgb) / 0.75); white-space: pre-wrap; }
+.bp-q { margin: 0 0 14px; font-size: 17px; line-height: 1.5; font-weight: 500; text-wrap: pretty; white-space: pre-wrap; }
+.bp-opts { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+.bp-opt { width: 100%; display: flex; gap: 12px; align-items: flex-start; text-align: left; padding: 11px 14px; border-radius: 14px; border: 1px solid var(--pane-line); background: rgb(var(--paper-rgb) / 0.04); color: inherit; font: inherit; font-size: 15px; line-height: 1.45; cursor: pointer; transition: background 160ms ease, border-color 160ms ease, transform 120ms ease; }
+.bp-opt b { flex: none; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 8px; background: rgb(var(--paper-rgb) / 0.08); font-size: 13px; }
+.bp-opt:hover:not(:disabled) { background: rgb(var(--paper-rgb) / 0.09); border-color: rgb(var(--paper-rgb) / 0.3); }
+.bp-opt:active:not(:disabled) { transform: scale(0.99); }
+.bp-opt:disabled { cursor: default; }
+.bp-opt.right { border-color: #4caf7d; background: rgb(76 175 125 / 0.16); }
+.bp-opt.wrong { border-color: #e0685f; background: rgb(224 104 95 / 0.14); }
+.bp-sol { margin: 0 0 12px; padding: 10px 12px; border-radius: 12px; background: rgb(var(--paper-rgb) / 0.05); font-size: 14px; line-height: 1.5; white-space: pre-wrap; }
+.bp-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.board-sayback { position: absolute; left: 0; right: 0; margin-inline: auto; width: max-content; bottom: 178px; z-index: 33; display: flex; gap: 8px; }
+.bp-said { margin: 0 0 12px; font-size: 14px; line-height: 1.5; color: rgb(var(--paper-rgb) / 0.8); }
+.bp-q .katex, .bp-opt .katex, .bp-sol .katex, .bp-said .katex { font-size: 1.05em; }
