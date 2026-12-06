@@ -105,7 +105,16 @@ export function passOrNone<T>(load: () => Promise<T>): Promise<T | null> {
     throw e
   })
 }
-type ModelTopic = { topic: string; name: string; state: string; card?: string | null; evidence_source?: string | null; diagnostic_pct?: number | null; claimed_level?: number | null; claim_level?: string | null }
+/** The pass's quote is one short voice line, never a bio: the student's own words when they fit (60 characters), else
+ *  their switch said plainly from their programme and goal ("Mechanical today, software engineer next."). */
+export function shortIntro(words: string | undefined, programme: string | null, goal: string | null): string {
+  if (words && words.length <= 60) return words
+  const from = (programme ?? '').replace(/^(B\.?Tech|B\.?E|BS|B\.?Sc|BA|M\.?Tech|MS|M\.?Sc|Dual Degree)\.?\s+/i, '').replace(/\s+and\s+Engineering$|\s+Engineering$/i, '').trim()
+  const to = (goal ?? '').trim()
+  const line = from && to ? `${from} today, ${to.toLowerCase()} next.` : to ? `Heading for ${to.toLowerCase()}.` : ''
+  return line && line.length <= 60 ? line : to ? `Heading for ${to.toLowerCase()}.` : words ?? ''
+}
+type ModelTopic = { topic: string; name: string; state: string; card?: string | null; evidence_source?: string | null; diagnostic_pct?: number | null; claimed_level?: number | null; claim_level?: string | null; for_goal?: boolean }
 const cardName = (id: string) => SET.find((k) => k.id === id)?.name
 /** The pass's card lines from the student's own model (GET /model): the seal is their strongest proven card (a
  *  diagnostic counts, highest score first), else the card they rated themselves highest on, on their word; "Into" is
@@ -127,9 +136,11 @@ async function passCards() {
   }
   const count = new Map<string, number>()
   for (const t of ts) if (t.state !== 'not_started' || t.evidence_source) count.set(t.card!, (count.get(t.card!) ?? 0) + 1)
+  /* topics only: onboarding's tags are how they learn ("learns by doing"), not what they're into */
+  /* nothing claimed or tested yet: the cards their goal leans on */
+  if (!count.size) for (const t of ts) if (t.for_goal) count.set(t.card!, (count.get(t.card!) ?? 0) + 1)
   const into = [...count].sort((a, b) => b[1] - a[1]).map(([id]) => cardName(id)!)
-  const tags = [...new Set([...into, ...(you.over.tags ?? [])])]
-  if (tags.length) you.over.tags = tags.slice(0, 4)
+  you.over.tags = into.slice(0, 4)
 }
 interface CardApi { id: string; name: string | null; programme: string | null; year: number | null; semester?: number | null; weekly_hours?: number | null; goal: string | null }
 export async function loadPass() {
@@ -150,11 +161,12 @@ export async function loadPass() {
     const m = await liveOr(() => get<{ active: { name: string; description: string }[] }>(`/api/students/${encodeURIComponent(sid())}/memory`), null, 'you: intro')
     const words = m.data?.active.find((k) => k.name === 'in-their-words')
     if (words?.description) you.over.intro = words.description
+    you.over.intro = shortIntro(you.over.intro, me.programme, me.goal)
   }
   try {
     /* what onboarding wrote for this student's pass (Flow.tsx at finish): the only copy of the intro, tags and teach line */
     const kept = JSON.parse(localStorage.getItem(`funda.pass.${sid()}`) ?? 'null') as { intro?: string; tags?: string[]; teach?: { topic: string; proven: boolean } } | null
-    if (kept?.intro) you.over.intro = kept.intro
+    if (kept?.intro) you.over.intro = shortIntro(kept.intro, me?.programme ?? null, me?.goal ?? null)
     if (kept?.tags?.length) you.over.tags = kept.tags.slice(0, 3)
     if (kept?.teach) you.over.teach = kept.teach
   } catch { /* nothing kept, or private mode: the sample lines stay */ }
@@ -163,7 +175,7 @@ export async function loadPass() {
      The pass then shows what the profile above already gave (goal, programme, year, term, hours). */
   const p = await liveOr(() => passOrNone(() => get<PassApi>(`/api/students/${encodeURIComponent(sid())}/pass`)), null, 'you: pass lines')
   if (p.data) {
-    if (p.data.intro) you.over.intro = p.data.intro
+    if (p.data.intro) you.over.intro = shortIntro(p.data.intro, me?.programme ?? null, me?.goal ?? null)
     if (p.data.tags.length) you.over.tags = p.data.tags
     if (p.data.teach) you.over.teach = { topic: p.data.teach.topic, proven: false }
   }

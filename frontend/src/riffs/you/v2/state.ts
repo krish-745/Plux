@@ -3,6 +3,7 @@
  * The record's contents live in record.ts (the sections lane); this file is only the object the student holds.
  */
 import { proxy } from 'valtio'
+import { strictLive } from '@/api/client'
 import type { CardFace } from '@/base/pass/badge'
 import { BELIEFS, HEAT, heatBranch, proofsOn, type Belief, type Branch } from './data'
 
@@ -58,12 +59,13 @@ export const wordOf = (k: Field, w: string): string => (k === 'teach' && you.liv
 /** no sample line in live mode: a field the server doesn't know stays empty (and off the pass) */
 const BLANK: Required<CardFace> = { name: '', line: '', intro: '', tags: [], teach: { topic: '', proven: false }, heading: '', term: '', days: { kept: 0, target: 4 } }
 /** the pass's lines: the sample (backend down), or live: only what the server filled in */
-export const full = (): Required<CardFace> => ({ ...(you.live ? BLANK : FULL), ...you.over })
+/* strict live (the demo build): never the sample Riya, not even while the student list is still loading */
+export const full = (): Required<CardFace> => ({ ...(you.live || strictLive() ? BLANK : FULL), ...you.over })
 
 /** does the pass have this line to show? Live, an empty line is hidden: "Into" and the seal line show once the
  *  student's own cards fill them (loadPass: /model's proven and claimed cards, /pass's tags) */
 export function has(k: Field): boolean {
-  if (!you.live) return true
+  if (!you.live) return !strictLive()
   const v = full()[k]
   if (k === 'tags') return !!you.over.tags?.length
   if (k === 'teach') return !!you.over.teach?.topic
