@@ -3,100 +3,49 @@
  * question on the app's own pick rows, and the hint ladder as a deck of slips beside it (HintStack). One pick settles
  * a question: the right row turns pistachio, a wrong pick takes the amber edge, and the reason follows in a line.
  *
- * The questions, the hints (the first two are the stored ones, POST /api/items/{id}/hint) and the marking all come from
- * the server (api.ts); the key never reaches the browser until a question is answered or shown. The third rung shows the
- * answer, so it asks the server to reveal it (and nothing is counted on that question).
- *
  * The cells in the bar keep the honest record as it goes: alone (paper), with a hint (half), shown (a ring, not counted),
  * not right (amber). The end says how many went alone, adds them to the solo rate (R-127), and points at the mock.
  */
-import { placeHref } from '@/base/places'
 import { useEffect, useRef, useState } from 'react'
 import Icon from '@/base/Icon'
 import { toast } from '@/base/glass'
+import { useTrack } from '@/base/store'
 import { AskRow, numberKey, rove } from '@/base/chat'
 import { Cells, HintStack, type CellState, type Opponent } from '@/base/arena'
-import { HINT_RUNGS } from '@/mvp/arena'
-import { checkAnswer, finishDesk, hintText, loadDesk, type ApiCheck, type ApiQuestion } from './api'
-import { Loading, Notice } from './Wait'
+import { HINT_RUNGS, PRACTICE, arena, solo } from '@/mvp/arena'
 
 type Try = { pick: number | null; rung: number; shown: boolean; ok: boolean }
 
 const stateOf = (t?: Try): CellState => (!t ? 'blank' : t.shown ? 'shown' : !t.ok ? 'wrong' : t.rung ? 'hint' : 'done')
 const noteOf = (t: Try) => (t.shown ? 'Shown, not counted' : !t.ok ? 'Not this one' : t.rung ? `With ${t.rung} hint${t.rung > 1 ? 's' : ''}` : 'Alone')
-const GETTING = [{ label: 'Getting your questions', secs: 1 }]
 
-export default function PracticeRoom({ o, room, onLeave }: { o: Opponent; room: string; onLeave: () => void }) {
-  const [desk, setDesk] = useState<ApiQuestion[] | 'loading' | 'failed'>('loading')
-  const [again, setAgain] = useState(0)
-  useEffect(() => {
-    let alive = true
-    setDesk('loading')
-    loadDesk(room).then((d) => alive && setDesk(d.questions)).catch(() => alive && setDesk('failed'))
-    return () => { alive = false }
-  }, [room, again])
-  if (desk === 'loading') return <Loading steps={GETTING} />
-  if (desk === 'failed') return <Notice title="The desk didn’t load." line="The server couldn’t be reached. Nothing was started." onRetry={() => setAgain((n) => n + 1)} onLeave={onLeave} />
-  if (!desk.length) return <Notice title="Nothing on this desk yet." line="No question here can be marked by code right now." onLeave={onLeave} />
-  return <Desk o={o} room={room} qs={desk} onLeave={onLeave} />
-}
-
-function Desk({ o, room, qs, onLeave }: { o: Opponent; room: string; qs: ApiQuestion[]; onLeave: () => void }) {
+export default function PracticeRoom({ o, onLeave }: { o: Opponent; onLeave: () => void }) {
+  useTrack(arena)
+  const qs = PRACTICE
   const [at, setAt] = useState(0)
   const [rung, setRung] = useState(0)
   const [pick, setPick] = useState<number | null>(null)
-  const [res, setRes] = useState<ApiCheck | null>(null)
-  const [texts, setTexts] = useState<Record<number, string>>({})
-  const [busy, setBusy] = useState(false)
-  const [oops, setOops] = useState(false)
   const [log, setLog] = useState<Try[]>([])
-  const [tries, setTries] = useState<{ item_id: string; response: number | null; shown: boolean; hints: number }[]>([])
-  const [done, setDone] = useState<{ alone: number; tried: number } | 'sending' | 'failed' | null>(null)
+  const [done, setDone] = useState(false)
   const list = useRef<HTMLDivElement>(null)
 
   const q = qs[at]!
-  const shown = !!res?.shown
-  const answered = res != null
-  const ok = res?.correct === true
+  const shown = rung >= HINT_RUNGS.length
+  const answered = pick != null || shown
+  const ok = pick === q.right && !shown
   const last = at === qs.length - 1
-  const right = res?.answer_index ?? -1
   const cells: CellState[] = qs.map((_, i) => (i === at && answered ? stateOf({ pick, rung, shown, ok }) : stateOf(log[i])))
 
-  const ask = (response: number | null, reveal: boolean) => {
-    setBusy(true)
-    setOops(false)
-    checkAnswer(room, q.item_id, response, reveal).then(setRes).catch(() => setOops(true)).finally(() => setBusy(false))
-  }
-  const choose = (i: number) => {
-    if (answered || busy) return
-    setPick(i)
-    ask(i, false)
-  }
-  const hint = () => {
-    if (answered || busy || rung >= HINT_RUNGS.length) return
-    const r = rung
-    setRung(r + 1)
-    if (r < 2) {
-      setTexts((t) => ({ ...t, [r]: '…' }))
-      hintText(q.item_id, (r + 1) as 1 | 2).then((h) => setTexts((t) => ({ ...t, [r]: h.text }))).catch(() => setTexts((t) => ({ ...t, [r]: 'The hint didn’t load. Try again in a moment.' })))
-    } else ask(null, true)
-  }
-  const send = (all: typeof tries) => {
-    setDone('sending')
-    finishDesk(room, all).then((d) => setDone({ alone: d.solo.alone, tried: d.solo.tried })).catch(() => setDone('failed'))
-  }
   const next = () => {
-    if (!res) return
-    const all = [...tries, { item_id: q.item_id, response: shown ? null : pick, shown, hints: rung }]
-    setTries(all)
-    setLog((l) => [...l, { pick, rung, shown, ok }])
-    if (last) return send(all)
+    const t = { pick, rung, shown, ok }
+    arena.tries.push({ ok, hints: rung })
+    setLog((l) => [...l, t])
+    if (last) return setDone(true)
     setAt(at + 1)
     setRung(0)
     setPick(null)
-    setRes(null)
-    setTexts({})
   }
+  const hint = () => { if (!answered) setRung((r) => Math.min(HINT_RUNGS.length, r + 1)) }
 
   useEffect(() => { list.current?.querySelector<HTMLElement>('[data-row]')?.focus({ preventScroll: true }) }, [at])
   useEffect(() => {
@@ -109,20 +58,18 @@ function Desk({ o, room, qs, onLeave }: { o: Opponent; room: string; qs: ApiQues
     return () => removeEventListener('keydown', key)
   })
 
-  if (done === 'sending') return <Loading steps={[{ label: 'Adding it to your practice log', secs: 1 }]} />
-  if (done === 'failed') return <Notice title="Your practice didn’t save." line="The server couldn’t be reached. Your answers are still here." onRetry={() => send(tries)} onLeave={onLeave} />
-  if (done) return <End o={o} room={room} qs={qs} log={log} solo={done} onLeave={onLeave} />
+  if (done) return <End o={o} log={log} onLeave={onLeave} />
 
   const rungs = HINT_RUNGS.map((label, i) => ({
     label,
-    body: i < 2 ? (texts[i] ?? '…') : right >= 0 ? <><b>{q.options[right]}.</b> {res?.solution}</> : '…',
+    body: i < 2 ? q.hints[i] : <><b>{q.options[q.right]}.</b> {q.why}</>,
   }))
   const said = shown ? 'Shown, not counted.' : ok ? (rung ? `Right, with ${rung} hint${rung > 1 ? 's' : ''}.` : 'Right, alone.') : 'Not this one.'
 
   return (
     <main className="ar1-room">
       <header className="ar1-bar">
-        <button type="button" className="pill small ghosted" onClick={() => { onLeave(); toast('Left the desk. A desk is saved when you finish it.') }}>
+        <button type="button" className="pill small ghosted" onClick={() => { onLeave(); toast(log.length ? `Kept ${log.length} tr${log.length > 1 ? 'ies' : 'y'} in your practice log` : 'Left the desk') }}>
           <Icon name="arrow" size={14} style={{ rotate: '180deg' }} /> Leave
         </button>
         <div className="ar1-bar-mid">
@@ -134,15 +81,15 @@ function Desk({ o, room, qs, onLeave }: { o: Opponent; room: string; qs: ApiQues
       </header>
 
       <div className="ar1-desk">
-        <section className="ar1-q is-desk" key={q.item_id} aria-labelledby="ar1-qtext" aria-busy={busy}>
+        <section className="ar1-q is-desk" key={q.id} aria-labelledby="ar1-qtext">
           <p className="ar1-q-meta">Question {at + 1} of {qs.length} · {q.source}</p>
-          <h2 id="ar1-qtext">{q.stem ? `${q.stem}\n\n${q.text}` : q.text}</h2>
+          <h2 id="ar1-qtext">{q.q}</h2>
           <div
             ref={list}
             className="cht-rows ar1-opts"
             role="radiogroup"
             aria-labelledby="ar1-qtext"
-            onKeyDown={(e) => { rove(e, list.current); if (!answered) numberKey(e, q.options.length, choose); else if (/^[1-9]$/.test(e.key)) e.preventDefault() }}
+            onKeyDown={(e) => { rove(e, list.current); if (!answered) numberKey(e, q.options.length, setPick); else if (/^[1-9]$/.test(e.key)) e.preventDefault() }}
           >
             {q.options.map((opt, i) => (
               <AskRow
@@ -150,20 +97,14 @@ function Desk({ o, room, qs, onLeave }: { o: Opponent; room: string; qs: ApiQues
                 opt={{ id: String(i), label: opt }}
                 i={i}
                 on={pick === i}
-                mark={answered ? (i === right ? 'right' : pick === i ? 'wrong' : undefined) : undefined}
-                onPress={() => choose(i)}
+                mark={answered ? (i === q.right ? 'right' : pick === i ? 'wrong' : undefined) : undefined}
+                onPress={() => !answered && setPick(i)}
               />
             ))}
           </div>
-          {oops && (
-            <div className="ar1-said" role="alert">
-              <p><b>That didn’t reach the server.</b> Nothing was marked.</p>
-              <button type="button" className="pill matte" onClick={() => (rung >= HINT_RUNGS.length ? ask(null, true) : pick != null && ask(pick, false))}>Try again</button>
-            </div>
-          )}
           {answered && (
             <div className="ar1-said" role="status">
-              <p><b>{said}</b> {res?.solution}</p>
+              <p><b>{said}</b> {q.why}</p>
               <button type="button" className={last ? 'pill matte accent' : 'pill matte'} onClick={next}>
                 {last ? 'Finish' : 'Next question'} <kbd className="ui-kbd">↵</kbd>
               </button>
@@ -173,7 +114,7 @@ function Desk({ o, room, qs, onLeave }: { o: Opponent; room: string; qs: ApiQues
 
         <aside className="ar1-stuck" aria-label="Hints">
           <h3>Stuck?</h3>
-          <HintStack key={q.item_id} rungs={rungs} open={rung} onOpen={hint} locked={answered || busy} />
+          <HintStack key={q.id} rungs={rungs} open={rung} onOpen={hint} locked={answered} />
           <p className="ar1-stuck-note">Hints cost nothing. A hinted answer still goes in your log, marked as hinted.</p>
         </aside>
       </div>
@@ -181,8 +122,10 @@ function Desk({ o, room, qs, onLeave }: { o: Opponent; room: string; qs: ApiQues
   )
 }
 
-function End({ qs, log, solo, onLeave }: { o: Opponent; room: string; qs: ApiQuestion[]; log: Try[]; solo: { alone: number; tried: number }; onLeave: () => void }) {
+function End({ log, onLeave }: { o: Opponent; log: Try[]; onLeave: () => void }) {
+  const qs = PRACTICE
   const alone = log.filter((t) => t.ok && !t.rung).length
+  const s = solo()
   const weak = qs.find((_, i) => !(log[i]!.ok && !log[i]!.rung))
   return (
     <main className="ar1-room is-end">
@@ -190,7 +133,7 @@ function End({ qs, log, solo, onLeave }: { o: Opponent; room: string; qs: ApiQue
         <h1>{alone} of {log.length} alone.{alone < log.length ? ' Hints cost nothing.' : ' No nudges needed.'}</h1>
         <ol className="ar1-tally">
           {qs.map((q, i) => (
-            <li key={q.item_id}>
+            <li key={q.id}>
               <Cells cells={[stateOf(log[i])]} at={-1} label={q.skill} />
               <b>{q.skill}</b>
               <span>{noteOf(log[i]!)}</span>
@@ -201,7 +144,7 @@ function End({ qs, log, solo, onLeave }: { o: Opponent; room: string; qs: ApiQue
         <div className="ar1-end-row">
           <div className="ar1-end-block">
             <h2>What it changed</h2>
-            <p className="ar1-solo"><b>{solo.alone} of {solo.tried}</b> solved alone, across all your practice</p>
+            <p className="ar1-solo"><b>{s.alone} of {s.tried}</b> solved alone, across all your practice</p>
             <p>Practice never moves a level. It shows where you still need a nudge.</p>
           </div>
           <div className="ar1-end-block">
@@ -209,7 +152,7 @@ function End({ qs, log, solo, onLeave }: { o: Opponent; room: string; qs: ApiQue
             <p className="ar1-next">{weak ? `${weak.skill} once more, then the timed mock.` : 'You’re ready for the timed mock.'}</p>
             <div className="ar1-end-acts">
               <button type="button" className="pill small" onClick={() => (location.hash = 'arena/mock')}>Sit the mock</button>
-              {weak && <a className="pill small ghosted" href={placeHref('notebook')}><Icon name="book" size={14} /> Open Notebook</a>}
+              {weak && <button type="button" className="pill small ghosted" onClick={() => toast(`${weak.source}, opened`)}><Icon name="book" size={14} /> Learn this</button>}
             </div>
           </div>
         </div>

@@ -9,22 +9,16 @@
  *   the streak     three right in a row starts a count; a wrong one ends it.
  *   the track      the whole set as one strip of ticks along the bottom, filling as the student goes.
  *
- * The ghost is the student's own best run (from the server's record), and it waits: never shown during, so it can't
- * rush them. The end is Studio's report card: this run with the ghost scanned in under it, three checks code can mark
- * (accuracy, reach, past your best), what it changed, one next step.
- *
- * The set, the key and the clock are the server's (POST /arena/sprint): the browser gets the sums and four options, sends
- * each answer in order and is told right, wrong or skipped; the score and the record are the server's too.
+ * The ghost is the student's own best run (yesterday's 61), and it waits: never shown during, so it can't rush them.
+ * The end is Studio's report card: this run with the ghost scanned in under it, three checks code can mark (accuracy,
+ * reach, past your best), what it changed, one next step.
  */
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { cx } from '@/base/cx'
 import Icon from '@/base/Icon'
-import { toast } from '@/base/glass'
 import { RollingNumber } from '@/base/motion/RollingNumber'
 import { Clock, RunStrip, StudioBar, StudioReport, TapeMove, type Opponent, type StudioCheck, type Tick } from '@/base/arena'
-import { answerSprint, finishSprint, startSprint, type ApiGhost, type ApiLevel, type SprintDone, type SprintRun } from './api'
-import type { GoalId } from './data'
-import { Loading, Notice, useMoved } from './Wait'
+import { GHOST, GHOST_SCORE, sprintItems } from './data'
 import './studio/game.css'
 
 const N = 80
@@ -44,26 +38,16 @@ function useClock(total: number, on: boolean) {
   return left
 }
 
-export default function SprintRoom({ o, goal, levels, axis, onLeave }: { o: Opponent; goal: GoalId; levels: Record<string, ApiLevel>; axis: { k: string; you: number }; onLeave: () => void }) {
+export default function SprintRoom({ o, axis, onLeave }: { o: Opponent; axis: { k: string; you: number }; onLeave: () => void }) {
   const [run, setRun] = useState(0)
-  const [set, setSet] = useState<SprintRun | 'loading' | 'failed'>('loading')
-  useEffect(() => {
-    let alive = true
-    setSet('loading')
-    startSprint().then((r) => alive && setSet(r)).catch(() => alive && setSet('failed'))
-    return () => { alive = false }
-  }, [run])
-  if (set === 'loading') return <Loading steps={[{ label: 'Setting up your sprint', secs: 1 }]} />
-  if (set === 'failed') return <Notice title="The sprint didn’t start." line="The server couldn’t be reached. Nothing was started and nothing counts." onRetry={() => setRun((r) => r + 1)} onLeave={onLeave} />
-  return <Run key={set.run_id} o={o} goal={goal} levels={levels} axis={axis} set={set} onLeave={onLeave} again={() => setRun((r) => r + 1)} />
+  return <Run key={run} o={o} axis={axis} onLeave={onLeave} again={() => setRun((r) => r + 1)} />
 }
 
 type Said = { id: number; q: string; a: number | null; t: Tick }
 
-function Run({ goal, levels, axis, set, onLeave, again }: { o: Opponent; goal: GoalId; levels: Record<string, ApiLevel>; axis: { k: string; you: number }; set: SprintRun; onLeave: () => void; again: () => void }) {
-  const items = set.items
-  const ghost = set.ghost
-  const total = set.seconds
+function Run({ o, axis, onLeave, again }: { o: Opponent; axis: { k: string; you: number }; onLeave: () => void; again: () => void }) {
+  const items = useMemo(() => sprintItems(7, N), [])
+  const total = o.mins * 60
   const [count, setCount] = useState(0)
   const live = count >= COUNT.length
   const [ticks, setTicks] = useState<Tick[]>(() => Array(N).fill('blank'))
@@ -74,8 +58,6 @@ function Run({ goal, levels, axis, set, onLeave, again }: { o: Opponent; goal: G
   const [press, setPress] = useState<{ i: number; t: Tick; id: number } | null>(null)
   const [streak, setStreak] = useState(0)
   const seq = useRef(0)
-  const busy = useRef(false)
-  const [result, setResult] = useState<SprintDone | 'failed' | null>(null)
   const left = useClock(total, live && !over)
   const score = ticks.reduce((s, t) => s + (t === 'right' ? 1 : t === 'wrong' ? -1 : 0), 0)
 
@@ -87,28 +69,18 @@ function Run({ goal, levels, axis, set, onLeave, again }: { o: Opponent; goal: G
   }, [count, live])
   useEffect(() => { if (live && !over && (left === 0 || at >= N)) setOver(true) }, [left, at, over, live])
 
-  /* each answer goes to the server in order; the sum's verdict comes back with it (the key stays there) */
   const answer = (i: number | null) => {
-    if (!live || over || at >= N || busy.current) return
-    busy.current = true
-    const n = at
-    const it = items[n]!
-    answerSprint(set.run_id, n, i)
-      .then(({ t }) => {
-        const id = ++seq.current
-        setTicks((x) => x.map((v, j) => (j === n ? t : v)))
-        setSaid((s) => [...s.slice(-2), { id, q: it.q, a: i == null ? null : it.options[i]!, t }])
-        setPop({ id, t })
-        if (i != null) setPress({ i, t, id })
-        setStreak((s) => (t === 'right' ? s + 1 : t === 'wrong' ? 0 : s))
-        setAt((a) => a + 1)
-      })
-      .catch(() => setOver(true)) /* the clock ran out on the server, or it's gone: the run ends where it is */
-      .finally(() => { busy.current = false })
+    if (!live || over || at >= N) return
+    const it = items[at]!
+    const t: Tick = i == null ? 'skip' : i === it.right ? 'right' : 'wrong'
+    const id = ++seq.current
+    setTicks((x) => x.map((v, j) => (j === at ? t : v)))
+    setSaid((s) => [...s.slice(-2), { id, q: it.q, a: i == null ? null : it.options[i]!, t }])
+    setPop({ id, t })
+    if (i != null) setPress({ i, t, id })
+    setStreak((s) => (t === 'right' ? s + 1 : t === 'wrong' ? 0 : s))
+    setAt((a) => a + 1)
   }
-  /* the run is over: the server scores what it saw */
-  const finish = () => finishSprint(set.run_id).then(setResult).catch(() => setResult('failed'))
-  useEffect(() => { if (over && result === null) finish() }, [over])
   /* capture, so the room's keys win over the bar's place keys */
   useEffect(() => {
     if (over) return
@@ -127,9 +99,7 @@ function Run({ goal, levels, axis, set, onLeave, again }: { o: Opponent; goal: G
     return () => clearTimeout(t)
   }, [press])
 
-  if (over && result === 'failed') return <Notice title="Your run didn’t get scored." line="The server couldn’t be reached, so nothing counts yet. Try the score again." onRetry={() => { setResult(null); finish() }} onLeave={onLeave} />
-  if (over && result === null) return <Loading steps={[{ label: 'Scoring your run', secs: 1 }]} />
-  if (over && result && result !== 'failed') return <End done={result} goal={goal} levels={levels} axis={axis} onLeave={onLeave} again={again} />
+  if (over) return <End ticks={ticks} score={score} axis={axis} onLeave={onLeave} again={again} />
 
   const it = items[Math.min(at, N - 1)]!
   return (
@@ -137,8 +107,8 @@ function Run({ goal, levels, axis, set, onLeave, again }: { o: Opponent; goal: G
       <StudioBar
         icon="bolt"
         word="Game"
-        brief={<>80 sums in 8 minutes. <b>+1 right, −1 wrong</b>, a skip costs nothing. {ghost ? <>Your best is <b>{ghost.score}</b>.</> : <>This is your first run, so it sets your ghost.</>}</>}
-        onLeave={() => { onLeave(); toast('Left the sprint. It didn’t count.') }}
+        brief={<>80 sums in 8 minutes. <b>+1 right, −1 wrong</b>, a skip costs nothing. Your best is <b>{GHOST_SCORE}</b>, from yesterday.</>}
+        onLeave={onLeave}
         end={<>
           <Clock left={left} total={total} />
           <span className="gm1-score" aria-live="off">
@@ -195,32 +165,30 @@ function Run({ goal, levels, axis, set, onLeave, again }: { o: Opponent; goal: G
   )
 }
 
-function End({ done, goal, levels, axis, onLeave, again }: { done: SprintDone; goal: GoalId; levels: Record<string, ApiLevel>; axis: { k: string; you: number }; onLeave: () => void; again: () => void }) {
-  const { ticks, score, reached, right, accuracy: acc } = done
-  const ghost: ApiGhost | null = done.ghost
-  const answered = right + done.wrong
-  const d = done.past_ghost
-  const moves = useMoved(goal, ['Mental maths', 'Speed'], levels, true)
+function End({ ticks, score, axis, onLeave, again }: { ticks: Tick[]; score: number; axis: { k: string; you: number }; onLeave: () => void; again: () => void }) {
+  const reached = ticks.filter((t) => t !== 'blank').length
+  const answered = ticks.filter((t) => t === 'right' || t === 'wrong').length
+  const right = ticks.filter((t) => t === 'right').length
+  const acc = answered ? right / answered : 0
+  const d = score - GHOST_SCORE
   const checks: StudioCheck[] = [
     { id: 'acc', label: 'Right on 9 in 10', pass: acc >= 0.9, note: answered ? `${right} of ${answered} answered, ${Math.round(acc * 100)}%` : 'Nothing answered' },
     { id: 'reach', label: `Reached ${N / 2}`, pass: reached >= N / 2, note: `${reached} reached` },
-    ...(ghost ? [{ id: 'best', label: `Past your best of ${ghost.score}`, pass: (d ?? 0) > 0, note: (d ?? 0) > 0 ? `${d} past it` : d === 0 ? 'Level with it' : `${-(d ?? 0)} short` }] : []),
+    { id: 'best', label: `Past your best of ${GHOST_SCORE}`, pass: d > 0, note: d > 0 ? `${d} past it` : d === 0 ? 'Level with it' : `${-d} short` },
   ]
-  const moved = !!moves?.some((x) => x.to > x.from)
-  const beat = (d ?? 0) > 0
+  const moved = checks[0]!.pass && checks[1]!.pass
   return (
     <main className="ar1-room is-end gm1-end">
       <StudioReport
-        saved="Recorded in your Arena record"
         title={<>Score {num(score)}, {reached} reached.</>}
-        sub={ghost ? <>{(d ?? 0) > 0 ? `${d} past your best.` : d === 0 ? 'Level with your best.' : `${-(d ?? 0)} short of your best.`} Your ghost waited until now.</> : <>Your first run. It is your ghost from here.</>}
+        sub={<>{d > 0 ? `${d} past your best.` : d === 0 ? 'Level with your best.' : `${-d} short of your best.`} Your ghost waited until now.</>}
         artefact={
           <div className="gm1-art">
-            <RunStrip ticks={ticks as Tick[]} ghost={ghost?.ticks as Tick[] | undefined} best={ghost ? `Your best, score ${ghost.score}` : undefined} />
+            <RunStrip ticks={ticks} ghost={GHOST} best={`Your best, score ${GHOST_SCORE}`} />
             <div className="gm1-moved">
               <h2>What it changed</h2>
-              {moves === null ? <p>Reading your levels</p> : moves.length ? moves.map((x) => <TapeMove key={x.k} k={x.k} from={x.from} to={x.to} />) : <TapeMove k={axis.k} from={axis.you} to={axis.you} />}
-              <p>{beat || !ghost ? `Your ghost is now this run, score ${num(score)}.` : `Your ghost stays at ${ghost.score}.`} {moved ? 'One run never proves a skill on its own.' : 'Your level holds until the next run.'}</p>
+              <TapeMove k={axis.k} from={axis.you} to={moved ? Math.min(4, axis.you + 1) : axis.you} />
+              <p>{d > 0 ? `Your ghost is now this run, score ${num(score)}.` : `Your ghost stays at ${GHOST_SCORE}.`} One run never proves a skill on its own.</p>
             </div>
           </div>
         }

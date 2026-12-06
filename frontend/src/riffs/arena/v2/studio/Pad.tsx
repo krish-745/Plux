@@ -15,9 +15,7 @@ import { cx } from '@/base/cx'
 import { toast } from '@/base/glass'
 import { Pin, StudioBar, StudioReport, type StudioCheck } from '@/base/arena'
 import { paragraphs, words } from '@/mvp/studio'
-import type { GoalId } from '../data'
-import { useHandIn } from '../Wait'
-import type { ApiHome } from '../api'
+import { UPCOMING, type GoalId } from '../data'
 import { PAD_QS, ROLE_WORD, feedback, padReport, roles, type PadCheck, type PadQuestion } from './pad-read'
 import './pad.css'
 
@@ -30,35 +28,24 @@ const DRAFT = (g: GoalId) => `ar1-pad-draft:${g}`
 const read = (k: string) => { try { return localStorage.getItem(k) ?? '' } catch { return '' } }
 const keep = (k: string, v: string) => { try { localStorage.setItem(k, v) } catch { /* private window: the page still works */ } }
 
-export default function PadRoom({ goal, upcoming, onLeave }: { goal: GoalId; upcoming: ApiHome['upcoming']; onLeave: () => void }) {
+export default function PadRoom({ goal, onLeave }: { goal: GoalId; onLeave: () => void }) {
   const q = PAD_QS[goal]
-  const exam = upcoming ? (upcoming.name ? `your ${upcoming.name} exam` : 'your next exam') : null
-  const { graded, send, reset } = useHandIn('pad', goal)
-  const [pen, setPen] = useState(false)
+  const up = UPCOMING[goal]
   const [text, setText] = useState(() => read(DRAFT(goal)))
   const [phase, setPhase] = useState<'write' | 'marking' | 'done'>('write')
-  const live = useMemo(() => padReport(text, q), [text, q])
-  /* the report card shows what the server checked; the margin and the bar read the live version while writing */
-  const checks: PadCheck[] = phase === 'done' && Array.isArray(graded) ? (graded as unknown as PadCheck[]) : live
+  const checks = useMemo(() => padReport(text, q), [text, q])
   const n = words(text)
 
   useEffect(() => { keep(DRAFT(goal), text) }, [goal, text])
   useEffect(() => {
     if (phase !== 'marking') return
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
-    const t = setTimeout(() => setPen(true), reduce ? 300 : PEN.run + PEN.hold)
+    const t = setTimeout(() => setPhase('done'), reduce ? 300 : PEN.run + PEN.hold)
     return () => clearTimeout(t)
   }, [phase])
-  /* the report opens once the pen has passed and the server has answered */
-  useEffect(() => {
-    if (phase !== 'marking' || !pen || graded === null) return
-    setPen(false)
-    if (graded === 'failed') { toast('The hand-in didn’t reach the server. Your page is still here.'); setPhase('write') } else setPhase('done')
-  }, [phase, pen, graded])
 
   const hand = () => {
     if (!n) return void toast('Write something first. The page is still blank.')
-    send({ text })
     setPhase('marking')
   }
   const leave = () => { onLeave(); toast(n ? 'Left the Pad. Your page stays as you left it.' : 'Left the Pad') }
@@ -71,14 +58,13 @@ export default function PadRoom({ goal, upcoming, onLeave }: { goal: GoalId; upc
     return (
       <main className="pd1-room is-done">
         <StudioReport
-        saved="Recorded in your Arena record"
           title={passed === checks.length ? 'All five checks pass.' : missWord(miss!, n, q)}
-          sub={<>{n} words in {paragraphs(text).length} paragraphs{exam ? `, for ${exam}` : ''}. Code marked the checks first. The read on content after it is Practised, so it doesn’t move a level on its own.</>}
+          sub={<>{n} words in {paragraphs(text).length} paragraphs, for {up.t}. Code marked the checks first. The read on content after it is Practised, so it doesn’t move a level on its own.</>}
           artefact={<Sheet q={q} text={text} checks={checks} pins mode="report" />}
           checks={asCells}
           marked={feedback(text, checks)}
           next={nextStep(miss, q)}
-          acts={<button type="button" className="pill small" onClick={() => { reset(); setPhase('write') }}>Rewrite it</button>}
+          acts={<button type="button" className="pill small" onClick={() => setPhase('write')}>Rewrite it</button>}
           onLeave={onLeave}
         />
       </main>
@@ -90,7 +76,7 @@ export default function PadRoom({ goal, upcoming, onLeave }: { goal: GoalId; upc
       <StudioBar
         icon="notes"
         word="Pad"
-        brief={<>{upcoming && <b>{upcoming.days} days to {exam}. </b>}{q.plux}</>}
+        brief={<><b>{up.days} days to {up.t}.</b> {q.plux}</>}
         checks={asCells}
         ready={checks.every((c) => c.pass)}
         onLeave={leave}
