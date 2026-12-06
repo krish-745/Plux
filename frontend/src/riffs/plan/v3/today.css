@@ -143,5 +143,5 @@
 @media (max-width: 560px) { .pl-li, .pl-li:has(.pl-li-go) { grid-template-columns: minmax(0, 1fr) auto auto; } .pl-li-kind { display: none; } }
 
 /* the steps added from Today (Added.tsx): under the trail, in the plan list's look */
-.pl-added { grid-column: 1; }
-.pl-added-more { margin-top: 10px; }
+.pl-today-main { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.pl-added-more { display: block; margin-top: 10px; }

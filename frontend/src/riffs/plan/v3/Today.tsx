@@ -413,10 +413,12 @@ export default function TodayDist() {
       <div className="pl-today">
         {/* live: the student's own skill cards (/model `card`), behind you and through this week's plan; offline, the sample
             trail. List: today's sessions with Start (List.tsx). */}
-        {view === 'list' ? <PlanList /> : live ? <LiveTrail /> : <Trail />}
+        <div className="pl-today-main">
+          {/* the to-dos accepted on Today come first: the week doesn't take them, so they show here (live only) */}
+          {live && <Added />}
+          {view === 'list' ? <PlanList /> : live ? <LiveTrail /> : <Trail />}
+        </div>
         <Tonight />
-        {/* the to-dos accepted on Today: the week doesn't take them, so they show here (live only) */}
-        {live && <Added />}
       </div>
     </>
   )
