@@ -88,6 +88,8 @@ export function toFront(d: BackendComponent, prompt?: string): Front {
   }
 }
 
+const CHECKED = new Set(['tree', 'funnel', 'stack', 'table', 'equation', 'schedule', 'matrix', 'contrast'])
+
 /** The Board's part ids for a backend target's part (`node:8`, `row:2`). Empty for the whole component. */
 export function partsFor(kind: Kind, data: unknown, part?: string): string[] {
   if (!part) return []
@@ -216,6 +218,18 @@ export function applyCommand(st: LiveBoardState, cmd: Command, componentId = 'ex
     case 'board_draw':
       /* A compose is drawn beside the checked drawing, never in its place: it needs the server's layout to be drawn. */
       if (cmd.data.component === 'compose') return cmd.layout ? { ...st, figures: [...st.figures.filter((f) => f.id !== cmd.id), { id: cmd.id, slot: cmd.slot, data: cmd.data, layout: cmd.layout }] } : st
+      /* A topic's map (an explain lesson's diagram): the topic, then what it leads to, written on the board in its slot. */
+      if ((cmd.data as { component: string }).component === 'diagram') {
+        const d = cmd.data as unknown as { nodes: { id: string; label: string }[]; edges: [string, string, string?][] }
+        const label = new Map(d.nodes.map((n) => [n.id, n.label]))
+        const root = d.nodes[0]
+        const links = d.edges.map(([a, b, rel]) => (a === root?.id ? `${rel ? rel[0]!.toUpperCase() + rel.slice(1) : 'Leads to'}: ${label.get(b) ?? b}` : `${label.get(a) ?? a} → ${label.get(b) ?? b}`))
+        const add: BoardWrite[] = [
+          ...(root ? [{ id: `${cmd.id}.node:${root.id}`, slot: cmd.slot, kind: 'callout' as const, content: root.label, style: 'plain' as const }] : []),
+          ...(links.length ? [{ id: `${cmd.id}.links`, slot: cmd.slot, kind: 'list' as const, content: links.join('\n'), style: 'plain' as const }] : []),
+        ]
+        return { ...st, writes: [...st.writes.filter((w) => !add.some((x) => x.id === w.id)), ...add] }
+      }
       return { ...st, drawSlot: cmd.slot, drawn: true }
     case 'board_variant':
       return { ...st, drawn: true }
@@ -345,8 +359,9 @@ export class LiveLesson {
   get explain() {
     return !!this.beats[0] && !this.checkedDraw(this.beats[0])
   }
+  /** A drawing the Board can check (toFront knows it). Anything else (a compose, a topic's diagram) makes an explain lesson. */
   private checkedDraw(b: LiveBeat) {
-    return b.commands.find((c): c is Extract<Command, { command: 'board_draw' }> & { data: BackendComponent } => c.command === 'board_draw' && c.data.component !== 'compose')
+    return b.commands.find((c): c is Extract<Command, { command: 'board_draw' }> & { data: BackendComponent } => c.command === 'board_draw' && CHECKED.has(c.data.component))
   }
   /** Whether `fig.block` names a block of a composed figure this lesson draws. */
   hasBlock(target: string) {
