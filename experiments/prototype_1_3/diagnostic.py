@@ -10,6 +10,21 @@ FIRST_CHECK_ID = "onboarding"
 PROFILE_CHECK_ID = "profile_diagnostic"  # an earlier diagnostic carried by a seed profile: prior evidence
 RESTART_PREFIX = "restart:"
 
+
+def _live_bar() -> float:
+    """The score bar a live check must reach to prove a topic: CoreLoop's S2 mastery bar at its configured cut (0.75)."""
+    from experiments.core_loop_final.config import LoopConfig
+    from experiments.core_loop_final.mastery import _CUT_PARAMS
+
+    return float(_CUT_PARAMS[LoopConfig().mastery_cut]["bar"])
+
+
+PROVE_BAR = _live_bar()  # a strong-source diagnostic at or above this proves the topic, labelled as from the diagnostic
+
+
+def proves(score: float | None) -> bool:
+    return score is not None and score >= PROVE_BAR
+
 BELIEF_FIELDS = {"alpha", "beta", "p_mastery", "last_timestamp_days", "stability_days"}
 PLANNING_FIELDS = {"alpha", "beta", "p_mastery", "predicted_mean", "lcb_25", "conformal_ci_90"}
 
@@ -43,7 +58,8 @@ def project(state: SkillKTState, now: float | None, calib: Calibration) -> Skill
 
 def apply_prior(state: SkillKTState, score: float, calib: Calibration, check_id: str = PROFILE_CHECK_ID) -> SkillKTState:
     """An earlier diagnostic score in [0, 1] as one calibration round of CHECK_SIZE answers, correct ones first:
-    round(score x CHECK_SIZE) right. Deterministic; informs planning like a placement check and never proof."""
+    round(score x CHECK_SIZE) right. Deterministic; informs planning like a placement check. Proof from a strong
+    diagnostic is set separately (event_store.topic_prior, `proves`)."""
     right = round(max(0.0, min(1.0, score)) * CHECK_SIZE)
     for k in range(CHECK_SIZE):
         event = EvidenceEvent(event_id=0, student_id="", node_id=state.skill_id, item_id=f"{check_id}:{state.skill_id}:{k}",

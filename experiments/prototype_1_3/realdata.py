@@ -536,6 +536,12 @@ def load_aliases(path: Path = ALIAS_FILE) -> dict[str, str]:
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
 
+def is_strong_diagnostic(d: dict) -> bool:
+    """A diagnostic the student took (source diagnostic) with strong evidence: the kind that can prove a topic. Course
+    grades and self-claims are never this."""
+    return d.get("source", "diagnostic") == "diagnostic" and d.get("strength") == "strong" and d.get("score_pct") is not None
+
+
 def profile_dict(p: dict, kg: KnowledgeGraph, c2l: dict[str, list[str]], aliases: dict[str, str] | None = None) -> dict:
     """A harness profile as a `StudentProfile` dict. Only fields the app may see are read.
 
@@ -557,12 +563,19 @@ def profile_dict(p: dict, kg: KnowledgeGraph, c2l: dict[str, list[str]], aliases
         for lf in c2l.get(cl["card"], []):
             claims[lf] = max(claims.get(lf, 0.0), CLAIM_LEVEL[cl["level"]])
     scores: dict[str, list[float]] = {}
+    strong: dict[str, list[float]] = {}
+    as_of: dict[str, str] = {}
     for d in p.get("diagnostic") or []:  # an earlier diagnostic: per card score, a prior on each of its leaves
         if d.get("score_pct") is None:
             continue
         for lf in c2l.get(d["card"], []):
             scores.setdefault(lf, []).append(float(d["score_pct"]) / 100.0)
+            if is_strong_diagnostic(d):
+                strong.setdefault(lf, []).append(float(d["score_pct"]) / 100.0)
+            if d.get("as_of"):
+                as_of[lf] = max(as_of.get(lf, ""), str(d["as_of"]))
     prior_diagnostic = {lf: round(sum(v) / len(v), 3) for lf, v in sorted(scores.items())}
+    diagnostic_strong = {lf: round(sum(v) / len(v), 3) for lf, v in sorted(strong.items())}
     cg = p["cgpa"]["value"]
     raw_goal = p["goal"].get("type")
     hours = c["hours_per_week"]["value"]
@@ -577,6 +590,8 @@ def profile_dict(p: dict, kg: KnowledgeGraph, c2l: dict[str, list[str]], aliases
         completed_courses=done,
         self_declared_skills=claims,
         prior_diagnostic=prior_diagnostic,
+        diagnostic_strong=diagnostic_strong,
+        diagnostic_as_of=dict(sorted(as_of.items())),
         remaining_open_electives=int(c["open_elective_slots_left"]["value"]),
         next_sem_credit_headroom=int(c["credit_headroom_next_sem"]["value"]),
         weekly_hours_available=float(hours) if hours is not None else 8.0,

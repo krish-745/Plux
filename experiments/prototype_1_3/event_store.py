@@ -119,8 +119,12 @@ class Store:
         # A passed course still needs a check (T3). Its grade can be unknown.
         state.module_completed = bool(completions)
         state.course_credited = bool(grades)
-        if topic in profile.prior_diagnostic:  # a seed profile's earlier diagnostic: a calibration prior, not proof
+        if topic in profile.prior_diagnostic:  # a seed profile's earlier diagnostic: a calibration prior
             state = diagnostic.apply_prior(state, profile.prior_diagnostic[topic], self.calib)
+        if diagnostic.proves(profile.diagnostic_strong.get(topic)):
+            # a strong-source diagnostic at the live proof bar is a real check: the topic starts proven. Course grades
+            # and self-claims never get here. CoreLoop carries this host proof (cl_carry) once it first asks.
+            state = state.model_copy(update={"proficiency_demonstrated": True})
         return state
 
     # ---- academic record ----

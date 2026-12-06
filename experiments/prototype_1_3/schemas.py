@@ -124,8 +124,12 @@ class StudentProfile(BaseModel):
     credits_done_by_term: dict[int, float] = {}  # earned credits documented in the academic record
     self_declared_skills: dict[str, float] = {}  # micro id -> claimed level in [0, 1]
     # micro id -> score in [0, 1] on an earlier diagnostic the seed profile carries (prior evidence, not live): read
-    # into the topic's prior as a calibration check (diagnostic.PROFILE_CHECK_ID), so it moves planning, never proof
+    # into the topic's prior as a calibration check (diagnostic.PROFILE_CHECK_ID), so it moves planning
     prior_diagnostic: dict[str, float] = {}
+    # micro id -> mean score of the strong-source diagnostics only (source diagnostic, strength strong). A diagnostic is
+    # a real check the student took: at or above the live proof bar (diagnostic.PROVE_BAR) it proves the topic
+    diagnostic_strong: dict[str, float] = {}
+    diagnostic_as_of: dict[str, str] = {}  # micro id -> the latest diagnostic date on it (ISO), for the label
     remaining_open_electives: int = 2
     next_sem_credit_headroom: int = 20
     max_remaining_credits: float | None = Field(None, ge=0)  # a ceiling on the credits planned from this semester on; None = no ceiling

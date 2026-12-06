@@ -29,6 +29,17 @@ def proof_state(s, has_evidence: bool, claimed: bool, now: float) -> str:
     return "not_started"
 
 
+def diagnostic_label(as_of: str | None) -> str:
+    """The source label for evidence from an earlier diagnostic: never shown as earned live."""
+    from datetime import date
+
+    try:
+        d = date.fromisoformat(as_of) if as_of else None
+    except ValueError:
+        d = None
+    return f"from your diagnostic, {d.day} {d.strftime('%b %Y')}" if d else "from your diagnostic"
+
+
 def progress(s) -> dict:
     """Progress toward proof, the D017 bar's own parts (PrototypePlan_v1 section 10)."""
     line = proof_line(s)  # Proof-3: only under confident_elo
@@ -398,9 +409,12 @@ def model(w: World, sid: str) -> dict:
     for t, s in states.items():
         has = s.assessments_taken > 0
         claimed = t in p.self_declared_skills
-        prior = p.prior_diagnostic.get(t)  # an earlier diagnostic from the seed profile: prior evidence, never proof
+        prior = p.prior_diagnostic.get(t)  # an earlier diagnostic from the seed profile (proves only when strong, >= bar)
         if not (has or claimed or t in this_week or prior is not None):
             continue
+        diag = prior is not None and not has  # a diagnostic outranks a claim; a live check outranks both
+        source = ("your checks" if has else diagnostic_label(p.diagnostic_as_of.get(t)) if diag else
+                  "you said" if claimed else None)
         rows.append({
             "topic": t,
             "name": topic_name(t),
@@ -410,10 +424,10 @@ def model(w: World, sid: str) -> dict:
             "progress": progress(s),
             "bar": strength.bar(raw[t], s),  # S3: fades with the clock
             "claimed_level": p.self_declared_skills.get(t),
-            "evidence_source": "your checks" if has else ("you said" if claimed else
-                                                          ("earlier diagnostic" if prior is not None else None)),
-            "strength": "strong" if s.proficiency_demonstrated else ("medium" if has else ("weak" if claimed else None)),
+            "evidence_source": source,
+            "strength": "strong" if s.proficiency_demonstrated else ("medium" if has else ("weak" if claimed or diag else None)),
             "prior_diagnostic": round(prior * 100) if prior is not None else None,
+            "diagnostic_date": p.diagnostic_as_of.get(t) if prior is not None else None,
             "card": card_ids.card_for(t, topic_name(t), member),  # the kg/cards.json card, for its art
         })
     rows += outside_cards(w, sid, p, now)
@@ -451,6 +465,8 @@ def outside_cards(w: World, sid: str, p, now: float) -> list[dict]:
     if not ext:
         return []
     claimed, checked = pts.outside_status(sid)
+    diags = pts.outside_diagnostics(sid)  # earlier diagnostic per skill; strong ones at the bar are in `checked`
+    live = checked - {s for s, d in diags.items() if d["proves"]}
     wk = w.latest(sid)[1].get("week", {})
     this_week = {s["skill"] for s in pts.outside_steps(wk, sid, now)}
     cards: dict[str, dict] = {}
@@ -458,24 +474,36 @@ def outside_cards(w: World, sid: str, p, now: float) -> list[dict]:
         par = _outside_parent(skill)
         if par is None:
             continue
-        c = cards.setdefault(par[0], {"name": par[1], "skills": [], "checked": 0, "claimed": 0, "week": False})
+        c = cards.setdefault(par[0], {"name": par[1], "skills": [], "checked": 0, "claimed": 0, "week": False,
+                                      "live": 0, "diag": []})
         c["skills"].append(skill)
         c["checked"] += skill in checked
         c["claimed"] += skill in claimed or skill in checked
         c["week"] |= skill in this_week
+        c["live"] += skill in live
+        if skill in diags:
+            c["diag"].append(diags[skill])
     rows = []
     for cid, c in cards.items():
         n = len(c["skills"])
-        if not (c["claimed"] or c["week"]):
+        if not (c["claimed"] or c["week"] or c["diag"]):
             continue
         state = ("proven" if c["checked"] == n else "practising" if c["checked"] else
                  "you_said_so" if c["claimed"] else "not_started")
+        as_of = max((d["as_of"] for d in c["diag"] if d["as_of"]), default=None)
+        source = ("your checks" if c["live"] else diagnostic_label(as_of) if c["diag"] else
+                  "you said" if c["claimed"] else None)
+        how = "checked outside your courses" if c["live"] or not c["diag"] else "proven by your diagnostic"
         rows.append({"topic": cid, "name": c["name"], "state": state, "for_goal": True, "goal_level": None,
                      "progress": {"checks": c["checked"], "checks_needed": n,
-                                  "evidence": f"{c['checked']} of {n} skills checked outside your courses."},
+                                  "evidence": f"{c['checked']} of {n} skills {how}."},
                      "bar": None, "claimed_level": None, "outside": True,
-                     "evidence_source": "your checks" if c["checked"] else ("you said" if c["claimed"] else None),
-                     "strength": "strong" if state == "proven" else ("medium" if c["checked"] else None),
+                     "evidence_source": source,
+                     "strength": "strong" if state == "proven" else ("medium" if c["checked"] else
+                                                                     "weak" if c["diag"] or c["claimed"] else None),
+                     "prior_diagnostic": (round(100 * sum(d["score"] for d in c["diag"]) / len(c["diag"]))
+                                          if c["diag"] else None),
+                     "diagnostic_date": as_of,
                      "card": card_ids.card_for_outside(c["name"], c["skills"], getattr(w, "card_outside", {}) or {})})
     return rows
 
