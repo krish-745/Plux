@@ -16,7 +16,10 @@ def test_sim_smoke():
     except Exception as exc:  # the KG bank cannot be loaded here
         pytest.skip(f"experiments.core_loop.kg cannot load: {exc!r}")
 
-    from experiments.core_loop_final.sim import run
+    from experiments.core_loop_final import sim
+    if sim.lm is None:  # the benchmark learner model is not vendored into this folder
+        pytest.skip("the simulator's benchmark learner model is not available here")
+    run = sim.run
 
     out = run(n_learners=6, days=3)
     missing = REQUIRED - set(out)
