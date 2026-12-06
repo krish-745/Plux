@@ -395,7 +395,8 @@ class _Model:
             total = sum(round(kg.courses[c].credits * 10) * x[c, s] for c in cands for s in sems)
             m.Add(total <= floor(profile.max_remaining_credits * 10 + 1e-9)).OnlyEnforceIf(group("REMAINING_CREDITS"))
         # every open elective counts: an extra one, and one filling the programme's own open (IDE) slots
-        electives = [c for c in cands if registration.open_elective(kg.courses[c])
+        # (a course registered this semester is already taken: it does not use a slot that is left)
+        electives = [c for c in cands if registration.open_elective(kg.courses[c]) and c not in reg
                      and (c not in own or open_slot(registration.home.courses[c].elective_slot or ""))]
         m.Add(sum(x[c, s] for c in electives for s in sems) <= transcript_rules.open_elective_limit(profile)).OnlyEnforceIf(
             group("OPEN_ELECTIVE_SLOTS")

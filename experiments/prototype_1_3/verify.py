@@ -118,7 +118,7 @@ def verify_plan(
     # an open elective is one: an extra course, or one filling the programme's own open (IDE-) slots
     electives = sum(
         1 for c in placed if c in kg.courses and registration.open_elective(kg.courses[c])
-        and (c not in own or (registration.home.courses[c].elective_slot or "").startswith("IDE-"))
+        and c not in profile.registered_courses and (c not in own or (registration.home.courses[c].elective_slot or "").startswith("IDE-"))
     )
     slots = profile.remaining_open_electives
     if near_floor:
