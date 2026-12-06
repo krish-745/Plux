@@ -191,7 +191,7 @@ export default function AdminScreen() {
             {liveStudentData && (
               <label className="at-pick">Student
                 <select value={liveSid} onChange={(e) => { setLiveSid(e.target.value); try { localStorage.setItem('funda.sid', e.target.value) } catch { /* private mode */ } }}>
-                  {liveStudentData.students.map((x) => <option key={x.id} value={x.id}>{shortStudent(x.id, x.label)}</option>)}
+                  {liveStudentData.students.map((x) => <option key={x.id} value={x.id}>{shortStudent(x.id, normalCase(x.label))}</option>)}
                 </select>
               </label>
             )}
@@ -235,7 +235,7 @@ export default function AdminScreen() {
                 <td>{isPersona(s.id) ? s.label : s.id}</td>
                 {/* Live rows: readiness from GET /api/admin/lab/readiness, plan changes from GET /api/admin/journey/{sid}, per row on demand.
                     GAP: one call for the whole table needs readiness and change count on GET /api/admin/students (patch in the ADMIN report). */}
-                <td>{isPersona(s.id) ? `${NAMES[s.id]} (sample)` : s.label}</td>
+                <td>{isPersona(s.id) ? `${NAMES[s.id]} (sample)` : normalCase(s.label)}</td>
                 {isPersona(s.id) ? (
                   <>
                     <td>{journey.personaId === s.id ? `${readiness()}%` : '—'}</td>
