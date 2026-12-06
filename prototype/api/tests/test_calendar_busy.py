@@ -12,6 +12,25 @@ from prototype.api import calendar_busy, proposals
 SID = "S026"
 
 
+@pytest.fixture(autouse=True)
+def midweek():
+    """Move the student's calendar so today is a Wednesday (the run's real date may be a Sunday, with no days left
+    in the week to move study to), and put it back after."""
+    from prototype.api import calendar_student, db
+    from prototype.api.engine import world
+
+    w = world()
+    anchor = calendar_student.student_anchor(w, SID)
+    shift = (calendar_busy.today_of(w, SID).weekday() - 2) % 7
+    with db.cursor() as cur:
+        cur.execute("UPDATE p1_calendar_settings SET anchor_date=%s WHERE student_id=%s",
+                    (anchor - timedelta(days=shift), SID))
+    yield
+    with db.cursor() as cur:
+        cur.execute("UPDATE p1_calendar_settings SET anchor_date=%s WHERE student_id=%s", (anchor, SID))
+        cur.execute("DELETE FROM p1_calendar_busy WHERE student_id=%s", (SID,))
+
+
 def _topics(week: dict) -> set[str]:
     return {s["card"] for d in week["days"] for s in d["sessions"]}
 
