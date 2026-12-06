@@ -12,7 +12,7 @@
 \input{figs-studio}
 \input{figs-creative-report}
 \input{figs-alpha}
-\newcommand{\src}[1]{{\raggedright\plxNote\color{plxInk2}Source: #1\par}}
+\newcommand{\src}[1]{\par\nopagebreak{\raggedright\plxNote\color{plxInk2}Source: #1\par}}
 \secimg{Sources and shape}{collect}\secimg{How we checked it}{check}\secimg{Profiles and storage}{profiles}
 % A figure or table set in the column flow: never floats, caption right under it.
 \newcommand{\colfig}[3]{\par\vspace{3mm}\noindent\begin{minipage}{\linewidth}\centering#1\par
@@ -22,6 +22,13 @@
 \newcommand{\wide}[1]{\end{multicols}\vspace{1mm}#1\vspace{2mm}\begin{multicols}{2}}
 \setlength{\multicolsep}{2mm plus 1mm}
 \raggedcolumns
+% Figures on the warm system palette (DESIGN.md s2): pass/kept = s1, model/before = s2, queue = wash.
+\colorlet{fsCheck}{fsS1P}\colorlet{fsCheckSoft}{fsS1P!22}\colorlet{fsCheckInk}{fsS1InkP}
+\tikzset{fs zone/.style={fill=plxCallout,draw=none,rounded corners=1.4mm}}
+% A colour change at the top of a p-cell starts a blank line; start the paragraph first.
+\renewcommand{\thead}[1]{\leavevmode{\plxLabel\color{plxInk2}#1}}
+\newcommand{\reviewbar}{{\colorlet{fsSeq4}{fsS2P}\colorlet{fsSeq3}{fsS2P!72}\colorlet{fsSeq2}{fsS2P!45}\colorlet{fsMute}{fsWashP}\crReview}}
+\captionsetup{justification=raggedright,singlelinecheck=false,textfont={plxcap,color=plxInk2}}
 \titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 1pt}{0pt}
 
 \begin{document}
@@ -29,6 +36,7 @@
 \setcounter{page}{1}
 
 \section{Sources and shape}
+\vspace*{-3mm}
 \lede{Every course, note and question in Plux traces back to a hashed source file,
 and every plan is checked against rules taken from the institute's own documents.
 This report covers what we collected, how it is shaped, how we checked it, and
@@ -132,14 +140,14 @@ the load.
   ed/.style={fs flow},lab/.style={font=\plxNote,text=fsInk2,fill=plxPage,inner sep=1pt}]
 \fill[fsPaper,rounded corners=2.2mm] (-16,-15) rectangle (16,17);
 \node[font=\plxNote,text=fsInk2,anchor=north west] at (-15,16.5) {content};
-\node[nd=fsDecide] (r) at (0,36) {\textbf{Rules}\\CGPA, slots, credits};
-\node[nd=fsDecide] (c) at (44,36) {\textbf{Course}\\code, credits, L-T-P};
-\node[nd=fsDecide] (t) at (44,20) {\textbf{Topic}};
-\node[nd=fsCheck]  (s) at (44,4)  {\textbf{Skill}\\mastery here};
+\node[nd=fsModel] (r) at (0,36) {\textbf{Rules}\\CGPA, slots, credits};
+\node[nd=fsModel] (c) at (44,36) {\textbf{Course}\\code, credits, L-T-P};
+\node[nd=fsModel] (t) at (44,20) {\textbf{Topic}};
+\node[nd=fsDecide] (s) at (44,4)  {\textbf{Skill}\\mastery here};
 \node[nd=fsPeople] (q) at (0,6) {\textbf{Question}\\key, hints};
-\node[nd=fsModel]  (n) at (0,-7) {\textbf{Note}\\chunks};
+\node[nd=fsPeople] (n) at (0,-7) {\textbf{Note}\\chunks};
 \node[nd=fsPeople] (g) at (88,20) {\textbf{Goal}\\needs skills};
-\node[nd=fsCheck] (h) at (88,-12) {\textbf{Source row}\\SHA-256, date};
+\node[nd=fsPeople] (h) at (88,-12) {\textbf{Source row}\\SHA-256, date};
 \draw[ed] (r) -- node[lab,above]{limits} (c);
 \draw[ed] (c) -- node[lab,right]{part of} (t);
 \draw[ed] (t) -- node[lab,right]{part of} (s);
@@ -163,6 +171,7 @@ the id cannot drift from the file.}
 \end{minipage}
 
 \section{How we checked it}
+\vspace*{-3mm}
 \begin{multicols}{2}
 \subsection{Release gates on every question}
 When the bank is packaged, each item passes gates (Table~\ref{tab:d-gates}). G1
@@ -212,6 +221,7 @@ archived Q\&A records. The seed also carries 55 MIT OpenCourseWare solution link
 each with publisher, licence and retrieval date.
 \src{\texttt{docs/data-completeness-report.md} (2 December 2026).}
 
+\vfill\columnbreak
 \subsection{Reading a student's record}
 A student's record comes from their transcript. At onboarding Plux reads a PDF or
 a phone photo into course code, term, credits and grade, and the student confirms
@@ -220,7 +230,7 @@ each row before it counts (Figure~\ref{fig:d-ocr}).
 \colfig{\alOcr}{Transcripts read right from PDFs and photos; blurred or tiny files go back to the student.}{fig:d-ocr}
 \end{multicols}
 
-\par\vspace{2mm}\noindent\begin{minipage}{\textwidth}\centering\crReview\par
+\par\vspace{2mm}\noindent\begin{minipage}{\textwidth}\centering\reviewbar\par
 \captionof{figure}{What two blind human passes found in the question bank.}\label{fig:d-review}\end{minipage}\par\vspace{2mm}
 
 \begin{multicols}{2}
@@ -244,6 +254,7 @@ stem rows had empty text. The export now stops instead of writing empty text.
 \end{multicols}
 
 \section{Profiles and storage}
+\vspace*{-3mm}
 \begin{multicols}{2}
 \subsection{Student profiles, built truth first}
 No real student's data is in the submission. \texttt{data/student\_profiles.json}
@@ -264,7 +275,7 @@ headroom, nearby eligibility cut-offs, and preferences.
 \par\vspace{2mm}\noindent\begin{minipage}{\textwidth}\captionof{table}{Goal mix (168 of 169 profiles carry a goal label) and tagged edge cases.}\label{tab:d-profiles}
 \begin{tabularx}{\textwidth}{@{}Y r Y r Y r@{}}
 \toprule
-\thead{Goal} & \thead{$n$} & \thead{Goal} & \thead{$n$} & \thead{Edge case} & \thead{$n$} \\
+\multicolumn{1}{@{}l}{\thead{Goal}} & \multicolumn{1}{r}{\thead{n}} & \multicolumn{1}{l}{\thead{Goal}} & \multicolumn{1}{r}{\thead{n}} & \multicolumn{1}{l}{\thead{Edge case}} & \multicolumn{1}{r@{}}{\thead{n}} \\
 \midrule
 Software engineer & 48 & Designer & 12 & Claims beat the tested level & 31 \\
 AI engineer & 21 & Startup & 12 & Near a CGPA cut-off & 19 \\
