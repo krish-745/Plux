@@ -1405,3 +1405,8 @@ html[data-edition='mvp'], html[data-edition='mvp'] body { overflow-x: clip; }
 /* The end card's asks (6 Dec): a row of quiet chips inside the card, above its two big buttons. */
 .end-asks { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
 .end-asks .pill.small { height: 34px; padding: 0 13px; font-size: 13.5px; }
+/* The end card is one solid surface (6 Dec): its body was the see-through pane colour, so the lesson behind it showed
+   through everything under the header. */
+[data-edition='mvp'] .end-wrap > .endcard { background: rgb(var(--ground-rgb) / 0.97); border: 1px solid rgb(var(--paper-rgb) / 0.1); box-shadow: var(--glass-far); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); padding-bottom: 14px; }
+.endcard .end-asks { margin: 14px 14px 10px; }
+.endcard .row { margin-inline: 14px; }
