@@ -3,7 +3,8 @@ FROM node:22-slim AS build
 ENV NEXT_TELEMETRY_DISABLED=1
 WORKDIR /app
 COPY package.json package-lock.json ./
-RUN npm ci --no-audit --no-fund
+# CPU only: onnxruntime-node would fetch CUDA binaries on x64 (a 404 since its release moved); the CPU build ships in the package
+RUN npm_config_onnxruntime_node_install_cuda=skip ONNXRUNTIME_NODE_INSTALL_CUDA=skip npm ci --no-audit --no-fund
 COPY . .
 # Part 5: speech assets from our own lock files (models checked by SHA-256); SPEECH_MODELS=none builds without them
 ARG SPEECH_MODELS=lean

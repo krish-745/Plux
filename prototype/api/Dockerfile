@@ -23,6 +23,8 @@ COPY kg ./kg
 # the seed data as plain JSON (PS section 6): every graph, and the precomputed vectors at 768
 COPY seed_data ./seed_data
 COPY seed/dated/loader.py seed/dated/*.jsonl ./seed/dated/
+# the term calendar prototype/api/calendar_research.py reads at start
+COPY seed/academic_calendar.csv ./seed/academic_calendar.csv
 COPY kb/migrations ./kb/migrations
 COPY kb/src ./kb/src
 # Server-only release-backed forms and level policy.
@@ -49,6 +51,10 @@ COPY prototype/api/seed/course_alias.json ./experiments/prototype_1_3/data/real/
 # eval harness and never goes into the image.
 COPY evals/students/profiles ./evals/students/profiles
 COPY evals/students/named ./evals/students/named
+# the rest of data/student_profiles.json: cohort 150 and the app-only profiles (visible files only, never hidden/)
+COPY evals/students/cohort150/profiles ./evals/students/cohort150/profiles
+COPY evals/students/cohort150/named ./evals/students/cohort150/named
+COPY evals/students/app_only ./evals/students/app_only
 COPY evals/students/memory_seed.json ./evals/students/memory_seed.json
 
 RUN useradd -m funda && mkdir -p /data && chown funda /data

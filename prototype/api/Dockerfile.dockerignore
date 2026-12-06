@@ -15,6 +15,17 @@
 !bank/common.py
 !bank/families/gre_quant/*.py
 !bank/scripts/roleplay/briefs.json
+!bank/scripts/framing_cases/check.py
+!bank/scripts/framing_cases/cases_*.json
+!bank/scripts/design_ranges/check.py
+!bank/scripts/design_ranges/schema.json
+!bank/scripts/design_ranges/tasks.json
+!bank/scripts/flows/first_version/harness.py
+!bank/scripts/flows/first_version/schema.json
+!bank/scripts/flows/first_version_briefs.json
+!seed/dated/loader.py
+!seed/dated/*.jsonl
+!seed/academic_calendar.csv
 !bank/out/*.jsonl
 !bank/games/market_making/engine.py
 !bank/games/market_making/scenarios.json
@@ -23,6 +34,9 @@
 !seed_data/**
 !evals/students/profiles/**
 !evals/students/named/**
+!evals/students/cohort150/profiles/**
+!evals/students/cohort150/named/**
+!evals/students/app_only/**
 !evals/students/memory_seed.json
 **/__pycache__
 **/.env

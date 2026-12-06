@@ -28,10 +28,10 @@ You need Docker and a model key. Copy `prototype/.env.example` to `prototype/.en
 `EMBEDDING_DIMENSIONS=768` cuts the vectors to the size we shipped. The graph's vectors at that size are in `seed_data/vectors/`, so a first start embeds nothing new. The search floors in `prototype/api/retrieval_floors.json` were measured on that model; another model works, but measure the floors again (`python -m evals.retrieval_port --write`). `LLM_FAKE=1` fakes every model call offline. `prototype/.env.example` lists the other settings.
 
 ```sh
-docker compose up --build   # at the repo root: the PS's single command (it includes prototype/compose.yaml)
-sh prototype/up.sh          # the same, and waits until the API answers
-sh prototype/up.sh down     # stop, keep data
-sh prototype/up.sh reset    # stop and wipe; the next start re-seeds
+cd prototype
+docker compose up           # the single command: builds and starts everything (docker-compose.yml)
+docker compose down         # stop, keep data
+docker compose down -v      # reset: stop and wipe; the next `docker compose up` re-seeds from seed_data/
 ```
 
 The first start builds the images, loads the graph and makes the first plans, so allow a few minutes. Then open:
@@ -40,7 +40,7 @@ The first start builds the images, loads the graph and makes the first plans, so
 - the API docs: http://localhost:8001/docs
 - the database viewer: http://localhost:8080 (server `db`, user and password `funda`)
 
-**The data.** The database starts with the graph, 63 synthetic students, their plans, and a set of demo memories and session notes. It lives in the `db` container's volume, so it survives `down` and a restart. Two ways to start over: `sh prototype/up.sh reset` wipes the whole volume and the next start re-seeds. The Reset button on Admin → System keeps the containers and empties the prototype's own tables (students' plans, chats, memories, notes, onboarding, the clock), then restores the 63 students, the first plans, catalogue edits and the demo memories. The graph stays.
+**The data.** The database starts with the graph, all 169 synthetic students from `data/student_profiles.json`, their plans, and a set of demo memories and session notes. It lives in the `db` container's volume, so it survives `down` and a restart. Two ways to start over: `docker compose down -v` wipes the whole volume and the next start re-seeds. The Reset button on Admin → System keeps the containers and empties the prototype's own tables (students' plans, chats, memories, notes, onboarding, the clock), then restores the 169 students, the first plans, catalogue edits and the demo memories. The graph stays.
 
 **Admin.** `/admin` has pages for students, onboarding, situations, time (move the simulated clock), data, coverage, checks, cost, twins and system (models, tracing, speech downloads).
 
@@ -85,7 +85,7 @@ The active session shows prompts, choices and the student's saved responses.
 **Onboarding.** On the home page, press "I'm new". Eight short steps: consent, a first name, your semester (earlier core courses come pre-ticked; untick any you haven't passed), your goal, what you've already learned, a short adaptive check, your time, and the Professor's tone. Then the reveal shows what your answers showed, what you said that isn't checked yet, and your first plan. A refresh resumes where you were.
 
 - The check asks up to 8 questions over at most 4 subjects, 2 or 3 each, each picked from the answers so far. "Don't know" is always there. Answers are written as `diagnostic_quiz` evidence, so they move belief but never prove a topic on their own.
-- New students are saved in Postgres and survive a restart. `up.sh reset` removes them and restores the 63 seed students.
+- New students are saved in Postgres and survive a restart. `docker compose down -v` removes them and restores the 169 seed students.
 - Grades and limits come later, from a card on the Plan tab. A grade below a pass puts the course back into the plan.
 
 **Evals.** One command, no model calls, its own database (`funda_eval`), so the demo data is untouched:
