@@ -5,7 +5,7 @@
  * At the right, held while you scroll: tonight. The step comes first. Above it, one short strip of the evening shows
  * now, your free slot, and the step filling it, so picking 5, 10 or 30 minutes shows whether it fits.
  */
-import { useEffect, useRef, type CSSProperties, type ReactNode, type RefObject } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
 import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/react/segmented-control'
 import Icon from '@/base/Icon'
 import { useTrack } from '@/base/store'
@@ -22,6 +22,7 @@ import { reloadStep } from './api'
 const board = (card?: string) => void goPlace(`/mvp#board${card ? `/${encodeURIComponent(card)}` : ''}`)
 import { curveV, faceH, Head, LiveCard, TrailCard, useWidth, type Pt } from './parts'
 import { liveTrail } from './live'
+import PlanList from './List'
 import './today.css'
 
 /* ── the trail down the page: a winding path of cards, the facts drawn on them, a word or two beside each ── */
@@ -305,18 +306,39 @@ function LiveTonight({ step }: { step: { topic?: string; topic_name?: string; re
   )
 }
 
+/** Trail or list: the student's pick, remembered on this browser; ?view=list|trail opens one directly. */
+type View = 'trail' | 'list'
+function useView() {
+  const [view, setView] = useState<View>(() => {
+    const q = typeof location === 'undefined' ? null : new URLSearchParams(location.search).get('view')
+    if (q === 'list' || q === 'trail') return q
+    try { return localStorage.getItem('funda.plan.today.view') === 'list' ? 'list' : 'trail' } catch { return 'trail' }
+  })
+  const pick = (v: View) => {
+    setView(v)
+    try { localStorage.setItem('funda.plan.today.view', v) } catch { /* private window: the pick lasts this visit */ }
+  }
+  return [view, pick] as const
+}
+
 export default function TodayDist() {
   useTrack(plan)
+  const [view, setView] = useView()
   // live: where the plan is now is its next open step (the model's first topic is the most proven one, not this); offline the sample shows
   const liveTopic = plan.live?.today.live ? (plan.live.today.step?.topic_name ?? null) : null
   return (
     <>
-      {plan.live?.today.live && !hideUnbuilt && <p className="pl-faint" role="note"><b>Preview.</b> The trail of cards is a sample path, not your own cards. Your real next step is the one beside it; Start opens it on Today.</p>}
+      {view === 'trail' && plan.live?.today.live && !hideUnbuilt && <p className="pl-faint" role="note"><b>Preview.</b> The trail of cards is a sample path, not your own cards. Your real next step is the one beside it; Start opens it on Today.</p>}
       <Head title="Today on your trail" sub={plan.live?.today.live ? (liveTopic ? <>Your next step is <b>{liveTopic}</b>.</> : <>Nothing is open today.</>) : <>You’re at <b>Recursion</b>, and Search trees stands on it.</>} />
+      <SegmentedControl className="ui-seg pl-view" aria-label="Show today as" value={view} onValueChange={(v) => v && setView(v as View)}>
+        <SegmentedControlIndicator className="ui-seg-ind" />
+        <SegmentedControlItem value="trail" className="ui-seg-item">Trail</SegmentedControlItem>
+        <SegmentedControlItem value="list" className="ui-seg-item">List</SegmentedControlItem>
+      </SegmentedControl>
       <div className="pl-today">
         {/* The sample trail with its art, as before (lead, 6 Dec): the live trail (LiveTrail) drew the student's topics as
             big blank cards, so it stays off until each topic has its card. */}
-        {!(hideUnbuilt && plan.live?.today.live) && <Trail />}
+        {view === 'list' ? <PlanList /> : !(hideUnbuilt && plan.live?.today.live) && <Trail />}
         <Tonight />
       </div>
     </>
