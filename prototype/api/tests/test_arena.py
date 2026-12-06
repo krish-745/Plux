@@ -186,3 +186,36 @@ def test_rooms_follow_the_track_and_the_frontend_catalogue():
     data = (ROOT / "frontend" / "src" / "riffs" / "arena" / "v2" / "data.ts").read_text(encoding="utf-8")
     for rid, (title, minutes, _) in arena.ROOMS.items():
         assert re.search(rf"{rid}: {{ id: '{rid}', title: '{re.escape(title)}',.*?mins: {minutes},", data), rid
+
+
+def test_each_room_names_its_cards_as_the_frontend_does():
+    import re
+
+    from prototype.api import card_ids
+    from prototype.api.config import ROOT
+
+    data = (ROOT / "frontend" / "src" / "riffs" / "arena" / "v2" / "data.ts").read_text(encoding="utf-8")
+    block = re.search(r"ROOM_SKILLS[^=]*= \{(.*?)\n\}", data, re.S).group(1)
+    front = {k: re.findall(r"'([a-z0-9_]+)'", v) for k, v in re.findall(r"(\w+): \[([^\]]*)\]", block)}
+    known = {c["id"] for c in card_ids.cards()}
+    for rid in arena.ROOMS:
+        assert set(arena.ROOM_SKILLS[rid]) <= known, rid  # every id is a real card
+        if rid in front:
+            assert list(arena.ROOM_SKILLS[rid]) == front[rid], rid
+
+
+def test_why_names_the_first_card_not_yet_proven():
+    states = {"arrays": "proven", "graphs": "practising"}
+    assert arena._why(["arrays", "graphs", "timed_sets"], states) == "Graphs · practising"
+    assert arena._why(["timed_sets"], {}) == "Timed sets · not started"
+    assert arena._why(["arrays"], states) == "Arrays · proven"
+    assert arena._why(["no_such_card"], {}) is None
+
+
+def test_the_home_rooms_carry_skills_why_and_upcoming(client):
+    sid = client.get("/api/students").json()[0]["id"]
+    home = client.get(f"/api/students/{sid}/arena").json()
+    for room in home["rooms"]:
+        assert room["skills"] and room["why"] and " · " in room["why"]
+        up = room["upcoming"]
+        assert up is None or (up["date"] and up["days"] >= 0 and up["course_id"])

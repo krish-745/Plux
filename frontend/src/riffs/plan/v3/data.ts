@@ -87,7 +87,7 @@ export const SHARED = { topic: 'Recursion', places: ['CS 201', 'Backend engineer
 /* ── this week (T206/T207): seven days from today, sessions, the calendar's weather ── */
 // GAP: the live /plan/week route returns planner blocks and items, but no seven-day weather/session presentation model. Keep DAYS as the fixture until that route lands.
 export type SessKind = 'review' | 'practice' | 'new' | 'revision'
-export interface Sess { id: string; t: string; course: string; m: number; kind: SessKind; at?: string; card?: string; added?: boolean }
+export interface Sess { id: string; t: string; course: string; m: number; kind: SessKind; at?: string; card?: string; added?: boolean; skill?: string; more?: number }
 export interface Day { d: string; date: string; label?: { word: string; kind: 'event' | 'exam' | 'holiday' }; busy?: string; sessions: Sess[]; clash?: { with: string; at: string; move: string } }
 export const DAYS: Day[] = [
   { d: 'Today', date: 'Fri 4', busy: 'Classes till 5 pm', sessions: [{ id: 'f1', t: 'Recursion', course: 'CS 201', m: 10, kind: 'review', at: '8:30 pm', card: 'recursion' }] },

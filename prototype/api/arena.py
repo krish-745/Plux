@@ -68,10 +68,106 @@ TRACK_ROOMS = {
 }
 
 
-def rooms(track: str | None) -> list[dict]:
-    """The rooms of one track, in offer order; none for a goal with no track (civil services)."""
-    return [{"id": r, "name": ROOMS[r][0], "minutes": ROOMS[r][1], "kind": ROOMS[r][2]}
-            for r in TRACK_ROOMS.get(track or "", ())]
+# The skill cards (kg/cards.json ids) each room works, as the frontend's ROOM_SKILLS lists them; the quant test is
+# its own brief's parts: timed probability and mental-maths sections, then a market-making game.
+ROOM_SKILLS = {
+    "oa": ("arrays", "graphs", "timed_sets"), "osmid": ("scheduling",), "tech": ("databases", "networks"),
+    "trees": ("search_trees", "recursion"), "viva": ("deployed_project", "code_review"),
+    "pitch": ("pitching", "unit_economics"), "prof": ("h_research_and_sop",),
+    "quantpath": ("q_combinatorics_ev", "probability"),
+    "quanttest": ("probability", "q_mental_arithmetic", "q_market_making"),
+    "sprint": ("q_mental_arithmetic",), "market": ("q_market_making",), "customer": ("customer_interviews",),
+}
+# A room that is a paper of the term's own exams: the next one (mid-sem, else end-sem) comes from the academic calendar
+ROOM_TERM_EXAM = {"osmid": ("mid_sem_exam", "end_sem_exam")}
+_STATE_RANK = {"proven": 0, "review_due": 1, "practising": 2, "you_said_so": 3, "not_started": 4}
+_STATE_WORDS = {"proven": "proven", "review_due": "proven, review due", "practising": "practising",
+                "you_said_so": "you said so, not checked yet", "not_started": "not started"}
+
+
+def rooms(track: str | None, sid: str | None = None) -> list[dict]:
+    """The rooms of one track, in offer order; none for a goal with no track (civil services). With a student, each
+    room says why from their model (its first card not yet proven, and where that card stands) and what is coming up
+    on their calendar for it (null when nothing is)."""
+    ids = TRACK_ROOMS.get(track or "", ())
+    out = [{"id": r, "name": ROOMS[r][0], "minutes": ROOMS[r][1], "kind": ROOMS[r][2], "skills": list(ROOM_SKILLS[r])}
+           for r in ids]
+    if sid is None or not out:
+        return out
+    states, upcoming = _card_states(sid), _upcoming_for(sid)
+    for room in out:
+        room["why"] = _why(room["skills"], states) if states is not None else None
+        room["upcoming"] = upcoming(room["id"], room["skills"])
+    return out
+
+
+def _card_states(sid: str) -> dict[str, str] | None:
+    """card id -> the best proof state of the student's /model rows on that card; None while they have no plan yet."""
+    from prototype.api import views
+
+    try:
+        topics = views.model(world(), sid)["topics"]
+    except KeyError:  # no plan yet, so no model to read
+        return None
+    best: dict[str, str] = {}
+    for row in topics:
+        c, st = row.get("card"), row.get("state")
+        if c and st in _STATE_RANK and _STATE_RANK[st] < _STATE_RANK.get(best.get(c, ""), 9):
+            best[c] = st
+    return best
+
+
+def _why(skills: list[str], states: dict[str, str]) -> str | None:
+    from prototype.api import card_ids
+
+    names = {c["id"]: c["name"] for c in card_ids.cards()}
+    known = [c for c in skills if c in names]
+    if not known:
+        return None
+    card = next((c for c in known if states.get(c, "not_started") not in ("proven", "review_due")), known[0])
+    return f"{names[card]} · {_STATE_WORDS[states.get(card, 'not_started')]}"
+
+
+def _upcoming_for(sid: str):
+    """room -> the next exam on this student's calendar for a course they take that teaches the room's cards: an exam
+    they added, else (for a room that is a term paper) the term's own exam from the academic calendar."""
+    from datetime import date as _date
+
+    from prototype.api import calendar_student
+
+    w = world()
+    try:
+        p, timeline = w.profile(sid), calendar_student.term_timeline(w, sid)
+        exams = calendar_student.personal_exams(sid)
+    except Exception:  # noqa: BLE001 - no calendar for this student: nothing is coming up
+        log.warning("arena: no calendar for %s", sid, exc_info=True)
+        return lambda room, skills: None
+    today = _date.fromisoformat(timeline["today"])
+    names = kg_read.course_names()
+
+    def at(day: _date) -> dict:
+        return {"date": day.isoformat(), "days": (day - today).days}
+
+    def upcoming(room: str, skills: list[str]) -> dict | None:
+        topics = {t for c in skills for t in (getattr(w, "c2l", {}) or {}).get(c, ())}
+        taking = [c for c in p.registered_courses if c in w.kg.courses and topics & set(w.kg.courses[c].teaches)]
+        if not taking:
+            return None
+        for e in exams:
+            if e["course_id"] in taking and e["exam_date"] >= today:
+                return {"kind": "exam", "course_id": e["course_id"],
+                        "name": names.get(e["course_id"], {}).get("name"), **at(e["exam_date"])}
+        kinds = ROOM_TERM_EXAM.get(room, ())
+        spans = sorted((s for s in timeline.get("spans", []) if s["kind"] in kinds and s["end"] >= today.isoformat()),
+                       key=lambda s: s["start"])
+        if not spans:
+            return None
+        span = spans[0]
+        return {"kind": span["kind"], "label": span["label"], "course_id": taking[0],
+                "name": names.get(taking[0], {}).get("name") or w.kg.courses[taking[0]].title,
+                **at(max(today, _date.fromisoformat(span["start"])))}
+
+    return upcoming
 
 
 TITLES = {"oa": "Online assessment mock", "osmid": "OS mid-sem paper", "tech": "Technical round", "viva": "Project viva",
@@ -196,7 +292,7 @@ def home(sid: str) -> dict:
     played = [{"id": str(r["id"]), "room": r["room"], "title": r["title"], "state": r["state"], "headline": r["headline"],
                "at": r["finished_at"].isoformat()} for r in reversed(runs[:40])]  # oldest first: one cell each
     track = GOALS.get(goal_id or "")
-    return {"goal": track, "goal_id": goal_id, "rooms": rooms(track), "levels": _levels(runs), "played": played,
+    return {"goal": track, "goal_id": goal_id, "rooms": rooms(track, sid), "levels": _levels(runs), "played": played,
             "ghost": _ghost(runs), "upcoming": _upcoming(sid), "solo": _solo(runs),
             "recipe": RECIPE}
 

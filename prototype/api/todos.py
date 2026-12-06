@@ -106,9 +106,12 @@ def _own_source_row(today):
 
 
 def seed(conn) -> None:
-    _store_source(conn, _own_source_row(date.today()))
+    from prototype.api.calendar_student import today_date
+
+    on = today_date()  # the demo clock's date (FUNDA_DEMO_DATE), else the machine's
+    _store_source(conn, _own_source_row(on))
     mode = config.todos_mode()
-    for row in todo_seed.rows(mode) + todo_seed.dated_rows(mode, date.today()):
+    for row in todo_seed.rows(mode) + todo_seed.dated_rows(mode, on):
         _store_source(conn, row)
 
 
@@ -303,8 +306,12 @@ def _current_step(source, skill, steps):
     return skill in steps and skill in source["skill_tags"]
 
 
-def _student_date(day):
-    return date.today() + timedelta(days=int(day))
+def _student_date(w, sid: str) -> date:
+    """The student's calendar date: the demo clock (FUNDA_DEMO_DATE + the calendar anchor) plus their clock days,
+    never the machine's date, so due dates match Today and the calendar."""
+    from prototype.api import calendar_student
+
+    return date.fromisoformat(calendar_student.date_of_day(w, sid, w.clock(sid)))
 
 
 @router.get("/schedule/{row_id}")
@@ -312,7 +319,7 @@ def schedule(sid: str, row_id: str) -> dict:
     if config.todos_mode() == "off":
         return {"status": "disabled"}
     with _student(sid) as (w, _):
-        row = todo_seed.schedule_for(row_id, _student_date(w.clock(sid)))
+        row = todo_seed.schedule_for(row_id, _student_date(w, sid))
         if isinstance(row, str):
             return {"status": row}
         return {"status": row.status, "valid_from": row.valid_from, "valid_to": row.valid_to,
@@ -335,7 +342,7 @@ def refresh(sid: str) -> dict:
         profile, steps = _plan(w, sid)
         goal = profile.goal_id
         day = w.clock(sid)
-        today = _student_date(day)
+        today = _student_date(w, sid)
         catalog = _catalog(cur, profile, steps, mode, today)
         cur.execute(
             """SELECT *, suggested_at >= now() - interval '14 days' AS recent FROM p1_todos
@@ -439,7 +446,7 @@ def create_own(sid: str, body: OwnTodo) -> dict:
                     (sid,))
         if cur.fetchone()["n"] >= OWN_LIMIT:
             raise HTTPException(409, "too many open to-dos of your own")
-        _store_source(cur.connection, _own_source_row(date.today()))
+        _store_source(cur.connection, _own_source_row(_student_date(w, sid)))
         cur.execute(
             """INSERT INTO p1_todos (student_id,goal_id,skill,source_id,status,origin,own_text)
                VALUES (%s,%s,NULL,%s,'accepted','student',%s) RETURNING *""",
@@ -481,7 +488,7 @@ def _change(sid, todo_id, status, reason=None):
         if is_graph and mode != "release":
             raise HTTPException(404, "no such to-do")
         if mode == "release" or is_dated:
-            catalog = _catalog(cur, profile, steps, mode, _student_date(w.clock(sid)))
+            catalog = _catalog(cur, profile, steps, mode, _student_date(w, sid))
             if row["source_id"] not in catalog:
                 raise HTTPException(404, "no such to-do")
         if row["status"] != status:
@@ -490,7 +497,7 @@ def _change(sid, todo_id, status, reason=None):
                 raise HTTPException(409, "that action is unavailable for this to-do")
             if status == "accepted" and not is_dated:
                 if mode != "release":
-                    catalog = _catalog(cur, profile, steps, mode, _student_date(w.clock(sid)))
+                    catalog = _catalog(cur, profile, steps, mode, _student_date(w, sid))
                 source = catalog.get(row["source_id"])
                 if not source or not _current_step(source, row["skill"], steps):
                     raise HTTPException(409, "this to-do is no longer available in your plan")

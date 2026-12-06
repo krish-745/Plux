@@ -2,10 +2,12 @@
 
 In order, and null when none holds:
 1. exact: the topic id is a card id.
-2. alias: the topic is one of the card's skills in the graph's crosswalk (kg/packs/cards.yaml, joined in
+2. reviewed: prototype/api/seed/topic_cards.reviewed.json, a reviewed crosswalk (topic, card, one-line why) made by
+   judgement from each card's definition and the topic's name and course; a topic with no matching skill is absent.
+3. alias: the topic is one of the card's skills in the graph's crosswalk (kg/packs/cards.yaml, joined in
    realdata.extend_card_leaves, or the sample card map), or one of evals/readiness/crosswalk.py's reviewed aliases.
    A topic under several cards takes the one the word score (3) prefers, by the same margin, else null.
-3. strong band: word overlap between the topic's name and each card's name and definition (Jaccard on content words);
+4. strong band: word overlap between the topic's name and each card's name and definition (Jaccard on content words);
    the best card must score at least STRONG and lead the second by MARGIN.
 An outside row (a parent topic of outside skills) takes the card most of its skills belong to, or a card whose name is
 its name.
@@ -20,6 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 CARDS = ROOT / "kg" / "cards.json"
+REVIEWED = Path(__file__).resolve().parent / "seed" / "topic_cards.reviewed.json"
 STRONG = 0.25
 MARGIN = 0.05
 _STOP = {"a", "an", "and", "the", "of", "to", "in", "on", "for", "with", "by", "or", "its", "is", "using", "vs",
@@ -38,6 +41,15 @@ def _words(text: str) -> set[str]:
 @lru_cache(maxsize=1)
 def cards() -> tuple[dict, ...]:
     return tuple(json.loads(CARDS.read_text(encoding="utf-8"))) if CARDS.exists() else ()
+
+
+@lru_cache(maxsize=1)
+def reviewed() -> dict[str, str]:
+    """topic -> card from the reviewed crosswalk (only ids that exist in kg/cards.json)."""
+    if not REVIEWED.exists():
+        return {}
+    known = {c["id"] for c in cards()}
+    return {r["topic"]: r["card"] for r in json.loads(REVIEWED.read_text(encoding="utf-8")) if r["card"] in known}
 
 
 @lru_cache(maxsize=1)
@@ -95,6 +107,8 @@ def card_for(topic: str, name: str, member: dict[str, set[str]]) -> str | None:
     known = _card_words()
     if topic in known:
         return topic
+    if topic in reviewed():
+        return reviewed()[topic]
     holders = (member.get(topic) or set()) | _aliases().get(topic, set())
     if len(holders) == 1:
         return next(iter(holders))
@@ -114,6 +128,10 @@ def card_for_outside(name: str, skills: list[str], card_outside: dict[str, list[
             n = len(set(xs) & set(skills))
             if n:
                 votes[card] = n
+    if not votes:  # no founder or pack card holds these skills: the reviewed crosswalk's cards for them
+        for s in skills:
+            if s in reviewed():
+                votes[reviewed()[s]] = votes.get(reviewed()[s], 0) + 1
     if votes:
         best = sorted(votes.items(), key=lambda kv: (-kv[1], kv[0]))
         if len(best) == 1 or best[0][1] > best[1][1]:

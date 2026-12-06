@@ -12,7 +12,7 @@ import { useTrack } from '@/base/store'
 import { toast } from '@/base/glass'
 import { cx } from '@/base/cx'
 import { findSkill } from '@/base/journey'
-import { SkillCoin, cardOf, kindArt, type TaskKind } from '@/base/cards'
+import { SET, SkillCoin, cardOf, kindArt, type TaskKind } from '@/base/cards'
 import { BUDGET, COURSES, COURSE_TINT, stop, VERSIONS, type Sess } from './data'
 import { act, days, fmtMin, liveWeek, plan, weekMinutes } from './state'
 import { ApiError } from '@/api/client'
@@ -33,18 +33,31 @@ function scaleFor(ds: { sessions: { m: number }[] }[]) {
     const total = d.sessions.reduce((a, s) => a + s.m, 0)
     if (total > 0) px = Math.min(px, (FLOOR_H - HEAD - 10 - 4 * d.sessions.length) / total)
   }
+  /* short blocks never go below MIN_H, so shrink until the tallest day's stack (floors included) fits */
+  const fits = (p: number) => ds.every((d) => d.sessions.reduce((a, s) => a + Math.max(MIN_H, s.m * p) + 4, 0) <= FLOOR_H - HEAD - 10)
+  while (px > 0.2 && !fits(px)) px *= 0.9
   return Math.max(px, 0.2)
+}
+/** A day holds at most this many blocks; the rest fold into one "+N more" block, so a busy live day never spills out of its column. */
+const MAX_BLOCKS = 4
+export function foldDay<T extends { id: string; t: string; course: string; m: number; kind: Sess['kind'] }>(ss: T[]): (T | Sess)[] {
+  if (ss.length <= MAX_BLOCKS) return ss
+  const rest = ss.slice(MAX_BLOCKS - 1)
+  return [...ss.slice(0, MAX_BLOCKS - 1), { id: `more-${rest[0]!.id}`, t: `${rest.length} more`, course: rest[0]!.course, m: rest.reduce((a, x) => a + x.m, 0), kind: 'revision', more: rest.length }]
 }
 /** each session takes its task kind's look: the kind's bright field and clay emblem */
 const TASK: Record<Sess['kind'], TaskKind> = { review: 'recall', practice: 'checkin', new: 'quest', revision: 'recap' }
 /** a skill's bare creature at a fixed size; nothing when the skill has no art */
-export function Creature({ id, s }: { id?: string; s: number }) {
+export function Creature({ id, skill, s }: { id?: string; skill?: string; s: number }) {
+  const own = skill ? SET.find((k) => k.id === skill) : undefined
+  if (own) return own.art ? <SkillCoin c={own} s={s} /> : null
   const sk = id ? findSkill(id) : null
   if (!sk) return null
   const c = cardOf(sk)
   return c.art ? <SkillCoin c={c} s={s} /> : null
 }
 const KIND: Record<Sess['kind'], string> = { review: 'Review', practice: 'Practice', new: 'New', revision: 'Revision' }
+const KIND_LEGEND: Record<Sess['kind'], string> = { new: 'New in your courses', review: 'Reviews', practice: 'Practice', revision: 'Revision' }
 
 function Budget() {
   useTrack(plan)
@@ -167,24 +180,25 @@ function LeftOut() {
 }
 
 function Block({ s, day, k, px, clash, dim }: { s: Sess; day: number; k: number; px: number; clash?: boolean; dim?: boolean }) {
-  const open = () => (s.card && stop(s.card) ? act.open({ k: 'card', id: s.card }) : act.open({ k: 'day', i: day }))
+  const open = () => (!s.more && s.card && stop(s.card) ? act.open({ k: 'card', id: s.card }) : act.open({ k: 'day', i: day }))
   const h = Math.max(MIN_H, s.m * px)
   const kind: TaskKind = s.added ? 'quest' : TASK[s.kind]
-  const size = h < 30 ? 'short' : h < 60 ? 'mid' : 'tall'
+  /* a name and its minutes need 40px to read (below that, the name alone); the emblem on top needs 78px */
+  const size = h < 40 ? 'short' : h < 78 ? 'mid' : 'tall'
   return (
     <button type="button" className={cx('pw-blk', `k-${kind}`, s.added && 'added', clash && 'clash', size, dim && 'dim')} data-c={s.course}
       style={{ height: h, '--pl-tint': COURSE_TINT[s.course] ?? 'var(--soft)', '--pw-k': k } as CSSProperties}
       onClick={open} aria-label={`${s.t}, ${s.course}, ${KIND[s.kind]}, ${s.m} min${s.at ? ` at ${s.at}` : ''}`}>
       {size === 'tall' ? (
         <>
-          <span className="pw-top"><img className="pw-emb" src={kindArt(kind)} alt="" draggable={false} />{s.card && <span className="pw-coin"><Creature id={s.card} s={30} /></span>}</span>
+          <span className="pw-top"><img className="pw-emb" src={kindArt(kind)} alt="" draggable={false} />{s.card && <span className="pw-coin"><Creature id={s.card} skill={s.skill} s={30} /></span>}</span>
           <span className="pw-txt"><b>{s.t}</b><span>{s.m} min{s.at ? ` · ${s.at}` : ''}</span></span>
         </>
       ) : (
         <>
           <img className="pw-emb" src={kindArt(kind)} alt="" draggable={false} />
           <span className="pw-txt"><b>{s.t}</b>{size === 'mid' && <span>{s.m} min</span>}</span>
-          {s.card && <span className="pw-coin"><Creature id={s.card} s={size === 'mid' ? 24 : 20} /></span>}
+          {s.card && <span className="pw-coin"><Creature id={s.card} skill={s.skill} s={size === 'mid' ? 24 : 20} /></span>}
         </>
       )}
     </button>
@@ -193,15 +207,25 @@ function Block({ s, day, k, px, clash, dim }: { s: Sess; day: number; k: number;
 
 function Shape() {
   useTrack(plan)
-  const ds = days()
-  const [hi, setHi] = useState<string | null>(null)
   const lw = liveWeek(plan)
+  const raw = days()
+  const ds = raw.map((d) => (lw ? { ...d, sessions: foldDay(d.sessions) } : d))
+  const [hi, setHi] = useState<string | null>(null)
   const budgetMin = lw?.days.budget_minutes ?? plan.live?.week.budget_minutes ?? BUDGET.min
   const share = budgetMin / 7
   const px = scaleFor(ds)
   const mins = (code: string) => ds.reduce((a, d) => a + d.sessions.filter((s) => s.course === code).reduce((b, s) => b + s.m, 0), 0)
+  /* live: the legend is the blocks' own kinds (their emblems), plus what the week planned but had no free time for, so it adds up to the plan */
+  const placed = raw.reduce((a, d) => a + d.sessions.reduce((b, s) => b + s.m, 0), 0)
+  const planned = plan.live?.week.minutes ?? placed
+  const kindMins = (k: Sess['kind']) => raw.reduce((a, d) => a + d.sessions.filter((s) => s.kind === k).reduce((b, s) => b + s.m, 0), 0)
+  const unplaced = (lw?.days.unscheduled ?? []).length
+  const legend = lw ? [
+    ...(['new', 'review', 'practice', 'revision'] as const).filter((k) => kindMins(k) > 0).map((k) => ({ k, t: KIND_LEGEND[k], m: kindMins(k), art: kindArt(TASK[k]) })),
+    ...(planned - placed > 0 ? [{ k: 'none', t: unplaced ? `No free time for ${unplaced} ${unplaced === 1 ? 'topic' : 'topics'}` : 'No free time left', m: planned - placed, art: '' }] : []),
+  ] : []
   const courses = lw
-    ? [...new Set(ds.flatMap((d) => d.sessions.map((s) => s.course)))].map((code) => ({ code, t: code === 'Goal' ? 'Your goal' : 'Your courses', lead: undefined as string | undefined }))
+    ? []
     : [...COURSES.map((c) => ({ code: c.code, t: c.t, lead: c.topics.find((x) => x.card)?.card })), ...(ds.some((d) => d.sessions.some((s) => s.course === 'Goal')) ? [{ code: 'Goal', t: 'Your goal', lead: 'timed' as string | undefined }] : [])]
   let k = 0
   return (
@@ -220,7 +244,7 @@ function Shape() {
                     <span className="pw-txt"><b>Timed sets?</b><span>20 min</span></span>
                   </span>
                 )}
-                {d.sessions.length ? [...d.sessions].reverse().map((s) => <Block key={s.id} s={s} day={i} k={k++} px={px} clash={!!d.clash && s.id === 's1'} dim={!!hi && hi !== s.course} />)
+                {d.sessions.length ? [...d.sessions].reverse().map((s) => <Block key={s.id} s={s} day={i} k={k++} px={px} clash={!!d.clash && s.id === 's1'} dim={!!hi && hi !== (lw ? s.kind : s.course)} />)
                   : <span className="pw-free">Free</span>}
               </div>
             )
@@ -240,6 +264,12 @@ function Shape() {
         </div>
       </div>
       <div className="pw-courses" onMouseLeave={() => setHi(null)}>
+        {legend.map((c) => (
+          <button key={c.k} type="button" className={cx('pw-course', hi === c.k && 'on', c.k === 'none' && 'gap')}
+            onMouseEnter={() => setHi(c.k === 'none' ? null : c.k)} onFocus={() => setHi(c.k === 'none' ? null : c.k)} onBlur={() => setHi(null)}>
+            <i aria-hidden="true">{c.art ? <img className="pw-leg-emb" src={c.art} alt="" /> : <Icon name="clock" size={15} />}</i><b>{c.t}</b><span>{fmtMin(c.m)}</span>
+          </button>
+        ))}
         {courses.map((c) => {
           const m = mins(c.code)
           return (

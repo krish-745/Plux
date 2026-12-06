@@ -15,13 +15,12 @@ import { cx } from '@/base/cx'
 import SaveToNotebook from '@/base/SaveToNotebook'
 import { NOW, PROOF_WORD, SHARED, SKIPS, STEP, stop, TIMES } from './data'
 import { act, plan, sampleOnly, SAMPLE_WHY } from './state'
-import { hideUnbuilt } from '@/base/demoFlags'
 import { reloadStep } from './api'
 
 /** The Board, on a card's lesson (#board/<card>), as Today's Start opens it. */
 const board = (card?: string) => void goPlace(`/mvp#board${card ? `/${encodeURIComponent(card)}` : ''}`)
 import { curveV, faceH, Head, LiveCard, TrailCard, useWidth, type Pt } from './parts'
-import { liveTrail } from './live'
+import { liveCardTrail, type LiveCardData, type RawOutside, type RawTopic } from './live'
 import './today.css'
 
 /* ── the trail down the page: a winding path of cards, the facts drawn on them, a word or two beside each ── */
@@ -163,12 +162,26 @@ function Trail() {
   )
 }
 
+/** The word beside a live card: its proof, and where a proven one's proof came from. */
+function liveWord(c: LiveCardData) {
+  return WORD[c.state] ?? PROOF_WORD[c.state]
+}
+/** The line under it, from the student's own record: what they said against what a check showed, the checks so far, or when it is planned. */
+function liveLine(c: LiveCardData, here: boolean): ReactNode {
+  if (c.state === 'you_said_so' && c.evidence) return <span className="pl-tnote-k">{/diagnostic/i.test(c.evidence) ? c.evidence : `${c.evidence}. No check yet.`}</span>
+  if (c.state === 'proven' && c.evidence) return <span className="pl-tnote-k">{c.evidence}</span>
+  const topic = c.topic && c.topic !== c.t ? <span className="pl-tnote-k pl-tnote-topic">{c.topic}</span> : null
+  if (here && c.checks) return <>{topic}<Tally n={Math.min(c.checks[0], c.checks[1])} of={c.checks[1]}>{`${c.checks[0]} of ${c.checks[1]} checks`}</Tally></>
+  const bits = [c.when, c.minutes ? `${c.minutes} min` : ''].filter(Boolean)
+  return <>{topic}{bits.length ? <span className="pl-tnote-k">{bits.join(' · ')}</span> : null}</>
+}
+
 /** The student's own trail: this week's blocks in plan order, each card in its topic's proof state. Done ones sit behind you, the first open one is large. */
 export function LiveTrail() {
   useTrack(plan)
   const [ref, w] = useWidth<HTMLDivElement>(700)
   const lv = plan.live!
-  const { cards, here } = liveTrail(lv.week.blocks, lv.model.topics)
+  const { cards, here } = liveCardTrail(lv.week.blocks, lv.model.topics as RawTopic[] | undefined, lv.days, lv.today.step, lv.week.outside as RawOutside[])
   const n = cards.length
   const far = n - 1
   const widths = cards.map((_, i) => (i < here ? 124 : i === here ? 224 : Math.max(124, 192 - (i - here) * 24)))
@@ -206,8 +219,9 @@ export function LiveTrail() {
             {/* a card right of centre says its note on its left, so the page sits balanced */}
             <div className={cx('pl-tnote', isHere && 'here', p.x > w / 2 && 'left')}
               style={p.x > w / 2 ? { right: w - (p.x - cw / 2 - (isHere ? 28 : 20)), top: p.y } : { left: p.x + cw / 2 + (isHere ? 28 : 20), top: p.y }}>
-              <span className="pl-tnote-name"><b>{c.t}</b><span className={cx('pl-proof', c.state)}>{WORD[c.state] ?? PROOF_WORD[c.state]}</span></span>
-              <span className="pl-tnote-k">{c.done ? 'Done this week' : c.minutes ? `${c.minutes} min` : ''}</span>
+              <span className="pl-tnote-name" data-tip={c.evidence}><b>{c.t}</b><span className={cx('pl-proof', c.state)}>{liveWord(c)}</span></span>
+              {liveLine(c, isHere)}
+              {isHere && c.topicId && <div className="pl-tnote-acts"><button type="button" className="pill small" onClick={() => board(c.topicId)}>{c.state === 'proven' ? 'Keep it fresh' : 'Check it'}{c.minutes ? ` · ${c.minutes} min` : ''}</button></div>}
             </div>
           </div>
         )
@@ -280,17 +294,74 @@ function Tonight() {
   )
 }
 
+/** "7 pm", "7:06 pm" → minutes after midnight; null when it isn't a time. */
+export function clockMin(at?: string): number | null {
+  const m = /^(\d{1,2})(?::(\d{2}))?\s*(am|pm)$/i.exec((at ?? '').trim())
+  if (!m) return null
+  const h = (Number(m[1]) % 12) + (m[3]!.toLowerCase() === 'pm' ? 12 : 0)
+  return h * 60 + Number(m[2] ?? 0)
+}
+const clockWords = (min: number) => `${((Math.floor(min / 60) + 11) % 12) + 1}${min % 60 ? `:${String(min % 60).padStart(2, '0')}` : ''} ${min >= 720 ? 'pm' : 'am'}`
+
+/** Tonight's planned window from /plan/days: when the first session starts, how long the evening's sessions run, and where the step sits. */
+export function tonightOf(days: { now?: string; today?: string; days?: { on: string; sessions: { card?: string; m: number; at?: string }[]; free_windows?: { from: string; minutes: number }[] }[] } | undefined, topic?: string) {
+  const day = days?.days?.find((d) => d.on === days.today)
+  const now = clock24(days?.now)
+  /* the student's free window tonight (/plan/days free_windows), else the span of tonight's planned sessions */
+  const fw = day?.free_windows?.map((w) => ({ from: clock24(w.from), m: w.minutes })).find((w): w is { from: number; m: number } => w.from != null)
+  const timed = (day?.sessions ?? []).map((x) => ({ ...x, start: clockMin(x.at) })).filter((x): x is typeof x & { start: number } => x.start != null)
+  if (!fw && !timed.length) return null
+  const from = fw ? fw.from : Math.min(...timed.map((x) => x.start))
+  const to = fw ? fw.from + fw.m : Math.max(...timed.map((x) => x.start + x.m))
+  const stepAt = fw ? from : timed.find((x) => x.card === topic)?.start ?? from
+  return { from, to, mins: to - from, stepAt, at: clockWords(from), now, free: !!fw }
+}
+/** "19:40" → minutes after midnight */
+export function clock24(t?: string): number | null {
+  const m = /^(\d{1,2}):(\d{2})$/.exec((t ?? '').trim())
+  return m ? Number(m[1]) * 60 + Number(m[2]) : null
+}
+
+/** The evening as one strip, from the plan: the planned window, and the step filling its slot. No "now": the plan has no clock time. */
+function LiveEvening({ win, mins }: { win: NonNullable<ReturnType<typeof tonightOf>>; mins: number }) {
+  const lo = Math.floor(Math.min(win.from, win.now ?? win.from) / 60) * 60
+  const hi = Math.max(lo + 180, Math.ceil(win.to / 60) * 60)
+  const at = (m: number) => `${((m - lo) / (hi - lo)) * 100}%`
+  const wide = (m: number) => `${(m / (hi - lo)) * 100}%`
+  const hours = Array.from({ length: (hi - lo) / 60 + 1 }, (_, i) => lo + i * 60)
+  return (
+    <div className="pl-eve" role="img" aria-label={`Planned tonight from ${win.at} for ${win.mins} minutes. The step takes ${mins}.`}>
+      <div className="pl-eve-track">
+        {win.now != null && <span className="pl-eve-past" style={{ width: at(win.now) }} />}
+        <span className="pl-eve-free" style={{ left: at(win.from), width: wide(win.mins) }} />
+        <span className="pl-eve-step" style={{ left: at(win.stepAt), width: wide(Math.min(mins, win.to - win.stepAt)) }} />
+        <span className="pl-eve-spill" style={{ left: at(win.to), width: wide(Math.max(0, mins - (win.to - win.stepAt))) }} />
+        {win.now != null && <span className="pl-eve-now" style={{ left: at(win.now) }}><b>Now</b></span>}
+      </div>
+      <div className="pl-eve-ticks" aria-hidden="true">
+        {hours.map((h) => <span key={h} style={{ left: at(h) }}>{clockWords(h)}</span>)}
+      </div>
+    </div>
+  )
+}
+
 /** Tonight from the planner: the step for the minutes picked (the plan's first open block that fits), or nothing when none is open. */
 function LiveTonight({ step }: { step: { topic?: string; topic_name?: string; reason_words?: string; why?: string; minutes?: number } | null }) {
+  const win = tonightOf(plan.live?.days, step?.topic)
+  const card = step?.topic ? (plan.live?.model.topics as RawTopic[] | undefined)?.find((t) => t.topic === step.topic)?.card : undefined
   return (
     <aside className="pl-tonight" aria-label="Tonight">
       <header className="pl-tonight-h">
-        <span className="pl-tonight-n">{step ? <><b>{step.minutes} min</b> for your next step</> : <b>Nothing open today</b>}</span>
+        <span className="pl-tonight-n">{win ? <><b>{win.mins} min</b> {win.free ? 'free' : 'planned'} tonight</> : step ? <><b>{step.minutes} min</b> for your next step</> : <b>Nothing open today</b>}</span>
+        {win && <span className="pl-tonight-at">from {win.at}</span>}
       </header>
-      <div className="pl-step">
+      {win && step && <LiveEvening win={win} mins={step.minutes ?? 0} />}
+      <div className="pl-step pl-step-live">
+        {card && step && <span className="pl-step-card"><LiveCard c={{ id: card, card, t: step.topic_name ?? card, state: 'not_started' }} w={44} label={false} /></span>}
         <span className="pl-step-t">
           <h3 key={step?.topic_name ?? 'none'} className="pl-swap">{step ? step.topic_name : 'Every check on this week’s plan is done, or today is a holiday.'}</h3>
-          {step?.why && <span className="pl-fit">{step.why}</span>}
+          {win?.free && step?.minutes != null ? <span className={cx('pl-fit', step.minutes > win.mins && 'over')}>{step.minutes > win.mins ? <><Icon name="clock" size={13} />{step.minutes - win.mins} min past your free time</> : <><Icon name="check" size={13} />Fits, {win.mins - step.minutes} min to spare</>}</span>
+            : step?.why && <span className="pl-fit">{step.why}</span>}
         </span>
       </div>
       <div className="pl-step-acts">
@@ -309,14 +380,16 @@ export default function TodayDist() {
   useTrack(plan)
   // live: where the plan is now is its next open step (the model's first topic is the most proven one, not this); offline the sample shows
   const liveTopic = plan.live?.today.live ? (plan.live.today.step?.topic_name ?? null) : null
+  const live = !!plan.live?.live
+  const trail = live ? liveCardTrail(plan.live!.week.blocks, plan.live!.model.topics as RawTopic[] | undefined, plan.live!.days, plan.live!.today.step, plan.live!.week.outside as RawOutside[]) : null
+  const at = trail?.cards[trail.here]
+  const next = trail?.cards[trail.here + 1]
   return (
     <>
-      {plan.live?.today.live && !hideUnbuilt && <p className="pl-faint" role="note"><b>Preview.</b> The trail of cards is a sample path, not your own cards. Your real next step is the one beside it; Start opens it on Today.</p>}
-      <Head title="Today on your trail" sub={plan.live?.today.live ? (liveTopic ? <>Your next step is <b>{liveTopic}</b>.</> : <>Nothing is open today.</>) : <>You’re at <b>Recursion</b>, and Search trees stands on it.</>} />
+      <Head title="Today on your trail" sub={live ? (at ? <>You’re at <b>{at.t}</b>{next ? <>, and {next.t}{next.when === 'Outside your courses' ? ', outside your courses,' : ''} comes next</> : null}.</> : liveTopic ? <>Your next step is <b>{liveTopic}</b>.</> : <>Nothing is open today.</>) : <>You’re at <b>Recursion</b>, and Search trees stands on it.</>} />
       <div className="pl-today">
-        {/* The sample trail with its art, as before (lead, 6 Dec): the live trail (LiveTrail) drew the student's topics as
-            big blank cards, so it stays off until each topic has its card. */}
-        {!(hideUnbuilt && plan.live?.today.live) && <Trail />}
+        {/* live: the student's own skill cards (/model `card`), behind you and through this week's plan; offline, the sample trail */}
+        {live ? <LiveTrail /> : <Trail />}
         <Tonight />
       </div>
     </>

@@ -147,7 +147,7 @@ DEMO_PERSONA = {"GOAL_SDE": "sde", "GOAL_AI": "sde", "GOAL_QUANT": "quant", "GOA
 
 
 def demo_students(w: World) -> list[dict]:
-    """config.DEMO_STUDENTS that exist in this world, in order, with what a picker needs. No names: synthetic ids."""
+    """config.DEMO_STUDENTS that exist in this world, in order, with what a picker needs. Ids only, no names."""
     from prototype.api.config import DEMO_STUDENTS
 
     out = []
@@ -214,6 +214,8 @@ def _block_view(w: World, b: dict, graphs: list[str]) -> dict:
     return {
         "topic": b["micro"],
         "topic_name": topic_name(b["micro"]),
+        "card_id": card_ids.card_for(b["micro"], topic_name(b["micro"]),
+                                     card_ids.membership(getattr(w, "c2l", {}) or {})),  # kg/cards.json card, for art
         "reason": b["reason"],
         "support": "free" if b["reason"] == "BRIDGE_VERIFY" else "guided",
         "reason_words": reasons.block_words(b["reason"]),
@@ -522,7 +524,9 @@ def outside_cards(w: World, sid: str, p, now: float) -> list[dict]:
         pct = round(100 * sum(d["score"] for d in c["diag"]) / len(c["diag"])) if c["diag"] else None
         known = [x for x in c["said"] if x is not None]
         word = claim_word(max(known)) if known else None
-        gap = bool(c["diag"] and c["said"] and state != "proven" and not c["live"])
+        # claimed, and the diagnostic came in below the bar (one at the bar proves its skills, so no gap to show)
+        gap = bool(c["diag"] and c["said"] and state != "proven" and not c["live"]
+                   and not any(d["proves"] for d in c["diag"]))
         source = ("your checks" if c["live"] else claim_gap_label(word, as_of, pct) if gap else
                   diagnostic_label(as_of) if c["diag"] else "you said" if c["claimed"] else None)
         how = "checked outside your courses" if c["live"] or not c["diag"] else "proven by your diagnostic"
@@ -597,6 +601,9 @@ def today(w: World, sid: str, minutes: int = 30) -> dict:
     holiday_off = bool(holiday and not wk["calendar"]["study_holidays"])
     if holiday_off:
         step, alts = None, []
+    from prototype.api import step_evidence
+
+    step = step_evidence.annotate(w, sid, step)  # checks_needed and last_answer, for the step line
     hist = history(w, sid)
     changes = [change_card(w, sid, h["version"]) for h in hist[:3] if not h["initial"] or len(hist) == 1]
     return {

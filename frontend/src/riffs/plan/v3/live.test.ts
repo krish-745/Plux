@@ -58,3 +58,51 @@ describe('Plan v3 store with live answers', () => {
     expect(runwayOf()).toBeNull()
   })
 })
+
+describe('plan v3 live card trail', () => {
+  const topics = [
+    { topic: 'mental', name: 'Mental arithmetic', state: 'proven' as const, card: 'q_mental_arithmetic', evidence_source: 'from your diagnostic, 1 Nov 2026' },
+    { topic: 'rec', name: 'Recursion basics', state: 'you_said_so' as const, card: 'recursion', evidence_source: 'you said', claim_level: 'intermediate' },
+    { topic: 'mat', name: 'Matrix operations', state: 'not_started' as const, card: 'linear_algebra', progress: { checks: 1, checks_needed: 3 } },
+    { topic: 'eig', name: 'Eigenvalues', state: 'not_started' as const, card: 'linear_algebra' },
+    { topic: 'gibbs', name: 'Gibbs phase rule', state: 'not_started' as const, card: null },
+  ]
+  const blocks = [{ topic: 'gibbs', minutes: 17 }, { topic: 'mat', topic_name: 'Matrix operations', minutes: 6 }, { topic: 'eig', minutes: 10 }]
+  it('here is /today\'s step (a task card when its topic feeds no card); held cards behind; outside steps woven in by their card', async () => {
+    const { liveCardTrail } = await import('./live')
+    const { cards, here } = liveCardTrail(blocks, topics, undefined, { topic: 'gibbs', topic_name: 'Gibbs phase rule', minutes: 17 },
+      [{ area: 'Customer interviews', name: 'Running an interview', skill: 'fnd_x' }])
+    expect(cards.map((c) => [c.card ?? c.task, c.state])).toEqual([
+      ['q_mental_arithmetic', 'proven'], ['recursion', 'you_said_so'], ['step', 'not_started'], ['customer_interviews', 'not_started'], ['linear_algebra', 'not_started'],
+    ])
+    expect(here).toBe(2)
+    expect(cards[2]).toMatchObject({ t: 'Gibbs phase rule', minutes: 17 })
+    expect(cards[3]).toMatchObject({ t: 'Customer interviews', topic: 'Running an interview' })
+    expect(cards[1]!.evidence).toBe('You said intermediate')
+  })
+  it('a carded step is drawn as its skill card, with its checks', async () => {
+    const { liveCardTrail } = await import('./live')
+    const { cards, here } = liveCardTrail(blocks, topics, undefined, { topic: 'mat', topic_name: 'Matrix operations', minutes: 6 })
+    expect(cards[here]).toMatchObject({ card: 'linear_algebra', t: 'Linear algebra', topic: 'Matrix operations', checks: [1, 3] })
+  })
+})
+
+describe('liveSetDeck (Every card)', () => {
+  it('one face per skill card with its topics counted; card-less topics grouped by course under a task face', async () => {
+    const { liveSetDeck } = await import('./live')
+    const topics = [
+      { topic: 'a1', name: 'Arrays intro', state: 'proven' as const, card: 'arrays', for_goal: true },
+      { topic: 'a2', name: 'Two pointers', state: 'not_started' as const, card: 'arrays', for_goal: true },
+      { topic: 't1', name: 'Entropy', state: 'not_started' as const, card: null },
+      { topic: 't2', name: 'Carnot cycle', state: 'you_said_so' as const, card: null },
+      { topic: 'x1', name: 'Loose end', state: 'not_started' as const, card: null },
+    ]
+    const d = liveSetDeck(topics, [{ name: 'Thermodynamics', feeds: ['Entropy', 'Carnot cycle'] }])
+    expect(d.cards).toBe(1)
+    expect(d.proven).toBe(1)
+    expect(d.loose).toBe(3)
+    expect(d.faces.find((f) => f.card === 'arrays')).toMatchObject({ n: 2, proven: 1, forGoal: true })
+    expect(d.faces.find((f) => f.t === 'Thermodynamics')).toMatchObject({ task: 'recap', n: 2, state: 'you_said_so' })
+    expect(d.faces.find((f) => f.t === 'Other topics')).toMatchObject({ task: 'recap', n: 1 })
+  })
+})

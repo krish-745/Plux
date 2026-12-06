@@ -131,6 +131,16 @@ def requirements(profile: StudentProfile, kg: KnowledgeGraph) -> Requirements:
     return r
 
 
+def open_slots_ahead(profile: StudentProfile, kg: KnowledgeGraph) -> int | None:
+    """How many of the programme's open (IDE-) slots are still ahead of a student, or None when the catalogue holds
+    no curriculum for their programme (then there is nothing to count). `requirements` is read at call time, so the
+    app's per-programme view (programmes.install) applies."""
+    req = requirements(profile, kg)
+    if not (req.cores or req.slots or req.backlog_cores or req.missed_slots):
+        return None
+    return sum(1 for s in req.slots if open_slot(s))
+
+
 def semesters(profile: StudentProfile) -> list[int]:
     return list(range(profile.current_semester, profile.last_semester + 1))
 
@@ -327,6 +337,30 @@ class _Model:
             if live:  # one course, or for a larger group (R049) as many as it still needs
                 m.Add(sum(x[c, s] for c in live for s in sems) == req.sizes.get(slot, 1)).OnlyEnforceIf(
                     group(f"PROGRAMME_SLOT_{slot}"))
+        self.tracks: dict[str, dict[str, list[str]]] = {}
+        self.track_y: dict[str, dict[str, cp_model.IntVar]] = {}
+        for slot, tracks in getattr(registration.home, "slot_tracks", {}).items():
+            # One track per group (R049): a course can be planned only in the chosen track, and a course already
+            # completed fixes the track. The objective picks the track whose courses serve the goal most.
+            opts = [c for cs in tracks.values() for c in cs]
+            done_here = [c for c in opts if c in profile.completed_courses]
+            if not any(c in cands for c in opts) and not done_here:
+                continue
+            self.tracks[slot] = tracks
+            g = group(f"ONE_TRACK_{slot}")
+            y = {t: m.NewBoolVar(f"track_{slot}_{t}") for t in tracks}
+            m.Add(sum(y.values()) <= 1).OnlyEnforceIf(g)
+            for c in dict.fromkeys(opts):
+                inside = [y[t] for t, cs in tracks.items() if c in cs]
+                if c in cands:
+                    for s in sems:
+                        m.Add(x[c, s] <= sum(inside)).OnlyEnforceIf(g)
+                elif c in done_here:
+                    m.Add(sum(inside) >= 1).OnlyEnforceIf(g)
+            need = req.sizes.get(slot, getattr(registration.home, "slot_sizes", {}).get(slot, 1))
+            for t, cs in tracks.items():  # a chosen track carries the group's courses (so its bonus below is earned)
+                m.Add(sum(x[c, s] for c in cs if c in cands for s in sems) >= need * y[t])
+            self.track_y[slot] = y
 
         # Registration lock: once the current semester's courses are registered they cannot change until it ends.
         # A hard constraint, not a group, so no relaxation can drop it; a request for this semester just fails.
@@ -430,11 +464,22 @@ class _Model:
             v += 1.0 if c in goal.courses else 0.0
             value[c] = int(round(v * SCALE))
         self.value = value
+        self.goal_name = goal.name
         n = len(sems)
         # most coverage first; then earlier semesters; ties broken by course code order
-        m.Maximize(
-            sum((value[c] * (n + 1) * 10 - (s - sems[0]) * 10 - i) * x[c, s] for i, c in enumerate(cands) for s in sems)
-        )
+        objective = sum((value[c] * (n + 1) * 10 - (s - sems[0]) * 10 - i) * x[c, s]
+                        for i, c in enumerate(cands) for s in sems)
+        # The track that serves the goal best comes first: its bonus outweighs every course's value together, so extra
+        # courses never push the student into another track. No goal signal in any track: no bonus, first complete one.
+        bound = sum(abs(value[c]) * (n + 1) * 10 + len(cands) + n * 10 for c in cands) + 1
+        self.best_track: dict[str, str] = {}
+        for slot, y in self.track_y.items():
+            score = {t: sum(value.get(c, 0) for c in cs if c in value) for t, cs in self.tracks[slot].items()}
+            best = max(score, key=lambda t: score[t])
+            if score[best] > 0:
+                self.best_track[slot] = best
+                objective += bound * y[best]
+        m.Maximize(objective)
 
     def solve(self, active: list[str], first: bool = False) -> tuple[bool, cp_model.CpSolver]:
         """first=True stops at the first feasible plan: enough to tell feasible from not (the MUS search)."""
@@ -553,6 +598,12 @@ def _programme_report(model: _Model, plan, excluded, dropped, profile, kg) -> di
             fits = [c for c in pick if model.value.get(c, 0) > 0]
             slots[slot] = {"course": (fits or pick)[0], "courses": pick, "goal_fit": fits,
                            "pick": "goal fit" if fits else "no goal signal: first options"}
+            mine = [c for c in opts if c in profile.completed_courses] + pick
+            track = next((t for t, cs in model.tracks.get(slot, {}).items() if set(mine) <= set(cs)), None)
+            if track:
+                slots[slot]["track"] = track
+                slots[slot]["pick"] = (f"goal fit: the {track} track serves {model.goal_name}" if fits
+                                       else f"no goal signal: the first complete track, {track}")
         elif pick:
             fits = model.value.get(pick[0], 0) > 0
             slots[slot] = {"course": pick[0], "pick": "goal fit" if fits else "no goal signal: first option"}

@@ -53,6 +53,40 @@ def _clock_time(minute: int) -> str:
     return f"{(h % 12) or 12}{f':{m:02d}' if m else ''} {'am' if h < 12 else 'pm'}"
 
 
+DEMO_EVENING = 19 * 60 + 40  # the time of day shown when the student's clock sits on a whole day (no time of its own)
+
+
+def _hhmm(minute: int) -> str:
+    h, m = divmod(int(minute), 60)
+    return f"{h:02d}:{m:02d}"
+
+
+def now_minute(clock: float) -> tuple[int, str]:
+    """The demo clock's time of day in minutes and where it came from: the clock's own fraction of a day, or the fixed
+    demo evening when the clock is on a whole day."""
+    frac = clock - math.floor(clock)
+    if frac > 1e-9:
+        return int(round(frac * 1440)) % 1440, "clock"
+    return DEMO_EVENING, "demo_evening"
+
+
+def free_windows(slots: list[dict], on: str, booked: list[tuple[int, int]], after: int | None = None) -> list[dict]:
+    """The day's free windows (the student's or the seeded evening ones, on that weekday) minus booked sessions, and
+    from `after` on when given (today, from now)."""
+    weekday = date.fromisoformat(on).weekday()
+    spans = sorted([s["start_minute"], s["end_minute"]] for s in slots if s["kind"] == "free" and s["weekday"] == weekday)
+    merged: list[list[int]] = []
+    for a, b in spans:
+        if merged and a <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], b)
+        else:
+            merged.append([a, b])
+    cuts = sorted(booked) + ([(0, after)] if after is not None else [])
+    for a, b in cuts:
+        merged = [[x, y] for lo, hi in merged for x, y in ((lo, min(hi, a)), (max(lo, b), hi)) if x < y]
+    return [{"from": _hhmm(a), "minutes": b - a} for a, b in merged if b - a >= 5]
+
+
 def _label(day: dict) -> dict | None:
     """The one calendar word a day carries: a holiday, an exam, or an event. None when the day is plain."""
     holiday = day.get("holiday")
@@ -102,17 +136,20 @@ def plan_days(w, sid: str) -> dict:
     def session(block: dict, at: int | None = None, minutes: int | None = None) -> dict:
         out = {"id": f"blk-{block['topic']}", "t": block["topic_name"], "course": "Goal" if block["reason"] in GOAL_REASONS else "Course",
                "m": minutes if minutes is not None else block["minutes"],
-               "kind": _session_kind(block["reason"], bool(wk["exam_week"])), "card": block["topic"]}
+               "kind": _session_kind(block["reason"], bool(wk["exam_week"])), "card": block["topic"],
+               "card_id": block.get("card_id")}
         if at is not None:
             out["at"] = _clock_time(at)
         return out
 
     unscheduled: list[str] = []
+    booked: dict[str, list[tuple[int, int]]] = {d["on"]: [] for d in cal["days"]}
     if schedule.get("status") == "scheduled":
         for s in schedule["sessions"]:
             b = blocks.get(s["topic"])
             if b and s["on"] in placed:
                 placed[s["on"]].append(session(b, s["start_minute"], s["end_minute"] - s["start_minute"]))
+                booked[s["on"]].append((s["start_minute"], s["end_minute"]))
         unscheduled = list(schedule.get("unscheduled") or [])
         why = dict(schedule.get("reasons") or {})
     else:
@@ -133,20 +170,25 @@ def plan_days(w, sid: str) -> dict:
             cursor = fit
             placed[cal["days"][fit]["on"]].append(session(b))
     today = cal["today"]
+    now, now_source = now_minute(w.clock(sid))
+    slots = cal.get("slots") or []
     days = []
     for d in cal["days"]:
         on = date.fromisoformat(d["on"])
         days.append({"on": d["on"], "d": "Today" if d["on"] == today else WEEKDAYS[on.weekday()],
                      "date": f"{WEEKDAYS[on.weekday()]} {on.day}" if d["on"] == today else str(on.day),
-                     "label": _label(d), "busy": _busy(cal.get("slots") or [], d), "sessions": placed[d["on"]]})
+                     "label": _label(d), "busy": _busy(cal.get("slots") or [], d), "sessions": placed[d["on"]],
+                     # free time left that day (today: from now on), e.g. [{"from": "20:30", "minutes": 25}]
+                     "free_windows": [] if d["on"] < today else free_windows(
+                         slots, d["on"], booked[d["on"]], now if d["on"] == today else None)})
     # `minutes` is what sits on the days (from today on); late in the week less fits than the week's kept blocks, the
     # rest are in `unscheduled`. `planned_minutes` is the week's kept blocks.
     placed_minutes = sum(s["m"] for d in days for s in d["sessions"])
-    return {"version": wk["version"], "today": today, "budget_minutes": wk["budget_minutes"], "minutes": placed_minutes,
+    return {"version": wk["version"], "today": today, "now": _hhmm(now), "now_source": now_source,
+            "budget_minutes": wk["budget_minutes"], "minutes": placed_minutes,
             "planned_minutes": wk["minutes"],
             "exam_week": wk["exam_week"], "schedule_status": schedule.get("status") or "scheduled", "days": days,
-            # availability: 'default' (a seed student's evening windows, theirs to change), 'student', or None
-            "availability": calendar_student.availability_source(cal.get("slots") or []),
+            "classes_known": schedule.get("classes_known"),  # false: placed in the free windows without a class list
             "unscheduled": [{"topic": t, "name": topic_name(t),
                              "reason": why.get(t) or (schedule.get("reasons") or {}).get(t)} for t in unscheduled]}
 

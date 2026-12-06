@@ -93,7 +93,7 @@ function PlanView({ s }: { s: Snapshot }) {
   return (
     <>
       <ul className="mv-flags">
-        <li><b>Goal</b> <small>{s.readiness?.goal ?? s.plan.goal_id ?? '—'}{s.readiness?.topics != null ? `, ${s.readiness.proven ?? 0} of ${s.readiness.topics} skills proven` : ''}</small></li>
+        <li><b>Goal</b> <small>{s.readiness?.goal ?? s.plan.goal_id ?? '—'}{s.readiness?.topics != null ? `, ${s.readiness.proven ?? 0} of ${s.readiness.topics} topics it needs proven` : ''}</small></li>
         <li><b>This week</b> <small>{s.plan.week?.minutes ?? 0} of {s.plan.week?.budget_minutes ?? 0} min, {s.plan.week?.blocks?.length ?? 0} blocks</small></li>
         <li><b>Standing</b> <small>{st ? `CGPA ${st.cpi ?? 'not given'}, ${st.level ?? '—'}${st.line != null ? ` (line ${st.line})` : ''}` : '—'}</small></li>
       </ul>

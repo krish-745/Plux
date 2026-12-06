@@ -31,7 +31,7 @@ it('Goals show the live goals, and the sample ones when the planner did not answ
   plan.live = { ...base, goals: { live: true, goals: [{ id: 'ds', name: 'Data scientist', lead: true, own: true, ready: 40, proven: 2, of: 5, mapped: true, plan_mode: 'x' }] } } as never
   render(<Sheets />)
   expect(await screen.findAllByText('Data scientist')).not.toHaveLength(0)
-  expect(screen.getByText('2/5 skills proven')).toBeTruthy()
+  expect(screen.getByText('2/5 goal topics proven')).toBeTruthy()
   await rAct(async () => { plan.live = null })
   expect(screen.queryByText('Data scientist')).toBeNull()
 })
@@ -43,7 +43,7 @@ it('A founder goal planned outside the courses shows its count once outside skil
     { id: 'c', name: 'Civil services', lead: false, own: false, ready: 0, proven: 0, of: 0, mapped: true, plan_mode: 'outside' },
   ] } } as never
   render(<Sheets />)
-  expect(await screen.findByText('2/67 skills proven')).toBeTruthy()
+  expect(await screen.findByText('2/67 goal topics proven')).toBeTruthy()
   expect(screen.getByText('54 of these sit outside your courses, 2 proven.')).toBeTruthy()
   expect(screen.getByText(/Planned as outside steps/)).toBeTruthy()
 })

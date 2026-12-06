@@ -32,7 +32,7 @@ import {
 } from './data'
 import { act, days, fmtMin, plan, runwayOf, versions, type Sheet, sampleOnly, SAMPLE_WHY } from './state'
 import { addExam, approvePlanProposal, declinePlanProposal, deleteExam, objectTo, putBack as putBackLive, reloadPlan, saveCgpa, switchGoal } from './api'
-import { liveDeck, liveTerms, type LiveVersion } from './live'
+import { liveSetDeck, liveTerms, type DeckFace, type LiveVersion } from './live'
 import { ApiError } from '@/api/client'
 import { Face, LiveCard, TrailCard } from './parts'
 import './sheets.css'
@@ -247,7 +247,7 @@ function LiveGoalsSheet() {
         <span className="pls-label">Evidence</span>
         {g.of === 0 && g.plan_mode === 'outside'
           ? <p className="pls-faint">Planned as outside steps (projects and practice beyond your courses), not cards.</p>
-          : <PillMeter n={g.proven} of={Math.max(g.of, 1)} label={`${g.proven} of ${g.of} skills proven`}>{g.proven}/{g.of} skills proven</PillMeter>}
+          : <PillMeter n={g.proven} of={Math.max(g.of, 1)} label={`${g.proven} of the ${g.of} topics this goal needs are proven`}>{g.proven}/{g.of} goal topics proven</PillMeter>}
         {(g.outside_of ?? 0) > 0 && <p className="pls-faint">{g.outside_of} of these sit outside your courses, {g.outside_proven ?? 0} proven.</p>}
         {!g.mapped && <p className="pls-faint">The knowledge graph has no topics for it yet.</p>}
       </div>
@@ -499,13 +499,23 @@ function ExamsSheet({ start }: { start?: string }) {
 type Filter = 'all' | 'proven' | 'practising' | 'review_due' | 'not_started'
 const inFilter = (s: ProofState, f: Filter) => f === 'all' || s === f || (f === 'not_started' && s === 'you_said_so')
 /** the student's own cards: every topic the model holds, those for their goal first */
+/** the words under a face: its topics, and how many of them are proven */
+function faceSub(c: DeckFace) {
+  const topics = `${c.n} ${c.n === 1 ? 'topic' : 'topics'}`
+  if (c.proven) return `${c.proven} of ${topics} proven`
+  return `${c.state === 'you_said_so' ? 'You said so' : PROOF_WORD[c.state]} · ${topics}`
+}
 function LiveCardsSheet() {
   const [f, setF] = useState<Filter>('all')
-  const deck = liveDeck(plan.live!.model.topics)
+  const lv = plan.live!
+  const set = liveSetDeck(lv.model.topics, lv.semester.semesters?.flatMap((s) => s.courses ?? []))
+  const deck = set.faces
   const n = (x: Filter) => deck.filter((c) => inFilter(c.state, x)).length
   const groups = [
-    { k: 'goal', t: 'For your goal', ids: deck.filter((c) => c.forGoal && inFilter(c.state, f)) },
-    { k: 'other', t: 'Other topics', ids: deck.filter((c) => !c.forGoal && inFilter(c.state, f)) },
+    { k: 'goal', t: 'For your goal', ids: deck.filter((c) => c.group === 'goal' && inFilter(c.state, f)) },
+    { k: 'outside', t: 'Outside your courses', ids: deck.filter((c) => c.group === 'outside' && inFilter(c.state, f)) },
+    { k: 'other', t: 'Your other skill cards', ids: deck.filter((c) => c.group === 'other' && inFilter(c.state, f)) },
+    { k: 'course', t: 'Course topics with no card yet', ids: deck.filter((c) => c.group === 'course' && inFilter(c.state, f)) },
   ].filter((g) => g.ids.length)
   return (
     <>
@@ -515,11 +525,11 @@ function LiveCardsSheet() {
           { v: 'review_due', t: 'Shaky', n: n('review_due') }, { v: 'not_started', t: 'Not started', n: n('not_started') },
         ]} />
       </div>
-      <p className="pls-faint">{n('proven')} of {deck.length} proven. A card is proven by a check, never by saying so.</p>
+      <p className="pls-faint">{set.proven} of {set.cards} cards proven{set.loose ? `, and ${set.loose} course topics that feed no card yet` : ''}. A card is proven by a check, never by saying so.</p>
       {groups.length ? groups.map((g) => (
         <section key={g.k} className="pls-sec">
-          <H aside={`${g.ids.length} ${g.ids.length === 1 ? 'card' : 'cards'}`}>{g.t}</H>
-          <div key={f} className="pls-deck lu-deal">{g.ids.map((c) => <LiveCard key={c.id} c={c} w={96} />)}</div>
+          <H aside={g.k === 'course' ? `${g.ids.length} ${g.ids.length === 1 ? 'course' : 'courses'}` : `${g.ids.length} ${g.ids.length === 1 ? 'card' : 'cards'}`}>{g.t}</H>
+          <div key={f} className="pls-deck lu-deal">{g.ids.map((c) => <LiveCard key={c.id} c={c} w={96} sub={faceSub(c)} detail={c.detail} />)}</div>
         </section>
       )) : <p className="pls-note">None right now.</p>}
     </>
@@ -942,6 +952,8 @@ function body(s: NonNullable<Sheet>) {
 function Foot({ s }: { s: NonNullable<Sheet> }) {
   useTrack(plan, ui)
   if (s.k === 'card') return cardFoot(s.id)
+  /* the sample's papers and course actions are not the student's: a live plan shows no disabled sample button */
+  if (plan.live?.live && (s.k === 'exams' || s.k === 'course')) return null
   if (s.k === 'exams') {
     /* one action, and only when the papers can carry a mock */
     const p = PAPERS.find((x) => x.id === ui.paper)
@@ -950,7 +962,7 @@ function Foot({ s }: { s: NonNullable<Sheet> }) {
   if (s.k === 'course' && !COURSES.find((c) => c.code === s.code)?.syllabus && s.code !== COURSE_ADDED.code) return <button type="button" disabled={sampleOnly()} title={sampleOnly() ? SAMPLE_WHY : undefined} className="pill accent" onClick={() => toast('Add the topics', { description: 'From the syllabus or your notes' })}>Add the topics</button>
   return null
 }
-const hasFoot = (s: NonNullable<Sheet>) => s.k === 'card' ? !!cardFoot(s.id) : s.k === 'exams' ? PAPERS.find((x) => x.id === ui.paper)?.eligible !== false : (s.k === 'course' && !COURSES.find((c) => c.code === s.code)?.syllabus && s.code !== COURSE_ADDED.code)
+const hasFoot = (s: NonNullable<Sheet>) => plan.live?.live && (s.k === 'exams' || s.k === 'course') ? false : s.k === 'card' ? !!cardFoot(s.id) : s.k === 'exams' ? PAPERS.find((x) => x.id === ui.paper)?.eligible !== false : (s.k === 'course' && !COURSES.find((c) => c.code === s.code)?.syllabus && s.code !== COURSE_ADDED.code)
 
 export default function Sheets() {
   useTrack(plan, ui)
