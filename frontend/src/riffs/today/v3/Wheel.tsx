@@ -12,11 +12,11 @@
 import { useEffect, useRef, useState } from 'react'
 import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
-import { TaskCard, type SetCard, type TaskKind } from '@/base/cards'
+import { TaskCard, type FamilyKey, type SetCard, type TaskKind } from '@/base/cards'
 import { AGENT_AT, BURST, FAN_AT, drive, MARK_N, T, T_GO_SETTLE, T_HIT, T_LAND, easeInOut, easeOut, spinEase, spring, stage, stageNow } from './stage'
 
 /** `when` marks this week's other days: past ones are done (or missed), coming ones are ahead. Only today's are picked. */
-export interface WheelItem { id: string; word: string; title: string; kind: TaskKind; skill?: SetCard; done: boolean; optional?: boolean; when?: 'past' | 'coming' | 'missed' | 'planned'; day?: string }
+export interface WheelItem { id: string; word: string; title: string; kind: TaskKind; skill?: SetCard; family?: FamilyKey; done: boolean; optional?: boolean; when?: 'past' | 'coming' | 'missed' | 'planned'; day?: string }
 
 /* wide: the wheel spans well past the column (agentiquette's spans most of its own) */
 export const STAGE_W = 644
@@ -52,7 +52,7 @@ export function caption(it: WheelItem) {
 function Face({ it }: { it: WheelItem; still?: boolean }) {
   return (
     <span className="td-face">
-      <TaskCard t={{ kind: it.kind, title: it.title, skill: it.skill, optional: it.optional }} size="mini" w={CARD_W} still />
+      <TaskCard t={{ kind: it.kind, title: it.title, skill: it.skill, optional: it.optional, family: it.family }} size="mini" w={CARD_W} still />
     </span>
   )
 }

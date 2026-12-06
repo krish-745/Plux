@@ -9,6 +9,7 @@ import type { CSSProperties, ReactNode } from 'react'
 import FoilCard from './FoilCard'
 import { SkillCoin } from './SkillCard'
 import type { SetCard } from './set'
+import { familyArt, type FamilyKey } from './family'
 import './cards.css'
 
 export type TaskKind =
@@ -24,7 +25,8 @@ export const KIND_WORD: Record<TaskKind, string> = {
 const PACK_ONLY = new Set<TaskKind>(['boss', 'cosmetic', 'freeze', 'monthrecap', 'roleplay', 'elite'])
 export const kindArt = (k: TaskKind) => `/assets/cards/${PACK_ONLY.has(k) ? 'items' : 'kinds'}/${k}.webp`
 
-export type Task = { kind: TaskKind; title: string; line?: string; skill?: SetCard; mins?: number; note?: string; optional?: boolean }
+/** `family`: the subject's field (bg/<family>.webp) behind the emblem, for a topic with no skill card (family.ts). */
+export type Task = { kind: TaskKind; title: string; line?: string; skill?: SetCard; mins?: number; note?: string; optional?: boolean; family?: FamilyKey }
 /** `mini` is the face alone, the kind's field and its emblem, for 48 to 72px places (Today's wheel); its title lives beside it. */
 export type TaskSize = 'full' | 'deck' | 'mini'
 
@@ -51,7 +53,7 @@ export function TaskCard({ t, size = 'full', w, onOpen, still, children }: { t: 
   const full = size === 'full'
   const right = t.note ?? (t.mins ? `${t.mins} min` : '')
   return (
-    <div className={`kt-hold k-${t.kind} s-${size}`} style={{ '--w': `${w}px` } as CSSProperties}>
+    <div className={`kt-hold k-${t.kind} s-${size}${t.family ? ` f-${t.family} has-fam` : ''}`} style={{ '--w': `${w}px`, ...(t.family ? { '--fam': `url(${familyArt(t.family)})` } : {}) } as CSSProperties}>
       <FoilCard
         foil={false}
         pop={kindArt(t.kind)}

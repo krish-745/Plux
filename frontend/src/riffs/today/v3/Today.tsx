@@ -45,7 +45,7 @@ import Play from './Play'
 import Packs from './Packs'
 import { Waiting, Week } from './Rows'
 import { KIND, SCENARIOS, WEEK_CARDS, type Kind, type Scenario } from './data'
-import { PackLayers, SET, cardOf, type SetCard, type TaskKind } from '@/base/cards'
+import { PackLayers, SET, cardOf, topicFamily, type FamilyKey, type SetCard, type TaskKind } from '@/base/cards'
 import { findSkill, persona } from '@/base/journey'
 import { act, applyLive, cardDone, dayDone, dealt, liveOn, stepNone, stepOf, today } from './state'
 import { loadToday } from './api'
@@ -71,19 +71,24 @@ function skillIn(title: string, topic?: string): SetCard | undefined {
   const s = all.find((k) => t.startsWith(k.t.toLowerCase()) || t.includes(`: ${k.t.toLowerCase()}`))
   return s ? cardOf(s) : undefined
 }
+/** A live topic's subject (its skill card's family, else its course's), so card-less faces differ by subject. */
+function familyIn(title: string, topic?: string): FamilyKey | undefined {
+  if (!liveOn(today)) return undefined
+  return topicFamily({ card: topic ? today.live.cards?.[topic] : undefined, topic, name: title }, today.live.courses)
+}
 /** A saved mistake is a recall card that opens on the student's own wrong answer (03:287). */
 const kindOf = (c: { id: string; kind: Kind; line?: string }): TaskKind => (c.kind === 'recall' && (c.id.endsWith('-mis') || c.line?.startsWith('You missed')) ? 'mistake' : c.kind)
 
 export function wheelItems(): WheelItem[] {
   const s = today
   const st = stepOf(s)
-  const step: WheelItem = { id: 'step', word: KIND.step.word, title: st.title, kind: 'step', skill: skillIn(st.title, st.topic), done: s.stepDone || stepNone(s) }
-  const cards = dealt(s).map((c) => ({ id: c.id, word: KIND[c.kind].word, title: c.title, kind: kindOf(c), skill: skillIn(c.title, c.topic), done: cardDone(s, c.id), optional: c.optional }))
+  const step: WheelItem = { id: 'step', word: KIND.step.word, title: st.title, kind: 'step', skill: skillIn(st.title, st.topic), family: familyIn(st.title, st.topic), done: s.stepDone || stepNone(s) }
+  const cards = dealt(s).map((c) => ({ id: c.id, word: KIND[c.kind].word, title: c.title, kind: kindOf(c), skill: skillIn(c.title, c.topic), family: familyIn(c.title, c.topic), done: cardDone(s, c.id), optional: c.optional }))
   const day = s.scenario === 'comeback' ? [cards[0]!, step, ...cards.slice(1)] : [step, ...cards]
   /* round the loop: today (its first card on top), the weekend ahead, then Monday to Thursday behind you, so Sunday
      meets Monday at the seam. Back after nine days, the days behind you were missed, not proven. */
   const week = (w: (typeof WEEK_CARDS)[number], when: WheelItem['when']): WheelItem =>
-    ({ id: w.id, word: KIND[w.kind].word, title: w.title, kind: w.kind, skill: skillIn(w.title, w.topic), done: when === 'past', when, day: w.day })
+    ({ id: w.id, word: KIND[w.kind].word, title: w.title, kind: w.kind, skill: skillIn(w.title, w.topic), family: w.kind === 'warm' ? undefined : familyIn(w.title, w.topic), done: when === 'past', when, day: w.day })
   /* live: this week's other days from the planner (a day with nothing is a Free card); the days behind you are "planned",
      because the plan doesn't say which of them were kept. The sample keeps its own Friday evening. */
   const on = liveOn(s) && s.live.week.on
