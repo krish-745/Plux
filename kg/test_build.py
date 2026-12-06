@@ -30,6 +30,23 @@ class RealData(unittest.TestCase):
             self.assertTrue(set(m["teaches_micro"]) <= leaf_ids)
             self.assertFalse(set(m["requires_micro"]) & set(m["teaches_micro"]))
 
+    def test_programme_course_references_resolve(self):
+        for program in sorted(HERE.glob("*/program.json")):
+            with self.subTest(programme=program.parent.name):
+                out = program.parent / "out"
+                graph = json.loads((out / "graph.json").read_text(encoding="utf-8"))
+                courses = {c["course_id"] for c in graph["courses"]}
+                dangling = [(n["id"], key, n[key]) for n in graph["nodes"]
+                            for key in ("course_id", "home_course") if key in n and n[key] not in courses]
+                self.assertEqual(dangling, [])
+                nodes = {n["id"]: n for n in graph["nodes"]}
+                course_levels = json.loads((out / "levels.json").read_text(encoding="utf-8"))
+                for course in course_levels:
+                    for topic in course["topics"]:
+                        for skill in topic["micro"]:
+                            self.assertIn(skill["home_course"], courses, skill["id"])
+                            self.assertEqual(skill["home_course"], nodes[skill["id"]]["course_id"], skill["id"])
+
 
 class Levels(unittest.TestCase):
     """Three levels (course -> topic -> micro-topic), stored as exactly that tree."""

@@ -11,7 +11,8 @@ What it does not cover, and how this module fills the gap:
 - `program.program_name` and `department` (program.json): not in Postgres; a small table of the three programmes below.
 - topic nodes' `source` (syllabus or inferred): kg_skills has it, kg_topics doesn't, so topics get None.
 - `status` on question, note and goal nodes (proposed or approved): not in Postgres, so it is left out.
-- a topic's `course_id`: derived from part_of (the one course above it; the lowest id if a ref gives it several).
+- a node's programme `course_id`: if its defining course is unavailable or unstored, use the lowest local
+  course id above it via part_of.
 Still on disk, and not covered by R8: `realdata.load_external` (kg/cs/ext and goals.json) and the cards sample.
 """
 
@@ -87,7 +88,7 @@ def load(programme: str, conn=None) -> dict:
                 seen.add(k)
                 stack.append(k)
 
-    # the one course above each skill-tree node: skills carry it (009); topics get it from part_of
+    # Skills store the defining course (009). Topics and skills defined elsewhere use local part_of coverage.
     skill_rows = {r["id"]: r for r in _rows(
         conn, "SELECT n.id, s.name, s.source, s.course_id, true AS leaf FROM kg_skills s JOIN kg_nodes n ON n.id = s.id "
         "WHERE n.graph = ANY(%s) UNION ALL "
@@ -114,7 +115,7 @@ def load(programme: str, conn=None) -> dict:
         r = skill_rows.get(i)
         if r is None:
             continue
-        cid = r["course_id"] or (min(up(i)) if up(i) else None)
+        cid = r["course_id"] if r["course_id"] in wanted else min(up(i))
         nodes.append({"id": i, "name": r["name"], "source": r["source"], "course_id": cid, "is_leaf": r["leaf"]})
 
     # Authored questions can join a course through a direct test of one of its skill leaves.

@@ -205,26 +205,33 @@ def program_view(program, graph, ontology, modules):
     for e in graph["edges"]:
         if e["type"] == "part_of":
             kids.setdefault(e["to"], []).append(e["from"])
-    seen, stack = set(), list(wanted)
-    while stack:
-        for k in kids.get(stack.pop(), []):
-            if k not in seen:
-                seen.add(k)
-                stack.append(k)
-    nodes = [n for n in graph["nodes"] if n["id"] in seen]
+    # Walk actual coverage and use the lowest course ID when several local courses cover a node.
+    seen = {}
+    for cid in sorted(wanted):
+        stack = [cid]
+        while stack:
+            for k in kids.get(stack.pop(), []):
+                if k not in seen:
+                    seen[k] = cid
+                    stack.append(k)
+    nodes = [n if n["course_id"] in wanted else {**n, "course_id": seen[n["id"]]}
+             for n in graph["nodes"] if n["id"] in seen]
     edges = [e for e in graph["edges"] if e["from"] in seen and (e["to"] in seen or e["to"] in wanted)]
     # Prerequisites this programme never teaches: real gaps for its students, not build errors.
     gaps = sorted({(e["from"], e["to"]) for e in graph["edges"]
                    if e["type"] == "requires" and e["from"] in seen and e["to"] not in seen})
     mods = [m for m in modules if m["course_id"] in wanted]
+    programme_graph = {
+        "program": {k: program[k] for k in program if k not in ("semesters", "electives")},
+        "courses": [c for c in graph["courses"] if c["course_id"] in wanted],
+        "nodes": nodes, "edges": edges,
+    }
     view = {
-        "graph": {"program": {k: program[k] for k in program if k not in ("semesters", "electives")},
-                  "courses": [c for c in graph["courses"] if c["course_id"] in wanted],
-                  "nodes": nodes, "edges": edges},
+        "graph": programme_graph,
         "ontology": {t: ontology[t] for m in mods for t in m["teaches_macro"]},
         "modules": mods,
         "gaps": [{"skill": a, "requires_untaught": b} for a, b in gaps],
-        "levels": levels(course_ids, graph, mods),
+        "levels": levels(course_ids, programme_graph, mods),
     }
     return view, errors
 
@@ -233,7 +240,8 @@ def levels(course_ids, graph, modules):
     """The student's three levels: L1 course -> L2 topic (a top-level topic) -> L3 micro-topic (a leaf skill).
 
     Storage is the same three levels: build() refuses a topic inside a topic (tech-1, 2026-11-17), so every
-    section heading is null. A micro-topic shared with another course is one node: its home_course says where it is defined.
+    section heading is null. A micro-topic shared with another course is one node: its home_course carries the
+    programme graph's course_id.
     Stub courses (no topics) are listed with an empty topics list, so they stay plannable.
     """
     node = {n["id"]: n for n in graph["nodes"]}

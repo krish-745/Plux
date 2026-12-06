@@ -10666,7 +10666,7 @@
           {
             "id": "genetic_algorithm_basics",
             "name": "Genetic algorithms: selection, crossover, mutation",
-            "home_course": "CSX39_AIDS"
+            "home_course": "CSX35"
           },
           {
             "id": "gmm_em",

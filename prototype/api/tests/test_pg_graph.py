@@ -117,6 +117,15 @@ def test_the_merged_planner_keeps_goal_weights_for_other_programmes_electives(co
     assert actual == expected
 
 
+@pytest.mark.parametrize(("programme", "genetic_algorithm_course"), [("cse", "CSX35"), ("aids", "CSX39_AIDS")])
+def test_the_adapter_resolves_course_references_within_each_programme(conn, programme, genetic_algorithm_course):
+    graph = pg_graph.load(programme, conn)
+    courses = {c["course_id"] for c in graph["courses"]}
+    homes = {n["id"]: n["course_id"] for n in graph["nodes"] if "course_id" in n}
+    assert set(homes.values()) <= courses
+    assert homes["genetic_algorithm_basics"] == genetic_algorithm_course
+
+
 def test_no_runtime_code_in_the_api_reads_a_graph_file():
     hits = []
     for f in (ROOT / "prototype" / "api").rglob("*.py"):
