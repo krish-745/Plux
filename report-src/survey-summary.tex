@@ -2,9 +2,38 @@
 % Survey counts: ops/insights/I-508-student-survey-counts.md (92 consenting responses).
 % Interview counts: ops/insights/interviews-coded-30.json (30 coded interviews, coded fields only).
 % No quotes, names, institute details or programmes with fewer than three students.
-\documentclass[10pt,a4paper,twocolumn]{article}
+\documentclass[10pt,a4paper]{article}
 \usepackage[margin=17mm,top=19mm,bottom=19mm,columnsep=7mm,headsep=6mm]{geometry}
 \usepackage{plux-doc}
+\usepackage{pdfpages}\usepackage{multicol,float}
+\setlength{\columnsep}{7mm}\setlength{\multicolsep}{0pt}\raggedcolumns
+% cuted's \check@floats has #1/##1 swapped; fixed here until plux-doc carries it.
+\makeatletter\providecommand\@setmarks{}
+\def\check@floats#1{\begingroup\global#1\z@
+  \def\@elt##1{\setbox\@tempboxa\vbox{\copy##1\vskip\floatsep}\global\advance#1 by\ht\@tempboxa}%
+  \ifx\@toplist\@empty\else\@toplist\fi\ifx\@botlist\@empty\else\@botlist\fi\endgroup}
+% Running head from TeX marks, so each page names the section it shows (not the last one defined).
+\renewcommand{\sectionmark}[1]{\markright{{\color{plxAcc}\thesection}\enspace #1}}
+\fancyhead[L]{\plxLabel\color{plxInk}\rightmark}
+\renewcommand{\plx@sechead}[2]{\par\penalty-100\vspace{4mm}\needspace{48mm}\plx@band{#1}{#2}\vspace{4mm}}
+\makeatother
+% Section heads (DESIGN.md s6): panel art and the one-line lede.
+\secimg{Who answered}{survey}\secimg{Goals move}{survey}\secimg{Plans break}{survey}
+\secimg{Few test themselves}{survey}\secimg{AI chat is already the tutor}{survey}
+\secimg{Interest and grades pull apart}{survey}\secimg{Time is thin}{survey}
+\secimg{Themes, money, commitment}{survey}\secimg{What this means for Plux}{survey}
+\secimg{Method and limits}{survey}
+\AtBeginDocument{%
+\sechead{Who answered}{92 consenting students and \hl{30 coded interviews}.}
+\sechead{Goals move}{Half have \hl{changed their main goal} at least once.}
+\sechead{Plans break}{\hl{64 of 92} dropped a study plan last semester.}
+\sechead{Few test themselves}{\hl{58 of 92} took no mock or timed set in three months.}
+\sechead{AI chat is already the tutor}{\hl{72 of 92} study with an AI chat tool.}
+\sechead{Interest and grades pull apart}{Only 38 of 92 \hl{score best where they care most}.}
+\sechead{Time is thin}{\hl{75 of 92} study under ten hours a week.}
+\sechead{Themes, money, commitment}{A \hl{disrupted plan} came up in 21 of 30 interviews.}
+\sechead{What this means for Plux}{One story from both sources, and \hl{the choice each led to}.}
+\sechead{Method and limits}{One institute, self-selected: \hl{our sample, not all students}.}}
 \plxdoc{Survey summary}
 \input{figs-creative-survey}
 
@@ -33,8 +62,9 @@
 \end{tikzpicture}}
 
 \begin{document}
+\includepdf[pages=1,pagecommand={\thispagestyle{empty}}]{../report/cover/r7/cover-survey.pdf}
 \pagenumbering{arabic}
-\twocolumn[{%
+
   {\plxDisplay\fontsize{24}{28}\selectfont\color{fsInk}What 92 students and 30 interviews told us\par}
   \vspace{3mm}
   {\fontsize{11.5}{15}\selectfont\color{fsInk}Before we built Plux we asked students how their last semester went.
@@ -43,9 +73,10 @@
   \vspace{2mm}
   \keyrow{64 of 92}{dropped a study plan last semester}{72 of 92}{study with an AI chat tool}{21 of 30}{interviewees dropped or cut their plan}
   \vspace{2mm}
-}]
+
 
 \section{Who answered}
+\begin{multicols}{2}
 \paragraph{Survey} An anonymous online form for students aged 18 or over at one
 institute, open in early December 2026. 97 responses came in; 92 gave consent,
 and every count below is out of those 92. Students could skip questions and pick
@@ -64,13 +95,16 @@ tools used and dropped; money spent; and a set of themes. We kept no quotes and 
 names. A survey count is a size; an interview count is a reason. One never stands
 in for the other.
 
+\end{multicols}
+
 \section{Goals move}
+\begin{multicols}{2}
 Half aim at software or AI (48 of 92), and half have already changed their main
 goal at least once: 27 once and 22 twice or more (Figure~\ref{fig:goals}). For
 26 of 92 the current goal is under three months old. A second goal sits behind
 the first for most: software (23), AI (17) and higher studies abroad (12) lead.
 
-\begin{figure}[!t]
+\begin{figure}[H]
 \fig{\figGoals}
 \caption{Half aim at software or AI; half have changed their goal.}
 \label{fig:goals}
@@ -83,7 +117,10 @@ and 9 rate it 1. In the interviews, competing goals came up for 13 of 30.
 sign-up. In Plux the goal is an input the student can change, and the plan
 re-solves when it does.}
 
+\end{multicols}
+
 \section{Plans break}
+\begin{multicols}{2}
 64 of 92 dropped a study plan last semester, 30 of them twice or more
 (Figure~\ref{fig:journey}). The interviews show the same story from the inside:
 27 of 30 had made a plan, 21 of 30 dropped it or cut part of it, and 17 of those
@@ -91,13 +128,13 @@ started again (Figure~\ref{fig:plans}). 12 of 30 had already abandoned a planner
 app, Notion most often. Students do not lack plans. They lack plans that survive
 a bad week.
 
-\begin{figure}[!t]
+\begin{figure}[H]
 \fig{\figJourney}
 \caption{Plans break at three points in a semester.}
 \label{fig:journey}
 \end{figure}
 
-\begin{figure}[!t]
+\begin{figure}[H]
 \fig{\svPlans}
 \caption{21 of 30 interviewees dropped or cut their plan; 17 started again.}
 \label{fig:plans}
@@ -107,17 +144,22 @@ The break is not spread evenly. Dropping or cutting a plan came up for 5 of 6
 first years, 6 of 8 second years and 7 of 9 third years, but for 3 of 7 fourth
 years, who more often described a system that already worked for them.
 
-\begin{figure*}[!t]
+\end{multicols}
+\begin{figure}[H]
 \fig{\figSemester}
 \caption{When midterms hit, the plan should bend in one tap instead of breaking.}
 \label{fig:semester}
-\end{figure*}
+\end{figure}
+\begin{multicols}{2}
 
 \finding{Re-plan, don't remind}{A restart must be cheap and a lapse must cost
 nothing. Plux re-plans around the bad week instead of sending a reminder about
 the plan that broke (Figure~\ref{fig:semester}).}
 
+\end{multicols}
+
 \section{Few test themselves}
+\begin{multicols}{2}
 58 of 92 took no mock or timed set in the last three months, and 33 of 92 did
 nothing towards their goal in that time. Practice problems are still the most
 wanted format (39 of 92), ahead of notes or books (36) and full lectures (31).
@@ -130,12 +172,15 @@ avoiding practice came up for 9 of 30.
 \finding{Timed proof}{Plux turns each goal into short, timed checks
 and mocks, and calls a skill proven only from tested answers.}
 
+\end{multicols}
+
 \section{AI chat is already the tutor}
+\begin{multicols}{2}
 72 of 92 study with an AI chat tool and 63 with YouTube; coaching reaches 7
 (Figure~\ref{fig:tools}). Online courses barely land: 72 of 92 have never taken
 one, for credit or without.
 
-\begin{figure}[!t]
+\begin{figure}[H]
 \fig{\figWaffles}
 \caption{Eight in ten already study with an AI chat tool.}
 \label{fig:tools}
@@ -149,7 +194,10 @@ used for answers or explanations.
 programme's rules, minor eligibility or past papers, and it cannot tell what this
 student has shown they can do. That is where Plux has to earn its place.}
 
+\end{multicols}
+
 \section{Interest and grades pull apart}
+\begin{multicols}{2}
 Only 38 of 92 score best in the subject they care about most; 22 score better
 elsewhere and 17 score well in nothing yet. 48 of 92 have been pushed towards a
 strength outside their interests, and 57 of 92 would follow their interest even
@@ -164,7 +212,8 @@ poorly understood: 26 of 92 are unsure of the rules and 15 are not eligible.
 they have shown side by side, computes eligibility instead of assuming it, and
 shows what an elective leads to before the choice.}
 
-\begin{table*}[!t]
+\end{multicols}
+\begin{table}[H]
 \caption{Each decision rests on a survey size and an interview reason. Survey counts are out of 92; interview counts are out of 30.}
 \label{tab:decisions}
 \begin{tabularx}{\textwidth}{@{}L{0.28\textwidth} L{0.27\textwidth} Y@{}}
@@ -181,21 +230,25 @@ Compute eligibility; explain minors & 26 unsure of the minor rules & not asked \
 Accept Hinglish & not asked & heard, not counted \\
 \bottomrule
 \end{tabularx}
-\end{table*}
+\end{table}
 
 \section{Time is thin}
+\begin{multicols}{2}
 75 of 92 study under ten hours a week outside class, and 25 of 92 study two hours
 or less. A weekly plan that asks for more than the student has is a plan that will
 be dropped.
 
+\end{multicols}
+
 \section{Themes, money, commitment}
+\begin{multicols}{2}
 Across all 30, the most common themes were a disrupted plan (21 of 30), timed
 practice (17), competing goals (13) and active recall (13)
 (Figure~\ref{fig:themes}). Engineering students raised plan disruption most (12 of
 20); science students raised active recall most (5 of 6); in other programmes,
 competing goals came up for all 4.
 
-\begin{figure}[!t]
+\begin{figure}[H]
 \fig{\svThemes}
 \caption{A disrupted plan is the most common theme, for 21 of 30.}
 \label{fig:themes}
@@ -214,7 +267,10 @@ students who think in Hinglish or Hindi, real work that no course records (side
 projects, contest ratings), and home-made ways to check progress. We treat these
 as hypotheses for the usefulness check, not findings.
 
+\end{multicols}
+
 \section{What this means for Plux}
+\begin{multicols}{2}
 
 
 Read together, the two sources tell one story. A student starts with a goal,
@@ -223,7 +279,10 @@ they are. They reach for a chat tool that does not know their degree. Plux is
 built for that student: a plan that survives the week, proof from tested answers,
 and a buddy that knows the programme's rules (Table~\ref{tab:decisions}).
 
+\end{multicols}
+
 \section{Method and limits}
+\begin{multicols}{2}
 \aside{Limits}{Both sources come from one institute and are self-selected, so the shares
 describe our sample, not all students. The survey skews to second and third year.
 Interview counts depend on coding: what counts as a ``partial'' drop, one
@@ -235,4 +294,5 @@ Survey counts are rebuilt from the private response file by a script kept in
 the repository; the file itself never enters it. The interview file holds coded
 fields only. Every number in this summary can be traced to one of the two.
 
+\end{multicols}
 \end{document}
