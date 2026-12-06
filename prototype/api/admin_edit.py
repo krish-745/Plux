@@ -240,6 +240,7 @@ class ProfileEdit(BaseModel):
     remaining_open_electives: int | None = None  # 6.4: Adobe case 2, fewer elective slots left
     self_declared_skills: dict[str, float] | None = None
     preferred_modalities: list[str] | None = None  # how she learns: short_video, reading, practice (first leads)
+    cgpa: float | None = None  # 0 to 10; sets cgpa_known. Re-plans, so CGPA rules (minor eligibility) follow
 
 
 def _known(w: World, sid: str) -> None:
@@ -250,10 +251,14 @@ def _known(w: World, sid: str) -> None:
 def _profile_problem(w: World, sid: str, changes: dict) -> str | None:
     """Why a profile change can't be made, or None. Shared by the API and the database viewer (T186)."""
     if not changes:
-        return "Nothing to change: send at least one of goal_id, weekly_hours_available, year, self_declared_skills."
+        return ("Nothing to change: send at least one of goal_id, weekly_hours_available, year, current_semester, "
+                "remaining_open_electives, self_declared_skills, preferred_modalities, cgpa.")
     hrs = changes.get("weekly_hours_available")
     if hrs is not None and not (math.isfinite(hrs) and 0 < hrs <= 80):
         return "Weekly hours must be above 0 and at most 80."
+    cg = changes.get("cgpa")
+    if cg is not None and not (math.isfinite(cg) and 0 <= cg <= 10):
+        return "CGPA must be between 0 and 10."
     if "year" in changes and not 1 <= changes["year"] <= (w.profile(sid).last_semester + 1) // 2:
         return f"Year must be between 1 and {(w.profile(sid).last_semester + 1) // 2}."
     if "current_semester" in changes and not 1 <= changes["current_semester"] <= w.profile(sid).last_semester:
@@ -300,6 +305,8 @@ def edit_student(sid: str, body: ProfileEdit) -> dict:
         problem = _profile_problem(w, sid, changes)
         if problem:
             _refuse(problem)
+        if "cgpa" in changes:
+            changes["cgpa_known"] = True  # audit before/after carry both: an undisclosed CGPA reads cgpa_known false
         try:
             out = w.admin_set_profile(sid, changes)
         except PlanInvalid as e:

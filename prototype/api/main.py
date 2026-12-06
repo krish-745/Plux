@@ -823,8 +823,19 @@ def profile_update(sid: str, body: onboarding.ProfileUpdate) -> dict:
     if only_hours:  # Part 4 §4.7: an hours change is a student change that can be undone
         return _ui_change(sid, "set_hours", {"hours_per_week": body.hours_per_week})
     before = planlog.inputs_of(w, _sid(sid))
+    was = w.profile(sid).model_copy(deep=True)
     out = onboarding.profile_update(w, sid, body)
-    planlog.record(w, sid, out, origin="student_ui", kind="profile", control="log_only", before=before)
+    if "error" in out:  # kept a 200: the frontend reads `error` in the body as a refusal (riffs plan/you saveCgpa)
+        return {**reasons.scrub(out), "change": None}
+    now = w.profile(sid)
+    # what changed, before and after (the log row was {} for a CGPA change); grades are listed by course only
+    payload = {k: {"before": getattr(was, k), "after": getattr(now, k)}
+               for k in ("cgpa", "cgpa_known", "weekly_hours_available", "next_sem_credit_headroom")
+               if getattr(was, k) != getattr(now, k)}
+    if body.grades:
+        payload["grades_for"] = sorted(body.grades)
+    planlog.record(w, sid, out, origin="student_ui", kind="profile", control="log_only", before=before,
+                   payload=payload)
     return {**reasons.scrub(out), "change": views.change_card(w, sid, out["version"]) if out.get("changed") else None}
 
 
