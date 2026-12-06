@@ -53,21 +53,26 @@
 \vfill
 {\plxNote\color{fsInk2}Every number in this report comes from a dated file in the submission. Where a result does not exist yet, the report says so in a grey box.\par}
 \clearpage
-{\setlength{\parskip}{1pt}\tableofcontents}
+{\setlength{\parskip}{1pt}\setcounter{tocdepth}{1}\tableofcontents}
 \clearpage
 
 % ---------------- main content: at most 20 pages ----------------
 \twocolumn
 \pagenumbering{arabic}
+\plxinflowsections
+\plxopener{The student and the data}
 \input{sections/1-problem}
 \input{sections/2-data}
+\plxopener{Plans that fit and move}
 \input{sections/3-personalisation}
 \input{sections/4-adaptation}
+\plxopener{Proof and the experience}
 \input{sections/5-mastery}
 \input{sections/6-experience}
+\plxopener{Built, tested and honest}
 \input{sections/7-engineering}
 \input{sections/8-evaluation}
-\section*{References}
+\section*{References}\addcontentsline{toc}{section}{References}
 \begingroup\setlength{\parskip}{0pt}
 \renewcommand{\refname}{}\vspace{-2\baselineskip}
 \begin{thebibliography}{9}\setlength{\itemsep}{1pt}

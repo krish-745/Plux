@@ -95,7 +95,7 @@
 % (LaTeX picks the next page's top floats right after a shipout).
 \gdef\plx@openpg{-1}\gdef\plx@restore{0}
 \AddToHook{shipout/before}{\ifnum\c@page=\plx@openpg\relax\gdef\plx@restore{1}\fi}
-\AddToHook{shipout/after}{\if1\plx@restore\setcounter{topnumber}{3}\setcounter{dbltopnumber}{2}\gdef\plx@restore{0}\gdef\plx@openpg{-1}\fi}
+\AddToHook{shipout/after}{\if1\plx@restore\setcounter{topnumber}{3}\setcounter{dbltopnumber}{2}\global\let\@texttop\relax\gdef\plx@restore{0}\gdef\plx@openpg{-1}\fi}
 \newcommand{\plx@band}[2]{% #1 number text, #2 title
   \ifcsname plx@img@\detokenize{#2}\endcsname\edef\plx@i{\csname plx@img@\detokenize{#2}\endcsname}\else\def\plx@i{adapt}\fi
   \sbox\plx@headbox{\includegraphics[width=210mm]{sys/head-\plx@i}}\global\plx@bandh\ht\plx@headbox
@@ -138,7 +138,7 @@
   \setlength{\plx@drop}{\dimexpr\plx@bandh+5mm-1in-\voffset-\topmargin-\headheight-\headsep+2.6mm-\baselineskip-\parskip\relax}%
   \ifdim\plx@drop<0pt\setlength{\plx@drop}{0pt}\fi
   \global\advance\@colroom-\plx@drop \global\advance\@colht-\plx@drop \global\advance\vsize-\plx@drop
-  \xdef\@texttop{\noexpand\vskip\the\plx@drop\relax\noexpand\global\noexpand\let\noexpand\@texttop\noexpand\relax}%
+  \xdef\@texttop{\noexpand\vskip\the\plx@drop\relax}% used by every column of this page; reset at its shipout
   \thispagestyle{opener}%
   % the band is drawn by a zero-size box, so text starts exactly at the drop:
   % 5 mm under the 31 mm band
