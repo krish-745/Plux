@@ -2,9 +2,13 @@
  * Decision 6: onboarding autopilot. One of the demo students' own profile (their GET /api/students row) is turned into
  * the answers each onboarding step takes, so the flow can be shown filled in step by step. Flow plays them through the
  * real cards and never starts a draft or finishes one, so no new student is made; at the end the app opens as that
- * student. Steps the row says nothing about (the teach pick, the quick check) take the skip answer.
+ * student. The quick check takes the skip answer. The teach step picks a course the student has done, and the
+ * test-out on it is live: Prove it is pressed for them, and whoever is presenting answers the three questions.
+ * The test-out runs on its own onboarding draft (pilotDraft), which is never finished, so those answers stay on the
+ * draft and never reach the student's record or scores. The replay asks each student the same questions every time.
  */
 import { get } from '@/api/client'
+import { saveStep, startDraft } from './api'
 import { DEMO_STUDENTS } from '@/api/demoStudents'
 import { goal, LEARN_BY, NOT_SURE, parseProgramme, programme, VOICES } from './script'
 import { t } from './copy'
@@ -21,6 +25,22 @@ export function pilotOf(text: string): string | null {
 
 const SESSION = 25
 
+/** The course each walk-through student offers to teach a junior: one they've done, that points at their goal
+ *  (names as GET /teachable gives them, for their own programme). */
+export const PROVE: Record<string, string> = {
+  N01: 'Foundations of Programming',
+  C011: 'Probability and Stochastic Processes',
+  S037: 'Data Structure'
+}
+
+/** A draft for the replay's test-out only: their programme and semester, so the offered courses are theirs.
+ *  It is never finished. */
+export async function pilotDraft(row: PilotRow): Promise<string> {
+  const d = await startDraft()
+  if (row.programme) await saveStep(d.id, 'background', { programme: row.programme, semester: Math.min(8, Math.max(1, Math.round(row.semester ?? 1))) })
+  return d.id
+}
+
 /** Every step's answer, keyed by the step's name in Flow, from the student's row. */
 export function pilotAnswers(row: PilotRow): Record<string, Logged> {
   const lead = row.goal_id || NOT_SURE
@@ -33,7 +53,8 @@ export function pilotAnswers(row: PilotRow): Record<string, Logged> {
   return {
     who: { v: row.id, said: row.id },
     consent: { v: undefined, said: t('consentGo') },
-    teach: { v: null, said: t('teachNone') },
+    teach: PROVE[row.id] ? { v: PROVE[row.id], said: PROVE[row.id] } : { v: null, said: t('teachNone') },
+    teachOffer: { v: true, said: t('teachGo') },
     goals: { v: [lead, []], said: leadName },
     // only asked when the goal isn't one Funda can plan; the first plannable goal stands in
     sharpen: { v: goal(lead)?.mapped ? lead : 'GOAL_SDE', said: goal(goal(lead)?.mapped ? lead : 'GOAL_SDE')?.name },

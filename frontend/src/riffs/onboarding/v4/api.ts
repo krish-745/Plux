@@ -36,7 +36,9 @@ export const nextCheck = (id: string) => post<Record<string, unknown>>(`${at(id)
 /** The test-out (prototype/api/onboarding_v4.py): subjects with enough trusted questions, the strength, then its items. */
 export interface Teachable { code: string; name: string; semester?: number | null; questions?: number }
 export const teachableLive = (id: string) => get<{ subjects: Teachable[] }>(`${at(id)}/teachable`).then((r) => r.subjects ?? [])
-export const saveTeach = (id: string, code: string | null) => post<{ saved: string; code: string | null }>(`${at(id)}/teach`, { code })
+/** `replayOf`: a walk-through student's replay (autopilot), so the test-out asks that student the same questions each time. */
+export const saveTeach = (id: string, code: string | null, replayOf?: string) =>
+  post<{ saved: string; code: string | null }>(`${at(id)}/teach`, replayOf ? { code, replay_of: replayOf } : { code })
 export const nextTestout = (id: string) => post<Record<string, unknown>>(`${at(id)}/testout/next`)
 export const answerTestout = (id: string, body: CheckAnswerBody) => post<Record<string, unknown>>(`${at(id)}/testout/answer`, body)
 export interface CheckAnswerBody { item_id: string; response: number | number[] | string | null; dont_know: boolean; seconds: number }

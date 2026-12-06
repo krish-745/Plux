@@ -47,7 +47,7 @@ import { post } from '@/api/client'
 import { confirmRows, toEditRows, uploadFailed, uploadTranscript, type EditRow, type UploadOut } from './transcript'
 import { Background, Consent, Cores, Goals, Grades, Offer, One, Results, Review, Sharpen, Skip, Teach, Time, Voice } from './Cards'
 import { t } from './copy'
-import { pilotAnswers, pilotChip, pilotOf, pilotRow } from './autopilot'
+import { pilotAnswers, pilotChip, pilotDraft, pilotOf, pilotRow, type PilotRow } from './autopilot'
 import { DEMO_STUDENTS, demoLocked } from '@/api/demoStudents'
 import type { CardFace } from '@/base/pass/badge'
 import {
@@ -143,6 +143,7 @@ export default function Flow() {
      answer after PILOT_MS. No draft is started or finished, so no new student is made; the app opens as that student. */
   const pilot = useRef<Record<string, Logged> | null>(null)
   const pilotSid = useRef<string | null>(null)
+  const pilotFrom = useRef<PilotRow | null>(null)
   const step = useRef('')
   const autoFill = (answer: (a: Logged) => void) => {
     const a = pilot.current?.[step.current]
@@ -288,7 +289,7 @@ export default function Flow() {
   /** A run of questions on the left, Plux large beside them. Returns the answers. */
   /** `route` picks the live source: 'check' is the draft's check, 'testout' the strength's test-out (needs the teach
    *  step saved first), null stays on the samples. Each question falls back to its sample alone and asks live again next. */
-  async function check(queue: Item[], label: (i: number, item: Item) => string, stop?: (as: Answer[]) => boolean, route: 'check' | 'testout' | null = 'check'): Promise<Answer[]> {
+  async function check(queue: Item[], label: (i: number, item: Item) => string, stop?: (as: Answer[]) => boolean, route: 'check' | 'testout' | null = 'check', draft: string | null = draftId.current): Promise<Answer[]> {
     const again = replayed()
     if (again) return again.v as Answer[]
     const r = runRef.current
@@ -302,10 +303,10 @@ export default function Flow() {
     for (let n = 0; n < queue.length; n++) {
       let item = queue[n]!
       let live = false
-      if (route && draftId.current) {
+      if (route && draft) {
         try {
           await saving.current
-          const next = await nextLive(draftId.current)
+          const next = await nextLive(draft)
           alive(r)
           if (next.done) break
           const subject = typeof next.subject === 'object' && next.subject ? (next.subject as Record<string, unknown>).name : undefined
@@ -325,9 +326,9 @@ export default function Flow() {
       let correct: boolean | undefined
       const dontKnow = pick === DONT
       let shown = ''
-      if (live && draftId.current) {
+      if (live && draft) {
         try {
-          const result = await answerLive(draftId.current, checkAnswerBody(item, pick, dontKnow, (Date.now() - askedAt) / 1000))
+          const result = await answerLive(draft, checkAnswerBody(item, pick, dontKnow, (Date.now() - askedAt) / 1000))
           alive(r)
           correct = result.correct === true
           shown = typeof result.answer === 'string' ? result.answer : typeof result.answer === 'number' ? String(result.answer) : ''
@@ -446,6 +447,7 @@ export default function Flow() {
             if (!row) { setHeroNote(t('pilotDown', { sid: demo })); listen.current = hero; setComposer({ placeholder: t('helloHint'), off: false, suggestions: chips }); return }
             pilot.current = pilotAnswers(row)
             pilotSid.current = demo
+            pilotFrom.current = row
             take(demo)
           })
           return true
@@ -504,15 +506,22 @@ export default function Flow() {
       const go = await ask<boolean>((done) => <Offer go={t('teachGo')} later={t('teachLater')} onPick={(g) => done(g, g ? t('teachGo') : t('teachLater'))} />)
       if (go) {
         /* Live when the topic is one the backend can test out (GET /teachable, then POST /teach); else the samples. */
+        /* A replay (autopilot) runs its test-out on a draft of its own that is never finished (autopilot.ts). */
         let route: 'testout' | null = null
-        if (draftId.current) {
-          try {
-            const code = teachCode(topic, await within(teachableLive(draftId.current)))
+        let td = draftId.current
+        try {
+          if (!td && pilotFrom.current) td = await within(pilotDraft(pilotFrom.current), 6000)
+          alive(run)
+          if (td) {
+            const code = teachCode(topic, await within(teachableLive(td)))
             alive(run)
-            if (code) { await saveTeach(draftId.current, code); route = 'testout' }
-          } catch (e) { if (e === ABORT) throw e }
-        }
-        const answers = await check(testoutQueue(topic), (i) => t('checkWhere', { subject: topic, at: i + 1, n: TESTOUT_N }), undefined, route)
+            if (code) { await saveTeach(td, code, pilotSid.current ?? undefined); route = 'testout' }
+          }
+        } catch (e) { if (e === ABORT) throw e }
+        /* the live test-out asks TESTOUT_N questions; the sample queue only stands in when a question can't load */
+        const own = testoutQueue(topic)
+        const queue = route && own.length < TESTOUT_N ? testoutQueue(TEACHABLE[0]!) : own
+        const answers = await check(queue, (i) => t('checkWhere', { subject: topic, at: i + 1, n: TESTOUT_N }), undefined, route, td)
         const proof = testoutProof(answers)
         p.current.proof = proof
         const right = answers.filter(isRight).length
@@ -769,6 +778,7 @@ export default function Flow() {
     pendingEdit.current = text
     pilot.current = null
     pilotSid.current = null
+    pilotFrom.current = null
     cards.current.clear()
     listen.current = null
     answerQ.current = null

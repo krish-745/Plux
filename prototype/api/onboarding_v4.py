@@ -80,10 +80,16 @@ def get_teachable(draft_id: str, programme: str | None = None) -> dict:
 
 class Teach(BaseModel):
     code: str | None = Field(None, max_length=20)
+    # A walk-through student's onboarding replay (the frontend's autopilot): the test-out asks the same questions on
+    # every replay of that student, so a presenter can rehearse them. The replay's draft is never finished, so its
+    # answers never reach that student's record.
+    replay_of: str | None = Field(None, max_length=10)
 
 
 @router.post("/{draft_id}/teach")
 def save_teach(draft_id: str, body: Teach) -> dict:
+    from prototype.api.config import DEMO_STUDENTS
+
     d = O._open(draft_id)
     w = world()
     facts = dict(d["facts"] or {})
@@ -91,8 +97,11 @@ def save_teach(draft_id: str, body: Teach) -> dict:
         offered = {r["code"] for r in teachable(w, O._prog(w, facts))}
         if body.code not in offered:
             raise HTTPException(422, "pick one of the subjects offered, or none")
+    if body.replay_of is not None and body.replay_of not in DEMO_STUDENTS:
+        raise HTTPException(422, "only a walk-through student's answers can be replayed")
     old = ((facts.get("teach") or {}).get("value") or {}).get("code")
-    facts["teach"] = {"value": {"code": body.code}, "source": "you_said", "at": O._now()}
+    value = {"code": body.code, **({"replay_of": body.replay_of} if body.replay_of else {})}
+    facts["teach"] = {"value": value, "source": "you_said", "at": O._now()}
     if old != body.code:
         facts.pop("testout", None)  # a new strength starts its own test-out
     O._save(draft_id, facts=facts)
@@ -146,7 +155,9 @@ def testout_next(draft_id: str) -> dict:
     sub = _subject(w, code)
     ts = _testout(facts)
     ans = _answers(sub, ts)
-    item = None if ts.get("done") or len(ans) >= TESTOUT_N else D.next_item(sub, ans, draft_id)
+    replay_of = ((facts.get("teach") or {}).get("value") or {}).get("replay_of")
+    seed = f"replay:{replay_of}:{code}" if replay_of else draft_id  # a replay asks the same questions every time
+    item = None if ts.get("done") or len(ans) >= TESTOUT_N else D.next_item(sub, ans, seed)
     if item is None:
         ts["done"], ts["current"] = True, None
         _put(draft_id, facts, ts)

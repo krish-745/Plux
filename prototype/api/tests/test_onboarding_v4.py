@@ -88,3 +88,35 @@ def test_skipping_the_check_after_one_answer_still_finishes(client):
     assert client.post(f"{O}/{d}/check/next").json()["done"] is True
     out = _finish(client, d)
     assert out["student_id"]
+
+
+def test_a_walk_through_replay_asks_the_same_test_out_and_leaves_the_student_alone(client):
+    """The onboarding replay of a walk-through student (frontend autopilot): two separate drafts with replay_of ask the
+    same questions in the same order, so a presenter can rehearse them; an unknown student can't be replayed; and the
+    draft is never finished, so the student's own evidence doesn't move."""
+    from prototype.api import db
+    from prototype.api.config import DEMO_STUDENTS
+
+    sid = DEMO_STUDENTS[0]
+
+    def evidence():
+        with db.cursor() as cur:
+            cur.execute("SELECT to_regclass('evidence_log') IS NOT NULL AS ok")
+            if not cur.fetchone()["ok"]:
+                return 0  # no evidence written yet in this database
+            cur.execute("SELECT count(*) AS n FROM evidence_log WHERE student_id=%s", (sid,))
+            return cur.fetchone()["n"]
+
+    before = evidence()
+    runs = []
+    for _ in range(2):
+        d = client.post(O).json()["id"]
+        _patch(client, d, "background", {"programme": PROGRAMME, "semester": 3})
+        code = client.get(f"{O}/{d}/teachable").json()["subjects"][0]["code"]
+        assert client.post(f"{O}/{d}/teach", json={"code": code, "replay_of": "NOBODY9"}).status_code == 422
+        assert client.post(f"{O}/{d}/teach", json={"code": code, "replay_of": sid}).status_code == 200
+        asked, summary = _testout(client, d)
+        assert summary["asked"] == 3 and summary["right"] == 3
+        runs.append(asked)
+    assert runs[0] == runs[1]
+    assert evidence() == before
