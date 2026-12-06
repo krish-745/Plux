@@ -91,3 +91,35 @@ def test_outside_claims_come_back_apart(world):
     _, outside = R.extend_card_leaves({}, kg)
     assert outside.get("customer_interviews") and outside.get("q_market_making")
     assert not any(s in kg.micro for skills in outside.values() for s in skills)
+
+
+def test_profile_diagnostic_is_a_deterministic_prior_never_proof(world):
+    """Fix 2: the profile's earlier diagnostic moves the topic's prior (a calibration check), never proof."""
+    from experiments.prototype_1_3 import diagnostic
+    from experiments.prototype_1_3.event_store import Store as EventStore
+    from experiments.prototype_1_3.schemas import Calibration, StudentProfile
+
+    kg, _ = world
+    raw, p = _profile(world, "C011")
+    assert raw["diagnostic"] and p["prior_diagnostic"]
+    leaf, score = next(iter(p["prior_diagnostic"].items()))
+    store = EventStore.__new__(EventStore)
+    store.kg, store.calib = kg, Calibration()
+    with_prior = store.topic_prior(StudentProfile(**p), leaf)
+    without = store.topic_prior(StudentProfile(**{**p, "prior_diagnostic": {}}), leaf)
+    assert with_prior.check_belief is not None and with_prior.check_belief.check_id == diagnostic.PROFILE_CHECK_ID
+    assert without.check_belief is None
+    assert not with_prior.proficiency_demonstrated and with_prior.assessments_taken == without.assessments_taken
+    again = store.topic_prior(StudentProfile(**p), leaf)
+    assert again.model_dump() == with_prior.model_dump()  # deterministic
+    hi = diagnostic.apply_prior(without, 1.0, store.calib)
+    lo = diagnostic.apply_prior(without, 0.0, store.calib)
+    assert hi.check_belief.p_mastery > lo.check_belief.p_mastery
+
+
+def test_every_profile_with_a_mapped_diagnostic_gets_a_prior(world):
+    _, c2l = world
+    for sid in R.student_ids(STUDENTS):
+        raw, p = _profile(world, sid)
+        mapped = [d for d in raw.get("diagnostic") or [] if c2l.get(d["card"]) and d.get("score_pct") is not None]
+        assert bool(mapped) == bool(p["prior_diagnostic"]), sid

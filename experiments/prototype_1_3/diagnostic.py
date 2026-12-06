@@ -7,6 +7,7 @@ from experiments.prototype_1_3.schemas import Calibration, CheckBelief, Evidence
 CHECK_SIZE = 3
 RESTART_DAYS = 14
 FIRST_CHECK_ID = "onboarding"
+PROFILE_CHECK_ID = "profile_diagnostic"  # an earlier diagnostic carried by a seed profile: prior evidence
 RESTART_PREFIX = "restart:"
 
 BELIEF_FIELDS = {"alpha", "beta", "p_mastery", "last_timestamp_days", "stability_days"}
@@ -38,3 +39,15 @@ def project(state: SkillKTState, now: float | None, calib: Calibration) -> Skill
     calibrated = state.model_copy(update=check.model_dump(include=BELIEF_FIELDS))
     calibrated = kt.project_state_at(calibrated, now, calib) if now is not None else kt._gates(calibrated, calib)
     return practice.model_copy(update=calibrated.model_dump(include=PLANNING_FIELDS))
+
+
+def apply_prior(state: SkillKTState, score: float, calib: Calibration, check_id: str = PROFILE_CHECK_ID) -> SkillKTState:
+    """An earlier diagnostic score in [0, 1] as one calibration round of CHECK_SIZE answers, correct ones first:
+    round(score x CHECK_SIZE) right. Deterministic; informs planning like a placement check and never proof."""
+    right = round(max(0.0, min(1.0, score)) * CHECK_SIZE)
+    for k in range(CHECK_SIZE):
+        event = EvidenceEvent(event_id=0, student_id="", node_id=state.skill_id, item_id=f"{check_id}:{state.skill_id}:{k}",
+                              signal_type="diagnostic_quiz", raw_score=100.0 if k < right else 0.0,
+                              timestamp_days=0.0, calibration_check=check_id)
+        state = apply(state, event, calib)
+    return state

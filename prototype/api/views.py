@@ -364,7 +364,8 @@ def model(w: World, sid: str) -> dict:
     for t, s in states.items():
         has = s.assessments_taken > 0
         claimed = t in p.self_declared_skills
-        if not (has or claimed or t in this_week):
+        prior = p.prior_diagnostic.get(t)  # an earlier diagnostic from the seed profile: prior evidence, never proof
+        if not (has or claimed or t in this_week or prior is not None):
             continue
         rows.append({
             "topic": t,
@@ -375,8 +376,10 @@ def model(w: World, sid: str) -> dict:
             "progress": progress(s),
             "bar": strength.bar(raw[t], s),  # S3: fades with the clock
             "claimed_level": p.self_declared_skills.get(t),
-            "evidence_source": "your checks" if has else ("you said" if claimed else None),
+            "evidence_source": "your checks" if has else ("you said" if claimed else
+                                                          ("earlier diagnostic" if prior is not None else None)),
             "strength": "strong" if s.proficiency_demonstrated else ("medium" if has else ("weak" if claimed else None)),
+            "prior_diagnostic": round(prior * 100) if prior is not None else None,
         })
     order = {"proven": 0, "practising": 1, "you_said_so": 2, "not_started": 3}
     rows.sort(key=lambda r: (order.get(r["state"], 9), not r["for_goal"], r["name"]))

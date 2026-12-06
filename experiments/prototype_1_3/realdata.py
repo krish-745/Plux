@@ -532,6 +532,13 @@ def profile_dict(p: dict, kg: KnowledgeGraph, c2l: dict[str, list[str]], aliases
     for cl in p.get("skill_claims", []):
         for lf in c2l.get(cl["card"], []):
             claims[lf] = max(claims.get(lf, 0.0), CLAIM_LEVEL[cl["level"]])
+    scores: dict[str, list[float]] = {}
+    for d in p.get("diagnostic") or []:  # an earlier diagnostic: per card score, a prior on each of its leaves
+        if d.get("score_pct") is None:
+            continue
+        for lf in c2l.get(d["card"], []):
+            scores.setdefault(lf, []).append(float(d["score_pct"]) / 100.0)
+    prior_diagnostic = {lf: round(sum(v) / len(v), 3) for lf, v in sorted(scores.items())}
     cg = p["cgpa"]["value"]
     raw_goal = p["goal"].get("type")
     hours = c["hours_per_week"]["value"]
@@ -545,6 +552,7 @@ def profile_dict(p: dict, kg: KnowledgeGraph, c2l: dict[str, list[str]], aliases
         declared_goal_raw=raw_goal if raw_goal not in (None, "undecided") else None,
         completed_courses=done,
         self_declared_skills=claims,
+        prior_diagnostic=prior_diagnostic,
         remaining_open_electives=int(c["open_elective_slots_left"]["value"]),
         next_sem_credit_headroom=int(c["credit_headroom_next_sem"]["value"]),
         weekly_hours_available=float(hours) if hours is not None else 8.0,

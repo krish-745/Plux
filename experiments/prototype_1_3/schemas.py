@@ -123,6 +123,9 @@ class StudentProfile(BaseModel):
     courses_not_on_record: list[str] = []
     credits_done_by_term: dict[int, float] = {}  # earned credits documented in the academic record
     self_declared_skills: dict[str, float] = {}  # micro id -> claimed level in [0, 1]
+    # micro id -> score in [0, 1] on an earlier diagnostic the seed profile carries (prior evidence, not live): read
+    # into the topic's prior as a calibration check (diagnostic.PROFILE_CHECK_ID), so it moves planning, never proof
+    prior_diagnostic: dict[str, float] = {}
     remaining_open_electives: int = 2
     next_sem_credit_headroom: int = 20
     max_remaining_credits: float | None = Field(None, ge=0)  # a ceiling on the credits planned from this semester on; None = no ceiling
