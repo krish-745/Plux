@@ -1,0 +1,287 @@
+% figs-cards.tex: the app's own cards and icons, drawn for the product report. Load figstyle.tex first.
+% Macros: \cdAnatomy \cdLadder \cdLadderLoop \cdKinds \cdGlyphs \cdIconSet, plus \plIcon[colour]{name}{size}.
+%
+% Facts (origin/v2-final-demo):
+%  - card build, sizes, colours, proof looks: frontend/src/base/cards/{SkillCard.tsx,TaskCard.tsx,FoilCard.tsx,cards.css}
+%    (ratio 63:88, corner 12% of width, stock #1c1b19, families, the proof ladder's builds, proof marks as shapes)
+%  - proof words and values: frontend/src/base/journey.ts (PROOF_WORD, PROOF_VALUE, levelOf, evidenceLine)
+%  - proof rules: prototype/api/engine2/mastery.py and config.py (proven_bar 0.80, proven_min_items 2; due -> practising
+%    clears passes); Advanced = a hard item and a timed or interleaved pass (journey.ts, MOD-01)
+%  - proof glyphs: frontend/src/base/SkillCard.tsx (ProofGlyph)
+%  - the sample card and deck: frontend/src/base/cards/sample.ts (Recursion), frontend/src/riffs/cards/v2/Cards.tsx (task deck)
+%  - art: frontend/public/assets/cards/{skills-n,chalk-n,bg,kinds}/*.webp, converted to PNG in figs/cards/ (illustrations only;
+%    every word on a card is live text)
+%  - icons: frontend/src/base/icons/*.svg -> figs/icons/plux-icons.tex (vector paths)
+% Inside a card the app's tokens win (dark stock, family rims, uppercase task bands); outside, figstyle.tex rules.
+\usetikzlibrary{svg.path,fadings,shapes.misc,calc,arrows.meta}
+
+% ---------- icons ----------
+\input{figs/icons/plux-icons}
+\newlength{\plU}\let\plV\plU
+% \plIcon[colour]{name}{size in mm}: an icon from the Plux set, outline, stroke 2.5 on a 24 grid, centred on the text axis.
+\newcommand{\plIcon}[3][fsInk]{\begin{tikzpicture}[baseline={([yshift=-0.5ex]current bounding box.center)},x=#3mm/24,y=#3mm/24,line cap=round,line join=round,draw=#1,fill=#1]
+ \setlength{\plU}{#3mm}\setlength{\plU}{0.041667\plU}\useasboundingbox (0,0) rectangle (24,24);
+ \csname plIcon@#2\endcsname\end{tikzpicture}}
+% the same, placed inside a tikzpicture at a point (centre), size in mm
+\newcommand{\plIconAt}[4][fsInk]{\node[inner sep=0,anchor=center] at (#2) {\plIcon[#1]{#3}{#4}};}
+
+% ---------- card tokens (cards.css) ----------
+\definecolor{cdStock}{HTML}{1C1B19}\definecolor{cdStockNew}{HTML}{161917}
+\definecolor{cdPlate}{HTML}{24221F}\definecolor{cdPlateNew}{HTML}{1A1D1B}
+\definecolor{cdPaper}{HTML}{F4F1EC}\definecolor{cdCream}{HTML}{FFF8EC}
+\colorlet{cdSoft}{cdPaper!72!cdStock}\colorlet{cdFaint}{cdPaper!50!cdStock}
+\definecolor{cdFam}{HTML}{8FB8E8}       % family: Code and CS core
+\definecolor{cdGold}{HTML}{C99A46}\definecolor{cdGoldHi}{HTML}{E0B25C}
+\definecolor{cdAmber}{HTML}{D8A25E}     % --brand-amber
+\definecolor{cdBoard}{HTML}{1B211E}\definecolor{cdBoardRim}{HTML}{2A2620}
+\definecolor{cdTaskStock}{HTML}{15151A}
+\definecolor{ktStep}{HTML}{F2A43C}\definecolor{ktRecall}{HTML}{8E7CF2}\definecolor{ktCheckin}{HTML}{2FC0A6}
+\definecolor{ktMistake}{HTML}{EA5A4C}\definecolor{ktTeach}{HTML}{22302A}\definecolor{ktTeachRim}{HTML}{6B4F33}
+
+% ---------- proof marks (cards.css .kc-mark): shape first, so proof reads without colour ----------
+% \cdMark{x}{y}{state}{size}: 0 not started (empty ring) 1 you said so (dashed ring) 2 in progress (disc)
+% 3 shaky (faded disc) 4 proven (diamond) 5 advanced (gold star)
+\newcommand{\cdMark}[4]{\pgfmathsetmacro{\cmr}{#4/2}%
+ \ifcase#3 \draw[cdFaint,line width=0.6pt] (#1,#2) circle (\cmr);%
+ \or \draw[cdSoft,line width=0.7pt,dash pattern=on 1.2pt off 1.1pt] (#1,#2) circle (\cmr);%
+ \or \fill[cdSoft] (#1,#2) circle (\cmr);%
+ \or \fill[cdFaint] (#1,#2) circle (\cmr);%
+ \or \fill[cdPaper] (#1,#2) ++(0,\cmr) -- ++(\cmr,-\cmr) -- ++(-\cmr,-\cmr) -- ++(-\cmr,\cmr) -- cycle;%
+ \or \fill[cdGoldHi] (#1,#2) ++(90:\cmr*1.05) \foreach \k in {1,...,9}{ -- ++({90-\k*36}:{ifthenelse(mod(\k,2)==1,\cmr*0.62,\cmr*1.05)}) } -- cycle;%
+ \fi}
+% a cleaner star: points on two radii
+\newcommand{\cdStar}[4]{\fill[#4] ($(#1,#2)+(90:#3)$) \foreach \k in {1,...,9}{ -- ($(#1,#2)+({90+\k*36}:{ifthenelse(mod(\k,2)==1,#3*0.45,#3)})$) } -- cycle;}
+
+% ---------- the skill card, deck size ----------
+% \cdDeck{x}{y}{w}{state 0-5}{name}{art file}{chalk file}   (x,y) = lower-left corner, sizes in cm
+\newcommand{\cdDeck}[7]{\begin{scope}[shift={(#1,#2)}]
+ \pgfmathsetmacro{\cw}{#3}\pgfmathsetmacro{\ch}{#3*88/63}\pgfmathsetmacro{\cr}{#3*0.12}\pgfmathsetlengthmacro\cdTw{#3*0.84cm}\pgfmathsetmacro{\crw}{\cr*0.6}\pgfmathsetmacro{\crt}{\cr*0.75}
+ \pgfmathsetmacro{\wx}{\cw*0.05}\pgfmathsetmacro{\wt}{\ch*0.95}\pgfmathsetmacro{\wb}{\ch*0.21}
+ \ifnum#4=5 \pgfmathsetmacro{\wx}{0}\pgfmathsetmacro{\wt}{\ch}\pgfmathsetmacro{\wb}{0}\fi
+ % stock
+ \ifnum#4<2 \fill[cdStockNew,rounded corners=\cr cm] (0,0) rectangle (\cw,\ch);
+ \else\ifnum#4=4 \shade[top color=cdFam!16!cdStock,bottom color=cdStock,middle color=cdStock,rounded corners=\cr cm] (0,0) rectangle (\cw,\ch);
+ \else\ifnum#4=5 \fill[cdStock!85!cdGold,rounded corners=\cr cm] (0,0) rectangle (\cw,\ch);
+ \else \fill[cdStock,rounded corners=\cr cm] (0,0) rectangle (\cw,\ch);\fi\fi\fi
+ % art window with the family field
+ \begin{scope}\ifnum#4=5 \let\crx\cr\else\let\crx\crw\fi\clip[rounded corners=\crx cm] (\wx,\wb) rectangle (\cw-\wx,\wt);
+  \node[inner sep=0,anchor=center] at (\cw/2,{(\wt+\wb)/2}) {\pgfmathsetlengthmacro\cdtmp{(\wt-\wb)*1.0)*1cm}\includegraphics[height=\cdtmp]{figs/cards/bg_code.png}};
+  \ifnum#4<2 \fill[black,opacity=0.78] (0,0) rectangle (\cw,\ch);\fi
+  \ifnum#4=2 \fill[cdStock,opacity=0.2] (0,0) rectangle (\cw,\ch);\fi
+  \ifnum#4=5 \fill[black,opacity=0.9,path fading=north] (0,0) rectangle (\cw,\ch*0.55);\fi
+ \end{scope}
+ % the creature: chalk sketch before any proof, colour after; it breaks out of the window once proven
+ \ifnum#4<2 \node[inner sep=0] at (\cw/2,\ch*0.58) {\pgfmathsetlengthmacro\cdtmp{(\cw*0.8)*1cm}\includegraphics[width=\cdtmp]{figs/cards/#7}};
+ \else\ifnum#4<4 \node[inner sep=0] at (\cw/2,\ch*0.6) {\pgfmathsetlengthmacro\cdtmp{(\cw*0.78)*1cm}\includegraphics[width=\cdtmp]{figs/cards/#6}};
+ \else\ifnum#4=4 \node[inner sep=0] at (\cw/2,\ch*0.66) {\pgfmathsetlengthmacro\cdtmp{(\cw*1.0)*1cm}\includegraphics[width=\cdtmp]{figs/cards/#6}};
+ \else \node[inner sep=0] at (\cw/2,\ch*0.7) {\pgfmathsetlengthmacro\cdtmp{(\cw*1.12)*1cm}\includegraphics[width=\cdtmp]{figs/cards/#6}};\fi\fi\fi
+ % rim: hairline, the family band once proven, gold at Advanced
+ \ifnum#4<2 \draw[cdPaper!12!cdStockNew,line width=0.6pt,rounded corners=\cr cm] (0.02,0.02) rectangle (\cw-0.02,\ch-0.02);
+ \else\ifnum#4<4 \draw[cdPaper!16!cdStock,line width=0.6pt,rounded corners=\cr cm] (0.02,0.02) rectangle (\cw-0.02,\ch-0.02);
+ \else\ifnum#4=4 \draw[cdFam!78!black,line width={(\cw*0.024)*1cm},rounded corners={(\cr-\cw*0.012)*1cm}] (\cw*0.012,\cw*0.012) rectangle (\cw-\cw*0.012,\ch-\cw*0.012);
+ \else \draw[cdGold,line width={(\cw*0.028)*1cm},rounded corners={(\cr-\cw*0.014)*1cm}] (\cw*0.014,\cw*0.014) rectangle (\cw-\cw*0.014,\ch-\cw*0.014);\fi\fi\fi
+ % shaky: the same card, cooled and dimmed
+ \ifnum#4=3 \fill[cdStock!80!blue,opacity=0.42,rounded corners=\cr cm] (0,0) rectangle (\cw,\ch);\fi
+ % the name plate across the window's lower edge, with the proof mark
+ \pgfmathsetmacro{\py}{\ch*0.115}
+ \ifnum#4<2 \def\cdPl{cdPlateNew}\def\cdTx{cdSoft}\else\def\cdPl{cdPlate}\def\cdTx{cdPaper}\fi
+ \ifnum#4=5 \def\cdPl{cdStock!70!cdGold}\fi
+ \fill[\cdPl,rounded corners=1.4mm] (\cw*0.08,\py) rectangle (\cw*0.92,\py+0.62);
+ \ifnum#4=4 \draw[cdFam!70!cdPlate,line width=0.6pt,rounded corners=1.4mm] (\cw*0.08,\py) rectangle (\cw*0.92,\py+0.62);\fi
+ \ifnum#4=5 \draw[cdGold,line width=0.6pt,rounded corners=1.4mm] (\cw*0.08,\py) rectangle (\cw*0.92,\py+0.62);\fi
+ \node[anchor=west,inner sep=0,text=\cdTx,font=\bfseries] at (\cw*0.08+0.13,\py+0.31) {#5};
+ \ifnum#4=5 \cdStar{\cw*0.92-0.2}{\py+0.31}{0.14}{cdGoldHi}\else \cdMark{\cw*0.92-0.2}{\py+0.31}{#4}{0.22}\fi
+\end{scope}}
+
+% ---------- the skill card, full size (front) ----------
+% \cdFront{x}{y}{w}: the Recursion sample at Proven, Intermediate (sample.ts, done = 2)
+\newcommand{\cdFront}[3]{\begin{scope}[shift={(#1,#2)}]
+ \pgfmathsetmacro{\cw}{#3}\pgfmathsetmacro{\ch}{#3*88/63}\pgfmathsetmacro{\cr}{#3*0.12}\pgfmathsetlengthmacro\cdTw{#3*0.84cm}\pgfmathsetmacro{\crw}{\cr*0.6}\pgfmathsetmacro{\crt}{\cr*0.75}
+ \shade[top color=cdFam!16!cdStock,bottom color=cdStock,middle color=cdStock,rounded corners=\cr cm] (0,0) rectangle (\cw,\ch);
+ \pgfmathsetmacro{\wx}{\cw*0.045}\pgfmathsetmacro{\wt}{\ch-\cw*0.045}\pgfmathsetmacro{\wb}{\ch*0.47}
+ \begin{scope}\clip[rounded corners=\crw cm] (\wx,\wb) rectangle (\cw-\wx,\wt);
+  \node[inner sep=0] at (\cw/2,{(\wt+\wb)/2}) {\pgfmathsetlengthmacro\cdtmp{(\cw)*1cm}\includegraphics[width=\cdtmp]{figs/cards/bg_code.png}};\end{scope}
+ \coordinate (cdArt) at (\cw/2,\ch*0.75);
+ \node[inner sep=0] at (\cw/2,\ch*0.76) {\pgfmathsetlengthmacro\cdtmp{(\cw*0.92)*1cm}\includegraphics[width=\cdtmp]{figs/cards/skills-n_recursion.png}};
+ \draw[cdFam!78!black,line width={(\cw*0.018)*1cm},rounded corners={(\cr-\cw*0.009)*1cm}] (\cw*0.009,\cw*0.009) rectangle (\cw-\cw*0.009,\ch-\cw*0.009);
+ % plate
+ \pgfmathsetmacro{\py}{\ch*0.47-0.36}
+ \fill[cdPlate,rounded corners=1.6mm] (\cw*0.07,\py) rectangle (\cw*0.93,\py+0.72);
+ \draw[cdFam!70!cdPlate,line width=0.6pt,rounded corners=1.6mm] (\cw*0.07,\py) rectangle (\cw*0.93,\py+0.72);
+ \coordinate (cdPlateL) at (\cw*0.07,\py+0.36);
+ \node[anchor=west,inner sep=0,text=cdPaper,font=\bfseries] at (\cw*0.07+0.25,\py+0.36) {Recursion};
+ \foreach \k/\hh in {0/0.45,1/0.72,2/1.0}{\fill[\ifnum\k<2 cdFam\else cdPaper!16!cdPlate\fi,rounded corners=0.3pt]
+   (\cw*0.93-0.62+\k*0.15,\py+0.2) rectangle ++(0.09,0.32*\hh);}
+ \coordinate (cdPips) at (\cw*0.93-0.42,\py+0.36);
+ % the three moves: two done
+ \foreach \k/\t/\d in {0/Find the base case/1,1/Trace the call stack/1,2/Turn a loop into recursion/0}{
+  \pgfmathsetmacro{\my}{\py-0.42-\k*0.46}
+  \ifnum\d=1 \fill[cdFam] (\cw*0.08+0.1,\my) circle (0.085);\node[anchor=west,inner sep=0,text=cdPaper] at (\cw*0.08+0.28,\my) {\t};
+  \else \draw[cdPaper!35!cdStock,line width=0.6pt] (\cw*0.08+0.1,\my) circle (0.085);\node[anchor=west,inner sep=0,text=cdSoft] at (\cw*0.08+0.28,\my) {\t};\fi}
+ \coordinate (cdMoves) at (\cw*0.08+0.1,\py-0.86);
+ % the foot: stands on, shaky on, counts for
+ \pgfmathsetmacro{\fy}{\py-2.12}
+ \fill[black,opacity=0.28,rounded corners=1.6mm] (\cw*0.06,\fy-0.5) rectangle (\cw*0.94,\fy+0.42);
+ \pgfmathsetmacro{\fc}{\cw*0.88/3}
+ \foreach \k/\a/\b in {0/Stands on/Arrays,1/Shaky on/Deep stacks,2/Counts for/2 goals}{
+  \node[inner sep=0,text=cdFaint] at (\cw*0.06+\fc*\k+\fc/2,\fy+0.17) {\a};
+  \node[inner sep=0,text=cdPaper,font=\bfseries] at (\cw*0.06+\fc*\k+\fc/2,\fy-0.23) {\b};}
+ \coordinate (cdFoot) at (\cw*0.06,\fy);
+ % the line: course and proof mark
+ \node[anchor=west,inner sep=0,text=cdFaint] at (\cw*0.08,0.5) {CS 201};
+ \cdMark{\cw*0.92-0.12}{0.5}{4}{0.24}
+ \coordinate (cdLine) at (\cw*0.08,0.5);
+ \coordinate (cdMarkPt) at (\cw*0.92-0.12,0.5);
+\end{scope}}
+
+% ---------- the skill card's back: the Board's chalkboard and the card's record ----------
+\newcommand{\cdBackFace}[3]{\begin{scope}[shift={(#1,#2)}]
+ \pgfmathsetmacro{\cw}{#3}\pgfmathsetmacro{\ch}{#3*88/63}\pgfmathsetmacro{\cr}{#3*0.12}\pgfmathsetlengthmacro\cdTw{#3*0.84cm}\pgfmathsetmacro{\crw}{\cr*0.6}\pgfmathsetmacro{\crt}{\cr*0.75}
+ \fill[cdBoard,rounded corners=\cr cm] (0,0) rectangle (\cw,\ch);
+ \draw[cdBoardRim,line width={(\cw*0.03)*1cm},rounded corners={(\cr-\cw*0.015)*1cm}] (\cw*0.015,\cw*0.015) rectangle (\cw-\cw*0.015,\ch-\cw*0.015);
+ \node[inner sep=0] at (\cw/2,\ch*0.77) {\pgfmathsetlengthmacro\cdtmp{(\ch*0.4)*1cm}\includegraphics[height=\cdtmp]{figs/cards/chalk-n_recursion.png}};
+ \coordinate (bkArt) at (\cw/2,\ch*0.76);
+ \node[inner sep=0,text=cdPaper,font=\bfseries] (bkName) at (\cw/2,\ch*0.53) {Recursion};
+ \node[inner sep=0,text=cdFam!80!white] (bkWord) at (\cw/2,\ch*0.53-0.45) {Proven \textperiodcentered\ Intermediate};
+ \draw[cdPaper!22!cdBoard,line width=0.8pt,dash pattern=on 2pt off 2pt] (\cw*0.1,\ch*0.53-0.8) -- (\cw*0.9,\ch*0.53-0.8);
+ \node[inner sep=0,text=cdPaper!90!cdBoard] (bkR1) at (\cw/2,\ch*0.53-1.17) {Quick check \textperiodcentered\ 9 of 11 \textperiodcentered\ 5 Dec};
+ \node[inner sep=0,text=cdPaper!90!cdBoard] (bkR2) at (\cw/2,\ch*0.53-1.6) {Timed set \textperiodcentered\ 6 of 8 \textperiodcentered\ 3 Dec};
+ \node[inner sep=0,text=cdAmber,text width=\cdTw,align=center] (bkNext) at (\cw/2,\ch*0.1) {Next: Turn a loop into recursion \textperiodcentered\ 12 min};
+\end{scope}}
+
+% ---------- the task card, deck size ----------
+% \cdTask{x}{y}{w}{kind colour}{band word}{title}{emblem file}{teach? 0/1}
+\newcommand{\cdTask}[8]{\begin{scope}[shift={(#1,#2)}]
+ \pgfmathsetmacro{\cw}{#3}\pgfmathsetmacro{\ch}{#3*88/63}\pgfmathsetmacro{\cr}{#3*0.12}\pgfmathsetlengthmacro\cdTw{#3*0.84cm}\pgfmathsetmacro{\crw}{\cr*0.6}\pgfmathsetmacro{\crt}{\cr*0.75}
+ \fill[cdTaskStock,rounded corners=\cr cm] (0,0) rectangle (\cw,\ch);
+ \begin{scope}\clip[rounded corners=\crt cm] (\cw*0.036,\cw*0.036) rectangle (\cw-\cw*0.036,\ch-\cw*0.036);
+  \ifnum#8=1 \fill[ktTeach] (0,0) rectangle (\cw,\ch);
+  \else \shade[inner color=#4!55!cdCream,outer color=#4!62!cdTaskStock] (-\cw*0.3,-\ch*0.1) rectangle (\cw*1.3,\ch*1.25);
+   \foreach \a in {0,24,...,336}{\fill[white,opacity=0.07] (\cw/2,\ch*0.62) -- ++(\a:\ch) -- ++(\a+90:\ch*0.11) -- cycle;}\fi
+  \fill[cdTaskStock,opacity=0.92,path fading=north] (0,0) rectangle (\cw,\ch*0.5);
+  \fill[black,opacity=0.32] (0,\ch*0.885) rectangle (\cw,\ch);
+ \end{scope}
+ \ifnum#8=1 \draw[ktTeachRim,line width={(\cw*0.016)*1cm},rounded corners=\crt cm] (\cw*0.044,\cw*0.044) rectangle (\cw-\cw*0.044,\ch-\cw*0.044);\fi
+ \draw[white,opacity=0.1,line width=0.5pt,rounded corners=\cr cm] (0.02,0.02) rectangle (\cw-0.02,\ch-0.02);
+ \node[inner sep=0] at (\cw/2,\ch*0.58) {\pgfmathsetlengthmacro\cdtmp{(\cw*0.8)*1cm}\includegraphics[width=\cdtmp]{figs/cards/#7}};
+ \node[inner sep=0,text=#4!35!cdCream,font=\bfseries\addfontfeatures{LetterSpace=2}] at (\cw/2,\ch*0.94) {\MakeUppercase{#5}};
+ \node[inner sep=0,text=cdCream,font=\bfseries,text width=\cdTw,align=center,anchor=south] at (\cw/2,\ch*0.06) {#6};
+\end{scope}}
+
+% =================================================================== FIGURES
+
+% ---------- 1. Card anatomy: front and back, with the parts named ----------
+% facts: sample.ts (Recursion moves, foot, record, next), SkillCard.tsx (Plate, Lower, Back), cards.css
+\newcommand{\cdAnatomy}{\begin{tikzpicture}[x=1cm,y=1cm,fs]
+ \pgfmathsetmacro{\W}{6.6}
+ \cdFront{0}{0}{\W}
+ \cdBackFace{10.8}{0}{\W}
+ \tikzset{cdcall/.style={anchor=west,align=left,text width=3.55cm,inner sep=0}}
+ \node[cdcall] (a1) at (6.95,7.75) {\textbf{The creature,} one per skill. It breaks out of its window once proven.};
+ \draw[fs leader] ([xshift=-2pt]a1.west) -- (5.75,7.75);
+ \node[cdcall] (a2) at (6.95,5.5) {\textbf{Name plate.} Three bars show the level reached.};
+ \draw[fs leader] ([xshift=-2pt]a2.west) -- (6.0,5.2) -- (6.0,4.33);
+ \node[cdcall] (a3) at (6.95,3.25) {\textbf{Three checks,} filled when passed.};
+ \draw[fs leader] ([xshift=-2pt]a3.west) -- (5.9,3.25);
+ \node[cdcall] (a4) at (6.95,1.85) {\textbf{What it stands on,} and where it is still shaky.};
+ \draw[fs leader] ([xshift=-2pt]a4.west) -- (6.15,1.85);
+ \node[cdcall] (a5) at (6.95,0.5) {\textbf{Course and proof mark.} The mark is a shape.};
+ \draw[fs leader] ([xshift=-2pt]a5.west) -- (6.28,0.5);
+ \draw[fs flow=fsInk2,line width=0.8pt] (7.6,9.05) to[bend left=14] node[midway,above=1pt,text=fsInk2,inner sep=1pt] {turn over} (10.5,9.05);
+ \node[anchor=north west,text=fsInk2,inner sep=0] at (0,-0.25) {\textbf{Front}\enspace the Recursion sample, Proven at Intermediate};
+ \node[anchor=north west,text=fsInk2,inner sep=0] at (10.8,-0.25) {\textbf{Back}\enspace the record, written by code};
+\end{tikzpicture}}
+
+% ---------- 2. The proof ladder (variant A): six cards in a row, each rung a different build ----------
+% facts: SkillCard.tsx PROOF_WORD + LOOK, journey.ts (claimed reads Not started; PROOF_VALUE), mastery.py, config.py
+\newcommand{\cdLadderCell}[6]{% x state name word value rule
+ \cdDeck{#1}{0}{2.75}{#2}{#3}{skills-n_recursion.png}{chalk-n_recursion.png}
+ \node[anchor=north west,inner sep=0,text width=2.7cm,align=left] at (#1,-0.3) {\textbf{#4}\\{\color{fsInk2}counts #5}\\[3pt]#6};}
+\newcommand{\cdLadder}{\begin{tikzpicture}[x=1cm,y=1cm,fs]
+ \cdLadderCell{0.00}{0}{Recursion}{Not started}{0}{No answer yet.}
+ \cdLadderCell{2.93}{1}{Recursion}{You said so}{0}{A claim sets the starting guess; the card still reads Not started.}
+ \cdLadderCell{5.86}{2}{Recursion}{In progress}{0.4}{The first answer that counts.}
+ \cdLadderCell{8.79}{4}{Recursion}{Proven}{1}{Sure at 80\% or more, 2 different questions passed, last answer right.}
+ \cdLadderCell{11.72}{3}{Recursion}{Shaky}{0.7}{A review fell due. A pass makes it Proven again; a miss sends it back to In progress.}
+ \cdLadderCell{14.65}{5}{Recursion}{Advanced}{1}{Proven, plus a hard question and a timed or mixed set.}
+ \fsSource{0}{-4.25}{17.4cm}{Proof rules: the mastery engine (prototype/api/engine2/mastery.py, config.py). Card builds: the app's card set (cards.css). The art is the app's own.}
+\end{tikzpicture}}
+
+% ---------- 3. The proof ladder (variant B): a loop, so the way back down shows ----------
+\newcommand{\cdLoopRule}[3]{\node[fs card=#1,text width=#2,font=\normalsize] {#3};}
+\newcommand{\cdLadderLoop}{\begin{tikzpicture}[x=1cm,y=1cm,fs]
+ % top row: the way up
+ \cdDeck{0}{3.2}{2.75}{0}{Recursion}{skills-n_recursion.png}{chalk-n_recursion.png}
+ \cdDeck{4.88}{3.2}{2.75}{2}{Recursion}{skills-n_recursion.png}{chalk-n_recursion.png}
+ \cdDeck{9.77}{3.2}{2.75}{4}{Recursion}{skills-n_recursion.png}{chalk-n_recursion.png}
+ \cdDeck{14.65}{3.2}{2.75}{5}{Recursion}{skills-n_recursion.png}{chalk-n_recursion.png}
+ \foreach \x/\w in {1.375/Not started,6.255/In progress,11.145/Proven,16.025/Advanced}{\node[anchor=base,inner sep=0,font=\bfseries] at (\x,7.22) {\w};}
+ % rules between
+ \draw[fs flow=fsDecide] (2.85,4.95) -- (4.78,4.95);
+ \node[anchor=south,text width=1.9cm,align=center,inner sep=0,text=fsDecideInk] at (3.82,5.1) {first answer that counts};
+ \draw[fs flow=fsCheck] (7.73,4.95) -- (9.67,4.95);
+ \node[anchor=south,text width=1.9cm,align=center,inner sep=0,text=fsCheckInk] at (8.7,5.1) {sure at 80\%, 2 questions, last right};
+ \draw[fs flow=fsCheck] (12.62,4.95) -- (14.55,4.95);
+ \node[anchor=south,text width=1.9cm,align=center,inner sep=0,text=fsCheckInk] at (13.59,5.1) {a hard question and a timed set};
+ % bottom: the claim beside the ladder, and the slide back down
+ \cdDeck{0}{-1.55}{2.75}{1}{Recursion}{skills-n_recursion.png}{chalk-n_recursion.png}
+ \node[anchor=north,inner sep=0,font=\bfseries] at (1.375,-1.7) {You said so};
+ \draw[fsInk2,line width=0.7pt,dash pattern=on 2.4pt off 2pt] (1.375,2.3) -- (1.375,3.1);
+ \node[anchor=west,text width=2.35cm,inner sep=0,text=fsInk2] at (3.0,1.0) {a claim sets the starting guess only; it counts for nothing};
+ \cdDeck{9.77}{-1.55}{2.75}{3}{Recursion}{skills-n_recursion.png}{chalk-n_recursion.png}
+ \node[anchor=north,inner sep=0,font=\bfseries] at (11.145,-1.7) {Shaky};
+ \draw[fs flow=fsPeople] (11.85,3.12) -- (11.85,2.3);
+ \node[anchor=west,text width=2.4cm,inner sep=0,text=fsPeopleInk] at (12.1,2.71) {the review date passes};
+ \draw[fs flow=fsCheck] (10.45,2.3) -- (10.45,3.12);
+ \node[anchor=east,text width=2.3cm,align=right,inner sep=0,text=fsCheckInk] at (10.2,2.71) {the review passes};
+ \draw[fs flow=fsStop,rounded corners=3mm] (9.72,0.35) -- (6.255,0.35) -- (6.255,3.12);
+ \node[anchor=north,text width=3.2cm,align=center,inner sep=0,text=fsStopInk] at (8.0,0.2) {the review is missed: passes cleared, proof starts again};
+\end{tikzpicture}}
+
+% ---------- 4. The cards a student holds: skills they own, tasks they do ----------
+% facts: cards/SkillCard.tsx and TaskCard.tsx headers; deck from riffs/cards/v2/Cards.tsx
+\newcommand{\cdKinds}{\begin{tikzpicture}[x=1cm,y=1cm,fs]
+ \node[anchor=north west,inner sep=0] at (0,10.35) {\fsKicker{Skill cards: what the student owns}};
+ \cdDeck{0}{5.3}{3.2}{2}{Arrays}{skills-n_arrays.png}{chalk-n_arrays.png}
+ \cdDeck{3.55}{5.3}{3.2}{4}{Graphs}{skills-n_graphs.png}{chalk-n_graphs.png}
+ \cdDeck{7.1}{5.3}{3.2}{5}{Recursion}{skills-n_recursion.png}{chalk-n_recursion.png}
+ \foreach \x/\w in {1.6/In progress,5.15/Proven,8.7/Advanced}{\node[anchor=north,inner sep=0,text=fsInk2] at (\x,5.15) {\w};}
+ \node[anchor=north west,inner sep=0,text width=6.5cm,align=left] at (10.9,9.75) {\textbf{One card per skill,} because a skill can be tested and a course can only be finished.\\[6pt]Dark stock; the colour is the skill's family. Proof changes how the card is built, never its colour.\\[6pt]\textbf{A task is never a skill.} It shows the skill it serves as a small creature, and never wears foil.};
+ \node[anchor=north west,inner sep=0] at (0,4.45) {\fsKicker{Task cards: what the student does next}};
+ \cdTask{0}{-0.6}{3.2}{ktStep}{Your step}{Five timed array questions}{kinds_step.png}{0}
+ \cdTask{3.55}{-0.6}{3.2}{ktRecall}{Recall}{Graphs, for CS 210}{kinds_recall.png}{0}
+ \cdTask{7.1}{-0.6}{3.2}{ktTeach}{Teach it back}{Hashing}{kinds_teach.png}{1}
+ \cdTask{10.65}{-0.6}{3.2}{ktCheckin}{Check-in}{MIT 6.006, lecture 5}{kinds_checkin.png}{0}
+ \cdTask{14.2}{-0.6}{3.2}{ktMistake}{Your mistake}{Recursion}{kinds_mistake.png}{0}
+\end{tikzpicture}}
+
+% ---------- 5. Proof as a shape (one column) ----------
+% facts: base/SkillCard.tsx ProofGlyph (24 grid, 1.75 stroke), journey.ts PROOF_WORD + PROOF_VALUE
+% \cdGlyph{cx}{cy}{state}: ProofGlyph redrawn on its 24 grid (y up), centred at (cx,cy), about 6 mm across
+\newcommand{\cdGlyph}[3]{\begin{scope}[shift={(#1-0.36,#2-0.36)},x=0.03cm,y=0.03cm,line width=0.7pt,line cap=round,line join=round,draw=fsInk,fill=fsInk]
+ \ifcase#3 \draw (12,12) circle (8.25);
+ \or \draw[dash pattern=on 1.6pt off 1.9pt] (12,12) circle (8.25);
+ \or \draw (12,12) circle (8.25); \fill (12,20.25) arc (90:-90:8.25) -- cycle;
+ \or \draw (12,12) circle (8.25); \draw (12,16.5) -- (12,12) -- (15,10);
+ \or \fill (12,12) circle (9); \draw[white,line width=0.85pt] (8.25,11.75) -- (10.75,9.25) -- (15.75,14.5);
+ \fi\end{scope}}
+\newcommand{\cdGlyphs}{\begin{tikzpicture}[x=1cm,y=1cm,fs]
+ \node[anchor=west,inner sep=0] at (0,0.3) {\fsKicker{State}};
+ \node[anchor=west,inner sep=0] at (4.1,0.3) {\fsKicker{Counts}};
+ \node[anchor=west,inner sep=0] at (5.6,0.3) {\fsKicker{Evidence line}};
+ \foreach \k/\w/\v/\e in {0/Not started/0/Not tested yet.,1/You said so/0/Not tested yet.,2/In progress/0.4/{7 of 9 right.},3/Shaky/0.7/{7 of 9 since.},4/Proven/1/{9 of 11, no hints.}}{
+  \pgfmathsetmacro{\yy}{-0.35-\k*0.62}
+  \cdGlyph{0.3}{\yy}{\k}
+  \node[anchor=west,inner sep=0] at (0.95,\yy) {\w};
+  \node[anchor=west,inner sep=0] at (4.1,\yy) {\fsNum{\v}};
+  \node[anchor=west,inner sep=0,text=fsInk2] at (5.6,\yy) {\e};}
+ \fsSource{0}{-3.55}{8.4cm}{A claim counts for nothing until a test agrees. Values and words from the app's journey code.}
+\end{tikzpicture}}
+
+% ---------- 6. The icon set (full width) ----------
+\newcommand{\cdIconSet}{\begin{tikzpicture}[x=1cm,y=1cm,fs]
+ \foreach \n [count=\i from 0] in {alert,arrow,bar-chart,bell,board,bolt,book,briefcase,bulb,bus,calculator,calendar,camera,card-pair,cells,check,checked-doc,clock,close,code,cup,cycle,database,flag,flame,globe,graph,home,keyboard,list,lock,magnifier,map,megaphone,mic,node-tree,notes,offline,pack,pause,pen,pie,play,plus,quotes,rocket,route,scale,scan,send,servers,snap,sound,spark,sprout,storm,sunrise,tag,ticket,trash,undo,user}{
+  \pgfmathtruncatemacro{\cc}{mod(\i,6)}\pgfmathtruncatemacro{\rr}{int(\i/6)}
+  \node[inner sep=0,anchor=center] at (\cc*2.9+0.32,-\rr*0.9) {\plIcon[fsInk]{\n}{5.5}};
+  \node[anchor=west,inner sep=0,text=fsInk2] at (\cc*2.9+0.72,-\rr*0.9) {\n};}
+\end{tikzpicture}}
