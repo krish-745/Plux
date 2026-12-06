@@ -51,7 +51,8 @@ function leadGoal() {
 
 /** the SPI scale a tile's height spans */
 const LO = 6.5
-const HI = 9.5
+/* 10.5, not 10: a need near 9 (C011, 8.80) keeps its line under the tile's number and its word, never through them */
+const HI = 10.5
 /** a visible floor: a low SPI still draws a stub, never a vanished bar */
 const FLOOR = 0.06
 const lvl = (spi: number) => `${Math.max(FLOOR, Math.min(1, (spi - LO) / (HI - LO))) * 100}%`
