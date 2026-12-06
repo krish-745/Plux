@@ -53,6 +53,7 @@ import OfflineNotice from '@/api/OfflineNotice'
 import LoadError from '@/api/LoadError'
 import LiveWait from '@/base/LiveWait'
 import { strictLive } from '@/api/client'
+import { onPlanChanged } from '@/api/planChanged'
 import { hideUnbuilt } from '@/base/demoFlags'
 import { useDevScenarios } from '../../../../app/devTools'
 import { AGENT_AT, hurry, onReady, restart, stage } from './stage'
@@ -173,6 +174,8 @@ export default function Today() {
     void loadToday(today.min).then((live) => { if (!alive) return; today.live = live; applyLive(live) }).catch(() => {})
     return () => { alive = false }
   }, [tries])
+  /* a change approved in the sidebar (agent/Proposal): read today again */
+  useEffect(() => onPlanChanged(() => setTries((n) => n + 1)), [])
   useEffect(() => {
     const d = document.documentElement.dataset
     d.edition = 'mvp'

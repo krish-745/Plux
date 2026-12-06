@@ -17,7 +17,7 @@ import { activeSkills, PERSONAS, type Proof, type Skill } from '@/base/journey'
 import { add } from './log'
 import { RULES, reply, type Reply } from './professor'
 import { capture } from './notebook'
-import type { Remembered, Room, Show, Source } from '@/agent/api'
+import type { ProposalCard, Remembered, Room, Show, Source } from '@/agent/api'
 import type { Chunk } from '@/base/chat/parts/types'
 
 /* ---------- The four proof words (MOD-01, G3) ---------- */
@@ -115,7 +115,7 @@ export type Turn =
   | { kind: 'btw'; q: string; r: Reply }
   /** The real Professor (POST /api/plux/turn), filled in as the stream arrives. `error` is the backend's refusal or a
    *  cut stream: a line, never a made-up answer. */
-  | { kind: 'live'; text: string; state: 'wait' | 'stream' | 'done' | 'error'; sources: Source[]; tools: string[]; shows: Show[]; fallback: boolean; error?: string; room?: Room | null; remembered?: Remembered[]; reads?: Chunk[] }
+  | { kind: 'live'; text: string; state: 'wait' | 'stream' | 'done' | 'error'; sources: Source[]; tools: string[]; shows: Show[]; fallback: boolean; error?: string; room?: Room | null; remembered?: Remembered[]; reads?: Chunk[]; proposals?: ProposalCard[]; proposed?: boolean }
 
 /** The tool a reply ran, named while it runs ("Reading your cards") and on the card it made. */
 export interface Tool { doing: string; made: string }

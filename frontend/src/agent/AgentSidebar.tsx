@@ -8,6 +8,7 @@
  * composer and send key, its follow-the-end and jump-to-latest. agent.ts stays the store; assistant-ui only renders it.
  */
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { usePathname } from 'next/navigation'
 import { AssistantRuntimeProvider, ComposerPrimitive, MessagePrimitive, ThreadPrimitive, useAui, useExternalStoreRuntime, type FeedbackAdapter, type ThreadMessageLike, type ToolCallMessagePartProps } from '@assistant-ui/react'
 import Icon, { MascotIcon } from '@/base/Icon'
 import { cx } from '@/base/cx'
@@ -163,12 +164,13 @@ const SEES: Record<string, Omit<ContextItem, 'id'>> = {
   past_chats: { label: 'Past chats', kind: 'note', icon: 'clock' },
   habits: { label: 'Your habits', kind: 'note', icon: 'sprout' }
 }
-const PAGE_WORD: Record<string, string> = { today: 'Today', plan: 'Your plan', board: 'The Board', you: 'You', notebook: 'Notebook' }
+const PAGE_WORD: Record<string, string> = { today: 'Today', plan: 'Plan', board: 'The Board', you: 'You', notebook: 'Notebook' }
 
 /** "Plux can see": the page and what's selected (both sent with the turn), then what the last turn's context had. The
  *  selection's chip is removable, with Undo. Off the record Plux sees only the chat (agent.py sends it no page). */
 function Sees({ room }: { room: Room | null }) {
   useTrack(dock)
+  usePathname() // a move to another place redraws the page chip (screenOf reads the route)
   const [dropped, setDropped] = useState<typeof dock.subject>(null)
   if (dock.offRecord) return <ContextChips items={[]} />
   const screen = screenOf()

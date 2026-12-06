@@ -70,6 +70,7 @@ import { live } from '@/base/placeKeep'
 import OfflineNotice from '@/api/OfflineNotice'
 import LoadError from '@/api/LoadError'
 import { strictLive } from '@/api/client'
+import { onPlanChanged } from '@/api/planChanged'
 
 /** the rail's row pitch: one distance per row */
 const ROW = 58
@@ -252,6 +253,8 @@ export default function Plan() {
     }).catch(() => {})
     return () => { alive = false }
   }, [tries])
+  /* a change approved in the sidebar (agent/Proposal): read the plan again so the week shows the move */
+  useEffect(() => onPlanChanged(() => setTries((n) => n + 1)), [])
   useEffect(() => {
     const d = document.documentElement.dataset
     d.edition = 'mvp'

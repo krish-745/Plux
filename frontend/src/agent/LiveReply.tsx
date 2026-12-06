@@ -13,6 +13,7 @@ import { useTrack } from '@/base/store'
 import { DocRef, MemoryNote, RetrievalGroup, StreamingText, ToolRun, type Doc } from '@/base/chat'
 import type { DocKind } from '@/base/chat/parts/types'
 import { isStored, isUnsent, notebook, saveTurn } from '@/mvp/notebook'
+import { TurnProposals } from './Proposal'
 
 type Live = Extract<Turn, { kind: 'live' }>
 
@@ -105,6 +106,7 @@ export default function LiveReply({ t, onAsk, turnId }: { t: Live; onAsk?: (draf
           {choices.map((s, i) => (
             <Choice key={i} s={s} onAsk={onAsk} />
           ))}
+          {!t.fallback && <TurnProposals proposals={t.proposals} proposed={t.proposed} />}
           {(links.length > 0 || save) && (
             <div className="cht-suggest">
               {links.map((s, i) => (
