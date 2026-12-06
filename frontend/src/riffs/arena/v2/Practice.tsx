@@ -45,7 +45,8 @@ export default function PracticeRoom({ o, room, onLeave }: { o: Opponent; room: 
         throw e
       })
       .then((l) => {
-        if (l?.loop) return void (alive && setLoop(l))
+        // nothing for the loop to ask (every topic proven, nothing due): practise the fixed set instead of a dead end
+        if (l?.loop && l.next_topic) return void (alive && setLoop(l))
         return loadDesk(room).then((d) => alive && setDesk(d.questions))
       })
       .catch(() => alive && setDesk('failed'))

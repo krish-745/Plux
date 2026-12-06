@@ -1370,7 +1370,8 @@ function PracticeRoom({ room }: { room: string }) {
         throw e
       })
       .then((loop) => {
-        if (loop?.loop) return void (alive && setSrc({ qs: [], live: true, loop }))
+        // nothing for the loop to ask (every topic proven, nothing due): practise the fixed set instead of a dead end
+        if (loop?.loop && loop.next_topic) return void (alive && setSrc({ qs: [], live: true, loop }))
         return liveOr(() => fetchDesk(room), null, 'arena practice').then(({ data, live }) => {
           if (!alive) return
           const qs = live ? deskQuestions(data?.questions) : []
