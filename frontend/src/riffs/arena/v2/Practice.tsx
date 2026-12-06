@@ -18,6 +18,9 @@ import { AskRow, numberKey, rove } from '@/base/chat'
 import { Cells, HintStack, type CellState, type Opponent } from '@/base/arena'
 import { HINT_RUNGS } from '@/mvp/arena'
 import { checkAnswer, finishDesk, hintText, loadDesk, type ApiCheck, type ApiQuestion } from './api'
+import { ApiError } from '@/api/client'
+import { LOOP_MODE_LINE, fetchLoopDesk, type LoopDesk } from '@/mvp/arenaApi'
+import { useLoopDesk } from '@/mvp/useLoopDesk'
 import { Loading, Notice } from './Wait'
 
 type Try = { pick: number | null; rung: number; shown: boolean; ok: boolean }
@@ -28,17 +31,160 @@ const GETTING = [{ label: 'Getting your questions', secs: 1 }]
 
 export default function PracticeRoom({ o, room, onLeave }: { o: Opponent; room: string; onLeave: () => void }) {
   const [desk, setDesk] = useState<ApiQuestion[] | 'loading' | 'failed'>('loading')
+  const [loop, setLoop] = useState<LoopDesk | null>(null)
   const [again, setAgain] = useState(0)
   useEffect(() => {
     let alive = true
     setDesk('loading')
-    loadDesk(room).then((d) => alive && setDesk(d.questions)).catch(() => alive && setDesk('failed'))
+    setLoop(null)
+    // The core loop's desk first, one question at a time; the server says 404/409 for a room it has none for or under
+    // P1_PRACTISE=blocks, and then the fixed desk plays as before. Any other failure is a failed desk, said so.
+    fetchLoopDesk(room)
+      .catch((e) => {
+        if (e instanceof ApiError && (e.status === 404 || e.status === 409)) return null
+        throw e
+      })
+      .then((l) => {
+        if (l?.loop) return void (alive && setLoop(l))
+        return loadDesk(room).then((d) => alive && setDesk(d.questions))
+      })
+      .catch(() => alive && setDesk('failed'))
     return () => { alive = false }
   }, [room, again])
+  if (loop) return <LoopPractice o={o} room={room} desk={loop} onLeave={onLeave} />
   if (desk === 'loading') return <Loading steps={GETTING} />
   if (desk === 'failed') return <Notice title="The desk didn’t load." line="The server couldn’t be reached. Nothing was started." onRetry={() => setAgain((n) => n + 1)} onLeave={onLeave} />
   if (!desk.length) return <Notice title="Nothing on this desk yet." line="No question here can be marked by code right now." onLeave={onLeave} />
   return <Desk o={o} room={room} qs={desk} onLeave={onLeave} />
+}
+
+/** The desk on the core loop: one question at a time, the loop's pick said in the bar (a check question, a review),
+ *  a retry after a wrong first try, "Show me" as giving up. State and calls are useLoopDesk, shared with the /mvp desk. */
+function LoopPractice({ room, desk, onLeave }: { o: Opponent; room: string; desk: LoopDesk; onLeave: () => void }) {
+  const d = useLoopDesk(room, desk)
+  const list = useRef<HTMLDivElement>(null)
+  const { q, qu } = d
+  useEffect(() => { list.current?.querySelector<HTMLElement>('[data-row]')?.focus({ preventScroll: true }) }, [q?.attempt_id])
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => {
+      if (d.phase !== 'ready' || e.defaultPrevented || e.metaKey || e.ctrlKey || (e.target as HTMLElement).closest('input, textarea, [contenteditable]')) return
+      if ((e.key === 'h' || e.key === 'H') && !d.confirmish) { e.preventDefault(); d.openRung(d.rung) }
+      else if (e.key === 'Enter' && d.res && !(e.target as HTMLElement).closest('button:not([data-row])')) { e.preventDefault(); d.next() }
+    }
+    addEventListener('keydown', key)
+    return () => removeEventListener('keydown', key)
+  })
+  if (d.phase === 'asking' && !q)
+    return d.err ? <Notice title="The desk didn’t open." line={d.err} onRetry={d.retry} onLeave={onLeave} /> : <Loading steps={GETTING} />
+  if (d.phase === 'empty') return <Notice title="Nothing to ask on this desk right now." line="The topics here are proven and none is due back yet. A review will come when it is due." onLeave={onLeave} />
+  if (d.phase === 'done') {
+    const alone = d.log.filter((t) => t.ok && !t.hints).length
+    return (
+      <main className="ar1-room is-end">
+        <section className="ar1-end">
+          <h1>{alone} of {d.log.length} alone.{alone < d.log.length ? ' Hints cost nothing.' : ' No nudges needed.'}</h1>
+          <ol className="ar1-tally">
+            {d.log.map((t, i) => (
+              <li key={i}>
+                <Cells cells={[t.shown ? 'shown' : !t.ok ? 'wrong' : t.hints ? 'hint' : 'done']} at={-1} label={desk.topics.find((x) => x.topic === t.topic)?.name ?? t.topic} />
+                <b>{desk.topics.find((x) => x.topic === t.topic)?.name ?? t.topic}</b>
+                <span>{t.shown ? 'Shown, given up' : !t.ok ? 'Not this one' : t.hints ? `With ${t.hints} hint${t.hints > 1 ? 's' : ''}` : 'Alone'}</span>
+              </li>
+            ))}
+          </ol>
+          <div className="ar1-end-row">
+            <div className="ar1-end-block">
+              <h2>What it changed</h2>
+              {d.solo && <p className="ar1-solo"><b>{d.solo.alone} of {d.solo.tried}</b> solved alone, across all your practice</p>}
+              <p>Practice never moves a level. The clean answers go toward proof of the topic.</p>
+            </div>
+          </div>
+          <div className="ar1-end-out"><button type="button" className="pill small ghosted" onClick={onLeave}>Back to Arena</button></div>
+        </section>
+      </main>
+    )
+  }
+  if (!q || !qu || !q.attempt_id) return null
+  const cells: CellState[] = Array.from({ length: d.total }, (_, i) => {
+    const t = d.log[i]
+    return i === d.position - 1 && d.res ? (d.shown ? 'shown' : !d.ok ? 'wrong' : d.rung ? 'hint' : 'done')
+      : t ? (t.shown ? 'shown' : !t.ok ? 'wrong' : t.hints ? 'hint' : 'done') : 'blank'
+  })
+  const rungs = HINT_RUNGS.map((label, i) => ({ label, body: i < 2 ? (d.texts[i] ?? '…') : d.answerText ? <><b>{d.answerText}.</b> {d.res?.solution}</> : '…' }))
+  const lead = d.verdict
+  return (
+    <main className="ar1-room">
+      <header className="ar1-bar">
+        <button type="button" className="pill small ghosted" onClick={() => { onLeave(); toast('Left the desk. A desk is saved when you finish it.') }}>
+          <Icon name="arrow" size={14} style={{ rotate: '180deg' }} /> Leave
+        </button>
+        <div className="ar1-bar-mid"><Cells cells={cells} at={d.position - 1} /></div>
+        <div className="ar1-bar-end"><span className="ui-status" data-state="idle">{LOOP_MODE_LINE[q.mode]}</span></div>
+      </header>
+      <div className="ar1-desk">
+        <section className="ar1-q is-desk" key={q.attempt_id} aria-labelledby="ar1-qtext" aria-busy={d.busy}>
+          <p className="ar1-q-meta">{desk.topics.find((t) => t.topic === q.topic)?.name ?? q.topic} · Question {d.position} of {d.total} · {qu.source ?? qu.sources?.[0]?.label ?? 'Question bank'}</p>
+          <h2 id="ar1-qtext">{qu.stem ? `${qu.stem}\n\n${qu.text}` : qu.text}</h2>
+          {d.fmt === 'numeric' ? (
+            <div className="ar1-type">
+              <input className="ui-input" inputMode="decimal" autoComplete="off" aria-label="Your answer" placeholder="Type the number"
+                value={typeof d.given === 'string' ? d.given : ''} disabled={!!d.res || d.busy}
+                onChange={(e) => d.type(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') void d.check() }} />
+            </div>
+          ) : (
+            <div
+              ref={list}
+              className="cht-rows ar1-opts"
+              role={d.fmt === 'msq' ? 'group' : 'radiogroup'}
+              aria-labelledby="ar1-qtext"
+              onKeyDown={(e) => { rove(e, list.current); if (!d.res && d.fmt === 'mcq') numberKey(e, d.options.length, d.choose); else if (/^[1-9]$/.test(e.key)) e.preventDefault() }}
+            >
+              {d.options.map((opt, i) => (
+                <AskRow
+                  key={opt}
+                  opt={{ id: String(i), label: opt }}
+                  i={i}
+                  on={Array.isArray(d.given) ? d.given.includes(i) : d.given === i}
+                  mark={d.res ? (i === d.right ? 'right' : undefined) : d.tried.includes(i) ? 'wrong' : undefined}
+                  onPress={() => d.choose(i)}
+                />
+              ))}
+            </div>
+          )}
+          {!d.res && (
+            <div className="ar1-said">
+              {lead && <p role="status"><b>{lead}</b></p>}
+              <div className="ar1-end-acts">
+                {d.confirmish && <button type="button" className="pill matte" disabled={d.busy} onClick={() => void d.reveal()}>Show me</button>}
+                <button type="button" className="pill matte accent" disabled={!d.canCheck || d.busy} onClick={() => void d.check()}>{d.retrying ? 'Check again' : 'Check'}</button>
+              </div>
+            </div>
+          )}
+          {d.err && (
+            <div className="ar1-said" role="alert">
+              <p><b>{d.err}</b></p>
+            </div>
+          )}
+          {d.res && (
+            <div className="ar1-said" role="status">
+              <p><b>{lead}</b> {d.res.solution}</p>
+              <button type="button" className={d.last ? 'pill matte accent' : 'pill matte'} onClick={d.next}>
+                {d.last ? 'Finish' : 'Next question'} <kbd className="ui-kbd">↵</kbd>
+              </button>
+            </div>
+          )}
+        </section>
+
+        {!d.confirmish && (
+          <aside className="ar1-stuck" aria-label="Hints">
+            <h3>Stuck?</h3>
+            <HintStack key={q.attempt_id} rungs={rungs} open={d.rung} onOpen={() => d.openRung(d.rung)} locked={!!d.res || d.busy} />
+            <p className="ar1-stuck-note">Hints cost nothing. A hinted answer still goes in your log, marked as hinted.</p>
+          </aside>
+        )}
+      </div>
+    </main>
+  )
 }
 
 function Desk({ o, room, qs, onLeave }: { o: Opponent; room: string; qs: ApiQuestion[]; onLeave: () => void }) {

@@ -85,11 +85,17 @@ def test_a_proof_from_before_core_loop_is_carried_not_undone(client):
         banked = {r["skill_id"] for r in cur.fetchall()}
     for s in client.get("/api/students").json():
         sid = s["id"]
-        r = client.get(f"/api/students/{sid}/plan/week")
+        try:
+            r = client.get(f"/api/students/{sid}/plan/week")
+        except KeyError:  # a seeded student with no plan yet
+            continue
         if r.status_code != 200:
             continue
         week = {b["topic"] for b in r.json()["blocks"]} | set(r.json().get("reviews_due") or [])
-        topic = next((t for t in sorted(views.proven_set(w, sid) & banked & week)), None)
+        with db.cursor() as cur:  # a topic CoreLoop proved itself is not "before CoreLoop": it has nothing to ask until due
+            cur.execute("SELECT skill_id FROM cl_skill_state WHERE learner_id=%s", (sid,))
+            seen = {r["skill_id"] for r in cur.fetchall()}
+        topic = next((t for t in sorted(views.proven_set(w, sid) & banked & week - seen)), None)
         if topic:
             break
     else:
@@ -103,13 +109,19 @@ def test_a_proof_from_before_core_loop_is_carried_not_undone(client):
     assert topic in views.proven_set(w, sid), "the earlier proof is carried as history"
 
 
-def test_shown_answers_never_count_and_off_plan_topics_are_refused(client, monkeypatch):
+def test_shown_answers_are_recorded_as_a_reveal_and_off_plan_topics_are_refused(client, monkeypatch):
     sid, topic = _student_with_bank(client)
     nx = client.post(f"/api/students/{sid}/blocks/{topic}/next").json()
     if nx["question"] is not None:
         out = client.post(f"/api/students/{sid}/attempts/{nx['attempt_id']}/answer",
                           json={"response": _right(nx["question"]["item_id"]), "shown": True}).json()
-        assert out["correct"] is None and not out["recorded"], "a revealed answer is never evidence"
+        assert out["correct"] is None and out["recorded"], "a revealed answer is recorded as a give-up, never as right"
+        from prototype.api import db
+
+        with db.cursor() as cur:
+            cur.execute("SELECT revealed, first_correct, final_correct FROM cl_answer_log WHERE event_id=%s", (nx["attempt_id"],))
+            ev = cur.fetchone()
+        assert ev == {"revealed": True, "first_correct": False, "final_correct": False}
     assert client.post(f"/api/students/{sid}/blocks/NOT_A_TOPIC/next").status_code == 409
     monkeypatch.setenv("P1_LEARNING_ENGINE", "d017")
     assert client.post(f"/api/students/{sid}/blocks/{topic}/next").status_code == 409, "rollback switches it off"

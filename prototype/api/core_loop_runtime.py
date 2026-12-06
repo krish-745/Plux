@@ -1,7 +1,7 @@
 """The live learning engine: tech-2's CoreLoop (experiments/core_loop_final) mounted on the unified backend.
 
 CoreLoop owns, for each (student, topic): which question to ask next, what a graded answer changes, when the topic
-is proven (S2 Signal-Elo plus a fresh unaided confirm), and when it comes back for an FSRS-6 review. The host keeps
+is proven (S2 Signal-Elo plus a fresh unaided confirm), and when it comes back for an FSRS-7 review. The host keeps
 everything else: students, the catalogue, grading, the semester and week planner, the calendar.
 
 How it is wired (docs: experiments/core_loop_final/README.md and the integration guide):
@@ -15,9 +15,15 @@ How it is wired (docs: experiments/core_loop_final/README.md and the integration
   planner, Today, Plan, You and the Professor all read the same "proven" and the same review dates. Topics CoreLoop
   has not seen yet keep their onboarding placement (historical status, never re-certified by the old ladder here).
 - Reviews: CoreLoop's due reviews join the week's `reviews_due`.
-- Nightly: `core_loop_nightly` (calibration, FSRS refit, LKT refit, the LKT -> IRT gate) on the job queue, daily key.
+- Nightly: `core_loop_nightly` (item calibration, FSRS-7 refit; run_if_due, once per night) on the job queue, daily key.
+
+- Evidence from the host's other routes: rapid fire, the mock, the topic check and the daily deck grade as before and
+  also call bridge(), which records the answer on the loop once (stable event id).
+- Exams: PUT/GET /api/students/{sid}/exams and POST .../revision-plan wrap CoreLoop's exam timetable and revision plan.
 
 P1_LEARNING_ENGINE=d017 turns all of this off (rollback): no overlay, the practice routes answer 409.
+P1_PRACTISE=blocks sends the Arena practice desks back to their fixed set of questions (graded, no evidence to the loop
+from the desk itself); the bridges and the loop routes stay on.
 """
 
 from __future__ import annotations
@@ -30,13 +36,16 @@ import threading
 import uuid
 from contextlib import contextmanager
 from datetime import UTC, date, datetime, time, timedelta
+from typing import Annotated, Literal
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from fastapi import APIRouter, HTTPException
 from psycopg.types.json import Jsonb
 from pydantic import BaseModel, Field
 
 from experiments.core_loop_final import core as clcore
+from experiments.core_loop_final.config import LoopConfig
 from experiments.core_loop_final.core import AnswerEvent, Item
 from experiments.core_loop_final.engine import CoreLoop
 from experiments.core_loop_final.store import PgStore
@@ -44,6 +53,7 @@ from experiments.core_loop_final.store import PgStore
 from prototype.api import db
 
 log = logging.getLogger(__name__)
+os.environ.setdefault("CORE_LOOP_AUTO_NIGHTLY", "0")  # the host job below is the only nightly runner
 
 SCHEMA = Path(__file__).resolve().parents[2].joinpath("experiments", "core_loop_final", "schema.sql")
 ATTEMPT_SCHEMA = """
@@ -76,6 +86,15 @@ CREATE TABLE IF NOT EXISTS cl_carry (
     PRIMARY KEY (learner_id, skill_id)
 );
 """
+# added after the first release: the kind of each hint shown ("nudge" first, "step" second), and the attempts of a retry
+ATTEMPT_COLUMNS = """
+ALTER TABLE cl_attempt ADD COLUMN IF NOT EXISTS hint_kinds jsonb NOT NULL DEFAULT '[]';
+ALTER TABLE cl_attempt ADD COLUMN IF NOT EXISTS tries int NOT NULL DEFAULT 0;
+ALTER TABLE cl_attempt ADD COLUMN IF NOT EXISTS first_response jsonb;
+ALTER TABLE cl_attempt ADD COLUMN IF NOT EXISTS first_correct boolean;
+ALTER TABLE cl_attempt ADD COLUMN IF NOT EXISTS hints_at_first int;
+ALTER TABLE cl_attempt ADD COLUMN IF NOT EXISTS room text;  -- the Arena desk that asked it, so a sitting is recorded from its own attempts
+"""
 CARRY_DROP = (3, 0.5)  # a carried proof gives way after this many CoreLoop answers with a mastery score under this
 HOLDOUT_SHARE = 4  # one family in four is kept for the certifying check, when a topic has at least three families
 SEP = "::"
@@ -89,10 +108,24 @@ def enabled() -> bool:
     return engine_name() == "core_loop"
 
 
+def practise_mode() -> str:
+    """P1_PRACTISE=blocks sends the Arena practice desk back to its fixed set of questions (graded, no evidence for
+    the loop). Anything else: the desk asks one question at a time through the loop's routes."""
+    return "blocks" if os.environ.get("P1_PRACTISE", "loop").strip().lower() == "blocks" else "loop"
+
+
+def loop_desk() -> bool:
+    return enabled() and practise_mode() == "loop"
+
+
 def migrate(conn) -> None:
     """Called inside db.migrate()'s transaction; it commits."""
     conn.execute(SCHEMA.read_text(encoding="utf-8"))
     conn.execute(ATTEMPT_SCHEMA)
+    conn.execute(ATTEMPT_COLUMNS)
+    from experiments.core_loop_final.planner import store as planner_store
+
+    planner_store.migrate(conn)  # the planner's own cl_p2_* tables (commits)
 
 
 @contextmanager
@@ -168,8 +201,12 @@ def bank_items(w) -> list[Item]:
             fam = _family_of(stems, i.question_id)
             cid = f"{topic}{SEP}{i.question_id}"
             mapping[cid] = i.item_id
+            # the time a student should need: only where the graph has one (from the marks or the format's median), not
+            # its placeholder; it turns on the loop's slow and rapid-guess signals for this question
+            res = w.kg.resources.get(i.item_id)
+            expected = res.minutes * 60_000.0 if res and res.time_basis != "default" and res.minutes > 0 else None
             out.append(Item(cid, topic, fam, fmt, len(opts) if fmt in ("mcq", "msq") else None,
-                            row.get("difficulty"), "holdout" if fam in hold else "practice", None))
+                            row.get("difficulty"), "holdout" if fam in hold else "practice", expected))
     with _bank_lock:
         _resource.clear()
         _resource.update(mapping)
@@ -281,15 +318,15 @@ def nightly(key: str, payload: dict) -> dict:
     from experiments.core_loop_final import nightly as jobs_nightly
     from prototype.api import jobs
 
-    conn = db.connect(autocommit=False)
+    conn = db.connect(autocommit=True)
     try:
-        conn.execute("SELECT pg_advisory_xact_lock(hashtext('cl:nightly'))")
-        out = jobs_nightly.run_all(PgStore(conn))
-        conn.commit()
+        out = jobs_nightly.run_if_due(PgStore(conn))  # takes its own lock and writes a marker row
     finally:
         conn.close()
-    nxt = date.today() + timedelta(days=1)
-    secs = (datetime.combine(nxt, time(2, 0)) - datetime.now()).total_seconds()
+    cfg = LoopConfig()  # the next run: nightly_hour tomorrow, in nightly_tz (the loop's own night boundary)
+    tz = ZoneInfo(cfg.nightly_tz)
+    nxt = datetime.now(tz).date() + timedelta(days=1)
+    secs = (datetime.combine(nxt, time(cfg.nightly_hour, 0), tzinfo=tz) - datetime.now(tz)).total_seconds()
     jobs.enqueue(NIGHTLY, nxt.isoformat(), delay_s=max(60.0, secs))
     return out
 
@@ -330,11 +367,83 @@ def status() -> dict:
                              " AS thin FROM (SELECT skill_id, count(DISTINCT family) AS fam FROM cl_item WHERE active"
                              " GROUP BY skill_id) x").fetchone()
             # provable: enough families for two clean practice families plus a held-out confirm; thin: one family
-            out.update(items=n["n"], topics=n["t"], provable_topics=f["provable"], thin_topics=f["thin"], versions={"items": loop.v.item_version, "fsrs": loop.v.fsrs_version,
-                       "lkt": loop.v.lkt_version, "gate": loop.v.gate_version, "irt_allowed": loop.v.irt_allowed})
+            out.update(items=n["n"], topics=n["t"], provable_topics=f["provable"], thin_topics=f["thin"], versions={"items": loop.v.item_version, "fsrs": loop.v.fsrs_version})
     except Exception as e:  # noqa: BLE001
         out["error"] = type(e).__name__
     return out
+
+
+# ---------------------------------------------------------------------------------------------------- the host's evidence
+def hint_kinds_for(hints: int) -> tuple[str, ...]:
+    """The kind of each hint rung shown: rung 1 is a nudge, rung 2 a worked step, rung 3 (the solution step) a step."""
+    return tuple("nudge" if r == 1 else "step" for r in range(1, max(0, min(hints, 3)) + 1))
+
+
+def ensure_carry(conn, w, sid: str, topic: str) -> None:
+    """Remember what the host said about this topic before CoreLoop first sees it (a proof carried as history)."""
+    host = w.states(sid).get(topic)
+    conn.execute("INSERT INTO cl_carry (learner_id, skill_id, host_proven) VALUES (%s,%s,%s) ON CONFLICT DO NOTHING",
+                 (sid, topic, bool(host and host.proficiency_demonstrated)))
+
+
+def bridge(w, sid: str, topic: str, question_id: str, *, source: str, key: str, correct: bool | None,
+           shown: bool = False, hints: int = 0, seconds: float | None = None, mode: str = clcore.PRACTICE) -> dict | None:
+    """Server-side evidence for an answer a host route already graded (rapid fire, mock, topic check, daily deck).
+    The event id is the source, the student, the question and `key` (what makes this answer this one, e.g. a digest
+    of the response and time), so the same request sent twice lands once. A reveal is recorded as a give-up; a held
+    question and a question that is not in the bank record nothing. Never raises: the grade is already saved."""
+    if not enabled() or correct is None and not shown:
+        return None
+    try:
+        from prototype.api import flags
+
+        item_id = f"{topic}{SEP}{question_id}"
+        now = now_for(w, sid)
+        key = f"{key}:d{math.floor(w.clock(sid))}"  # a retake on another student day is a new answer
+        with _loop() as (loop, conn):
+            conn.execute("SELECT pg_advisory_xact_lock(hashtext(%s))", (f"cl:{sid}",))
+            it = conn.execute("SELECT active FROM cl_item WHERE item_id=%s", (item_id,)).fetchone()
+            if not it or not it["active"] or question_id in flags.held_questions(sid):
+                return None
+            ensure_carry(conn, w, sid, topic)
+            view = loop.record_answer(AnswerEvent(
+                f"bridge:{source}:{sid}:{item_id}:{key}", sid, topic, item_id, now, mode,
+                first_correct=False if shown else bool(correct), final_correct=False if shown else bool(correct),
+                attempts=0 if shown else 1, hints_before_first=hints, hint_kinds=hint_kinds_for(hints),
+                revealed=shown, active_ms=int(seconds * 1000) if seconds else None))
+        touched(sid)
+        return view
+    except Exception:  # noqa: BLE001
+        log.warning("core loop: could not record a %s answer", source, exc_info=True)
+        return None
+
+
+def digest(*parts) -> str:
+    return _h("|".join(str(p) for p in parts))[:16]
+
+
+# ---------------------------------------------------------------------------------------------------- rooms
+def room_next(w, sid: str, skills: list[str]) -> str | None:
+    """The topic the loop would ask on next among these skills (step 4.2): its due reviews first (only those on this
+    list), then the first unproven one whose prerequisites on the list are proven or above the bar, a stuck one set aside."""
+    import copy
+
+    now = now_for(w, sid)
+    with _loop() as (loop, conn):
+        have = {r["skill_id"] for r in conn.execute("SELECT DISTINCT skill_id FROM cl_item WHERE active AND skill_id = ANY(%s)",
+                                                    (skills,)).fetchall()}
+        ordered = [s for s in skills if s in have]
+        if not ordered:
+            return None
+        prereqs = {}
+        for s in ordered:
+            try:
+                prereqs[s] = [p for p in w.kg.prereqs(s) if p in have]
+            except Exception:  # noqa: BLE001  (a topic the graph does not know: no prerequisites)
+                prereqs[s] = []
+        here = copy.copy(loop)
+        here.due_reviews = lambda learner, at: [d for d in CoreLoop.due_reviews(loop, learner, at) if d["skill_id"] in have]
+        return here.next_skill(sid, ordered, prereqs, now)
 
 
 # ---------------------------------------------------------------------------------------------------- routes
@@ -352,11 +461,17 @@ def _need_on():
         raise HTTPException(409, "the CoreLoop engine is switched off (P1_LEARNING_ENGINE=d017)")
 
 
-def _allowed(w, sid: str, topic: str) -> bool:
-    from prototype.api import views
+def _allowed(w, sid: str, topic: str, room: str | None = None) -> bool:
+    from prototype.api import arena, views
 
     if topic in views_for(w, sid):  # already asking on it: a pending confirm or review stays reachable
         return True
+    if room:  # a practice desk's own topics (the plan desk's are the plan's)
+        try:
+            if topic in arena._practice(room, sid)["skills"]:
+                return True
+        except HTTPException:
+            pass
     wk = views.week(w, sid)
     return topic in {b["topic"] for b in wk["blocks"]} or topic in set(wk.get("reviews_due") or [])
 
@@ -365,7 +480,8 @@ def _attempt_out(row: dict) -> dict:
     from prototype.api import kg_read
 
     return {"attempt_id": row["attempt_id"], "topic": row["skill_id"], "mode": row["mode"], "reason": row["reason"],
-            "hints": row["hints"], "question": kg_read.item_public(row["resource_id"])}
+            "hints": row["hints"], "tries": row["tries"], "retry": row["tries"] > 0,
+            "question": kg_read.item_public(row["resource_id"])}
 
 
 @router.get("/{sid}/learning")
@@ -381,25 +497,113 @@ def learning(sid: str) -> dict:
             "reviews_due": [{"topic": t, "name": topic_name(t)} for t in due_topics(w, sid)]}
 
 
+# ---------------------------------------------------------------------------------------------------- exams
+class ExamIn(BaseModel):
+    id: str = Field(min_length=1, max_length=80)
+    course_id: str = Field(min_length=1, max_length=40)
+    starts_at: datetime
+    ends_at: datetime
+
+
+class ExamTimetableIn(BaseModel):
+    exams: list[ExamIn] = Field(min_length=1, max_length=40)
+    target_grade: Literal["A", "B", "C"] | None = None
+
+
+class RevisionPlanIn(BaseModel):
+    target_grade: Literal["A", "B", "C"] | None = None
+    available_minutes_by_date: dict[date, Annotated[int, Field(ge=0, le=1440)]] | None = None
+    at: datetime | None = None
+
+
+@contextmanager
+def _kg():
+    """The knowledge graph on its own connection: KG reads tuple rows, the loop's store reads dict rows."""
+    import psycopg
+    from psycopg.rows import tuple_row
+
+    from experiments.core_loop_final.planner.store import KG
+    from prototype.api.config import get_p1_settings
+
+    with psycopg.connect(get_p1_settings().database_url, row_factory=tuple_row) as kg_conn:
+        yield KG(kg_conn)
+
+
+def _local(at: datetime) -> datetime:
+    """A time in the academic calendar's timezone; a naive time is taken to be local already."""
+    from experiments.core_loop_final.planner.calendar_plan import TIMEZONE
+
+    return at.replace(tzinfo=TIMEZONE) if at.tzinfo is None else at.astimezone(TIMEZONE)
+
+
+@router.put("/{sid}/exams")
+def save_exams(sid: str, body: ExamTimetableIn) -> dict:
+    """Replace the exam timetable (and the target grade, when sent). A time without a zone is the academic calendar's
+    local time. Every exam must be on a course the knowledge graph has topics for."""
+    from pydantic import ValidationError
+
+    from experiments.core_loop_final.revision import Exam
+
+    _need_on()
+    w, sid = _world_sid(sid)
+    try:
+        exams = [Exam(id=e.id, course_id=e.course_id, starts_at=_local(e.starts_at), ends_at=_local(e.ends_at))
+                 for e in body.exams]
+    except ValidationError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    with _kg() as kg:
+        known = {c for c in {e.course_id for e in exams} if kg.course_skills(c)}
+    with _loop() as (loop, _):
+        try:
+            return loop.save_exam_timetable(sid, exams, body.target_grade, now_for(w, sid), known_courses=known)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+
+
+@router.get("/{sid}/exams")
+def get_exams(sid: str) -> dict:
+    _need_on()
+    _, sid = _world_sid(sid)
+    with _loop() as (loop, _):
+        return loop.exam_timetable(sid)
+
+
+@router.post("/{sid}/revision-plan")
+def revision_plan(sid: str, body: RevisionPlanIn) -> dict:
+    """The day-by-day revision plan for the saved exams, from the skill states, the target grade and the study time.
+    Read-only."""
+    from experiments.core_loop_final.revision import course_topics
+
+    _need_on()
+    w, sid = _world_sid(sid)
+    at = _local(body.at) if body.at else _local(now_for(w, sid))
+    with _kg() as kg, _loop() as (loop, _):
+        try:
+            return loop.revision_plan_for(sid, at, lambda ids: course_topics(kg, ids), prereqs_fn=kg.prereqs,
+                                          availability=body.available_minutes_by_date, target_grade=body.target_grade)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+
+
 @router.post("/{sid}/blocks/{topic}/next")
-def next_question(sid: str, topic: str) -> dict:
+def next_question(sid: str, topic: str, room: str | None = None) -> dict:
     """One question for this topic: the open one if there is one (a reload gets the same question), else CoreLoop's
     pick. `question` is null with a `reason` when there is nothing to ask (proven and not due, or no questions)."""
     _need_on()
     w, sid = _world_sid(sid)
-    if not _allowed(w, sid, topic):
+    if not _allowed(w, sid, topic, room):
         raise HTTPException(409, "that topic isn't in this week's plan or due a review; reload the week")
     now = now_for(w, sid)
-    host = w.states(sid).get(topic)
     with _loop() as (loop, conn):
         conn.execute("SELECT pg_advisory_xact_lock(hashtext(%s))", (f"cl:{sid}",))
-        conn.execute("INSERT INTO cl_carry (learner_id, skill_id, host_proven) VALUES (%s,%s,%s) ON CONFLICT DO NOTHING",
-                     (sid, topic, bool(host and host.proficiency_demonstrated)))
+        ensure_carry(conn, w, sid, topic)
         row = conn.execute("SELECT * FROM cl_attempt WHERE learner_id=%s AND skill_id=%s AND answered_at IS NULL",
                            (sid, topic)).fetchone()
         if row:
             active = conn.execute("SELECT active FROM cl_item WHERE item_id=%s", (row["item_id"],)).fetchone()
             if active and active["active"]:
+                if room and row["room"] is None:
+                    conn.execute("UPDATE cl_attempt SET room=%s WHERE attempt_id=%s", (room, row["attempt_id"]))
                 return {**_attempt_out(row), "resumed": True}
             # the question left the bank since it was issued: close it without evidence
             conn.execute("UPDATE cl_attempt SET answered_at=%s, result=%s WHERE attempt_id=%s",
@@ -413,14 +617,19 @@ def next_question(sid: str, topic: str) -> dict:
 
         row = conn.execute(
             "INSERT INTO cl_attempt (attempt_id, learner_id, skill_id, item_id, resource_id, question_id, mode, model,"
-            " p, reason, issued_at) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) RETURNING *",
+            " p, reason, issued_at, room) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) RETURNING *",
             (uuid.uuid4().hex, sid, topic, d.item_id, rid, kg_read.question_id(rid), d.mode, d.model, d.p, d.reason,
-             now)).fetchone()
+             now, room)).fetchone()
         return {**_attempt_out(row), "resumed": False}
 
 
 class HintReq(BaseModel):
     rung: int = Field(1, ge=1, le=3)
+
+
+def _hints_of(conn, attempt_id: str, sid: str) -> int:
+    r = conn.execute("SELECT hints FROM cl_attempt WHERE attempt_id=%s AND learner_id=%s", (attempt_id, sid)).fetchone()
+    return r["hints"] if r else 0
 
 
 @router.post("/{sid}/attempts/{attempt_id}/hint")
@@ -431,8 +640,11 @@ def attempt_hint(sid: str, attempt_id: str, body: HintReq) -> dict:
     _need_on()
     _, sid = _world_sid(sid)
     with _loop() as (_, conn):
-        row = conn.execute("UPDATE cl_attempt SET hints = GREATEST(hints, %s) WHERE attempt_id=%s AND learner_id=%s"
-                           " AND answered_at IS NULL RETURNING *", (body.rung, attempt_id, sid)).fetchone()
+        # the kind of every rung shown so far (nudge, then step), kept beside the count for the mastery rule
+        row = conn.execute("UPDATE cl_attempt SET hints = GREATEST(hints, %s), hint_kinds = %s WHERE attempt_id=%s"
+                           " AND learner_id=%s AND answered_at IS NULL AND shown = false"
+                           " RETURNING *", (body.rung, Jsonb(list(hint_kinds_for(max(body.rung, _hints_of(conn, attempt_id, sid))))),
+                                            attempt_id, sid)).fetchone()
     if row is None:
         raise HTTPException(404, "no open question with that id")
     text = kg_read.stored_hint(row["resource_id"], body.rung)
@@ -444,8 +656,8 @@ def attempt_hint(sid: str, attempt_id: str, body: HintReq) -> dict:
 
 class AttemptAnswer(BaseModel):
     response: int | list[int] | str | None = None
-    seconds: float = Field(0, ge=0)
-    shown: bool = False  # "Just show me": recorded, never evidence
+    seconds: float = Field(0, ge=0)  # time on this question only, as the page counted it (idle time left out)
+    shown: bool = False  # "Show me": the student gave up. Recorded as a reveal, never as a right answer
     session: str | None = None
 
 
@@ -453,10 +665,21 @@ def _same(a, b) -> bool:
     return (a or None) == (b or None)
 
 
+def _retry_reply(row: dict, hints: int) -> dict:
+    """A wrong first try in practice: the question stays open for one more go. Nothing is recorded yet and the answer
+    is not shown."""
+    return {"attempt_id": row["attempt_id"], "topic": row["skill_id"], "mode": row["mode"], "correct": False,
+            "retry": True, "final": False, "shown": False, "held": False, "recorded": False, "certified": False,
+            "state": None, "hints": hints, "tries": 1}
+
+
 @router.post("/{sid}/attempts/{attempt_id}/answer")
 def answer(sid: str, attempt_id: str, body: AttemptAnswer) -> dict:
-    """Grade on the server and record the answer once. The same answer sent again returns the first result; a
-    different one for an answered question is a 409."""
+    """Grade on the server and record the answer once, with every signal the mastery rule reads: the first and the
+    final result and the number of tries (a wrong first try in practice may be retried once), the hints before the
+    first try and their kinds, a reveal ("show me" is recorded as a give-up with the first try missed), and the
+    time on the first try. The same answer sent again returns the first result; a different one for an answered
+    question is a 409."""
     from prototype.api import behaviour, flags, grading, kg_read, planlog, views
     from prototype.api.explain import topic_name
 
@@ -480,15 +703,31 @@ def answer(sid: str, attempt_id: str, body: AttemptAnswer) -> dict:
         k = kg_read.key_for(qid)
         held = qid in flags.held_questions(sid)
         shown = body.shown or row["shown"]
+        tried = row["tries"] > 0  # one wrong first try is already on the attempt
+        first = row["first_response"] or {}
+        hints = row["hints_at_first"] if tried else row["hints"]  # hints after the first try are not "before" it
+        kinds = tuple((row["hint_kinds"] or [])[:hints])
+        first_ms = int((first.get("seconds") if tried else body.seconds) * 1000) or None
         correct = None if (k is None or shown) else grading.grade(k[0], body.response)
+        if (correct is not None and tried and not shown and _same(first.get("response"), body.response)
+                and body.response is not None):
+            return _retry_reply(row, hints)  # the first try sent again: still open for the retry
+        if (correct is False and not tried and not held and row["mode"] == clcore.PRACTICE
+                and not shown):
+            conn.execute("UPDATE cl_attempt SET tries=1, first_correct=false, hints_at_first=hints,"
+                         " first_response=%s WHERE attempt_id=%s",
+                         (Jsonb({"response": body.response, "seconds": body.seconds}), attempt_id))
+            return _retry_reply(row, row["hints"])
+        first_ok = False if (shown or tried) else bool(correct)
         view = None
-        if correct is not None and not held:
+        if (correct is not None or (shown and k is not None)) and not held:
             view = loop.record_answer(AnswerEvent(
-                attempt_id, sid, row["skill_id"], row["item_id"], now, row["mode"], first_correct=correct,
-                final_correct=correct, attempts=1, hints_before_first=row["hints"], revealed=False,
-                active_ms=int(body.seconds * 1000) or None))
+                attempt_id, sid, row["skill_id"], row["item_id"], now, row["mode"], first_correct=first_ok,
+                final_correct=bool(correct), attempts=row["tries"] + (0 if shown else 1), hints_before_first=hints,
+                hint_kinds=kinds, revealed=bool(shown), active_ms=first_ms))
         result = {"attempt_id": attempt_id, "topic": row["skill_id"], "mode": row["mode"], "correct": correct,
-                  "shown": shown, "held": held, "recorded": view is not None,
+                  "shown": shown, "held": held, "recorded": view is not None, "retry": False, "final": True,
+                  "first_correct": first_ok, "attempts": row["tries"] + (0 if shown else 1),
                   "certified": bool(view and view.get("certified")),
                   "state": {k2: view[k2] for k2 in ("status", "retention", "pending", "stage", "mastery_score",
                                                      "review_due_at", "lapses")} if view else None,
@@ -497,7 +736,7 @@ def answer(sid: str, attempt_id: str, body: AttemptAnswer) -> dict:
                      (now, Jsonb({"response": body.response, "seconds": body.seconds}), Jsonb(result), attempt_id))
     touched(sid)
     behaviour.record(sid, "answer_given", body.session, item=row["resource_id"], correct=correct, seconds=body.seconds,
-                     attempts=1, hints=row["hints"], dont_know=False, shown=shown)
+                     attempts=row["tries"] + 1, hints=row["hints"], dont_know=False, shown=shown)
     replan = None
     if result["recorded"]:
         # The planner keeps its own evidence log (minutes, pacing); proof comes from CoreLoop through the overlay.
@@ -505,7 +744,7 @@ def answer(sid: str, attempt_id: str, body: AttemptAnswer) -> dict:
             it = {"id": row["resource_id"], "activity": "quiz_item", "minutes": max(1, round(body.seconds / 60))}
             if hasattr(w.store, "forget_cached"):
                 w.store.forget_cached(sid)
-            replan = w.submit_block(sid, row["skill_id"], [{"item": it, "correct": correct, "attempts": 1 + row["hints"],
+            replan = w.submit_block(sid, row["skill_id"], [{"item": it, "correct": bool(correct), "attempts": 1 + row["hints"] + row["tries"],
                                                             "minutes": round(body.seconds / 60.0, 2)}])
             planlog.record(w, sid, replan, origin="evidence", kind="evidence", control="log_only")
         except Exception:  # noqa: BLE001  (the grade is saved; the plan catches up on the next answer)
@@ -522,7 +761,8 @@ def answer(sid: str, attempt_id: str, body: AttemptAnswer) -> dict:
 def reset_learners(sids: list[str] | None = None) -> None:
     """Lab reset: clear CoreLoop's learner state, issued questions and answer log (all, or these students)."""
     with db.cursor() as cur:
-        for t in ("cl_attempt", "cl_carry", "cl_skill_state", "cl_answer_log", "cl_learner"):
+        for t in ("cl_attempt", "cl_carry", "cl_skill_state", "cl_answer_log", "cl_learner", "cl_resource_event", "cl_week_plan",
+              "cl_week_event", "cl_week_session_event", "cl_week_availability", "cl_exam", "cl_revision_target"):
             if sids is None:
                 cur.execute(f"DELETE FROM {t}")
             else:

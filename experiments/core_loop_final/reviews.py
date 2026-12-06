@@ -1,9 +1,9 @@
-"""Spaced review: one FSRS-6 card per (learner, skill) and the two-strike retention rule for proven skills.
+"""Spaced review: one FSRS-7 card per (learner, skill) and the two-strike retention rule for proven skills.
 
-FSRS maths is the repo's `engine/fsrs.py` (FSRS-6, present on the unified backend branch unchanged), so the card is
-just its graded history. As experiments/core_loop/reviews.py and prototype_2/memory.py: the card starts at the
-skill's first answer (practice included); the first answer on each later calendar day is a review graded
-Again (wrong), Hard (right with a hint or slow) or Good. Later answers that day change ability only.
+FSRS maths is `fsrs7.py` (the official FSRS-7; FSRS-6 is gone from the core loop, FSRS7_REPORT.md says why), so the
+card is just its graded history. Every graded answer is one event, same-day answers included: FSRS-7 counts time in
+fractional days, and feeding it same-day answers predicted later-day reviews better in every test (FSRS7_REPORT.md).
+Grades: Again (wrong), Hard (right with a hint or slow) or Good. Reviews are still only due on a later day.
 
 Two strikes: a proven skill that fails a due review goes at_risk and gets one fresh confirm question; a pass
 brings it back to retained, a fail lapses it (back to practising, mastery score restarted). The card is kept.
@@ -14,8 +14,7 @@ from __future__ import annotations
 from collections.abc import Sequence
 from datetime import datetime
 
-from engine.fsrs import DEFAULT_WEIGHTS, FsrsScheduler
-from engine.review import Review
+from .fsrs7 import DEFAULT_WEIGHTS, Fsrs7
 
 AGAIN, HARD, GOOD = 1, 2, 3
 
@@ -36,26 +35,24 @@ class Card:
     def started(self) -> bool:
         return bool(self.history)
 
-    def reviews(self) -> list[Review]:
-        return [Review(datetime.fromisoformat(a), g >= 2, "answer", g, f"r{i}")
-                for i, (a, g) in enumerate(self.history)]
+    def timed(self) -> list[tuple[datetime, int]]:
+        return [(datetime.fromisoformat(a), g) for a, g in self.history]
 
-    def is_review(self, at: datetime) -> bool:
-        """True when this answer counts for the card: the first ever, or the first on a later day than the last."""
+    def is_new_day(self, at: datetime) -> bool:
+        """True for the first answer ever or the first on a later calendar day (what a review is scored on)."""
         return not self.history or datetime.fromisoformat(self.history[-1][0]).date() != at.date()
 
-    def observe(self, at: datetime, correct: bool, hinted_or_slow: bool) -> int | None:
-        if not self.is_review(at):
-            return None
+    def observe(self, at: datetime, correct: bool, hinted_or_slow: bool) -> int:
+        """Every answer is graded and kept, same-day ones too."""
         g = grade(correct, hinted_or_slow)
         self.history.append((at.isoformat(), g))
         return g
 
     def due_at(self, weights: Sequence[float] = DEFAULT_WEIGHTS, retention: float = 0.90) -> datetime | None:
-        return FsrsScheduler(weights, retention=retention).due(self.reviews()) if self.started else None
+        return Fsrs7(weights, retention).due(self.timed()) if self.started else None
 
     def recall(self, now: datetime, weights: Sequence[float] = DEFAULT_WEIGHTS) -> float | None:
-        return FsrsScheduler(weights).level(self.reviews(), now) if self.started else None
+        return Fsrs7(weights).recall(self.timed(), now) if self.started else None
 
 
 def on_review(status: str, correct: bool) -> str:

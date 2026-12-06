@@ -15,7 +15,7 @@ def handle(key: str, payload: dict) -> dict:
     with connect() as conn:
         store = PgStore(conn)
         store.migrate()
-        out = nightly.run_all(store)
+        out = nightly.run_if_due(store)  # shares the once-a-night marker with scheduler.py
         conn.commit()
         return out
 

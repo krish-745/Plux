@@ -6,10 +6,9 @@ One (learner, skill) moves through:
   proven: FSRS card due -> review question; a fail -> at_risk -> one fresh confirm; fail again -> lapsed
           (back to practising, mastery score restarted, card kept).
 
-Practice questions come from the opener (pooled LKT) until the IRT switch holds for this skill:
-  the nightly evidence gate allows IRT (its held-out log loss is at least as good as LKT's), and
-  belief variance <= 0.50, >= 4 clean answers on calibrated items, >= 3 fresh calibrated items left.
-Both models predict and learn on every answer, so the switch needs no catch-up, and the gate has paired evidence.
+Every question is picked by one model, from a skill's first answer: 1PL IRT with a learner prior (models.py). It
+predicts the chance of a first-try right answer from the learner's ability on the skill and the question's
+difficulty, which the nightly batch calibrates. There is no LKT opener and no LKT -> IRT switch (IRT_REPORT.md).
 """
 
 from __future__ import annotations
@@ -17,11 +16,13 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from datetime import datetime
 
+from .behavior import rapid_guess
 from .config import LoopConfig
 from .items import ItemConfig, guess_floor, to_b
 from .mastery import MasteryScore, Signal
 from .models import LearnerGlobal, SkillModel, irt_weight
 from .reviews import GOOD, Card, on_review, on_review_confirm
+from .stuck import is_stuck
 
 PRACTICE, REVIEW, CONFIRM, REVIEW_CONFIRM = "practice", "review", "confirm", "review_confirm"
 
@@ -72,10 +73,6 @@ class Versions:
     item_version: int
     fsrs_weights: tuple[float, ...]
     fsrs_version: int
-    lkt_weights: tuple[float, ...]
-    lkt_version: int
-    irt_allowed: bool
-    gate_version: int
 
 
 # ------------------------------------------------------------------------------------------------ state
@@ -86,7 +83,7 @@ class SkillState:
     status: str = "new"  # new | practising | proven
     retention: str | None = None  # retained | at_risk (only while proven)
     pending: str | None = None  # confirm | review_confirm: the next question must be a fresh holdout item
-    stage: str = "lkt"  # lkt | irt: who picks practice questions
+    stage: str = "irt"  # the model that picks questions; always irt (the column stays for old rows that say lkt)
     model: SkillModel = field(default_factory=SkillModel)
     mastery: dict | None = None
     card: list = field(default_factory=list)  # FSRS history [(iso, grade)]
@@ -95,6 +92,9 @@ class SkillState:
     lapses: int = 0
     proven_at: str | None = None
     last_at: str | None = None
+    recent: list = field(default_factory=list)  # (first_try_right, score after), last stuck_window+1 this episode
+    episode_attempts: int = 0  # practice answers with a first try this episode (no episode counter existed before)
+    stuck: bool = False  # wheel-spinning: see stuck.is_stuck
 
     def score(self) -> MasteryScore:
         return MasteryScore.from_dict(self.mastery) if self.mastery else MasteryScore()
@@ -104,7 +104,7 @@ class SkillState:
 class Decision:
     item_id: str | None
     mode: str
-    model: str  # lkt | irt | none
+    model: str  # irt | none
     p: float | None
     reason: str
 
@@ -124,14 +124,18 @@ def calibrated(item: Item, v: Versions) -> bool:
     return bool(ip and ip.calibrated)
 
 
-def predict(st: SkillState, g: LearnerGlobal, item: Item, v: Versions, icfg: ItemConfig, cfg: LoopConfig):
-    """(p_lkt, p_irt) before the answer. IRT's belief starts at the learner prior if the skill is new."""
-    b, c = item_b(item, v, icfg), item_c(item, icfg)
+def predict(st: SkillState, g: LearnerGlobal, item: Item, v: Versions, icfg: ItemConfig, cfg: LoopConfig) -> float:
+    """IRT's chance of a first-try right answer. The belief starts at the learner prior if the skill is new."""
+    return _belief(st, g, cfg).p_irt(item_b(item, v, icfg), item_c(item, icfg))
+
+
+def _belief(st: SkillState, g: LearnerGlobal, cfg: LoopConfig) -> SkillModel:
+    """The skill's IRT belief; for a skill not started yet, a copy started at the learner prior (st is not changed)."""
     m = st.model
     if not m.started:
         m = SkillModel(**m.to_dict())
         m.start(g, cfg)
-    return m.p_lkt(g, b, c, v.lkt_weights), m.p_irt(b, c)
+    return m
 
 
 def card_due(st: SkillState, v: Versions, cfg: LoopConfig) -> datetime | None:
@@ -147,12 +151,6 @@ def review_due(due: datetime | None, now: datetime, cfg: LoopConfig) -> bool:
     return due <= now
 
 
-def irt_ready(st: SkillState, items: list[Item], v: Versions, cfg: LoopConfig) -> bool:
-    fresh = sum(1 for it in items if it.split == "practice" and it.id not in st.seen and calibrated(it, v))
-    return (v.irt_allowed and st.model.started and st.model.var <= cfg.irt_var_max
-            and st.clean_calibrated >= cfg.irt_min_clean_calibrated and fresh >= cfg.irt_min_fresh_calibrated)
-
-
 def _fresh_first(pool: list[Item], st: SkillState, allow_seen: bool) -> list[Item]:
     unseen = [it for it in pool if it.id not in st.seen]
     if unseen or not allow_seen:
@@ -161,17 +159,31 @@ def _fresh_first(pool: list[Item], st: SkillState, allow_seen: bool) -> list[Ite
     return [it for it in pool if st.seen.get(it.id, 0) == least]
 
 
-def pick(cands: list[Item], st: SkillState, g: LearnerGlobal, v: Versions, icfg: ItemConfig, cfg: LoopConfig,
-         use_irt: bool):
+def pick_review(practice: list[Item], holdout: list[Item], st: SkillState, g: LearnerGlobal, v: Versions,
+                icfg: ItemConfig, cfg: LoopConfig):
+    """A review tests memory, not the edge of ability: aim at review_target (0.90). Prefer, in order, a fresh item
+    near the target, a least-shown item near it, then the closest of all. A 70%-target item fails 3 times in 10 even
+    for a learner who remembers, and each fail is an FSRS Again that resets the interval and can start a lapse."""
+    scored = [(it, predict(st, g, it, v, icfg, cfg)) for it in [*holdout, *practice]]
+    if not scored:
+        return None, None
+    near = [s for s in scored if abs(s[1] - cfg.review_target) <= cfg.review_band]
+    fresh = [s for s in near if s[0].id not in st.seen]
+    pool = fresh or near or scored
+    least = min(st.seen.get(s[0].id, 0) for s in pool)
+    pool = [s for s in pool if st.seen.get(s[0].id, 0) == least]
+    return min(pool, key=lambda s: (abs(s[1] - cfg.review_target), s[0].id))
+
+
+def pick(cands: list[Item], st: SkillState, g: LearnerGlobal, v: Versions, icfg: ItemConfig, cfg: LoopConfig):
     """core_loop/picker.py: inside target +- band prefer the fewest-answered item (feeds calibration), else the
     closest to target. Ties: IRT information, lower difficulty, id."""
+    m = _belief(st, g, cfg)
     scored = []
     for it in cands:
-        p_l, p_i = predict(st, g, it, v, icfg, cfg)
-        p = p_i if use_irt else p_l
+        b, c = item_b(it, v, icfg), item_c(it, icfg)
         n = v.items[it.id].n if it.id in v.items else 0
-        info = st.model.info(item_b(it, v, icfg), item_c(it, icfg)) if use_irt else 0.0
-        scored.append((it, p, n, info))
+        scored.append((it, m.p_irt(b, c), n, m.info(b, c)))
     near = [s for s in scored if abs(s[1] - cfg.target) <= cfg.band] if cfg.band > 0 else []
     if near:
         best = min(near, key=lambda s: (s[2], abs(s[1] - cfg.target), s[0].id))
@@ -183,30 +195,33 @@ def pick(cands: list[Item], st: SkillState, g: LearnerGlobal, v: Versions, icfg:
 # ------------------------------------------------------------------------------------------------ next question
 def next_question(st: SkillState, g: LearnerGlobal, items: list[Item], v: Versions, now: datetime,
                   icfg: ItemConfig, cfg: LoopConfig) -> Decision:
-    """What to ask next on this skill. Mutates st.stage only (the switch decision is part of state)."""
+    """What to ask next on this skill. Mutates st.pending only (when the bank has no fresh question to confirm on)."""
     practice = [it for it in items if it.split == "practice"]
     holdout = [it for it in items if it.split == "holdout"]
 
     def ask(pool: list[Item], mode: str, reason: str) -> Decision:
-        it, p = pick(pool, st, g, v, icfg, cfg, use_irt=st.stage == "irt")
-        return Decision(it.id, mode, st.stage, p, reason)
+        it, p = pick(pool, st, g, v, icfg, cfg)
+        return Decision(it.id, mode, "irt", p, reason)
 
     fresh_holdout = [it for it in holdout if it.id not in st.seen]
     fresh_practice = [it for it in practice if it.id not in st.seen]
 
     if st.pending == REVIEW_CONFIRM:
         # core_loop/loop.py _holdout_item: a fresh holdout item, else the least-shown one (the check still runs)
-        pool = fresh_holdout or _fresh_first(holdout, st, True) or _fresh_first(practice, st, True)
-        if not pool:
+        # holdout first (a question not drilled in practice), aimed at review_target like the review itself
+        it, p = pick_review([], holdout, st, g, v, icfg, cfg)
+        if it is None:
+            it, p = pick_review(practice, [], st, g, v, icfg, cfg)
+        if it is None:
             return Decision(None, REVIEW_CONFIRM, "none", None, "no question registered for this skill")
-        return ask(pool, REVIEW_CONFIRM, "review failed: one more check decides retained or lapsed")
+        return Decision(it.id, REVIEW_CONFIRM, "irt", p, "review failed: one more check decides retained or lapsed")
     if st.status == "proven":
         due = card_due(st, v, cfg)
         if review_due(due, now, cfg):
-            pool = _fresh_first(practice, st, True)  # reviews use practice items; holdout is kept for checks
-            if not pool:
+            it, p = pick_review(practice, [], st, g, v, icfg, cfg)  # holdout kept for checks
+            if it is None:
                 return Decision(None, REVIEW, "none", None, "no practice question registered for this skill")
-            return ask(pool, REVIEW, f"FSRS review due {due.isoformat()}")
+            return Decision(it.id, REVIEW, "irt", p, f"FSRS review due {due.isoformat()}")
         return Decision(None, REVIEW, "none", None,
                         f"proven; next review {due.isoformat() if due else 'not scheduled'}")
     if st.pending == CONFIRM:
@@ -215,12 +230,15 @@ def next_question(st: SkillState, g: LearnerGlobal, items: list[Item], v: Versio
             return ask(pool, CONFIRM, "mastery score ready: one fresh unaided question to certify")
         st.pending = None  # bank exhausted for this learner: keep practising; proof waits for new questions
 
-    st.stage = "irt" if irt_ready(st, items, v, cfg) or (st.stage == "irt" and v.irt_allowed) else "lkt"
+    st.stage = "irt"
     pool = _fresh_first(practice, st, cfg.fresh_seen_ok)
     if not pool:
         return Decision(None, PRACTICE, "none", None, "no practice question left for this skill")
-    it, p = pick(pool, st, g, v, icfg, cfg, use_irt=st.stage == "irt")
-    return Decision(it.id, PRACTICE, st.stage, p, f"closest to {cfg.target:.0%} chance by {st.stage}")
+    it, p = pick(pool, st, g, v, icfg, cfg)
+    reason = f"closest to {cfg.target:.0%} chance by irt"
+    if st.stuck:
+        reason += "; stuck: try a prerequisite or a worked example"
+    return Decision(it.id, PRACTICE, "irt", p, reason)
 
 
 # ------------------------------------------------------------------------------------------------ record answer
@@ -234,6 +252,11 @@ def signal_for(e: AnswerEvent, item: Item, first_exposure: bool) -> Signal:
                   quiz_score=None)
 
 
+def _clear_episode(st: SkillState) -> None:
+    """Proof, lapse or leaving stuck: the stuck window and its attempt count start again."""
+    st.recent, st.episode_attempts, st.stuck = [], 0, False
+
+
 def apply_answer(st: SkillState, g: LearnerGlobal, item: Item, e: AnswerEvent, v: Versions, icfg: ItemConfig,
                  cfg: LoopConfig) -> dict:
     """Update every model for one answered question. Returns the log row (pre-answer predictions included)."""
@@ -244,22 +267,24 @@ def apply_answer(st: SkillState, g: LearnerGlobal, item: Item, e: AnswerEvent, v
     first_exposure = item.id not in st.seen
     y = 1 if e.first_correct else 0
     answered = e.first_correct is not None
-    p_lkt, p_irt = st.model.p_lkt(g, b, c, v.lkt_weights), st.model.p_irt(b, c)
-    x_lkt = st.model.lkt_features(g, b)
+    p_irt = st.model.p_irt(b, c)
     theta_before, var_before, g_theta_before = st.model.theta, st.model.var, g.theta
     status_before, retention_before = st.status, st.retention
+    # a rapid first try is a likely guess: it moves no learner model, no item calibration (S2 and FSRS still see it)
+    rapid = answered and rapid_guess(e.active_ms, item.expected_ms, e.first_correct, c, cfg)
     clean = answered and bool(e.first_correct) and e.hints_before_first == 0 and not e.revealed and first_exposure
-    calib_ok = answered and first_exposure and e.hints_before_first == 0 and not e.revealed
+    clean = clean and not rapid
+    calib_ok = answered and first_exposure and e.hints_before_first == 0 and not e.revealed and not rapid
 
-    # learner models: first try only (both LKT and IRT, whichever is picking)
-    if answered:
+    # learner model (IRT belief and the learner prior): first try only
+    if answered and not rapid:
         st.model.observe(y, irt_weight(e.hints_before_first, e.revealed, cfg), b, c, cfg)
         g.observe(y, b, c, cfg)
         if clean and calibrated(item, v):
             st.clean_calibrated += 1
 
-    # FSRS card: the first answer on each new day is graded. card_starts=proof: only while proven (the card itself
-    # starts at certification, below); first_answer: from the skill's first answer, practice included.
+    # FSRS-7 card: every answer is graded, same-day ones included. card_starts=proof: only while proven (the card
+    # itself starts at certification, below); first_answer: from the skill's first answer, practice included.
     slow = bool(e.active_ms and item.expected_ms and e.active_ms > cfg.slow_ratio * item.expected_ms)
     counts = answered and (cfg.card_starts == "first_answer" or st.status == "proven")
     fsrs_grade = Card(st.card).observe(e.at, bool(e.final_correct and e.first_correct),
@@ -277,12 +302,20 @@ def apply_answer(st: SkillState, g: LearnerGlobal, item: Item, e: AnswerEvent, v
             st.status = "practising"
         if st.status == "practising" and ms.wants_confirm():
             st.pending = CONFIRM
+        if e.first_correct is not None and not rapid:  # a rapid guess is disengagement, not wheel-spinning
+            st.recent = (st.recent + [(bool(e.first_correct), ms.score())])[-(cfg.stuck_window + 1):]
+            st.episode_attempts += 1
+            was_stuck = st.stuck
+            st.stuck = is_stuck(st.recent, st.episode_attempts, cfg)
+            if was_stuck and not st.stuck:
+                _clear_episode(st)  # left stuck: the detector starts a fresh window
     elif e.mode == CONFIRM:
         certified = ms.on_confirm(sig)
         st.pending = None
         if certified:
             st.status, st.retention, st.proven_at = "proven", "retained", e.at.isoformat()
-            if cfg.card_starts == "proof" and Card(st.card).is_review(e.at):
+            _clear_episode(st)
+            if cfg.card_starts == "proof":
                 st.card = st.card + [(e.at.isoformat(), GOOD)]  # the proof is the card's first (or next) Good
         elif st.status == "practising" and ms.wants_confirm():
             st.pending = None  # a failed confirm sends the learner back to practice before another check
@@ -298,6 +331,7 @@ def apply_answer(st: SkillState, g: LearnerGlobal, item: Item, e: AnswerEvent, v
         if st.retention == "lapsed":
             st.status, st.retention, st.lapses, st.proven_at = "practising", None, st.lapses + 1, None
             ms.reset()
+            _clear_episode(st)
     else:
         raise ValueError(f"unknown mode {e.mode}")
     st.mastery = ms.to_dict()
@@ -309,13 +343,13 @@ def apply_answer(st: SkillState, g: LearnerGlobal, item: Item, e: AnswerEvent, v
         "at": e.at, "mode": e.mode, "stage": st.stage, "first_correct": e.first_correct,
         "final_correct": e.final_correct, "hints": e.hints_before_first, "revealed": e.revealed,
         "active_ms": e.active_ms, "first_exposure": first_exposure, "b": b, "c": c,
-        "item_calibrated": calibrated(item, v), "p_lkt": p_lkt, "p_irt": p_irt, "x_lkt": x_lkt,
+        "item_calibrated": calibrated(item, v), "p_irt": p_irt,
         "theta_before": theta_before, "var_before": var_before, "theta_after": st.model.theta,
-        "var_after": st.model.var, "learner_theta_before": g_theta_before, "calib_ok": calib_ok,
+        "var_after": st.model.var, "learner_theta_before": g_theta_before, "calib_ok": calib_ok, "rapid_guess": rapid,
         "mastery_score": ms.score(), "certified": certified, "fsrs_grade": fsrs_grade,
         "status_before": status_before, "status_after": st.status, "retention_before": retention_before,
         "retention_after": st.retention, "item_version": v.item_version, "fsrs_version": v.fsrs_version,
-        "lkt_version": v.lkt_version, "gate_version": v.gate_version, "config": cfg.digest(),
+        "config": cfg.digest(),
     }
 
 
@@ -328,4 +362,5 @@ def view(st: SkillState, v: Versions, now: datetime, cfg: LoopConfig) -> dict:
             "theta": st.model.theta, "var": st.model.var, "answers": st.model.n,
             "review_due_at": due.isoformat() if due else None,
             "review_due_now": bool(st.status == "proven" and review_due(due, now, cfg)),
-            "recall_now": Card(st.card).recall(now, v.fsrs_weights), "lapses": st.lapses, "proven_at": st.proven_at}
+            "recall_now": Card(st.card).recall(now, v.fsrs_weights), "lapses": st.lapses, "proven_at": st.proven_at,
+            "stuck": st.stuck, "last_at": st.last_at}
