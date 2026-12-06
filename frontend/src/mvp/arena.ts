@@ -258,6 +258,24 @@ export const SESSIONS: Record<string, Session> = {
       { name: 'A first step', grades: [3, 3, 3], quote: 'Reproduce your main graph on one board.', why: 'Small and checkable.' },
       { name: 'Handles a no', grades: [3, 3, 4], quote: 'Then that’s my first finding.', why: 'Turned a failure into a result.' }
     ]
+  },
+  customer: {
+    topic: 'a canteen owner',
+    /* the owner lets the facts out one at a time, each in answer to a question about what really happens */
+    script: [
+      { them: 'Hello, I run the canteen. You wanted to ask me a few things?', you: 'Thanks for your time. Can you walk me through your last lunch rush?' },
+      { them: 'Lunch is chaos. From 1 to 1:30 the queue runs out the door, and half the people leave.', you: 'You said half leave. Tell me more, what happened the last time?' },
+      { them: 'Last Tuesday I counted about 40 who walked off. Then at 3 I throw away a tray of unsold samosas.', you: 'How much goes unsold in a week, and what does it cost you?' },
+      { them: 'Around 15 plates a day, so maybe 4,000 rupees a month. Supplier prices went up 12 percent too.', you: 'How do people pay, and how do you track the sales?' },
+      { them: 'Mostly UPI now, but I still count cash by hand every night. It takes me an hour.', you: 'Who helps you, and where does the day go wrong for them?' },
+      { them: 'Two boys on the counter. One quit last month because the rush is too much.', you: 'That helps a lot. Is there anything else I should have asked?' },
+      { them: 'No, that is the whole picture. Come back when you have something to show.', you: '' }
+    ],
+    criteria: [
+      { name: 'Asks about the past', grades: [3, 4, 3], quote: 'Walk me through your last lunch rush.', why: 'Asked what happened, not what they might do.' },
+      { name: 'Follows up', grades: [3, 3, 4], quote: 'You said half leave. Tell me more.', why: 'Used their words to dig in.' },
+      { name: 'Gets numbers', grades: [2, 3, 3], quote: 'How much goes unsold in a week?', why: 'Got a count and a cost.' }
+    ]
   }
 }
 export const sessionOf = (id: string) => SESSIONS[id] ?? SESSIONS.tech!

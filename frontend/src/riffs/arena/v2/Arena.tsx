@@ -79,7 +79,7 @@ const ROUTE: Record<string, string> = {
   oa: 'arena/mock', osmid: 'arena/mock/os-midsem', tech: 'arena/room/tech', viva: 'arena/room/viva', pitch: 'arena/room/pitch',
   prof: 'arena/room/prof', trees: 'arena/practice/trees', plan: 'arena/practice/plan', sprint: 'arena/studio/game',
   rapid: 'arena/rapid', gate: 'arena/gate', quanttest: 'arena/quant',
-  market: 'arena/market',
+  market: 'arena/market', customer: 'arena/room/customer', quantpath: 'arena/practice/quantpath',
 }
 /** "a", "a and b", "a, b and c" */
 const words = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`)

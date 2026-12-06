@@ -53,11 +53,15 @@ GOALS = {"goal_software_engineer": "backend", "goal_ai_engineer": "backend", "go
          "GOAL_HIGHER_STUDIES": "backend", "GOAL_FINANCE": "quant"}
 TITLES = {"oa": "Online assessment mock", "osmid": "OS mid-sem paper", "tech": "Technical round", "viva": "Project viva",
           "pitch": "Seed pitch", "prof": "Meet a professor", "trees": "Practice: trees", "sprint": "Mental maths sprint",
-          "plan": "Practice: your plan", "market": "Market-making"}
+          "plan": "Practice: your plan", "market": "Market-making", "customer": "Customer interview",
+          "quantpath": "Practice: dice and expectation"}
 
 # Skills each practice desk and past paper draws questions from (seed graph skill ids; the first with questions win).
 PRACTICE = {"trees": {"n": 4, "skills": ["x_bst_insert_delete", "trees_properties", "x_trees_and_bst_traversals",
-                                         "m_way_search_trees", "x_trees_and_bst_lca", "x_fenwick_tree"]}}
+                                         "m_way_search_trees", "x_trees_and_bst_lca", "x_fenwick_tree"]},
+            # ROOM_SKILLS' q_combinatorics_ev / probability have no questions; these are the seed skills that do (MCQs: 7, 9, 28, 33, 14)
+            "quantpath": {"n": 5, "skills": ["permutations_combinations", "discrete_expectation_linearity", "expectation_variance",
+                                             "probability_axioms", "conditional_probability_bayes"]}}
 PAPERS = {"osmid": {"n": 5, "minutes": 25, "skills": ["process_concept", "paging", "page_replacement", "deadlock_conditions",
                                                        "mutex_semaphores", "fcfs_sjf_srtf", "tlb", "context_switching",
                                                        "demand_paging", "critical_section_problem"]}}
@@ -497,6 +501,25 @@ RUBRICS: dict[str, list[tuple[str, list[Check], str]]] = {
                       ("a specific idea", ["idea", "propose", "i would like to try", "i could try"]),
                       ("a way to follow up", ["email", "send", "follow up", "after this", "write to you"])],
          "Say what they get and leave a way to follow up."),
+    ],
+    # Mom Test style: past behaviour and costs earn marks, pitching and "would you" questions earn none
+    "customer": [
+        ("Asking", [("about the last time", ["last time", "last week", "yesterday", "walk me through", "tell me about the last"]),
+                    ("how often or how much", ["how often", "how much", "how many", "every day", "per day", "a week"]),
+                    ("what they do today", ["how do you", "what do you do", "what do you use", "right now", "at the moment"])],
+         "Ask about the last time it happened: walk me through your last lunch rush, and how much did you lose?"),
+        ("Listening", [("a follow-up why", ["why", "what happened", "what made", "how come"]),
+                       ("asking for more", ["tell me more", "go on", "say more", "such as", "for example"]),
+                       ("using their words", ["you said", "you mentioned", "earlier you", "you told me"])],
+         "Pick up what they said: you mentioned the queue, why does it build up then? Tell me more."),
+        ("Numbers", [("a cost or price", ["rupees", "cost", "pay for", "spend", "margin", "price"]),
+                     ("a count or rate", ["how many", "per day", "per hour", "a day", "an hour", "percent", "every"]),
+                     ("waste or loss", ["waste", "unsold", "throw", "lose", "loss", "left over", "leftover"])],
+         "Get the numbers from them: how many plates a day, what does a plate cost you, how much goes unsold."),
+        ("Clarity", [("a plain opening", ["i am", "i'm", "thanks for", "thank you for", "i'd like to learn", "i want to learn"]),
+                     ("one question at a time", ["what", "how", "when", "who", "where"]),
+                     ("a close", ["thank", "that helps", "that's helpful", "one last", "anything else"])],
+         "Say why you are here, ask one open question at a time, and close with anything else I should know."),
     ],
 }
 

@@ -78,7 +78,8 @@ NAMES = tuple(t["function"]["name"] for t in TOOLS)
 # they are. Offered only with PLUX_AGENT_TOOLS on (lanes.agent_offered).
 AGENT_TOOLS: list[dict] = [
     _o({"goal": {"type": S, "maxLength": 60}},
-       "Cost a goal switch before any change: what carries over and the hours needed. Changes nothing.",
+       "Cost a goal switch before any change: what carries over and the hours needed. Changes nothing. goal: the "
+       "goal's id or its name in the student's words.",
        "rehearse_switch"),
     _o({}, "End the role play when the student asks to stop, in any words.", "end_roleplay"),
 ]
@@ -225,12 +226,18 @@ def _propose_change(a: dict, c: Ctx) -> dict:
         to = (a["args"] or {}).get("goal")
         if not to:
             return error("blocked", rule_text="change_goal needs args.goal", nearest=None)
+        try:  # the student's words for a goal resolve to its id, as rehearse_switch recorded it
+            from prototype.api import engine
+
+            to = switch.resolve(engine.world().kg, to) or to
+        except Exception:  # noqa: BLE001 - no graph: the cost below says not_found
+            pass
         if lanes.agent_tools() and not switch.TALKS.talked(c.student_id, to, c.turn_id):  # G-7
             return error("blocked", rule_text="talk the switch through first: rehearse_switch, then the student's "
                          "answer in a later turn", nearest="rehearse_switch")
         cost = switch.from_world(c.student_id, c.goal, to)
         if cost is None:
-            return error("not_found", what="goal", id=to)
+            return error("not_found", what="goal", id=to, goals=switch.goal_list())
     w = _stage(c, "change", "proposed", change=a["kind"], args=a["args"], why=a["why"])
     out = {"change_id": f"chg-{len(c.staged)}", "status": w["status"]}
     if cost is not None:  # a goal change is tier 3: only the student makes it, in the app (v0.2 TIER-3)
@@ -429,9 +436,9 @@ def _explain_path(a: dict, c: Ctx) -> dict:
 def _rehearse_switch(a: dict, c: Ctx) -> dict:
     """G-7: code costs the switch (switch.from_world); nothing is staged, so no record changes."""
     cost = switch.from_world(c.student_id, c.goal, a["goal"])
-    if cost is None:
-        return error("not_found", what="goal", id=a["goal"])
-    c.rehearsed.append(a["goal"])  # agent.py records it only if the turn ends without a fallback
+    if cost is None:  # nothing matched: hand the model the real goals, so it offers them instead of a dead end
+        return error("not_found", what="goal", id=a["goal"], goals=switch.goal_list())
+    c.rehearsed.append(cost["to"])  # the resolved id; agent.py records it only if the turn ends without a fallback
     return {**cost, "next": "explain it and ask what draws the student to it; propose only after they answer"}
 
 
