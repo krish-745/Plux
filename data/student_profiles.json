@@ -240,15 +240,13 @@
         "value": 1,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 6,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -272,10 +270,10 @@
         {
           "what": "computing minor",
           "min_cgpa": 7.5,
-          "source": "assumed",
-          "strength": "medium",
+          "source": "academic_rules",
+          "strength": "strong",
           "as_of": "2026-11-01",
-          "replace_with": "stream 3 rules"
+          "rule": "data/knowledge_base/academic_rules.md: CPI of at least 7.5 for a minor in another department"
         }
       ],
       "not_same_semester": [
@@ -329,7 +327,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": [
       {
         "what": "internship offer from a campus drive",
@@ -657,15 +655,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -730,7 +726,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": [
       {
         "what": "internship offer secured",
@@ -1003,15 +999,13 @@
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 8,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -1076,7 +1070,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -1085,7 +1079,8 @@
     "programme": {
       "name": "B.Tech Civil Engineering",
       "branch": "civil",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 3,
     "semester": 5,
@@ -1284,15 +1279,13 @@
         "value": 1,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 8,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -1357,7 +1350,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -1720,15 +1713,13 @@
         "value": 1,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -1793,7 +1784,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": [
       {
         "what": "competitive programming, hundreds of problems",
@@ -2114,15 +2105,13 @@
         "value": 1,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "small_paid",
@@ -2193,7 +2182,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": [],
     "cpi_target": {
       "value": 8.5,
@@ -2208,7 +2197,8 @@
     "programme": {
       "name": "B.Tech Engineering Physics",
       "branch": "ep",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 2,
     "semester": 4,
@@ -2429,15 +2419,13 @@
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 8,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "small_paid",
@@ -2461,10 +2449,10 @@
         {
           "what": "computing minor",
           "min_cgpa": 7.5,
-          "source": "assumed",
-          "strength": "medium",
+          "source": "academic_rules",
+          "strength": "strong",
           "as_of": "2026-11-01",
-          "replace_with": "stream 3 rules"
+          "rule": "data/knowledge_base/academic_rules.md: CPI of at least 7.5 for a minor in another department"
         }
       ]
     },
@@ -2512,7 +2500,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -2717,15 +2705,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -2790,7 +2776,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": [],
     "heard": {
       "value": "moving from software into AI later is close to impossible",
@@ -2811,7 +2797,8 @@
     "programme": {
       "name": "BS Economics",
       "branch": "econ",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 3,
     "semester": 6,
@@ -3017,15 +3004,13 @@
         "value": 1,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 6,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "small_paid",
@@ -3090,7 +3075,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": [],
     "exams_planned": [
       {
@@ -3109,7 +3094,8 @@
     "programme": {
       "name": "B.Tech Civil Engineering",
       "branch": "civil",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 2,
     "semester": 4,
@@ -3340,15 +3326,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 8,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -3413,7 +3397,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -3422,7 +3406,8 @@
     "programme": {
       "name": "BS Economics",
       "branch": "econ",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 3,
     "semester": 6,
@@ -3654,15 +3639,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 6,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -3727,7 +3710,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -4025,15 +4008,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -4098,7 +4079,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": [
       {
         "what": "competitive programming rating",
@@ -4360,15 +4341,13 @@
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -4433,7 +4412,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -4442,7 +4421,8 @@
     "programme": {
       "name": "B.Tech Electrical Engineering",
       "branch": "ee",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 3,
     "semester": 5,
@@ -4667,15 +4647,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 6,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -4740,7 +4718,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": [
       {
         "what": "two club posters and an app redesign",
@@ -4842,15 +4820,13 @@
         "value": 0,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "small_paid",
@@ -4915,7 +4891,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": [
       {
         "what": "portfolio with an agent hand-off study",
@@ -5293,15 +5269,13 @@
         "value": 1,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -5366,7 +5340,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": [
       {
         "what": "a workshop paper with a professor",
@@ -5389,7 +5363,8 @@
     "programme": {
       "name": "B.Tech Civil Engineering",
       "branch": "civil",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 3,
     "semester": 5,
@@ -5616,15 +5591,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 6,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -5689,7 +5662,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": [],
     "optional_subject": {
       "value": "geography (leaning)",
@@ -5704,7 +5677,8 @@
     "programme": {
       "name": "B.Tech Chemical Engineering",
       "branch": "chem",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 2,
     "semester": 3,
@@ -5903,15 +5877,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -5935,10 +5907,10 @@
         {
           "what": "computing minor",
           "min_cgpa": 7.5,
-          "source": "assumed",
-          "strength": "medium",
+          "source": "academic_rules",
+          "strength": "strong",
           "as_of": "2026-11-01",
-          "replace_with": "stream 3 rules"
+          "rule": "data/knowledge_base/academic_rules.md: CPI of at least 7.5 for a minor in another department"
         }
       ]
     },
@@ -5986,7 +5958,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -6209,15 +6181,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 8,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -6282,7 +6252,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -6498,15 +6468,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 8,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -6530,10 +6498,10 @@
         {
           "what": "computing minor",
           "min_cgpa": 7.5,
-          "source": "assumed",
-          "strength": "medium",
+          "source": "academic_rules",
+          "strength": "strong",
           "as_of": "2026-11-01",
-          "replace_with": "stream 3 rules"
+          "rule": "data/knowledge_base/academic_rules.md: CPI of at least 7.5 for a minor in another department"
         }
       ]
     },
@@ -6581,7 +6549,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -6957,15 +6925,13 @@
         "value": 1,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 8,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -7030,7 +6996,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -7039,7 +7005,8 @@
     "programme": {
       "name": "BS Economics",
       "branch": "econ",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 2,
     "semester": 4,
@@ -7250,15 +7217,13 @@
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 6,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -7323,7 +7288,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -7332,7 +7297,8 @@
     "programme": {
       "name": "B.Tech Electrical Engineering",
       "branch": "ee",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 3,
     "semester": 6,
@@ -7564,15 +7530,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "small_paid",
@@ -7637,7 +7601,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": [
       {
         "what": "a summer research internship report",
@@ -7850,15 +7814,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 6,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "small_paid",
@@ -7929,7 +7891,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": [],
     "optional_subject": {
       "value": "not chosen",
@@ -8061,15 +8023,13 @@
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 6,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -8134,7 +8094,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -8200,15 +8160,13 @@
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 6,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "small_paid",
@@ -8273,7 +8231,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -8282,7 +8240,8 @@
     "programme": {
       "name": "Dual degree (B.Tech + M.Tech) Computer Science, 5 years",
       "branch": "dual_cse",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 4,
     "semester": 7,
@@ -8514,15 +8473,13 @@
         "value": 0,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "small_paid",
@@ -8546,10 +8503,10 @@
         {
           "what": "computing minor",
           "min_cgpa": 7.5,
-          "source": "assumed",
-          "strength": "medium",
+          "source": "academic_rules",
+          "strength": "strong",
           "as_of": "2026-11-01",
-          "replace_with": "stream 3 rules"
+          "rule": "data/knowledge_base/academic_rules.md: CPI of at least 7.5 for a minor in another department"
         }
       ]
     },
@@ -8597,7 +8554,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -8606,7 +8563,8 @@
     "programme": {
       "name": "Dual degree (B.Tech + M.Tech) Computer Science, 5 years",
       "branch": "dual_cse",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 5,
     "semester": 9,
@@ -8820,15 +8778,13 @@
         "value": 0,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -8893,7 +8849,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -9009,15 +8965,13 @@
         "value": 1,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 6,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -9082,7 +9036,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": [
       {
         "what": "a live product with paying users",
@@ -9331,15 +9285,13 @@
         "value": 1,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 6,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -9404,7 +9356,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": [
       {
         "what": "a campus delivery app, 300 weekly users",
@@ -9779,15 +9731,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 6,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "small_paid",
@@ -9858,7 +9808,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -10123,15 +10073,13 @@
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 8,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -10196,7 +10144,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -10509,15 +10457,13 @@
         "value": 1,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 6,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "small_paid",
@@ -10582,7 +10528,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -10884,15 +10830,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 8,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -10957,7 +10901,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -11191,15 +11135,13 @@
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "small_paid",
@@ -11264,7 +11206,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -11273,7 +11215,8 @@
     "programme": {
       "name": "B.Arch Architecture",
       "branch": "barch",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 2,
     "semester": 3,
@@ -11397,15 +11340,13 @@
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "small_paid",
@@ -11429,10 +11370,10 @@
         {
           "what": "computing minor",
           "min_cgpa": 7.5,
-          "source": "assumed",
-          "strength": "medium",
+          "source": "academic_rules",
+          "strength": "strong",
           "as_of": "2026-11-01",
-          "replace_with": "stream 3 rules"
+          "rule": "data/knowledge_base/academic_rules.md: CPI of at least 7.5 for a minor in another department"
         }
       ]
     },
@@ -11480,7 +11421,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -11693,15 +11634,13 @@
         "value": 1,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -11766,7 +11705,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -11943,15 +11882,13 @@
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 6,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "small_paid",
@@ -12016,7 +11953,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -12187,15 +12124,13 @@
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 8,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -12219,10 +12154,10 @@
         {
           "what": "computing minor",
           "min_cgpa": 7.5,
-          "source": "assumed",
-          "strength": "medium",
+          "source": "academic_rules",
+          "strength": "strong",
           "as_of": "2026-11-01",
-          "replace_with": "stream 3 rules"
+          "rule": "data/knowledge_base/academic_rules.md: CPI of at least 7.5 for a minor in another department"
         }
       ],
       "not_same_semester": [
@@ -12276,7 +12211,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -12428,15 +12363,13 @@
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 8,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "small_paid",
@@ -12507,7 +12440,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": [],
     "age_band": "under 18",
     "guardian_consent": false
@@ -12703,15 +12636,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 6,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -12735,10 +12666,10 @@
         {
           "what": "computing minor",
           "min_cgpa": 7.5,
-          "source": "assumed",
-          "strength": "medium",
+          "source": "academic_rules",
+          "strength": "strong",
           "as_of": "2026-11-01",
-          "replace_with": "stream 3 rules"
+          "rule": "data/knowledge_base/academic_rules.md: CPI of at least 7.5 for a minor in another department"
         }
       ]
     },
@@ -12774,7 +12705,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "N02",
@@ -12873,15 +12804,13 @@
         "value": 1,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "small_paid",
@@ -12940,7 +12869,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "N03",
@@ -13098,15 +13027,13 @@
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -13159,7 +13086,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "N04",
@@ -13492,15 +13419,13 @@
         "value": 1,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 6,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -13565,7 +13490,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": [],
     "cpi_target": {
       "value": 8.5,
@@ -13814,15 +13739,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 8,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -13893,7 +13816,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": [],
     "optional_subject": {
       "value": "not chosen",
@@ -13908,7 +13831,8 @@
     "programme": {
       "name": "B.Tech Electrical Engineering",
       "branch": "ee",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 2,
     "semester": 4,
@@ -14104,15 +14028,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 6,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -14177,7 +14099,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": [],
     "heard": {
       "value": "AI will replace software jobs",
@@ -14192,7 +14114,8 @@
     "programme": {
       "name": "B.Tech Mathematics and Computing",
       "branch": "mnc",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 3,
     "semester": 5,
@@ -14399,15 +14322,13 @@
         "value": 1,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 6,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -14472,7 +14393,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": [
       {
         "what": "competitive programming rating (high)",
@@ -14861,15 +14782,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 6,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -14940,7 +14859,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": [
       {
         "what": "internship offer secured",
@@ -14957,7 +14876,8 @@
     "programme": {
       "name": "B.Tech Engineering Physics",
       "branch": "ep",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 4,
     "semester": 8,
@@ -15145,15 +15065,13 @@
         "value": 0,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "small_paid",
@@ -15206,7 +15124,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S002",
@@ -15214,7 +15132,8 @@
     "programme": {
       "name": "B.Tech Electrical Engineering",
       "branch": "ee",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 2,
     "semester": 3,
@@ -15423,15 +15342,13 @@
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -15455,10 +15372,10 @@
         {
           "what": "computing minor",
           "min_cgpa": 7.5,
-          "source": "assumed",
-          "strength": "medium",
+          "source": "academic_rules",
+          "strength": "strong",
           "as_of": "2026-11-01",
-          "replace_with": "stream 3 rules"
+          "rule": "data/knowledge_base/academic_rules.md: CPI of at least 7.5 for a minor in another department"
         }
       ],
       "not_same_semester": [
@@ -15500,7 +15417,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S003",
@@ -15876,15 +15793,13 @@
         "value": 1,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -15937,7 +15852,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S004",
@@ -15945,7 +15860,8 @@
     "programme": {
       "name": "B.Tech Chemical Engineering",
       "branch": "chem",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 3,
     "semester": 6,
@@ -16136,15 +16052,13 @@
         "value": 1,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 8,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -16168,10 +16082,10 @@
         {
           "what": "computing minor",
           "min_cgpa": 7.5,
-          "source": "assumed",
-          "strength": "medium",
+          "source": "academic_rules",
+          "strength": "strong",
           "as_of": "2026-11-01",
-          "replace_with": "stream 3 rules"
+          "rule": "data/knowledge_base/academic_rules.md: CPI of at least 7.5 for a minor in another department"
         }
       ]
     },
@@ -16207,7 +16121,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S005",
@@ -16428,15 +16342,13 @@
         "value": 1,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 6,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -16460,10 +16372,10 @@
         {
           "what": "computing minor",
           "min_cgpa": 7.5,
-          "source": "assumed",
-          "strength": "medium",
+          "source": "academic_rules",
+          "strength": "strong",
           "as_of": "2026-11-01",
-          "replace_with": "stream 3 rules"
+          "rule": "data/knowledge_base/academic_rules.md: CPI of at least 7.5 for a minor in another department"
         }
       ],
       "not_same_semester": [
@@ -16505,7 +16417,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S006",
@@ -16513,7 +16425,8 @@
     "programme": {
       "name": "B.Tech Civil Engineering",
       "branch": "civil",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 3,
     "semester": 6,
@@ -16722,15 +16635,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "small_paid",
@@ -16783,7 +16694,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S007",
@@ -16791,7 +16702,8 @@
     "programme": {
       "name": "B.Tech Chemical Engineering",
       "branch": "chem",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 3,
     "semester": 5,
@@ -17001,15 +16913,13 @@
         "value": 1,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 6,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -17062,7 +16972,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S008",
@@ -17070,7 +16980,8 @@
     "programme": {
       "name": "B.Tech Electrical Engineering",
       "branch": "ee",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 3,
     "semester": 6,
@@ -17283,15 +17194,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "small_paid",
@@ -17344,7 +17253,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S009",
@@ -17562,15 +17471,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "small_paid",
@@ -17594,10 +17501,10 @@
         {
           "what": "computing minor",
           "min_cgpa": 7.5,
-          "source": "assumed",
-          "strength": "medium",
+          "source": "academic_rules",
+          "strength": "strong",
           "as_of": "2026-11-01",
-          "replace_with": "stream 3 rules"
+          "rule": "data/knowledge_base/academic_rules.md: CPI of at least 7.5 for a minor in another department"
         }
       ]
     },
@@ -17633,7 +17540,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S010",
@@ -17839,15 +17746,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 6,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "small_paid",
@@ -17871,10 +17776,10 @@
         {
           "what": "computing minor",
           "min_cgpa": 7.5,
-          "source": "assumed",
-          "strength": "medium",
+          "source": "academic_rules",
+          "strength": "strong",
           "as_of": "2026-11-01",
-          "replace_with": "stream 3 rules"
+          "rule": "data/knowledge_base/academic_rules.md: CPI of at least 7.5 for a minor in another department"
         }
       ]
     },
@@ -17910,7 +17815,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S011",
@@ -17918,7 +17823,8 @@
     "programme": {
       "name": "B.Tech Chemical Engineering",
       "branch": "chem",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 3,
     "semester": 5,
@@ -18148,15 +18054,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 8,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -18180,10 +18084,10 @@
         {
           "what": "computing minor",
           "min_cgpa": 7.5,
-          "source": "assumed",
-          "strength": "medium",
+          "source": "academic_rules",
+          "strength": "strong",
           "as_of": "2026-11-01",
-          "replace_with": "stream 3 rules"
+          "rule": "data/knowledge_base/academic_rules.md: CPI of at least 7.5 for a minor in another department"
         }
       ],
       "not_same_semester": [
@@ -18225,7 +18129,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S012",
@@ -18577,15 +18481,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -18638,7 +18540,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S013",
@@ -18939,15 +18841,13 @@
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "small_paid",
@@ -19000,7 +18900,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S014",
@@ -19008,7 +18908,8 @@
     "programme": {
       "name": "B.Tech Engineering Physics",
       "branch": "ep",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 3,
     "semester": 5,
@@ -19203,15 +19104,13 @@
         "value": 1,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 8,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "small_paid",
@@ -19235,10 +19134,10 @@
         {
           "what": "computing minor",
           "min_cgpa": 7.5,
-          "source": "assumed",
-          "strength": "medium",
+          "source": "academic_rules",
+          "strength": "strong",
           "as_of": "2026-11-01",
-          "replace_with": "stream 3 rules"
+          "rule": "data/knowledge_base/academic_rules.md: CPI of at least 7.5 for a minor in another department"
         }
       ]
     },
@@ -19274,7 +19173,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S015",
@@ -19506,15 +19405,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -19538,10 +19435,10 @@
         {
           "what": "computing minor",
           "min_cgpa": 7.5,
-          "source": "assumed",
-          "strength": "medium",
+          "source": "academic_rules",
+          "strength": "strong",
           "as_of": "2026-11-01",
-          "replace_with": "stream 3 rules"
+          "rule": "data/knowledge_base/academic_rules.md: CPI of at least 7.5 for a minor in another department"
         }
       ]
     },
@@ -19577,7 +19474,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S016",
@@ -19585,7 +19482,8 @@
     "programme": {
       "name": "B.Tech Chemical Engineering",
       "branch": "chem",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 2,
     "semester": 4,
@@ -19776,15 +19674,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -19808,10 +19704,10 @@
         {
           "what": "computing minor",
           "min_cgpa": 7.5,
-          "source": "assumed",
-          "strength": "medium",
+          "source": "academic_rules",
+          "strength": "strong",
           "as_of": "2026-11-01",
-          "replace_with": "stream 3 rules"
+          "rule": "data/knowledge_base/academic_rules.md: CPI of at least 7.5 for a minor in another department"
         }
       ]
     },
@@ -19847,7 +19743,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S017",
@@ -19855,7 +19751,8 @@
     "programme": {
       "name": "BS Economics",
       "branch": "econ",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 4,
     "semester": 7,
@@ -20065,15 +19962,13 @@
         "value": 1,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -20097,10 +19992,10 @@
         {
           "what": "computing minor",
           "min_cgpa": 7.5,
-          "source": "assumed",
-          "strength": "medium",
+          "source": "academic_rules",
+          "strength": "strong",
           "as_of": "2026-11-01",
-          "replace_with": "stream 3 rules"
+          "rule": "data/knowledge_base/academic_rules.md: CPI of at least 7.5 for a minor in another department"
         }
       ]
     },
@@ -20136,7 +20031,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S018",
@@ -20447,15 +20342,13 @@
         "value": 1,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 8,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "small_paid",
@@ -20508,7 +20401,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S019",
@@ -20516,7 +20409,8 @@
     "programme": {
       "name": "B.Tech Civil Engineering",
       "branch": "civil",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 3,
     "semester": 6,
@@ -20593,15 +20487,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -20654,7 +20546,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S020",
@@ -20753,15 +20645,13 @@
         "value": 1,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -20814,7 +20704,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S021",
@@ -21020,15 +20910,13 @@
         "value": 0,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 8,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -21081,7 +20969,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S022",
@@ -21309,15 +21197,13 @@
         "value": 0,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -21341,10 +21227,10 @@
         {
           "what": "computing minor",
           "min_cgpa": 7.5,
-          "source": "assumed",
-          "strength": "medium",
+          "source": "academic_rules",
+          "strength": "strong",
           "as_of": "2026-11-01",
-          "replace_with": "stream 3 rules"
+          "rule": "data/knowledge_base/academic_rules.md: CPI of at least 7.5 for a minor in another department"
         }
       ]
     },
@@ -21380,7 +21266,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S023",
@@ -21388,7 +21274,8 @@
     "programme": {
       "name": "B.Tech Engineering Physics",
       "branch": "ep",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 4,
     "semester": 8,
@@ -21601,15 +21488,13 @@
         "value": 0,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "small_paid",
@@ -21633,10 +21518,10 @@
         {
           "what": "computing minor",
           "min_cgpa": 7.5,
-          "source": "assumed",
-          "strength": "medium",
+          "source": "academic_rules",
+          "strength": "strong",
           "as_of": "2026-11-01",
-          "replace_with": "stream 3 rules"
+          "rule": "data/knowledge_base/academic_rules.md: CPI of at least 7.5 for a minor in another department"
         }
       ]
     },
@@ -21672,7 +21557,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S024",
@@ -21680,7 +21565,8 @@
     "programme": {
       "name": "B.Tech Electrical Engineering",
       "branch": "ee",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 4,
     "semester": 7,
@@ -21886,15 +21772,13 @@
         "value": 0,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 8,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "small_paid",
@@ -21918,10 +21802,10 @@
         {
           "what": "computing minor",
           "min_cgpa": 7.5,
-          "source": "assumed",
-          "strength": "medium",
+          "source": "academic_rules",
+          "strength": "strong",
           "as_of": "2026-11-01",
-          "replace_with": "stream 3 rules"
+          "rule": "data/knowledge_base/academic_rules.md: CPI of at least 7.5 for a minor in another department"
         }
       ]
     },
@@ -21957,7 +21841,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S025",
@@ -22362,15 +22246,13 @@
         "value": 0,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "small_paid",
@@ -22423,7 +22305,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S026",
@@ -22741,15 +22623,13 @@
         "value": 1,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "small_paid",
@@ -22802,7 +22682,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S027",
@@ -22909,15 +22789,13 @@
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 8,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "small_paid",
@@ -22970,7 +22848,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S028",
@@ -23176,15 +23054,13 @@
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -23237,7 +23113,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S029",
@@ -23602,15 +23478,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -23663,7 +23537,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S030",
@@ -24012,15 +23886,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "small_paid",
@@ -24073,7 +23945,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S031",
@@ -24377,15 +24249,13 @@
         "value": 1,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "small_paid",
@@ -24438,7 +24308,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S032",
@@ -24658,15 +24528,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "small_paid",
@@ -24719,7 +24587,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S033",
@@ -24727,7 +24595,8 @@
     "programme": {
       "name": "B.Tech Civil Engineering",
       "branch": "civil",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 2,
     "semester": 3,
@@ -24961,15 +24830,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 6,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -25022,7 +24889,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S034",
@@ -25030,7 +24897,8 @@
     "programme": {
       "name": "B.Tech Civil Engineering",
       "branch": "civil",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 3,
     "semester": 6,
@@ -25250,15 +25118,13 @@
         "value": 1,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 6,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -25311,7 +25177,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S035",
@@ -25319,7 +25185,8 @@
     "programme": {
       "name": "B.Tech Electrical Engineering",
       "branch": "ee",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 4,
     "semester": 8,
@@ -25539,15 +25406,13 @@
         "value": 0,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 6,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "small_paid",
@@ -25600,7 +25465,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S036",
@@ -25704,15 +25569,13 @@
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "small_paid",
@@ -25765,7 +25628,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S037",
@@ -25997,15 +25860,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -26058,7 +25919,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S038",
@@ -26066,7 +25927,8 @@
     "programme": {
       "name": "B.Tech Engineering Physics",
       "branch": "ep",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 4,
     "semester": 7,
@@ -26276,15 +26138,13 @@
         "value": 1,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -26337,7 +26197,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S039",
@@ -26611,15 +26471,13 @@
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -26672,7 +26530,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S040",
@@ -26899,15 +26757,13 @@
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 6,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "small_paid",
@@ -26960,7 +26816,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S041",
@@ -27332,15 +27188,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 8,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -27393,7 +27247,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S042",
@@ -27401,7 +27255,8 @@
     "programme": {
       "name": "BS Economics",
       "branch": "econ",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 2,
     "semester": 3,
@@ -27628,15 +27483,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 6,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -27660,10 +27513,10 @@
         {
           "what": "computing minor",
           "min_cgpa": 7.5,
-          "source": "assumed",
-          "strength": "medium",
+          "source": "academic_rules",
+          "strength": "strong",
           "as_of": "2026-11-01",
-          "replace_with": "stream 3 rules"
+          "rule": "data/knowledge_base/academic_rules.md: CPI of at least 7.5 for a minor in another department"
         }
       ]
     },
@@ -27699,7 +27552,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S043",
@@ -28117,15 +27970,13 @@
         "value": 0,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -28178,7 +28029,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S044",
@@ -28410,15 +28261,13 @@
         "value": 0,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 6,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -28471,7 +28320,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S045",
@@ -28479,7 +28328,8 @@
     "programme": {
       "name": "B.Tech Civil Engineering",
       "branch": "civil",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 3,
     "semester": 6,
@@ -28674,15 +28524,13 @@
         "value": 1,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 8,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -28735,7 +28583,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S046",
@@ -28956,15 +28804,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -29017,7 +28863,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S047",
@@ -29025,7 +28871,8 @@
     "programme": {
       "name": "B.Tech Electrical Engineering",
       "branch": "ee",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 3,
     "semester": 5,
@@ -29235,15 +29082,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -29296,7 +29141,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S048",
@@ -29304,7 +29149,8 @@
     "programme": {
       "name": "BS Economics",
       "branch": "econ",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 1,
     "semester": 2,
@@ -29467,15 +29313,13 @@
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 6,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -29528,7 +29372,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S049",
@@ -29915,15 +29759,13 @@
         "value": 0,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 8,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -29976,7 +29818,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S050",
@@ -30388,15 +30230,13 @@
         "value": 1,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -30449,7 +30289,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S051",
@@ -30457,7 +30297,8 @@
     "programme": {
       "name": "B.Tech Electrical Engineering",
       "branch": "ee",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 2,
     "semester": 4,
@@ -30666,15 +30507,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -30727,7 +30566,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S052",
@@ -30735,7 +30574,8 @@
     "programme": {
       "name": "B.Tech Electrical Engineering",
       "branch": "ee",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 3,
     "semester": 6,
@@ -30945,15 +30785,13 @@
         "value": 1,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 8,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -31006,7 +30844,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S053",
@@ -31209,15 +31047,13 @@
         "value": 1,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "small_paid",
@@ -31241,10 +31077,10 @@
         {
           "what": "computing minor",
           "min_cgpa": 7.5,
-          "source": "assumed",
-          "strength": "medium",
+          "source": "academic_rules",
+          "strength": "strong",
           "as_of": "2026-11-01",
-          "replace_with": "stream 3 rules"
+          "rule": "data/knowledge_base/academic_rules.md: CPI of at least 7.5 for a minor in another department"
         }
       ]
     },
@@ -31280,7 +31116,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S054",
@@ -31527,15 +31363,13 @@
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -31588,7 +31422,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S055",
@@ -31953,15 +31787,13 @@
         "value": 1,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 6,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -32014,7 +31846,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S056",
@@ -32339,15 +32171,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -32400,7 +32230,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S057",
@@ -32808,15 +32638,13 @@
         "value": 0,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "small_paid",
@@ -32869,7 +32697,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S058",
@@ -32877,7 +32705,8 @@
     "programme": {
       "name": "B.Tech Chemical Engineering",
       "branch": "chem",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 1,
     "semester": 1,
@@ -32976,15 +32805,13 @@
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -33037,7 +32864,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S059",
@@ -33045,7 +32872,8 @@
     "programme": {
       "name": "B.Tech Electrical Engineering",
       "branch": "ee",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 2,
     "semester": 3,
@@ -33254,15 +33082,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -33315,7 +33141,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S060",
@@ -33418,15 +33244,13 @@
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -33479,7 +33303,7 @@
         "as_of": "2026-11-01"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases)"
+    "catalogue_ref": "data/knowledge_base/courses.csv"
   },
   {
     "id": "S1024",
@@ -33487,7 +33311,8 @@
     "programme": {
       "name": "B.Tech Chemical Engineering",
       "branch": "chem",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 3,
     "semester": 5,
@@ -33709,15 +33534,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 6,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -33741,10 +33564,10 @@
         {
           "what": "computing minor",
           "min_cgpa": 7.5,
-          "source": "assumed",
-          "strength": "medium",
+          "source": "academic_rules",
+          "strength": "strong",
           "as_of": "2026-11-01",
-          "replace_with": "stream 3 rules"
+          "rule": "data/knowledge_base/academic_rules.md: CPI of at least 7.5 for a minor in another department"
         }
       ],
       "not_same_semester": [
@@ -33807,7 +33630,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": [],
     "courses_completed_as_stated": [
       "Intro to Programming (B)",
@@ -34032,15 +33855,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 6,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -34064,10 +33885,10 @@
         {
           "what": "computing minor",
           "min_cgpa": 7.5,
-          "source": "assumed",
-          "strength": "medium",
+          "source": "academic_rules",
+          "strength": "strong",
           "as_of": "2026-11-01",
-          "replace_with": "stream 3 rules"
+          "rule": "data/knowledge_base/academic_rules.md: CPI of at least 7.5 for a minor in another department"
         }
       ],
       "not_same_semester": [
@@ -34121,7 +33942,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -34447,15 +34268,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -34520,7 +34339,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": [],
     "stream": "data science"
   },
@@ -34530,7 +34349,8 @@
     "programme": {
       "name": "B.Tech Chemical Engineering",
       "branch": "chem",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 2,
     "semester": 3,
@@ -34737,15 +34557,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -34769,10 +34587,10 @@
         {
           "what": "computing minor",
           "min_cgpa": 7.5,
-          "source": "assumed",
-          "strength": "medium",
+          "source": "academic_rules",
+          "strength": "strong",
           "as_of": "2026-11-01",
-          "replace_with": "stream 3 rules"
+          "rule": "data/knowledge_base/academic_rules.md: CPI of at least 7.5 for a minor in another department"
         }
       ]
     },
@@ -34820,7 +34638,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -35118,15 +34936,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -35191,7 +35007,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": [
       {
         "what": "competitive programming rating",
@@ -35531,15 +35347,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -35614,7 +35428,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": [],
     "stream": "data science"
   },
@@ -35624,7 +35438,8 @@
     "programme": {
       "name": "B.Tech Electrical Engineering",
       "branch": "ee",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 3,
     "semester": 5,
@@ -35858,15 +35673,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 6,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -35931,7 +35744,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": [
       {
         "what": "two club posters and an app redesign",
@@ -36265,15 +36078,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -36338,7 +36149,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": [],
     "stream": "data science"
   },
@@ -36665,15 +36476,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -36738,7 +36547,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": [],
     "stream": "data science"
   },
@@ -36748,7 +36557,8 @@
     "programme": {
       "name": "BS Economics",
       "branch": "econ",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 3,
     "semester": 6,
@@ -36980,15 +36790,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 6,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -37053,7 +36861,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -37062,7 +36870,8 @@
     "programme": {
       "name": "BS Economics",
       "branch": "econ",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 3,
     "semester": 6,
@@ -37294,15 +37103,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 6,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -37367,7 +37174,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -37743,15 +37550,13 @@
         "value": 1,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 8,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -37816,7 +37621,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": [
       {
         "what": "a self-started project toward this goal",
@@ -37833,7 +37638,8 @@
     "programme": {
       "name": "BS Economics",
       "branch": "econ",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 2,
     "semester": 4,
@@ -38044,15 +37850,13 @@
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 6,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -38117,7 +37921,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -38126,7 +37930,8 @@
     "programme": {
       "name": "BS Economics",
       "branch": "econ",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 2,
     "semester": 4,
@@ -38337,15 +38142,13 @@
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 6,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -38410,7 +38213,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": [
       {
         "what": "a self-started project toward this goal",
@@ -38666,15 +38469,13 @@
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -38739,7 +38540,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -39037,15 +38838,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -39110,7 +38909,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": [
       {
         "what": "competitive programming rating",
@@ -39133,7 +38932,8 @@
     "programme": {
       "name": "B.Tech Chemical Engineering",
       "branch": "chem",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 2,
     "semester": 3,
@@ -39332,15 +39132,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -39364,10 +39162,10 @@
         {
           "what": "computing minor",
           "min_cgpa": 7.5,
-          "source": "assumed",
-          "strength": "medium",
+          "source": "academic_rules",
+          "strength": "strong",
           "as_of": "2026-11-01",
-          "replace_with": "stream 3 rules"
+          "rule": "data/knowledge_base/academic_rules.md: CPI of at least 7.5 for a minor in another department"
         }
       ]
     },
@@ -39415,7 +39213,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -39663,15 +39461,13 @@
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -39736,7 +39532,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": [],
     "decisions": [
       {
@@ -39753,7 +39549,8 @@
     "programme": {
       "name": "B.Tech Chemical Engineering",
       "branch": "chem",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 2,
     "semester": 3,
@@ -39960,15 +39757,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -39992,10 +39787,10 @@
         {
           "what": "computing minor",
           "min_cgpa": 7.5,
-          "source": "assumed",
-          "strength": "medium",
+          "source": "academic_rules",
+          "strength": "strong",
           "as_of": "2026-11-01",
-          "replace_with": "stream 3 rules"
+          "rule": "data/knowledge_base/academic_rules.md: CPI of at least 7.5 for a minor in another department"
         }
       ]
     },
@@ -40043,7 +39838,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -40052,7 +39847,8 @@
     "programme": {
       "name": "B.Tech Chemical Engineering",
       "branch": "chem",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 2,
     "semester": 3,
@@ -40251,15 +40047,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -40283,10 +40077,10 @@
         {
           "what": "computing minor",
           "min_cgpa": 7.5,
-          "source": "assumed",
-          "strength": "medium",
+          "source": "academic_rules",
+          "strength": "strong",
           "as_of": "2026-11-01",
-          "replace_with": "stream 3 rules"
+          "rule": "data/knowledge_base/academic_rules.md: CPI of at least 7.5 for a minor in another department"
         }
       ]
     },
@@ -40334,7 +40128,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -40343,7 +40137,8 @@
     "programme": {
       "name": "B.Tech Engineering Physics",
       "branch": "ep",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 2,
     "semester": 4,
@@ -40567,15 +40362,13 @@
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 8,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "small_paid",
@@ -40599,10 +40392,10 @@
         {
           "what": "computing minor",
           "min_cgpa": 7.5,
-          "source": "assumed",
-          "strength": "medium",
+          "source": "academic_rules",
+          "strength": "strong",
           "as_of": "2026-11-01",
-          "replace_with": "stream 3 rules"
+          "rule": "data/knowledge_base/academic_rules.md: CPI of at least 7.5 for a minor in another department"
         }
       ]
     },
@@ -40650,7 +40443,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -41020,15 +40813,13 @@
         "value": 1,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -41093,7 +40884,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": [
       {
         "what": "competitive programming, hundreds of problems",
@@ -41110,7 +40901,8 @@
     "programme": {
       "name": "B.Tech Chemical Engineering",
       "branch": "chem",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 2,
     "semester": 3,
@@ -41309,15 +41101,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -41341,10 +41131,10 @@
         {
           "what": "computing minor",
           "min_cgpa": 7.5,
-          "source": "assumed",
-          "strength": "medium",
+          "source": "academic_rules",
+          "strength": "strong",
           "as_of": "2026-11-01",
-          "replace_with": "stream 3 rules"
+          "rule": "data/knowledge_base/academic_rules.md: CPI of at least 7.5 for a minor in another department"
         }
       ]
     },
@@ -41392,7 +41182,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": [
       {
         "what": "a deployed project, checked in a viva",
@@ -41771,15 +41561,13 @@
         "value": 1,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -41844,7 +41632,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": [
       {
         "what": "a workshop paper with a professor",
@@ -42218,15 +42006,13 @@
         "value": 1,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 8,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -42291,7 +42077,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -42651,15 +42437,13 @@
         "value": 1,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -42724,7 +42508,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -43084,15 +42868,13 @@
         "value": 1,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -43157,7 +42939,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -43477,15 +43259,13 @@
         "value": 1,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "small_paid",
@@ -43550,7 +43330,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -43856,15 +43636,13 @@
         "value": 1,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 8,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -43929,7 +43707,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": [
       {
         "what": "Rubric-assessed research paper critique",
@@ -44166,15 +43944,13 @@
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 6,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -44239,7 +44015,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -44616,15 +44392,13 @@
         "value": 1,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "small_paid",
@@ -44689,7 +44463,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": [
       {
         "what": "tested a synthetic venture idea with a student club",
@@ -44920,15 +44694,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -44952,10 +44724,10 @@
         {
           "what": "computing minor",
           "min_cgpa": 7.5,
-          "source": "assumed",
-          "strength": "medium",
+          "source": "academic_rules",
+          "strength": "strong",
           "as_of": "2026-11-01",
-          "replace_with": "stream 3 rules"
+          "rule": "data/knowledge_base/academic_rules.md: CPI of at least 7.5 for a minor in another department"
         }
       ],
       "not_same_semester": [
@@ -45009,7 +44781,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -45236,15 +45008,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -45309,7 +45079,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -45586,15 +45356,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 6,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "small_paid",
@@ -45659,7 +45427,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -45901,15 +45669,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -45974,7 +45740,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -46306,15 +46072,13 @@
         "value": 1,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "small_paid",
@@ -46379,7 +46143,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -46702,15 +46466,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -46775,7 +46537,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": [
       {
         "what": "internship offer secured",
@@ -47029,15 +46791,13 @@
         "value": 1,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 6,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -47060,11 +46820,11 @@
       "eligibility": [
         {
           "what": "computing minor",
-          "min_cgpa": 6.5,
-          "source": "assumed",
-          "strength": "medium",
+          "min_cgpa": 7.5,
+          "source": "academic_rules",
+          "strength": "strong",
           "as_of": "2026-12-04",
-          "replace_with": "stream 3 rules"
+          "rule": "data/knowledge_base/academic_rules.md: CPI of at least 7.5 for a minor in another department"
         }
       ],
       "not_same_semester": [
@@ -47118,7 +46878,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": [
       {
         "what": "internship offer from a campus drive",
@@ -47450,15 +47210,13 @@
         "value": 1,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "small_paid",
@@ -47529,7 +47287,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": [],
     "cpi_target": {
       "value": 8.5,
@@ -47544,7 +47302,8 @@
     "programme": {
       "name": "B.Tech Civil Engineering",
       "branch": "civil",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 3,
     "semester": 5,
@@ -47743,15 +47502,13 @@
         "value": 1,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 8,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -47775,10 +47532,10 @@
         {
           "what": "computing minor",
           "min_cgpa": 7.5,
-          "source": "assumed",
-          "strength": "medium",
+          "source": "academic_rules",
+          "strength": "strong",
           "as_of": "2026-12-04",
-          "replace_with": "stream 3 rules"
+          "rule": "data/knowledge_base/academic_rules.md: CPI of at least 7.5 for a minor in another department"
         }
       ]
     },
@@ -47826,7 +47583,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -48189,15 +47946,13 @@
         "value": 1,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -48221,10 +47976,10 @@
         {
           "what": "computing minor",
           "min_cgpa": 7.5,
-          "source": "assumed",
-          "strength": "medium",
+          "source": "academic_rules",
+          "strength": "strong",
           "as_of": "2026-12-04",
-          "replace_with": "stream 3 rules"
+          "rule": "data/knowledge_base/academic_rules.md: CPI of at least 7.5 for a minor in another department"
         }
       ]
     },
@@ -48272,7 +48027,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": [
       {
         "what": "competitive programming, hundreds of problems",
@@ -48289,7 +48044,8 @@
     "programme": {
       "name": "B.Tech Civil Engineering",
       "branch": "civil",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 3,
     "semester": 5,
@@ -48505,15 +48261,13 @@
         "value": 1,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 8,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -48537,10 +48291,10 @@
         {
           "what": "computing minor",
           "min_cgpa": 7.5,
-          "source": "assumed",
-          "strength": "medium",
+          "source": "academic_rules",
+          "strength": "strong",
           "as_of": "2026-12-04",
-          "replace_with": "stream 3 rules"
+          "rule": "data/knowledge_base/academic_rules.md: CPI of at least 7.5 for a minor in another department"
         }
       ]
     },
@@ -48588,7 +48342,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -48861,15 +48615,13 @@
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 8,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -48934,7 +48686,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -49247,15 +48999,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -49320,7 +49070,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": [
       {
         "what": "internship offer secured",
@@ -49629,15 +49379,13 @@
         "value": 1,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "small_paid",
@@ -49708,7 +49456,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": [],
     "cpi_target": {
       "value": 8.5,
@@ -49971,15 +49719,13 @@
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 8,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -50003,10 +49749,10 @@
         {
           "what": "computing minor",
           "min_cgpa": 7.5,
-          "source": "assumed",
-          "strength": "medium",
+          "source": "academic_rules",
+          "strength": "strong",
           "as_of": "2026-12-04",
-          "replace_with": "stream 3 rules"
+          "rule": "data/knowledge_base/academic_rules.md: CPI of at least 7.5 for a minor in another department"
         }
       ]
     },
@@ -50054,7 +49800,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -50315,15 +50061,13 @@
         "value": 1,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 6,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -50347,10 +50091,10 @@
         {
           "what": "computing minor",
           "min_cgpa": 7.5,
-          "source": "assumed",
-          "strength": "medium",
+          "source": "academic_rules",
+          "strength": "strong",
           "as_of": "2026-11-01",
-          "replace_with": "stream 3 rules"
+          "rule": "data/knowledge_base/academic_rules.md: CPI of at least 7.5 for a minor in another department"
         }
       ],
       "not_same_semester": [
@@ -50404,7 +50148,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": [
       {
         "what": "internship offer from a campus drive",
@@ -50421,7 +50165,8 @@
     "programme": {
       "name": "B.Tech Engineering Physics",
       "branch": "ep",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 2,
     "semester": 4,
@@ -50642,15 +50387,13 @@
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 8,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "small_paid",
@@ -50674,10 +50417,10 @@
         {
           "what": "computing minor",
           "min_cgpa": 7.5,
-          "source": "assumed",
-          "strength": "medium",
+          "source": "academic_rules",
+          "strength": "strong",
           "as_of": "2026-11-01",
-          "replace_with": "stream 3 rules"
+          "rule": "data/knowledge_base/academic_rules.md: CPI of at least 7.5 for a minor in another department"
         }
       ]
     },
@@ -50725,7 +50468,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -50734,7 +50477,8 @@
     "programme": {
       "name": "BS Economics",
       "branch": "econ",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 3,
     "semester": 6,
@@ -50949,15 +50693,13 @@
         "value": 1,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 6,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "small_paid",
@@ -51022,7 +50764,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": [],
     "exams_planned": [
       {
@@ -51041,7 +50783,8 @@
     "programme": {
       "name": "B.Tech Civil Engineering",
       "branch": "civil",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 2,
     "semester": 4,
@@ -51291,15 +51034,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 8,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -51364,7 +51105,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -51373,7 +51114,8 @@
     "programme": {
       "name": "BS Economics",
       "branch": "econ",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 3,
     "semester": 6,
@@ -51614,15 +51356,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 6,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -51687,7 +51427,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -51960,15 +51700,13 @@
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -52033,7 +51771,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -52042,7 +51780,8 @@
     "programme": {
       "name": "B.Tech Electrical Engineering",
       "branch": "ee",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 3,
     "semester": 5,
@@ -52276,15 +52015,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 6,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -52349,7 +52086,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": [
       {
         "what": "two club posters and an app redesign",
@@ -52366,7 +52103,8 @@
     "programme": {
       "name": "B.Tech Civil Engineering",
       "branch": "civil",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 3,
     "semester": 5,
@@ -52604,15 +52342,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 6,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -52677,7 +52413,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": [],
     "optional_subject": {
       "value": "geography (leaning)",
@@ -52692,7 +52428,8 @@
     "programme": {
       "name": "B.Tech Chemical Engineering",
       "branch": "chem",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 2,
     "semester": 3,
@@ -52908,15 +52645,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -52940,10 +52675,10 @@
         {
           "what": "computing minor",
           "min_cgpa": 7.5,
-          "source": "assumed",
-          "strength": "medium",
+          "source": "academic_rules",
+          "strength": "strong",
           "as_of": "2026-11-01",
-          "replace_with": "stream 3 rules"
+          "rule": "data/knowledge_base/academic_rules.md: CPI of at least 7.5 for a minor in another department"
         }
       ]
     },
@@ -52991,7 +52726,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -53000,7 +52735,8 @@
     "programme": {
       "name": "BS Economics",
       "branch": "econ",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 2,
     "semester": 4,
@@ -53220,15 +52956,13 @@
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 6,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -53293,7 +53027,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -53302,7 +53036,8 @@
     "programme": {
       "name": "B.Tech Electrical Engineering",
       "branch": "ee",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 3,
     "semester": 6,
@@ -53545,15 +53280,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "small_paid",
@@ -53618,7 +53351,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": [
       {
         "what": "a summer research internship report",
@@ -53885,15 +53618,13 @@
         "value": 1,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 6,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "no_limit",
@@ -53917,10 +53648,10 @@
         {
           "what": "computing minor",
           "min_cgpa": 7.5,
-          "source": "assumed",
-          "strength": "medium",
+          "source": "academic_rules",
+          "strength": "strong",
           "as_of": "2026-11-01",
-          "replace_with": "stream 3 rules"
+          "rule": "data/knowledge_base/academic_rules.md: CPI of at least 7.5 for a minor in another department"
         }
       ],
       "not_same_semester": [
@@ -53974,7 +53705,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": [
       {
         "what": "internship offer from a campus drive",
@@ -54247,15 +53978,13 @@
         "value": 3,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -54320,7 +54049,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -54329,7 +54058,8 @@
     "programme": {
       "name": "B.Tech Chemical Engineering",
       "branch": "chem",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 2,
     "semester": 3,
@@ -54528,15 +54258,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "free_only",
@@ -54560,10 +54288,10 @@
         {
           "what": "computing minor",
           "min_cgpa": 7.5,
-          "source": "assumed",
-          "strength": "medium",
+          "source": "academic_rules",
+          "strength": "strong",
           "as_of": "2026-11-01",
-          "replace_with": "stream 3 rules"
+          "rule": "data/knowledge_base/academic_rules.md: CPI of at least 7.5 for a minor in another department"
         }
       ]
     },
@@ -54611,7 +54339,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": []
   },
   {
@@ -54620,7 +54348,8 @@
     "programme": {
       "name": "B.Tech Electrical Engineering",
       "branch": "ee",
-      "in_mvp": false
+      "in_mvp": false,
+      "scope_note": "Outside the programmes covered in depth: the buddy gives goal guidance only and cannot check courses, credits, grades or academic rules."
     },
     "year": 3,
     "semester": 6,
@@ -54877,15 +54606,13 @@
         "value": 2,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "credit_headroom_next_sem": {
         "value": 4,
         "source": "assumed",
         "strength": "medium",
-        "as_of": "2026-11-01",
-        "replace_with": "stream 3 rules"
+        "as_of": "2026-11-01"
       },
       "budget": {
         "value": "small_paid",
@@ -54950,7 +54677,7 @@
         "as_of": "2026-11-29"
       }
     },
-    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "catalogue_ref": "data/knowledge_base/courses.csv",
     "outside_evidence": [
       {
         "what": "a summer research internship report",
