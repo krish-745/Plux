@@ -135,6 +135,40 @@ def card_leaves(cards: list[dict], idx: GraphIndex) -> dict[str, list[str]]:
     return out
 
 
+CARD_UNITS = ROOT / "kg" / "packs" / "cards.yaml"  # stream 4's card-to-skill crosswalk for every goal's cards
+
+
+def load_card_units(path: Path = CARD_UNITS) -> dict[str, list[str]]:
+    """Card id -> the KG skill ids it covers, across every goal pack (quant, designer, founder, upsc, ms, gate).
+    A card in two packs (customer_interviews: founder and designer) gets the union. Empty when the file is absent."""
+    if not path.exists():
+        return {}
+    out: dict[str, set[str]] = {}
+    for cards in (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).values():
+        for card, spec in (cards or {}).items():
+            out.setdefault(card, set()).update((spec or {}).get("units") or [])
+    return {c: sorted(u) for c, u in out.items()}
+
+
+def extend_card_leaves(c2l: dict[str, list[str]], kg: KnowledgeGraph,
+                       units: dict[str, list[str]] | None = None) -> tuple[dict[str, list[str]], dict[str, list[str]]]:
+    """The sample card map covers 23 cards (SDE and founder topics), so a quant, design or AI claim never became a
+    belief. Add each card's crosswalk units: in-course skills (kg.micro) join the card's leaves, and skills outside
+    the syllabus (a goal's ext targets: founder, design, quant drills) come back apart, as (leaves, outside)."""
+    units = load_card_units() if units is None else units
+    ext = {t for targets in kg.ext_goal_targets.values() for t in targets}
+    leaves = {c: list(v) for c, v in c2l.items()}
+    outside: dict[str, list[str]] = {}
+    for card, us in units.items():
+        inside = [u for u in us if u in kg.micro]
+        if inside:
+            leaves[card] = sorted(set(leaves.get(card, [])) | set(inside))
+        out = [u for u in us if u in ext and u not in kg.micro]
+        if out:
+            outside[card] = out
+    return leaves, outside
+
+
 def check_cards(cards: list[dict], idx: GraphIndex) -> list[str]:
     return [f"card {c['id']}: topic {t} not in the graph" for c in cards for t in c["topics"] if t not in idx.nodes]
 

@@ -336,6 +336,7 @@ class World:
         self.seed_ids = sorted(ids, key=lambda x: (DEMO.index(x) if x in DEMO else len(DEMO), x))
         self.raw = {sid: _read_profile(root, sid) for sid in self.seed_ids}
         self.profiles = {sid: R.profile_dict(p, self.kg, self.c2l) for sid, p in self.raw.items()}
+        self.card_outside = R.extend_card_leaves({}, self.kg)[1]  # card -> outside-the-syllabus skills (fix 4)
         # A student past semester 1 with courses on record but none mapped means the course-code map is missing:
         # every earlier course would turn into a backlog and squeeze the programme out of the plan. Fail loudly.
         lost = [sid for sid, p in self.raw.items()
@@ -458,7 +459,18 @@ class World:
             self.store.seed_academic_record(sid, transcript_entries(
                 self.profiles[sid]["completed_courses"], self.raw[sid]["courses_completed"], aliases
             ))
+            self._seed_outside_claims(sid)
             self.buddy.initial_plan(sid)
+
+    def outside_claims(self, sid: str) -> list[str]:
+        """The seed profile's claims on outside skills (founder, design, quant drills): card -> outside skills."""
+        return sorted({s for cl in self.raw[sid].get("skill_claims") or []
+                       for s in self.card_outside.get(cl["card"], [])})
+
+    def _seed_outside_claims(self, sid: str) -> None:
+        from prototype.api import progress
+
+        progress.seed_profile_claims(sid, self.outside_claims(sid))
 
     def clock(self, sid: str) -> float:
         with db.cursor() as cur:

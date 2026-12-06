@@ -28,6 +28,8 @@ CREATE TABLE IF NOT EXISTS p1_outside (
   day double precision NOT NULL,
   PRIMARY KEY (student_id, skill)
 );
+-- 'student': ticked in the app; 'profile': a skill claim in the seed profile (prior, self-declared, never checked)
+ALTER TABLE p1_outside ADD COLUMN IF NOT EXISTS source text NOT NULL DEFAULT 'student';
 """
 
 
@@ -139,6 +141,15 @@ def set_outside(sid: str, skill: str, done: bool, day: float) -> None:
                         (sid, skill, day))
         else:
             cur.execute("DELETE FROM p1_outside WHERE student_id = %s AND skill = %s", (sid, skill))
+
+
+def seed_profile_claims(sid: str, skills: list[str]) -> None:
+    """A seed profile's self-declared claims on outside skills: claimed (you said so), source 'profile', day 0."""
+    if not skills:
+        return
+    with db.cursor() as cur:
+        cur.executemany("INSERT INTO p1_outside (student_id, skill, day, source) VALUES (%s,%s,0,'profile') "
+                        "ON CONFLICT DO NOTHING", [(sid, s) for s in skills])
 
 
 def outside_steps(plan_week: dict, sid: str, day: float) -> list[dict]:

@@ -68,3 +68,26 @@ def test_a_real_failed_course_stays_a_backlog(world):
     assert "MEX04" in (raw.get("backlogs") or [])
     assert "MEX04" in _backlogs(world, p)
     assert "MEX04" not in p.get("courses_not_on_record", [])
+
+
+def test_claims_register_on_every_goals_cards(world):
+    """Fix 4: a quant or AI claim becomes a belief, not only the 23 sample cards' claims."""
+    raw, p = _profile(world, "C011")  # claims statistics, linear_algebra, probability
+    assert {cl["card"] for cl in raw["skill_claims"]} >= {"probability", "linear_algebra"}
+    assert p["self_declared_skills"], "quant/maths claims never became beliefs"
+    kg, c2l = world
+    for card in ("probability", "linear_algebra", "q_combinatorics_ev", "u_gs_prelims"):
+        assert c2l.get(card), card
+    claimed = 0
+    for sid in R.student_ids(STUDENTS):
+        raw, p = _profile(world, sid)
+        if any(c2l.get(cl["card"]) for cl in raw.get("skill_claims") or []):
+            claimed += 1
+            assert p["self_declared_skills"], sid
+
+
+def test_outside_claims_come_back_apart(world):
+    kg, _ = world
+    _, outside = R.extend_card_leaves({}, kg)
+    assert outside.get("customer_interviews") and outside.get("q_market_making")
+    assert not any(s in kg.micro for skills in outside.values() for s in skills)
