@@ -101,6 +101,7 @@ export function TrailCard({ id, w = 72, here, label = true, style, className }: 
     </div>
   )
 }
+const initials = (t: string) => t.split(/[\s/-]+/).filter((x) => /^[A-Za-z0-9]/.test(x)).slice(0, 2).map((x) => x[0]!.toUpperCase()).join('') || '?'
 /** A card of the student's own (a topic from their plan or model): the same face, its name and proof word. Not always a journey skill, so it opens nothing. */
 export function LiveCard({ c, w = 72, here, label = true, style, className }: { c: LiveCardData; w?: number; here?: boolean; label?: boolean; style?: CSSProperties; className?: string }) {
   const skill: Skill = findSkill(c.id) ?? { id: c.id, t: c.t, art: 'bolt', weight: 'core', proof: FACE[c.state], ev: '', courses: [] }
@@ -108,9 +109,12 @@ export function LiveCard({ c, w = 72, here, label = true, style, className }: { 
   const proof = proofOf({ proof: FACE[c.state], advanced: skill.advanced })
   return (
     <div className={cx('pl-card', here && 'here', className)} style={{ ...style, '--cf-w': `${w}px` } as CSSProperties}>
-      {w < 48 ? <SkillCoin c={card} s={Math.round(w * 1.25)} /> : <SkillCard c={card} proof={proof} size="deck" w={w} still={!here} detail={detailOf({ ...skill, proof: FACE[c.state] })} />}
+      {w < 48 ? <SkillCoin c={card} s={Math.round(w * 1.25)} />
+        : card.art ? <SkillCard c={card} proof={proof} size="deck" w={w} still={!here} detail={detailOf({ ...skill, proof: FACE[c.state] })} />
+        /* a topic with no drawn creature yet: a plain tile with its initials, not an empty art window */
+        : <span className={cx('pl-plain', `p-${proof}`)} aria-hidden="true">{initials(c.t)}</span>}
       {label && (
-        <span className="pl-card-label">
+        <span className="pl-card-label" title={c.t}>
           <b>{c.t}</b>
           <span>{PROOF_WORD[c.state]}{c.state === 'you_said_so' ? ', you said' : ''}</span>
         </span>

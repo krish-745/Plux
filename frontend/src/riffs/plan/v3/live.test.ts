@@ -20,6 +20,19 @@ describe('Plan v3 live adapters', () => {
     expect(d[1]).toMatchObject({ label: { word: 'Fest' }, busy: 'Classes 9 am to 5 pm', sessions: [] })
   })
 
+  it('rolls the week from today: today first, then the six days after it, past days moved on a week', () => {
+    const wk = ['2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06']
+    const names = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Today']
+    const raw = wk.map((on, i) => ({ on, d: names[i]!, date: i === 6 ? 'Sun 6' : on.slice(8).replace(/^0/, ''), label: i === 2 ? { word: 'Fest', kind: 'event' as const } : null, busy: i === 1 ? 'Classes 9 to 5' : null,
+      sessions: i === 6 ? [{ id: 'blk-a', t: 'Heaps', course: 'Goal', m: 20, kind: 'new' as const }] : [] }))
+    const d = liveDays({ today: '2026-12-06', days: raw })
+    expect(d.map((x) => `${x.d} ${x.date}`)).toEqual(['Today Sun 6', 'Mon 7', 'Tue 8', 'Wed 9', 'Thu 10', 'Fri 11', 'Sat 12'])
+    expect(d[0]!.sessions[0]!.t).toBe('Heaps')
+    expect(d.slice(1).every((x) => x.ahead && !x.sessions.length && !x.label)).toBe(true) // last week's fest doesn't carry over
+    expect(d[2]!.busy).toBe('Classes 9 to 5') // the timetable repeats
+    expect(liveDays({ days: raw.slice(6).concat([]) }).map((x) => x.d)).toEqual(['Today']) // today already first: unchanged
+  })
+
   it('turns plan-log entries into version cards, oldest first, with the server’s put-back answer', () => {
     const v = liveVersions([
       { version: 3, day: 12.4, origin: 'professor', what: 'Weekly hours: 8 to 5', why: 'x', effects: ['1 step added to your week'], can_put_back: true, change: { named: { inserted: [{ name: 'Heaps' }] } } },

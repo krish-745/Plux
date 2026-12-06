@@ -1,5 +1,5 @@
 /**
- * This week: the week's shape. Seven days side by side, each one's sessions stacked up from a shared floor, every block
+ * This week: the week's shape. Seven days side by side, today first and the six after it, each one's sessions stacked up from a shared floor, every block
  * as tall as its minutes, so a heavy day stands tall and a light one sits low before you read a word. A faint line marks
  * the daily share that keeps the week at its budget. Under the floor, each day's name and its weather (classes kept
  * free, the fest, Monday's quiz), and Saturday's clash said where it happens. The courses sit in one row underneath;
@@ -34,6 +34,11 @@ function scaleFor(ds: { sessions: { m: number }[] }[]) {
     if (total > 0) px = Math.min(px, (FLOOR_H - HEAD - 10 - 4 * d.sessions.length) / total)
   }
   return Math.max(px, 0.2)
+}
+/** the floor's height: 230 unless a busy day's blocks (each at least MIN_H tall) need more, so no stack is cut off at the top */
+function floorFor(ds: { sessions: { m: number }[] }[], px: number) {
+  const need = Math.max(0, ...ds.map((d) => d.sessions.reduce((a, s) => a + Math.max(MIN_H, s.m * px) + 4, 0)))
+  return Math.max(FLOOR_H, Math.ceil(need + HEAD + 10))
 }
 /** each session takes its task kind's look: the kind's bright field and clay emblem */
 const TASK: Record<Sess['kind'], TaskKind> = { review: 'recall', practice: 'checkin', new: 'quest', revision: 'recap' }
@@ -199,6 +204,7 @@ function Shape() {
   const budgetMin = lw?.days.budget_minutes ?? plan.live?.week.budget_minutes ?? BUDGET.min
   const share = budgetMin / 7
   const px = scaleFor(ds)
+  const floor = floorFor(ds, px)
   const mins = (code: string) => ds.reduce((a, d) => a + d.sessions.filter((s) => s.course === code).reduce((b, s) => b + s.m, 0), 0)
   const courses = lw
     ? [...new Set(ds.flatMap((d) => d.sessions.map((s) => s.course)))].map((code) => ({ code, t: code === 'Goal' ? 'Your goal' : 'Your courses', lead: undefined as string | undefined }))
@@ -206,9 +212,9 @@ function Shape() {
   let k = 0
   return (
     <>
-      <div className="pw-shape" style={{ '--pw-floor': `${FLOOR_H}px` } as CSSProperties}>
+      <div className="pw-shape" style={{ '--pw-floor': `${floor}px` } as CSSProperties}>
         <div className="pw-stacks">
-          <span className="pw-share" style={{ bottom: Math.min(FLOOR_H - 4, share * px) }} aria-hidden="true"><span>{Math.round(share)} min a day keeps the week at {fmtMin(budgetMin)}</span></span>
+          <span className="pw-share" style={{ bottom: Math.min(floor - 4, share * px) }} aria-hidden="true"><span>{Math.round(share)} min a day keeps the week at {fmtMin(budgetMin)}</span></span>
           {ds.map((d, i) => {
             const total = d.sessions.reduce((a, s) => a + s.m, 0)
             return (
@@ -221,7 +227,7 @@ function Shape() {
                   </span>
                 )}
                 {d.sessions.length ? [...d.sessions].reverse().map((s) => <Block key={s.id} s={s} day={i} k={k++} px={px} clash={!!d.clash && s.id === 's1'} dim={!!hi && hi !== s.course} />)
-                  : <span className="pw-free">Free</span>}
+                  : <span className={cx('pw-free', d.ahead && 'ahead')}>{d.ahead ? 'Next week' : 'Free'}</span>}
               </div>
             )
           })}

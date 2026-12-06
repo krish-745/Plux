@@ -17,8 +17,23 @@ export type RawLogEntry = {
   change?: { named?: { added?: { name: string }[]; removed?: { name: string }[]; inserted?: { name: string }[]; pruned?: { name: string }[] } }
 }
 
-export const liveDays = (raw: RawPlanDays | undefined): Day[] =>
-  (raw?.days ?? []).map((d) => ({ d: d.d, date: d.date, label: d.label ?? undefined, busy: d.busy ?? undefined, sessions: d.sessions }))
+const WEEKDAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+
+/** The planner's week runs Monday to Sunday. The screen rolls it from today: today first, then the days after it, then
+ *  the days already gone, moved on a week (same weekday, date + 7) so the next six days always show. A moved day has
+ *  no sessions yet (the planner hasn't planned past this Sunday) and keeps only its timetable, not last week's events. */
+export const liveDays = (raw: RawPlanDays | undefined): Day[] => {
+  const ds = (raw?.days ?? []).map((d) => ({ on: d.on, d: d.d, date: d.date, label: d.label ?? undefined, busy: d.busy ?? undefined, sessions: d.sessions }))
+  const t = ds.findIndex((d) => d.d === 'Today' || (!!raw?.today && d.on === raw.today))
+  const strip = ({ on: _on, ...d }: (typeof ds)[number]): Day => d
+  if (t <= 0) return ds.map(strip)
+  const ahead = ds.slice(0, t).map((d): Day => {
+    const at = new Date(`${d.on}T00:00:00Z`)
+    at.setUTCDate(at.getUTCDate() + 7)
+    return { d: WEEKDAY[at.getUTCDay()]!, date: String(at.getUTCDate()), busy: d.busy, sessions: [], ahead: true }
+  })
+  return [...ds.slice(t).map(strip), ...ahead]
+}
 
 const BY: Record<string, By> = { student_ui: 'You', student_chat: 'You', professor: 'Plux', evidence: 'Plux', admin: 'Institute', system: 'Plux' }
 /** "Day 12" on the student's own clock: the log keeps days, not dates. */
