@@ -57,5 +57,5 @@ Every item's key is verified by a second, independent computation before accepta
 
 ## Verification
 
-- `C:\Users\rahul\Downloads\funda-interiit\kb\.venv\Scripts\python.exe -m pytest -q bank/families/gate_numeric bank/test_common.py -p no:cacheprovider`: `10 passed`.
+- `python -m pytest -q bank/families/gate_numeric bank/test_common.py -p no:cacheprovider`: `10 passed`.
 - Tests verify: `check_item` on all 126 items, `check_spread` empty, unique stems and IDs, 2–5 line solutions, deterministic rerun byte-identical to `bank/out/gate_numeric.jsonl`, MCQ option distinctness and key balance, and independent re-solving of 20 items across all 14 skills.
