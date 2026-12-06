@@ -119,6 +119,8 @@ class Store:
         # A passed course still needs a check (T3). Its grade can be unknown.
         state.module_completed = bool(completions)
         state.course_credited = bool(grades)
+        if topic in profile.prior_diagnostic:  # a seed profile's earlier diagnostic: a calibration prior, not proof
+            state = diagnostic.apply_prior(state, profile.prior_diagnostic[topic], self.calib)
         return state
 
     # ---- academic record ----

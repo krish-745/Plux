@@ -1,4 +1,6 @@
 """Map the engine's relative clock onto a calendar without guessing a cohort."""
+import logging
+import os
 from copy import deepcopy
 from datetime import date, datetime, timedelta
 from math import ceil, floor
@@ -6,6 +8,19 @@ from math import ceil, floor
 from prototype.api import calendar_research as calendar
 from prototype.api.calendar_rules import CALENDAR_RULES
 from prototype.api.calendar_routes import _overrides
+
+
+def today_date() -> date:
+    """The real date the calendar anchors on: FUNDA_DEMO_DATE (YYYY-MM-DD) when set, else today in the institute's
+    time zone. A student's anchor is written once (on first read, which a reset or a join triggers), so a changed
+    FUNDA_DEMO_DATE reaches existing students at the next reset."""
+    raw = os.environ.get("FUNDA_DEMO_DATE", "").strip()
+    if raw:
+        try:
+            return date.fromisoformat(raw)
+        except ValueError:
+            logging.getLogger("funda.calendar").warning("FUNDA_DEMO_DATE=%r is not YYYY-MM-DD; using today", raw)
+    return datetime.now(calendar.TIMEZONE).date()
 
 
 def _profile_cohort(profile, on: date) -> str:
@@ -24,7 +39,7 @@ def _profile_cohort(profile, on: date) -> str:
 def settings(student_id: str, clock: float, default_cohort: str = "other") -> dict:
     from prototype.api import db
 
-    anchor = datetime.now(calendar.TIMEZONE).date() - timedelta(days=floor(clock))
+    anchor = today_date() - timedelta(days=floor(clock))
     selected_default = calendar._canonical_cohort(default_cohort) or "other"
     with db.cursor() as cur:
         cur.execute("INSERT INTO p1_calendar_settings (student_id, anchor_date, cohort) VALUES (%s, %s, %s) "
@@ -51,7 +66,7 @@ def settings(student_id: str, clock: float, default_cohort: str = "other") -> di
 
 
 def pin_anchor(student_id: str, clock: float, profile) -> None:
-    today = datetime.now(calendar.TIMEZONE).date()
+    today = today_date()
     settings(student_id, clock, _profile_cohort(profile, today))
 
 
@@ -59,13 +74,13 @@ def date_of_day(w, sid: str, day: float, *, anchor: date | None = None) -> str:
     """The calendar date (ISO) of a clock day for this student."""
     if anchor is None:
         clock = w.clock(sid)
-        anchor = settings(sid, clock, _profile_cohort(w.profile(sid), datetime.now(calendar.TIMEZONE).date()))["anchor_date"]
+        anchor = settings(sid, clock, _profile_cohort(w.profile(sid), today_date()))["anchor_date"]
     return (anchor + timedelta(days=floor(day))).isoformat()
 
 
 def student_anchor(w, sid: str) -> date:
     clock = w.clock(sid)
-    return settings(sid, clock, _profile_cohort(w.profile(sid), datetime.now(calendar.TIMEZONE).date()))["anchor_date"]
+    return settings(sid, clock, _profile_cohort(w.profile(sid), today_date()))["anchor_date"]
 
 
 _SPAN_KINDS = {"exam_mid": "mid_sem_exam", "break": "mid_sem_break", "exam_makeup": "makeup_exam",
@@ -77,7 +92,7 @@ def term_timeline(w, sid: str) -> dict:
     calendar rows for their cohort: teaching, exams, breaks."""
     clock = w.clock(sid)
     profile = w.profile(sid)
-    config = settings(sid, clock, _profile_cohort(profile, datetime.now(calendar.TIMEZONE).date()))
+    config = settings(sid, clock, _profile_cohort(profile, today_date()))
     today = config["anchor_date"] + timedelta(days=floor(clock))
     iso = today.isoformat()
     term = (calendar.SPRING if iso < calendar._summer_registration
@@ -111,7 +126,7 @@ def week(w, sid: str, *, at_clock: float | None = None, aligned: bool = True) ->
     current_clock = w.clock(sid)
     clock = current_clock if at_clock is None else at_clock
     profile = w.profile(sid)
-    current_date = datetime.now(calendar.TIMEZONE).date()
+    current_date = today_date()
     inferred_date = current_date - timedelta(days=floor(current_clock)) + timedelta(days=floor(clock))
     config = settings(sid, current_clock, _profile_cohort(profile, inferred_date))
     today = config["anchor_date"] + timedelta(days=floor(clock))
@@ -308,7 +323,7 @@ def frozen_days(w, sid: str, first: int, last: int) -> set[int]:
         return set()
     clock = w.clock(sid)
     profile = w.profile(sid)
-    inferred_date = datetime.now(calendar.TIMEZONE).date()
+    inferred_date = today_date()
     config = settings(sid, clock, _profile_cohort(profile, inferred_date))
     anchor = config["anchor_date"]
     start, end = anchor + timedelta(days=first), anchor + timedelta(days=last)

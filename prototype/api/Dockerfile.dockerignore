@@ -39,6 +39,8 @@
 !seed_data/**
 !evals/students/profiles/**
 !evals/students/named/**
+!evals/students/cohort150/profiles/**
+!evals/students/cohort150/named/**
 !evals/students/memory_seed.json
 **/__pycache__
 **/.env
@@ -53,3 +55,6 @@ experiments/prototype_1_3/llm_openrouter.py
 **/*.pyc
 kb/src/kb/eval
 **/__pycache__
+# hidden truth is scoring-only, never in the image (belt and braces over the allow-list above)
+evals/students/hidden
+evals/students/cohort150/hidden

@@ -65,6 +65,10 @@ services:
       LLM_CONTEXT_WINDOW: ${LLM_CONTEXT_WINDOW:-0}  # the model's window when LiteLLM's map doesn't know it; 0 = unset
       OPENROUTER_DATA_COLLECTION: ${OPENROUTER_DATA_COLLECTION:-deny}
       FUNDA_TRACING: ${FUNDA_TRACING:-off}
+      # the demo clock: the real date every student's calendar anchors on at seed or reset (YYYY-MM-DD). 2026-10-19 is a
+      # NORMAL_TERM teaching week after the mid-semester exams, so outside steps show (they hide in exam weeks).
+      # Set it empty to use the machine's date. A change reaches existing students at the next POST /api/admin/reset.
+      FUNDA_DEMO_DATE: ${FUNDA_DEMO_DATE-2026-10-19}
       DATABASE_URL: postgresql://funda:funda@db:5432/funda
       SPEECH: ${SPEECH:-local}
       SPEECH_DEFAULT_ON: ${SPEECH_DEFAULT_ON:-on}

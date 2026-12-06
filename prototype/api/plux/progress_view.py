@@ -30,11 +30,12 @@ def read_cards(student_id: str, ids: list[str], overview: bool) -> dict:
             readiness = views.readiness(world, student_id)
             result["tally"] = {
                 "goal": readiness["goal"],
-                "total": readiness["topics"],
-                "proven": readiness["proven"],
+                # the course topics shown here; readiness["topics"] also counts the goal's outside skills
+                "total": readiness["course_topics"],
+                "proven": readiness["course_proven"],
                 # Readiness includes proven topics in its count of assessed topics.
-                "practising": readiness["practising"] - readiness["proven"],
-                "not_started": readiness["topics"] - readiness["practising"],
+                "practising": readiness["practising"] - readiness["course_proven"],
+                "not_started": readiness["course_topics"] - readiness["practising"],
             }
 
         states, now = world.states(student_id), world.clock(student_id)

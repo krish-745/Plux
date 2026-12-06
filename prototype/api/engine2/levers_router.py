@@ -108,9 +108,42 @@ def placement(w: World, body: LeverBody) -> tuple[str, int]:
     return body.course, int(term)
 
 
+def outside_skill(w: World, skill: str | None) -> bool:
+    """A skill outside the syllabus (founder, design, quant drills): a goal's ext target, not a course topic."""
+    return bool(skill) and skill not in w.buddy.kg.micro and any(
+        skill in targets for targets in w.buddy.kg.ext_goal_targets.values())
+
+
+OUTSIDE_PASS = 0.6  # progress.PASS on the 0-1 scale: a reported score at or above it counts the skill as done
+
+
+def outside_score(w: World, sid: str, skill: str, score: float, *, save: bool) -> dict:
+    """A reported score on an outside skill. Like a reported course mark it never proves anything: at or above
+    OUTSIDE_PASS the skill counts as done (claimed, source 'reported'), below it the claim is taken back so the step
+    comes back. Proven still needs the skill's return check. `save` False previews without writing."""
+    from prototype.api import db, progress
+
+    claimed, checked = progress.outside_status(sid)
+    done = score >= OUTSIDE_PASS
+    was = skill in claimed
+    if save:
+        with db.cursor() as cur:
+            if done:
+                cur.execute("INSERT INTO p1_outside (student_id, skill, day, source) VALUES (%s,%s,%s,'reported') "
+                            "ON CONFLICT (student_id, skill) DO UPDATE SET source='reported', day=EXCLUDED.day",
+                            (sid, skill, w.clock(sid)))
+            else:
+                cur.execute("DELETE FROM p1_outside WHERE student_id=%s AND skill=%s", (sid, skill))
+    state = "proven (its return check passed)" if skill in checked else ("done, not proven" if done else "to do")
+    words = f"reported score {score:g} for outside skill {skill}: {state}"
+    return {"ok": True, "kind": "skill_score", "outside": True, "skill": skill, "score": score,
+            "done": done, "changed": done != was, "proven": skill in checked,
+            "card": f"Edit: {words}. Plan: unchanged; the outside step {'is ticked' if done else 'stays open'}."}
+
+
 def assessment(w: World, body: LeverBody) -> tuple[str, float, int]:
     _need("skill_score", skill=body.skill, value=body.value)
-    if body.skill not in w.buddy.kg.micro:
+    if body.skill not in w.buddy.kg.micro and not outside_skill(w, body.skill):
         raise HTTPException(422, f"unknown skill {body.skill}")
     try:
         score = float(body.value)
@@ -252,6 +285,9 @@ def _preview(w: World, sid: str, kind: str, b: LeverBody) -> tuple[str, dict]:
         course, sem = placement(w, b)
         return f"{course} placed in semester {sem}", w.buddy.preview_placement(sid, [macro.Request(course, sem)])
     skill, score, n = assessment(w, b)
+    if outside_skill(w, skill):
+        out = outside_score(w, sid, skill, score, save=False)
+        return out["card"].removeprefix("Edit: ").split(". Plan:")[0], {"plan": w.latest(sid)[1]}
     cid = admin._copy(w, sid, "lv")
     try:
         w._at(cid)
@@ -268,6 +304,9 @@ def pull_lever(sid: str, kind: str, body: LeverBody) -> Any:
     if kind not in KINDS:
         raise HTTPException(404, f"unknown lever {kind}; one of {', '.join(KINDS)}")
     w = _known(sid)
+    if kind == "skill_score" and outside_skill(w, body.skill):  # an outside skill has no topic state to copy
+        skill, score, _ = assessment(w, body)
+        return {**outside_score(w, sid, skill, score, save=False), "changes": {}, "version_from": w.latest(sid)[0]}
     with w.lock:
         before_v, before = w.latest(sid)
         cid = admin._copy(w, sid, "lv")

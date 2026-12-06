@@ -44,12 +44,18 @@ from .stock import stock_scenes
 
 log = logging.getLogger("funda.board.live")
 
-# persona (the frontend's journey.personaId) -> a synthetic student. N01-N08 are the named fixtures (PRD v2 part 02).
-STUDENTS = (
-    {"id": "N01", "persona": "sde", "label": "Riya, the switcher"},
-    {"id": "N07", "persona": "quant", "label": "Kiran, the quant hopeful"},
-    {"id": "N02", "persona": "pm", "label": "Kabir, the builder"},
-)
+# persona (the frontend's journey.personaId) -> a synthetic student: config.DEMO_STUDENTS, one place for the demo three.
+
+
+def _students() -> list[dict]:
+    try:
+        from prototype.api import views
+        from prototype.api.engine import world
+
+        return [{k: s[k] for k in ("id", "persona", "label")} for s in views.demo_students(world())]
+    except Exception:  # noqa: BLE001 - the Board shows no picker rather than failing
+        log.warning("board students unavailable", exc_info=True)
+        return []
 HISTORY_TURNS = 8
 STORE_MAX = 256
 LINES_MAX = 4096
@@ -1155,7 +1161,9 @@ def mount_live(app: FastAPI, *, proposer: Proposer | None = None) -> None:
         try:
             stock_scenes()
             if os.environ.get("BOARD_LIVE_WARM_UP", "1") not in ("0", "off", "false"):
-                GROUND(STUDENTS[0]["id"], "warm up")
+                from prototype.api.config import DEMO_STUDENTS
+
+                GROUND(DEMO_STUDENTS[0], "warm up")
         except Exception:  # noqa: BLE001
             log.warning("board live warm-up failed", exc_info=True)
 
@@ -1164,7 +1172,7 @@ def mount_live(app: FastAPI, *, proposer: Proposer | None = None) -> None:
 
     @router.get("/students")
     def students() -> list[dict]:
-        return [dict(s) for s in STUDENTS if _known(s["id"])]
+        return _students()
 
     @router.websocket("/live")
     async def live(ws: WebSocket, student_id: str = "") -> None:

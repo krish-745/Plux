@@ -214,6 +214,8 @@ class KnowledgeGraph:
         order = {"teach": 0, "video": 1, "practice": 2, "discussion": 3, "platform": 4}
         if prefer and any(m in ("short_video", "video") for m in prefer):
             order["video"] = -1
+        elif prefer and prefer[0] == "practice":  # a student who learns by doing: practice first
+            order["practice"] = -1
         out, seen = [], set()
         for r in sorted(self.learning.get(skill, []), key=lambda r: (order.get(r.role, 9), -r.w, r.id)):
             if r.role in seen or (r.role in ("discussion", "platform") and out):
