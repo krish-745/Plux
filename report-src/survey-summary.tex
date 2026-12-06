@@ -10,8 +10,16 @@
 \usepackage{pdfpages}\usepackage{multicol,float}
 \setlength{\columnsep}{7mm}\setlength{\multicolsep}{0pt}\raggedcolumns
 \setlength{\parskip}{3.6pt plus 0.6pt}
-\titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 1pt}{3.5pt}
 \captionsetup[figure]{skip=3pt}
+\captionsetup{justification=raggedright,singlelinecheck=false}
+% Callout titles sit below the h2s: 11 pt / 640 ink (three emphasis levels).
+\renewcommand{\finding}[2]{\begin{plxfinding}{\plxLabel\fontsize{11}{13.5}\selectfont\color{plxInk}#1}\par\vspace{1pt}#2\end{plxfinding}}
+% Sources move into the captions, so the in-figure centred source lines go.
+\AtBeginDocument{\renewcommand{\fsSource}[4]{}}
+% Warm data tokens (DESIGN.md s2).
+\definecolor{svS1}{HTML}{D9874A}\definecolor{svS2}{HTML}{5A82BD}\definecolor{svWash}{HTML}{ECE6DC}
+\definecolor{svStop}{HTML}{C04A2C}
+\newcommand{\svrow}{\\\noalign{{\color{plxRule}\hrule height 0.3pt}}}
 % Section heads (DESIGN.md s6): panel art and the one-line lede.
 \secimg{Who answered and how they study}{survey}
 \secimg{Where Plux has to earn its place}{eval}
@@ -36,27 +44,52 @@
 \newcommand{\svBar}[4]{%
   \node[anchor=west,inner sep=0pt] at (0,#1+4.2) {#2};
   \node[anchor=east,inner sep=0pt] at (84,#1+4.2) {\textbf{\fsNum{#3}}\,{\plxNote\color{fsInk2}of 30}};
-  \fill[fsWash,rounded corners=0.6mm] (0,#1) rectangle (84,#1+2.6);
+  \draw[plxRule,line width=0.2mm] (0,#1) -- (84,#1);
   \pgfmathsetmacro{\svw}{84*#3/30}
   \fill[#4,rounded corners=0.6mm] (0,#1) rectangle (\svw,#1+2.6);}
 \newcommand{\svPlans}{\begin{tikzpicture}[x=1mm,y=1mm,fs]
-  \svBar{30}{Made a study plan}{27}{fsMute}
-  \svBar{20}{Dropped it, or cut part of it}{21}{fsS1}
-  \svBar{10}{Started it again}{17}{fsMute}
-  \svBar{0}{Had already abandoned a planner app}{12}{fsMute}
+  \svBar{30}{Made a study plan}{27}{svWash}
+  \svBar{20}{Dropped it, or cut part of it}{21}{svS1}
+  \svBar{10}{Started it again}{17}{svWash}
+  \svBar{0}{Had already abandoned a planner app}{12}{svWash}
 \end{tikzpicture}}
 \newcommand{\svThemes}{\begin{tikzpicture}[x=1mm,y=1mm,fs]
-  \svBar{60}{Plan disrupted}{21}{fsS1}
-  \svBar{50}{Timed practice}{17}{fsMute}
-  \svBar{40}{Competing goals}{13}{fsMute}
-  \svBar{30}{Active recall}{13}{fsMute}
-  \svBar{20}{Avoiding practice}{9}{fsMute}
-  \svBar{10}{Started late}{8}{fsMute}
-  \svBar{0}{Gap in foundations}{7}{fsMute}
+  \svBar{60}{Plan disrupted}{21}{svS1}
+  \svBar{50}{Timed practice}{17}{svWash}
+  \svBar{40}{Competing goals}{13}{svWash}
+  \svBar{30}{Active recall}{13}{svWash}
+  \svBar{20}{Avoiding practice}{9}{svWash}
+  \svBar{10}{Started late}{8}{svWash}
+  \svBar{0}{Gap in foundations}{7}{svWash}
+\end{tikzpicture}}
+% Figure 3 in system colours: the "with Plux" lane in the callout tint, the exam column in wash,
+% the dropped week marked in stop, the proof check in s1.
+\newcommand{\svSemester}{\begin{tikzpicture}[x=1mm,y=1mm,fs]
+\draw[plxRule,line width=0.2mm,rounded corners=0.6mm] (0,36) rectangle (174,55);
+\fill[plxCallout,rounded corners=0.6mm] (0,13) rectangle (174,32);
+\node[anchor=west,text width=20mm] at (2.5,45.5) {\fsKicker{On paper}};
+\node[anchor=west,text width=20mm] at (2.5,22.5) {\fsKicker{With Plux}};
+\fill[plxInk,opacity=0.07,rounded corners=0.6mm] (74.6,10.5) rectangle (83.4,57.5);
+\fill[svWash,rounded corners=0.6mm] (164.6,10.5) rectangle (173.4,57.5);
+\foreach \w in {1,...,14}{\node[anchor=north,inner sep=0pt,text=plxInk2] at ({24+\w*10-5},8.6) {\fsNum{\w}};}
+\node[anchor=north,inner sep=0pt,text=plxInk] at (169,8.6) {\textbf{Exam}};
+\foreach \w in {1,...,5}{\cfSess{\w}{39.5}{3}{1}{svWash!70!plxInk2}}
+\draw[svStop,line width=1.3pt] (76.6,42.5)--(81.4,48.5) (76.6,48.5)--(81.4,42.5);
+\foreach \w in {7,...,14}{\cfSess{\w}{39.5}{3}{2}{}}
+\draw[plxInk2!50,line width=0.8pt,dash pattern=on 1.2pt off 1.2pt] (169,45.5) circle (3);
+\foreach \w in {1,...,5}{\cfSess{\w}{16.5}{3}{1}{svS1}}
+\cfSess{6}{16.5}{1}{1}{svS1}
+\foreach \w in {7,...,14}{\cfSess{\w}{16.5}{2}{1}{svS1}}
+\node[rounded corners=1.2mm,fill=plxInk,text=white,font=\fsSmall,inner xsep=2.2mm,inner ysep=0.9mm] at (79,27.6) {1 tap};
+\foreach \w/\l in {9/timed set,13/mock}{%
+ \fill[svS1] ({24+\w*10-5},27.4) circle (1.6);
+ \node[anchor=west,inner sep=0pt,text=plxInk] at ({24+\w*10-2.6},27.4) {\fsSmall\l};}
+\fill[svS1] (169,22.5) circle (3.4);
+\draw[white,line width=1.2pt] (167.4,22.6)--(168.6,21.3)--(170.8,24);
 \end{tikzpicture}}
 % A column-width chart in the flow, its caption right under it.
 \newcommand{\colfig}[3]{\par\vspace{6pt}\noindent\begin{minipage}{\linewidth}{\centering #1\par}
-  \captionof{figure}{#2}\label{#3}\end{minipage}\par\vspace{3pt}}
+  \captionof{figure}{#2}\label{#3}\end{minipage}\par\vspace{3mm}}
 
 \begin{document}
 \includepdf[pages=1,pagecommand={\thispagestyle{empty}}]{../report/cover/r7/cover-survey.pdf}
@@ -106,7 +139,7 @@ least once: 27 once and 22 twice or more (Figure~\ref{fig:goals}). For 26 of the
 the current goal is less than three months old. Most have a second goal behind the
 first, led by software (23), AI (17) and higher studies abroad (12).
 
-\colfig{\figGoals}{Half aim at software or AI; half have changed their goal.}{fig:goals}
+\colfig{\figGoals}{Half aim at software or AI; half have changed their goal. Source: Q5, Q9; options with 5 or more answers.}{fig:goals}
 
 Confidence runs high but not for everyone: 61 rate their goal 4 or 5 out of 5, and
 9 rate it 1. In the interviews, competing goals came up for 13 of 30.
@@ -121,13 +154,13 @@ competing goals (13) and active recall (13) (Figure~\ref{fig:themes}). Engineeri
 students raised plan disruption most (12 of 20); science students raised active
 recall most (5 of 6).
 
-\colfig{\svThemes}{A disrupted plan is the most common theme, for 21 of 30.}{fig:themes}
+\colfig{\svThemes}{A disrupted plan is the most common theme, for 21 of 30. Source: coded interviews.}{fig:themes}
 
 \end{multicols}
 
-\vspace{4pt}{\centering\figSemester\par}
-\captionof{figure}{When midterms hit, the plan should bend in one tap instead of breaking.}\label{fig:semester}
-\vspace{4pt}
+\vspace{4pt}{\centering\svSemester\par}
+\captionof{figure}{When midterms hit, the plan should bend in one tap instead of breaking. One illustrative student's term; 64 of 92 dropped a plan last term (Q15).}\label{fig:semester}
+\vspace{3mm}
 
 \begin{multicols}{2}
 \subsection{Plans break}
@@ -138,13 +171,13 @@ again (Figure~\ref{fig:plans}). 12 had already given up on a planner app, Notion
 most often. Making a plan is the easy part; keeping it through a bad week is where
 students fall off.
 
-\colfig{\figJourney}{Plans break at three points in a semester.}{fig:journey}
+\colfig{\figJourney}{Plans break at three points in a semester. Source: Q9, Q15, Q16; one square is one student.}{fig:journey}
 
 The break isn't spread evenly. It came up for 5 of 6 first years, 6 of 8 second
 years and 7 of 9 third years, but for under half of the 7 fourth years, who more
 often had a routine that worked.
 
-\colfig{\svPlans}{21 of 30 interviewees dropped or cut their plan; 17 started again.}{fig:plans}
+\colfig{\svPlans}{21 of 30 interviewees dropped or cut their plan; 17 started again. Source: coded interviews.}{fig:plans}
 
 \finding{Re-plan, don't remind}{A restart has to be cheap, and a lapse should cost
 nothing. Plux re-plans around the bad week instead of sending a reminder about the
@@ -174,7 +207,7 @@ calls a skill proven only from tested answers.}
 (Figure~\ref{fig:tools}). Online courses barely land: 72 have never taken one,
 for credit or otherwise.
 
-\colfig{\figWaffles}{Eight in ten already study with an AI chat tool.}{fig:tools}
+\colfig{\figWaffles}{Eight in ten already study with an AI chat tool. Source: Q21; one square is one student, several picks allowed.}{fig:tools}
 
 Interviewees named YouTube (9 of 30) and Anki (7) most often. Tools come and go:
 22 of 30 had dropped at least one, and fewer than 5 had dropped an AI tool they
@@ -228,17 +261,17 @@ survey count and its interview reason.
 \begin{table}[H]
 \caption{Each decision rests on a survey count (of 92) and an interview reason (of 30).}
 \label{tab:decisions}
-\renewcommand{\arraystretch}{1.02}\begin{tabularx}{\textwidth}{@{}L{0.36\textwidth} L{0.3\textwidth} Y@{}}
+\renewcommand{\arraystretch}{1.25}\begin{tabularx}{\textwidth}{@{}L{0.36\textwidth} L{0.3\textwidth} Y@{}}
 \toprule
 \thead{Plux decision} & \thead{Survey (of 92)} & \thead{Interviews (of 30)} \\
 \midrule
-The goal is an input the student can revise & 49 changed goal & competing goals for 13 \\
-Make restarts cheap; re-plan, don't remind & 64 dropped a plan & 21 dropped or cut a plan; 17 restarted \\
-Small units that fit the student's week & 75 under 10 h; 25 under 2 h & 16 revised in the last 7 days \\
-Timed checks and mocks in every goal & 58 no timed practice & 11 no timed practice; 9 avoid practice \\
-Win where chat is blind: rules, proof & 72 use AI chat & fewer than 5 dropped an AI tool \\
-Show interest beside tested evidence & 48 pushed towards a strength & a gap in foundations for 7 \\
-Work out eligibility; explain minors & 26 unsure of the minor rules & not asked \\
+The goal is an input the student can revise & 49 changed goal & competing goals for 13 \svrow
+Make restarts cheap; re-plan, don't remind & 64 dropped a plan & 21 dropped or cut a plan; 17 restarted \svrow
+Small units that fit the student's week & 75 under 10 h; 25 under 2 h & 16 revised in the last 7 days \svrow
+Timed checks and mocks in every goal & 58 no timed practice & 11 no timed practice; 9 avoid practice \svrow
+Win where chat is blind: rules, proof & 72 use AI chat & fewer than 5 dropped an AI tool \svrow
+Show interest beside tested evidence & 48 pushed towards a strength & a gap in foundations for 7 \svrow
+Work out eligibility; explain minors & 26 unsure of the minor rules & not asked \svrow
 Accept Hinglish & not asked & heard, not counted \\
 \bottomrule
 \end{tabularx}
