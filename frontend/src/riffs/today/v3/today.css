@@ -34,6 +34,7 @@ html:has(.td-page) .mascot.centre { visibility: hidden; }
 .td-wbtn.is-past, .td-wbtn.is-coming, .td-wbtn.is-missed { cursor: default; }
 .td-wbtn.is-past:hover .td-face, .td-wbtn.is-coming:hover .td-face, .td-wbtn.is-missed:hover .td-face { transform: none; }
 .td-wbtn.is-coming .td-face, .td-wbtn.is-missed .td-face { opacity: 0.4; }
+.td-wcount { position: absolute; top: -5px; right: -5px; z-index: 2; display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--paper); color: var(--ink); font: 650 11px/1 var(--ui); box-sizing: border-box; }
 .td-wtick { position: absolute; top: -5px; right: -5px; z-index: 2; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--paper); color: var(--ink); }
 .td-mark { border-radius: var(--r-md); background: var(--paper); box-shadow: 0 6px 16px rgb(0 0 0 / 0.3); opacity: 0; }
 .td-caption { position: absolute; z-index: 9; left: 50%; top: -34px; translate: -50% 6px; padding: 3px 10px; border-radius: var(--r-sm); background: var(--row); font-size: var(--t-caption); color: var(--soft); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 140ms ease, translate 200ms var(--ease-settle); }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { adaptDeck, adaptPacks, adaptTodos, todoTitle, dayLabels, liveExams, liveStep, noStepWords, proofWeek, stepLine, weekCards, type RawDays } from './live'
+import { byTopic, adaptDeck, adaptPacks, adaptTodos, todoTitle, dayLabels, liveExams, liveStep, noStepWords, proofWeek, stepLine, weekCards, type RawDays } from './live'
 
 describe('Today v3 live adapters', () => {
   it('says where the student is on the step, never its title or reason again', () => {
@@ -99,5 +99,17 @@ describe('weekCards: one face per thing', () => {
   })
   it('a topic already in today’s deck is not drawn again', () => {
     expect(weekCards(raw, 0, new Set(['deque'])).cards.map((c) => c.topic)).toEqual(['huffman', 'heaps'])
+  })
+})
+
+describe('byTopic: two deck questions on one topic are one face', () => {
+  const deck = [{ id: 'q1', topic: 'huffman' }, { id: 'q2', topic: 'deque' }, { id: 'q3', topic: 'huffman' }]
+  it('groups in dealt order and counts the questions', () => {
+    const g = byTopic(deck, 'step', () => false)
+    expect(g.map((x) => [x.card.id, x.all.length])).toEqual([['q1', 2], ['q2', 1]])
+  })
+  it('stands for the picked question, else the next open one', () => {
+    expect(byTopic(deck, 'q3', () => false)[0]!.card.id).toBe('q3')
+    expect(byTopic(deck, 'step', (id) => id === 'q1')[0]!.card.id).toBe('q3')
   })
 })

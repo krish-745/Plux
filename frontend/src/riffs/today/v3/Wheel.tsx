@@ -16,7 +16,7 @@ import { TaskCard, type FamilyKey, type SetCard, type TaskKind } from '@/base/ca
 import { AGENT_AT, BURST, FAN_AT, drive, MARK_N, T, T_GO_SETTLE, T_HIT, T_LAND, easeInOut, easeOut, spinEase, spring, stage, stageNow } from './stage'
 
 /** `when` marks this week's other days: past ones are done (or missed), coming ones are ahead. Only today's are picked. */
-export interface WheelItem { id: string; word: string; title: string; kind: TaskKind; skill?: SetCard; family?: FamilyKey; days?: string[]; done: boolean; optional?: boolean; when?: 'past' | 'coming' | 'missed' | 'planned'; day?: string }
+export interface WheelItem { id: string; word: string; title: string; kind: TaskKind; skill?: SetCard; family?: FamilyKey; days?: string[]; count?: number; done: boolean; optional?: boolean; when?: 'past' | 'coming' | 'missed' | 'planned'; day?: string }
 
 /* wide: the wheel spans well past the column (agentiquette's spans most of its own) */
 export const STAGE_W = 644
@@ -234,11 +234,12 @@ export default function Wheel({ items, sel, onPick, spinAt }: {
             return (
               <div key={k} ref={(el) => void (cards.current[k] = el)} className="td-wcard" style={{ zIndex: COPIES * n - Math.abs(k - Math.floor(COPIES / 2) * n), opacity: 0 }}>
                 <button role={main ? 'tab' : undefined} aria-selected={main ? it.id === sel : undefined} tabIndex={main ? 0 : -1} aria-hidden={main ? undefined : true}
-                  aria-label={`${it.word}: ${it.title}${it.done ? ', done' : ''}`}
+                  aria-label={`${it.word}: ${it.title}${it.count && it.count > 1 ? `, ${it.count} questions` : ''}${it.done ? ', done' : ''}`}
                   className={cx('td-wbtn', it.id === sel && 'on', it.done && 'done', it.optional && 'opt', it.when && `is-${it.when === 'planned' ? 'coming' : it.when}`)}
                   onClick={() => !week && pick(it.id, k)} onPointerEnter={() => setCap(it)} onFocus={() => ((live.current.hover = true), setCap(it))} onBlur={() => (live.current.hover = false)}>
                   <Face it={it} />
                   {it.done && <span className="td-wtick"><Icon name="check" size={12} /></span>}
+                  {!it.done && it.count && it.count > 1 ? <span className="td-wcount">{it.count}</span> : null}
                 </button>
               </div>
             )
@@ -251,7 +252,7 @@ export default function Wheel({ items, sel, onPick, spinAt }: {
         ))}
       </div>
       {/* agentiquette's ArcCaption: the hovered card's name, over the arc (under it, Plux would cover it) */}
-      <div className={cx('td-caption', cap && 'in')} aria-live="polite"><span key={cap?.id ?? 'none'}>{cap ? cap.when ? caption(cap) : <><b>{cap.word}</b> {cap.title}</> : null}</span></div>
+      <div className={cx('td-caption', cap && 'in')} aria-live="polite"><span key={cap?.id ?? 'none'}>{cap ? cap.when ? caption(cap) : <><b>{cap.word}</b> {cap.title}{cap.count && cap.count > 1 ? ` · ${cap.count} questions` : ''}</> : null}</span></div>
     </div>
   )
 }

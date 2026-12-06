@@ -215,3 +215,11 @@ export function weekPlan(raw: RawDays | undefined) {
     off,
   }
 }
+
+/** Today's deck by topic, in dealt order: two questions on one topic are one face. The face stands for the picked
+ *  question, else the next open one, else the first, so the play order inside stays as dealt. */
+export function byTopic<T extends { id: string; topic?: string }>(cards: readonly T[], sel: string, done: (id: string) => boolean): { card: T; all: T[] }[] {
+  const groups = new Map<string, T[]>()
+  for (const c of cards) { const k = c.topic ?? c.id; groups.set(k, [...(groups.get(k) ?? []), c]) }
+  return [...groups.values()].map((all) => ({ card: all.find((x) => x.id === sel) ?? all.find((x) => !done(x.id)) ?? all[0]!, all }))
+}

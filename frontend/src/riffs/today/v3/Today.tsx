@@ -45,6 +45,7 @@ import Play from './Play'
 import Packs from './Packs'
 import { Waiting, Week } from './Rows'
 import { KIND, SCENARIOS, WEEK_CARDS, type Kind, type Scenario } from './data'
+import { byTopic } from './live'
 import { PackLayers, SET, cardOf, topicFamily, type FamilyKey, type SetCard, type TaskKind } from '@/base/cards'
 import { findSkill, persona } from '@/base/journey'
 import { act, applyLive, cardDone, dayDone, dealt, liveOn, stepNone, stepOf, today } from './state'
@@ -83,7 +84,11 @@ export function wheelItems(): WheelItem[] {
   const s = today
   const st = stepOf(s)
   const step: WheelItem = { id: 'step', word: KIND.step.word, title: st.title, kind: 'step', skill: skillIn(st.title, st.topic), family: familyIn(st.title, st.topic), done: s.stepDone || stepNone(s) }
-  const cards = dealt(s).map((c) => ({ id: c.id, word: KIND[c.kind].word, title: c.title, kind: kindOf(c), skill: skillIn(c.title, c.topic), family: familyIn(c.title, c.topic), done: cardDone(s, c.id), optional: c.optional }))
+  /* two questions on one topic are one face ("2 questions"): it stands for the picked one, else the next open one, so
+     the play order inside stays as dealt */
+  const cards = byTopic(dealt(s), s.sel, (id) => cardDone(s, id)).map(({ card: c, all: g }) => {
+    return { id: c.id, word: KIND[c.kind].word, title: c.title, kind: kindOf(c), skill: skillIn(c.title, c.topic), family: familyIn(c.title, c.topic), done: g.every((x) => cardDone(s, x.id)), optional: g.every((x) => x.optional), count: g.length }
+  })
   const day = s.scenario === 'comeback' ? [cards[0]!, step, ...cards.slice(1)] : [step, ...cards]
   /* round the loop: today (its first card on top), the weekend ahead, then Monday to Thursday behind you, so Sunday
      meets Monday at the seam. Back after nine days, the days behind you were missed, not proven. */
