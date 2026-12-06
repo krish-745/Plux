@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { describe, expect, it } from 'vitest'
-import { shortIntro, shortProgramme } from './api-prefs'
+import { servedPass, shortIntro, shortProgramme } from './api-prefs'
 
 describe('shortIntro: the pass quote is one short line, never a bio', () => {
   it('keeps the student’s own words when they fit', () => expect(shortIntro('Wants to build the thing.', 'BS Economics', 'Quant')).toBe('Wants to build the thing.'))
@@ -19,5 +19,16 @@ describe('shortProgramme: the course chip leaves room for the year chip', () => 
     expect(shortProgramme('B.Tech Mechanical Engineering')).toBe('B.Tech Mechanical')
     expect(shortProgramme('BS Economics')).toBe('BS Economics')
     expect(shortProgramme('B.Tech Electronics and Communication Engineering')).toBe('B.Tech ECE')
+  })
+})
+
+describe('servedPass: Into and Can teach from the server', () => {
+  it('Into is the interests by name; a proven teach card draws its art', () => {
+    const v = servedPass({ interests: [{ card: 'arrays', name: 'Arrays' }, { card: 'recursion', name: 'Recursion' }], teach: { card: 'arrays', name: 'Arrays', topic: 'Arrays', proven: true } })
+    expect(v.tags).toEqual(['Arrays', 'Recursion'])
+    expect(v.teach).toMatchObject({ topic: 'Arrays', proven: true, art: '/assets/cards/skills/arrays.webp' })
+  })
+  it('no teach line when the server says null', () => {
+    expect(servedPass({ interests: [], teach: null }).teach.topic).toBe('')
   })
 })
