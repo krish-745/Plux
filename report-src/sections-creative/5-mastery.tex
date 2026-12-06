@@ -146,7 +146,10 @@ chance falling below the chance of guessing. Only first attempts update it.
 \end{figure}
 
 \begin{figure*}[!t]\centering\resizebox{\textwidth}{!}{\figIrtEval}
-\caption{Why IRT alone. Five-fold log loss on 299,566 answers from 1,261 university students. Models that start a new skill from the student's known ability form the top group.}\label{fig:irteval}
+\caption{Why IRT alone. Five-fold log loss on 299,566 answers from 1,261 university students. Models that start a new skill from the student's known ability form the top group.}\label{fig:irteval}\end{figure*}
+
+\begin{figure*}[!t]\centering\includegraphics[width=0.86\textwidth]{figs/studio/forest.pdf}
+\caption{Every design choice with its size and uncertainty. Each row is one paired comparison of log loss. The dot is the average difference and the bar a 95\% interval from resampling whole students; no bar touches zero.}\label{fig:forestplot}
 \end{figure*}
 
 \textbf{Why IRT alone.} Until 6 December the loop opened each skill with a
