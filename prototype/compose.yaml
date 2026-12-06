@@ -70,6 +70,7 @@ services:
       # so Today would have nothing to start), and outside steps show (they hide in exam weeks).
       # Set it empty to use the machine's date. A change reaches existing students at the next POST /api/admin/reset.
       FUNDA_DEMO_DATE: ${FUNDA_DEMO_DATE-2026-10-21}
+      DEMO_HISTORY: ${DEMO_HISTORY-1}
       DATABASE_URL: postgresql://funda:funda@db:5432/funda
       SPEECH: ${SPEECH:-local}
       SPEECH_DEFAULT_ON: ${SPEECH_DEFAULT_ON:-on}
