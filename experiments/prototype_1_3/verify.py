@@ -376,6 +376,8 @@ def check_plan(plan: dict, profile: StudentProfile, kg: KnowledgeGraph, states: 
                rules: dict) -> list[str]:
     import os
 
-    if PLAN_VERIFIER is not None and os.environ.get("P1_SEMESTER_PLANNER", "").strip().lower() != "p1_3":
+    # under a remaining-credits ceiling the plan came from the old solver (macro.solve_semester), so the old checks
+    if PLAN_VERIFIER is not None and getattr(profile, "max_remaining_credits", None) is None \
+            and os.environ.get("P1_SEMESTER_PLANNER", "").strip().lower() != "p1_3":
         return PLAN_VERIFIER(plan, profile, kg, states, rules)
     return verify_plan(plan, profile, kg, states, rules)

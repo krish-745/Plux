@@ -640,7 +640,10 @@ def solve_semester(profile, goal, kg, states, requests=None, rules=None) -> Macr
     import os
 
     solver = SEMESTER_SOLVER
-    if solver is not None and os.environ.get("P1_SEMESTER_PLANNER", "").strip().lower() != "p1_3":
+    # A remaining-credits ceiling (Admin case 8, a student's own limit) is not carried by the core loop's degree rules
+    # (core_loop_semester.NOT_CARRIED), so a plan under one stays with this solver, which enforces and explains it.
+    if solver is not None and getattr(profile, "max_remaining_credits", None) is None \
+            and os.environ.get("P1_SEMESTER_PLANNER", "").strip().lower() != "p1_3":
         try:
             res = solver(profile, goal, kg, states, requests=requests, rules=rules)
             res.planner = "core_loop"
