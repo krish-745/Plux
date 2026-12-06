@@ -132,8 +132,10 @@ def verify_plan(
     for slot, cs in sorted(by_slot.items()):
         # a DE the student already completed uses the slot; their past is not the plan's fault, so only new courses count
         done = sorted(k for k in profile.completed_courses if k in eligible_home and kg.courses[k].elective_slot == slot)
-        if len(cs) + len(done) > 1:
-            v.append(f"{slot} allows one course, but {', '.join(done + cs)} are taken or planned")
+        size = getattr(registration.home, "slot_sizes", {}).get(slot, 1)
+        if len(cs) + len(done) > size:
+            v.append(f"{slot} allows {'one course' if size == 1 else f'{size} courses'}, but {', '.join(done + cs)} "
+                     "are taken or planned")
     for a, b, source in registration.mutexes():
         if a in placed and b in placed and placed[a] == placed[b]:
             ref = f" per {source.reference}" if source else ""
@@ -241,7 +243,15 @@ def _programme_violations(plan: dict, profile: StudentProfile, kg: KnowledgeGrap
     for c in kg.courses.values():
         if c.elective_slot:
             slots.setdefault(c.elective_slot, []).append(c.code)
+    sizes = getattr(kg, "slot_sizes", {})
     for slot, opts in sorted(slots.items()):
+        size = sizes.get(slot, 1)
+        if size > 1:  # a group over several semesters (R049): it needs `size` courses, completed ones counting
+            terms = [kg.courses[o].semester for o in opts if kg.courses[o].semester is not None]
+            have = sum(1 for o in opts if o in placed or o in done)
+            if any(cur <= t <= last for t in terms) and have < size and slot not in declared:
+                v.append(f"elective group {slot} needs {size} courses, but {have} are taken or planned")
+            continue
         sem = kg.courses[opts[0]].semester
         if sem is None or not cur <= sem <= last or any(o in done for o in opts):
             continue

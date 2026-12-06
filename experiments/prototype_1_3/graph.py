@@ -127,6 +127,8 @@ class KnowledgeGraph:
         for r in seed.get("learning", []):
             self.learning.setdefault(r["skill"], []).append(LearningResource(**r))
         self.ext_skills: dict[str, dict] = {s["id"]: s for s in seed.get("ext_skills", [])}
+        # an elective group that takes more than one course (BS Economics specialisation: R049); 1 when absent
+        self.slot_sizes: dict[str, int] = dict(seed.get("slot_sizes", {}))
         self.ext_goal_targets: dict[str, dict[str, float]] = seed.get("ext_goal_targets", {})
         self.milestones: dict[str, dict] = {m["id"]: m for m in seed["milestones"]}
         self.programme: str | None = seed.get("programme")  # the programme whose semesters and slots the catalogue holds

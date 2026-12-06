@@ -1,4 +1,4 @@
-"""Elective picks read the goal's external targets too."""
+"""Elective picks read the goal's external targets too, and a sized elective group (R049) takes its count."""
 
 from experiments.prototype_1_3 import macro
 from experiments.prototype_1_3.event_store import Store
@@ -48,3 +48,21 @@ def test_an_external_target_and_its_course_prerequisite_count_as_goal_fit():
     res = solve(*world(cat, ext={}))  # no goal signal: the first option, said so
     assert res.programme["slots"]["IDE-III"] == {"course": "AA701", "pick": "no goal signal: first option"}
 
+
+def test_a_sized_group_takes_its_count_across_semesters_and_prefers_goal_courses():
+    spec = [course(f"SP7{i}", 7, "Spec") for i in range(3)] + [course(f"SP8{i}", 8, "Spec") for i in range(3)]
+    spec[4]["teaches"] = {"put_call_parity": 1.0}
+    kg, profile, states = world(spec, sizes={"Spec": 4})
+    res = solve(kg, profile, states)
+    pick = res.programme["slots"]["Spec"]
+    assert len(pick["courses"]) == 4 and "SP81" in pick["courses"] and pick["goal_fit"] == ["SP81"]
+    assert pick["pick"] == "goal fit"
+    kg, profile, states = world(spec, sizes={"Spec": 4}, completed={"SP70": 8.0, "SP71": 8.0, "SP72": 8.0}, sem=8)
+    res = solve(kg, profile, states)  # three done in semester 7: one more in semester 8
+    assert len(res.semesters[8]) == 1
+
+
+def test_the_published_release_sizes_the_economics_specialisation_group():
+    from prototype.api import pg_graph
+
+    assert pg_graph.spec_size() == 4  # R049, verified in seed/rules/rule.jsonl
