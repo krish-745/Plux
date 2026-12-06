@@ -27,9 +27,9 @@
 % ============ 1. Who decides: layered architecture ============
 \newcommand{\crArch}{\begin{tikzpicture}[x=1cm,y=1cm,fs]\hyphenpenalty=10000 \exhyphenpenalty=10000
 % bands: each has a kicker row on top, then one row of equal cards with equal padding
-\fill[fsModelSoft!30,rounded corners=2.2mm] (1.0,7.75) rectangle (13.9,10.75);
-\fill[fsDecideSoft!35,rounded corners=2.2mm] (1.0,4.6) rectangle (13.9,7.6);
-\fill[fsCheckSoft!35,rounded corners=2.2mm] (1.0,1.45) rectangle (13.9,4.45);
+\fill[fsModelSoft!30,rounded corners=0.8mm] (1.0,7.75) rectangle (13.9,10.75);
+\fill[fsDecideSoft!35,rounded corners=0.8mm] (1.0,4.6) rectangle (13.9,7.6);
+\fill[fsCheckSoft!35,rounded corners=0.8mm] (1.0,1.45) rectangle (13.9,4.45);
 \node[anchor=north west,text=fsInk2] at (1.2,10.7) {\fsKicker{Model proposes}};
 \node[anchor=north west] at (1.2,7.55) {\fsKicker{Code decides}};
 \node[anchor=north west] at (1.2,4.4) {\fsKicker{Verifier checks}};
@@ -63,7 +63,7 @@
 % badges on each card's top-right corner
 \crnum{4.05}{7.0}{1}\crnum{7.25}{7.0}{2}\crnum{9.36}{10.15}{3}\crnum{10.45}{7.0}{4}\crnum{9.36}{3.85}{5}\crnum{13.65}{3.85}{6}
 \crnum{6.0}{1.2}{7}
-\node[fill=white,inner sep=1.5pt,anchor=west,text=fsInk,rounded corners=1mm] at (6.35,1.2) {reply streams back to the student};
+\node[fill=white,inner sep=1.5pt,anchor=west,text=fsInk,rounded corners=0.6mm] at (6.35,1.2) {reply streams back to the student};
 % callouts
 \node[anchor=north west,text width=3.2cm,align=left] at (14.2,10.7) {Only the model door reaches the provider, through LiteLLM.};
 \node[anchor=north west,text width=3.2cm,align=left] at (14.2,7.55) {\textbf{Code picks the lane and the tools.} Writes are staged, then applied after checks.};
@@ -75,10 +75,10 @@
 % ============ 2. Solve, then verify: swim-lane ============
 \newcommand{\crPlanner}{\begin{tikzpicture}[x=1cm,y=1cm,fs]\hyphenpenalty=10000 \exhyphenpenalty=10000
 % lanes (bottom-up: verifier, solver, model, student)
-\fill[fsPeopleSoft!45,rounded corners=2.2mm] (0,8.7) rectangle (17.4,10.6);
-\fill[fsModelSoft!30,rounded corners=2.2mm] (0,7.1) rectangle (17.4,8.6);
-\fill[fsDecideSoft!35,rounded corners=2.2mm] (0,1.9) rectangle (17.4,7.0);
-\fill[fsCheckSoft!35,rounded corners=2.2mm] (0,0) rectangle (17.4,1.8);
+\fill[fsPeopleSoft!45,rounded corners=0.8mm] (0,8.7) rectangle (17.4,10.6);
+\fill[fsModelSoft!30,rounded corners=0.8mm] (0,7.1) rectangle (17.4,8.6);
+\fill[fsDecideSoft!35,rounded corners=0.8mm] (0,1.9) rectangle (17.4,7.0);
+\fill[fsCheckSoft!35,rounded corners=0.8mm] (0,0) rectangle (17.4,1.8);
 \node[anchor=west] at (0.15,9.65) {\fsKicker{Student}};
 \node[anchor=west,text=fsInk2] at (0.15,7.85) {\fsKicker{Model}};
 \node[anchor=west,align=left] at (0.15,5.7) {\fsKicker{Solver}\\\fsNote{code}};
@@ -91,7 +91,7 @@
 \crn{k1}{2.0}{4.7}{3.1}{2.0}{crb=crNavy}{\textbf{Code checks}\\ids in the graph; retry once, then ask}
 \crn{bm}{5.5}{4.7}{2.7}{2.0}{crb=crNavy}{\textbf{Builds model}\\one named group per rule}
 \crn{sv}{8.6}{4.7}{2.6}{2.0}{crb=crNavy}{\textbf{Solves}\\CP-SAT, one worker, fixed seed}
-\fill[fsDecideSoft,rounded corners=1mm] (11.6,5.7)--(12.75,6.55)--(13.9,5.7)--(12.75,4.85)--cycle;
+\fill[fsDecideSoft,rounded corners=0.6mm] (11.6,5.7)--(12.75,6.55)--(13.9,5.7)--(12.75,4.85)--cycle;
 \node[font=\bfseries\normalsize,text=fsDecideInk] at (12.75,5.7) {Feasible?};
 \crn{r1}{14.4}{4.7}{2.4}{2.0}{crb=crNavy}{\textbf{Relaxes}\\student rules first}
 \crn{na}{13.2}{2.1}{3.6}{2.0}{crbf=crNavy}{\textbf{Nearest option}\\pins the course to the nearest other term and re-solves}
@@ -159,7 +159,7 @@
 
 % ============ 4. UX: the five places as the real screens, and how a student moves between them ============
 % Screens: img/demo/walkthrough-s037-*.jpg (the demo build). Needs figs-cards.tex (\plIcon).
-\newcommand{\crShot}[2]{\begin{scope}\clip[rounded corners=1.6mm] (#1,2.6) rectangle (#1+3.2,4.65);
+\newcommand{\crShot}[2]{\begin{scope}\clip[rounded corners=0.6mm] (#1,2.6) rectangle (#1+3.2,4.65);
  \node[anchor=south west,inner sep=0] at (#1,2.6) {\includegraphics[trim=140 160 140 0,clip,width=3.2cm]{img/demo/walkthrough-s037-#2.jpg}};\end{scope}}
 \newcommand{\crUX}{\begin{tikzpicture}[x=1cm,y=1cm,fs]\hyphenpenalty=10000 \exhyphenpenalty=10000
 \foreach \i/\f in {0/02-today,1/03b-plan-week,2/05a-arena,3/05b-notebook,4/05c-you}{\crShot{\i*3.55}{\f}}
@@ -232,7 +232,7 @@
 \end{tikzpicture}}
 % Mock of the labelling screen: keys 1 approve, 2 reject, 0 unsure. Illustrative item, wireframe text.
 \newcommand{\figReviewScreen}{\begin{tikzpicture}[x=1cm,y=1cm,fs]\hyphenpenalty=10000 \exhyphenpenalty=10000
-\fill[fsPaper,rounded corners=2.2mm] (0,0) rectangle (17.4,8.2);
+\fill[fsPaper,rounded corners=0.8mm] (0,0) rectangle (17.4,8.2);
 \foreach \i in {0,1,2}{\fill[fsRule] (0.35+\i*0.38,7.85) circle(0.11);}
 \node[anchor=west,font=\ttfamily\normalsize,text=fsInk2] at (1.7,7.85) {review page, labelling as one rater, answers saved after every click};
 \draw[fs hair] (0,7.4)--(17.4,7.4);
@@ -249,14 +249,14 @@
 \node[anchor=north west,font=\bfseries\normalsize] at (4.7,7.2) {Question drafts (494)};
 \node[anchor=north east,text=fsInk2] at (17.1,7.15) {item 213 of 494 \,\textperiodcentered\, 212 done};
 % item card, wireframe text
-\fill[white,rounded corners=2.8mm] (4.7,2.55) rectangle (13.1,6.5);
+\fill[white,rounded corners=0.8mm] (4.7,2.55) rectangle (13.1,6.5);
 \node[anchor=north west,text=fsInk2] at (4.95,6.35) {Does this question test the skill it is tagged with?};
-\foreach \i/\w in {0/7.4,1/6.9,2/4.2}{\fill[fsWash,rounded corners=1mm] (4.95,5.5-\i*0.45) rectangle (4.95+\w,5.5-\i*0.45+0.2);}
-\foreach \i/\w in {0/2.8,1/3.1,2/2.4,3/3.4}{\draw[crRule,rounded corners=1.5pt] (4.95,4.05-\i*0.38) circle(0.1);\fill[fsWash,rounded corners=1mm] (5.3,3.97-\i*0.38) rectangle (5.3+\w,4.13-\i*0.38);}
+\foreach \i/\w in {0/7.4,1/6.9,2/4.2}{\fill[fsWash,rounded corners=0.6mm] (4.95,5.5-\i*0.45) rectangle (4.95+\w,5.5-\i*0.45+0.2);}
+\foreach \i/\w in {0/2.8,1/3.1,2/2.4,3/3.4}{\draw[crRule,rounded corners=1.5pt] (4.95,4.05-\i*0.38) circle(0.1);\fill[fsWash,rounded corners=0.6mm] (5.3,3.97-\i*0.38) rectangle (5.3+\w,4.13-\i*0.38);}
 % answer buttons, outlined, light tints
 \foreach \i/\k/\l/\c in {0/1/Approve/fsCheck,1/2/Reject/fsStop,2/0/Unsure/fsInk2}{
  \path[fs card=\c] ({4.7+\i*2.9},1.1) rectangle ({4.7+\i*2.9+2.7},2.15);
- \node[fill=white,rounded corners=1.2mm,inner sep=2pt,minimum width=0.55cm,font=\ttfamily\bfseries\normalsize] at ({4.7+\i*2.9+0.55},1.62) {\k};
+ \node[fill=white,rounded corners=0.6mm,inner sep=2pt,minimum width=0.55cm,font=\ttfamily\bfseries\normalsize] at ({4.7+\i*2.9+0.55},1.62) {\k};
  \node[anchor=west,font=\bfseries\normalsize] at ({4.7+\i*2.9+1.0},1.62) {\l};}
 \node[anchor=west,text=fsInk2,font=\ttfamily\normalsize] at (4.7,0.55) {D skip \,\textperiodcentered\, left arrow back \,\textperiodcentered\, U undo \,\textperiodcentered\, N note};
 % right-hand notes

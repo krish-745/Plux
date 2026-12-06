@@ -4,6 +4,10 @@
 \documentclass[10pt,a4paper,twocolumn]{article}
 \usepackage[margin=17mm,top=19mm,bottom=19mm,columnsep=7mm,headsep=6mm]{geometry}
 \usepackage{plux-doc}
+\usepackage{multicol}
+\usepackage[titles]{tocloft}
+\setlength{\cftbeforesecskip}{1pt}\setlength{\cftbeforesubsecskip}{0pt}\setlength{\cftbeforefigskip}{0pt}\setlength{\cftbeforetabskip}{0pt}
+\renewcommand{\cftsecfont}{\bfseries}\setlength{\cftsecindent}{0pt}\setlength{\cftsubsecindent}{1.2em}\setcounter{tocdepth}{2}
 \usepackage{algorithm}
 \usepackage[noend]{algpseudocode}
 \algrenewcommand\algorithmiccomment[1]{\hfill{\color{fsInk2}$\triangleright$ #1}}
@@ -48,7 +52,12 @@
 \vfill
 {\plxNote\color{fsInk2}Every number in this report comes from a dated file in the submission. Where a result does not exist yet, the report says so in a grey box.\par}
 \clearpage
-{\setlength{\parskip}{1pt}\tableofcontents}
+\begingroup\small\setlength{\parskip}{0pt}\renewcommand{\contentsname}{Contents}
+\setlength{\columnsep}{8mm}\begin{multicols}{2}
+\tableofcontents\vspace{4pt}
+\renewcommand{\listfigurename}{Figures}\listoffigures\vspace{4pt}
+\renewcommand{\listtablename}{Tables}\listoftables
+\end{multicols}\endgroup
 \clearpage
 
 % ---------------- main content: at most 20 pages ----------------
@@ -59,9 +68,26 @@
 \input{sections/3-personalisation}
 \input{sections/4-adaptation}
 \input{sections/5-mastery}
+\input{sections/5b-coreloop}
 \input{sections/6-experience}
 \input{sections/7-engineering}
 \input{sections/8-evaluation}
+\section*{References}
+\begingroup\footnotesize\setlength{\parskip}{0pt}
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+\bibitem{ma2024} Ma, Xia, Wang, Wang, Zhang. Diffusion-inspired cold start with sufficient prior in computerized adaptive testing. arXiv:2411.12182, 2024.
+\bibitem{bhattacharjee2025} Bhattacharjee, Wayllace. Cold start problem: knowledge tracing models with new students. AIED 2025, arXiv:2505.21517.
+\bibitem{scarlatos2025} Scarlatos et al. SMART: simulated students aligned with item response theory for question difficulty prediction. arXiv:2507.05129, 2025.
+\bibitem{zhang2024} Zhang. Online calibration for pretest items in computerized adaptive testing. Univ. of Iowa thesis, doi:10.25820/etd.006628, 2024.
+\bibitem{rios2024} Rios, Soland. Response-time threshold scoring procedures and rapid-guessing bias. Educ. Psychol. Meas., PMC11185099, 2024.
+\bibitem{mitton2025} Mitton, Bhattacharyya, Abboud, Woodhead. Uncertainty-aware knowledge tracing models. arXiv:2509.21514, 2025.
+\bibitem{ye2022} Ye, Su, Cao. A stochastic shortest path algorithm for optimizing spaced repetition scheduling. KDD 2022, doi:10.1145/3534678.3539081.
+\bibitem{su2023} Su, Ye, Nie, Cao, Chen. Optimizing spaced repetition schedule by capturing the dynamics of memory. IEEE TKDE, doi:10.1109/TKDE.2023.3251721, 2023.
+\bibitem{settles2016} Settles, Meeder. A trainable spaced repetition model for language learning. ACL 2016.
+\bibitem{islam2026} Islam et al. Prerequisite-aware learning-path recommendation: long-horizon evaluation. arXiv:2611.09345, 2026.
+\bibitem{abdelrahman2022} Abdelrahman, Wang, Nunes. DBE-KT22: a knowledge tracing dataset based on database systems exercises. arXiv:2208.12651, 2022.
+\end{thebibliography}\endgroup
+
 \typeout{FUNDA-MAIN-PAGES=\the\numexpr\value{page}\relax}
 
 \end{document}

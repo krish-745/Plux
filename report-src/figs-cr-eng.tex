@@ -26,14 +26,14 @@
 
 
 % stat chip: top-left corner (x,y), width w, big value, caption
-\newcommand{\crstat}[5]{\node[anchor=north west,fill=fsPaper,rounded corners=2.8mm,inner xsep=1.8mm,inner ysep=1.1mm,text width={#3cm-0.46cm},align=left] at (#1,#2){{\bfseries #4}\enspace{\color{fsInk2}#5}};}
+\newcommand{\crstat}[5]{\node[anchor=north west,fill=fsPaper,rounded corners=0.8mm,inner xsep=1.8mm,inner ysep=1.1mm,text width={#3cm-0.46cm},align=left] at (#1,#2){{\bfseries #4}\enspace{\color{fsInk2}#5}};}
 \newcommand{\crsrc}[3]{\node[anchor=north west,text width=17.4cm,align=left,text=fsInk2] at (#1,#2){#3};}
 % ============ 1. Who decides: layered architecture ============
 \newcommand{\crArch}{\begin{tikzpicture}[x=1cm,y=1cm,fs]\hyphenpenalty=10000 \exhyphenpenalty=10000
 % bands: each has a kicker row on top, then one row of equal cards with equal padding
-\fill[fsModelSoft!30,rounded corners=2.2mm] (1.0,7.75) rectangle (13.9,10.75);
-\fill[fsDecideSoft!35,rounded corners=2.2mm] (1.0,4.6) rectangle (13.9,7.6);
-\fill[fsCheckSoft!35,rounded corners=2.2mm] (1.0,1.45) rectangle (13.9,4.45);
+\fill[fsModelSoft!30,rounded corners=0.8mm] (1.0,7.75) rectangle (13.9,10.75);
+\fill[fsDecideSoft!35,rounded corners=0.8mm] (1.0,4.6) rectangle (13.9,7.6);
+\fill[fsCheckSoft!35,rounded corners=0.8mm] (1.0,1.45) rectangle (13.9,4.45);
 \node[anchor=north west,text=fsInk2] at (1.2,10.7) {\fsKicker{Model proposes}};
 \node[anchor=north west] at (1.2,7.55) {\fsKicker{Code decides}};
 \node[anchor=north west] at (1.2,4.4) {\fsKicker{Verifier checks}};
@@ -67,7 +67,7 @@
 % badges on each card's top-right corner
 \crnum{4.05}{7.0}{1}\crnum{7.25}{7.0}{2}\crnum{9.36}{10.15}{3}\crnum{10.45}{7.0}{4}\crnum{9.36}{3.85}{5}\crnum{13.65}{3.85}{6}
 \crnum{6.0}{1.2}{7}
-\node[fill=white,inner sep=1.5pt,anchor=west,text=fsInk,rounded corners=1mm] at (6.35,1.2) {reply streams back to the student};
+\node[fill=white,inner sep=1.5pt,anchor=west,text=fsInk,rounded corners=0.6mm] at (6.35,1.2) {reply streams back to the student};
 % callouts
 \node[anchor=north west,text width=3.2cm,align=left] at (14.2,10.7) {Only the model door reaches the provider, through LiteLLM.};
 \node[anchor=north west,text width=3.2cm,align=left] at (14.2,7.55) {\textbf{Code picks the lane and the tools.} Writes are staged, then applied after checks.};
@@ -86,10 +86,10 @@
 % ============ 2. Solve, then verify: swim-lane ============
 \newcommand{\crPlanner}{\begin{tikzpicture}[x=1cm,y=1cm,fs]\hyphenpenalty=10000 \exhyphenpenalty=10000
 % lanes (bottom-up: verifier, solver, model, student)
-\fill[fsPeopleSoft!45,rounded corners=2.2mm] (0,8.7) rectangle (17.4,10.6);
-\fill[fsModelSoft!30,rounded corners=2.2mm] (0,7.1) rectangle (17.4,8.6);
-\fill[fsDecideSoft!35,rounded corners=2.2mm] (0,1.9) rectangle (17.4,7.0);
-\fill[fsCheckSoft!35,rounded corners=2.2mm] (0,0) rectangle (17.4,1.8);
+\fill[fsPeopleSoft!45,rounded corners=0.8mm] (0,8.7) rectangle (17.4,10.6);
+\fill[fsModelSoft!30,rounded corners=0.8mm] (0,7.1) rectangle (17.4,8.6);
+\fill[fsDecideSoft!35,rounded corners=0.8mm] (0,1.9) rectangle (17.4,7.0);
+\fill[fsCheckSoft!35,rounded corners=0.8mm] (0,0) rectangle (17.4,1.8);
 \node[anchor=west] at (0.15,9.65) {\fsKicker{Student}};
 \node[anchor=west,text=fsInk2] at (0.15,7.85) {\fsKicker{Model}};
 \node[anchor=west,align=left] at (0.15,5.7) {\fsKicker{Solver}\\\fsNote{code}};
@@ -102,7 +102,7 @@
 \crn{k1}{2.0}{4.7}{3.1}{2.0}{crb=crNavy}{\textbf{Code checks}\\ids in the graph; retry once, then ask}
 \crn{bm}{5.5}{4.7}{2.7}{2.0}{crb=crNavy}{\textbf{Builds model}\\one named group per rule}
 \crn{sv}{8.6}{4.7}{2.6}{2.0}{crb=crNavy}{\textbf{Solves}\\CP-SAT, one worker, fixed seed}
-\fill[fsDecideSoft,rounded corners=1mm] (11.6,5.7)--(12.75,6.55)--(13.9,5.7)--(12.75,4.85)--cycle;
+\fill[fsDecideSoft,rounded corners=0.6mm] (11.6,5.7)--(12.75,6.55)--(13.9,5.7)--(12.75,4.85)--cycle;
 \node[font=\bfseries\normalsize,text=fsDecideInk] at (12.75,5.7) {Feasible?};
 \crn{r1}{14.4}{4.7}{2.4}{2.0}{crb=crNavy}{\textbf{Relaxes}\\student rules first}
 \crn{na}{13.2}{2.1}{3.6}{2.0}{crbf=crNavy}{\textbf{Nearest option}\\pins the course to the nearest other term and re-solves}
@@ -172,9 +172,9 @@
 % false-proof gauge (top row, left): labels above their tracks
 \node[anchor=south west] at (0,9.0) {\fsKicker{False proofs in simulation}};
 \node[anchor=south west,inner sep=1pt] at (0,8.45) {\textbf{6.7\%} score only};
-\fill[fsWash,rounded corners=1mm] (0,8.15) rectangle (6.4,8.45);\fill[fsMute,rounded corners=1mm] (0,8.15) rectangle ({6.4*6.7/8},8.45);
+\fill[fsWash,rounded corners=0.6mm] (0,8.15) rectangle (6.4,8.45);\fill[fsMute,rounded corners=0.6mm] (0,8.15) rectangle ({6.4*6.7/8},8.45);
 \node[anchor=south west,inner sep=1pt] at (0,7.6) {\textbf{2.7\%} core loop};
-\fill[fsWash,rounded corners=1mm] (0,7.3) rectangle (6.4,7.6);\fill[fsS1,rounded corners=1mm] (0,7.3) rectangle ({6.4*2.7/8},7.6);
+\fill[fsWash,rounded corners=0.6mm] (0,7.3) rectangle (6.4,7.6);\fill[fsS1,rounded corners=0.6mm] (0,7.3) rectangle ({6.4*2.7/8},7.6);
 \draw[fsInk,line width=0.9pt] ({6.4*5/8},7.2)--({6.4*5/8},8.55);
 \node[fs label,anchor=west] at ({6.4*5/8+0.1},7.95) {5\% ceiling};
 % gate note (top row, right)
@@ -194,14 +194,14 @@
 \newcommand{\crbar}[4]{\fill[fsWash,rounded corners=0.5pt] (#1,#2) rectangle (#3,#4);}
 \newcommand{\crchip}[4]{\node[anchor=west,fill=#4,text=#3,rounded corners=2pt,inner sep=2.5pt,font=\normalsize] at (#1,#2) {#4};}
 % \crframe{x0}{title}{n}: frame, title bar and number badge; contents are drawn by the caller inside the same shift.
-\newcommand{\crframe}[3]{\draw[fsRule,fill=white,rounded corners=2.8mm,line width=0.6pt] (0,0) rectangle (3.2,4.6);
- \fill[fsPaper,rounded corners=1.5mm] (0.03,4.0) rectangle (3.17,4.57);\fill[fsPaper] (0.03,4.0) rectangle (3.17,4.3);
+\newcommand{\crframe}[3]{\draw[fsRule,fill=white,rounded corners=0.8mm,line width=0.6pt] (0,0) rectangle (3.2,4.6);
+ \fill[fsPaper,rounded corners=0.6mm] (0.03,4.0) rectangle (3.17,4.57);\fill[fsPaper] (0.03,4.0) rectangle (3.17,4.3);
  \node[anchor=west,font=\bfseries\normalsize] at (0.15,4.3) {#2};
  \node[crnum] at (2.85,4.3) {#3};}
 \newcommand{\crUX}{\begin{tikzpicture}[x=1cm,y=1cm,fs]\hyphenpenalty=10000 \exhyphenpenalty=10000
 % 1 Today
 \begin{scope}[shift={(0,3.5)}]\crframe{0}{Today}{1}
-\fill[fsDecideSoft!45,rounded corners=2.4mm] (0.2,0.4) rectangle (3.0,3.7);
+\fill[fsDecideSoft!45,rounded corners=0.8mm] (0.2,0.4) rectangle (3.0,3.7);
 \node[anchor=north west,font=\bfseries\normalsize] at (0.3,3.65) {Next step};
 \crbar{0.35}{2.85}{2.6}{3.0}\crbar{0.35}{2.5}{1.9}{2.65}\crbar{0.35}{2.15}{2.3}{2.3}
 \node[rounded rectangle,fill=fsDecide,text=white,minimum width=1.35cm,minimum height=0.6cm,inner sep=2pt,font=\bfseries\normalsize] at (1.05,0.85) {Start};
@@ -210,35 +210,35 @@
 % 2 Plan
 \begin{scope}[shift={(3.55,3.5)}]\crframe{0}{Plan}{2}
 \foreach \y/\t/\c in {2.85/proven/crPine,1.95/shaky/crGrey,1.05/proven/crPine}{
- \fill[fsPaper,rounded corners=2mm] (0.2,\y) rectangle (3.0,\y+0.75);
+ \fill[fsPaper,rounded corners=0.8mm] (0.2,\y) rectangle (3.0,\y+0.75);
  \node[anchor=west,fs pill=\c,inner ysep=0.8mm] at (0.3,\y+0.375) {\t};
  \crbar{1.85}{\y+0.32}{2.8}{\y+0.45}}
 \node[anchor=west,font=\normalsize] at (0.2,0.5) {\underline{Why it changed}};
 \end{scope}
 % 3 Arena
 \begin{scope}[shift={(7.1,3.5)}]\crframe{0}{Arena}{3}
-\fill[fsWash,rounded corners=1mm] (0.2,3.45) rectangle (3.0,3.65);\fill[fsDecide,rounded corners=1mm] (0.2,3.45) rectangle (1.9,3.65);
+\fill[fsWash,rounded corners=0.6mm] (0.2,3.45) rectangle (3.0,3.65);\fill[fsDecide,rounded corners=0.6mm] (0.2,3.45) rectangle (1.9,3.65);
 \node[anchor=north west] at (0.2,3.4) {timed};
 \crbar{0.2}{2.4}{2.8}{2.55}\crbar{0.2}{2.05}{2.1}{2.2}
 \foreach \y/\s in {1.35/0,0.75/1,0.15/0}{
- \fill[fsPaper,rounded corners=2mm] (0.2,\y) rectangle (3.0,\y+0.5);
+ \fill[fsPaper,rounded corners=0.8mm] (0.2,\y) rectangle (3.0,\y+0.5);
  \draw[fsInk2,line width=0.6pt] (0.5,\y+0.25) circle (0.11);
- \ifnum\s=1 \fill[crNavy] (0.5,\y+0.25) circle (0.11);\fill[fsDecideSoft,rounded corners=2mm] (0.2,\y) rectangle (3.0,\y+0.5);\fi
+ \ifnum\s=1 \fill[crNavy] (0.5,\y+0.25) circle (0.11);\fill[fsDecideSoft,rounded corners=0.8mm] (0.2,\y) rectangle (3.0,\y+0.5);\fi
  \crbar{0.85}{\y+0.2}{2.5}{\y+0.32}}
 \end{scope}
 % 4 Notebook
 \begin{scope}[shift={(10.65,3.5)}]\crframe{0}{Notebook}{4}
 \node[anchor=west,fs pill=crGrey,inner ysep=0.8mm] at (0.2,3.5) {syllabus};
 \foreach \y in {2.2,1.2,0.2}{
- \fill[fsPaper,rounded corners=2mm] (0.2,\y) rectangle (3.0,\y+0.85);
- \fill[fsWash,rounded corners=1mm] (0.35,\y+0.2) rectangle (0.8,\y+0.65);
+ \fill[fsPaper,rounded corners=0.8mm] (0.2,\y) rectangle (3.0,\y+0.85);
+ \fill[fsWash,rounded corners=0.6mm] (0.35,\y+0.2) rectangle (0.8,\y+0.65);
  \crbar{1.0}{\y+0.5}{2.8}{\y+0.62}\crbar{1.0}{\y+0.2}{2.2}{\y+0.32}}
 \end{scope}
 % 5 You
 \begin{scope}[shift={(14.2,3.5)}]\crframe{0}{You}{5}
 \foreach \y/\f in {3.0/2.1,2.2/1.2,1.4/2.6}{
  \crbar{0.2}{\y+0.4}{1.4}{\y+0.52}
- \fill[fsWash,rounded corners=1mm] (0.2,\y) rectangle (3.0,\y+0.25);\fill[fsS1,rounded corners=1mm] (0.2,\y) rectangle (0.2+\f,\y+0.25);}
+ \fill[fsWash,rounded corners=0.6mm] (0.2,\y) rectangle (3.0,\y+0.25);\fill[fsS1,rounded corners=0.6mm] (0.2,\y) rectangle (0.2+\f,\y+0.25);}
 \node[anchor=west,fs pill=crGrey,inner ysep=0.6mm,inner xsep=1.2mm] at (0.2,0.55) {Memory};
 \node[anchor=west,fs pill=crGrey,inner ysep=0.6mm,inner xsep=1.2mm] at (1.72,0.55) {Export};
 \end{scope}

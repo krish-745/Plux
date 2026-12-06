@@ -15,9 +15,9 @@
 
 % ============ arch: who decides (one column) ============
 \newcommand{\stArch}{\begin{tikzpicture}[x=1cm,y=1cm,fs]\hyphenpenalty=10000 \exhyphenpenalty=10000
-\fill[fsModelSoft!40,rounded corners=4mm] (0,4.7) rectangle (8.4,6.8);
-\fill[fsDecideSoft!45,rounded corners=4mm] (0,2.35) rectangle (8.4,4.45);
-\fill[fsCheckSoft!45,rounded corners=4mm] (0,0) rectangle (8.4,2.1);
+\fill[fsModelSoft!40,rounded corners=0.8mm] (0,4.7) rectangle (8.4,6.8);
+\fill[fsDecideSoft!45,rounded corners=0.8mm] (0,2.35) rectangle (8.4,4.45);
+\fill[fsCheckSoft!45,rounded corners=0.8mm] (0,0) rectangle (8.4,2.1);
 \node[anchor=north west] at (0.3,6.65) {\fsKicker{Model proposes}};
 \node[anchor=north west] at (0.3,4.3) {\fsKicker{Code decides}};
 \node[anchor=north west] at (0.3,1.95) {\fsKicker{Verifier checks}};
@@ -124,18 +124,18 @@
  \draw[fsInk2!70,line width=0.6pt] ({\a*\u+0.06},5.4)--({\a*\u+0.06},5.55)--({\b*\u-0.06},5.55)--({\b*\u-0.06},5.4);
  \node[anchor=south,inner sep=2pt] at ({(\a+\b)/2*\u},5.58) {\t};}
 % the bar: one segment per set, widths proportional to counts
-\fill[fsSeq4,rounded corners=1mm] (0,4.5) rectangle ({494*\u-0.03},5.2);
-\fill[fsSeq3,rounded corners=1mm] ({494*\u},4.5) rectangle ({694*\u-0.03},5.2);
+\fill[fsSeq4,rounded corners=0.6mm] (0,4.5) rectangle ({494*\u-0.03},5.2);
+\fill[fsSeq3,rounded corners=0.6mm] ({494*\u},4.5) rectangle ({694*\u-0.03},5.2);
 \fill[fsSeq2,rounded corners=0.6mm] ({694*\u},4.5) rectangle ({714*\u-0.03},5.2);
-\fill[fsMute,rounded corners=1mm] ({714*\u},4.5) rectangle ({1143*\u-0.03},5.2);
-\fill[fsCheck,rounded corners=1mm] ({1143*\u},4.5) rectangle (17.4,5.2);
+\fill[fsMute,rounded corners=0.6mm] ({714*\u},4.5) rectangle ({1143*\u-0.03},5.2);
+\fill[fsCheck,rounded corners=0.6mm] ({1143*\u},4.5) rectangle (17.4,5.2);
 \node[text=white,font=\bfseries] at ({247*\u},4.85) {494 question drafts};
 \node[text=white,font=\bfseries] at ({594*\u},4.85) {200 links};
 % leaders down to each set's outcome
 \draw[fs leader] ({247*\u},4.5)--({247*\u},4.0);\draw[fs leader] ({594*\u},4.5)--({594*\u},4.0);\draw[fs leader] ({1236*\u},4.5)--({1236*\u},4.0);
 % drafts
 \node[anchor=north west,inner sep=0] at (0,3.85) {\fsKicker{Drafts}\ifnum#1=1 \enspace\fsNote{82\% ship, CI 79\textendash 85}\fi};
-\fill[fsS1,rounded corners=1mm] (0,2.75) rectangle ({6.3*406/494-0.03},3.15);\fill[fsMute,rounded corners=1mm] ({6.3*406/494},2.75) rectangle (6.3,3.15);
+\fill[fsS1,rounded corners=0.6mm] (0,2.75) rectangle ({6.3*406/494-0.03},3.15);\fill[fsMute,rounded corners=0.6mm] ({6.3*406/494},2.75) rectangle (6.3,3.15);
 \node[anchor=north west,inner sep=2pt] at (0,2.68) {\textbf{406} ship as practice};
 \node[anchor=north east,inner sep=2pt] at (6.3,2.68) {88 rejected};
 % links
@@ -143,8 +143,8 @@
 \foreach \n/\v [count=\i] in {CSE/45,{AI\&DS}/49,Economics/41,Mechanical/38}{
  \pgfmathsetmacro{\gx}{6.9+mod(\i-1,2)*3.4}\pgfmathsetmacro{\gy}{3.35-int((\i-1)/2)*0.8}
  \node[anchor=north west,inner sep=0] at (\gx,\gy) {\n~\textbf{\fsNum{\v}}};
- \fill[fsWash,rounded corners=1mm] (\gx,\gy-0.62) rectangle (\gx+3.0,\gy-0.4);
- \ifnum\v<45 \fill[fsStop,rounded corners=1mm] (\gx,\gy-0.62) rectangle ({\gx+3.0*\v/50},\gy-0.4);\else\fill[fsS1,rounded corners=1mm] (\gx,\gy-0.62) rectangle ({\gx+3.0*\v/50},\gy-0.4);\fi
+ \fill[fsWash,rounded corners=0.6mm] (\gx,\gy-0.62) rectangle (\gx+3.0,\gy-0.4);
+ \ifnum\v<45 \fill[fsStop,rounded corners=0.6mm] (\gx,\gy-0.62) rectangle ({\gx+3.0*\v/50},\gy-0.4);\else\fill[fsS1,rounded corners=0.6mm] (\gx,\gy-0.62) rectangle ({\gx+3.0*\v/50},\gy-0.4);\fi
  \draw[fsInk,line width=0.9pt] ({\gx+3.0*45/50},\gy-0.68)--({\gx+3.0*45/50},\gy-0.34);}
 \node[anchor=north west,inner sep=0] at (6.9,1.6) {{\color{fsStop}\textbf{two of four}} under the bar of 45 (tick)\ifnum#1=1 {\color{fsInk2}; 86.5\% overall}\fi};
 % audit
@@ -165,12 +165,12 @@
  \node[anchor=south west,inner sep=0] at (0,7.15) {\fsKicker{Sets the prior}\enspace\fsNote{pseudo-count}};
  \foreach \y/\t/\v in {6.75/{Cohort mean}/2.0,6.25/{Self-report}/2.0,5.75/{Verified grade}/3.0}{
   \node[anchor=east,inner sep=2pt] at (#1,\y) {\t};
-  \fill[fsMute,rounded corners=1mm] (#2,\y-0.16) rectangle ({#2+\v*#3},\y+0.16);
+  \fill[fsMute,rounded corners=0.6mm] (#2,\y-0.16) rectangle ({#2+\v*#3},\y+0.16);
   \node[anchor=west,inner sep=2pt] at ({#2+\v*#3},\y) {\fsNum{\v}};}
  \node[anchor=south west,inner sep=0] at (0,4.95) {\fsKicker{Updates the belief}\enspace\fsNote{weight per answer}};
  \foreach \y/\t/\v in {4.55/{Practice tap}/0.3,4.05/{Diagnostic question}/1.2,3.55/{Active exercise}/1.8,3.05/{Graded project}/3.3,2.55/{Examination or mock}/5.0}{
   \node[anchor=east,inner sep=2pt] at (#1,\y) {\t};
-  \fill[fsS1,rounded corners=1mm] (#2,\y-0.16) rectangle ({#2+\v*#3},\y+0.16);
+  \fill[fsS1,rounded corners=0.6mm] (#2,\y-0.16) rectangle ({#2+\v*#3},\y+0.16);
   \node[anchor=west,inner sep=2pt] at ({#2+\v*#3},\y) {\fsNum{\v}};}
  \node[anchor=east,inner sep=2pt] at (#1,2.05) {Module completed};
  \node[anchor=west,inner sep=2pt] at (#2,2.05) {0};}

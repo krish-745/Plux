@@ -1,0 +1,28 @@
+\subsection{The core loop, step by step}
+Every answer passes through six stages in a fixed order, all in code: a rapid-guess filter, the IRT model, the mastery grid, a stuck detector, the FSRS-7 scheduler and a resource picker. The numbers below are the engine's own settings (core-loop-final 1.2).
+
+\textbf{Rapid guesses are set aside.} An answer under $\max(2000\,\text{ms},\,0.15\times$ expected time$)$ is not used for ability, calibration or the stuck check, unless it was right first try with low confidence. Response-time filters reduce calibration bias by about 0.14 to 0.19 \cite{rios2024}. On the code-practice set the flagged answers were right 17.0\% of the time, against 70.2\% for the rest.
+
+\textbf{Ability starts from the learner, not from zero.} A new skill begins from the learner's ability on other skills (Robbins-Monro step $\max(0.1,1/\sqrt{n+1})$), which is what makes cold start workable \cite{ma2024,bhattacharjee2025}. Each skill then keeps its own estimate, updated by up to three damped Newton steps, each clipped to $\pm0.6$. Question difficulty is seeded from the authored level, $b=(d-5.5)/1.5$, and moves at most 3 logits from that seed \cite{scarlatos2025,zhang2024}.
+
+\textbf{Help lowers the credit.} A hint multiplies the weight by 0.7, a revealed answer counts as wrong at half weight, a retry by 0.85, an opened resource by 0.80.
+
+\textbf{Mastery needs evidence of the right size.} A skill is proven when the chance that ability clears the 70\% level is at least 0.80, with two unaided right answers from two question families and a passed fresh confirm. Advanced proof asks for 0.90 on hard questions and one timed pass. Uncertainty-aware tracing supports waiting for that confirm \cite{mitton2025}.
+
+\textbf{Review, then repair.} FSRS-7 aims at 90\% recall, with a minimum interval of one day \cite{ye2022,su2023}. A missed review sets the skill at risk; a second miss is a lapse. The nightly tuner refits 31 of 34 weights on a 75\% split and publishes only with 1,000 reviews, a 0.002 held-out margin and recall that still falls by day 30 \cite{settles2016}.
+
+\textbf{When a student is stuck.} Five attempts, at most one first-try right in the last four, and a mastery gain under 0.05 triggers a resource, chosen in a fixed order (locked, request, lapse, stuck, scaffold, primer) with caps of 8 to 15 minutes. Prerequisite-aware routing sends the student to the missing step first \cite{islam2026}.
+
+\begin{table}[t]
+\centering\small
+\caption{Core-loop settings and what supports each.}
+\begin{tabular}{@{}p{2.6cm}p{2.9cm}p{1.3cm}@{}}
+\hline
+Setting & Value & Source\\\hline
+Practice target & 70\% chance, band $\pm$0.20 & engine setting\\
+Review target & 90\% $\pm$0.08 & \cite{ye2022}\\
+Proof gate & $P\ge0.80$ & \cite{mitton2025}\\
+Ability benchmark & IRT log loss 0.4291, AUC 0.804 & \cite{abdelrahman2022}\\
+Weight refit & $\ge$1,000 reviews & \cite{settles2016}\\\hline
+\end{tabular}
+\end{table}
