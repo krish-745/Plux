@@ -18,6 +18,7 @@ import { BackendStatus, LiveFlags, LiveRowStats, LiveTag, LiveTimeMachine, Recen
 import { liveStudents, type AdminStudents } from './adminApi'
 import { sid } from '@/api/client'
 import { hideUnbuilt } from '@/base/demoFlags'
+import { demoLocked, isDemoStudent } from '@/api/demoStudents'
 import { LiveCatalogue, LiveEvalBars, LiveJudgePresets, LiveProofRule } from './AdminLiveTabs'
 import AdminCourses from './AdminCourses'
 import AdminTurns from './AdminTurns'
@@ -142,7 +143,7 @@ export default function AdminScreen() {
     }
     try { localStorage.setItem('funda.sid', id) } catch { /* storage blocked: the choice lasts for this page */ }
     setLiveSid(id)
-    toast.success(`${id} is the live student now`, { description: 'Today, Plan and the rest load this student.' })
+    toast.success(`${id} is the live student now`, { description: demoLocked() && !isDemoStudent(id) ? 'This student is only in the admin view.' : 'Today, Plan and the rest load this student.' })
   }
   const selected = (id: string) => (isPersona(id) ? journey.personaId === id : liveSid === id)
   function fire(e: Event) {
