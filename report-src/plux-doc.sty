@@ -16,7 +16,7 @@
 \RequirePackage{enumitem}
 \RequirePackage{fancyhdr}
 \RequirePackage[most]{tcolorbox}
-\RequirePackage[font=normalsize,labelfont={bf,color=fsInk},textfont={color=fsInk2},justification=centering,skip=5pt]{caption}
+\RequirePackage[font=normalsize,labelfont={bf,color=fsInk},textfont={color=fsInk2},justification=raggedright,singlelinecheck=false,skip=5pt]{caption}
 \RequirePackage[hidelinks]{hyperref}
 \usetikzlibrary{arrows.meta,positioning,calc,shadows.blur}
 
@@ -81,6 +81,7 @@
 % kicker, title, one-line lede from heads.tex. Subsection: claim rows (s9),
 % the key number from claims.tex on the heading row, hairline below.
 \RequirePackage{needspace,etoolbox}
+\AtBeginDocument{\pretocmd{\subsection}{\needspace{22mm}}{}{}}
 \newcommand{\hl}[1]{{\color{plxAccD}#1}}
 \newcommand{\sechead}[2]{\expandafter\gdef\csname plx@lede@\detokenize{#1}\endcsname{#2}}
 \newcommand{\secimg}[2]{\expandafter\gdef\csname plx@img@\detokenize{#1}\endcsname{#2}}
