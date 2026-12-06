@@ -43,6 +43,7 @@ import { Voice } from '@/agent/fx'
 import { missStart, stampFor, type Stamp } from '@/scenes/arc'
 import { isCached, loadScene, prewarm, type Generate, type Loaded, type LoadStep } from '@/scenes/source'
 import { STOCK, stockFor } from '@/scenes/stock'
+import LiveWait from './LiveWait'
 import { SkillCoin, cardOf, kindArt } from '@/base/cards'
 import { SET, type SetCard } from '@/base/cards/set'
 import { boardHref } from '@/live/href'
@@ -1736,7 +1737,8 @@ export default function LearnBoard({ card }: { card?: string }) {
   const [b] = useState(() => createBoard(mvp, !card))
   const S = b.S
   const starts = S.phase === 'idle' && mvp ? lessonCards() : { rows: [], starters: [] }
-  const mine = useLiveStarts(!!mvp && !card)
+  const liveStarts = useLiveStarts(!!mvp && !card)
+  const mine = liveStarts.rows
   /* a chosen student's own counts (rewards: weeks kept, chalk to spend), never the demo persona's */
   const own = !!chosenSid() && strictLive()
   useTrack(top)
@@ -2075,7 +2077,14 @@ export default function LearnBoard({ card }: { card?: string }) {
                     {mine.slice(3).map((t) => <a key={t.topic} href={`#board/${encodeURIComponent(t.topic)}`}>{t.name}</a>)}
                   </div>
                 )}
-                </> : <>
+                </> : own ? (
+                  /* strict live, a chosen student: their own steps or a wait, never the demo persona's lessons */
+                  liveStarts.failed ? (
+                    <p className="fade-up idle-sub" role="alert" style={{ '--i': 2 } as CSSProperties}>
+                      Your lessons didn’t load. <button type="button" className="pill small ghosted" onClick={liveStarts.retry}>Try again</button>
+                    </p>
+                  ) : <LiveWait what="your lessons" compact />
+                ) : <>
                 <div className="cards">
                   {starts.rows.map((l, i) => (
                     <a key={l.card} className="fade-up card row-card" style={{ '--i': i + 2 } as CSSProperties} href={l.href}>
@@ -2907,12 +2916,15 @@ function studentModel(sid: string) {
   }
   return modelAsk.p
 }
-function useLiveStarts(on: boolean): LiveStart[] | null {
+function useLiveStarts(on: boolean): { rows: LiveStart[] | null; failed: boolean; retry: () => void } {
   const [rows, setRows] = useState<LiveStart[] | null>(null)
+  const [failed, setFailed] = useState(false)
+  const [tries, setTries] = useState(0)
   useEffect(() => {
     const sid = chosenSid()
     if (!on || !sid || !strictLive()) return
     let off = false
+    setFailed(false)
     const base = `/api/students/${encodeURIComponent(sid)}`
     void Promise.all([
       get<{ step?: LiveStep | null; alternatives?: LiveStep[] }>(`${base}/today?minutes=10`),
@@ -2928,10 +2940,10 @@ function useLiveStarts(on: boolean): LiveStart[] | null {
         const id = cards.get(x.topic)
         return { topic: x.topic, name, why: i === 0 ? 'Tonight’s step' : 'Also open', line: [x.reason_words ? x.reason_words[0]!.toUpperCase() + x.reason_words.slice(1) : x.why ?? 'Start from the first step', x.minutes ? `${x.minutes} min` : ''].filter(Boolean).join(' · '), card: (id && SET.find((k) => k.id === id)) || null }
       }))
-    }).catch(() => {})
+    }).catch(() => { if (!off) setFailed(true) })
     return () => void (off = true)
-  }, [on])
-  return rows
+  }, [on, tries])
+  return { rows, failed, retry: () => setTries((n) => n + 1) }
 }
 
 /** The new-board list on /mvp (review B5): the chosen student's own cards that a lesson teaches, the plan's pick first,
