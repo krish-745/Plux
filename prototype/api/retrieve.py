@@ -8,6 +8,7 @@ themselves. Every result carries a `graph` tag (the graph that owns the row) and
 from __future__ import annotations
 
 import json
+import logging
 import re
 from functools import lru_cache
 
@@ -42,7 +43,10 @@ _ECON = re.compile(r"\beconomics\b|^\s*econ\s*$", re.I)
 
 ENGINE_GOALS = {"GOAL_SDE": "goal_software_engineer", "GOAL_AI": "goal_ai_engineer", "GOAL_FOUNDER": "goal_founder",
                 "GOAL_DESIGNER": "goal_designer", "GOAL_GATE_CS": "goal_gate_cs",
-                "GOAL_QUANT": "goal_quant", "GOAL_CIVIL_SERVICES": "goal_upsc"}  # the engine's goal ids -> the graph's goal nodes
+                "GOAL_QUANT": "goal_quant", "GOAL_CIVIL_SERVICES": "goal_upsc",
+                "GOAL_HIGHER_STUDIES": "goal_ms",  # same cs-graph goal as the MS path
+                # No finance goal node exists; goal_quant is the nearest (cs graph: maths, probability, markets).
+                "GOAL_FINANCE": "goal_quant"}  # the engine's goal ids -> the graph's goal nodes
 
 
 @lru_cache(maxsize=64)
@@ -54,12 +58,26 @@ def goal_graph(goal_id: str) -> str | None:
     return r["graph"] if r else None
 
 
+_CS_LIKE = re.compile(r"comput|cs|cse|it|information|software|data|ai|electr|ece|ee|communication", re.I)
+_warned: set[str] = set()
+
+
+def programme_graph_covered(programme: str | None) -> bool:
+    """False when the programme only reaches the cs graph by fallback (no graph of its own, not CS/IT/ECE/EE-like)."""
+    if not programme:
+        return True  # nothing declared: cs is the plain default
+    return bool(_ME.search(programme) or _ECON.search(programme) or _CS_LIKE.search(programme))
+
+
 def programme_graph(programme: str | None) -> str:
     """Mechanical and Economics have their own programme graphs. Other profiles default to CS."""
     if programme and _ME.search(programme):
         return "me"
     if programme and _ECON.search(programme):
         return "econ"
+    if not programme_graph_covered(programme) and programme not in _warned:
+        _warned.add(programme)  # log once per programme
+        logging.getLogger(__name__).info("programme %r has no graph of its own; falling back to cs", programme)
     return "cs"
 
 
