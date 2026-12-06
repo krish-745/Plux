@@ -22,3 +22,5 @@ links: [T303, kg/audit/sheet.csv, kg/audit/REPORT.md, data/data_quality_report.p
 **Done when:** all 150 rows have both labels, `kg/audit/REPORT.md` shows the per-stratum results and the agreement, and `python kg/dq_report/build.py --publish` runs with the audit verdict count at 150.
 
 **Note, 6 Dec (tech-pm):** both raters labelled all 187 sheet rows on the review page; raw agreement 96.8%, `kg/audit/report.py` run. Still open: the sheet has 187 rows, not 150, and `kg/dq_report/build.py` is not on main, so the publish step cannot run. Product lead marked every row correct (kappa 0.000), so a second look at the 6 items tech-pm marked wrong is advised.
+
+**Update, 6 Dec (tech-pm):** the 150 are the 86 course-skill and 64 goal-skill rows; the other 37 rows are journey cards listed for review (selection of 35 pending), so 187 is not a mismatch. On the 150: exact agreement 96.7% (145 of 150), kappa 0.000 because the product lead marked every row correct. tech-pm marked 5 of the 150 wrong (audit-0046, -0097, -0112, -0113, -0137). Only the `build.py --publish` step is left, and `kg/dq_report/build.py` is not on main (tech-1).
