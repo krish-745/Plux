@@ -196,10 +196,10 @@ judge:'Honest statistics: the weakness (kappa) is stated and the interval width 
 // 8 Statistics: forest plot of paired differences
 add({id:'forest',type:'Statistics',title:'Forest plot: how much better is each choice? (paired differences, 95% interval)',
 fig:()=>{const rows=[['FSRS-7 vs FSRS-6, standard weights',-0.031,-0.036,-0.026],['FSRS-7 vs FSRS-6, tuned (9 weights)',-0.038,-0.044,-0.032],['FSRS-6 vs old ladder, standard',-0.045,-0.051,-0.040],['FSRS-7 tuned: same-day vs without',-0.006,-0.008,-0.004],['IRT vs LKT opener (log loss)',-0.0111,-0.0125,-0.0097],['LKT refit vs LKT opener',-0.0096,-0.0105,-0.0086]];
-const X=v=>500+v/0.05*440;let body=T(20,24,'difference in log loss (negative = first choice is better)',{bold:true,fill:C.navy,size:13})+`<line x1="${X(0)}" x2="${X(0)}" y1="38" y2="250" stroke="${C.ink}"/>`;
-[-.05,-.04,-.03,-.02,-.01,0].forEach(v=>body+=T(X(v),268,v.toFixed(2),{anchor:'middle',size:11,fill:C.grey}));
-rows.forEach((r,i)=>{const y=78+i*36;body+=T(20,y-12,r[0],{size:12.5})+`<line x1="${X(r[2])}" x2="${X(r[3])}" y1="${y}" y2="${y}" stroke="${C.pine}" stroke-width="3"/><circle cx="${X(r[1])}" cy="${y}" r="5.5" fill="${C.pine}"/>`+T(X(0)+10,y+4,r[1].toFixed(4).replace(/0+$/,'').replace(/\.$/,''),{size:11,fill:C.grey})});
-return svg(860,300,body)},
+const X=v=>500+v/0.05*440;let body=T(20,24,'difference in log loss (negative = first choice is better)',{bold:true,fill:C.navy,size:13})+`<line x1="${X(0)}" x2="${X(0)}" y1="38" y2="270" stroke="${C.ink}"/>`;
+[-.05,-.04,-.03,-.02,-.01,0].forEach(v=>body+=T(X(v),290,v.toFixed(2),{anchor:'middle',size:11,fill:C.grey}));
+rows.forEach((r,i)=>{const y=78+i*36;body+=T(20,y-12,r[0],{size:12.5})+`<line x1="${X(r[2])}" x2="${X(r[3])}" y1="${y}" y2="${y}" stroke="${C.pine}" stroke-width="3"/><circle cx="${X(r[1])}" cy="${y}" r="5.5" fill="${C.pine}"/>`+T(X(0)+12,y+3,r[1].toFixed(4).replace(/0+$/,'').replace(/\.$/,''),{size:11,fill:C.grey})});
+return svg(860,305,body)},
 what:'Each row is one head-to-head comparison. A bar that stays well left of zero means the first choice is reliably better, not a fluke.',
 read:'The dot is the average difference; the bar is a 95% interval from resampling whole students. No bar touches zero.',
 src:'FSRS-7 report, table 4.2; IRT report, experiment 1 and 2 (intervals from resampling students).',
