@@ -65,6 +65,7 @@ import MockRoom from './Mock'
 import TalkRoom from './Talk'
 import PracticeRoom from './Practice'
 import SprintRoom from './Sprint'
+import MarketRoom from './Market'
 import SheetRoom from './studio/Sheet'
 import CanvasRoom from './studio/Canvas'
 import PadRoom from './studio/Pad'
@@ -78,6 +79,7 @@ const ROUTE: Record<string, string> = {
   oa: 'arena/mock', osmid: 'arena/mock/os-midsem', tech: 'arena/room/tech', viva: 'arena/room/viva', pitch: 'arena/room/pitch',
   prof: 'arena/room/prof', trees: 'arena/practice/trees', plan: 'arena/practice/plan', sprint: 'arena/studio/game',
   rapid: 'arena/rapid', gate: 'arena/gate', quanttest: 'arena/quant',
+  market: 'arena/market',
 }
 /** "a", "a and b", "a, b and c" */
 const words = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`)
@@ -412,10 +414,11 @@ export default function Arena() {
   const talkAxis = hardest(talkAxes) ?? talkAxes[0]
   const practiceOpp = hash.startsWith('arena/practice/') && hash !== 'arena/practice/oa' ? ROOMS[hash.split('/')[2]!] : undefined
   const game = hash === 'arena/studio/game'
+  const market = hash === 'arena/market'
   const ws = hash.startsWith('arena/studio/') ? hash.split('/')[2] : null
   const leave = () => (location.hash = '')
   /* rooms only /mvp draws (rapid fire, GATE, Quant, a report) don't read the record, so they open without waiting for it */
-  const plain = room && !mock && !practiceOpp && !game && !ws && !(talkOpp && talkAxis)
+  const plain = room && !mock && !practiceOpp && !game && !market && !ws && !(talkOpp && talkAxis)
   /* a room is a workspace you sit in, a match as much as a studio: full screen, no header, nav or dock (the lead's
      ask, 5 Dec) */
   const studio = !!room
@@ -499,6 +502,8 @@ export default function Arena() {
           <PracticeRoom key={hash} o={practiceOpp} room={hash.split('/')[2]!} onLeave={() => (location.hash = '')} />
         ) : game ? (
           <SprintRoom key={hash} o={ROOMS.sprint!} goal={goal} levels={levels} axis={sprintAxis} onLeave={() => (location.hash = '')} />
+        ) : market ? (
+          <MarketRoom key={hash} goal={goal} levels={levels} onLeave={() => (location.hash = '')} />
         ) : ws === 'sheet' ? (
           <SheetRoom key={hash} goal={goal} onLeave={leave} />
         ) : ws === 'canvas' ? (
