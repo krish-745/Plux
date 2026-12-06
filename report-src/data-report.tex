@@ -3,7 +3,7 @@
 \documentclass[10pt,a4paper]{article}
 \usepackage[margin=17mm,top=21mm,bottom=20mm,columnsep=7mm,headsep=6mm]{geometry}
 \usepackage{plux-doc}
-\usepackage{pdfpages}\usepackage{multicol}
+\usepackage{pdfpages}\usepackage{multicol}\usepackage{adjustbox}
 \plxdoc{Data and knowledge base}
 \makeatletter\renewcommand{\plx@sec}[2][]{\end{multicols}\clearpage\plx@oldsection{#2}\thispagestyle{plain}\vspace*{-\dimexpr1in+\voffset+\topmargin+\headheight+\headsep\relax}\plx@band{\thesection}{#2}\vspace{5mm}\begin{multicols}{2}\@afterheading}\makeatother
 \input{figs-cards}
@@ -43,10 +43,10 @@ on a shared \emph{common} graph, so a skill such as linear algebra is defined
 once and counts in every programme that uses it. The founder, design and civil
 services graphs carry goals that no single programme owns.
 
-\end{multicols}\par\vspace{2mm}\begingroup\makeatletter\def\@captype{table}
+\par\needspace{45mm}\vspace{2mm}\begingroup\makeatletter\def\@captype{table}
 \caption{The seed's knowledge graphs. Programmes share the common graph.}
 \label{tab:d-graphs}
-\begin{tabularx}{\textwidth}{@{}Y rrrrrr L{0.27\textwidth}@{}}
+\begin{adjustbox}{max width=\columnwidth}\begin{tabular}{@{}l rrrrrr p{30mm}@{}}
 \toprule
 \thead{Graph} & \thead{Skills} & \thead{Questions} & \thead{Notes} & \thead{Resources} & \thead{Courses} & \thead{Edges} & \thead{Goals} \\
 \midrule
@@ -58,25 +58,25 @@ Founder & 72 & 542 & 0 & 455 & 37 & 2,005 & founder \\
 Design & 83 & 620 & 5 & 681 & 25 & 2,789 & designer \\
 Civil services & 80 & 221 & 37 & 526 & 26 & 1,970 & civil services \\
 \bottomrule
-\end{tabularx}
+\end{tabular}\end{adjustbox}
 \src{\texttt{prototype/seed\_data/README.md} (v2-final).}
-\endgroup\par\vspace{2mm}\begin{multicols}{2}
+\endgroup\par\vspace{2mm}
 
-\end{multicols}\par\vspace{2mm}\begingroup\makeatletter\def\@captype{table}
+\par\needspace{45mm}\vspace{2mm}\begingroup\makeatletter\def\@captype{table}
 \caption{Coverage per programme in depth. Catalogue counts include electives; programmes share courses.}
 \label{tab:d-coverage}
-\begin{tabularx}{\textwidth}{@{}Y rrrrr@{}}
+\begin{adjustbox}{max width=\columnwidth}\begin{tabular}{@{}l rrrrr@{}}
 \toprule
-\thead{Programme} & \thead{Catalogue entries} & \thead{With notes} & \thead{With past papers} & \thead{With tutorials} & \thead{With assignments} \\
+\thead{Programme} & \thead{\shortstack[l]{Catalogue\\entries}} & \thead{\shortstack[l]{With\\notes}} & \thead{\shortstack[l]{With past\\papers}} & \thead{\shortstack[l]{With\\tutorials}} & \thead{\shortstack[l]{With\\assignments}} \\
 \midrule
 Computer Science & 129 & 30 & 29 & 5 & 3 \\
 AI and Data Science & 126 & 30 & 30 & 5 & 3 \\
 Mechanical & 111 & 29 & 27 & 13 & 13 \\
 Economics & 108 & 24 & 21 & 8 & 8 \\
 \bottomrule
-\end{tabularx}
+\end{tabular}\end{adjustbox}
 \src{\texttt{docs/data-completeness-report.md} (v2-final, 2 December 2026).}
-\endgroup\par\vspace{2mm}\begin{multicols}{2}
+\endgroup\par\vspace{2mm}
 
 \subsection{The source registry}
 Each source has one row in \texttt{data/sources.csv}: title, section or page,
@@ -87,10 +87,10 @@ The licence column is the honest weak point (Table~\ref{tab:d-licence}): we can
 show where every fact came from, but 178 rows are institute material marked
 proprietary and 27 have no known licence.
 
-\par\vspace{2mm}\begingroup\makeatletter\def\@captype{table}
+\par\needspace{45mm}\vspace{2mm}\begingroup\makeatletter\def\@captype{table}
 \caption{Licences in the source registry (321 rows).}
 \label{tab:d-licence}
-\begin{tabularx}{\columnwidth}{@{}Y r Y r@{}}
+\begin{adjustbox}{max width=\columnwidth}\begin{tabular}{@{}l r l r@{}}
 \toprule
 \thead{Licence} & \thead{Rows} & \thead{Licence} & \thead{Rows} \\
 \midrule
@@ -99,7 +99,7 @@ Unknown & 27 & CC-BY-NC-SA-4.0 & 12 \\
 MIT & 18 & CC-BY-SA-4.0 & 9 \\
 CC-BY-4.0 & 17 & CC-BY-SA-3.0 and others & 45 \\
 \bottomrule
-\end{tabularx}
+\end{tabular}\end{adjustbox}
 \src{\texttt{data/sources.csv} (v2-final), counted by licence column.}
 \endgroup\par\vspace{2mm}
 
@@ -182,10 +182,10 @@ when both agree \emph{against} it, a person decides. G4 applies to generated ite
 the generator family recomputes the answer, and the stored key must match its
 receipt.
 
-\end{multicols}\par\vspace{2mm}\begingroup\makeatletter\def\@captype{table}
+\par\needspace{45mm}\vspace{2mm}\begingroup\makeatletter\def\@captype{table}
 \caption{Release gates for question bank v62. Failed items are quarantined and never served.}
 \label{tab:d-gates}
-\begin{tabularx}{\textwidth}{@{}l Y rr@{}}
+\begin{adjustbox}{max width=\columnwidth}\begin{tabular}{@{}l p{44mm} rr@{}}
 \toprule
 \thead{Gate} & \thead{What it checks} & \thead{Pass} & \thead{Fail} \\
 \midrule
@@ -194,9 +194,9 @@ G3 & two blind solvers agree with the stored key & 2,449 & 12 \\
 G4 & a generated item's key matches its code receipt & 10,334 & 647 no receipt \\
 G2, G5--G9 & not built & \multicolumn{2}{r}{no result} \\
 \bottomrule
-\end{tabularx}
+\end{tabular}\end{adjustbox}
 \src{\texttt{kg/releases/bank\_v62.json} (v2-final).}
-\endgroup\par\vspace{2mm}\begin{multicols}{2}
+\endgroup\par\vspace{2mm}
 
 In all, 12,772 of 17,147 questions carry a machine-checked key and 4,375 are only
 proposed. The share is uneven. Generated items are almost all checked (10,960 of
@@ -284,10 +284,10 @@ history, interests and skill claims (weak), diagnostic scores (strong), weekly
 hours, elective slots and credit headroom, eligibility cut-offs the student is near,
 and preferences.
 
-\end{multicols}\par\vspace{2mm}\begingroup\makeatletter\def\@captype{table}
+\par\needspace{45mm}\vspace{2mm}\begingroup\makeatletter\def\@captype{table}
 \caption{Goal mix (168 of 169 profiles carry a goal label) and tagged edge cases.}
 \label{tab:d-profiles}
-\begin{tabularx}{\textwidth}{@{}Y r Y r Y r@{}}
+\begin{adjustbox}{max width=\columnwidth}\begin{tabular}{@{}l r l r p{30mm} r@{}}
 \toprule
 \thead{Goal} & \thead{$n$} & \thead{Goal} & \thead{$n$} & \thead{Edge case} & \thead{$n$} \\
 \midrule
@@ -298,9 +298,9 @@ Civil services & 16 & Undecided & 3 & Goal change in history & 23 \\
 Quant & 13 & Data analytics & 2 & No CGPA shared & 28 \\
 Finance and consulting & 12 & Robotics; medical PG & 1 each & Programme outside the four & 65 \\
 \bottomrule
-\end{tabularx}
+\end{tabular}\end{adjustbox}
 \src{\texttt{data/student\_profiles.json}, \texttt{data/profile\_edge\_tags.csv}, \texttt{data/student\_profiles\_dictionary.md} (v2-final).}
-\endgroup\par\vspace{2mm}\begin{multicols}{2}
+\endgroup\par\vspace{2mm}
 
 The set also holds twin pairs that differ in one lever (a score, hours, a course,
 the goal, a backlog, a CGPA across a cut-off), so a test can check that the plan
@@ -312,10 +312,10 @@ The set under-represents goal change: 23 of 169 profiles against 49 of 92 survey
 respondents.
 
 \section{Where each kind of data lives}
-\end{multicols}\par\vspace{2mm}\begingroup\makeatletter\def\@captype{table}
+\par\needspace{45mm}\vspace{2mm}\begingroup\makeatletter\def\@captype{table}
 \caption{A guide to the data in the submission.}
 \label{tab:d-where}
-\begin{tabularx}{\textwidth}{@{}L{0.25\textwidth} Y@{}}
+\begin{adjustbox}{max width=\columnwidth}\begin{tabular}{@{}p{24mm} p{56mm}@{}}
 \toprule
 \thead{Data} & \thead{Where} \\
 \midrule
@@ -328,9 +328,9 @@ Live state & PostgreSQL 16 with pgvector: graph and bank tables, student state, 
 Viewing and editing & Adminer at \texttt{127.0.0.1:8080}, and the admin page; an edit in either triggers re-processing, so the next plan reflects it \\
 Reset & \texttt{POST /api/admin/reset} restores the initial seed \\
 \bottomrule
-\end{tabularx}
+\end{tabular}\end{adjustbox}
 \src{\texttt{README.md} and \texttt{prototype/seed\_data/README.md} (v2-final).}
-\endgroup\par\vspace{2mm}\begin{multicols}{2}
+\endgroup\par\vspace{2mm}
 
 \end{multicols}
 \end{document}
