@@ -85,6 +85,12 @@ const builtOffer = (o: (typeof OFFERS)[GoalId]): (typeof OFFERS)[GoalId] => {
   const next = ok(o.next) ? o.next : first[0] ?? also[0] ?? ask[0] ?? o.next
   return { next, first: first.filter((x) => x !== next), also: also.filter((x) => x !== next), ask: ask.filter((x) => x !== next) }
 }
+/** The track's own rooms (GET /arena `rooms`, in the server's order) as the roster: the first is up next, two are picked
+ *  for you, two more also, the rest on request. Rooms this build can't open are left off in the demo build. */
+const trackOffer = (rooms: NonNullable<ApiHome['rooms']>): (typeof OFFERS)[GoalId] | null => {
+  const ids = rooms.map((r) => r.id).filter((id) => ROOMS[id] && (!hideUnbuilt || ROUTE[id]))
+  return ids.length ? { next: ids[0]!, first: ids.slice(1, 3), also: ids.slice(3, 5), ask: ids.slice(5) } : null
+}
 const STUDIO_ROUTE: Record<string, string> = { game: 'arena/studio/game', sheet: 'arena/studio/sheet', canvas: 'arena/studio/canvas', pad: 'arena/studio/pad', talk: 'arena/studio/talk' }
 
 /** the bell, in ms: how long the ring is set (the slide waits on it) before Go */
@@ -197,7 +203,7 @@ function usePluxToRing() {
 
 const TICK_WORD: Record<PlayedMatch['state'], string> = { counted: 'Counted', practice: 'Practice', split: 'Split', grading: 'Grading' }
 
-function Jumbotron({ o, played: PLAYED, onOpen }: { o: Opponent; played: PlayedMatch[]; onOpen: (m: PlayedMatch) => void }) {
+function Jumbotron({ o, played: PLAYED, track, onOpen }: { o: Opponent; played: PlayedMatch[]; track: Opponent[]; onOpen: (m: PlayedMatch) => void }) {
   const counted = PLAYED.filter((m) => m.state === 'counted').length
   const ticks = [...PLAYED].reverse()
   const line = (copy: boolean) => (
@@ -223,6 +229,8 @@ function Jumbotron({ o, played: PLAYED, onOpen }: { o: Opponent; played: PlayedM
                   <button type="button" data-state={m.state} aria-label={`${m.o.title}, ${m.when}: ${TICK_WORD[m.state]}. ${m.headline}`} data-tip={`${m.o.title}, ${m.when.toLowerCase()}`} onClick={() => onOpen(m)} />
                 </li>
               ))}
+              {/* nothing played yet: a hollow cell for each room on the track, waiting for its first match */}
+              {!PLAYED.length && track.map((r) => <li key={r.id}><span className="ar1-tron-open" data-tip={`${r.title}: not played yet`} /></li>)}
             </ol>
           </div>
         </div>
@@ -257,7 +265,15 @@ function Jumbotron({ o, played: PLAYED, onOpen }: { o: Opponent; played: PlayedM
             {line(true)}
           </div>
         ) : (
-          <span className="ar1-tron-run"><span className="ar1-tron-tick">Nothing played yet. Your record starts with your first match.</span></span>
+          /* nothing played yet: the band runs the student's own track, room by room, until the first match is on it */
+          <div className="ar1-tron-roll">
+            {[false, true].map((copy) => (
+              <span key={String(copy)} className="ar1-tron-run" aria-hidden={copy || undefined}>
+                <span className="ar1-tron-tick"><b>Your record</b> Starts with your first match.</span>
+                {track.map((r) => <span key={r.id} className="ar1-tron-tick" data-state="practice"><b>On your track</b> {r.title}, {r.mins} min{r.timed ? ', timed' : ''}. {r.who}.</span>)}
+              </span>
+            ))}
+          </div>
         )}
       </div>
     </section>
@@ -266,7 +282,9 @@ function Jumbotron({ o, played: PLAYED, onOpen }: { o: Opponent; played: PlayedM
 
 function Home({ goal, setGoal, onEnter, onStudio, home }: { goal: GoalId; setGoal: (g: GoalId) => void; onEnter: (id: string, from: Element) => void; onStudio: (id: string) => void; home: ApiHome }) {
   /* NEXT_PUBLIC_DEMO_HIDE_UNBUILT=1: rooms with no backend (no route) are left off the roster */
-  const offer = hideUnbuilt ? builtOffer(OFFERS[goal]) : OFFERS[goal]
+  /* live: the student's own track from the server; another goal picked from the menu shows that track's usual rooms */
+  const offer = (goal === home.goal && home.rooms?.length ? trackOffer(home.rooms) : null) ?? (hideUnbuilt ? builtOffer(OFFERS[goal]) : OFFERS[goal])
+  const track = [offer.next, ...offer.first, ...offer.also, ...offer.ask].map((id) => ROOMS[id]!).filter(Boolean)
   const [pick, setPick] = useState(offer.next)
   const [more, setMore] = useState(false)
   const [bell, setBell] = useState<Bell>('idle')
@@ -326,7 +344,7 @@ function Home({ goal, setGoal, onEnter, onStudio, home }: { goal: GoalId; setGoa
             <div className="ar1-sub">For <GoalMenu goal={goal} setGoal={setGoal} /> {home.goal === null && home.goal_id && <><span className="ar1-dot" aria-hidden="true">·</span> Arena has no track for your goal yet, so this is the backend one </>}{up && <><span className="ar1-dot" aria-hidden="true">·</span> {up.name ? `your ${up.name} exam` : 'your next exam'} in {up.days} days</>}</div>
           </header>
           <div className="ar1-roster">
-            <Roster groups={groups} sel={pick} onPick={pick_} axes={(r) => axesLive(goal, r, home.levels)} more={{ n: offer.ask.length, open: more, onToggle: fold }} />
+            <Roster groups={groups} sel={pick} onPick={pick_} axes={(r) => axesLive(goal, r, home.levels)} more={offer.ask.length ? { n: offer.ask.length, open: more, onToggle: fold } : undefined} />
           </div>
           {/* the Studio: five workspaces, one cell each, the line of what's in it a hover away */}
           <nav className="ar1-studio" aria-labelledby="ar1-studio">
@@ -356,7 +374,7 @@ function Home({ goal, setGoal, onEnter, onStudio, home }: { goal: GoalId; setGoa
         <section className="ar1-stage" data-bell={bell} data-plux={plux} aria-label="The match">
           {/* the record hangs over the ring like an arena's screen cube (lead, 5 Dec: WWE's big screens): played on the
               left face, the cells in the middle, counted on the right, and every match running on the band under it */}
-          <Jumbotron o={o} played={PLAYED} onOpen={setOpen} />
+          <Jumbotron o={o} played={PLAYED} track={track} onOpen={setOpen} />
           <Ring
             bell={bell}
             referee={{ call, mood }}

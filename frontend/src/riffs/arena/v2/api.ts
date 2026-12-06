@@ -31,6 +31,8 @@ export interface ApiHome {
   ghost: ApiGhost | null
   upcoming: { course_id: string | null; name: string | null; date: string; days: number } | null
   solo: { alone: number; tried: number }
+  /** the student's track, in the server's order (prototype/api/arena.py): the roster's rooms */
+  rooms?: { id: string; name: string; minutes: number; kind: string }[]
 }
 export interface ApiQuestion { item_id: string; text: string; stem: string | null; options: string[]; skill: string; source: string }
 export interface ApiCheck { item_id: string; correct: boolean | null; shown: boolean; answer: string | null; answer_index: number; solution: string | null }
