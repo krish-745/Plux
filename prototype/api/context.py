@@ -579,6 +579,16 @@ def card_of(w, sid: str, message: str = "") -> dict:
     if rec["courses"]:
         card["transcript"] = rec["courses"]
         card["credits_done_by_term"] = rec["credits_done_by_term"]
+    if RECORD_ASK.search(message or ""):
+        try:  # 6 Dec: the SPI per term and the CPI as Plan's Degree page prints them, so Plux reads them, never works them out
+            from prototype.api import riff_pages
+
+            d = riff_pages.degree(w, sid)
+            spi = {str(t["term"]): t["spi"] for t in d["terms"] if t.get("spi") is not None}
+            if spi:
+                card["spi_by_term"], card["cpi"] = spi, d.get("cpi")
+        except Exception as e:  # noqa: BLE001 - the card still goes in without them
+            log.warning("context: degree failed for %s: %s", sid, e)
     return card
 
 
@@ -701,6 +711,7 @@ def week_days(w, sid: str, plan: dict) -> dict:
     # adds a day up says a number the student can see
     out: dict = {"today": label(pd["today"]), "week_planned_min": pd["minutes"], "week_budget_min": pd["budget_minutes"],
                  "days": [{"day": label(d["on"]), "min": sum(s["m"] for s in d["sessions"]),
+                           **({"note": d["label"]["word"]} if d.get("label") else {}),  # holiday, exam or event
                            "sessions": [{"t": s["t"][:48], "m": s["m"]} for s in d["sessions"]]} for d in pd["days"]]}
     if pd.get("unscheduled"):
         out["not_placed"] = [u["name"][:48] for u in pd["unscheduled"]][:6]
@@ -755,7 +766,14 @@ def app_digest(w, sid: str) -> dict:
                  "days_until": (r["exam_date"] - today_d).days}
                 for r in calendar_student.personal_exams(sid) if r["exam_date"] >= today_d][:4]
         notes = [r["message"] for r in t.get("calendar_reminders") or []][:3]
-        return {"yours": mine, "reminders": notes} if mine or notes else None
+        periods = []  # the institute's exam periods, as Plan's semester view draws them
+        for b in calendar_student.week(w, sid).get("exam_blocks") or []:
+            start, end = date.fromisoformat(b["start"]), date.fromisoformat(b["end"])
+            if end >= today_d and len(periods) < 2:
+                periods.append({"what": b["kind"].split(":")[-1].replace("_", " "), "from": b["start"], "to": b["end"],
+                                "days_until": max(0, (start - today_d).days), "on_now": start <= today_d <= end})
+        out_ = {k: v for k, v in (("yours", mine), ("institute", periods), ("reminders", notes)) if v}
+        return out_ or None
 
     def last_change():
         h = views.history(w, sid)
