@@ -163846,6 +163846,36 @@
       "w": 0.4
     },
     {
+      "from": "goal_software_engineer",
+      "type": "needs",
+      "to": "conditional_probability_bayes",
+      "w": 0.2
+    },
+    {
+      "from": "goal_software_engineer",
+      "type": "needs",
+      "to": "confidence_intervals",
+      "w": 0.2
+    },
+    {
+      "from": "goal_software_engineer",
+      "type": "needs",
+      "to": "expectation_variance",
+      "w": 0.2
+    },
+    {
+      "from": "goal_software_engineer",
+      "type": "needs",
+      "to": "hypotheses_errors",
+      "w": 0.2
+    },
+    {
+      "from": "goal_software_engineer",
+      "type": "needs",
+      "to": "probability_axioms",
+      "w": 0.2
+    },
+    {
       "from": "goal_ai_engineer",
       "type": "needs",
       "to": "backpropagation",
