@@ -33,6 +33,7 @@ from fastapi import APIRouter, HTTPException
 from psycopg.types.json import Jsonb
 from pydantic import BaseModel, ConfigDict, Field
 
+from bank.games.market_making.engine import Game
 from prototype.api import arena_studio, db, grading, kg_read
 from prototype.api.engine import world
 from prototype.api.studio import marking
@@ -52,11 +53,15 @@ GOALS = {"goal_software_engineer": "backend", "goal_ai_engineer": "backend", "go
          "GOAL_HIGHER_STUDIES": "backend", "GOAL_FINANCE": "quant"}
 TITLES = {"oa": "Online assessment mock", "osmid": "OS mid-sem paper", "tech": "Technical round", "viva": "Project viva",
           "pitch": "Seed pitch", "prof": "Meet a professor", "trees": "Practice: trees", "sprint": "Mental maths sprint",
-          "plan": "Practice: your plan"}
+          "plan": "Practice: your plan", "market": "Market-making", "customer": "Customer interview",
+          "quantpath": "Practice: dice and expectation"}
 
 # Skills each practice desk and past paper draws questions from (seed graph skill ids; the first with questions win).
 PRACTICE = {"trees": {"n": 4, "skills": ["x_bst_insert_delete", "trees_properties", "x_trees_and_bst_traversals",
-                                         "m_way_search_trees", "x_trees_and_bst_lca", "x_fenwick_tree"]}}
+                                         "m_way_search_trees", "x_trees_and_bst_lca", "x_fenwick_tree"]},
+            # ROOM_SKILLS' q_combinatorics_ev / probability have no questions; these are the seed skills that do (MCQs: 7, 9, 28, 33, 14)
+            "quantpath": {"n": 5, "skills": ["permutations_combinations", "discrete_expectation_linearity", "expectation_variance",
+                                             "probability_axioms", "conditional_probability_bayes"]}}
 PAPERS = {"osmid": {"n": 5, "minutes": 25, "skills": ["process_concept", "paging", "page_replacement", "deadlock_conditions",
                                                        "mutex_semaphores", "fcfs_sjf_srtf", "tlb", "context_switching",
                                                        "demand_paging", "critical_section_problem"]}}
@@ -557,6 +562,25 @@ RUBRICS: dict[str, list[tuple[str, list[Check], str]]] = {
                       ("a way to follow up", ["email", "send", "follow up", "after this", "write to you"])],
          "Say what they get and leave a way to follow up."),
     ],
+    # Mom Test style: past behaviour and costs earn marks, pitching and "would you" questions earn none
+    "customer": [
+        ("Asking", [("about the last time", ["last time", "last week", "yesterday", "walk me through", "tell me about the last"]),
+                    ("how often or how much", ["how often", "how much", "how many", "every day", "per day", "a week"]),
+                    ("what they do today", ["how do you", "what do you do", "what do you use", "right now", "at the moment"])],
+         "Ask about the last time it happened: walk me through your last lunch rush, and how much did you lose?"),
+        ("Listening", [("a follow-up why", ["why", "what happened", "what made", "how come"]),
+                       ("asking for more", ["tell me more", "go on", "say more", "such as", "for example"]),
+                       ("using their words", ["you said", "you mentioned", "earlier you", "you told me"])],
+         "Pick up what they said: you mentioned the queue, why does it build up then? Tell me more."),
+        ("Numbers", [("a cost or price", ["rupees", "cost", "pay for", "spend", "margin", "price"]),
+                     ("a count or rate", ["how many", "per day", "per hour", "a day", "an hour", "percent", "every"]),
+                     ("waste or loss", ["waste", "unsold", "throw", "lose", "loss", "left over", "leftover"])],
+         "Get the numbers from them: how many plates a day, what does a plate cost you, how much goes unsold."),
+        ("Clarity", [("a plain opening", ["i am", "i'm", "thanks for", "thank you for", "i'd like to learn", "i want to learn"]),
+                     ("one question at a time", ["what", "how", "when", "who", "where"]),
+                     ("a close", ["thank", "that helps", "that's helpful", "one last", "anything else"])],
+         "Say why you are here, ask one open question at a time, and close with anything else I should know."),
+    ],
 }
 
 
@@ -741,6 +765,118 @@ def sprint_finish(sid: str, run: UUID) -> dict:
                      run_id=run)
     return {"run_id": rid, "score": score, "right": right, "wrong": wrong, "reached": reached, "ticks": ticks,
             "accuracy": round(acc, 3), "headline": head, "ghost": ghost, "past_ghost": past}
+
+
+# ---------------------------------------------------------------------------------------------- market-making
+
+MARKET_TURNS = 4
+MARKET_DICE = 3
+# Prices are integer half-points (the engine works in whole ticks): 21 means 10.5, the mean of three dice.
+MARKET_START = 21
+
+
+def _market_scenario(seed: int, dice: list[int]) -> dict:
+    """The engine's own scenario shape (bank/games/market_making/scenarios.json), cut to 4 rounds. Round r's quote
+    meets a fair value that already holds die r (a jump of 2d-7 half-points off the mean), so informed traders
+    know what the die said. volatility adds a small drift the student never sees: that is the hidden part."""
+    return {"seed": seed, "description": "Three dice", "start": MARKET_START, "turns": MARKET_TURNS, "trend": 0,
+            "volatility": 1, "jumps": {str(i): 2 * d - 7 for i, d in enumerate(dice)}, "informed": 0.4, "traders": 3,
+            "limit": 10, "tick_size": 1, "spread_band": [2, 6]}
+
+
+def _market_game(d: dict) -> Game:
+    """Replay the saved quotes through the engine: same seed, same quotes, same fills, nothing else stored."""
+    game = Game(_market_scenario(d["seed"], d["dice"]))
+    for q in d["quotes"]:
+        game.quote(q["bid"], q["ask"], q["size"])
+    return game
+
+
+def _market_public(d: dict, game: Game) -> dict:
+    """What the student may see: dice shown so far, their own fills and position. Never the fair value."""
+    turn = game.turn
+    shown = d["dice"][:min(turn + 1, MARKET_DICE)] if turn < MARKET_TURNS else d["dice"]
+    rounds = [{"bid": q["bid"], "ask": q["ask"], "size": q["size"], "fills": [{k: t[k] for k in ("side", "price", "size")} for t in row["trades"]]}
+              for q, row in zip(d["quotes"], game.history)]
+    return {"turn": min(turn + 1, MARKET_TURNS), "turns": MARKET_TURNS, "done": turn >= MARKET_TURNS, "dice_shown": shown,
+            "new_die": None if turn >= MARKET_TURNS or turn >= MARKET_DICE else d["dice"][turn],
+            "prior": MARKET_START, "unit": "half-points", "inventory": game.inventory, "inventory_limit": game.scenario["limit"],
+            "cash": game.cash, "rounds": rounds}
+
+
+def _market_row(conn, sid: str, run: UUID, *, lock: bool = False) -> dict:
+    row = conn.execute("SELECT id, detail, finished_at FROM p1_arena_runs WHERE student_id=%s AND id=%s AND room='market'"
+                       + (" FOR UPDATE" if lock else ""), (sid, run)).fetchone()
+    if row is None:
+        raise HTTPException(404, "no such market run")
+    return row
+
+
+@router.post("/market", status_code=201)
+def market_start(sid: str) -> dict:
+    """A new market: three hidden dice and a seed, kept server-side. An unfinished run is dropped, as the sprint does."""
+    _sid(sid)
+    rng = random.SystemRandom()
+    detail = {"seed": rng.randrange(1, 2**31), "dice": [rng.randint(1, 6) for _ in range(MARKET_DICE)], "quotes": [], "started_at": _now()}
+    rid = uuid4()
+    with db.connect(autocommit=False) as conn:
+        conn.execute("DELETE FROM p1_arena_runs WHERE student_id=%s AND room='market' AND finished_at IS NULL", (sid,))
+        conn.execute("""INSERT INTO p1_arena_runs (id, student_id, room, kind, title, state, headline, detail)
+                        VALUES (%s,%s,'market','market',%s,'live','',%s)""", (rid, sid, TITLES["market"], Jsonb(detail)))
+    return {"run_id": str(rid), **_market_public(detail, _market_game(detail))}
+
+
+class MarketQuote(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    bid: int = Field(ge=0, le=100)
+    ask: int = Field(ge=0, le=100)
+    size: int = Field(1, ge=1, le=5)
+
+
+@router.post("/market/{run}/quote")
+def market_quote(sid: str, run: UUID, body: MarketQuote) -> dict:
+    """One round: the engine fills the two-sided quote against its traders. Returns this round's fills and the next state."""
+    _sid(sid)
+    if body.bid >= body.ask:
+        raise HTTPException(422, "the bid must be below the ask")
+    with db.connect(autocommit=False) as conn:
+        row = _market_row(conn, sid, run, lock=True)
+        d = row["detail"]
+        if row["finished_at"] is not None:
+            raise HTTPException(409, "this market is over")
+        if len(d["quotes"]) >= MARKET_TURNS:
+            raise HTTPException(409, "all four rounds are quoted; finish the run")
+        game = _market_game(d)
+        fills = game.quote(body.bid, body.ask, body.size)
+        d["quotes"].append({"bid": body.bid, "ask": body.ask, "size": body.size})
+        conn.execute("UPDATE p1_arena_runs SET detail=%s WHERE student_id=%s AND id=%s", (Jsonb(d), sid, run))
+    return {"fills": fills, **_market_public(d, game)}
+
+
+@router.post("/market/{run}/finish")
+def market_finish(sid: str, run: UUID) -> dict:
+    """Score by code from the engine's own metrics, record it, and only now reveal the dice and the true value."""
+    _sid(sid)
+    with db.connect(autocommit=False) as conn:
+        row = _market_row(conn, sid, run, lock=True)
+        d = row["detail"]
+        if row["finished_at"] is not None:
+            raise HTTPException(409, "this market is already recorded")
+        if len(d["quotes"]) < MARKET_TURNS:
+            raise HTTPException(409, f"quote all {MARKET_TURNS} rounds first")
+        game = _market_game(d)
+    m = game.scores()
+    pnl = m["pnl"]
+    in_band = round(m["spread_discipline"] * MARKET_TURNS)
+    fair = game.history[-1]["fair"]
+    head = f"P&L {'+' if pnl >= 0 else '−'}{abs(pnl)} over {MARKET_TURNS} rounds"
+    # A fixed-scenario room: practice, so the record caps it at Solid. Bands are the room's own, in half-points.
+    rid = record_run(sid, room="market", kind="market", state="practice", headline=head, score=pnl, of=None,
+                     axes={"Probability": {"level": _band(pnl, (1, 5, 9, 13)), "note": f"P&L {pnl} against a hidden sum of {sum(d['dice'])}"},
+                           "Numbers": {"level": _band(in_band, (1, 2, 3, 4)), "note": f"{in_band} of {MARKET_TURNS} spreads inside 2 to 6 half-points"}},
+                     detail={**d, "metrics": m, "fair": fair, "recipe": RECIPE}, run_id=run)
+    return {"run_id": rid, "headline": head, "pnl": pnl, "metrics": m, "dice": d["dice"], "sum": sum(d["dice"]),
+            "fair": fair, "fair_value": fair / 2, "rounds": _market_public(d, game)["rounds"]}
 
 
 # ---------------------------------------------------------------------------------------------- Studio hand-in

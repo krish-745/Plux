@@ -738,13 +738,13 @@ function MixMaker({ books, onMade, onCancel }: { books: Book[]; onMade: (id: str
       <p>Pick two or more. It shows the same saves in syllabus order; nothing is copied.</p>
       <div className="nbr-mix-pick">
         {books.map((b) => (
-          <button key={b.id} type="button" aria-pressed={pick.includes(b.id)} className={cx('pill small ghosted', { picked: pick.includes(b.id) })} onClick={() => setPick(pick.includes(b.id) ? pick.filter((x) => x !== b.id) : [...pick, b.id])}>
-            {b.title}
+          <button key={b.id} type="button" aria-pressed={pick.includes(b.id)} className={cx('pill small ghosted nbr-mix-book', { picked: pick.includes(b.id) })} onClick={() => setPick(pick.includes(b.id) ? pick.filter((x) => x !== b.id) : [...pick, b.id])}>
+            {pick.includes(b.id) && <Icon name="check" size={13} />}{b.title}
           </button>
         ))}
       </div>
       <div className="nbr-mix-foot">
-        <button type="button" className="pill small accent" disabled={pick.length < 2} onClick={() => void Promise.resolve(makeMix(pick)).then((id) => { if (id) onMade(id) })}>Make the mix</button>
+        <button type="button" className="pill small accent" disabled={pick.length < 2} onClick={() => void Promise.resolve(makeMix(pick)).then((id) => { if (id) onMade(id) })}>{pick.length < 2 ? `Pick ${2 - pick.length} more` : `Make the mix of ${pick.length}`}</button>
         <button type="button" className="pill small ghosted" onClick={onCancel}>Cancel</button>
       </div>
     </div>
