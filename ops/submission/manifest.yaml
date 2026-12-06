@@ -17,7 +17,7 @@
     {"id": "readme", "paths": ["prototype/README.md"], "format": "Markdown", "tickets": ["T149", "T158"], "status": "draft", "evidence": "prototype/README.md"},
     {"id": "seed", "paths": ["prototype/seed_data/"], "format": "CSV/JSON with supporting data and generators", "tickets": ["T103", "T123", "T185"], "status": "present", "evidence": "seed_data/"},
     {"id": "demo", "paths": ["demo/{team_code}_demo.mp4"], "format": "MP4", "min_seconds": 180, "max_seconds": 300, "tickets": ["T163", "T184"], "status": "missing"},
-    {"id": "knowledge_base", "paths": ["data/knowledge_base/"], "format": "knowledge base extract", "tickets": ["T103", "T123"], "status": "draft", "evidence": "seed_data/kg/"},
+    {"id": "knowledge_base", "paths": ["data/knowledge_base/"], "format": "knowledge base extract", "tickets": ["T103", "T123"], "status": "present", "evidence": "python scripts/build_knowledge_base.py --check"},
     {"id": "schema", "paths": ["data/schema.pdf", "data/schema.md"], "format": "PDF or Markdown", "tickets": ["T103", "T123"], "status": "missing"},
     {"id": "sources", "paths": ["data/sources.csv"], "format": "CSV", "tickets": ["T103", "T123"], "status": "missing"},
     {"id": "quality", "paths": ["data/data_quality_report.pdf", "data/data_quality_report.md"], "format": "PDF or Markdown", "tickets": ["T035", "T123"], "status": "missing"},
