@@ -81,7 +81,7 @@ export const days = (s = plan) => {
   if (lw) {
     /* a session names its topic; its coin is the skill card that topic feeds (/model card), so the week shows the student's own creatures */
     const card = new Map(((lw.model.topics ?? []) as { topic: string; card?: string | null }[]).filter((t) => t.card).map((t) => [t.topic, t.card as string]))
-    return liveDays(lw.days).map((d) => ({ ...d, sessions: d.sessions.map((x) => ({ ...x, skill: x.card ? card.get(x.card) : undefined })) }))
+    return liveDays(lw.days).map((d) => ({ ...d, sessions: d.sessions.map((x) => ({ ...x, skill: (x as { card_id?: string | null }).card_id ?? (x.card ? card.get(x.card) : undefined) })) }))
   }
   const base = s.scenario === 'exam' ? EXAM_DAYS : DAYS
   return base.map((d) => {

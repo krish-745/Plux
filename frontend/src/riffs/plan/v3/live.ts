@@ -5,9 +5,9 @@
 import type { By, Day, ProofState, SessKind, Term, Version } from './data'
 import { SET } from '@/base/cards/set'
 
-export type RawSession = { id: string; t: string; course: string; m: number; kind: SessKind; at?: string; card?: string }
-export type RawDay = { on: string; d: string; date: string; label: { word: string; kind: 'event' | 'exam' | 'holiday' } | null; busy: string | null; sessions: RawSession[] }
-export type RawPlanDays = { version?: number; today?: string; budget_minutes?: number; minutes?: number; exam_week?: boolean; schedule_status?: string; days?: RawDay[]; unscheduled?: { topic: string; name: string }[] }
+export type RawSession = { id: string; t: string; course: string; m: number; kind: SessKind; at?: string; card?: string; card_id?: string | null }
+export type RawDay = { on: string; d: string; date: string; label: { word: string; kind: 'event' | 'exam' | 'holiday' } | null; busy: string | null; sessions: RawSession[]; free_windows?: { from: string; minutes: number }[] }
+export type RawPlanDays = { now?: string; version?: number; today?: string; budget_minutes?: number; minutes?: number; exam_week?: boolean; schedule_status?: string; days?: RawDay[]; unscheduled?: { topic: string; name: string }[] }
 export type RawTerm = { n: string; term: number; state: 'done' | 'now' | 'ahead'; spi: number | null; credits: number; courses: { code: string; t: string; kind: 'Compulsory' | 'Elective' | 'Slot' }[] }
 export type RawDegree = { cpi?: number | null; target?: { cpi: number | null; cpi_source?: string | null; credits?: number }; credits_done?: number; credits_planned_ahead?: number; current_semester?: number; terms?: RawTerm[] }
 /** One goal from GET /goals/overview. `proven`/`of` count skills and already include the ones outside the student's
@@ -49,7 +49,7 @@ export const liveVersions = (entries: RawLogEntry[] | undefined): LiveVersion[] 
 export const liveTerms = (raw: RawDegree | undefined): Term[] =>
   (raw?.terms ?? []).map((t) => ({ n: t.n, state: t.state, spi: t.spi ?? undefined, credits: t.credits, courses: t.courses, cards: [] }))
 
-export type RawBlock = { topic?: string; topic_name?: string; minutes?: number; done?: boolean }
+export type RawBlock = { topic?: string; topic_name?: string; minutes?: number; done?: boolean; card_id?: string | null }
 export type RawTopic = {
   topic: string; name?: string; state: ProofState; for_goal?: boolean; outside?: boolean
   /** the skill card the topic feeds (a set id), when it feeds one */
@@ -118,7 +118,9 @@ export function liveCardTrail(blocks: RawBlock[] | undefined, topics: RawTopic[]
   /* here: the step Tonight shows */
   let here: LiveCardData | undefined
   if (step?.topic) {
-    const t = by.get(step.topic)
+    const m = by.get(step.topic)
+    const cid = (blocks ?? []).find((b) => b.topic === step.topic)?.card_id
+    const t = m && cid ? { ...m, card: cid } : m
     const name = step.topic_name ?? t?.name ?? step.topic
     here = t?.card ? asCard(t, { t: SET.find((k) => k.id === t.card)?.name ?? name, topic: name, minutes: step.minutes, when: dayOf(days, step.topic) })
       : { id: `step-${step.topic}`, t: name, topicId: step.topic, state: t?.state ?? 'not_started', task: 'step', minutes: step.minutes, checks: t?.progress?.checks_needed ? [t.progress.checks ?? 0, t.progress.checks_needed] : undefined, evidence: t ? evidenceWords(t) : undefined }
@@ -135,7 +137,8 @@ export function liveCardTrail(blocks: RawBlock[] | undefined, topics: RawTopic[]
   }
   const week: LiveCardData[] = []
   for (const b of blocks ?? []) {
-    const t = b.topic ? by.get(b.topic) : undefined
+    const m = b.topic ? by.get(b.topic) : undefined
+    const t = m && b.card_id ? { ...m, card: b.card_id } : m
     if (!t?.card || seen.has(t.card) || b.topic === step?.topic) continue
     seen.add(t.card)
     week.push(asCard(t, { minutes: b.minutes, done: !!b.done, topic: b.topic_name ?? t.name ?? t.topic, when: dayOf(days, t.topic) }))
