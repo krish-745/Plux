@@ -29,6 +29,9 @@ export interface ApiRow {
   in_catalogue: boolean
   confidence: 'high' | 'low'
   notes?: string[]
+  /** the code as printed on the transcript; course_code is our list's code when the row matched */
+  printed_code?: string
+  matched?: 'code' | 'title' | 'none'
 }
 export interface UploadOut {
   route: string
@@ -42,7 +45,12 @@ export interface UploadOut {
 export interface EditRow {
   id: number
   term: number | null
+  /** the code saved on Confirm: our list's code when matched, else what the student typed or the file printed */
   code: string
+  /** the code as printed on the transcript, shown to the student */
+  printed: string
+  /** matched to a course in our list: the code isn't edited, the title is ours */
+  matched: boolean
   name: string
   credits: number | null
   grade: Letter | ''
@@ -61,7 +69,8 @@ export function toEditRows(rows: ApiRow[]): EditRow[] {
     const notes = [...(r.notes ?? [])]
     if (!noGrade && !grade && r.grade_points != null && !notes.some((n) => /grade/i.test(n))) notes.push('Pick the letter grade, please')
     return {
-      id, term: r.term, code: r.course_code, name: r.course_name ?? '', credits: r.credits, grade, raw: r.grade_raw,
+      id, term: r.term, code: r.course_code, printed: r.printed_code || r.course_code,
+      matched: r.matched ? r.matched !== 'none' : r.in_catalogue, name: r.course_name ?? '', credits: r.credits, grade, raw: r.grade_raw,
       noGrade, low: r.confidence === 'low' || (!noGrade && !grade), notes
     }
   })

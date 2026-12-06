@@ -17,7 +17,8 @@ import { nowTerm, you } from '../state'
 import { addTypedRow, cgpa, importConfirm, importDrop, importEdit, importFix, importPick, importStep, record, reloadRecord, setGrade, undoGrade } from '../record'
 import { addRecordRow, more, saveCgpa, underTest } from '../api-more'
 import { errorAt, prefs } from '../errors'
-import { ACCEPT, LETTERS, problem, ready as transcriptReady, type EditRow } from '@/riffs/onboarding/v4/transcript'
+import { ACCEPT, ready as transcriptReady } from '@/riffs/onboarding/v4/transcript'
+import { TranscriptReview } from '@/riffs/onboarding/v4/TranscriptReview'
 import { hideUnbuilt } from '@/base/demoFlags'
 
 const termSpi = (term: string) => {
@@ -129,31 +130,7 @@ function Import() {
       {f.step === 'reading' && <p><span className="ui-status" data-state="working">{more.record.live ? 'Reading your file' : 'Reading 2 pages'}</span></p>}
       {f.step === 'review' && more.record.live && <>
         <p><b>{f.edit.length} rows to look at.</b> <span className="yr-faint">Fix anything marked, then confirm. Nothing is saved before that.</span></p>
-        <ul className="yr-import-rows">
-          {f.edit.map((x) => (
-            <li key={x.id} data-low={x.low || undefined}>
-              <span>
-                <select aria-label="Semester" value={x.term ?? ''} onChange={(e) => importEdit(x.id, { term: e.target.value ? Number(e.target.value) : null })}>
-                  <option value="">Sem ?</option>
-                  {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => <option key={n} value={n}>Sem {n}</option>)}
-                </select>{' '}
-                <input aria-label="Course code" value={x.code} size={9} onChange={(e) => importEdit(x.id, { code: e.target.value })} />{' '}
-                <input aria-label="Credits" type="number" min={0} step={0.5} style={{ width: 52 }} value={x.credits ?? ''} onChange={(e) => importEdit(x.id, { credits: e.target.value === '' ? null : Number(e.target.value) })} />
-                {x.name && <span className="yr-faint"> {x.name}</span>}
-              </span>
-              <span className="yr-faint">{(x.notes.length ? x.notes : [problem(x)].filter(Boolean)).join(' ') || ' '}</span>
-              <span className="yr-import-g">
-                {x.noGrade ? <span className="yr-faint">Pass, no grade</span> : (
-                  <select aria-label="Grade" value={x.grade} onChange={(e) => importEdit(x.id, { grade: e.target.value as EditRow['grade'] })}>
-                    <option value="">{x.raw ? `Read ${x.raw}` : 'Grade'}</option>
-                    {LETTERS.map((g) => <option key={g} value={g}>{g}</option>)}
-                  </select>
-                )}{' '}
-                <button type="button" className="pill small ghosted" aria-label={`Drop ${x.code}`} onClick={() => importDrop(x.id)}>Drop</button>
-              </span>
-            </li>
-          ))}
-        </ul>
+        <TranscriptReview rows={f.edit} onEdit={importEdit} onDrop={importDrop} />
         {f.error && <p className="yr-faint" role="alert">{f.error}</p>}
         <span className="yr-prop-acts">
           <button type="button" className="pill small matte accent" disabled={!transcriptReady(f.edit)} onClick={importConfirm}>Confirm {f.edit.length} rows</button>

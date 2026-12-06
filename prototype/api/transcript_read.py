@@ -1,15 +1,17 @@
 """T205: read a transcript (PDF or photo) into proposed record rows. Nothing here saves anything.
 
-Route: the configured model (LLM_MODEL) reads page images through litellm.completion, the only outbound call.
-Our code then checks each row against the course catalogue. Credits come from the catalogue when the code is
-known; an unknown code is flagged, never guessed. If the model can't read images, a clean PDF is read as text
-locally, and anything else falls back to typing.
+Route: the configured model (LLM_MODEL) reads page images through the model door (LiteLLM), the only outbound call.
+The call runs off the record, so the call log keeps counts and cost but never the grades it read.
+Our code then checks each row against the course list the planner uses (kg_courses). Those courses carry alias
+codes (MEX04), while a real transcript prints the institute's codes (ME1102), so a row matches by code when the
+code is one of ours, else by title and credits. A match never silently replaces what was printed: the printed
+code stays on the row, and a fuzzy title or a credit mismatch is flagged for the student to check. If the model
+can't read images, a clean PDF is read as text locally, and anything else falls back to typing.
 """
 
 from __future__ import annotations
 
 import base64
-import csv
 import io
 import json
 import logging
@@ -18,14 +20,11 @@ import re
 import time
 from dataclasses import asdict, dataclass, field
 from difflib import get_close_matches
-from pathlib import Path
 from typing import Any
 
 os.environ.setdefault("LITELLM_LOCAL_MODEL_COST_MAP", "True")
 log = logging.getLogger("funda.transcript")
 
-ROOT = Path(__file__).resolve().parents[2]
-CATALOGUE = ROOT / "seed" / "course.csv"
 PHOTO_WIDTH = 1500
 PDF_TYPES = {"application/pdf"}
 
@@ -63,7 +62,7 @@ SCHEMA = {
 @dataclass
 class Row:
     term: int | None
-    course_code: str
+    course_code: str  # the code saved on Confirm: our alias when matched, else what was printed
     course_name: str
     credits: float | None
     grade_raw: str
@@ -72,6 +71,8 @@ class Row:
     in_catalogue: bool
     confidence: str  # "high" or "low"; low rows are shown yellow
     notes: list[str] = field(default_factory=list)
+    printed_code: str = ""  # the code as printed on the transcript, shown to the student
+    matched: str = "none"  # "code", "title" or "none"
 
 
 @dataclass
@@ -93,10 +94,20 @@ class ReadResult:
 
 # ---------- catalogue ----------
 
-def load_catalogue(path: Path = CATALOGUE) -> dict[str, dict]:
-    with path.open(newline="") as f:
-        lines = (line for line in f if not line.startswith("#"))
-        return {r["code"].upper(): r for r in csv.DictReader(lines)}
+def load_catalogue() -> dict[str, dict]:
+    """The planner's courses (kg_courses rows with credits), keyed by alias code: {code: {title, credits}}.
+
+    Empty when the database can't be read; every row is then flagged for the student to check.
+    """
+    try:
+        from prototype.api.kg_read import course_names
+
+        rows = course_names()
+    except Exception as exc:  # noqa: BLE001 - a read without the list still works, every row flagged
+        log.warning("transcript: course list unavailable: %s", str(exc)[:200])
+        return {}
+    return {code.upper(): {"title": r["name"], "credits": float(r["credits"])}
+            for code, r in rows.items() if r.get("credits") is not None and r.get("name")}
 
 
 def _norm(code: str) -> str:
@@ -109,7 +120,8 @@ def _norm(code: str) -> str:
 
 
 def match_code(raw: str, catalogue: dict[str, dict]) -> tuple[str | None, str]:
-    """Return (catalogue code or None, how it matched): exact, normalised, near (one unique close match) or none."""
+    """Return (catalogue code or None, how it matched): exact, normalised or none. Close codes never match: on
+    a transcript a one-character difference is usually another course."""
     up = raw.strip().upper()
     if up in catalogue:
         return up, "exact"
@@ -117,10 +129,39 @@ def match_code(raw: str, catalogue: dict[str, dict]) -> tuple[str | None, str]:
     norm_index = {_norm(c): c for c in catalogue}
     if n in norm_index:
         return norm_index[n], "normalised"
-    near = get_close_matches(n, list(norm_index), n=2, cutoff=0.85)
-    if len(near) == 1:
-        return norm_index[near[0]], "near"
     return None, "none"
+
+
+_ROMAN_WORD = {"i": "1", "ii": "2", "iii": "3", "iv": "4", "v": "5", "vi": "6", "vii": "7", "viii": "8"}
+
+
+def norm_title(title: str) -> str:
+    """Lower case, "&" as "and", no punctuation, roman numerals as digits: "Mathematics - II" == "mathematics 2"."""
+    words = re.sub(r"[^a-z0-9 ]+", " ", title.lower().replace("&", " and ")).split()
+    return " ".join(_ROMAN_WORD.get(w, w) for w in words)
+
+
+def match_title(title: str, credits: float | None, catalogue: dict[str, dict]) -> tuple[str | None, str]:
+    """Return (code or None, how): "title" for an exact normalised title, "near" for one close title, else none.
+
+    Several courses with the title are told apart by credits; still several means no match (the student picks).
+    """
+    want = norm_title(title)
+    if len(want) < 4:
+        return None, "none"
+    by_title: dict[str, list[str]] = {}
+    for code, c in catalogue.items():
+        by_title.setdefault(norm_title(c["title"]), []).append(code)
+    how = "title"
+    codes = by_title.get(want)
+    if not codes:
+        near = get_close_matches(want, list(by_title), n=2, cutoff=0.9)
+        if len(near) != 1:
+            return None, "none"
+        codes, how = by_title[near[0]], "near"
+    if len(codes) > 1 and credits is not None:
+        codes = [c for c in codes if catalogue[c]["credits"] == float(credits)] or codes
+    return (codes[0], how) if len(codes) == 1 else (None, "none")
 
 
 def grade_to_points(raw: str) -> float | None:
@@ -132,42 +173,59 @@ def grade_to_points(raw: str) -> float | None:
         return LETTER_POINTS.get(s)
 
 
+def _num(v: Any) -> float | None:
+    try:
+        return None if v is None or v == "" else float(v)
+    except (TypeError, ValueError):
+        return None
+
+
 def check_rows(raw_rows: list[dict], catalogue: dict[str, dict]) -> list[Row]:
     out = []
     for r in raw_rows:
         notes = []
-        code, how = match_code(str(r.get("course_code", "")), catalogue)
-        credits = r.get("credits")
-        name = str(r.get("course_name") or "")
-        if code and how != "near":
+        printed = str(r.get("course_code", "")).strip().upper()
+        printed_name = str(r.get("course_name") or "").strip()
+        read_credits = _num(r.get("credits"))
+        code, how = match_code(printed, catalogue) if printed else (None, "none")
+        matched = "code" if code else "none"
+        if not code and printed_name:
+            code, how = match_title(printed_name, read_credits, catalogue)
+            matched = "title" if code else "none"
+        if code:
             cat = catalogue[code]
-            name, credits = cat["title"], float(cat["credits"])
-            if how != "exact":
-                notes.append(f"Code read as {r.get('course_code')!r}, matched to {code}; please check")
+            name, credits = cat["title"], cat["credits"]
+            if how == "normalised":
+                notes.append(f"Read as {printed}, matched to {name}. Right course?")
+            elif how == "near":
+                notes.append(f"Matched by name to {name}. Right course?")
+            if read_credits is not None and read_credits != credits:
+                notes.append(f"Transcript says {read_credits:g} credits, our list says {credits:g}. Fix if needed")
         else:
-            # A near code is only a suggestion: keep what was read, never swap in another course's data.
-            suggestion = f" Did you mean {code}?" if code else ""
-            code, how = str(r.get("course_code", "")).strip().upper(), "none"
-            notes.append("Not in our catalogue, please check." + suggestion)
+            code, name, credits = printed, printed_name, read_credits
+            notes.append("Not in our course list. Fix the code or drop it")
         grade_raw = str(r.get("grade", "")).strip()
         points = grade_to_points(grade_raw)
         no_point = NO_POINT_GRADES.get(grade_raw.upper())
         if no_point:
             credits = 0.0
+            # NSS, NCC: never saved (no grade points), so a code outside our list or its credits don't matter
+            notes = [n for n in notes if "credits" not in n and "course list" not in n]
         elif points is None:
-            notes.append("Grade not recognised, please check")
+            notes.append("Grade not recognised. Pick one")
         term = r.get("term")
-        if not isinstance(term, int) or term <= 0:
+        if not isinstance(term, int) or isinstance(term, bool) or term <= 0:
             term = None
-            notes.append("Semester unclear, please pick one")
+            notes.append("Semester unclear. Pick one")
         if credits is None:
-            notes.append("Credits missing, please add")
+            notes.append("Credits missing. Add them")
         result = no_point or r.get("result") or "unknown"
         if result == "unknown" and points is not None:
             result = "pass" if points >= 4 else "fail"
         out.append(Row(term=term, course_code=code, course_name=name, credits=credits, grade_raw=grade_raw,
-                       grade_points=points, result=result, in_catalogue=bool(how != "none"),
-                       confidence="high" if not notes else "low", notes=notes))
+                       grade_points=points, result=result, in_catalogue=matched != "none",
+                       confidence="high" if not notes else "low", notes=notes, printed_code=printed,
+                       matched=matched))
     return out
 
 
@@ -200,6 +258,12 @@ def to_images(data: bytes, mime: str | None = None) -> list[bytes]:
         finally:
             pdf.close()
     else:
+        try:  # iPhone photos (HEIC), decoded locally; without the wheel a HEIC falls back like any unreadable file
+            from pillow_heif import register_heif_opener
+
+            register_heif_opener()
+        except ImportError:
+            pass
         img = ImageOps.exif_transpose(Image.open(io.BytesIO(data)))
         if img.width > PHOTO_WIDTH:
             img = img.resize((PHOTO_WIDTH, round(img.height * PHOTO_WIDTH / img.width)))
@@ -297,12 +361,15 @@ def read_page(
     else:
         # Through the door so the daily cap, the call log and LLM_FAKE apply (it used to call litellm directly).
         from prototype.api.llm import get_llm, note_off
+        from prototype.api.modeldoor.door import call_meta
 
         llm = get_llm()
         if llm is None:
             note_off("transcript_read")
             raise RuntimeError("no model door configured")
-        resp, _ = llm.messages("transcript_read", messages, schema=schema, name=name)
+        # Off the record (T154): the call log keeps type, model, tokens and cost, never the grades or the student.
+        with call_meta(off_record=True):
+            resp, _ = llm.messages("transcript_read", messages, schema=schema, name=name)
         if not resp.ok:
             raise RuntimeError(resp.error or "the model gave no reply")
         content = resp.text or "{}"
@@ -382,4 +449,4 @@ def read_transcript(data: bytes, mime: str | None = None, *, current_semester: i
         except Exception:  # noqa: BLE001, S110 - fall through to typing
             pass
     log.info("transcript: falling back to typing (%s)", failure)  # the reason stays in the log, not on the student's screen
-    return done("type", [], message=FAILED_MESSAGE if failure == "model error" else f"{TYPE_MESSAGE} ({failure})")
+    return done("type", [], message=FAILED_MESSAGE if failure == "model error" else TYPE_MESSAGE)

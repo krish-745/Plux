@@ -68,9 +68,9 @@ const typingFor = (s: string) => (reduced() ? 80 : Math.min(1100, Math.max(420, 
 
 /** Sample transcript rows for the upload path: the riff reads no file (T205 reads it server-side, once wired). */
 const SAMPLE_ROWS: EditRow[] = [
-  { id: 0, term: 1, code: 'Calculus', name: '', credits: null, grade: 'AB', raw: '', noGrade: false, low: false, notes: [] },
-  { id: 1, term: 1, code: 'Programming and Data Structures', name: '', credits: null, grade: 'BB', raw: '', noGrade: false, low: false, notes: [] },
-  { id: 2, term: 2, code: 'Discrete Mathematics', name: '', credits: null, grade: 'BC', raw: '', noGrade: false, low: false, notes: [] }
+  { id: 0, term: 1, code: 'Calculus', printed: '', matched: false, name: '', credits: null, grade: 'AB', raw: '', noGrade: false, low: false, notes: [] },
+  { id: 1, term: 1, code: 'Programming and Data Structures', printed: '', matched: false, name: '', credits: null, grade: 'BB', raw: '', noGrade: false, low: false, notes: [] },
+  { id: 2, term: 2, code: 'Discrete Mathematics', printed: '', matched: false, name: '', credits: null, grade: 'BC', raw: '', noGrade: false, low: false, notes: [] }
 ]
 const RAPID_SECS = 60
 const LESSON_MINS = 3
@@ -359,7 +359,7 @@ export default function Flow() {
       await askCgpa(studentId)
       return
     }
-    await say(t('readSaid', { file_name: file.name, rows_n: rows.length }))
+    await say(t('readSaid', { rows_n: rows.length }))
     const checked = await ask<EditRow[]>((done) => <Review rows={rows} onDone={(r) => done(r, t('readGo'))} />)
     try {
       const saved = await confirmRows(studentId, checked)
@@ -554,7 +554,7 @@ export default function Flow() {
     /* grades: optional, never on the pass */
     await say(t('gradesAsk'))
     const [way, file] = await ask<['upload' | 'type' | 'skip', File | undefined]>((done) => (
-      <Grades onPick={(w, f) => done([w, f], w === 'upload' ? f?.name ?? '' : w === 'type' ? t('gradesType') : t('gradesSkip'))} />
+      <Grades onPick={(w, f) => done([w, f], w === 'upload' ? t('gradesUpload') : w === 'type' ? t('gradesType') : t('gradesSkip'))} />
     ))
     if (way === 'type') {
       await say(t('cgpaAsk', { cgpa_max: CGPA_MAX }))
@@ -566,10 +566,10 @@ export default function Flow() {
     } else if (way === 'upload' && file && draftId.current) {
       /* live: the file is read once the student exists (the route needs the id), see readTranscript below */
       keptFile.current = file
-      await say(t('readLater', { file_name: file.name }))
+      await say(t('readLater'))
     } else if (way === 'upload') {
       /* backend down: sample rows only, labelled as such */
-      await say(t('readSaid', { file_name: file?.name ?? 'the file', rows_n: SAMPLE_ROWS.length }))
+      await say(t('readSaid', { rows_n: SAMPLE_ROWS.length }))
       await ask<void>((done) => <Review sample rows={SAMPLE_ROWS} onDone={() => done(undefined, t('readGo'))} />)
       await say(t('readKept', { rows_n: SAMPLE_ROWS.length }))
     }

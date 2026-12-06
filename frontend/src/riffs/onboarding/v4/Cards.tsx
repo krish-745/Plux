@@ -15,7 +15,8 @@ import { cx } from '@/base/cx'
 import { GlassSlider } from '@/base/glass'
 import { RollingNumber } from '@/base/motion/RollingNumber'
 import { t } from './copy'
-import { ACCEPT, LETTERS, problem, ready, type EditRow } from './transcript'
+import { ACCEPT, problem, ready, type EditRow } from './transcript'
+import { TranscriptReview } from './TranscriptReview'
 import { HOUR_LABELS, HOURS_MAX, HOURS_MIN, fracHour, hourFrac, snapHour, GOALS, LEARN_BY, NOT_SURE, PROGRAMMES, TEACHABLE, VOICES, isOddTerm, pastCores, resultWords, type SubjectResult } from './script'
 
 const i = (n: number) => ({ '--i': n }) as CSSProperties
@@ -150,48 +151,24 @@ export function Grades({ onPick }: { onPick: (way: 'upload' | 'type' | 'skip', f
 export function Review({ rows: first, sample, onDone, onType }: { rows: EditRow[]; sample?: boolean; onDone: (rows: EditRow[]) => void; onType?: () => void }) {
   const [rows, setRows] = useState(first)
   const set = (id: number, patch: Partial<EditRow>) => setRows((all) => all.map((r) => (r.id === id ? { ...r, ...patch } : r)))
-  const num = (v: string) => (v === '' || Number.isNaN(Number(v)) ? null : Number(v))
   const blocked = rows.find((r) => problem(r))
   return (
     <Card label="Transcript rows">
       {sample && <span className="v2-card-label">{t('readSample')}</span>}
-      <table className="v2-rows">
-        <tbody>
-          {rows.map((r, n) => (
-            <tr key={r.id} style={i(n)} data-low={r.low || undefined}>
-              <td>
-                {sample ? `Sem ${r.term}` : (
-                  <select aria-label="Semester" value={r.term ?? ''} onChange={(e) => set(r.id, { term: num(e.target.value) })}>
-                    <option value="">Sem ?</option>
-                    {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((s) => <option key={s} value={s}>Sem {s}</option>)}
-                  </select>
-                )}
-              </td>
-              <td>
-                {sample ? r.name || r.code : (
-                  <>
-                    <input aria-label="Course code" value={r.code} onChange={(e) => set(r.id, { code: e.target.value })} size={9} />
-                    {r.name && <span className="v2-card-label"> {r.name}</span>}
-                  </>
-                )}
-                {!sample && (r.notes.length ? r.notes : [problem(r)].filter(Boolean) as string[]).map((n2) => <div key={n2} className="v2-card-label">{n2}</div>)}
-              </td>
-              <td className="v2-num">
-                {!sample && <input aria-label="Credits" type="number" min={0} step={0.5} value={r.credits ?? ''} onChange={(e) => set(r.id, { credits: num(e.target.value) })} style={{ width: 52 }} />}
-              </td>
-              <td className="v2-num">
-                {r.noGrade ? 'Pass' : sample ? r.grade : (
-                  <select aria-label="Grade" value={r.grade} onChange={(e) => set(r.id, { grade: e.target.value as EditRow['grade'] })}>
-                    <option value="">{r.raw ? `Read ${r.raw}` : 'Grade'}</option>
-                    {LETTERS.map((l) => <option key={l} value={l}>{l}</option>)}
-                  </select>
-                )}
-              </td>
-              {!sample && <td><button type="button" className="pill ghosted matte" aria-label={`Drop ${r.code}`} onClick={() => setRows((all) => all.filter((x) => x.id !== r.id))}>Drop</button></td>}
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      {sample ? (
+        <table className="v2-rows">
+          <tbody>
+            {rows.map((r, n) => (
+              <tr key={r.id} style={i(n)}>
+                <td>{`Sem ${r.term}`}</td>
+                <td>{r.name || r.code}</td>
+                <td className="v2-num" />
+                <td className="v2-num">{r.noGrade ? 'Pass' : r.grade}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ) : <TranscriptReview rows={rows} onEdit={set} onDrop={(id) => setRows((all) => all.filter((x) => x.id !== id))} />}
       {blocked && !sample && <span className="v2-card-label">{t('readFix')}</span>}
       <div className="v2-row">
         <Go onClick={() => onDone(rows)} off={!sample && !ready(rows)}>{t('readGo')}</Go>
