@@ -251,6 +251,10 @@ def _programme_violations(plan: dict, profile: StudentProfile, kg: KnowledgeGrap
             have = sum(1 for o in opts if o in placed or o in done)
             if any(cur <= t <= last for t in terms) and have < size and slot not in declared:
                 v.append(f"elective group {slot} needs {size} courses, but {have} are taken or planned")
+            tracks = getattr(kg, "slot_tracks", {}).get(slot)
+            mine = {o for o in opts if o in placed or o in done}
+            if tracks and mine and not any(mine <= set(cs) for cs in tracks.values()):
+                v.append(f"elective group {slot} mixes tracks: {', '.join(sorted(mine))}")
             continue
         sem = kg.courses[opts[0]].semester
         if sem is None or not cur <= sem <= last or any(o in done for o in opts):
