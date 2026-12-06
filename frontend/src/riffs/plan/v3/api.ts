@@ -65,6 +65,11 @@ export async function loadPlan() {
   }
 }
 
+/** A free time or a class time for the planner (POST /api/calendar/student/{sid}/slots). weekday 0 is Monday
+ *  (calendar_research.WEEKDAYS); minutes are from midnight. */
+export const addSlot = (slot: { kind: 'free' | 'class'; weekday: number; start_minute: number; end_minute: number; course_id?: string }) =>
+  post(`/api/calendar/student/${sid()}/slots`, slot)
+
 /** Ask again after a change (a goal switch, a put-back, an exam added) and put the answer in the store. */
 export async function reloadPlan() {
   const live = await loadPlan()
