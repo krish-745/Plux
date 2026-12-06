@@ -658,6 +658,64 @@ class World:
             self._event_id = max(self._event_id, event.event_id)
             return receipt
 
+    def apply_strength_check(self, sid: str, check_id: str, answers: list[dict], reason: str) -> dict:
+        """A graded strength test-out for a student who already has a record (the onboarding replay's Prove it):
+        each answer is check evidence on its own question's topic, dated the student's today, like a restart check.
+        It moves the topic's estimate, never practice proof. Then the plan is re-composed, and the plan log says
+        why, in one PG transaction. One per check_id: a second call returns the first receipt."""
+        from prototype.api import planlog
+
+        with self.lock:
+            prior = self.strength_receipt(sid, check_id)
+            if prior:
+                return {**prior["receipt"], "already": True}
+            now = self._at(sid)
+            before = planlog.inputs_of(self, sid)
+            db_conn = self.store.db
+            old = self.latest(sid)[1]
+            explanation_count = len(self.buddy.explanations)
+            try:
+                event = None
+                for answer in answers:
+                    item = self.kg.resources[answer["item_id"]]
+                    event, _, _ = self.store.append_event(EvidenceEvent(
+                        student_id=sid, event_id=0, node_id=item.micro, item_id=item.id,
+                        signal_type="diagnostic_quiz", raw_score=100 if answer["correct"] else 0,
+                        time_spent_mins=answer["seconds"] / 60, expected_time_mins=max(1, item.minutes),
+                        timestamp_days=now, calibration_check=check_id,
+                    ), commit=False)
+                if event is None:
+                    raise ValueError("a strength check needs at least one answer")
+                plan = self.buddy._compose(sid, self.buddy._kept_macro(sid, old), old.get("remediation", {}),
+                                           old.get("decisions", {}))
+                out = self.buddy._finish(sid, plan, "NO_TRIGGER", reason, event.event_id, {}, [],
+                                         record_edit=True, commit=False)
+                receipt = {"status": "completed", "check_id": check_id, "asked": len(answers),
+                           "right": sum(bool(a["correct"]) for a in answers), "version": out["version"],
+                           "topics": sorted({self.kg.resources[a["item_id"]].micro for a in answers})}
+                db_conn.execute(
+                    "INSERT INTO public.p1_plan_meta "
+                    "(student_id, version, origin, kind, control, inputs_before, inputs_after, payload, day) "
+                    "VALUES (?, ?, 'evidence', 'evidence', 'log_only', ?::jsonb, ?::jsonb, ?::jsonb, ?)",
+                    (sid, out["version"], json.dumps(before), json.dumps(planlog.inputs_of(self, sid)),
+                     json.dumps({"receipt": receipt, "strength_check": check_id}), now),
+                )
+                db_conn.commit()
+            except Exception:
+                db_conn.rollback()
+                self.store.forget_cached(sid)
+                del self.buddy.explanations[explanation_count:]
+                raise
+            self._event_id = max(self._event_id, event.event_id)
+            return receipt
+
+    def strength_receipt(self, sid: str, check_id: str) -> dict | None:
+        with db.cursor() as cur:
+            cur.execute("SELECT payload FROM p1_plan_meta WHERE student_id = %s AND payload->>'strength_check' = %s",
+                        (sid, check_id))
+            row = cur.fetchone()
+        return row["payload"] if row else None
+
     def restart_receipt(self, sid: str, check_id: str) -> dict | None:
         with db.cursor() as cur:
             cur.execute("SELECT payload FROM p1_plan_meta WHERE student_id = %s AND kind = 'restart' "

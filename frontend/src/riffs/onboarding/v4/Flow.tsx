@@ -35,7 +35,7 @@ import Talk, { type Composer, type Msg } from './Talk'
 import Pass from '@/base/pass/Pass'
 import Diagnostic, { type DiagView } from './Diagnostic'
 import {
-  answerCheck, answerTestout, backgroundValue, checkAnswerBody, finishLive, goalsValue, nextCheck, nextTestout, options as loadOptions, pastCoresLive, rememberStudent, saveStep, saveTeach, teachableLive, teachCode,
+  answerCheck, answerTestout, applyTestout, backgroundValue, checkAnswerBody, finishLive, goalsValue, nextCheck, nextTestout, options as loadOptions, pastCoresLive, rememberStudent, saveStep, saveTeach, teachableLive, teachCode,
   sharpenValue, skipCheck, startDraft, toCheckItem, within, type Options, type PastCore
 } from './api'
 
@@ -525,6 +525,11 @@ export default function Flow() {
         const proof = testoutProof(answers)
         p.current.proof = proof
         const right = answers.filter(isRight).length
+        /* a replay's live test-out counts on the student's own record (testout/apply); a new student's counts at finish */
+        let onRecord = false
+        if (route && td && pilotSid.current && answers.length) {
+          try { onRecord = Boolean(await within(applyTestout(td), 20000)); alive(run) } catch (e) { if (e === ABORT) throw e }
+        }
         if (proof === 'proven') {
           stamp({ teach: { topic, proven: true } }, 'firstTry')
           await say(t('teachProven', { topic }))
@@ -534,6 +539,7 @@ export default function Flow() {
           setFace((f) => ({ ...f, teach: undefined }))
           await say(t('teachFresh', { topic }))
         }
+        if (onRecord) await say(t('teachRecord'))
       }
     } else {
       await say(t('teachNoneSaid', { lesson_mins: LESSON_MINS }))

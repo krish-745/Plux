@@ -71,6 +71,7 @@ export const DECK = {
   teachProven: { moment: 'celebration', text: '{topic}: proven. You hold a proof before telling me a single plan.' },
   teachClose: { moment: 'plux', text: '{right_n} of {n} on {topic}. It starts your trail as in progress.' },
   teachFresh: { moment: 'plux', text: '{topic} starts at the beginning, then. Good to know before planning.' },
+  teachRecord: { moment: 'plux', text: 'That’s on your record now, and your plan has taken it in. History shows the change.' },
   teachNoneSaid: { moment: 'plux', text: 'Fine. Your first lesson is a {lesson_mins}-minute one, with a check at the end.' },
   teachUnknown: { moment: 'plux', text: 'I can’t check that one yet. Pick the closest, or skip.' },
 

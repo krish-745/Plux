@@ -120,3 +120,31 @@ def test_a_walk_through_replay_asks_the_same_test_out_and_leaves_the_student_alo
         runs.append(asked)
     assert runs[0] == runs[1]
     assert evidence() == before
+
+
+def test_a_replay_test_out_goes_on_the_replayed_students_record_once(client):
+    """The replay's Prove it counts for the walk-through student: applied, its answers are check evidence on their
+    record (the estimate for each topic moves and the plan is re-composed, with a log entry), once per course."""
+    from prototype.api.config import DEMO_STUDENTS
+
+    sid = DEMO_STUDENTS[0]
+    d = client.post(O).json()["id"]
+    _patch(client, d, "background", {"programme": PROGRAMME, "semester": 3})
+    code = client.get(f"{O}/{d}/teachable").json()["subjects"][0]["code"]
+    assert client.post(f"{O}/{d}/teach", json={"code": code}).status_code == 200
+    _testout(client, d)
+    assert client.post(f"{O}/{d}/testout/apply").status_code == 409, "a draft that isn't a replay goes on no record"
+
+    d = client.post(O).json()["id"]
+    _patch(client, d, "background", {"programme": PROGRAMME, "semester": 3})
+    assert client.post(f"{O}/{d}/teach", json={"code": code, "replay_of": sid}).status_code == 200
+    assert client.post(f"{O}/{d}/testout/apply").status_code == 409, "the test-out comes first"
+    _testout(client, d)
+    model_before = client.get(f"/api/students/{sid}/model").json()
+    r = client.post(f"{O}/{d}/testout/apply")
+    assert r.status_code == 200, r.text
+    got = r.json()
+    assert got["student_id"] == sid and got["asked"] == 3 and got["right"] == 3 and got["topics"]
+    assert client.get(f"/api/students/{sid}/model").json() != model_before, "the answers move the student's estimates"
+    again = client.post(f"{O}/{d}/testout/apply").json()
+    assert again["already"] and again["version"] == got["version"], "once per course"

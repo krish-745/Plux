@@ -195,6 +195,36 @@ def testout_answer(draft_id: str, body: O.CheckAnswer) -> dict:
             "sources": reveal.get("sources", [])}
 
 
+@router.post("/{draft_id}/testout/apply")
+def testout_apply(draft_id: str) -> dict:
+    """A replay's finished test-out goes on the replayed student's own record (the onboarding replay of a walk-through
+    student, `replay_of`). A new student's test-out is written at finish instead; a replay never finishes, so this
+    is where its answers count. They are graded check evidence on each question's topic, dated the student's today:
+    they move the estimates and re-plan, never practice proof (World.apply_strength_check). Once per student and
+    course until the next reset: a second replay returns the first receipt."""
+    from prototype.api.config import DEMO_STUDENTS
+
+    d = O._open(draft_id)
+    facts = dict(d["facts"] or {})
+    teach = (facts.get("teach") or {}).get("value") or {}
+    sid, code = teach.get("replay_of"), teach.get("code")
+    if not sid or sid not in DEMO_STUDENTS:
+        raise HTTPException(409, "only a walk-through student's replay goes on a record; a new student's goes at finish")
+    ts = _testout(facts)
+    asked = ts.get("asked") or []
+    if not ts.get("done") or not asked:
+        raise HTTPException(409, "finish the test-out first")
+    w = world()
+    if sid not in set(w.student_ids):
+        raise HTTPException(404, f"{sid} isn't loaded")
+    name = _subject(w, code).name
+    right = sum(1 for a in asked if a["correct"])
+    receipt = w.apply_strength_check(
+        sid, f"strength:{code}", [{"item_id": a["item_id"], "correct": a["correct"], "seconds": a["seconds"]} for a in asked],
+        f"You took a {len(asked)}-question check on {name} and got {right} right.")
+    return {**receipt, "student_id": sid, "code": code, "name": name}
+
+
 def testout_answers(facts: dict) -> list[dict]:
     """The test-out's graded answers, for `finish` to write as placement evidence."""
     return list(_testout(facts).get("asked") or [])

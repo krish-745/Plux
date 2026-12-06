@@ -41,6 +41,8 @@ export const saveTeach = (id: string, code: string | null, replayOf?: string) =>
   post<{ saved: string; code: string | null }>(`${at(id)}/teach`, replayOf ? { code, replay_of: replayOf } : { code })
 export const nextTestout = (id: string) => post<Record<string, unknown>>(`${at(id)}/testout/next`)
 export const answerTestout = (id: string, body: CheckAnswerBody) => post<Record<string, unknown>>(`${at(id)}/testout/answer`, body)
+/** A replay's finished test-out onto the replayed student's own record (check evidence; re-plans; once per course). */
+export const applyTestout = (id: string) => post<{ right: number; asked: number; version: number; already?: boolean }>(`${at(id)}/testout/apply`)
 export interface CheckAnswerBody { item_id: string; response: number | number[] | string | null; dont_know: boolean; seconds: number }
 export const answerCheck = (id: string, body: CheckAnswerBody) => post<Record<string, unknown>>(`${at(id)}/check/answer`, body)
 export const skipCheck = (id: string) => post<Record<string, unknown>>(`${at(id)}/check/skip`)
