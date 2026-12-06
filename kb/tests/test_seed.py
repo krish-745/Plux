@@ -14,7 +14,7 @@ load_seed). The common graph holds the first year and the IDE/HSS pool, loaded o
 import json
 import re
 import sys
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 from struct import pack
 
@@ -206,6 +206,9 @@ def test_seeds_share_a_database(test_dsn, request):
     # the planner can read from Postgres what it reads from each programme's out/graph.json (realdata.build_seed)
     skills = {r[0]: r[1:] for r in c.execute("SELECT id, name, course_id, source FROM kg_skills")}
     courses = {r[0]: r[1:] for r in c.execute("SELECT id, name, course_type, semester, ltpc, credits FROM kg_courses")}
+    coverage = defaultdict(set)
+    for node_id, course_id in c.execute("SELECT node_id, course_id FROM kg_node_courses"):
+        coverage[node_id].add(course_id)
     # The exported graph keeps Python floats while PostgreSQL stores a 32-bit real.
     def real_weight(value):
         return None if value is None else pack("!f", value)
@@ -216,8 +219,14 @@ def test_seeds_share_a_database(test_dsn, request):
     for out in ("cs/cse", "cs/aids", "me/me"):
         g = json.loads((REPO / "kg" / out / "out" / "graph.json").read_text(encoding="utf-8"))
         leaves = {n["id"]: (n["name"], n["course_id"], n["source"]) for n in g["nodes"] if n.get("is_leaf")}
-        assert {i: skills.get(i) for i in leaves} == leaves, out
         want = {x["course_id"]: (x["course_name"], x["course_type"], x["semester"], x["ltpc"], x["credits"]) for x in g["courses"]}
+        projected = {}
+        for i in leaves:
+            name, home, source = skills[i]
+            if home not in want:
+                home = min(coverage[i].intersection(want))
+            projected[i] = name, home, source
+        assert projected == leaves, out
         assert {i: courses.get(i) and (*courses[i][:4], float(courses[i][4])) for i in want} == want, out
         # every link, with its weight where graph.json has one (requires, covers, tests, needs, derived_from, part_of)
         bad = [(e["from"], e["to"]) for e in g["edges"] if (e["from"], e["to"], e["type"]) not in edges
