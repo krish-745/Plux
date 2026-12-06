@@ -41,9 +41,18 @@ def _phone_run(run: str) -> bool:
             or ("\n" not in run and all(len(g) == 1 for g in groups)))
 
 
+# 6 Dec: a phone word and two number words only count inside one sentence. A week plan with "call stack", "call
+# trees" and "call and return" plus "one-variable" and "in one go" on other lines was swapped for the fallback.
+SENTENCE = re.compile(r"[\n!?;]|\.(?:\s|$)")
+
+
+def _spelled_phone(text: str) -> bool:
+    return any(PHONE_WORDS.search(s) and len(NUMBER_WORDS.findall(s)) >= 2 for s in SENTENCE.split(text))
+
+
 def model_phone(text: str) -> bool:
     """Reject common representations; this is not a complete semantic guarantee."""
     normalized = "".join(c for c in unicodedata.normalize("NFKC", text) if unicodedata.category(c) != "Cf")
     normalized = DATE.sub(_date, normalized)
     return bool(any(_phone_run(m.group()) for m in DIGIT_RUN.finditer(normalized)) or PHONE_LIKE.search(normalized) or
-                (PHONE_WORDS.search(normalized) and len(NUMBER_WORDS.findall(normalized)) >= 2))
+                _spelled_phone(normalized))
