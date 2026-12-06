@@ -36,7 +36,6 @@
 \setcounter{page}{1}
 
 \section{Sources and shape}
-\vspace*{-3mm}
 \lede{Every course, note and question in Plux traces back to a hashed source file,
 and every plan is checked against rules taken from the institute's own documents.
 This report covers what we collected, how it is shaped, how we checked it, and
@@ -78,8 +77,8 @@ Catalogue counts include electives, and programmes share courses.
 \toprule
 \thead{Programme} & \thead{Cat.} & \thead{Notes} & \thead{Papers} & \thead{Tut.} & \thead{Asg.} \\
 \midrule
-Computer Science & 129 & 30 & 29 & 5 & 3 \\
-AI and Data Sci. & 126 & 30 & 30 & 5 & 3 \\
+CSE & 129 & 30 & 29 & 5 & 3 \\
+AI \& DS & 126 & 30 & 30 & 5 & 3 \\
 Mechanical & 111 & 29 & 27 & 13 & 13 \\
 Economics & 108 & 24 & 21 & 8 & 8 \\
 \bottomrule
@@ -171,7 +170,6 @@ the id cannot drift from the file.}
 \end{minipage}
 
 \section{How we checked it}
-\vspace*{-3mm}
 \begin{multicols}{2}
 \subsection{Release gates on every question}
 When the bank is packaged, each item passes gates (Table~\ref{tab:d-gates}). G1
@@ -221,7 +219,6 @@ archived Q\&A records. The seed also carries 55 MIT OpenCourseWare solution link
 each with publisher, licence and retrieval date.
 \src{\texttt{docs/data-completeness-report.md} (2 December 2026).}
 
-\vfill\columnbreak
 \subsection{Reading a student's record}
 A student's record comes from their transcript. At onboarding Plux reads a PDF or
 a phone photo into course code, term, credits and grade, and the student confirms
@@ -254,7 +251,6 @@ stem rows had empty text. The export now stops instead of writing empty text.
 \end{multicols}
 
 \section{Profiles and storage}
-\vspace*{-3mm}
 \begin{multicols}{2}
 \subsection{Student profiles, built truth first}
 No real student's data is in the submission. \texttt{data/student\_profiles.json}
@@ -298,30 +294,21 @@ warnings are courses without a grade point, for students who did not share a
 transcript. The set under-represents goal change: 23 of 169 profiles, against 49 of
 92 survey respondents.
 
+\columnbreak
 \subsection{Where each kind of data lives}
-Live state sits in one PostgreSQL 16 database with pgvector, and everything it
-starts from is a plain file (Table~\ref{tab:d-where}). Vectors carry the hash of
-the text they embed, so a stale one is caught and nothing is re-embedded at start.
-An edit in Adminer or the admin page triggers re-processing.
-
-
-\begin{coltab}{Where the data in the submission lives.}{tab:d-where}
-\begin{tabularx}{\linewidth}{@{}L{19mm} Y@{}}
-\toprule
-\thead{Data} & \thead{Where} \\
-\midrule
-Graphs & \texttt{kg/<graph>/}: skills, questions, notes, edges, goals \\
-Course facts & \texttt{course\_facts.json}: offerings, derived prerequisites \\
-Embeddings & \texttt{vectors/}: 768 dimensions, hashed against their text \\
-Sources & \texttt{data/sources.csv}: hash, date, licence \\
-Profiles & \texttt{student\_profiles.json}, dictionary, tags \\
-Live state & PostgreSQL: plans, evidence, memory, model calls \\
-Editing & Adminer (\texttt{127.0.0.1:8080}), the admin page \\
-Reset & \texttt{POST /api/admin/reset} \\
-\bottomrule
-\end{tabularx}
+Live state sits in one PostgreSQL 16 database with pgvector: plans, evidence,
+memory and every model call. Everything it starts from is a plain file. The graphs
+(skills, questions, notes, edges, goals) are in \texttt{prototype/seed\_data/kg/},
+course offerings and derived prerequisites in \texttt{course\_facts.json}, and
+768-dimension vectors in \texttt{vectors/}, each hashed against the text it embeds,
+so a stale one is caught and nothing is re-embedded at start. Sources are in
+\texttt{data/sources.csv} and profiles in \texttt{data/student\_profiles.json}.
+Adminer (\texttt{127.0.0.1:8080}) and the admin page edit the data and trigger
+re-processing; \texttt{POST /api/admin/reset} restores the seed.
 \src{\texttt{README.md}, \texttt{prototype/seed\_data/README.md} (v2-final).}
-\end{coltab}
+
+
+
 \end{multicols}
 
 \end{document}
