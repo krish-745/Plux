@@ -38,7 +38,7 @@
 \let\scriptsize\normalsize \let\tiny\normalsize
 \linespread{1.15}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{4.5pt plus 0.5pt}
+\setlength{\parskip}{3.2pt plus 0.6pt}
 \setlength{\emergencystretch}{2.5em}
 \frenchspacing % one space after a full stop; narrow columns otherwise open rivers
 \tolerance=1600
@@ -60,7 +60,6 @@
 \newcommand{\plxdocname}{Plux}
 \newcommand{\plxdoc}[1]{\renewcommand{\plxdocname}{#1}}
 \AtBeginDocument{\providecommand{\teamcode}{IIT\_5709}}
-\newcommand{\plx@secmark}{}
 \newcommand{\plxfoot}{\begin{tikzpicture}[remember picture,overlay]
   \node[anchor=south west,inner sep=0pt] at (current page.south west) {\includegraphics[width=210mm,height=9.6mm]{sys/foot}};
   \node[anchor=south east,inner sep=0pt,font=\plxLabel,text=plxInk] at ([xshift=-17mm,yshift=10.6mm]current page.south east) {\thepage};
@@ -68,65 +67,113 @@
 \pagestyle{fancy}\fancyhf{}
 \renewcommand{\headrulewidth}{0.2mm}
 \renewcommand{\headrule}{{\color{plxRule}\hrule height\headrulewidth}}
-\fancyhead[L]{\plxLabel\color{plxInk}\plx@secmark}
+\fancyhead[L]{\plxLabel\color{plxInk}\leftmark}
 \fancyhead[R]{\plxNote\color{plxInk2}\plxdocname\enspace\textperiodcentered\enspace Team \teamcode}
 \fancyfoot[C]{\plxfoot}
 \fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\plxfoot}}
-\renewcommand{\sectionmark}[1]{\gdef\plx@secmark{{\color{plxAcc}\thesection}\enspace #1}}
+\renewcommand{\sectionmark}[1]{\markboth{{\protect\color{plxAcc}\thesection}\enspace #1}{{\protect\color{plxAcc}\thesection}\enspace #1}}
 
 % ---------------- headings ----------------
 % Section: the frozen dark head (DESIGN.md s6), full width, bleeding to both
 % page edges, with the section's torn animal panel (img/sys/head-<key>.png):
 % kicker, title, one-line lede from heads.tex. Subsection: claim rows (s9),
 % the key number from claims.tex on the heading row, hairline below.
-\RequirePackage{needspace,etoolbox,cuted}
-\setlength\stripsep{0pt}
-% cuted v2.0 swaps #1 and ##1 in \check@floats, so a strip on a page with a
-% column float at its top crashes (\advance on a float box). Corrected copy:
-\def\check@floats#1{\begingroup\global#1\z@
-  \def\@elt##1{\setbox\@tempboxa\vbox{\copy ##1\vskip\floatsep}\global\advance#1 by\ht\@tempboxa}%
-  \ifx\@toplist\@empty\else\@toplist\fi\ifx\@botlist\@empty\else\@botlist\fi\endgroup}
+\RequirePackage{needspace,etoolbox}
 \newcommand{\hl}[1]{{\color{plxAccD}#1}}
 \newcommand{\sechead}[2]{\expandafter\gdef\csname plx@lede@\detokenize{#1}\endcsname{#2}}
 \newcommand{\secimg}[2]{\expandafter\gdef\csname plx@img@\detokenize{#1}\endcsname{#2}}
 \newcommand{\claim}[3]{\expandafter\gdef\csname plx@claim@\detokenize{#1}\endcsname{{#2}{#3}}}
 \newcommand{\plx@kicker}{Section}
 \newcommand{\plxkicker}[1]{\renewcommand{\plx@kicker}{#1}}
-\newlength{\plx@lm}
+% The band is a real page header: every \section opens a new page whose top
+% 31 mm is the dark head (full bleed), drawn as an overlay; that page has no
+% running head. Body text starts 6 mm under the band.
+\newlength{\plx@drop}\newsavebox{\plx@ledebox}
+% Top-float limits stay at zero until the opener page itself has shipped
+% (LaTeX picks the next page's top floats right after a shipout).
+\gdef\plx@openpg{-1}\gdef\plx@restore{0}
+\AddToHook{shipout/before}{\ifnum\c@page=\plx@openpg\relax\gdef\plx@restore{1}\fi}
+\AddToHook{shipout/after}{\if1\plx@restore\setcounter{topnumber}{3}\setcounter{dbltopnumber}{2}\gdef\plx@restore{0}\gdef\plx@openpg{-1}\fi}
 \newcommand{\plx@band}[2]{% #1 number text, #2 title
-  \setlength{\plx@lm}{\dimexpr1in+\hoffset+\oddsidemargin\relax}%
   \ifcsname plx@img@\detokenize{#2}\endcsname\edef\plx@i{\csname plx@img@\detokenize{#2}\endcsname}\else\def\plx@i{adapt}\fi
-  \noindent\makebox[\textwidth][l]{\hspace*{-\plx@lm}\begin{tikzpicture}[inner sep=0pt]
-    \node[anchor=north west] at (0,0) {\includegraphics[width=210mm,height=31mm]{sys/head-\plx@i}};
-    \node[anchor=base west,font=\plxLabel,text=plxAccD] at (17mm,-9.6mm) {\plx@kicker\if\relax\detokenize{#1}\relax\else\ #1\fi};
-    \node[anchor=base west,font=\plxLabel\fontsize{24}{24}\selectfont,text=plxHeadInk] at (16.6mm,-18.8mm) {#2};
+  \sbox\plx@ledebox{}\ifcsname plx@lede@\detokenize{#2}\endcsname
+    \sbox\plx@ledebox{\plxLabel\fontsize{14}{14}\selectfont\color{plxHeadInk}\csname plx@lede@\detokenize{#2}\endcsname}%
+    \ifdim\wd\plx@ledebox>134mm\sbox\plx@ledebox{\resizebox{134mm}{!}{\usebox\plx@ledebox}}\fi\fi
+  \begin{tikzpicture}[remember picture,overlay,inner sep=0pt]
+    \node[anchor=north west] at (current page.north west) {\includegraphics[width=210mm,height=31mm]{sys/head-\plx@i}};
+    \node[anchor=base west,font=\plxLabel,text=plxAccD] at ([xshift=17mm,yshift=-9.6mm]current page.north west) {\plx@kicker\if\relax\detokenize{#1}\relax\else\ #1\fi};
+    \node[anchor=base west,font=\plxLabel\fontsize{24}{24}\selectfont,text=plxHeadInk] at ([xshift=16.6mm,yshift=-18.8mm]current page.north west) {#2};
     \ifcsname plx@lede@\detokenize{#2}\endcsname
-    \node[anchor=base west,font=\plxLabel\fontsize{14}{14}\selectfont,text=plxHeadInk] at (17mm,-26.2mm) {\csname plx@lede@\detokenize{#2}\endcsname};\fi
-  \end{tikzpicture}}\par}
+    \node[anchor=base west] at ([xshift=17mm,yshift=-26.2mm]current page.north west) {\usebox\plx@ledebox};\fi
+  \end{tikzpicture}}
+\fancypagestyle{opener}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\plxfoot}}
 \titleformat{\section}[block]{}{}{0pt}{\@gobble}
 \titleformat{name=\section,numberless}[block]{}{}{0pt}{\@gobble}
 \titlespacing*{\section}{0pt}{0pt}{0pt}
 \let\plx@oldsection\section
-\newcommand{\plx@sechead}[2]{% #1 star?, #2 title
-  \if@twocolumn
-    \begin{strip}\vspace*{2mm}\plx@band{#1}{#2}\vspace*{6mm}\end{strip}%
-  \else
-    \ifdim\pagetotal>0pt\vspace{6mm}\fi\needspace{60mm}\plx@band{#1}{#2}\vspace{5mm}%
-  \fi}
+% Opening a section never flushes waiting floats (no \clearpage): we move to
+% the next page, keep floats off its top area (the band is there), shorten its
+% columns by \plx@drop and shift the page body down by the same amount at
+% shipout (\@texttop), so both columns start under the band.
+\newcommand{\plx@open}[3]{% #1 hidden section call, #2 number, #3 title
+  \par
+  \setcounter{topnumber}{0}\setcounter{dbltopnumber}{0}%
+  \ifdim\pagegoal=\maxdimen\else\newpage\fi
+  \if@twocolumn\if@firstcolumn\else\null\newpage\fi\fi
+  % If the page was already started, LaTeX may have put waiting floats on its
+  % top; send them back to the queue so nothing sits under the band.
+  \ifdim\pagegoal=\maxdimen
+    \xdef\@deferlist{\@dbltoplist\@toplist\@deferlist}%
+    \global\let\@dbltoplist\@empty\global\let\@toplist\@empty
+    \global\@colht\textheight\global\@colroom\@colht\global\vsize\@colroom
+  \fi
+  % no float may take the top of either column on the opener page: restore
+  % the limits only once that page has shipped
+  \xdef\plx@openpg{\the\c@page}%
+  \setlength{\plx@drop}{\dimexpr36mm-\topskip-1in-\voffset-\topmargin-\headheight-\headsep+2.6mm\relax}%
+  \ifdim\plx@drop<0pt\setlength{\plx@drop}{0pt}\fi
+  \global\advance\@colroom-\plx@drop \global\advance\@colht-\plx@drop \global\advance\vsize-\plx@drop
+  \xdef\@texttop{\noexpand\vskip\the\plx@drop\relax\noexpand\global\noexpand\let\noexpand\@texttop\noexpand\relax}%
+  \thispagestyle{opener}%
+  % the band is drawn by a zero-size box, so text starts exactly at the drop:
+  % 5 mm under the 31 mm band
+  \vbox to\z@{\hbox{\plx@band{#2}{#3}}\vss}\nointerlineskip\vskip-\parskip
+  #1}
 \renewcommand{\section}{\@ifstar{\plx@ssec}{\plx@sec}}
-\newcommand{\plx@sec}[2][]{\plx@oldsection{#2}\plx@sechead{\thesection}{#2}\@afterheading}
-\newcommand{\plx@ssec}[1]{\plx@oldsection*{#1}\gdef\plx@secmark{#1}\plx@sechead{}{#1}\@afterheading}
-\newcommand{\plx@sub}[1]{\ifcsname plx@claim@\detokenize{#1}\endcsname
+% \plxplainsection: inside a group, \section* without the opener (the bibliography).
+\newcommand{\plxplainsection}{\let\section\plx@oldsection}
+\newcommand{\plx@sec}[2][]{\edef\plx@n{\number\numexpr\value{section}+1\relax}%
+  \plx@open{\plx@oldsection{#2}}{\plx@n}{#2}\@afterheading}
+\newcommand{\plx@ssec}[1]{\plx@open{\plx@oldsection*{#1}\markboth{#1}{#1}}{}{#1}\@afterheading}
+% Two-column reports group their sections into a few parts. \plxopener{title}
+% opens a page under the dark band (kicker "Part N"); \plxinflowsections turns
+% \section into an in-flow heading (number, title, hairline) so a rubric area
+% never leaves a page half empty.
+\newcounter{plxpart}
+\newcommand{\plxopener}[1]{\stepcounter{plxpart}\begingroup\plxkicker{Part}%
+  \plx@open{}{\theplxpart}{#1}\endgroup\@afterheading}
+\newcommand{\plxinflowsections}{%
+  \let\section\plx@inflow
+  \titleformat{\section}[block]{\plxDisplay\fontsize{15}{17.5}\selectfont\color{plxInk}\raggedright\hyphenpenalty=10000}%
+    {\color{plxAcc}\thesection}{0.45em}{}[\vspace{1.2pt}{\color{plxRule}\titlerule[0.2mm]}]%
+  \titleformat{name=\section,numberless}[block]{\plxDisplay\fontsize{15}{17.5}\selectfont\color{plxInk}\raggedright}{}{0pt}{}[\vspace{1.2pt}{\color{plxRule}\titlerule[0.2mm]}]%
+  \titlespacing*{\section}{0pt}{11pt plus 2pt minus 2pt}{4pt}}
+\newcommand{\plx@inflow}{\@ifstar{\plx@inflows}{\plx@inflown}}
+\newcommand{\plx@inflown}[2][]{\needspace{6\baselineskip}\plx@oldsection{#2}}
+\newcommand{\plx@inflows}[1]{\needspace{6\baselineskip}\plx@oldsection*{#1}\markboth{#1}{#1}}
+% Both paths (with or without a claim) sit the same: the heading row has no
+% depth, then 1.6 mm, the hairline, 1.6 mm, the text.
+\newcommand{\plx@sub}[1]{\setbox\z@\hbox to\linewidth{\ifcsname plx@claim@\detokenize{#1}\endcsname
     \expandafter\expandafter\expandafter\plx@claimrow\csname plx@claim@\detokenize{#1}\endcsname{#1}%
-  \else\parbox[b]{\linewidth}{\raggedright{\color{plxAcc}\thesubsection}\enspace#1}\fi
-  \par\vspace{1.2mm}{\color{plxRule}\hrule height 0.2mm}}
+  \else\parbox[b]{\linewidth}{\raggedright{\color{plxAcc}\thesubsection}\enspace#1}\fi}\dp\z@\z@
+  \box\z@\par\nointerlineskip\vspace{1.6mm}{\color{plxRule}\hrule height 0.2mm}\vspace{1.6mm}}
 \newcommand{\plx@claimrow}[3]{% number, label, title
   \parbox[b]{\dimexpr\linewidth-31mm}{\raggedright{\color{plxAcc}\thesubsection}\enspace#3}\hfill
-  \parbox[b]{30mm}{\raggedleft{\plxDisplay\fontsize{16}{17}\selectfont\color{plxInk}#1}\\[-0.4mm]{\plxNote\normalsize\color{plxInk2}#2}}}
+  \parbox[b]{30mm}{\raggedleft{\plxDisplay\fontsize{14}{15}\selectfont\color{plxInk}#1}\\[-0.8mm]{\plxNote\normalsize\color{plxInk2}#2}}}
 \titleformat{\subsection}[block]{\plxLabel\fontsize{12.5}{14.5}\selectfont\color{plxInk}\hyphenpenalty=10000}{}{0pt}{\plx@sub}
 \titleformat{name=\subsection,numberless}[block]{\plxLabel\fontsize{12.5}{14.5}\selectfont\color{plxInk}\raggedright\hyphenpenalty=10000}{}{0pt}{}
 \titleformat{\paragraph}[runin]{\plxLabel\color{plxInk}}{}{0pt}{}[.\enspace]
-\titlespacing*{\subsection}{0pt}{12pt plus 2pt minus 2pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 2pt}{0pt}
 \titlespacing*{\paragraph}{0pt}{5pt}{0pt}
 
 % \weight{15\%}{Personalisation}: the quiet line under a section title that
@@ -175,16 +222,16 @@
 \DeclareCaptionFont{plxcap}{\plxNote}
 \captionsetup{textfont={plxcap,color=plxInk2},labelfont={bf,color=plxInk},labelsep=quad}
 \captionsetup[figure]{skip=6pt}
-\setlength{\textfloatsep}{14pt plus 2pt minus 2pt}
-\setlength{\dbltextfloatsep}{14pt plus 2pt minus 2pt}
-\setlength{\floatsep}{12pt plus 2pt minus 2pt}
-\setlength{\dblfloatsep}{12pt plus 2pt minus 2pt}
-\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{11pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{11pt plus 2pt minus 2pt}
+\setlength{\floatsep}{9pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
 \setlength{\abovecaptionskip}{5pt}
 % Floats stay near their text: allow full top areas and dense float pages.
-\renewcommand{\topfraction}{0.92}\renewcommand{\dbltopfraction}{0.92}
-\renewcommand{\bottomfraction}{0.6}\renewcommand{\textfraction}{0.06}
-\renewcommand{\floatpagefraction}{0.82}\renewcommand{\dblfloatpagefraction}{0.82}
+\renewcommand{\topfraction}{0.85}\renewcommand{\dbltopfraction}{0.85}
+\renewcommand{\bottomfraction}{0.6}\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.75}\renewcommand{\dblfloatpagefraction}{0.75}
 \setcounter{topnumber}{3}\setcounter{dbltopnumber}{2}\setcounter{totalnumber}{4}
 
 % \screen{width}{image}{label}: a real UI screenshot in a slightly rounded

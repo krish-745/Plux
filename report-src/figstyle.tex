@@ -8,48 +8,50 @@
 %   node scripts/validate_palette.js "#2F66B8,#C9742A,#9A6FB0,#5E9440" --mode light   (all six checks PASS)
 \usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.geometric,shapes.misc}
 
-% ---------- primitives: the app's tokens ----------
-\definecolor{fsInkP}{HTML}{1E1E1E}    % --ground: text ink
-\definecolor{fsInk2P}{HTML}{5C5953}   % secondary text (7:1 on white)
-\definecolor{fsPaperP}{HTML}{F4F1EC}  % --paper: zones and soft ground
-\definecolor{fsWashP}{HTML}{E8E3DA}   % the empty share of a track
-\definecolor{fsRuleP}{HTML}{D6D0C6}   % the rare hairline
-\definecolor{fsBlueP}{HTML}{96C5F9}   % --c-blue
-\definecolor{fsBlueInkP}{HTML}{10264A}% --c-blue-ink
-\definecolor{fsSkyP}{HTML}{3A5F94}    % --sky-2 (strong blue)
-\definecolor{fsLavP}{HTML}{C8B3D3}    % --c-lav
-\definecolor{fsLavInkP}{HTML}{40242B} % --c-lav-ink
-\definecolor{fsLavDeepP}{HTML}{9A6FB0}
-\definecolor{fsMarP}{HTML}{C9742A}    % --c-mar
-\definecolor{fsMarInkP}{HTML}{5A3110}
-\definecolor{fsPisP}{HTML}{BED599}    % --c-pis
-\definecolor{fsPisInkP}{HTML}{254B3A} % --c-pis-ink
-\definecolor{fsPisDeepP}{HTML}{5E9440}
-\definecolor{fsNoteP}{HTML}{F9F2AE}   % --note
-\definecolor{fsRedP}{HTML}{C04A2C}    % stop / failed (reserved, never a series)
+% ---------- primitives: the report system's warm palette (report/cover/DESIGN.md s2) ----------
+% Series pass the dataviz validator on white:
+%   node validate_palette.js "#D9874A,#5A82BD,#B0568C,#3F9B74" --mode light   (all checks pass; s1 is
+%   under 3:1 on white, so s1 marks always carry a direct label)
+\definecolor{fsInkP}{HTML}{16171A}    % --ink
+\definecolor{fsInk2P}{HTML}{5A5D63}   % --ink2
+\definecolor{fsPaperP}{HTML}{F4EDE3}  % --callout: zones and soft ground
+\definecolor{fsWashP}{HTML}{ECE6DC}   % --wash: the empty share of a track
+\definecolor{fsRuleP}{HTML}{E2DDD3}   % --rule
+\definecolor{fsS1P}{HTML}{D9874A}     % --s1: data, "after", Plux's code
+\definecolor{fsS1InkP}{HTML}{5A3110}
+\definecolor{fsS2P}{HTML}{5A82BD}     % --s2: data, "before", the model
+\definecolor{fsS2InkP}{HTML}{10264A}
+\definecolor{fsS3P}{HTML}{B0568C}
+\definecolor{fsS4P}{HTML}{3F9B74}     % a pass, a proof
+\definecolor{fsS4InkP}{HTML}{1F4A38}
+\definecolor{fsPeopleP}{HTML}{8A8378} % people: warm neutral
+\definecolor{fsAccP}{HTML}{C2611A}    % --acc
+\definecolor{fsNoteP}{HTML}{F9F2AE}   % a sticky note
+\definecolor{fsRedP}{HTML}{C04A2C}    % --stop: refused / failed (reserved, never a series)
+% older primitive names, kept so every sheet still compiles
+\colorlet{fsBlueP}{fsS2P}\colorlet{fsBlueInkP}{fsS2InkP}\colorlet{fsSkyP}{fsS2P}
+\colorlet{fsMarP}{fsS1P}\colorlet{fsMarInkP}{fsS1InkP}\colorlet{fsLavP}{fsS3P}\colorlet{fsLavDeepP}{fsS3P}
+\definecolor{fsLavInkP}{HTML}{4A1F3A}\colorlet{fsPisP}{fsS4P}\colorlet{fsPisDeepP}{fsS4P}\colorlet{fsPisInkP}{fsS4InkP}
 
 % ---------- roles ----------
 \colorlet{fsInk}{fsInkP}\colorlet{fsInk2}{fsInk2P}\colorlet{fsRule}{fsRuleP}
 \colorlet{fsWash}{fsWashP}\colorlet{fsPaper}{fsPaperP}\colorlet{fsNote}{fsNoteP}
-% Diagram grammar: one meaning per colour, the same in every figure. Each role has
-%   <role>      the strong step (arrows, dots, the one loud card, text-on-white accents)
-%   <role>Soft  the pastel card fill (most boxes)
-%   <role>Ink   the text ink on that pastel
-%   decide = Plux's own code that decides     (blue, the app's accent)
-%   check  = a verifier, a proof, a pass      (pistachio)
-%   people = a student, reviewer or rater     (marigold)
-%   model  = the language model and context   (lavender)
+% Diagram grammar: one meaning per colour, the same in every figure.
+%   decide = Plux's own code that decides     (s1 orange, the report's data colour)
+%   model  = the language model and context   (s2 blue)
+%   check  = a verifier, a proof, a pass      (green)
+%   people = a student, reviewer or rater     (warm neutral)
 %   stop   = refused, failed, dropped         (red, always with a word or a cross)
-\colorlet{fsDecide}{fsSkyP}\colorlet{fsDecideSoft}{fsBlueP!55}\colorlet{fsDecideInk}{fsBlueInkP}
-\colorlet{fsCheck}{fsPisDeepP}\colorlet{fsCheckSoft}{fsPisP!60}\colorlet{fsCheckInk}{fsPisInkP}
-\colorlet{fsPeople}{fsMarP}\colorlet{fsPeopleSoft}{fsMarP!20}\colorlet{fsPeopleInk}{fsMarInkP}
-\colorlet{fsModel}{fsLavDeepP}\colorlet{fsModelSoft}{fsLavP!55}\colorlet{fsModelInk}{fsLavInkP}
+\colorlet{fsDecide}{fsS1P}\colorlet{fsDecideSoft}{fsS1P!22}\colorlet{fsDecideInk}{fsS1InkP}
+\colorlet{fsModel}{fsS2P}\colorlet{fsModelSoft}{fsS2P!22}\colorlet{fsModelInk}{fsS2InkP}
+\colorlet{fsCheck}{fsS4P}\colorlet{fsCheckSoft}{fsS4P!20}\colorlet{fsCheckInk}{fsS4InkP}
+\colorlet{fsPeople}{fsPeopleP}\colorlet{fsPeopleSoft}{fsWashP}\colorlet{fsPeopleInk}{fsInkP}
 \colorlet{fsStop}{fsRedP}\colorlet{fsStopSoft}{fsRedP!14}\colorlet{fsStopInk}{fsRedP!80!black}
-% Data series, fixed order, never cycled. One-message charts: the finding in fsS1, the rest fsMute.
-\colorlet{fsS1}{fsSkyP}\colorlet{fsS2}{fsMarP}\colorlet{fsS3}{fsLavDeepP}\colorlet{fsS4}{fsPisDeepP}
+% Data series, fixed order, never cycled: after/primary s1, before/secondary s2.
+\colorlet{fsS1}{fsS1P}\colorlet{fsS2}{fsS2P}\colorlet{fsS3}{fsS3P}\colorlet{fsS4}{fsS4P}
 \colorlet{fsMute}{fsInkP!22}
 % Sequential (one hue, light to dark) for darker-is-more cells.
-\colorlet{fsSeq1}{fsBlueP!30}\colorlet{fsSeq2}{fsBlueP!75}\colorlet{fsSeq3}{fsSkyP!75!fsBlueP}\colorlet{fsSeq4}{fsSkyP}
+\colorlet{fsSeq1}{fsS1P!22}\colorlet{fsSeq2}{fsS1P!50}\colorlet{fsSeq3}{fsS1P!80}\colorlet{fsSeq4}{fsAccP}
 
 % ---------- legacy names, mapped onto the roles so every older sheet follows ----------
 \colorlet{crNavy}{fsDecide}\colorlet{crPine}{fsCheck}\colorlet{crInk}{fsInk}\colorlet{crPaper}{fsPaper}
