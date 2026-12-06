@@ -69,6 +69,8 @@ function LiveSemester() {
   const lv = plan.live!
   const sems = lv.semester.semesters ?? []
   const cur = sems.find((x) => x.current) ?? sems.find((x) => x.semester === lv.degree.current_semester) ?? sems[0]
+  const minorOptions = lv.semester.minor_options?.minors.filter((option) => !option.excluded) ?? []
+  const eligibleCount = minorOptions.filter((option) => option.eligible).length
   const exams = lv.exams.list
   const today = lv.exams.today ?? lv.days.today ?? null
   const all = cur?.courses ?? []
@@ -99,6 +101,17 @@ function LiveSemester() {
       <Head title={`Sem ${cur?.semester ?? ''}, the stretch you’re in`} sub={<>{week}{exams.length ? <>{exams.length === 1 ? 'One exam' : `${exams.length} exams`} with a date{next ? `, the next on ${fmtDate(next)}` : ''}.</> : left.length ? <>{left.map((f) => `${f.label} from ${fmtDate(f.start)}`).join('; ')}.</> : <>No exam dates yet.</>}</>}>
         <button type="button" className="pill small" onClick={() => act.open({ k: 'terms' })}>Every semester</button>
       </Head>
+      {minorOptions.length > 0 && (
+        <details className="ps-minor-options">
+          <summary>Minor options · {eligibleCount} of {minorOptions.length} meet the application criteria</summary>
+          <p className="pl-note">Admission and course registration are separate steps.</p>
+          <ul>
+            {minorOptions.map((option) => (
+              <li key={option.minor}>{option.title} · {option.eligible ? 'Meets application criteria' : `Requires CGPA ${option.minimum}`}</li>
+            ))}
+          </ul>
+        </details>
+      )}
       <div className="ps-time" style={{ '--ps-today': wAt((tl?.week_now ?? 1) + 0.5) } as CSSProperties}>
         {start && (
           <div className="ps-grid ps-ruler">

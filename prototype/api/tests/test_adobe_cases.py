@@ -29,7 +29,7 @@ def test_an_infeasible_limit_is_refused_and_leaves_the_student_usable(client, re
     sid = registered_extra_course
     v0 = _sem(client, sid)["version"]
     r = client.post(f"/api/students/{sid}/profile", json={"credit_headroom": 0})
-    assert r.status_code == 422 and "No valid plan exists" in r.json()["detail"], r.text
+    assert r.status_code == 200 and "CREDIT_CAP_S" in r.json()["detail"]["blocked_by"], r.text
     assert _sem(client, sid)["version"] == v0  # nothing moved
     ok = client.post(f"/api/students/{sid}/profile", json={"hours_per_week": 6})  # and the student still plans
     assert ok.status_code == 200
@@ -37,18 +37,15 @@ def test_an_infeasible_limit_is_refused_and_leaves_the_student_usable(client, re
 
 def test_an_impossible_credit_limit_comes_with_the_best_valid_one(client, registered_extra_course):
     """PS rubric (Adaptation): say a request is not possible, and offer the best valid option."""
-    import re
-
     sid = registered_extra_course
     v0 = _sem(client, sid)["version"]
     r = client.post(f"/api/students/{sid}/profile", json={"credit_headroom": 0})
-    m = re.search(r"lowest credit limit that gives a valid plan is (\d+)", r.json()["detail"])
-    assert r.status_code == 422 and m, r.json()["detail"]
+    assert r.status_code == 200 and r.json()["error"] == "blocked", r.text
+    near = int(r.json()["detail"]["nearest"].split()[0])
     assert _sem(client, sid)["version"] == v0  # the search ran on copies only
-    near = int(m.group(1))
-    assert client.post(f"/api/students/{sid}/profile", json={"credit_headroom": near}).status_code == 200
     if near > 1:
-        assert client.post(f"/api/students/{sid}/profile", json={"credit_headroom": near - 1}).status_code == 422
+        assert client.post(f"/api/students/{sid}/profile", json={"credit_headroom": near - 1}).json()["error"] == "blocked"
+    assert "error" not in client.post(f"/api/students/{sid}/profile", json={"credit_headroom": near}).json()
 
 
 def test_weak_and_strong_scores_from_the_same_snapshot(client):
@@ -63,9 +60,13 @@ def test_weak_and_strong_scores_from_the_same_snapshot(client):
     assert _sem(client, sid)["version"] == v0  # copies only: the real student is untouched
 
 
-def test_elective_slots_can_be_reduced(client):
-    r = client.patch("/api/admin/edit/student/S028", json={"remaining_open_electives": 0})
-    assert r.status_code == 200, r.text
+def test_required_elective_slots_cannot_be_removed(client):
+    sid = "S037"
+    w = world()
+    before = (w.profile(sid), w.latest(sid), client.get(f"/api/students/{sid}/plan/week").json())
+    r = client.patch(f"/api/admin/edit/student/{sid}", json={"remaining_open_electives": 0})
+    assert r.status_code == 422 and "IDE elective" in r.json()["detail"], r.text
+    assert (w.profile(sid), w.latest(sid), client.get(f"/api/students/{sid}/plan/week").json()) == before
 
 
 @pytest.fixture
@@ -83,13 +84,15 @@ def registered_two_extra_courses(client, monkeypatch):
 def test_a_non_zero_infeasible_limit_names_the_computed_lowest(client, registered_two_extra_courses):
     """6.45: with the lowest workable limit at 2 or more, the limit just below it (not 0) is refused with that
     number, computed here independently with nearest_headroom; the number itself is accepted."""
-    from prototype.api.onboarding import ProfileUpdate, nearest_headroom
+    from prototype.api.onboarding import nearest_headroom
 
     sid = registered_two_extra_courses
     v0 = _sem(client, sid)["version"]
-    near = nearest_headroom(world(), sid, ProfileUpdate(credit_headroom=0))
+    w = world()
+    proposed = w.profile(sid).model_copy(update={"next_sem_credit_headroom": 0})
+    near = nearest_headroom(w, proposed, w.store.planning_states(sid))
     assert near is not None and near >= 2, near
     r = client.post(f"/api/students/{sid}/profile", json={"credit_headroom": near - 1})
-    assert r.status_code == 422 and f"valid plan is {near};" in r.json()["detail"], r.text
+    assert r.status_code == 200 and r.json()["detail"]["nearest"] == f"{near} credits", r.text
     assert _sem(client, sid)["version"] == v0
-    assert client.post(f"/api/students/{sid}/profile", json={"credit_headroom": near}).status_code == 200
+    assert "error" not in client.post(f"/api/students/{sid}/profile", json={"credit_headroom": near}).json()

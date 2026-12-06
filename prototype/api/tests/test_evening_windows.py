@@ -61,6 +61,40 @@ def test_fewer_hours_still_place_fewer_minutes():
     assert 0 < one < many
 
 
+def test_midweek_replan_places_selected_work_in_order_without_exceeding_windows():
+    sizes = [2, 13, 6, 17, 6, 17, 8, 12, 2, 6, 20, 6, 20, 12, 6, 5, 34, 12, 6, 6, 6, 6, 6, 6]
+    week = _week()
+    targets = [{"minutes": 10 if d["holiday"] else 34, "weight": 0.3 if d["holiday"] else 1.0}
+               for d in week["days"]]
+    slots = C.evening_windows(8)
+    result = C.allocate_sessions(week, targets, _blocks(sizes), slots)
+    assert [s["topic"] for s in result["sessions"]] == [f"t{i}" for i in range(len(sizes))]
+    assert sum(s["end_minute"] - s["start_minute"] for s in result["sessions"]) == 240
+    assert all(1140 <= s["start_minute"] < s["end_minute"] <= 1260 for s in result["sessions"])
+    assert not result["unscheduled"]
+
+    # The Week screen starts its seven days at today, so no past days appear.
+    rolling = _week(start="2026-10-21", holidays=())
+    result = C.allocate_sessions(rolling, [{"minutes": 34, "weight": 1.0}] * 7,
+                                 _blocks(sizes), slots, rolling=True)
+    assert [s["topic"] for s in result["sessions"]] == [f"t{i}" for i in range(len(sizes))]
+    assert sum(s["end_minute"] - s["start_minute"] for s in result["sessions"]) == 240
+    assert not result["unscheduled"]
+
+    # Real availability remains binding, and later work cannot pass a block that did not fit.
+    short = [{**slot, "end_minute": 1150} for slot in slots]
+    result = C.allocate_sessions(week, targets, _blocks(sizes), short)
+    assert [s["topic"] for s in result["sessions"]] == ["t0"]
+    assert result["unscheduled"] == [f"t{i}" for i in range(1, len(sizes))]
+
+    # A reduced-load day and a student-set busy day are never expanded.
+    targets[2] = {"minutes": 5, "weight": 0.6}
+    targets[3] = {"minutes": 5, "weight": 1.0, "busy": "event"}
+    result = C.allocate_sessions(week, targets, _blocks(sizes), slots)
+    for on in ("2026-10-21", "2026-10-22"):
+        assert sum(s["end_minute"] - s["start_minute"] for s in result["sessions"] if s["on"] == on) <= 5
+
+
 def test_free_windows_without_classes_are_used_and_flagged():
     week = _week()
     mine = [{"id": "mine", "kind": "free", "weekday": 2, "start_minute": 600, "end_minute": 700}]

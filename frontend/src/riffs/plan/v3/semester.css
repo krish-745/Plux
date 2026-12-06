@@ -107,3 +107,6 @@
 .ps-bare-row i { align-self: center; width: 6px; height: 6px; border-radius: 50%; background: var(--faint); }
 .ps-bare-row b { font-weight: 600; color: var(--soft); }
 .ps-bare-note { font-size: var(--t-caption); color: var(--faint); }
+
+.ps-minor-options { margin-block: 16px; font-size: var(--t-small); }
+.ps-minor-options summary { cursor: pointer; }

@@ -125,6 +125,18 @@ def verify_plan(
     slots = profile.remaining_open_electives
     if near_floor:
         slots = min(slots, CONFIG.max_electives_near_floor)
+    if registration.home.follows_programme(profile.programme):
+        sizes = getattr(registration.home, "slot_sizes", {})
+        required = 0
+        for slot, options in registration.home.slots().items():
+            if not slot.startswith("IDE-") or not any(
+                (term := registration.home.courses[c].semester) is not None
+                and profile.current_semester <= term <= profile.last_semester for c in options
+            ):
+                continue
+            accounted = sum(c in profile.completed_courses or c in profile.registered_courses for c in options)
+            required += max(0, sizes.get(slot, 1) - accounted)
+        slots = max(slots, required)
     if electives > slots:
         v.append(f"{electives} open electives, only {slots} slots")
     by_slot: dict[str, list[str]] = {}

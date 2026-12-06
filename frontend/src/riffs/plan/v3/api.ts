@@ -5,7 +5,11 @@ import { applyLive, plan } from './state'
 
 export type WeekResponse = { no_material_count?: number; deferred?: string[]; outside?: unknown[]; exam_week?: boolean; version?: number; budget_minutes?: number; minutes?: number; blocks?: Array<{ topic?: string; topic_name?: string; minutes?: number; items?: Array<{ id: string; done?: boolean }> }> }
 export type SemesterTimeline = { today?: string; term_start?: string | null; term_end?: string | null; week_now?: number; weeks?: number; spans?: { kind: string; label: string; start: string; end: string; start_week: number; end_week: number }[] }
-export type SemesterResponse = { timeline?: SemesterTimeline; version?: number; goal_id?: string; goal?: string; semesters?: { semester: number; current?: boolean; credits?: number; courses?: { code: string; name: string; credits?: number | null; type?: string | null; feeds?: string[] }[] }[] }
+type MinorOptions = {
+  status: 'available' | 'unavailable'
+  minors: { minor: string; title: string; eligible: boolean; excluded: boolean; minimum?: number }[]
+}
+export type SemesterResponse = { minor_options?: MinorOptions; timeline?: SemesterTimeline; version?: number; goal_id?: string; goal?: string; semesters?: { semester: number; current?: boolean; credits?: number; courses?: { code: string; name: string; credits?: number | null; type?: string | null; feeds?: string[] }[] }[] }
 export type PastResponse = { weeks?: unknown[] }
 export type PlanLogEntry = { version?: number; can_put_back?: boolean } & Record<string, unknown>
 export type PlanLogResponse = { entries?: PlanLogEntry[]; next_before?: number | null }

@@ -1237,6 +1237,10 @@ class World:
                 new = new.model_copy(update={"completed_courses": done, "registered_courses": [],
                                              "year": (new.current_semester + 1) // 2})
                 moved = True
+            if "remaining_open_electives" in changes:
+                problem = macro.open_elective_problem(new, self.buddy.kg)
+                if problem:
+                    raise PlanInvalid(problem)
             self.store.update_profile(new)
             if replay:
                 self.store.replay(sid)  # priors come from the profile

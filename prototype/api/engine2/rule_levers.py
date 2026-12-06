@@ -49,10 +49,8 @@ def plan_credits(w, plan: dict) -> float:
 
 
 def _unplaced(plan: dict) -> set[str]:
-    """Required courses and slots the plan could not place. An open elective slot left empty because the student has
-    no open elective slot left is the limit doing its job, not a conflict, so it is not counted."""
-    return {k for k, why in plan.get("programme", {}).get("not_placed", {}).items()
-            if not str(why).startswith(macro.OPEN_SLOTS_USED)}
+    """Required courses and slots the plan could not place."""
+    return set(plan.get("programme", {}).get("not_placed", {}))
 
 
 def _try(w, cid: str, changes: dict) -> tuple[dict | None, str | None]:
@@ -96,9 +94,12 @@ def credits(w, cid: str, value: Any, elective_slots: int | None) -> tuple[str, d
     if elective_slots is not None:
         slots = int(_number(elective_slots, "elective_slots", 0, 10))
         changes["remaining_open_electives"] = slots
+        proposed = p.model_copy(update=changes)
+        if problem := macro.open_elective_problem(proposed, w.buddy.kg):
+            raise RuleBlocked("OPEN_ELECTIVE_SLOTS", problem)
         words.append(f"open elective slots left {p.remaining_open_electives} to {slots}")
         limits["elective_slots"] = {"asked": slots, "before": p.remaining_open_electives, "rule": "OPEN_ELECTIVE_SLOTS",
-                                    "source": UNSOURCED + " (no minimum: none is published, so down to 0 is allowed)"}
+                                    "source": UNSOURCED}
     plan, broken = _try(w, cid, changes)
     if plan is not None and (dropped := _unplaced(plan) - _unplaced(base)):
         slots = macro.requirements(p, w.buddy.kg).slots

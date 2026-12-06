@@ -274,9 +274,8 @@ def test_credits_lever_replans_within_the_rules_or_refuses_with_the_best_option(
     assert _unchanged(w, GRADE_SID, before)  # a preview writes nothing
 
     slots = client.post(path, json={"elective_slots": 0})
-    assert slots.status_code == 200, slots.text
-    assert slots.json()["limits"]["elective_slots"]["asked"] == 0
-    assert "open elective slots left" in slots.json()["card"]
+    assert slots.status_code == 409, slots.text
+    assert slots.json()["detail"]["blocked_by"] == "OPEN_ELECTIVE_SLOTS"
     assert client.post(path, json={}).status_code == 422
     assert client.post(path, json={"value": -1}).status_code == 422
     assert _unchanged(w, GRADE_SID, before)

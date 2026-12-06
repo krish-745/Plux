@@ -254,7 +254,7 @@ def week(w: World, sid: str, rolling: bool = False) -> dict:
         calendar_week, int(wk.get("budget_minutes") or wk.get("budget") or 0))
     selected, calendar_deferred = w.calendar_blocks(sid, wk, calendar_week)
     calendar_week["schedule"] = calendar_student.allocate_sessions(
-        calendar_week, calendar_week["day_targets"], selected, calendar_week["slots"])
+        calendar_week, calendar_week["day_targets"], selected, calendar_week["slots"], rolling=rolling)
     in_exams = any(day["phase"] == "EXAM_WINDOW" for day in calendar_week["days"])
     outside_steps = [] if in_exams else pts.outside_steps(wk, sid, w.clock(sid))
     if profile.goal_id in outside.CHECK_GOALS:
@@ -359,7 +359,23 @@ def semester(w: World, sid: str) -> dict:
                      "programme_scope": programme_coverage, "programme_note": programme_note},
         "standing": plan.get("standing"),
         "options": plan.get("options", {}),
+        "minor_options": minor_options(w, p),
         "timeline": calendar_student.term_timeline(w, sid),
+    }
+
+
+def minor_options(w: World, profile: StudentProfile) -> dict:
+    """Show application checks separately from confirmed registration and the course plan."""
+    from prototype.api.engine2.rule_levers import RuleBlocked, _verdicts
+
+    try:
+        minors = _verdicts(w, profile, profile.cgpa, profile.cgpa_known, None)
+    except RuleBlocked:
+        return {"status": "unavailable", "minors": []}
+    return {
+        "status": "available",
+        "note": "Meeting the CGPA and programme criteria does not confirm admission or course registration.",
+        "minors": minors,
     }
 
 

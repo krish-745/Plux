@@ -69,13 +69,13 @@ def _s037_plan(client, monkeypatch, **changes):
     return w, plan
 
 
-def test_s037_at_zero_elective_slots_loses_the_open_electives_under_the_core_loop(client, monkeypatch):
-    w, base = _s037_plan(client, monkeypatch)
+def test_s037_preserves_required_slots_at_zero_profile_elective_limit(client, monkeypatch):
+    _, base = _s037_plan(client, monkeypatch)
     _, plan = _s037_plan(client, monkeypatch, remaining_open_electives=0)
     assert plan["semester_planner"] == "core_loop"
-    cbx = {c for cs in plan["semesters"].values() for c in cs if c.startswith("CBX")}
-    assert not cbx
-    assert any(c.startswith("CBX") for cs in base["semesters"].values() for c in cs)
+    required = {slot for slot in base["programme"]["slots"] if slot.startswith("IDE-")}
+    assert required
+    assert required <= plan["programme"]["slots"].keys()
 
 
 def test_s037_at_zero_remaining_credits_is_blocked_nearest_121(client, monkeypatch):

@@ -17,6 +17,7 @@ from dataclasses import fields
 from experiments.core_loop_final.degree_rules import graph as dr_graph
 from experiments.core_loop_final.degree_rules import macro as dr_macro
 from experiments.core_loop_final.degree_rules import schemas as dr_schemas
+from experiments.core_loop_final.degree_rules.backlog import Recovery
 from experiments.prototype_1_3 import macro as p13_macro
 from experiments.prototype_1_3.academic_rules import Registration
 
@@ -28,14 +29,13 @@ AROUND_THE_CALL = (
     "unknown-CGPA exclusions (CGPA_UNKNOWN reason, read by macro.cgpa_ask)",
     "academic_rules Registration refusals (missing release rows, minor/open-elective permission): course excluded",
     "placement requests (the orchestrator builds them; converted to degree_rules Requests)",
-    "max_remaining_credits (REMAINING_CREDITS group) and remaining_open_electives (OPEN_ELECTIVE_SLOTS group, open IDE "
-    "slots over the limit left empty with OPEN_ELECTIVE_SLOTS_USED), added to degree_rules' model by _CeilingModel",
+    "registered_courses are passed as the degree-rules current registration lock",
+    "profile limits on remaining credits, open electives and current-term extra credits, added by _CeilingModel",
     "RulesInfeasible / PlanningTimeout exceptions the routes catch (degree_rules raises RuntimeError)",
 )
 NOT_CARRIED = (
     "release prerequisite rows and first-year blanket prerequisites (Registration.prerequisites)",
     "release mutex rows (the catalogue's mutex pairs are carried)",
-    "registered_courses lock for the current semester (degree_rules has rules['locked_current_courses'] instead)",
     "Course.mode == online credit cap (degree_rules uses is_nptel and the sem-7 internship rule)",
     "MacroResult.rule_refs",
 )
@@ -111,31 +111,24 @@ def _host_refusals(profile, kg, rules, required: set[str]) -> dict[str, str]:
     return out
 
 
-# ---- the two ceilings degree_rules has no field for ----
+# ---- profile ceilings degree_rules has no field for ----
 
 _CEILING_LOCK = threading.Lock()
 
 
-def _ceiling_model(profile, kg, reg: Registration, built: list):
-    """degree_rules' model plus the host's REMAINING_CREDITS and OPEN_ELECTIVE_SLOTS groups, as the old solver has them."""
+def _ceiling_model(profile, kg, reg: Registration):
+    """Add the host's profile limits without changing the curriculum requirements."""
     base = dr_macro._Model
     credits_cap = profile.max_remaining_credits
-    limit = p13_macro.transcript_rules.open_elective_limit(profile)
+    headroom = p13_macro.transcript_rules.extra_credit_limit(profile, profile.next_sem_credit_headroom)
     registered = set(profile.registered_courses)
 
     class _CeilingModel(base):
         def __init__(self, prof, goal, dkg, states, cands, requests, rules, req=None, recovery=None, summer=None):
-            from dataclasses import replace
-
             req = req or dr_macro.requirements(prof, dkg, recovery)
-            ahead = sorted((s for s in req.slots if p13_macro.open_slot(s)),
-                           key=lambda s: (dkg.courses[req.slots[s][0]].semester or 0, s))
-            self.over_open = ahead[limit:]
-            own = req.courses
-            if self.over_open:  # no open elective slot left for it: not required, its options count against the cap
-                req = replace(req, slots={k: v for k, v in req.slots.items() if k not in self.over_open})
+            own = req.courses | set(req.backlog_cores)
+            limit = p13_macro.open_elective_limit(profile, req)
             super().__init__(prof, goal, dkg, states, cands, requests, rules, req, recovery, summer)
-            built.append(self)
             m, x, sems = self.m, self.x, self.sems
 
             def group(name):
@@ -147,6 +140,10 @@ def _ceiling_model(profile, kg, reg: Registration, built: list):
             if credits_cap is not None:
                 total = sum(round(dkg.courses[c].credits * 10) * x[c, s] for c in cands for s in sems)
                 m.Add(total <= int(credits_cap * 10 + 1e-9)).OnlyEnforceIf(group("REMAINING_CREDITS"))
+            term = profile.current_semester
+            if headroom is not None and term in sems:
+                extras = sum(round(dkg.courses[c].credits * 10) * x[c, term] for c in cands if c not in own)
+                m.Add(extras <= round(headroom * 10)).OnlyEnforceIf(group(f"CREDIT_CAP_S{term}"))
             electives = [c for c in cands if c in kg.courses and reg.open_elective(kg.courses[c]) and c not in registered
                          and (c not in own or p13_macro.open_slot(dkg.courses[c].elective_slot or ""))]
             m.Add(sum(x[c, s] for c in electives for s in sems) <= limit).OnlyEnforceIf(group("OPEN_ELECTIVE_SLOTS"))
@@ -187,11 +184,10 @@ def solve_macro(profile, goal, kg, states, requests=None, rules=None) -> p13_mac
         dr_rules["locked_current_courses"] = set(profile.registered_courses)
     dr_goal = dr_kg.goals.get(goal.id) or _dc(goal, _DR_GOAL, dr_graph.Goal)
     dr_requests = [dr_macro.Request(r.course, r.semester) for r in (requests or ())]
-    built: list = []
     try:
         with _CEILING_LOCK:  # the model class is swapped for this call only
             original = dr_macro._Model
-            dr_macro._Model = _ceiling_model(profile, kg, Registration(kg, profile, rules.get("academic_rules")), built)
+            dr_macro._Model = _ceiling_model(profile, kg, Registration(kg, profile, rules.get("academic_rules")))
             try:
                 res = dr_macro.solve_macro(dr_profile, dr_goal, dr_kg, to_states(states), requests=dr_requests,
                                            rules=dr_rules)
@@ -200,10 +196,6 @@ def solve_macro(profile, goal, kg, states, requests=None, rules=None) -> p13_mac
     except RuntimeError as error:
         raise _translate(error, rules) from error
     out = to_result(res)
-    if built and built[-1].over_open:  # an open slot over the student's open elective slots left stays empty, with why
-        left = p13_macro.transcript_rules.open_elective_limit(profile)
-        why = f"{p13_macro.OPEN_SLOTS_USED}: {left} open elective slot{'s' if left != 1 else ''} left"
-        out.programme.setdefault("not_placed", {}).update({slot: why for slot in built[-1].over_open})
     for code, why in refused.items():  # the host's reason, not the generic LOCKED_OUT one
         if code in out.excluded:
             out.excluded[code] = why
@@ -215,18 +207,25 @@ def verify_plan(plan: dict, profile, kg, states, rules: dict) -> list[str]:
     from experiments.core_loop_final.degree_rules.verify import verify_plan as dr_verify
 
     dr_rules = {**dr_macro.DEFAULT_RULES, **{k: v for k, v in (rules or {}).items() if k != "academic_rules"}}
-    v = dr_verify(plan, to_profile(profile), to_graph(kg), to_states(states), dr_rules)
+    dr_profile, dr_kg = to_profile(profile), to_graph(kg)
+    v = dr_verify(plan, dr_profile, dr_kg, to_states(states), dr_rules)
     placed = {c: int(s) for s, cs in plan.get("semesters", {}).items() for c in cs}
     if profile.max_remaining_credits is not None:
         left = sum(kg.courses[c].credits for c in placed if c in kg.courses)
         if left > profile.max_remaining_credits + 1e-9:
             v.append(f"{left:g} credits planned, over the remaining-credits ceiling of {profile.max_remaining_credits:g}")
     reg = Registration(kg, profile, (rules or {}).get("academic_rules"))
-    own = p13_macro.requirements(profile, kg).courses
+    req = dr_macro.requirements(dr_profile, dr_kg, Recovery(dr_profile, dr_kg))
+    own = req.courses | set(req.backlog_cores)
+    headroom = p13_macro.transcript_rules.extra_credit_limit(profile, profile.next_sem_credit_headroom)
+    extra = sum(kg.courses[c].credits for c, term in placed.items()
+                if term == profile.current_semester and c in kg.courses and c not in own)
+    if headroom is not None and extra > headroom + 1e-9:
+        v.append(f"semester {profile.current_semester}: {extra:g} extra credits over the headroom of {headroom:g}")
     electives = sum(1 for c in placed if c in kg.courses and reg.open_elective(kg.courses[c])
                     and c not in profile.registered_courses
                     and (c not in own or p13_macro.open_slot(kg.courses[c].elective_slot or "")))
-    slots = p13_macro.transcript_rules.open_elective_limit(profile)
+    slots = p13_macro.open_elective_limit(profile, req)
     if electives > slots:
         v.append(f"{electives} open electives, only {slots} slots")
     return v

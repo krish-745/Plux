@@ -570,7 +570,7 @@ def day_budgets(calendar_week: dict, weekly_budget: int) -> list[dict]:
 
 
 def allocate_sessions(calendar_week: dict, targets: list[dict], blocks: list[dict],
-                      slots: list[dict]) -> dict:
+                      slots: list[dict], *, rolling: bool = False) -> dict:
     """Fit intact blocks into student-provided free windows, excluding known classes.
 
     Slots are recurring local-time minutes from midnight. Class slots use the
@@ -611,7 +611,24 @@ def allocate_sessions(calendar_week: dict, targets: list[dict], blocks: list[dic
         for start, end in classes:
             merged = [[a, b] for lo, hi in merged for a, b in
                       ((lo, min(hi, start)), (max(lo, end), hi)) if a < b]
-        windows.append({"on": day["on"], "remaining": target["minutes"], "target": target["minutes"], "free": merged})
+        protected = (target.get("weight", 1.0) < 1.0 or bool(target.get("busy"))
+                     or "fest weekend cap" in target.get("reasons", ()))
+        windows.append({"on": day["on"], "remaining": target["minutes"], "target": target["minutes"], "free": merged,
+                        "ordinary": target.get("weight") == 1.0 and not protected, "protected": protected})
+    # When planning midweek, spread the selected work over the days still ahead.
+    # Reduced-load and explicitly busy days retain their caps. Actual free windows
+    # and classes still decide whether any of this work can be placed.
+    redistribute = rolling or bool(today and any(day["on"] < today for day in calendar_week["days"]))
+    if redistribute:
+        ordinary = [w for w in windows if w["ordinary"] and w["free"]]
+        selected = sum(sum(item["minutes"] for item in block["items"]) for block in blocks)
+        extra = max(0, selected - sum(w["target"] for w in windows))
+        if ordinary:
+            share, remainder = divmod(extra, len(ordinary))
+            for index, window in enumerate(ordinary):
+                add = share + (index < remainder)
+                window["target"] += add
+                window["remaining"] += add
     largest = max((w["target"] for w in windows), default=0)
     sessions, unscheduled = [], []
     reasons: dict[str, str] = {}
@@ -623,21 +640,29 @@ def allocate_sessions(calendar_week: dict, targets: list[dict], blocks: list[dic
             if day_index < cursor_day:
                 continue
             # a block longer than any whole day's target may take one untouched day on its own
-            whole_day = minutes > largest and window["remaining"] == window["target"]
-            if minutes > window["remaining"] and not whole_day:
-                continue
-            for free in window["free"]:
-                start = max(free[0], cursor_minute if day_index == cursor_day else 0)
-                if free[1] - start >= minutes:
-                    free[0] = start + minutes
-                    window["remaining"] -= minutes
-                    sessions.append({"topic": block["micro"], "on": window["on"],
-                                     "start_minute": start, "end_minute": start + minutes})
-                    cursor_day, cursor_minute = day_index, start + minutes
-                    placed = True
-                    break
+            whole_day = (not window["protected"] and minutes > largest
+                         and window["remaining"] == window["target"])
+            if minutes <= window["remaining"] or whole_day:
+                for free in window["free"]:
+                    start = max(free[0], cursor_minute if day_index == cursor_day else 0)
+                    if free[1] - start >= minutes:
+                        free[0] = start + minutes
+                        window["remaining"] -= minutes
+                        sessions.append({"topic": block["micro"], "on": window["on"],
+                                         "start_minute": start, "end_minute": start + minutes})
+                        cursor_day, cursor_minute = day_index, start + minutes
+                        placed = True
+                        break
             if placed:
                 break
+            # Carry unused ordinary-day allowance forward when intact blocks do
+            # not divide evenly across days; never relax a protected day's cap.
+            if redistribute and window["ordinary"] and window["remaining"] > 0:
+                following = next((w for w in windows[day_index + 1:] if w["ordinary"] and w["free"]), None)
+                if following is not None:
+                    following["remaining"] += window["remaining"]
+                    following["target"] += window["remaining"]
+                    window["remaining"] = 0
         if not placed:
             # Later blocks may depend on this one. Keep the verified plan order.
             unscheduled.extend(item["micro"] for item in blocks[block_index:])

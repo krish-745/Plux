@@ -1,5 +1,4 @@
-"""Adobe case 2: the open elective slots a student has left decide how many of the programme's open (IDE-) slots the
-planner fills; the rest are reported, not silently kept or dropped."""
+"""Required IDE slots stay filled even with a lower profile limit."""
 
 import pytest
 
@@ -32,17 +31,15 @@ def _world(left: int, registered=()):
     return kg, profile, store.states("s")
 
 
-@pytest.mark.parametrize("left,kept,over", [(3, {"IDE-I", "IDE-II", "IDE-III"}, set()),
-                                            (2, {"IDE-I", "IDE-II"}, {"IDE-III"}),
-                                            (0, set(), {"IDE-I", "IDE-II", "IDE-III"})])
-def test_open_slots_left_cap_the_programme_open_slots(left, kept, over):
+@pytest.mark.parametrize("left", [3, 2, 0])
+def test_profile_limit_cannot_remove_required_slots(left):
     kg, profile, states = _world(left)
     res = macro.solve_macro(profile, kg.goals["goal"], kg, states)
     placed = {c for cs in res.semesters.values() for c in cs}
-    assert {"ME3001", "ME4001", "ME5001", "HS3001"} <= placed  # cores and the HSS slot never count
-    assert set(res.programme["slots"]) - {"HSS-I"} == kept
-    assert {s for s, why in res.programme["not_placed"].items() if why.startswith(macro.OPEN_SLOTS_USED)} == over
-    assert sum(1 for c in placed if c.startswith("OE")) == len(kept)
+    assert {"ME3001", "ME4001", "ME5001", "HS3001"} <= placed
+    assert set(res.programme["slots"]) == {"HSS-I", "IDE-I", "IDE-II", "IDE-III"}
+    assert not res.programme["not_placed"]
+    assert sum(c.startswith("OE") for c in placed) == 3
     plan = {"semesters": {str(s): cs for s, cs in res.semesters.items()}, "programme": res.programme}
     assert verify_plan(plan, profile, kg, states, {}) == []
 
@@ -51,15 +48,17 @@ def test_verifier_refuses_more_open_electives_than_slots_left():
     kg, profile, states = _world(2)
     res = macro.solve_macro(profile, kg.goals["goal"], kg, states)
     forged = {str(s): list(cs) for s, cs in res.semesters.items()}
-    forged["7"] = [*forged.get("7", []), "OE7001"]
+    forged["3"].append("OE3001")
     v = verify_plan({"semesters": forged, "programme": res.programme}, profile, kg, states, {})
-    assert any("3 open electives, only 2 slots" in x for x in v)
+    assert any("4 open electives, only 3 slots" in x for x in v)
 
 
 def test_an_open_elective_registered_this_semester_does_not_use_a_slot_left():
     kg, profile, states = _world(0, registered=("ME3001", "HS3001", "OE3001"))
     res = macro.solve_macro(profile, kg.goals["goal"], kg, states)  # feasible: the registration is already taken
-    assert "OE3001" in res.semesters[3] and not any(c.startswith("OE") for s in (4, 5, 7) for c in res.semesters[s])
+    assert "OE3001" in res.semesters[3]
+    assert all(res.programme["slots"][slot]["course"] in res.semesters[term]
+               for slot, term in (("IDE-I", 4), ("IDE-II", 5), ("IDE-III", 7)))
     plan = {"semesters": {str(s): cs for s, cs in res.semesters.items()}, "programme": res.programme}
     assert verify_plan(plan, profile, kg, states, {}) == []
 

@@ -23,20 +23,10 @@ SCALE = 100
 # A programme's open (interdisciplinary) elective slots: IDE-I, IDE-II ... An IDE course is open to B.Tech/BS students
 # outside the offering department (rule R059) and the release lists each one as an open elective of its IDE group.
 OPEN_SLOT_PREFIX = "IDE-"
-OPEN_SLOTS_USED = "OPEN_ELECTIVE_SLOTS_USED"  # why an open slot over the student's open elective slots left stays empty
 
 
 def open_slot(slot: str) -> bool:
     return slot.startswith(OPEN_SLOT_PREFIX)
-
-
-def open_slots_kept(req: "Requirements", kg, profile) -> tuple[list[str], list[str]]:
-    """The programme's open elective slots still ahead, split into those the student's open elective slots left can
-    fill (earliest semester first) and those that are over it. `remaining_open_electives` counts what is left to take."""
-    ahead = sorted((s for s in req.slots if open_slot(s)),
-                   key=lambda s: (kg.courses[req.slots[s][0]].semester or 0, s))
-    keep = transcript_rules.open_elective_limit(profile)
-    return ahead[:keep], ahead[keep:]
 
 
 class RulesInfeasible(RuntimeError):
@@ -138,7 +128,26 @@ def open_slots_ahead(profile: StudentProfile, kg: KnowledgeGraph) -> int | None:
     req = requirements(profile, kg)
     if not (req.cores or req.slots or req.backlog_cores or req.missed_slots):
         return None
-    return sum(1 for s in req.slots if open_slot(s))
+    return required_open_electives(req, profile.registered_courses)
+
+
+def required_open_electives(req: Requirements, registered) -> int:
+    """Required IDE selections still to register, derived independently of the profile's elective limit."""
+    return sum(max(0, getattr(req, "sizes", {}).get(slot, 1) - sum(c in registered for c in options))
+               for slot, options in req.slots.items() if open_slot(slot))
+
+
+def open_elective_limit(profile: StudentProfile, req: Requirements) -> int:
+    """Apply the profile and CGPA caps without reducing the required curriculum."""
+    return max(transcript_rules.open_elective_limit(profile), required_open_electives(req, profile.registered_courses))
+
+
+def open_elective_problem(profile: StudentProfile, kg: KnowledgeGraph) -> str | None:
+    needed = open_slots_ahead(profile, kg)
+    if needed is not None and profile.remaining_open_electives < needed:
+        return (f"Your programme still requires {needed} IDE elective selection{'s' if needed != 1 else ''}. "
+                "Choose an approved course for each required slot.")
+    return None
 
 
 def semesters(profile: StudentProfile) -> list[int]:
@@ -327,10 +336,7 @@ class _Model:
                 self.blocked[c] = why
             elif c in cands:
                 m.Add(sum(x[c, s] for s in sems) == 1).OnlyEnforceIf(group(f"PROGRAMME_CORE_{c}"))
-        _, self.over_open = open_slots_kept(req, registration.home, profile)
-        for slot, opts in req.slots.items():  # exactly one course in every elective slot still ahead
-            if slot in self.over_open:  # no open elective slot left for it: its options count against the cap below
-                continue
+        for slot, opts in req.slots.items():  # enforce every elective slot still ahead
             live = [c for c in opts if c in cands and not blocked(c, profile, kg, registration=registration)]
             if not live and opts:
                 self.blocked[slot] = blocked(opts[0], profile, kg, registration=registration) or "no option can be planned"
@@ -435,7 +441,7 @@ class _Model:
         # (a course registered this semester is already taken: it does not use a slot that is left)
         electives = [c for c in cands if registration.open_elective(kg.courses[c]) and c not in reg
                      and (c not in own or open_slot(registration.home.courses[c].elective_slot or ""))]
-        m.Add(sum(x[c, s] for c in electives for s in sems) <= transcript_rules.open_elective_limit(profile)).OnlyEnforceIf(
+        m.Add(sum(x[c, s] for c in electives for s in sems) <= open_elective_limit(profile, req)).OnlyEnforceIf(
             group("OPEN_ELECTIVE_SLOTS")
         )
         slots: dict[str, list[str]] = {}
@@ -612,9 +618,6 @@ def _programme_report(model: _Model, plan, excluded, dropped, profile, kg) -> di
             slots[slot] = {"course": pick[0], "pick": "goal fit" if fits else "no goal signal: first option"}
         elif all(o in profile.locked_out_nodes for o in opts):
             not_placed[slot] = "ALL_OPTIONS_REJECTED"
-        elif slot in model.over_open:
-            left = transcript_rules.open_elective_limit(profile)
-            not_placed[slot] = f"{OPEN_SLOTS_USED}: {left} open elective slot{'s' if left != 1 else ''} left"
         elif slot in model.blocked:
             not_placed[slot] = model.blocked[slot]
         elif f"PROGRAMME_SLOT_{slot}" in dropped:
