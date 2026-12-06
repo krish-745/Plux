@@ -22,6 +22,7 @@ import { demoLocked, isDemoStudent } from '@/api/demoStudents'
 import { LiveCatalogue, LiveEvalBars, LiveJudgePresets, LiveProofRule } from './AdminLiveTabs'
 import AdminCourses from './AdminCourses'
 import AdminTurns from './AdminTurns'
+import AdminEdits from './AdminEdits'
 import { InTheDemo, StudentPanel } from './AdminDemo'
 import { loadDemoIds } from './adminDemoApi'
 import { DEMO_STUDENTS } from '@/api/demoStudents'
@@ -32,6 +33,7 @@ const TABS = [
   { id: 'catalogue', t: 'Catalogue and bank' },
   { id: 'courses', t: 'Course changes' },
   { id: 'turns', t: 'Agent turns' },
+  { id: 'edits', t: 'Edit log' },
   { id: 'system', t: 'System' },
   { id: 'evals', t: 'Eval lab' }
 ] as const
@@ -179,6 +181,7 @@ export default function AdminScreen() {
       </nav>
       {tab === 'presets' && (hideUnbuilt ? <LiveJudgePresets key={liveSid} sid={liveSid} /> : <JudgePresets />)}
       {tab === 'courses' && <AdminCourses />}
+      {tab === 'edits' && <AdminEdits />}
       {tab === 'turns' && (
         <>
           <header className="at-head">
