@@ -5,7 +5,7 @@
  * Live, each save waits for the server and changes the screen only after a 2xx; a refusal leaves the screen as it was
  * and shows a line saying so (errors.ts). With no backend (or under vitest) everything stays local, as before. Sample ids (the sample beliefs) are never sent.
  */
-import { api, get, liveOr, sid } from '@/api/client'
+import { ApiError, api, get, liveOr, sid } from '@/api/client'
 import { cleared, refused } from './errors'
 export { errorAt, prefs, refused, cleared, type Where } from './errors'
 import { dispute, record, resetHabits, undispute } from './record'
@@ -96,6 +96,13 @@ export async function resetHabitsK(): Promise<boolean> {
  *  'in-their-words' memory, this week's proof-days from rewards. Tags, the intro and what you can teach are what
  *  onboarding's finish saved: GET /api/students/{sid}/pass (the sample stays when a student has none). */
 interface PassApi { intro: string; tags: string[]; teach: { code: string; topic: string } | null }
+/** GET /pass, where a 404 (no pass written: a seeded student) is null rather than an error. Exported for tests. */
+export function passOrNone<T>(load: () => Promise<T>): Promise<T | null> {
+  return load().catch((e: unknown) => {
+    if (e instanceof ApiError && e.status === 404) return null
+    throw e
+  })
+}
 interface CardApi { id: string; name: string | null; programme: string | null; year: number | null; semester?: number | null; weekly_hours?: number | null; goal: string | null }
 export async function loadPass() {
   if (underTest()) return
@@ -103,7 +110,7 @@ export async function loadPass() {
   const me = c.data?.find((s) => s.id === sid())
   if (me) {
     you.live = true
-    if (me.name) you.over.name = me.name
+    you.over.name = me.name || me.id // a seeded student has no name: the pass shows their ID
     if (me.programme && me.year) you.over.line = `${me.programme} · year ${me.year}`
     if (me.goal) you.over.heading = me.goal
     if (me.semester) {
@@ -124,7 +131,9 @@ export async function loadPass() {
     if (kept?.teach) you.over.teach = kept.teach
   } catch { /* nothing kept, or private mode: the sample lines stay */ }
   /* the server copy (onboarding finish saves it) wins: it works on any device */
-  const p = await liveOr(() => get<PassApi>(`/api/students/${encodeURIComponent(sid())}/pass`), null, 'you: pass lines')
+  /* a seeded student never went through onboarding, so no pass was written (404): that is an answer, not a failed call.
+     The pass then shows what the profile above already gave (goal, programme, year, term, hours). */
+  const p = await liveOr(() => passOrNone(() => get<PassApi>(`/api/students/${encodeURIComponent(sid())}/pass`)), null, 'you: pass lines')
   if (p.data) {
     if (p.data.intro) you.over.intro = p.data.intro
     if (p.data.tags.length) you.over.tags = p.data.tags
