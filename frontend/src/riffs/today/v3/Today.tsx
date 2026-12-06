@@ -44,7 +44,6 @@ import Plux from './Plux'
 import Play from './Play'
 import Packs from './Packs'
 import DayList from './List'
-import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/react/segmented-control'
 import { Waiting, Week } from './Rows'
 import { KIND, SCENARIOS, WEEK_CARDS, type Kind, type Scenario } from './data'
 import { byTopic } from './live'
@@ -133,24 +132,11 @@ function useUrl() {
   return { sc: q.get('sc') as Scenario | null, setSc: (s: Scenario) => (act.scenario(s), set('sc', s)) }
 }
 
-/** Wheel or list: the student's pick, remembered on this browser; ?view=list|wheel opens one directly. */
 type View = 'wheel' | 'list'
-function useView() {
-  const [view, setView] = useState<View>(() => {
-    const q = typeof location === 'undefined' ? null : new URLSearchParams(location.search).get('view')
-    if (q === 'list' || q === 'wheel') return q
-    try { return localStorage.getItem('funda.today.view') === 'list' ? 'list' : 'wheel' } catch { return 'wheel' }
-  })
-  const pick = (v: View) => {
-    setView(v)
-    try { localStorage.setItem('funda.today.view', v) } catch { /* private window: the pick lasts this visit */ }
-  }
-  return [view, pick] as const
-}
 
 function Page({ run }: { run: number }) {
   useTrack(today)
-  const [view, setView] = useView()
+  const view: View = 'wheel'
   const [spinAt, setSpinAt] = useState({ at: -1e9, k: 1 })
   const cols = useRef<HTMLDivElement>(null)
   const body = useRef<HTMLDivElement>(null)
@@ -164,11 +150,6 @@ function Page({ run }: { run: number }) {
   return (
     <main key={run} className="td-page" data-ready={ready || stage.played ? '' : undefined}>
       <div ref={body} className="td-body-wrap">
-        <SegmentedControl className="ui-seg td-view" aria-label="Show today as" value={view} onValueChange={(v) => v && setView(v as View)}>
-          <SegmentedControlIndicator className="ui-seg-ind" />
-          <SegmentedControlItem value="wheel" className="ui-seg-item">Cards</SegmentedControlItem>
-          <SegmentedControlItem value="list" className="ui-seg-item">List</SegmentedControlItem>
-        </SegmentedControl>
         {view === 'wheel' ? (
           <section className="td-hero" aria-label="Today’s deck">
             <Wheel items={wheelItems()} sel={today.sel} onPick={act.pick} spinAt={spinAt} />
