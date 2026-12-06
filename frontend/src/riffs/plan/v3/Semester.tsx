@@ -51,10 +51,12 @@ const dayOf = (iso: string) => new Date(`${iso}T12:00:00`)
 const fmtDate = (iso: string) => dayOf(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
 
 /**
- * The live term. /plan/semester gives the courses and the topics each feeds but no term start and no weeks per topic
- * (TICKET), so there is no ruler to place a today line on: topics sit as a plain list, exams come from the calendar,
- * and nothing is drawn from the sample.
+ * The live term, in the sample's shape. /plan/semester sends the term's timeline (start, weeks, today's week, the exam spans)
+ * and each course with the topics it feeds, in syllabus order. The ruler, the today line and the exam flags are the term's
+ * own; each course's topics split its bar in syllabus order across the teaching weeks (the route has no week per topic),
+ * each filled by its proof state from /model and wearing its skill card's creature where it feeds one.
  */
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 function LiveSemester() {
   const lv = plan.live!
   const sems = lv.semester.semesters ?? []
@@ -64,33 +66,80 @@ function LiveSemester() {
   const rows = cur?.courses ?? []
   const next = exams.map((e) => e.exam_date).filter((d) => !today || d >= today).sort()[0]
   const tl = lv.semester.timeline
+  const weeks = tl?.weeks ?? SEM.weeks
+  const wAt = (w: number) => Math.max(0, Math.min(1, (w - 1) / weeks))
+  const wPos = (w: number) => `${wAt(w) * 100}%`
+  const teach = tl?.spans?.find((x) => x.kind === 'teaching')
+  const t0 = 1, t1 = teach?.end_week ?? weeks
+  /* months on the ruler: the first of each month inside the term, placed by its week */
+  const start = tl?.term_start ? dayOf(tl.term_start) : null
+  const months: [string, number][] = []
+  if (start) for (let k = 0; k < 6; k++) {
+    const m = new Date(start.getFullYear(), start.getMonth() + k, k === 0 ? start.getDate() : 1, 12)
+    const w = 1 + (m.getTime() - start.getTime()) / (7 * 86400000)
+    if (w <= weeks && !(months.length && w - months[months.length - 1]![1] < 2)) months.push([MON[m.getMonth()]!, w])
+    else if (w <= weeks && months.length === 1 && k === 1) months[0] = [MON[m.getMonth()]!, w]
+  }
+  const flags = (tl?.spans ?? []).filter((x) => /exam/.test(x.kind) && !/makeup/.test(x.kind))
+  const byName = new Map(((lv.model.topics ?? []) as { topic: string; name?: string; state: ProofState; card?: string | null }[]).map((t) => [(t.name ?? t.topic).toLowerCase(), t]))
   const week = tl?.week_now && tl.weeks ? <>Week {tl.week_now} of {tl.weeks}. </> : null
+  const left = flags.filter((f) => !tl?.week_now || f.end_week >= tl.week_now)
   return (
     <>
-      <Head title={`Sem ${cur?.semester ?? ''}, the stretch you’re in`} sub={exams.length ? <>{week}{exams.length === 1 ? 'One exam' : `${exams.length} exams`} with a date{next ? `, the next on ${fmtDate(next)}` : ''}.</> : <>{week}No exam dates yet. Set them and they show here.</>}>
+      <Head title={`Sem ${cur?.semester ?? ''}, the stretch you’re in`} sub={<>{week}{exams.length ? <>{exams.length === 1 ? 'One exam' : `${exams.length} exams`} with a date{next ? `, the next on ${fmtDate(next)}` : ''}.</> : left.length ? <>{left.map((f) => `${f.label} from ${fmtDate(f.start)}`).join('; ')}.</> : <>No exam dates yet.</>}</>}>
         <button type="button" className="pill small" onClick={() => act.open({ k: 'terms' })}>Every semester</button>
       </Head>
-      <div className="ps-time">
+      <div className="ps-time" style={{ '--ps-today': wAt((tl?.week_now ?? 1) + 0.5) } as CSSProperties}>
+        {start && (
+          <div className="ps-grid ps-ruler">
+            <span />
+            <div className="ps-lane">{months.map(([m, w]) => <span key={m} className="ps-month" style={{ left: wPos(w) }}>{m}</span>)}</div>
+            <span className="ps-after-h">{rows.some((c) => !(c.feeds ?? []).length) ? 'No syllabus yet' : ''}</span>
+          </div>
+        )}
         {rows.length === 0 && <p className="pl-note">Your courses for this term aren’t loaded yet.</p>}
-        {rows.map((c) => {
+        {rows.map((c, ci) => {
           const ex = exams.filter((e) => e.course_id === c.code).sort((a, b) => a.exam_date.localeCompare(b.exam_date))
-          const feeds = c.feeds ?? []
+          const feeds = (c.feeds ?? []).map((n) => ({ n, t: byName.get(n.toLowerCase()) }))
+          const proven = feeds.filter((f) => f.t?.state === 'proven').length
+          const fan = [...new Set(feeds.map((f) => f.t?.card).filter((x): x is string => !!x))]
+          const span = (t1 - t0 + 1) / Math.max(1, feeds.length)
+          const tint = ['var(--c-pis)', 'var(--c-lav)', 'var(--c-blue)', 'var(--brand-amber)'][ci % 4]
           return (
-            <div key={c.code} className="ps-grid ps-row" style={{ '--pl-tint': 'var(--c-pis)' } as CSSProperties}>
-              <div className="ps-label">
+            <div key={c.code} className="ps-grid ps-row" style={{ '--pl-tint': tint } as CSSProperties} onClick={() => act.open({ k: 'course', code: c.code })}>
+              <button type="button" className="ps-label" onClick={(e) => { e.stopPropagation(); act.open({ k: 'course', code: c.code }) }}>
                 <span className="ps-name"><i aria-hidden="true" /><b>{c.name}</b><span className="ps-code">{c.code}</span></span>
-                <span className="ps-sub">{feeds.length ? `${feeds.length} topics` : 'No topics yet'}</span>
-              </div>
-              <div className="ps-lane ps-live-topics">
-                {feeds.slice(0, 6).map((t) => <span key={t} className="ps-chip">{t}</span>)}
-                {feeds.length > 6 && <span className="ps-chip more">and {feeds.length - 6} more</span>}
-              </div>
+                {fan.length > 0 && <span className="ps-fan" aria-hidden="true">{fan.slice(0, 3).map((id) => <Creature key={id} skill={id} s={34} />)}{fan.length > 3 && <em>+{fan.length - 3}</em>}</span>}
+                <span className="ps-sub">{feeds.length ? <Tally n={proven} of={Math.min(feeds.length, 8)}>{proven} of {feeds.length} proven</Tally> : 'No syllabus yet'}</span>
+              </button>
+              <div className="ps-lane"><div className="ps-bar">
+                {feeds.length ? feeds.map((f, k) => {
+                  const a = t0 + k * span
+                  const state: ProofState = f.t?.state ?? 'not_started'
+                  return (
+                    <span key={f.n} className="ps-seg" data-p={state} title={f.n}
+                      style={{ left: wPos(a), width: `calc(${(wAt(a + span) - wAt(a)) * 100}% - 4px)`, '--pl-ink': 'var(--c-pis-ink)', '--ps-a': wAt(a) } as CSSProperties}>
+                      {f.t?.card && <Creature skill={f.t.card} s={40} />}<span className="ps-seg-t"><b>{f.n}</b><span>{state === 'you_said_so' ? 'You said so' : PROOF_WORD[state]}</span></span>
+                    </span>
+                  )
+                }) : <span className="ps-none">Its topics can’t be placed until the syllabus is loaded.</span>}
+                {ci === 0 && flags.map((f) => (
+                  <span key={f.kind} className="ps-flag" style={{ left: wPos(f.start_week) }}><span><Icon name="flag" size={12} />{f.label.replace('-semester', '-sem')} · {fmtDate(f.start)}</span></span>
+                ))}
+              </div></div>
               <div className="ps-after">
                 {ex.map((e) => <span key={e.id} className="ps-chip exam"><Icon name="flag" size={12} />Exam · {fmtDate(e.exam_date)}</span>)}
               </div>
             </div>
           )
         })}
+        {start && (
+          <div className="ps-grid ps-over" aria-hidden="true">
+            <span />
+            <div className="ps-lane"><span className="ps-past" /><span className="ps-today"><b>Today</b></span></div>
+            <span />
+          </div>
+        )}
       </div>
     </>
   )
