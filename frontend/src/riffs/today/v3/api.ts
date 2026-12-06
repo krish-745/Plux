@@ -1,5 +1,6 @@
 import { ApiError, get, post, sid, liveOr, missed, offAs } from '@/api/client'
 import { DECK, stepFor, type Card, type Step, type Tier } from './data'
+import { MIN_SLOTS } from './Wheel'
 import { adaptDeck, dayLabels, weekPlan, adaptPacks, adaptTodos, liveExams, SKIP_REASON, weekCards, type RawCalendar, type RawDays, type RawDeck, type RawPack, type RawToday, type RawTodos } from './live'
 import { applyLive, today } from './state'
 
@@ -73,7 +74,7 @@ export async function loadToday(minutes = 30, sample: { step: Step; cards: Card[
     deck: { ...adaptDeck(deck.data), on: deck.live },
     todos: { cards: adaptTodos(todos.data), on: todos.live && todos.data.status === 'ready' },
     packs: { list: adaptPacks(packs.data), on: packs.live },
-    week: { ...weekCards(days.data), labels: dayLabels(days.data), plan: weekPlan(days.data), on: days.live },
+    week: { ...weekCards(days.data, MIN_SLOTS - 1), labels: dayLabels(days.data), plan: weekPlan(days.data), on: days.live },
     rewards: rewards.data.streak?.this_week ? { ...rewards.data.streak.this_week, stopMin: rewards.data.stop_line?.budget_minutes ?? 30 } : null,
     calendar: { exams: liveExams(calendar.data), reminders: calendar.data.reminders ?? [], days: calendar.data.days ?? [], on: calendar.live },
     log: planLog.data.entries ?? [],
