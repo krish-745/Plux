@@ -138,6 +138,14 @@ BEGIN
 END $$;
 CREATE INDEX IF NOT EXISTS cl_log_calib ON cl_answer_log (item_id, id) WHERE calib_ok;
 ALTER TABLE cl_answer_log ADD COLUMN IF NOT EXISTS rapid_guess BOOLEAN NOT NULL DEFAULT FALSE;
+-- B1PL mastery and its two levels (engine 1.2). Old rows: s2, no level.
+ALTER TABLE cl_answer_log ADD COLUMN IF NOT EXISTS mastery_engine TEXT NOT NULL DEFAULT 's2';
+ALTER TABLE cl_answer_log ADD COLUMN IF NOT EXISTS level_before TEXT;
+ALTER TABLE cl_answer_log ADD COLUMN IF NOT EXISTS level_after TEXT;
+ALTER TABLE cl_answer_log ADD COLUMN IF NOT EXISTS advanced_score DOUBLE PRECISION;
+ALTER TABLE cl_answer_log ADD COLUMN IF NOT EXISTS answer_changed BOOLEAN NOT NULL DEFAULT FALSE;
+ALTER TABLE cl_answer_log ADD COLUMN IF NOT EXISTS timed BOOLEAN NOT NULL DEFAULT FALSE;
+ALTER TABLE cl_answer_log ADD COLUMN IF NOT EXISTS resources_before INTEGER NOT NULL DEFAULT 0;
 
 CREATE TABLE IF NOT EXISTS cl_job_run (
   id         bigserial PRIMARY KEY,

@@ -13,6 +13,7 @@ their new versions; one already running keeps the versions it pinned (so one req
 
 from __future__ import annotations
 
+import dataclasses
 import hashlib
 import json
 from copy import deepcopy
@@ -68,12 +69,22 @@ class CoreLoop:
                 raise KeyError(f"unknown item {e.item_id}")
             g = self.store.lock_learner(e.learner_id)
             st = self._skill(e.learner_id, e.skill_id)
-            row = core.apply_answer(st, g, item, e, self.v, self.icfg, self.cfg)
+            if e.resources_before is None:
+                e = dataclasses.replace(e, resources_before=self._resources_since(st, e))
+            row = core.apply_answer(st, g, item, e, self.v, self.icfg, self.cfg,
+                                    skill_items=self.store.items_for_skill(e.skill_id))
             self.store.append_log(row)
             self.store.save_learner(e.learner_id, g)
             self.store.save_skill(st, core.card_due(st, self.v, self.cfg) if st.status == "proven" else None)
             return dict(core.view(st, self.v, e.at, self.cfg), certified=row["certified"], duplicate=False,
                         resources=self.recommend(e.learner_id, e.skill_id, e.at))
+
+    def _resources_since(self, st: core.SkillState, e: AnswerEvent) -> int:
+        """Lessons opened or completed on this skill after the previous answer and before this one. Resources are
+        catalogue material (lessons, worked examples); a revealed solution is the answer's own `revealed` flag."""
+        since = datetime.fromisoformat(st.last_at) if st.last_at else None
+        return sum(1 for r in self.store.resource_events(e.learner_id, [e.skill_id])
+                   if r.action in ("opened", "completed") and r.at <= e.at and (since is None or r.at > since))
 
     def state(self, learner_id: str, skill_id: str, now: datetime) -> dict:
         with self.store.transaction():
