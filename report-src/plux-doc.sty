@@ -60,9 +60,9 @@
 \newcommand{\plxdocname}{Plux}
 \newcommand{\plxdoc}[1]{\renewcommand{\plxdocname}{#1}}
 \AtBeginDocument{\providecommand{\teamcode}{IIT\_5709}}
+% No foot strip: only a quiet folio, bottom right, 17 mm in, 10 mm up.
 \newcommand{\plxfoot}{\begin{tikzpicture}[remember picture,overlay]
-  \node[anchor=south west,inner sep=0pt] at (current page.south west) {\includegraphics[width=210mm,height=9.6mm]{sys/foot}};
-  \node[anchor=south east,inner sep=0pt,font=\plxLabel,text=plxInk] at ([xshift=-17mm,yshift=10.6mm]current page.south east) {\thepage};
+  \node[anchor=base east,inner sep=0pt,font=\plxNote,text=plxInk2] at ([xshift=-17mm,yshift=10mm]current page.south east) {\thepage};
 \end{tikzpicture}}
 \pagestyle{fancy}\fancyhf{}
 \renewcommand{\headrulewidth}{0.2mm}
@@ -88,7 +88,9 @@
 % The band is a real page header: every \section opens a new page whose top
 % 31 mm is the dark head (full bleed), drawn as an overlay; that page has no
 % running head. Body text starts 6 mm under the band.
-\newlength{\plx@drop}\newsavebox{\plx@ledebox}
+\newlength{\plx@drop}\newsavebox{\plx@ledebox}\newsavebox{\plx@headbox}
+% the band's height comes from its image (head-<key>.png at 210 mm wide)
+\newlength{\plx@bandh}
 % Top-float limits stay at zero until the opener page itself has shipped
 % (LaTeX picks the next page's top floats right after a shipout).
 \gdef\plx@openpg{-1}\gdef\plx@restore{0}
@@ -96,15 +98,16 @@
 \AddToHook{shipout/after}{\if1\plx@restore\setcounter{topnumber}{3}\setcounter{dbltopnumber}{2}\gdef\plx@restore{0}\gdef\plx@openpg{-1}\fi}
 \newcommand{\plx@band}[2]{% #1 number text, #2 title
   \ifcsname plx@img@\detokenize{#2}\endcsname\edef\plx@i{\csname plx@img@\detokenize{#2}\endcsname}\else\def\plx@i{adapt}\fi
+  \sbox\plx@headbox{\includegraphics[width=210mm]{sys/head-\plx@i}}\global\plx@bandh\ht\plx@headbox
   \sbox\plx@ledebox{}\ifcsname plx@lede@\detokenize{#2}\endcsname
     \sbox\plx@ledebox{\plxLabel\fontsize{14}{14}\selectfont\color{plxHeadInk}\csname plx@lede@\detokenize{#2}\endcsname}%
     \ifdim\wd\plx@ledebox>134mm\sbox\plx@ledebox{\resizebox{134mm}{!}{\usebox\plx@ledebox}}\fi\fi
   \begin{tikzpicture}[remember picture,overlay,inner sep=0pt]
-    \node[anchor=north west] at (current page.north west) {\includegraphics[width=210mm,height=31mm]{sys/head-\plx@i}};
-    \node[anchor=base west,font=\plxLabel,text=plxAccD] at ([xshift=17mm,yshift=-9.6mm]current page.north west) {\plx@kicker\if\relax\detokenize{#1}\relax\else\ #1\fi};
-    \node[anchor=base west,font=\plxLabel\fontsize{24}{24}\selectfont,text=plxHeadInk] at ([xshift=16.6mm,yshift=-18.8mm]current page.north west) {#2};
+    \node[anchor=north west] at (current page.north west) {\usebox\plx@headbox};
+    \node[anchor=base west,font=\plxLabel,text=plxAccD] at ([xshift=17mm,yshift=-\dimexpr\plx@bandh/2-7mm\relax]current page.north west) {\plx@kicker\if\relax\detokenize{#1}\relax\else\ #1\fi};
+    \node[anchor=base west,font=\plxLabel\fontsize{24}{24}\selectfont,text=plxHeadInk] at ([xshift=16.6mm,yshift=-\dimexpr\plx@bandh/2+4mm\relax]current page.north west) {#2};
     \ifcsname plx@lede@\detokenize{#2}\endcsname
-    \node[anchor=base west] at ([xshift=17mm,yshift=-26.2mm]current page.north west) {\usebox\plx@ledebox};\fi
+    \node[anchor=base west] at ([xshift=17mm,yshift=-\dimexpr\plx@bandh/2+13mm\relax]current page.north west) {\usebox\plx@ledebox};\fi
   \end{tikzpicture}}
 \fancypagestyle{opener}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\plxfoot}}
 \titleformat{\section}[block]{}{}{0pt}{\@gobble}
@@ -130,7 +133,9 @@
   % no float may take the top of either column on the opener page: restore
   % the limits only once that page has shipped
   \xdef\plx@openpg{\the\c@page}%
-  \setlength{\plx@drop}{\dimexpr36mm-\topskip-1in-\voffset-\topmargin-\headheight-\headsep+2.6mm\relax}%
+  \ifcsname plx@img@\detokenize{#3}\endcsname\edef\plx@i{\csname plx@img@\detokenize{#3}\endcsname}\else\def\plx@i{adapt}\fi
+  \sbox\plx@headbox{\includegraphics[width=210mm]{sys/head-\plx@i}}\global\plx@bandh\ht\plx@headbox
+  \setlength{\plx@drop}{\dimexpr\plx@bandh+5mm-1in-\voffset-\topmargin-\headheight-\headsep+2.6mm-\baselineskip-\parskip\relax}%
   \ifdim\plx@drop<0pt\setlength{\plx@drop}{0pt}\fi
   \global\advance\@colroom-\plx@drop \global\advance\@colht-\plx@drop \global\advance\vsize-\plx@drop
   \xdef\@texttop{\noexpand\vskip\the\plx@drop\relax\noexpand\global\noexpand\let\noexpand\@texttop\noexpand\relax}%
@@ -138,7 +143,7 @@
   % the band is drawn by a zero-size box, so text starts exactly at the drop:
   % 5 mm under the 31 mm band
   \vbox to\z@{\hbox{\plx@band{#2}{#3}}\vss}\nointerlineskip\vskip-\parskip
-  #1}
+  #1\par\penalty\@M\vskip-\pagetotal\relax}
 \renewcommand{\section}{\@ifstar{\plx@ssec}{\plx@sec}}
 % \plxplainsection: inside a group, \section* without the opener (the bibliography).
 \newcommand{\plxplainsection}{\let\section\plx@oldsection}
@@ -166,7 +171,7 @@
 \newcommand{\plx@sub}[1]{\setbox\z@\hbox to\linewidth{\ifcsname plx@claim@\detokenize{#1}\endcsname
     \expandafter\expandafter\expandafter\plx@claimrow\csname plx@claim@\detokenize{#1}\endcsname{#1}%
   \else\parbox[b]{\linewidth}{\raggedright{\color{plxAcc}\thesubsection}\enspace#1}\fi}\dp\z@\z@
-  \box\z@\par\nointerlineskip\vspace{1.6mm}{\color{plxRule}\hrule height 0.2mm}\vspace{1.6mm}}
+  \box\z@\par\nointerlineskip\vspace{1.6mm}{\color{plxRule}\hrule height 0.2mm}\vspace{\dimexpr1.6mm-\parskip\relax}}
 \newcommand{\plx@claimrow}[3]{% number, label, title
   \parbox[b]{\dimexpr\linewidth-31mm}{\raggedright{\color{plxAcc}\thesubsection}\enspace#3}\hfill
   \parbox[b]{30mm}{\raggedleft{\plxDisplay\fontsize{14}{15}\selectfont\color{plxInk}#1}\\[-0.8mm]{\plxNote\normalsize\color{plxInk2}#2}}}
