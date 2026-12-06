@@ -41,7 +41,7 @@ MSG_OVERHEAD = 4  # tokens per message for role and framing
 
 # Section caps in estimated tokens (§2.5). H and passages come from settings.
 CAPS = {"S0": 1200, "S1": 250, "S2": 800, "S3_index": 600, "S3_notes": 200, "S4": 2000, "gap": 200,
-        "V_plan": 1500, "V_page": 150, "V_focus": 250, "V_memory": 400, "V_message": 400,
+        "V_plan": 1500, "V_app": 400, "V_page": 150, "V_focus": 250, "V_memory": 400, "V_message": 400,
         "habits": 120, "notebook": 300}  # T227 (G-5): weekly habit facts, context only
 NEVER_CUT = ("S0", "S1", "S2", "V_plan", "V_page", "V_message")
 PASSAGE_FLOOR = 600
@@ -264,6 +264,7 @@ class Inputs:
     summary: str = ""
     turns: list[dict] = field(default_factory=list)  # unsummarised main and note turns, oldest first
     plan: dict = field(default_factory=dict)
+    app: dict = field(default_factory=dict)  # 6 Dec: what the screens show beyond the plan (app_digest)
     page: dict = field(default_factory=dict)
     facts: dict = field(default_factory=dict)  # main: the handler's facts for the model
     passages: list[dict] = field(default_factory=list)  # aside: [{id: P1, text, source}]
@@ -336,6 +337,7 @@ def build(inp: Inputs, *, target: int, ratio: float = 1.0, min_level: int = 0) -
     gap = inp.turns[: len(inp.turns) - keep]
     gap_lines = [digest_line(t) for t in gap]
     plan = fit_json(inp.plan, CAPS["V_plan"] - 10, ratio)
+    app = fit_json(inp.app, CAPS["V_app"] - 10, ratio) if inp.app else {}
     page = fit_json(inp.page, CAPS["V_page"] - 10, ratio) if inp.page else {}
     message = _cut_to(inp.message, CAPS["V_message"] - 10, ratio)
     focus = fit_json(inp.focus, CAPS["V_focus"] - 10, ratio) if inp.focus else {}
@@ -348,6 +350,8 @@ def build(inp: Inputs, *, target: int, ratio: float = 1.0, min_level: int = 0) -
 
     def v_payload(pcap: int) -> dict:
         v: dict[str, Any] = {"plan": plan}
+        if app:
+            v["app"] = app
         if page:
             v["page"] = page
         if focus:
@@ -557,7 +561,8 @@ def recent_asides(thread_id: str, n: int = 5) -> list[dict]:
 
 # 6 Dec: per-course grades reach the model only when the student's message is about their record, as block 7 adds
 # extra context by question type; the CGPA and counts are on the card every turn.
-RECORD_ASK = re.compile(r"\b(?:c?gpa|sgpa|cpi|grades?|marks?|scores?|credits?|transcript|results?|backlogs?|"
+RECORD_ASK = re.compile(r"\b(?:c?gpa|sgpa|spi|cpi|grades?|marks?|scores?|credits?|transcript|results?|backlogs?|"
+                        r"how (?:did|am|have) i (?:do|did|doing|done)|mocks?|"
                         r"courses?|subjects?|semesters?|sem|passed|failed|cleared)\b", re.I)
 
 
@@ -702,6 +707,80 @@ def week_days(w, sid: str, plan: dict) -> dict:
     return out
 
 
+def app_digest(w, sid: str) -> dict:
+    """6 Dec: what the student can see on the screens beyond the plan, so "when's my exam", "what's my streak", "how much
+    have I done this week", "why did my plan change" or "is a change waiting" have an answer. Every number is the one the
+    screen prints, worked out here, so the claim check backs it. Each row stands alone: a failing source drops its row."""
+    from datetime import date
+
+    from prototype.api import calendar_student, kg_read, proposals, views
+
+    out: dict = {}
+
+    def row(name: str, fn) -> None:
+        try:
+            v = fn()
+        except Exception as e:  # noqa: BLE001 - one missing row never costs the turn
+            log.warning("context: app row %s failed for %s: %s", name, sid, e)
+            return
+        if v not in (None, {}, []):
+            out[name] = v
+
+    t: dict = {}
+    try:
+        t = views.today(w, sid)
+    except Exception as e:  # noqa: BLE001
+        log.warning("context: views.today failed for %s: %s", sid, e)
+    on = (t.get("calendar") or {}).get("on")
+    today_d = date.fromisoformat(on) if on else date.today()
+
+    def next_step():
+        st = t.get("step")
+        if t.get("holiday_off"):
+            return {"holiday_off": True}
+        return {"topic": st["topic_name"], "min": st["minutes"]} if st else {"all_done_this_week": True}
+
+    def week_done():
+        total, open_ = t["blocks_total"], t["blocks_open"]
+        return {"blocks_done": total - open_, "blocks_total": total, "blocks_left": open_, "exam_week": bool(t.get("exam_week"))}
+
+    def streak():
+        p = t["progress"]
+        return {"streak_days": p["streak"], "longest_days": p["longest"], "points": p["points"],
+                "studied_today": p["studied_today"]}
+
+    def exams():
+        names = kg_read.course_names()
+        mine = [{"course": (names.get(r["course_id"]) or {}).get("name") or r["course_id"], "date": r["exam_date"].isoformat(),
+                 "days_until": (r["exam_date"] - today_d).days}
+                for r in calendar_student.personal_exams(sid) if r["exam_date"] >= today_d][:4]
+        notes = [r["message"] for r in t.get("calendar_reminders") or []][:3]
+        return {"yours": mine, "reminders": notes} if mine or notes else None
+
+    def last_change():
+        h = views.history(w, sid)
+        if not h or h[0]["initial"]:
+            return None
+        c = h[0]
+        return {"version": c["version"], "why": c["why"], "reason": (c["reason"] or "")[:160],
+                "added_courses": [x["name"] for x in c["named"]["added"]][:4],
+                "removed_courses": [x["name"] for x in c["named"]["removed"]][:4],
+                "new_topics": [x["name"] for x in c["named"]["inserted"]][:4]}
+
+    def waiting_changes():
+        cards = proposals.open_for(w, sid)
+        return {"count": len(cards), "what": [str(c.get("preview") or c.get("kind"))[:90] for c in cards[:3]]} if cards else None
+
+    if t:
+        row("next_step", next_step)
+        row("week_done", week_done)
+        row("streak", streak)
+    row("exams", exams)
+    row("last_change", last_change)
+    row("waiting_changes", waiting_changes)
+    return out
+
+
 def plan_of(w, sid: str) -> dict:
     from prototype.api import practice_gap, views
 
@@ -784,7 +863,7 @@ def gather(w, thread: dict, *, message: str, page: dict | None = None, mode: str
         extra=extra_for(w, sid, facts, page),
         tone=tone_of(sid), card=card_of(w, sid, message), memory_lines=list(fr.get("memory_index") or []),
         session_notes=list(fr.get("session_notes") or []), summary=thread.get("summary") or "",
-        turns=unsummarised(thread), plan=plan_of(w, sid), page=page or {}, facts=facts or {},
+        turns=unsummarised(thread), plan=plan_of(w, sid), app=app_digest(w, sid), page=page or {}, facts=facts or {},
         passages=passages or [], asides=recent_asides(thread["id"]) if mode == "aside" else [],
         memory_bodies=memory_bodies or [], message=message, mode=mode, instruction=instruction,
         focus=focus or {}, habits=_habits(sid))
