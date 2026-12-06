@@ -38,7 +38,7 @@ function PlaceLink({ href, children }: { href: string; children: ReactNode }) {
   return <a className="pill small ghosted" href={href} onClick={go}>{children}</a>
 }
 
-function ShowItem({ s }: { s: Show }) {
+export function ShowItem({ s }: { s: Show }) {
   if (s.kind === 'lesson' && s.data.card != null)
     return (
       <PlaceLink href={`${placeHref('board')}/${encodeURIComponent(String(s.data.card))}`}>
@@ -54,7 +54,7 @@ function ShowItem({ s }: { s: Show }) {
   return null
 }
 
-function Choice({ s, onAsk }: { s: Show; onAsk?: (draft: string) => void }) {
+export function Choice({ s, onAsk }: { s: Show; onAsk?: (draft: string) => void }) {
   const opts = asArray(s.data.options).filter((o): o is string => typeof o === 'string')
   return (
     <>

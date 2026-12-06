@@ -205,6 +205,19 @@ html[data-agent='open'][data-agent-look='push'] .app-stage { clip-path: inset(0 
 .vr-type .ui-input { flex: 1; min-width: 0; }
 .vr-log { max-height: 28vh; overflow-y: auto; scrollbar-width: none; padding: 4px 2px; mask-image: linear-gradient(180deg, transparent, #000 16px); }
 .vr-sample { text-align: center; color: var(--faint); font-size: var(--t-caption); }
+/* The deeper notes search under the line (the sidebar's strip, centred), and the better answer when it swaps in:
+   the new line rises out of a soft blur, the strip and the tool results fade in where they land. */
+.vr-deep { justify-content: center; margin-top: 2px; animation: vr-fade 220ms ease-out both; }
+.vr-deep .pill { margin-left: 0; }
+.vr-line.is-swapped { animation: vr-swap 320ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.vr-shows { display: flex; flex-direction: column; align-items: center; gap: 8px; max-width: 46ch; animation: vr-fade 220ms ease-out both; }
+.vr-shows .cht-suggest { justify-content: center; }
+@keyframes vr-fade { from { opacity: 0; translate: 0 4px; } }
+@keyframes vr-swap { from { opacity: 0; translate: 0 6px; filter: blur(4px); } }
+@media (prefers-reduced-motion: reduce) {
+  .vr-deep, .vr-shows { animation: none; }
+  .vr-line.is-swapped { animation: vr-fade 200ms ease-out both; translate: none; }
+}
 
 /* The orb */
 .vo { --lv: 0.15; position: relative; display: grid; place-items: center; width: var(--vo); height: var(--vo); isolation: isolate; }

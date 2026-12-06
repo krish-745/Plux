@@ -2,7 +2,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { dock } from '@/mvp/dock'
 import { holdOffLine, parseTurnStream, pluxTurn } from './api'
-import { talkTurn } from './TalkScreen'
+import { talkDeeper, talkTurn } from './TalkScreen'
 
 const sse = (...events: object[]) => events.map((e) => `data: ${JSON.stringify(e)}\n\n`).join('')
 
@@ -88,7 +88,7 @@ describe('pluxTurn', () => {
     const fetchMock = vi.fn(async () => new Response(sse({ type: 'text', delta: 'Hi.' }, { type: 'done', turn_id: 'x', fallback: false, cites: [], sources: [] })))
     vi.stubGlobal('fetch', fetchMock)
     const r = await talkTurn('hello', Promise.resolve('9b6b1ba0557d'))
-    expect(r).toEqual({ text: 'Hi.', fallback: false, sources: [] })
+    expect(r).toEqual({ text: 'Hi.', fallback: false, sources: [], turnId: 'x', ask: 'hello', spoken: false })
     const body = JSON.parse((fetchMock.mock.calls[0] as unknown as [string, RequestInit])[1].body as string)
     expect(body).toMatchObject({ text: 'hello', session_id: '9b6b1ba0557d', thread_id: '9b6b1ba0557d', off_record: false, lane: 'main' })
   })
@@ -157,5 +157,25 @@ describe('a spoken Talk turn (PRD v2 §3.4)', () => {
     const body = JSON.parse((fetchMock.mock.calls[0] as unknown as [string, RequestInit])[1].body as string)
     expect(body.voice).toBeUndefined()
     expect(r.says).toBeUndefined()
+  })
+})
+
+describe('talkDeeper', () => {
+  it('asks the deeper pass for a spoken reply and returns the better answer with its say lines', async () => {
+    const fetchMock = vi.fn(async () => new Response(sse(
+      { type: 'text', delta: 'Better.' }, { type: 'say', say: 'Better.', ref: 'turn:px1d:1' },
+      { type: 'done', turn_id: 'd1', fallback: false, cites: ['n1'], sources: [{ kind: 'note', label: 'Notes p.2' }], improved: true }
+    )))
+    vi.stubGlobal('fetch', fetchMock)
+    const r = await talkDeeper({ text: 'First.', turnId: 'x1', ask: 'why', spoken: true }, Promise.resolve('th1'), new AbortController().signal)
+    expect(r?.text).toBe('Better.')
+    expect(r?.says).toEqual([{ say: 'Better.', ref: 'turn:px1d:1' }])
+    const body = JSON.parse((fetchMock.mock.calls[0] as unknown as [string, RequestInit])[1].body as string)
+    expect(body).toMatchObject({ text: 'why', deeper_of: 'x1', voice: true, mode: 'ptt', thread_id: 'th1' })
+  })
+
+  it('nothing better: null, and the first answer stays', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(sse({ type: 'done', turn_id: 'd1', fallback: false, cites: [], sources: [], improved: false }))))
+    expect(await talkDeeper({ text: 'First.', turnId: 'x1', ask: 'why' }, Promise.resolve(null), new AbortController().signal)).toBeNull()
   })
 })

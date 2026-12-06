@@ -37,7 +37,29 @@ export async function talkTurn(text: string, thread: Promise<string | null>, sig
   const reply = await pluxTurn(text, { threadId, offRecord, signal, ...spoken })
   /* NB-01: only a real answer, on the record, can be kept; a stand-in line or an off-the-record turn never is */
   if (!reply.fallback && !offRecord) kept.push({ id: reply.turnId ?? `t${reply.text.length}-${hash(reply.text)}`, text: reply.text, cites: reply.sources.map((x) => x.label) })
-  return { text: reply.text, fallback: reply.fallback, sources: reply.sources, ...(reply.says ? { says: reply.says, turnId: reply.turnId } : {}) }
+  return {
+    text: reply.text,
+    fallback: reply.fallback,
+    sources: reply.sources,
+    turnId: reply.turnId,
+    ask: text,
+    spoken: !!voice,
+    ...(reply.shows?.length ? { shows: reply.shows } : {}),
+    ...(reply.deeper && !offRecord && reply.turnId ? { deeper: true } : {}),
+    ...(reply.says ? { says: reply.says } : {})
+  }
+}
+
+/** The deeper pass for a Talk reply that cited no note (same as the sidebar's, agent.ts deepen): the backend searches
+ *  the notes first and answers again. A spoken question gets its better answer spoken too. Null when nothing better. */
+export async function talkDeeper(first: CallReply, thread: Promise<string | null>, signal: AbortSignal): Promise<CallReply | null> {
+  if (!first.turnId || !first.ask) return null
+  const threadId = (await thread) ?? undefined
+  const r = await pluxTurn(first.ask, { threadId, signal, deeperOf: first.turnId, ...(first.spoken ? { voice: true, mode: 'ptt' as const } : {}) })
+  if (!r.improved || !r.text) return null
+  const k = kept.find((x) => x.id === first.turnId)
+  if (k) Object.assign(k, { text: r.text, cites: r.sources.map((x) => x.label) })
+  return { text: r.text, sources: r.sources, ...(r.shows?.length ? { shows: r.shows } : {}), ...(r.says ? { says: r.says } : {}) }
 }
 
 export default function TalkScreen() {
@@ -70,8 +92,12 @@ export default function TalkScreen() {
         const hears = cfg.enabled ? await tv.canHear() : false
         if (!alive) return
         setHoldOff(holdOffLine(cfg, hears))
-        // The model (about 0.66 GB) loads on the first hold, not when Talk opens.
-        if (hears) setVoice(tv)
+        // The model (about 0.66 GB) is usually loaded already (AgentLayer warms it while the page is idle); if not,
+        // it starts now, so it's ready by the first hold.
+        if (hears) {
+          setVoice(tv)
+          void tv.warm().catch(() => {})
+        }
       },
       () => alive && setHoldOff(holdOffLine('error'))
     )
@@ -84,7 +110,7 @@ export default function TalkScreen() {
     TALK,
     ['Okay.', 'Achha, okay.', 'Right.'],
     live ? (text, _step, signal, how) => talkTurn(text, thread.current, signal, how === 'ptt' ? voice : null) : undefined,
-    { live, voice: live ? voice : null, onHeard: (t, upto) => void markHeard(t, upto) }
+    { live, voice: live ? voice : null, onHeard: (t, upto) => void markHeard(t, upto), onDeepen: (r, signal) => talkDeeper(r, thread.current, signal) }
   )
   // Once the call starts, its own flag decides what the screen says, so a sample call keeps its label.
   const isLive = call.started ? call.live : live

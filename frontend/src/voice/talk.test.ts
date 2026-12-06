@@ -40,6 +40,25 @@ describe('createTalkVoice', () => {
     expect(v.phase()).toBe('idle')
   })
 
+  it('queues the next line to start the moment the last one ends, not after it (no gap)', async () => {
+    const at: number[] = []
+    const ctx = {
+      currentTime: 5,
+      state: 'running',
+      resume: async () => {},
+      destination: {},
+      createBuffer: (_c: number, n: number) => ({ getChannelData: () => new Float32Array(n) }),
+      createBufferSource: () => ({ buffer: null, onended: null, connect() {}, start(w: number) { at.push(w) }, stop() {} })
+    }
+    const v = createTalkVoice({ ctx: () => ctx as never, fetch: vi.fn(async () => clip()) as never })
+    void v.speak('T1', [{ say: 'A.', ref: 'turn:pT1:1' }, { say: 'B.', ref: 'turn:pT1:2' }, { say: 'C.', ref: 'turn:pT1:3' }])
+    for (let i = 0; i < 6; i++) await tick()
+    // each clip is 2400 samples at 24 kHz = 0.1 s; both later lines are queued before the first has ended
+    expect(at.length).toBe(3)
+    expect(at[1]! - at[0]!).toBeCloseTo(0.1, 6)
+    expect(at[2]! - at[1]!).toBeCloseTo(0.1, 6)
+  })
+
   it('a line whose audio fails is skipped (captions only), the rest still plays', async () => {
     const f = fakeCtx()
     const fetchMock = vi.fn(async (u: string) => (u.includes('%3A1') ? new Response('', { status: 503 }) : clip()))

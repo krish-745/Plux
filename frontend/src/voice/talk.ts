@@ -52,8 +52,22 @@ export interface TalkVoice {
   close(): void
 }
 
+/** One speech-to-text model per page, so a warm-up before Talk opens is the one Talk uses. */
+let shared: Stt | null = null
+const sharedStt = () => (shared ??= createStt())
+
+/** Loads Parakeet in the background (about 0.66 GB, cached by the browser after the first time) so the first hold to
+ *  talk doesn't wait for it. Does nothing on a build without speech to text; a failure just leaves it for the hold. */
+export async function warmEars(): Promise<void> {
+  try {
+    if (await sttAvailable()) await sharedStt().load()
+  } catch {
+    /* the first hold loads it instead */
+  }
+}
+
 export function createTalkVoice(deps: TalkVoiceDeps = {}): TalkVoice {
-  const stt = deps.stt ?? createStt()
+  const stt = deps.stt ?? sharedStt()
   const mic = deps.mic ?? openMic
   const doFetch = deps.fetch ?? ((...a: Parameters<typeof fetch>) => fetch(...a))
   let audio: AudioContext | null = null
@@ -70,9 +84,11 @@ export function createTalkVoice(deps: TalkVoiceDeps = {}): TalkVoice {
   let phase: TalkPhase = 'idle'
   let rec: { mic: Mic | null; frames: Float32Array[]; open: boolean; rate: number } | null = null
 
-  // playback state: one reply at a time
+  // playback state: one reply at a time. Lines are queued back to back on the audio clock (as the voice demo,
+  // wbs/6.2, did), so one line starts the moment the last one ends instead of after an `onended` round trip.
   let gen = 0
-  let src: AudioBufferSourceNode | null = null
+  const srcs = new Set<AudioBufferSourceNode>()
+  let nextAt = 0
   let playing: { turnId: string; played: number } | null = null
 
   const urlOf = (ref: string) =>
@@ -88,7 +104,8 @@ export function createTalkVoice(deps: TalkVoiceDeps = {}): TalkVoice {
     }
   }
 
-  function playPcm(pcm: Float32Array, my: number): Promise<boolean> {
+  /** Queues a clip right after whatever is already queued; resolves when it ends (true) or is cut (false). */
+  function queuePcm(pcm: Float32Array, my: number): Promise<boolean> {
     const c = ctx()
     if (!c || !pcm.length || my !== gen) return Promise.resolve(false)
     if (c.state === 'suspended') void c.resume().catch(() => {})
@@ -97,13 +114,16 @@ export function createTalkVoice(deps: TalkVoiceDeps = {}): TalkVoice {
     const s = c.createBufferSource()
     s.buffer = buf
     s.connect(c.destination)
-    src = s
+    const now = (c as { currentTime?: number }).currentTime ?? 0
+    const at = srcs.size ? Math.max(now, nextAt) : now + 0.02
+    nextAt = at + pcm.length / RATE
+    srcs.add(s)
     return new Promise((done) => {
       s.onended = () => {
-        if (src === s) src = null
+        srcs.delete(s)
         done(my === gen)
       }
-      s.start()
+      s.start(at)
     })
   }
 
@@ -111,33 +131,42 @@ export function createTalkVoice(deps: TalkVoiceDeps = {}): TalkVoice {
     gen++
     const was = playing
     playing = null
-    if (src) {
+    for (const s of [...srcs]) {
+      srcs.delete(s)
       try {
-        src.stop()
+        s.stop()
       } catch {
         /* already ended */
       }
-      src = null
     }
+    nextAt = 0
     if (phase === 'speaking') phase = 'idle'
     return was ? { turnId: was.turnId, upto: was.played } : null
   }
+
+  /** Lines fetched this far ahead of the one playing. The voice server makes one at a time, ~1 s for 3-7 s of sound. */
+  const AHEAD = 2
 
   async function speak(turnId: string | undefined, says: Say[]) {
     if (!says.length) return
     const my = ++gen
     playing = turnId ? { turnId, played: 0 } : null
     phase = 'speaking'
-    let next = pcmOf(says[0]!.ref)
-    for (let i = 0; i < says.length; i++) {
-      const pcm = await next
-      if (my !== gen) return
-      if (i + 1 < says.length) next = pcmOf(says[i + 1]!.ref) // fetch ahead, one request at a time
-      if (!pcm) continue // this line is captions only
-      const whole = await playPcm(pcm, my)
-      if (!whole) return
-      if (playing) playing.played = i + 1
+    const got: Promise<Float32Array | null>[] = []
+    const fetchTo = (n: number) => {
+      for (let k = got.length; k < Math.min(n, says.length); k++) got.push(pcmOf(says[k]!.ref))
     }
+    fetchTo(AHEAD)
+    const ends: Promise<boolean>[] = []
+    for (let i = 0; i < says.length; i++) {
+      const pcm = await got[i]!
+      if (my !== gen) return
+      fetchTo(i + 1 + AHEAD)
+      if (!pcm) continue // this line is captions only
+      const line = i + 1
+      ends.push(queuePcm(pcm, my).then((whole) => (whole && playing && (playing.played = Math.max(playing.played, line)), whole)))
+    }
+    await Promise.all(ends)
     if (my === gen) {
       playing = null
       phase = 'idle'
@@ -188,7 +217,7 @@ export function createTalkVoice(deps: TalkVoiceDeps = {}): TalkVoice {
     reflex(ref: string) {
       const my = gen
       void pcmOf(ref).then((pcm) => {
-        if (pcm && my === gen && !src) void playPcm(pcm, my)
+        if (pcm && my === gen && !srcs.size) void queuePcm(pcm, my)
       })
     },
     speak,
