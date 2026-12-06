@@ -1,0 +1,490 @@
+{
+  "CBX100": {
+    "source": "User-supplied syllabus excerpt",
+    "page": null,
+    "sha256": null,
+    "topics": [
+      "steady and transient heat conduction and thermal resistance",
+      "natural and forced convection and thermal radiation",
+      "heat exchangers, boiling, condensation, and heat-transfer measurements"
+    ],
+    "skill_evidence": {}
+  },
+  "CBX101": {
+    "source": "User-supplied syllabus excerpt",
+    "page": null,
+    "sha256": null,
+    "topics": [
+      "particle sizing, crushing, grinding, and screening",
+      "settling, classification, flotation, and gravity separation",
+      "mixing, filtration, and bulk solids handling"
+    ],
+    "skill_evidence": {}
+  },
+  "CBX102": {
+    "source": "User-supplied syllabus excerpt",
+    "page": null,
+    "sha256": null,
+    "topics": [
+      "molecular and convective mass transfer and phase equilibrium",
+      "gas absorption, stripping, and contacting equipment",
+      "distillation, liquid extraction, and leaching"
+    ],
+    "skill_evidence": {}
+  },
+  "CBX103": {
+    "source": "User-supplied syllabus excerpt",
+    "page": null,
+    "sha256": null,
+    "topics": [
+      "chemical reaction rates, kinetics, stoichiometry, and equilibrium",
+      "analysis of batch reaction data and rate expressions",
+      "design of batch, plug-flow, stirred-tank, and recycle reactors"
+    ],
+    "skill_evidence": {}
+  },
+  "CBX104": {
+    "source": "User-supplied syllabus excerpt",
+    "page": null,
+    "sha256": null,
+    "topics": [
+      "process flow and instrumentation diagrams",
+      "industrial production routes for chemicals, materials, and fuels",
+      "operating conditions, catalysts, and process troubleshooting"
+    ],
+    "skill_evidence": {}
+  },
+  "CEX100": {
+    "source": "Civil Engineering programme syllabus",
+    "page": 24,
+    "sha256": "a0161fbfb5991ec48b0635691537ff8cd32c322b139e4fc1ab580e1a3ab767b3",
+    "topics": [
+      "equilibrium and structural determinacy",
+      "analysis of trusses, arches, and cables",
+      "beam shear, bending, and deflection"
+    ],
+    "skill_evidence": {}
+  },
+  "CEX101": {
+    "source": "Civil Engineering programme syllabus",
+    "page": 33,
+    "sha256": "a0161fbfb5991ec48b0635691537ff8cd32c322b139e4fc1ab580e1a3ab767b3",
+    "topics": [
+      "properties of construction materials",
+      "corrosion and deterioration",
+      "testing of cement, aggregates, concrete, and brick"
+    ],
+    "skill_evidence": {}
+  },
+  "CEX102": {
+    "source": "Civil Engineering programme syllabus",
+    "page": 42,
+    "sha256": "a0161fbfb5991ec48b0635691537ff8cd32c322b139e4fc1ab580e1a3ab767b3",
+    "topics": [
+      "highway geometry and pavement design",
+      "traffic flow and field studies",
+      "aggregate and bitumen testing"
+    ],
+    "skill_evidence": {}
+  },
+  "CEX103": {
+    "source": "Civil Engineering programme syllabus",
+    "page": 49,
+    "sha256": "a0161fbfb5991ec48b0635691537ff8cd32c322b139e4fc1ab580e1a3ab767b3",
+    "topics": [
+      "building plans, elevations, and sections",
+      "residential layouts and construction details",
+      "quantity and cost estimation for infrastructure"
+    ],
+    "skill_evidence": {}
+  },
+  "ECX100": {
+    "source": "Electronics and Communication Engineering syllabus",
+    "page": 23,
+    "sha256": "5e66c71b13d326b0021ab70d4b82e78064078cc6de70d1376e99be14829c14db",
+    "topics": [
+      "signal operations and system classification",
+      "linear systems, impulse response, and convolution",
+      "Fourier, Laplace, and Z transforms"
+    ],
+    "skill_evidence": {}
+  },
+  "ECX101": {
+    "source": "Electronics and Communication Engineering syllabus",
+    "page": 28,
+    "sha256": "5e66c71b13d326b0021ab70d4b82e78064078cc6de70d1376e99be14829c14db",
+    "topics": [
+      "logic gates, Boolean simplification, and Karnaugh maps",
+      "combinational circuits, adders, and decoders",
+      "latches, flip-flops, shift registers, and synchronous and asynchronous counters"
+    ],
+    "skill_evidence": {
+      "logic_gates": "Logic gate representation and laboratory verification.",
+      "combinational_analysis_procedure": "Combinational circuit analysis and Boolean functions.",
+      "kmap_minimization": "Karnaugh maps and logic optimisation.",
+      "latches_flipflops": "Latches and flip-flops with laboratory verification.",
+      "counters": "Both synchronous and asynchronous counter implementation.",
+      "registers_shift_registers": "Shift registers in sequential circuits."
+    }
+  },
+  "ECX102": {
+    "source": "Electronics and Communication Engineering syllabus",
+    "page": 37,
+    "sha256": "5e66c71b13d326b0021ab70d4b82e78064078cc6de70d1376e99be14829c14db",
+    "topics": [
+      "analog modulation and receiver noise",
+      "sampling and pulse modulation",
+      "quantisation, PCM, and delta modulation"
+    ],
+    "skill_evidence": {
+      "line_coding_pcm": "Pulse-code modulation and delta modulation in lectures and lab."
+    }
+  },
+  "ECX103": {
+    "source": "Electronics and Communication Engineering syllabus",
+    "page": 41,
+    "sha256": "5e66c71b13d326b0021ab70d4b82e78064078cc6de70d1376e99be14829c14db",
+    "topics": [
+      "random variables and signal-space methods",
+      "digital modulation and Gaussian-noise channels",
+      "maximum-likelihood and MAP receivers"
+    ],
+    "skill_evidence": {
+      "x_random_variables": "The course outline explicitly covers random variables in communication models."
+    }
+  },
+  "EPX100": {
+    "source": "Engineering Physics programme syllabus",
+    "page": 27,
+    "sha256": "412d6c76f7c70cb1dba26f470929fdaa21373bac99b41591b28c9f3503ce0526",
+    "topics": [
+      "quantum postulates and the Schrödinger equation",
+      "tunnelling, oscillators, and angular momentum",
+      "applications to atoms and quantum devices"
+    ],
+    "skill_evidence": {}
+  },
+  "EPX101": {
+    "source": "Engineering Physics programme syllabus",
+    "page": 28,
+    "sha256": "412d6c76f7c70cb1dba26f470929fdaa21373bac99b41591b28c9f3503ce0526",
+    "topics": [
+      "polarisation, diffraction, and optical interference",
+      "laser emission, resonators, and pulsing",
+      "optical and fibre applications"
+    ],
+    "skill_evidence": {}
+  },
+  "EPX102": {
+    "source": "Engineering Physics programme syllabus",
+    "page": 35,
+    "sha256": "412d6c76f7c70cb1dba26f470929fdaa21373bac99b41591b28c9f3503ce0526",
+    "topics": [
+      "electrostatics and magnetostatics",
+      "Maxwell equations and electromagnetic energy",
+      "wave transmission and waveguides"
+    ],
+    "skill_evidence": {}
+  },
+  "EPX103": {
+    "source": "Engineering Physics programme syllabus",
+    "page": 36,
+    "sha256": "412d6c76f7c70cb1dba26f470929fdaa21373bac99b41591b28c9f3503ce0526",
+    "topics": [
+      "statistical ensembles and partition functions",
+      "quantum statistics and phase transitions",
+      "Shannon entropy and information measures"
+    ],
+    "skill_evidence": {
+      "entropy_information": "Shannon entropy and applications in information science."
+    }
+  },
+  "EPX104": {
+    "source": "Engineering Physics programme syllabus",
+    "page": 39,
+    "sha256": "412d6c76f7c70cb1dba26f470929fdaa21373bac99b41591b28c9f3503ce0526",
+    "topics": [
+      "numerical root finding and solving linear systems",
+      "interpolation and least-squares fitting",
+      "numerical integration and differential equations"
+    ],
+    "skill_evidence": {
+      "linear_systems": "Numerical solutions of linear systems using elimination and iterative methods."
+    }
+  },
+  "EPX105": {
+    "source": "Engineering Physics programme syllabus",
+    "page": 43,
+    "sha256": "412d6c76f7c70cb1dba26f470929fdaa21373bac99b41591b28c9f3503ce0526",
+    "topics": [
+      "crystal structure and diffraction",
+      "lattice vibrations, phonons, and thermal properties",
+      "bands, semiconductors, and superconductivity"
+    ],
+    "skill_evidence": {}
+  },
+  "EPX106": {
+    "source": "User-supplied syllabus excerpt",
+    "page": null,
+    "sha256": null,
+    "topics": [
+      "sensors, signal conditioning, feedback control, and data acquisition",
+      "analogue-to-digital and digital-to-analogue conversion",
+      "power and vacuum systems, camera instrumentation, and image acquisition and processing"
+    ],
+    "skill_evidence": {
+      "digital_vs_analog": "The outline explicitly teaches A/D and D/A conversion in instrumentation."
+    }
+  },
+  "HSX100": {
+    "source": "Economics programme syllabus",
+    "page": 70,
+    "sha256": "8aaa0fde9b083b5a48f875dfcb257a29017100aedc3890b2fac34aeff30574f1",
+    "topics": [
+      "environmental market failures and externalities",
+      "climate-policy cooperation and game theory",
+      "carbon pricing and environmental equity"
+    ],
+    "skill_evidence": {}
+  },
+  "HSX18": {
+    "source": "User-supplied syllabus excerpt",
+    "page": null,
+    "sha256": null,
+    "topics": [
+      "talent acquisition, employee training, and development",
+      "performance management, motivation, and employee engagement",
+      "leadership, team management, and conflict resolution"
+    ],
+    "skill_evidence": {
+      "x_leadership_principles": "Leadership and directing teams toward an organisational outcome are explicit course topics."
+    }
+  },
+  "MMX100": {
+    "source": "Metallurgical and Materials Engineering syllabus",
+    "page": 24,
+    "sha256": "182a5de224a6cc5a2625bab8d405baa25f643f5914dc5c2ec87d8a682979ad6a",
+    "topics": [
+      "bonding, crystal structures, and defects",
+      "mechanical properties of materials",
+      "relationships between processing, structure, and properties"
+    ],
+    "skill_evidence": {}
+  },
+  "MMX101": {
+    "source": "Metallurgical and Materials Engineering syllabus",
+    "page": 39,
+    "sha256": "182a5de224a6cc5a2625bab8d405baa25f643f5914dc5c2ec87d8a682979ad6a",
+    "topics": [
+      "diffraction and crystal structure measurement",
+      "optical and electron microscopy",
+      "experimental materials characterisation"
+    ],
+    "skill_evidence": {}
+  },
+  "MMX102": {
+    "source": "Metallurgical and Materials Engineering syllabus",
+    "page": 54,
+    "sha256": "182a5de224a6cc5a2625bab8d405baa25f643f5914dc5c2ec87d8a682979ad6a",
+    "topics": [
+      "structure and properties of thermoplastics and thermosets",
+      "polymer blends and additives",
+      "engineering uses of polymers"
+    ],
+    "skill_evidence": {}
+  },
+  "MMX103": {
+    "source": "Metallurgical and Materials Engineering syllabus",
+    "page": 72,
+    "sha256": "182a5de224a6cc5a2625bab8d405baa25f643f5914dc5c2ec87d8a682979ad6a",
+    "topics": [
+      "electrical properties and band theory",
+      "semiconducting and magnetic materials",
+      "applications of functional materials"
+    ],
+    "skill_evidence": {}
+  },
+  "MMX104": {
+    "source": "Metallurgical and Materials Engineering syllabus",
+    "page": 84,
+    "sha256": "182a5de224a6cc5a2625bab8d405baa25f643f5914dc5c2ec87d8a682979ad6a",
+    "topics": [
+      "semiconductor bands, doping, and carrier transport",
+      "fabrication and deposition processes",
+      "diodes, transistors, and optoelectronic devices"
+    ],
+    "skill_evidence": {}
+  },
+  "PHX05": {
+    "source": "Physics M.Sc. programme (Nanoionics: Concepts and Technological Applications, related course) [topics verified by user]",
+    "page": 63,
+    "sha256": "687ab18adea09a9379154f2adf382b015d8e22cc267b3e9eb36f5089aa0dbcde",
+    "topics": [
+      "fuel-cell reactions and components",
+      "proton-exchange membrane and solid-oxide fuel cells",
+      "electrolyte transport and cell polarisation"
+    ],
+    "skill_evidence": {},
+    "description": "Introduces how fuel cells convert chemical energy to electricity. Compares proton-exchange membrane and solid-oxide cells, and connects electrode reactions, electrolyte transport, and polarisation to cell performance.",
+    "review_status": "verified"
+  },
+  "PHX06": {
+    "source": "Physics Ph.D. course syllabi (Materials for Engineering Applications, related course) [topics verified by user]",
+    "page": 21,
+    "sha256": "cacc90eda501be9bc5a32e108ccdc78213c875f3e3e2512beefd86664a08cd17",
+    "topics": [
+      "materials synthesis, processing, and characterisation",
+      "thin films and semiconductor energy materials",
+      "links between processing, material properties, and applications"
+    ],
+    "skill_evidence": {},
+    "description": "Introduces how energy materials are prepared, processed, and characterised. Uses thin films and semiconductor materials as examples of how processing and material properties affect energy conversion and device applications.",
+    "review_status": "verified"
+  },
+  "PHX100": {
+    "source": "Physics M.Sc. programme (Nanoionics: Concepts and Technological Applications, related course) [topics verified by user]",
+    "page": 63,
+    "sha256": "687ab18adea09a9379154f2adf382b015d8e22cc267b3e9eb36f5089aa0dbcde",
+    "topics": [
+      "electrochemical storage principles",
+      "batteries and supercapacitors",
+      "ion transport and electrode interfaces"
+    ],
+    "skill_evidence": {},
+    "description": "Introduces the principles of electrochemical energy storage through batteries and supercapacitors. Connects ion transport, electrode processes, and interface behaviour to the performance of storage devices.",
+    "review_status": "verified"
+  },
+  "PHX101": {
+    "source": "Engineering Physics programme syllabus",
+    "page": 53,
+    "sha256": "412d6c76f7c70cb1dba26f470929fdaa21373bac99b41591b28c9f3503ce0526",
+    "topics": [
+      "lens design and optical components",
+      "interferometers and optical detectors",
+      "microscopes, spectrometers, and display systems"
+    ],
+    "skill_evidence": {}
+  },
+  "PHX102": {
+    "source": "User-supplied course syllabus",
+    "page": null,
+    "sha256": null,
+    "topics": [
+      "vehicle power requirements and battery testing",
+      "storage-cell design and modelling, including batteries, flywheels, and supercapacitors",
+      "supercapacitor fabrication and integration with batteries",
+      "battery-pack design, thermal management, management systems, and operating safety"
+    ],
+    "skill_evidence": {},
+    "description": "Covers the power needs of electric vehicles and the design, modelling, fabrication, and testing of their energy storage systems. It compares batteries, flywheels, and supercapacitors, then applies those concepts to battery-pack design, thermal management, battery management systems, and safety.",
+    "review_status": "verified"
+  },
+  "PHX103": {
+    "source": "Engineering Physics programme syllabus",
+    "page": 60,
+    "sha256": "412d6c76f7c70cb1dba26f470929fdaa21373bac99b41591b28c9f3503ce0526",
+    "topics": [
+      "light–matter interaction and emission",
+      "laser gain, optical pumping, and resonators",
+      "pulsing techniques, laser types, and safety"
+    ],
+    "skill_evidence": {}
+  },
+  "PHX104": {
+    "source": "Engineering Physics programme syllabus",
+    "page": 62,
+    "sha256": "412d6c76f7c70cb1dba26f470929fdaa21373bac99b41591b28c9f3503ce0526",
+    "topics": [
+      "electron sources and electron optics",
+      "scattering, diffraction, and imaging",
+      "transmission and scanning electron microscopy"
+    ],
+    "skill_evidence": {}
+  },
+  "PHX105": {
+    "source": "Engineering Physics programme syllabus",
+    "page": 64,
+    "sha256": "412d6c76f7c70cb1dba26f470929fdaa21373bac99b41591b28c9f3503ce0526",
+    "topics": [
+      "qubits, gates, and quantum circuits",
+      "quantum Fourier transform and phase estimation",
+      "physical implementations and simulators"
+    ],
+    "skill_evidence": {
+      "quantum_phase_estimation": "Phase estimation follows the quantum Fourier transform in the outline."
+    }
+  },
+  "PHX106": {
+    "source": "Engineering Physics programme syllabus",
+    "page": 66,
+    "sha256": "412d6c76f7c70cb1dba26f470929fdaa21373bac99b41591b28c9f3503ce0526",
+    "topics": [
+      "carrier transport and semiconductor junctions",
+      "drift–diffusion and device modelling",
+      "TCAD simulation and MOSFET scaling"
+    ],
+    "skill_evidence": {}
+  },
+  "PHX107": {
+    "source": "Physics M.Sc. programme (Nanoscience, related course) [topics verified by user]",
+    "page": 35,
+    "sha256": "687ab18adea09a9379154f2adf382b015d8e22cc267b3e9eb36f5089aa0dbcde",
+    "topics": [
+      "size effects and quantum confinement",
+      "top-down and bottom-up synthesis and characterisation",
+      "quantum dots and carbon nanomaterials"
+    ],
+    "skill_evidence": {},
+    "description": "Explores how materials behave at the nanoscale. Introduces size effects and quantum confinement, methods for making and characterising nanostructures, and common classes such as quantum dots and carbon nanomaterials.",
+    "review_status": "verified"
+  },
+  "PHX108": {
+    "source": "Engineering Physics programme syllabus",
+    "page": 72,
+    "sha256": "412d6c76f7c70cb1dba26f470929fdaa21373bac99b41591b28c9f3503ce0526",
+    "topics": [
+      "qubits, entanglement, and photon sources",
+      "Bell measurements, quantum repeaters, and memory",
+      "quantum networks and photonic chips"
+    ],
+    "skill_evidence": {}
+  },
+  "PHX109": {
+    "source": "User-supplied course syllabus",
+    "page": null,
+    "sha256": null,
+    "topics": [
+      "solar energy balance and collection",
+      "semiconductor charge transport, photon absorption, and p–n junction solar cells",
+      "silicon wafer and cell fabrication, thin-film and multijunction cells",
+      "non-silicon solar-cell technology and installation protocols"
+    ],
+    "skill_evidence": {},
+    "description": "Covers how to harness solar energy and how photovoltaic cells convert it into electricity. It connects semiconductor charge transport and p–n junctions to device design and efficiency, then surveys silicon and non-silicon cells, fabrication methods, and installation protocols.",
+    "review_status": "verified"
+  },
+  "PHX110": {
+    "source": "Engineering Physics programme syllabus",
+    "page": 78,
+    "sha256": "412d6c76f7c70cb1dba26f470929fdaa21373bac99b41591b28c9f3503ce0526",
+    "topics": [
+      "thin-film growth and nucleation",
+      "vacuum equipment and deposition processes",
+      "characterisation and device applications"
+    ],
+    "skill_evidence": {}
+  },
+  "PHX111": {
+    "source": "Engineering Physics programme syllabus",
+    "page": 99,
+    "sha256": "412d6c76f7c70cb1dba26f470929fdaa21373bac99b41591b28c9f3503ce0526",
+    "topics": [
+      "photonic circuits and optical communications",
+      "optical symmetric and asymmetric encryption",
+      "nanophotonics, sensing, and advanced imaging"
+    ],
+    "skill_evidence": {
+      "x_symmetric_asymmetric_encryption": "Both symmetric and asymmetric optical encryption are taught."
+    }
+  }
+}

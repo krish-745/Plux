@@ -326,8 +326,11 @@ class _Model:
                 limit = floor(tot_cap * 10 + 1e-9) if credit_source else round(tot_cap * 10)
                 m.Add(tenths + round(fx_cr * 10) <= limit).OnlyEnforceIf(g)
             if hrs_cap is not None:
-                tenths = sum(round(kg.courses[c].weekly_workload_hrs * 10) * x[c, s] for c in cands)
-                tenths += sum(round(kg.courses[c].weekly_workload_hrs * 10) * left[c] for c in home)
+                # EAA contact hours are outside the weekly cap (the core loop's degree rules, ported)
+                tenths = sum(0 if kg.courses[c].course_type == "EAA" else round(kg.courses[c].weekly_workload_hrs * 10) * x[c, s]
+                             for c in cands)
+                tenths += sum(0 if kg.courses[c].course_type == "EAA" else round(kg.courses[c].weekly_workload_hrs * 10) * left[c]
+                              for c in home)
                 g = group(hour_source.rule_id if hour_source else f"CONTACT_HOURS_CAP_S{s}")
                 limit = floor(hrs_cap * 10 + 1e-9) if hour_source else round(hrs_cap * 10)
                 m.Add(tenths + round(fx_hr * 10) <= limit).OnlyEnforceIf(g)

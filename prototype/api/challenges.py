@@ -199,16 +199,19 @@ def daily(sid: str) -> dict:
 
 @router.post("/daily/answers")
 def answer_daily(sid: str, body: DeckAnswer) -> dict:
+    fresh = None
     with _request(sid, "daily_challenge", body.day) as (w, cur, day, settings):
         row = _daily_row(cur, w, sid, day)
         view = _daily_view(cur, w, sid, row)
         if view["status"] not in ("ready", "complete"):
             _reject(409, view["status"])
         qid = body.question_id
-        if qid not in {c["question_id"] for c in view["cards"]}:
+        card = next((c for c in view["cards"] if c["question_id"] == qid), None)
+        if card is None:
             _reject(409, "card_not_in_deck")
         if qid not in row["results"]:
             result = row["results"][qid] = _grade(body, settings)
+            fresh = (card["topic"], qid, result["correct"], day)
             result["hinted"] = body.hinted
             _remember_judgments(row, [result])
             cur.execute(
@@ -216,7 +219,13 @@ def answer_daily(sid: str, body: DeckAnswer) -> dict:
                 (Jsonb(row["results"]), Jsonb(row["judgments"]), sid, day),
             )
             view = _daily_view(cur, w, sid, row)
-        return {"result": row["results"][qid], "deck": view}
+        out = {"result": row["results"][qid], "deck": view}
+    if fresh:  # graded now (a repeat of the same card is answered from the stored result and sends nothing)
+        from prototype.api import core_loop_runtime
+
+        core_loop_runtime.bridge(w, sid, fresh[0], fresh[1], source="daily_deck", correct=fresh[2],
+                                 hints=1 if body.hinted else 0, key=f"day{fresh[3]}")
+    return out
 
 
 @router.post("/daily/stop")

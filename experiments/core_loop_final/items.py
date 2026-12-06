@@ -3,9 +3,14 @@ calibration step. Stdlib and math only, no database.
 
 Vendored from experiments/prototype_2/item_params.py (to_b, guess_floor, adjust_guess_floor), experiments/prototype_2/
 calibrate.py (Answer, item_update, anchor) and the constants from experiments/prototype_2/config.py they read, plus
-the sigmoid and EPS helpers from experiments/prototype_2/belief.py. Behaviour is unchanged. Only `min_n` (calibration
-threshold, taken from experiments/core_loop/calibration.py) and `calibrate_bank` (the pure nightly step that
+the sigmoid and EPS helpers from experiments/prototype_2/belief.py. Only `min_n` (calibration threshold, taken from
+experiments/core_loop/calibration.py) and `calibrate_bank` (the pure nightly step that
 experiments/core_loop/calibration.py ItemBank.nightly performs in memory) are new.
+
+Changed 6 Dec 2026 from the DBE-KT22 study (experiments/kt_real_data, IRT_REPORT.md): `calibrate_bank` anchors every
+calibrated item, not only the items updated tonight. Anchoring only tonight's items put a lone update straight back on
+its seed and erased most of what calibration learned (live log loss on new questions 0.4747, against 0.4378 with the
+bank anchored). item_var0, min_n and item_max_shift take the values tuned there.
 
 Pending answers: `calibrate_bank` never clears answers. An item below `min_n` total answers comes back unchanged and is
 listed in `pending`. The caller must keep its answers buffered and must not advance its watermark for those items, then
@@ -38,12 +43,14 @@ class ItemConfig:
     process_noise: float = 0.030
 
     # question calibration (prototype_2 config.py 12)
-    item_var0: float = 1.0  # how unsure an AI-rated starting difficulty is
+    # item_var0, item_max_shift and min_n tuned on DBE-KT22 (kt_real_data/tune_calib.py; held-out live log loss on new
+    # questions 0.4258 -> 0.4239, first 100 answers 0.4582 -> 0.4470, with the bank anchored)
+    item_var0: float = 4.0  # how unsure an AI-rated starting difficulty is (authored difficulty is a coarse guess)
     item_newton_steps: int = 5
-    item_max_shift: float = 1.5  # largest change to one question's difficulty in one batch
+    item_max_shift: float = 3.0  # largest change to one question's difficulty in one batch
 
-    # answers needed before an item counts as calibrated (core_loop/calibration.py min_n)
-    min_n: int = 10
+    # answers needed before an item counts as calibrated (core_loop/calibration.py min_n was 10)
+    min_n: int = 3
 
 
 def sigmoid(x: float) -> float:
@@ -166,15 +173,15 @@ def calibrate_bank(
 
     For each item with answers: total = n + len(answers). If total < cfg.min_n, the item is returned unchanged and
     added to `pending`, so the caller keeps its answers and does not advance its watermark for it. Otherwise
-    (b, var) is updated with item_update from the item's current state, and n becomes total. After all updates the
-    updated items are anchored to their seeds together (anchor). Items with no answers keep their values.
+    (b, var) is updated with item_update from the item's current state, and n becomes total. After the updates every
+    calibrated item (n >= cfg.min_n, with a seed) is anchored to its seed together (anchor), so the bank's scale
+    stays tied to the seeds while each item keeps what it learned relative to the others. Items with no answers
+    tonight can shift with the anchor; their var and n are unchanged.
 
     Returns (new_map, pending).
     """
     new_map: dict[str, tuple[float, float, int]] = dict(current)
     pending: set[str] = set()
-    updated: dict[str, float] = {}
-
     for q in sorted(new_answers):
         answers = new_answers[q]
         if not answers:
@@ -187,9 +194,9 @@ def calibrate_bank(
             continue
         b, v = item_update(b0, v0, answers, cfg)
         new_map[q] = (b, v, total)
-        updated[q] = b
 
-    for q, b in anchor(updated, seeds).items():
+    bank = {q: b for q, (b, _v, n) in new_map.items() if n >= cfg.min_n and q in seeds}
+    for q, b in anchor(bank, seeds).items():
         _, v, n = new_map[q]
         new_map[q] = (b, v, n)
 

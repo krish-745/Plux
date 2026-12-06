@@ -19,10 +19,8 @@ COPY app ./app
 COPY engine/data ./engine/data
 COPY experiments/kg ./experiments/kg
 COPY experiments/prototype_1_3 ./experiments/prototype_1_3
-# The live learning engine (CoreLoop) and the three shared engine modules it imports; no simulation or tests
-COPY experiments/core_loop_final/__init__.py experiments/core_loop_final/config.py experiments/core_loop_final/core.py experiments/core_loop_final/engine.py experiments/core_loop_final/items.py experiments/core_loop_final/mastery.py experiments/core_loop_final/models.py experiments/core_loop_final/nightly.py experiments/core_loop_final/reviews.py experiments/core_loop_final/store.py experiments/core_loop_final/schema.sql ./experiments/core_loop_final/
-COPY experiments/core_loop_final/data/lkt_weights.json ./experiments/core_loop_final/data/
-COPY engine/fsrs.py engine/review.py engine/types.py ./engine/
+# The live learning engine (CoreLoop), whole folder (self-contained; tests and results are dockerignored)
+COPY experiments/core_loop_final ./experiments/core_loop_final
 COPY kg ./kg
 # the seed data as plain JSON (PS section 6): every graph, and the precomputed vectors at 768
 COPY seed_data ./seed_data

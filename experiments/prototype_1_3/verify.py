@@ -90,7 +90,9 @@ def verify_plan(
     for s, cs in sorted(sems.items()):
         fx_cr, fx_hr = fixed_load(registration.home, profile.completed_courses, s, planned_anywhere) if count_home else (0, 0)
         known = [kg.courses[c] for c in cs if c in kg.courses]
-        load_cr, load_hr = fx_cr + sum(c.credits for c in known), fx_hr + sum(c.weekly_workload_hrs for c in known)
+        # EAA contact hours are outside the weekly cap (the core loop's degree rules, ported)
+        load_cr = fx_cr + sum(c.credits for c in known)
+        load_hr = fx_hr + sum(0.0 if c.course_type == "EAA" else c.weekly_workload_hrs for c in known)
         if tot_cap is not None and load_cr > tot_cap + 1e-9:
             v.append(f"semester {s}: {load_cr} credits in total over the cap of {tot_cap}{credit_ref}")
         if hrs_cap is not None and load_hr > hrs_cap + 1e-9:

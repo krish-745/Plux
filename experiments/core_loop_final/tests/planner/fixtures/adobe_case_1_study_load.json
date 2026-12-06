@@ -1,0 +1,38 @@
+{
+  "source": "T059 case 1 acceptance specification; synthetic workload and exam for replay",
+  "week": "2026-12-07",
+  "initial_weekly_hours": 8,
+  "admin_patch": {
+    "weekly_hours_available": 5
+  },
+  "scenarios": [
+    {
+      "id": "required_work_exceeds_reduced_budget",
+      "items": [
+        {"id": "required_coursework", "kind": "mandatory", "minutes": 180},
+        {"id": "exam_preparation", "kind": "exam", "exam_date": "2026-12-11", "minutes": 240},
+        {"id": "extra_practice", "kind": "optional", "minutes": 60}
+      ],
+      "expected": {
+        "required_minutes": 420,
+        "required_minutes_scheduled": 300,
+        "required_shortfall_minutes": 120,
+        "deferred_optional": [{"id": "extra_practice", "minutes": 60}]
+      }
+    },
+    {
+      "id": "required_work_fits_reduced_budget",
+      "items": [
+        {"id": "required_coursework", "kind": "mandatory", "minutes": 120},
+        {"id": "exam_preparation", "kind": "exam", "exam_date": "2026-12-11", "minutes": 120},
+        {"id": "extra_practice", "kind": "optional", "minutes": 60}
+      ],
+      "expected": {
+        "required_minutes": 240,
+        "required_minutes_scheduled": 240,
+        "required_shortfall_minutes": 0,
+        "deferred_optional": []
+      }
+    }
+  ]
+}

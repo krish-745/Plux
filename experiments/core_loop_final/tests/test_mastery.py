@@ -149,7 +149,10 @@ def _step(score, s: Signal):
 def test_parity_with_original_core_loop_mastery():
     pytest.importorskip("experiments.core_loop.mastery")
     from experiments.core_loop.mastery import MasteryScore as OrigMastery
-    from experiments.knowledge_tracing_study.proof_gates_v2.scores import Signal as OrigSignal
+    try:
+        from experiments.knowledge_tracing_study.proof_gates_v2.scores import Signal as OrigSignal
+    except ImportError:
+        pytest.skip("proof_gates_v2 reference is not in this package")
 
     fields = [f.name for f in dataclasses.fields(Signal)]
     assert fields == [f.name for f in dataclasses.fields(OrigSignal)]

@@ -662,7 +662,8 @@ def topic_check(sid: str, topic: str) -> dict:
 @app.post("/api/students/{sid}/topics/{topic}/check/answers")
 def topic_check_answers(sid: str, topic: str, body: BlockAnswers) -> dict:
     """Grade a topic check on the server, as a block's answers are graded (same key, same grader). It shows the
-    student where they stand and writes no evidence."""
+    student where they stand; the planner's evidence log is untouched, and each answer also goes to the core loop
+    (once, however often the same request is sent)."""
     w = world()
     _sid(sid)
     items = {i.item_id for i in _check_items(w, topic)}
@@ -679,6 +680,8 @@ def topic_check_answers(sid: str, topic: str, body: BlockAnswers) -> dict:
         k = kg_read.key_for(qid)
         correct = None if (k is None or a.shown) else grading.grade(k[0], a.response)
         results.append({"item_id": a.item_id, "correct": correct, "shown": a.shown, **kg_read.item_reveal(a.item_id)})
+        core_loop_runtime.bridge(w, sid, topic, qid, source="topic_check", correct=correct, shown=a.shown, hints=a.hints,
+                                 seconds=a.seconds, key=core_loop_runtime.digest(a.response, a.seconds, a.hints, a.shown))
     return {"topic": topic, "results": results, "right": sum(1 for r in results if r["correct"]), "of": len(items)}
 
 
@@ -926,6 +929,8 @@ def mock_submit(sid: str, body: MockAnswers) -> dict:
             graded.append({"micro": topic, "item": it, "correct": correct, "attempts": 1 + a.hints,
                            "minutes": round(a.seconds / 60.0, 2)})
         events_v2.record_answer(sid, a, topic=topic, question_id=qid, correct=correct, modality="mock")  # R-030
+        core_loop_runtime.bridge(w, sid, topic, qid, source="mock", correct=correct, shown=a.shown, hints=a.hints,
+                                 seconds=a.seconds, key=core_loop_runtime.digest(a.response, a.seconds, a.hints, a.shown))
         results.append({"item_id": a.item_id, "topic": topic, "topic_name": explain.topic_name(topic),
                         "correct": correct, **kg_read.item_reveal(a.item_id)})
     within = body.seconds <= mock.MINUTES * 60 + 30

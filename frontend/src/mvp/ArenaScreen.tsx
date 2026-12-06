@@ -30,7 +30,7 @@ import './places.css'
 import { Deal } from '@/base/motion/Deal'
 import { ApiError, liveOr } from '@/api/client'
 import { answerRapid, gateForms, gateRead, gateSave, gateStart, gateSubmit, marksText, quantAct, quantForms, quantPlayable, quantRead, quantStart, rapidNext, toRapidStep, writeError, type GateForm, type GateState, type QuantState, type RapidStep, type RapidVerdict } from './arenaApi'
-import { given, gradeMock, gradesOf, isRight, markLive, pickText, rightText, saveableLive, sprintLive, submitError, submitLive, isLivePaper, paperRoom, useLiveMock, checkDesk, deskError, fetchArena, isClosedPaper, paperAfter409, toPastResults, deskHint, deskQuestions, fetchDesk, finishDesk, type DeskCheck, type DeskTry, type Grades, type LiveQ, type Picks } from './arenaApi'
+import { given, gradeMock, gradesOf, isRight, markLive, pickText, rightText, saveableLive, sprintLive, submitError, submitLive, isLivePaper, paperRoom, useLiveMock, checkDesk, deskError, fetchArena, fetchLoopDesk, loopAnswer, loopFinish, loopHint, loopNext, rightIndex, LOOP_MODE_LINE, type LoopAsk, type LoopDesk as LoopDeskInfo, type LoopResult, isClosedPaper, paperAfter409, toPastResults, deskHint, deskQuestions, fetchDesk, finishDesk, type DeskCheck, type DeskTry, type Grades, type LiveQ, type Picks } from './arenaApi'
 
 /** The part of the hash after `#arena/`, kept live. */
 function useSub() {
@@ -1358,14 +1358,21 @@ function fullTranscript(SCRIPT: Exchange[]): Turn[] {
 function PracticeRoom({ room }: { room: string }) {
   // T279 row 14: the desk is the server's (GET /arena/practice/{room}); a room it doesn't have, or the server down, plays
   // the sample PRACTICE set, which posts nothing.
-  const [src, setSrc] = useState<{ qs: PracticeQ[]; live: boolean } | null>(null)
+  const [src, setSrc] = useState<{ qs: PracticeQ[]; live: boolean; loop?: LoopDeskInfo } | null>(null)
   useEffect(() => {
     let alive = true
-    liveOr(() => fetchDesk(room), null, 'arena practice').then(({ data, live }) => {
-      if (!alive) return
-      const qs = live ? deskQuestions(data?.questions) : []
-      setSrc(qs.length ? { qs, live: true } : { qs: PRACTICE, live: false })
-    })
+    // The core loop's desk first (one question at a time); the server says no (409) under P1_PRACTISE=blocks, and
+    // any other miss plays the fixed desk, as before.
+    fetchLoopDesk(room)
+      .catch(() => null)
+      .then((loop) => {
+        if (loop?.loop) return void (alive && setSrc({ qs: [], live: true, loop }))
+        return liveOr(() => fetchDesk(room), null, 'arena practice').then(({ data, live }) => {
+          if (!alive) return
+          const qs = live ? deskQuestions(data?.questions) : []
+          setSrc(qs.length ? { qs, live: true } : { qs: PRACTICE, live: false })
+        })
+      })
     return () => {
       alive = false
     }
@@ -1377,7 +1384,314 @@ function PracticeRoom({ room }: { room: string }) {
         <StepLoader steps={[{ label: 'Getting your questions', secs: 1 }]} at={0} />
       </main>
     )
+  if (src.loop) return <LoopDesk room={room} desk={src.loop} />
   return <PracticeDesk room={room} qs={src.qs} live={src.live} />
+}
+
+/** Seconds on the question itself: the tab being hidden or the window away from it does not count. */
+function useActiveSeconds(resetKey: unknown) {
+  const acc = useRef(0)
+  const since = useRef<number | null>(null)
+  useEffect(() => {
+    const on = () => document.visibilityState === 'visible' && document.hasFocus()
+    const start = () => { if (since.current == null && on()) since.current = Date.now() }
+    const stop = () => { if (since.current != null) acc.current += Date.now() - since.current; since.current = null }
+    const sync = () => (on() ? start() : stop())
+    acc.current = 0
+    since.current = null
+    sync()
+    document.addEventListener('visibilitychange', sync)
+    window.addEventListener('focus', sync)
+    window.addEventListener('blur', sync)
+    return () => {
+      document.removeEventListener('visibilitychange', sync)
+      window.removeEventListener('focus', sync)
+      window.removeEventListener('blur', sync)
+    }
+  }, [resetKey])
+  return () => (acc.current + (since.current != null ? Date.now() - since.current : 0)) / 1000
+}
+
+/**
+ * The practice desk on the core loop: ask for the next question, show it, hints on request (a nudge, then a worked
+ * step), one answer, the result, the next. The loop picks each question after the one before it, says what kind it is
+ * (practice, a check to confirm the topic, a review), lets a wrong first try go once more, and takes "Show me" as
+ * giving up. The desk's look is the fixed desk's.
+ */
+function LoopDesk({ room, desk }: { room: string; desk: LoopDeskInfo }) {
+  const [q, setQ] = useState<LoopAsk | null>(null)
+  const [pick, setPick] = useState<number | null>(null)
+  const [rung, setRung] = useState(0)
+  const [texts, setTexts] = useState<Record<number, string>>({})
+  const [tried, setTried] = useState<number[]>([])
+  const [res, setRes] = useState<LoopResult | null>(null)
+  const [log, setLog] = useState<{ ok: boolean; hints: number; shown: boolean }[]>([])
+  const [attempts, setAttempts] = useState<string[]>([])
+  const [solo, setSolo] = useState<{ alone: number; tried: number } | null>(null)
+  const [state, setState] = useState<'asking' | 'ready' | 'empty' | 'done'>('asking')
+  const [busy, setBusy] = useState(false)
+  const [err, setErr] = useState<string | null>(null)
+  const seconds = useActiveSeconds(q?.attempt_id)
+  const confirmish = q?.mode === 'confirm' || q?.mode === 'review_confirm'
+
+  async function finish(all: string[]) {
+    setBusy(true)
+    setErr(null)
+    try {
+      const d = await loopFinish(room, all)
+      setSolo(d.solo)
+      setState('done')
+    } catch (e) {
+      setErr(deskError(e, 'saved'))
+    } finally {
+      setBusy(false)
+    }
+  }
+  /** The next question: the topic the loop would ask on (due reviews first), or the next one when it has nothing here. */
+  async function advance(all: string[], first?: string | null) {
+    setBusy(true)
+    setErr(null)
+    try {
+      let topic = first !== undefined ? first : (await fetchLoopDesk(room)).next_topic
+      for (let hop = 0; topic && hop < desk.topics.length; hop++) {
+        const ask = await loopNext(room, topic)
+        if (ask.question) {
+          setQ(ask)
+          setPick(null)
+          setRung(ask.hints)
+          setTexts({})
+          setTried([])
+          setRes(null)
+          setState('ready')
+          return
+        }
+        const d = await fetchLoopDesk(room)
+        if (!d.next_topic || d.next_topic === topic) break
+        topic = d.next_topic
+      }
+      if (all.length) await finish(all)
+      else setState('empty')
+    } catch (e) {
+      setErr(deskError(e, 'checked'))
+    } finally {
+      setBusy(false)
+    }
+  }
+  useEffect(() => {
+    void advance([], desk.next_topic)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [room])
+
+  if (state === 'asking' && !q)
+    return (
+      <main className="mv-room mv-practice">
+        <RoomBar leave="Arena" />
+        {err ? (
+          <section className="mv-brief an-raised">
+            <h1>The desk didn’t open.</h1>
+            <p className="mv-verdict is-wrong" role="alert">{err}</p>
+            <button type="button" className="pill accent" onClick={() => void advance([], desk.next_topic)}>Try again</button>
+          </section>
+        ) : (
+          <StepLoader steps={[{ label: 'Getting your first question', secs: 1 }]} at={0} />
+        )}
+      </main>
+    )
+  if (state === 'empty')
+    return (
+      <main className="mv-room mv-practice">
+        <RoomBar leave="Arena" />
+        <section className="mv-brief an-raised" aria-label="Nothing to ask">
+          <h1>Nothing to ask on this desk right now.</h1>
+          <p className="mv-brief-plux">
+            <MascotIcon size={22} className="an-plux" /> The topics here are proven and none is due back yet. A review will come when it is due.
+          </p>
+          <a className="pill go accent" href="#arena">Back to Arena</a>
+        </section>
+      </main>
+    )
+  if (state === 'done') {
+    const clean = log.filter((l) => l.ok && !l.hints).length
+    return (
+      <main className="mv-room mv-practice">
+        <RoomBar leave="Arena" />
+        <section className="mv-brief an-raised" aria-label="Practice done">
+          <h1>{log.filter((l) => l.ok).length} of {log.length} right, {clean} with no hints</h1>
+          <div className="mv-done-dots" aria-hidden="true">
+            {log.map((l, i) => (
+              <i key={i} className={cx(l.ok ? (l.hints ? 'is-hinted' : 'is-clean') : 'is-miss')} />
+            ))}
+          </div>
+          <p className="mv-brief-plux">
+            <MascotIcon size={22} className="an-plux" /> Hinted answers count as practice. The clean ones go toward proof.
+          </p>
+          {solo && <p className="an-meta">In your practice log: {solo.alone} of {solo.tried} alone, all time.</p>}
+          <a className="pill go accent" href="#arena">Back to Arena</a>
+        </section>
+      </main>
+    )
+  }
+  if (!q || !q.question || !q.attempt_id) return null
+  const aid = q.attempt_id
+  const qu = q.question
+  const shown = !!res?.shown
+  const right = res ? rightIndex(res.answer, qu.options) : -1
+  const ok = res?.correct === true
+  const retrying = !res && tried.length > 0
+
+  async function check() {
+    if (busy || pick == null) return
+    setBusy(true)
+    setErr(null)
+    try {
+      const r = await loopAnswer(aid, pick, seconds())
+      if (r.retry) setTried((t) => [...t, pick])
+      else {
+        setRes(r)
+        setLog((l) => [...l, { ok: r.correct === true && tried.length === 0, hints: rung, shown: false }])
+        setAttempts((a) => [...a, aid])
+      }
+      setPick(null)
+    } catch (e) {
+      setErr(deskError(e, 'checked'))
+    } finally {
+      setBusy(false)
+    }
+  }
+  async function reveal() {
+    if (busy || res) return
+    setBusy(true)
+    setErr(null)
+    try {
+      const r = await loopAnswer(aid, null, seconds(), true)
+      setRes(r)
+      setRung(3)
+      setLog((l) => [...l, { ok: false, hints: rung, shown: true }])
+      setAttempts((a) => [...a, aid])
+    } catch (e) {
+      setErr(deskError(e, 'shown'))
+    } finally {
+      setBusy(false)
+    }
+  }
+  function openRung(i: number) {
+    if (busy || res) return
+    if (i === 2) return void reveal()
+    setErr(null)
+    setRung(i + 1)
+    setTexts((t) => ({ ...t, [i]: '…' }))
+    loopHint(aid, (i + 1) as 1 | 2)
+      .then((h) => setTexts((t) => ({ ...t, [i]: h.text ?? 'There is no hint stored for this one.' })))
+      .catch(() => setTexts((t) => ({ ...t, [i]: 'The hint didn’t load. Try the next rung, or ask again later.' })))
+  }
+  function next() {
+    if (busy) return
+    if (log.length >= desk.n) void finish(attempts)
+    else void advance(attempts)
+  }
+  const verdict = res
+    ? shown
+      ? 'Shown. It counts as one you gave up on.'
+      : ok
+        ? res.certified
+          ? 'Right, and that proves this topic.'
+          : tried.length
+            ? 'Right on the second go.'
+            : rung
+              ? `Right, with ${rung === 1 ? 'a nudge' : 'a worked step'}.`
+              : 'Right. First try, no hints.'
+        : right >= 0
+          ? `Not quite. It’s ${qu.options[right]}.`
+          : 'Not quite.'
+    : retrying
+      ? 'Not this one. Try once more, or ask to be shown.'
+      : null
+  return (
+    <main className="mv-room mv-practice">
+      <RoomBar leave="Arena">
+        <span className="an-chip">{LOOP_MODE_LINE[q.mode]}</span>
+        <span className="mv-prac-dots" aria-label={`Question ${log.length + (res ? 0 : 1)} of ${desk.n}`}>
+          {Array.from({ length: desk.n }, (_, i) => (
+            <i key={i} className={cx({ on: i === log.length - (res ? 1 : 0), done: i < log.length - (res ? 1 : 0) })} />
+          ))}
+        </span>
+      </RoomBar>
+      <section className="mv-prac">
+        <article key={aid} className="mv-q an-raised" aria-labelledby={`p-${aid}`} aria-busy={busy}>
+          <div className="mv-q-top">
+            <span className="mv-q-skill">{desk.topics.find((t) => t.topic === q.topic)?.name ?? q.topic}</span>
+            <span className="an-chip">{qu.source ?? qu.sources?.[0]?.label ?? 'Question bank'}</span>
+          </div>
+          <h2 id={`p-${aid}`} style={{ whiteSpace: 'pre-line' }}>{qu.stem ? `${qu.stem}\n\n${qu.text}` : qu.text}</h2>
+          <div className="mv-opts-grid" role="radiogroup" aria-labelledby={`p-${aid}`}>
+            {qu.options.map((o, i) => (
+              <button
+                key={o}
+                type="button"
+                role="radio"
+                aria-checked={pick === i}
+                disabled={!!res || busy || tried.includes(i)}
+                className={cx('mv-opt', { 'is-right': !!res && i === right, 'is-wrong': tried.includes(i) || (!!res && pick === i && i !== right && !ok) })}
+                onClick={() => setPick(i)}
+              >
+                <span className="mv-opt-key" aria-hidden="true">{'ABCD'[i]}</span>
+                {o}
+              </button>
+            ))}
+          </div>
+          {verdict && (
+            <p className={cx('mv-verdict', res && ok ? 'is-right' : 'is-wrong')} role="status">
+              <b>{verdict}</b> {res?.solution ?? ''}
+            </p>
+          )}
+          {err && <p className="mv-verdict is-wrong" role="alert">{err}</p>}
+          <div className="mv-q-foot is-in">
+            {res ? (
+              <button type="button" className="pill accent" disabled={busy} onClick={next}>
+                {log.length >= desk.n ? 'Finish' : 'Next question'}
+              </button>
+            ) : (
+              <>
+                {confirmish && (
+                  <button type="button" className="pill ghosted" disabled={busy} onClick={() => void reveal()}>Show me</button>
+                )}
+                <button type="button" className="pill accent" disabled={pick == null || busy} onClick={() => void check()}>
+                  {err ? 'Try again' : retrying ? 'Check again' : 'Check'}
+                </button>
+              </>
+            )}
+          </div>
+        </article>
+
+        {!confirmish && (
+          <aside className="mv-hints" aria-label="Hints">
+            <h3 className="mv-hints-h">Stuck?</h3>
+            <ol>
+              {HINT_RUNGS.map((h, i) => {
+                const open = rung > i
+                const text = i < 2 ? (texts[i] ?? '…') : right >= 0 ? `${qu.options[right]}. ${res?.solution ?? ''}` : '…'
+                return (
+                  <li key={h} className={cx('mv-hint', open ? 'an-raised is-open' : 'an-quiet')} style={{ '--i': i } as CSSProperties}>
+                    {open ? (
+                      <>
+                        <span className="an-meta">{h}</span>
+                        <p>{text}</p>
+                      </>
+                    ) : (
+                      <button type="button" disabled={!!res || rung !== i || busy} onClick={() => openRung(i)}>
+                        <b>{h}</b>
+                        <small>{i === 0 ? 'Which way to think' : i === 1 ? 'One step, worked' : 'The answer, then why'}</small>
+                      </button>
+                    )}
+                  </li>
+                )
+              })}
+            </ol>
+          </aside>
+        )}
+      </section>
+    </main>
+  )
 }
 
 function PracticeDesk({ room, qs, live }: { room: string; qs: PracticeQ[]; live: boolean }) {

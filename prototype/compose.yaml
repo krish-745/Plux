@@ -46,6 +46,7 @@ services:
       MEMORY_SIM_FLOOR: ${MEMORY_SIM_FLOOR:-0.35}
       MEMORY_DUP_COS: ${MEMORY_DUP_COS:-0.65}
       MEMORY_WAIT_MS: ${MEMORY_WAIT_MS:-150}
+      CORE_LOOP_AUTO_NIGHTLY: "0"  # the host job (core_loop_runtime.nightly) is the only nightly runner
       LLM_TIMEOUT_S: ${LLM_TIMEOUT_S:-20}
       LLM_MAX_TOKENS: ${LLM_MAX_TOKENS:-700}
       LLM_REASONING_EFFORT: ${LLM_REASONING_EFFORT:-low}
