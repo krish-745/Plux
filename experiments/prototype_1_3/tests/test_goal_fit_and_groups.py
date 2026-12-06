@@ -14,7 +14,7 @@ def course(code, term, slot=None, teaches=None, kind="Open_Elective"):
                 elective_slot=slot, teaches=teaches or {})
 
 
-def world(catalogue, *, ext=None, sizes=None, completed=None, sem=6):
+def world(catalogue, *, ext=None, sizes=None, completed=None, sem=6, tracks=None):
     topics = sorted({t for c in catalogue for t in c["teaches"]} | {"pricing"})
     seed = dict(programme=PROGRAMME, courses=catalogue, micro=[{"id": t, "name": t, "domain": "STEM"} for t in topics],
                 resources=[], milestones=[], mutex=[],
@@ -24,6 +24,8 @@ def world(catalogue, *, ext=None, sizes=None, completed=None, sem=6):
                 ext_goal_targets={"quant": ext if ext is not None else {"x_put_call_parity": 1.0, "x_option_pricing": 0.5}})
     if sizes:
         seed["slot_sizes"] = sizes
+    if tracks:
+        seed["slot_tracks"] = tracks
     kg = KnowledgeGraph(seed)
     profile = StudentProfile(student_id="s", programme=PROGRAMME, year=3, current_semester=sem, goal_id="quant",
                              cgpa=7.9, cgpa_known=True, completed_courses=completed or {})
@@ -68,6 +70,21 @@ def test_the_published_release_sizes_the_economics_specialisation_group():
     assert pg_graph.spec_size() == 4  # R049, verified in seed/rules/rule.jsonl
 
 
+def test_a_group_with_tracks_takes_one_whole_track_the_one_that_serves_the_goal():
+    spec = [course(f"TH7{i}", 7, "Spec") for i in range(3)] + [course("TH80", 8, "Spec")]
+    spec += [course(f"FN7{i}", 7, "Spec") for i in range(2)] + [course(f"FN8{i}", 8, "Spec") for i in range(2)]
+    spec[-1]["teaches"] = {"put_call_parity": 1.0}
+    tracks = {"Spec": {"Economic Theories": ["TH70", "TH71", "TH72", "TH80"],
+                       "Finance & Risk Management": ["FN70", "FN71", "FN80", "FN81"]}}
+    kg, profile, states = world(spec, sizes={"Spec": 4}, tracks=tracks)
+    res = solve(kg, profile, states)
+    pick = res.programme["slots"]["Spec"]
+    assert sorted(pick["courses"]) == ["FN70", "FN71", "FN80", "FN81"] and pick["track"] == "Finance & Risk Management"
+    assert pick["pick"] == "goal fit: the Finance & Risk Management track serves Quant"
+    mixed = {"semesters": {"7": ["TH70", "TH71", "FN70"], "8": ["FN81"]}, "programme": res.programme}
+    assert any("mixes tracks" in v for v in verify_plan(mixed, profile, kg, states, {}))
+
+
 def test_summer_courses_add_no_term_contact_hours():
     import os
 
@@ -86,3 +103,4 @@ def test_summer_courses_add_no_term_contact_hours():
     for code in ("CSX65", "MEX59", "HSX65"):  # the summer internships of each programme
         if code in kg.courses:
             assert kg.courses[code].weekly_workload_hrs == 0.0, code
+    assert sum(len(cs) for cs in kg.slot_tracks.get("Spec", {}).values()) >= 4
