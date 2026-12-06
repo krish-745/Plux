@@ -37,6 +37,34 @@ def recent_lines(thread: dict | None, n: int = 6) -> list[str]:
     return [f"{'Student' if r['role'] == 'student' else 'You'}: {r['text']}" for r in rows if r.get("text")]
 
 
+
+def last_reply(thread_id: str) -> str:
+    """Plux's last main reply on the thread, for a follow-up's search words. Empty when there is none or it can't be
+    read."""
+    try:
+        with db.cursor() as cur:
+            cur.execute("SELECT text FROM p1_turns WHERE thread_id=%s AND role='professor' AND kind='main' "
+                        "AND NOT redacted ORDER BY id DESC LIMIT 1", (thread_id,))
+            row = cur.fetchone()
+        return str(row["text"] or "") if row else ""
+    except Exception:  # noqa: BLE001
+        return ""
+
+
+def revise(tid: str, turn_id: str, reply: str, *, cites: list[str], sources: list[dict]) -> bool:
+    """The deeper pass found a cited answer: it replaces Plux's stored reply for that turn, so the thread and the next
+    turn's context read the better one. True when a row changed. Never raises."""
+    detail = {"kind": "words", "cites": cites, "sources": sources, "revised": True}
+    try:
+        with db.cursor() as cur:
+            cur.execute("UPDATE p1_turns SET text=%s, reply=%s, tokens=%s WHERE thread_id=%s AND client_turn_id=%s "
+                        "AND role='professor'", (reply, json.dumps(detail, default=str), context.tokens(reply), tid,
+                                                  turn_id))
+            return bool(cur.rowcount)
+    except Exception:  # noqa: BLE001
+        return False
+
+
 def record(sid: str, tid: str, turn_id: str, text: str, reply: str, *, cites: list[str], sources: list[dict],
            page: dict, ms: int) -> None:
     """Write the student's turn and Plux's reply in one transaction, move the thread's clock and queue compaction when
