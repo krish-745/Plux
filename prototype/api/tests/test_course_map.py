@@ -333,7 +333,7 @@ def test_a_topic_added_to_a_course_of_the_same_set_is_mapped(client, monkeypatch
 
 
 def test_skill_name_seed_is_read_without_calling_the_embedder(tmp_path, monkeypatch):
-    import base64, gzip, struct
+    import base64, struct
 
     import numpy as np
     from kb import vectors
@@ -344,9 +344,11 @@ def test_skill_name_seed_is_read_without_calling_the_embedder(tmp_path, monkeypa
     monkeypatch.setattr(course_map, "_cache", {})
     monkeypatch.setattr(course_map, "_seeded", set())
     (tmp_path / model).mkdir()
-    with gzip.open(course_map.seed_path(model), "wt", encoding="utf-8") as f:
-        f.write(f"# {model}\n")
-        f.write(f"{vectors.sha('Known')}\t{base64.b64encode(struct.pack('<3e', 1, 0, 0)).decode()}\n")
+    seed_vec = np.asarray([1, 0, 0], dtype=np.float32).astype(np.float16)
+    path = course_map.seed_path(model)
+    path.write_text(json.dumps({"model": model, "vectors": {
+        vectors.sha("Known"): base64.b64encode(struct.pack("<3e", *seed_vec)).decode(),
+    }}), encoding="utf-8")
     calls = []
     from prototype.api import retrieve
 
@@ -356,18 +358,25 @@ def test_skill_name_seed_is_read_without_calling_the_embedder(tmp_path, monkeypa
 
     monkeypatch.setattr(retrieve, "door_embedder", door_embedder)
     out = course_map._embed(["Known"])
-    assert calls == [] and np.allclose(out[0], [1, 0, 0])
+    assert calls == [] and np.array_equal(out[0], seed_vec.astype(np.float32))
     out = course_map._embed(["Known", "New"])  # only the text the seed lacks is embedded
     assert calls == [["New"]] and np.allclose(out[1], [0, 1, 0])
 
 
 def test_a_seed_for_another_model_is_ignored(tmp_path, monkeypatch, caplog):
+    import json
+
     from kb import vectors
 
     monkeypatch.setattr(vectors, "PART_SEED_DIR", tmp_path)
     monkeypatch.setattr(course_map, "_seeded", set())
     assert course_map._load_seed("absent@3") == 0
     assert "no skill-name vector seed" in caplog.text
+    mismatch = course_map.seed_path("expected@3")
+    mismatch.parent.mkdir()
+    mismatch.write_text(json.dumps({"model": "other@3", "vectors": {}}), encoding="utf-8")
+    assert course_map._load_seed("expected@3") == 0
+    assert "is not for expected@3" in caplog.text
 
 
 def test_a_course_says_which_goals_need_its_skills_and_when_none_do(client):
@@ -401,3 +410,50 @@ def test_a_course_with_no_skills_fits_no_goal_and_a_graph_without_goal_needs_say
               {"id": "goal_t4", "name": "Lonely", "skills": [{"id": "goal_s4", "name": "A new skill"}]}]}]}
     out = _post(client, "/preview", me)
     assert any("MEX94 fits no goal: no goal in the me graph lists the skills" in w for w in out["warnings"])
+
+
+def test_the_shipped_skill_name_seed_loads_every_row(monkeypatch, caplog):
+    """Every row of the committed seed is a whole 768-wide vector, so a start never falls back to embedding names."""
+    from kb import vectors
+
+    path = next(vectors.PART_SEED_DIR.glob("*/skill_name_vectors.*.json"))
+    seed = json.loads(path.read_text(encoding="utf-8"))
+    model = seed["model"]
+    assert course_map.seed_path(model) == path
+    monkeypatch.setattr(course_map, "_cache", {})
+    monkeypatch.setattr(course_map, "_seeded", set())
+    assert course_map._load_seed(model) == len(seed["vectors"]) > 4000
+    assert "did not decode" not in caplog.text
+    for h in seed["vectors"]:
+        v = course_map._cache[(model, h)]
+        assert v.shape == (768,) and np.isfinite(v).all(), h
+
+
+def test_a_seed_row_that_does_not_decode_is_skipped_and_counted(tmp_path, monkeypatch, caplog):
+    import base64, struct
+
+    from kb import vectors
+
+    monkeypatch.setattr(vectors, "PART_SEED_DIR", tmp_path)
+    monkeypatch.setattr(course_map, "_cache", {})
+    monkeypatch.setattr(course_map, "_seeded", set())
+    good = base64.b64encode(struct.pack("<4e", 1, 0, 0, 0)).decode()
+    path = course_map.seed_path("m@4")
+    path.parent.mkdir()
+    path.write_text(json.dumps({"model": "m@4", "vectors": {"a": good, "b": good + "Q", "c": good[:-3]}}),
+                    encoding="utf-8")
+    assert course_map._load_seed("m@4") == 1
+    assert ("m@4", "a") in course_map._cache and ("m@4", "b") not in course_map._cache
+    assert "2 of 3 rows" in caplog.text
+
+
+def test_seed_data_holds_no_compressed_files():
+    """.gitattributes marks seed_data/** as text with eol=lf, so git rewrites line endings inside any binary file kept
+    there. That is how the old skill_name_vectors .gz broke (its row 94 came out 2049 characters long)."""
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[3] / "seed_data"
+    if not root.is_dir():
+        pytest.skip("no seed_data checkout here")
+    binary = [p for p in root.rglob("*") if p.suffix in {".gz", ".zip", ".npy", ".npz", ".pkl", ".parquet", ".bin"}]
+    assert binary == []
