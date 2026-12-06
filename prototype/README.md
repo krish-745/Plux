@@ -93,6 +93,11 @@ The 132 are the app's demo students. The 169-profile cohort in the submission ZI
 
 An edit in Admin is logged and re-plans every affected student (the edit log shows how many were re-planned). Data survives `down` and restarts.
 
+Two settings shape the seed (env vars on the `api` service in `prototype/compose.yaml`):
+
+- `FUNDA_DEMO_DATE` (default `2026-10-19`, a teaching week after the mid-semester exams): the real date every student's calendar starts on at seed or reset. Empty means the machine's date. Outside steps hide in exam weeks, so an exam-week date shows fewer of them. A change reaches existing students at the next reset.
+- `FUNDA_DEMO_STUDENTS` (default `N01,C011,S037`): the walk-through students, first in lists and followed by the Board; `GET /api/demo/students` reads them.
+
 ```sh
 sh prototype/up.sh reset     # wipe the volume; the next start re-seeds
 curl -X POST http://localhost:8001/api/admin/reset   # same as Admin, System, Reset: keeps containers, restores seed state

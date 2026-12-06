@@ -71,7 +71,7 @@ LESSON = [{"tool": "open_lesson", "args": {"card": "fcfs_sjf_srtf", "level": Non
 def test_students_map_personas(live):
     _, tc = live
     got = tc.get("/api/board/students").json()
-    assert {s["persona"]: s["id"] for s in got} == {"sde": "N01", "quant": "N07", "pm": "N02"}
+    assert {s["persona"]: s["id"] for s in got} == {"sde": "N01", "quant": "C011", "pm": "S037"}  # config.DEMO_STUDENTS
     assert all(set(s) == {"id", "persona", "label"} for s in got)
 
 

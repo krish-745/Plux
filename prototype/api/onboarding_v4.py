@@ -323,6 +323,18 @@ def _keep_pass(draft_id: str, d: dict, lines: dict) -> dict:
     return lines
 
 
+def pass_from_profile(w: World, sid: str) -> dict:
+    """The pass front for a seed student, who never went through onboarding: the same code lines, from the facts a
+    student would share (programme, semester, goal, how they learn, hours). Never grades, CGPA or check scores."""
+    p = w.profile(sid)
+    s = {"name": None, "programme": p.programme, "semester": p.current_semester,
+         "goal": goal_name(p.goal_id) if p.goal_id else None, "could_teach": None,
+         "learns_by": [STYLE[x] for x in p.preferred_modalities if x in STYLE],
+         "hours_per_week": p.weekly_hours_available, "about": None}
+    lines = describe_code(s)
+    return {"intro": lines["intro"], "tags": list(lines["tags"]), "teach": None}
+
+
 def pass_facts(w: World, facts: dict) -> dict:
     """What the You page's pass front holds, saved at finish: the intro and tags the student saw (else the code
     lines) and the subject they said they can teach."""

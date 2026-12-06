@@ -47,6 +47,30 @@ CLAIM_LEVEL = {
     "intermediate": 0.55,
     "advanced": 0.85,
 }  # midpoints of the generator's 0.35 / 0.70 cut-offs
+# The profile's resource_style -> the planner's modalities (StudentProfile.preferred_modalities). The planner knows
+# short_video (videos first in a topic's resources), reading (a text that teaches first) and practice (practice first).
+MODALITIES = ("short_video", "reading", "practice")
+RESOURCE_STYLE_MODALITIES = {
+    "video_only": ["short_video"],
+    "text_first": ["reading"],
+    "maths_first": ["reading"],
+    "code_first": ["practice", "reading"],
+    "maths_plus_code": ["reading", "practice"],
+    "ai_generated_practice": ["practice"],
+}
+DEFAULT_MODALITIES = ["short_video"]  # StudentProfile's own default, for a profile that names no style
+
+
+def modalities(prefs: dict | None) -> list[str]:
+    """A profile's learning preference as the planner's modalities. A language barrier on videos drops video."""
+    prefs = prefs or {}
+    style = (prefs.get("resource_style") or {}).get("value")
+    out = list(RESOURCE_STYLE_MODALITIES.get(style, DEFAULT_MODALITIES))
+    if (prefs.get("video_language_barrier") or {}).get("value") is True:
+        out = [m for m in out if m != "short_video"] or ["reading"]
+    return out
+
+
 # Harness goal type -> planner goal ID.
 TYPE_GOAL = {
     "sde": "GOAL_SDE",
@@ -85,8 +109,10 @@ COURSE_TYPE = {"Core": "Core", "DE": "Open_Elective", "IDE": "Open_Elective", "M
 # - IKX01 joined the first year in that graph, after stream 2 made the synthetic students, so none has it on record.
 #   As an 8.4(a) prerequisite it would block every third-year course for every student. It stays a compulsory course
 #   (a backlog where its semester has passed) but does not gate the third year until the students are regenerated.
+# - CSX64 (capstone, semester 6), CSX65 (summer internship) and CSX66 (project I, semester 7) are cores of the graph
+#   that the generator's CSE catalogue (evals/students/generate.py CSE_CORE) never had, so no record can show them.
 SUMMER_COURSES = {"CSX65"}
-NOT_YET_ON_STUDENT_RECORDS = {"IKX01"}
+NOT_YET_ON_STUDENT_RECORDS = {"IKX01", "CSX64", "CSX65", "CSX66"}
 
 
 class GraphIndex:
@@ -131,6 +157,40 @@ def card_leaves(cards: list[dict], idx: GraphIndex) -> dict[str, list[str]]:
         ls = sorted({lf for t in c["topics"] if t in idx.nodes for lf in idx.leaves(t)})
         out[c["id"]] = ls
     return out
+
+
+CARD_UNITS = ROOT / "kg" / "packs" / "cards.yaml"  # stream 4's card-to-skill crosswalk for every goal's cards
+
+
+def load_card_units(path: Path = CARD_UNITS) -> dict[str, list[str]]:
+    """Card id -> the KG skill ids it covers, across every goal pack (quant, designer, founder, upsc, ms, gate).
+    A card in two packs (customer_interviews: founder and designer) gets the union. Empty when the file is absent."""
+    if not path.exists():
+        return {}
+    out: dict[str, set[str]] = {}
+    for cards in (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).values():
+        for card, spec in (cards or {}).items():
+            out.setdefault(card, set()).update((spec or {}).get("units") or [])
+    return {c: sorted(u) for c, u in out.items()}
+
+
+def extend_card_leaves(c2l: dict[str, list[str]], kg: KnowledgeGraph,
+                       units: dict[str, list[str]] | None = None) -> tuple[dict[str, list[str]], dict[str, list[str]]]:
+    """The sample card map covers 23 cards (SDE and founder topics), so a quant, design or AI claim never became a
+    belief. Add each card's crosswalk units: in-course skills (kg.micro) join the card's leaves, and skills outside
+    the syllabus (a goal's ext targets: founder, design, quant drills) come back apart, as (leaves, outside)."""
+    units = load_card_units() if units is None else units
+    ext = {t for targets in kg.ext_goal_targets.values() for t in targets}
+    leaves = {c: list(v) for c, v in c2l.items()}
+    outside: dict[str, list[str]] = {}
+    for card, us in units.items():
+        inside = [u for u in us if u in kg.micro]
+        if inside:
+            leaves[card] = sorted(set(leaves.get(card, [])) | set(inside))
+        out = [u for u in us if u in ext and u not in kg.micro]
+        if out:
+            outside[card] = out
+    return leaves, outside
 
 
 def check_cards(cards: list[dict], idx: GraphIndex) -> list[str]:
@@ -496,10 +556,17 @@ def profile_dict(p: dict, kg: KnowledgeGraph, c2l: dict[str, list[str]], aliases
     for cl in p.get("skill_claims", []):
         for lf in c2l.get(cl["card"], []):
             claims[lf] = max(claims.get(lf, 0.0), CLAIM_LEVEL[cl["level"]])
+    scores: dict[str, list[float]] = {}
+    for d in p.get("diagnostic") or []:  # an earlier diagnostic: per card score, a prior on each of its leaves
+        if d.get("score_pct") is None:
+            continue
+        for lf in c2l.get(d["card"], []):
+            scores.setdefault(lf, []).append(float(d["score_pct"]) / 100.0)
+    prior_diagnostic = {lf: round(sum(v) / len(v), 3) for lf, v in sorted(scores.items())}
     cg = p["cgpa"]["value"]
     raw_goal = p["goal"].get("type")
     hours = c["hours_per_week"]["value"]
-    return dict(
+    out = dict(
         student_id=p["id"],
         programme=p["programme"]["name"],
         year=p["year"],
@@ -509,12 +576,51 @@ def profile_dict(p: dict, kg: KnowledgeGraph, c2l: dict[str, list[str]], aliases
         declared_goal_raw=raw_goal if raw_goal not in (None, "undecided") else None,
         completed_courses=done,
         self_declared_skills=claims,
+        prior_diagnostic=prior_diagnostic,
         remaining_open_electives=int(c["open_elective_slots_left"]["value"]),
         next_sem_credit_headroom=int(c["credit_headroom_next_sem"]["value"]),
         weekly_hours_available=float(hours) if hours is not None else 8.0,
+        preferred_modalities=modalities(p.get("preferences")),
         current_semester=p["semester"],
         last_semester=8,
     )
+    done_elsewhere, unknown = _not_on_record(p, out, kg)
+    if done_elsewhere or unknown:
+        out["courses_not_on_record"] = sorted(done_elsewhere | unknown)
+        for code in done_elsewhere:
+            out["completed_courses"][code] = UNKNOWN_GRADE
+    return out
+
+
+def _not_on_record(p: dict, out: dict, kg: KnowledgeGraph) -> tuple[set[str], set[str]]:
+    """Compulsory courses whose semester has passed but which the seed record cannot show, so they are not backlogs:
+    (completed with no grade, not completed).
+
+    1. Branch courses outside the graph when the profile was made. The generator wrote only the shared first year
+       for a non-CSE student and counted each later branch course in `courses_outside_kb` (completed, grade not
+       given). The graph now holds those programmes, so without this their past cores read as failed. They are
+       counted as completed with no grade, earliest semester first, never more than `courses_outside_kb`, and never
+       a course the record lists (a failed course there stays a backlog).
+    2. NOT_YET_ON_STUDENT_RECORDS: joined the graph after the records were made. Not completed, not a backlog.
+    3. No transcript shared: the record is unknown, not failed. Not completed, not a backlog (the app asks for it).
+    """
+    from experiments.prototype_1_3 import macro
+    from experiments.prototype_1_3.schemas import StudentProfile
+
+    req = macro.requirements(StudentProfile(**out), kg)  # the module attribute: programmes.install scopes it
+    if not req.backlog_cores:
+        return set(), set()
+    if p.get("transcript_shared") is False and not p.get("courses_completed"):
+        return set(), {c for c in req.backlog_cores if c not in set(p.get("backlogs") or [])}
+    on_record = {x["code"] for x in p.get("courses_completed", [])} | set(p.get("backlogs") or [])
+    aliases = load_aliases()
+    on_record |= {aliases.get(c, c) for c in on_record}
+    late = sorted((kg.courses[c].semester, c) for c in req.backlog_cores
+                  if c not in on_record and c not in NOT_YET_ON_STUDENT_RECORDS
+                  and (kg.courses[c].semester or 0) > O.FIRST_YEAR_LAST_SEM)
+    budget = int(p.get("courses_outside_kb") or 0)
+    done_elsewhere = {c for _, c in late[:budget]}
+    return done_elsewhere, {c for c in req.backlog_cores if c in NOT_YET_ON_STUDENT_RECORDS and c not in on_record}
 
 
 def leaf_truth(h: dict, c2l: dict[str, list[str]], all_leaves: list[str], seed: int = 0) -> dict[str, float]:

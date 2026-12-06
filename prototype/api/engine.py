@@ -36,11 +36,11 @@ from experiments.prototype_1_3.rules import REAL_RULES
 from experiments.prototype_1_3.schemas import AssessmentProof, Calibration, EvidenceEvent, StudentProfile
 
 from prototype.api import db, kg_read, pg_graph
-from prototype.api.config import get_p1_settings
+from prototype.api.config import DEMO_STUDENTS, get_p1_settings
 
 BELIEF_VARIANT = "V7_floor_decay"  # the variant tech-2's full runs use
 PROOF_TRUST = {"machine-checked", "person-checked", "calibrated"}
-DEMO = ("S028", "S026", "S013")  # software engineer, AI engineer, designer (no topic map)
+DEMO = DEMO_STUDENTS  # the demo's walk-through students (config.DEMO_STUDENTS), listed first
 MIN_WEEKLY_HOURS, MAX_WEEKLY_HOURS = 1, 40
 
 
@@ -336,6 +336,7 @@ class World:
         self.seed_ids = sorted(ids, key=lambda x: (DEMO.index(x) if x in DEMO else len(DEMO), x))
         self.raw = {sid: _read_profile(root, sid) for sid in self.seed_ids}
         self.profiles = {sid: R.profile_dict(p, self.kg, self.c2l) for sid, p in self.raw.items()}
+        self.card_outside = R.extend_card_leaves({}, self.kg)[1]  # card -> outside-the-syllabus skills (fix 4)
         # A student past semester 1 with courses on record but none mapped means the course-code map is missing:
         # every earlier course would turn into a backlog and squeeze the programme out of the plan. Fail loudly.
         lost = [sid for sid, p in self.raw.items()
@@ -458,7 +459,18 @@ class World:
             self.store.seed_academic_record(sid, transcript_entries(
                 self.profiles[sid]["completed_courses"], self.raw[sid]["courses_completed"], aliases
             ))
+            self._seed_outside_claims(sid)
             self.buddy.initial_plan(sid)
+
+    def outside_claims(self, sid: str) -> list[str]:
+        """The seed profile's claims on outside skills (founder, design, quant drills): card -> outside skills."""
+        return sorted({s for cl in self.raw[sid].get("skill_claims") or []
+                       for s in self.card_outside.get(cl["card"], [])})
+
+    def _seed_outside_claims(self, sid: str) -> None:
+        from prototype.api import progress
+
+        progress.seed_profile_claims(sid, self.outside_claims(sid))
 
     def clock(self, sid: str) -> float:
         with db.cursor() as cur:
@@ -1024,6 +1036,9 @@ class World:
         out: dict[str, dict] = {}
         with self.lock:
             for sid in sids:
+                if self.store.latest_plan(sid) is None:  # no plan to rebuild (e.g. past the planning horizon)
+                    out[sid] = {"status": "no_plan", "version": None}
+                    continue
                 try:
                     self._at(sid)
                     r = self.buddy._replan_macro(sid, triggers.T7, reason)
@@ -1068,11 +1083,7 @@ class World:
             self.store.update_profile(new)
             if replay:
                 self.store.replay(sid)  # priors come from the profile
-            reason = "admin edited the profile: " + ", ".join(sorted(changes))
-            if changes.keys() == {"weekly_hours_available"}:
-                old_hours = str(old.weekly_hours_available).removesuffix(".0")
-                new_hours = str(new.weekly_hours_available).removesuffix(".0")
-                reason = f"an admin changed weekly study time from {old_hours} to {new_hours} hours"
+            reason = self._edit_reason(old, new, changes)
             res = self.admin_replan([sid], reason)[sid]
             if res["status"] in ("invalid", "failed"):
                 self.store.update_profile(old)
@@ -1083,6 +1094,39 @@ class World:
             keys = list(dict.fromkeys(list(changes) + (["current_semester", "year"] if moved else [])))
             return {"before": {k: getattr(old, k) for k in keys}, "after": {k: getattr(new, k) for k in keys},
                     "replan": res}
+
+    def _edit_reason(self, old: StudentProfile, new: StudentProfile, changes: dict) -> str:
+        """An admin edit in plain words, naming what changed from what to what (no model call)."""
+        def num(x) -> str:
+            return f"{x:g}" if isinstance(x, (int, float)) else str(x)
+
+        def goal(g: str) -> str:
+            return self.buddy.kg.goals[g].name if g in self.buddy.kg.goals else (g or "no goal")
+
+        parts = []
+        for k in changes:
+            if k == "cgpa_known" or getattr(old, k) == getattr(new, k):
+                continue
+            if k == "weekly_hours_available":
+                parts.append(f"weekly study time from {num(old.weekly_hours_available)} to "
+                             f"{num(new.weekly_hours_available)} hours")
+            elif k == "goal_id":
+                parts.append(f"the goal from {goal(old.goal_id)} to {goal(new.goal_id)}")
+            elif k == "cgpa":
+                parts.append(f"the CGPA from {num(old.cgpa) if old.cgpa_known else 'not given'} to {num(new.cgpa)}")
+            elif k in ("current_semester", "year"):
+                parts.append(f"the {k.replace('current_', '')} from {getattr(old, k)} to {getattr(new, k)}")
+            elif k == "remaining_open_electives":
+                parts.append(f"open elective slots left from {old.remaining_open_electives} to "
+                             f"{new.remaining_open_electives}")
+            elif k == "preferred_modalities":
+                parts.append(f"how she learns from {', '.join(old.preferred_modalities)} to "
+                             f"{', '.join(new.preferred_modalities)}")
+            elif k == "self_declared_skills":
+                parts.append(f"the skills she claims ({len(new.self_declared_skills)} topics)")
+            else:
+                parts.append(k.replace("_", " "))
+        return "an admin changed " + "; ".join(parts) if parts else "an admin edited the profile"
 
     def graphs(self) -> list:
         """The graph objects in play. After a reset the planner (buddy.kg, store.kg) holds a fresh copy of the seed

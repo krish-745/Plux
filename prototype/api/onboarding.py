@@ -810,7 +810,7 @@ def build_profile(w: World, facts: dict, cs: dict, student_id: str,
                            for c in passed if c in w.kg.courses},
         self_declared_skills=declared,
         weekly_hours_available=float(tm["hours_per_week"]),
-        preferred_modalities=[x for x in tm.get("learn_by", []) if x in ("short_video", "reading")] or ["short_video"],
+        preferred_modalities=[x for x in tm.get("learn_by", []) if x in R.MODALITIES] or ["short_video"],
         current_semester=sem,
         last_semester=8,
     ).model_dump(mode="json")
