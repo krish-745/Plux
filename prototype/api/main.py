@@ -932,7 +932,8 @@ def mock_submit(sid: str, body: MockAnswers) -> dict:
                            "minutes": round(a.seconds / 60.0, 2)})
         events_v2.record_answer(sid, a, topic=topic, question_id=qid, correct=correct, modality="mock")  # R-030
         core_loop_runtime.bridge(w, sid, topic, qid, source="mock", correct=correct, shown=a.shown, hints=a.hints,
-                                 seconds=a.seconds, key=core_loop_runtime.digest(a.response, a.seconds, a.hints, a.shown))
+                                 seconds=a.seconds, key=core_loop_runtime.digest(a.response, a.seconds, a.hints, a.shown),
+                                 timed=body.seconds <= mock.MINUTES * 60 + 30)  # a mock in time is a timed pass
         results.append({"item_id": a.item_id, "topic": topic, "topic_name": explain.topic_name(topic),
                         "correct": correct, **kg_read.item_reveal(a.item_id)})
     within = body.seconds <= mock.MINUTES * 60 + 30

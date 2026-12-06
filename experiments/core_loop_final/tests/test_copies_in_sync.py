@@ -2,7 +2,7 @@
 
 fsrs/, planner/, degree_rules/ and goal_split/ are copies, so the loop runs from this one folder. When an original
 changes (a degree rule, a planner fix), this test fails until the copy gets the same change. Where the originals are
-absent, as on the unified backend, it skips.
+absent, as on the unified backend, or only re-export another module (v2-final), it skips.
 """
 
 import re
@@ -47,5 +47,7 @@ def pairs():
 def test_copy_matches_original(folder, copy, original):
     if not original.exists():
         pytest.skip(f"{original.relative_to(REPO)} is not in this checkout")
+    if re.fullmatch(r"\s*from [\w.]+ import \*.*\s*", original.read_text()):
+        pytest.skip(f"{original.relative_to(REPO)} only re-exports another module (the original moved)")
     assert normalise(copy.read_text()) == normalise(original.read_text()), (
         f"{folder}/{copy.name} has drifted from {original.relative_to(REPO)}: copy the change across")

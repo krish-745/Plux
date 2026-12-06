@@ -20,8 +20,9 @@ router = APIRouter(prefix="/engine2", tags=["engine2-levels"])
 SHORT = "not enough questions yet"
 
 
-def present_level(passes, proven, receipt, policy):
-    """Combine live proof and attempts with the release's supply and configured badge rules."""
+def present_level(passes, proven, receipt, policy, loop_level: str | None = None, loop_seen: bool = False):
+    """Combine live proof and attempts with the release's supply and configured badge rules. Where the core loop has
+    answers on the topic (loop_seen), its two levels decide: Proven is Intermediate, Advanced proven is Advanced."""
     bank = levels.Bank(**receipt["counts"]) if receipt else levels.Bank()
     allowed = receipt["levels_allowed"] if receipt else dict.fromkeys(levels.LABEL, False)
     target = receipt["target_level"] if receipt else "none"
@@ -32,9 +33,13 @@ def present_level(passes, proven, receipt, policy):
     rule = policy["advanced"]
     timed = any(p.correct and p.weight > 0 and p.in_window and p.modality in rule["timed_modalities"]
                 and rule["timed_band"] in ("any", p.band) for p in passes)
-    intermediate = proven and allowed["intermediate"]
-    advanced = bool(receipt and advanced_allowed(passes, intermediate=intermediate,
-                                                 unit_receipt=receipt, policy=policy))
+    if loop_seen:
+        intermediate = loop_level in ("proven", "advanced") and allowed["intermediate"]
+        advanced = loop_level == "advanced" and allowed["advanced"]
+    else:
+        intermediate = proven and allowed["intermediate"]
+        advanced = bool(receipt and advanced_allowed(passes, intermediate=intermediate,
+                                                     unit_receipt=receipt, policy=policy))
     beginner = allowed["beginner"] and len(passed) >= minimum
     attained = "advanced" if advanced else "intermediate" if intermediate else "beginner" if beginner else "none"
     status = {}
@@ -97,12 +102,17 @@ def lab_levels(sid: str) -> dict:
         release = mock_bank.active_bank(held=flags.held_questions(sid))
         receipt = release.receipts.get(retrieve.ENGINE_GOALS.get(goal.id), {}).get("units", {})
     confirmed = outside_work.confirmed_skills(sid) if outside_work.enabled() else set()
+    from prototype.api import core_loop_runtime
+
+    loop_views = core_loop_runtime.views_for(w, sid)  # {} when the loop is off
     topics = sorted(set(goal.targets) | set(w.kg.ext_goal_targets.get(goal.id, {})) | set(receipt) | set(events) | confirmed)
     units = []
     for t in topics:
         state = states.get(t)
+        v = loop_views.get(t) or {}
         r = present_level(list(_passes(t, events[t], state, now, release)), bool(state and state.proficiency_demonstrated),
-                          receipt.get(t), release.policy)
+                          receipt.get(t), release.policy, loop_level=v.get("level"),
+                          loop_seen=bool(v.get("answers")) and "level" in v)
         if t in confirmed:
             levels.apply_outside_credit(r)
         units.append({"topic": t, "name": explain.topic_name(t), **r})
