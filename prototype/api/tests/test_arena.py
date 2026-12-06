@@ -170,3 +170,19 @@ def test_the_mock_run_follows_what_was_graded(client):
     assert (first["state"], over["state"], blank["state"]) == ("counted", "practice", "counted") and over["headline"].endswith("so practice.")
     levels = home["levels"]  # newest run first: the blank, fast submit scored Speed 0, not 4
     assert levels["Speed"]["level"] == 0 and levels["Problem solving"]["level"] == 0
+
+
+def test_rooms_follow_the_track_and_the_frontend_catalogue():
+    import re
+
+    from prototype.api.config import ROOT
+
+    names = {t: [r["name"] for r in arena.rooms(t)] for t in ("backend", "quant", "founder")}
+    assert "Online assessment mock" in names["backend"] and "Technical round" in names["backend"]
+    assert {"Mental maths sprint", "Quant online test"} <= set(names["quant"])
+    assert {"Seed pitch", "Project viva"} <= set(names["founder"])
+    assert arena.rooms(None) == [] and arena.rooms(arena.GOALS["GOAL_QUANT"])[0]["minutes"] > 0
+    # the same titles and minutes as the frontend's room catalogue, so the two can't drift apart silently
+    data = (ROOT / "frontend" / "src" / "riffs" / "arena" / "v2" / "data.ts").read_text(encoding="utf-8")
+    for rid, (title, minutes, _) in arena.ROOMS.items():
+        assert re.search(rf"{rid}: {{ id: '{rid}', title: '{re.escape(title)}',.*?mins: {minutes},", data), rid

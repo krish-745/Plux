@@ -6,7 +6,7 @@ own seeded key. Every finished run is one row in `p1_arena_runs`; the page's "pl
 the level of each axis on the tape are read back from those rows, so the tape only claims a level for an axis a
 graded run has scored (an axis nobody scored is level 0, "Not graded yet").
 
-    GET  /api/students/{sid}/arena                      goal, levels per axis, played, ghost, next exam
+    GET  /api/students/{sid}/arena                      goal, the track's rooms, levels per axis, played, ghost, next exam
     GET  /api/students/{sid}/arena/practice/{room}      questions of a practice desk (no keys)
     POST /api/students/{sid}/arena/practice/{room}/check   one answer (or "show me"), graded; hints use /api/items/{id}/hint
     POST /api/students/{sid}/arena/practice/{room}/finish  the whole desk re-graded and recorded (never moves a level)
@@ -50,6 +50,30 @@ GOALS = {"goal_software_engineer": "backend", "goal_ai_engineer": "backend", "go
          # nearest of the three tracks; civil services (goal_upsc / GOAL_CIVIL_SERVICES) has none, so it stays null
          "goal_designer": "founder", "goal_ms": "backend", "GOAL_DESIGNER": "founder",
          "GOAL_HIGHER_STUDIES": "backend", "GOAL_FINANCE": "quant"}
+# Each room the Arena runs, as the frontend's room catalogue names it (riffs/arena/v2/data.ts ROOMS): minutes and
+# kind (test = timed and marked by code, talk = a fixed-rubric conversation, practice = hints free, game = scored play).
+ROOMS = {
+    "oa": ("Online assessment mock", 20, "test"), "osmid": ("OS mid-sem paper", 25, "test"),
+    "tech": ("Technical round", 15, "talk"), "trees": ("Practice: trees", 8, "practice"),
+    "viva": ("Project viva", 10, "talk"), "pitch": ("Seed pitch", 15, "talk"), "prof": ("Meet a professor", 10, "talk"),
+    "quantpath": ("Dice and expectation", 30, "practice"), "quanttest": ("Quant online test", 60, "test"),
+    "sprint": ("Mental maths sprint", 8, "game"), "market": ("Market-making", 6, "game"),
+    "customer": ("Customer interview", 12, "talk"),
+}
+# The rooms each track offers, first offered first (the frontend's OFFERS: up next, first, also; quant adds its test).
+TRACK_ROOMS = {
+    "backend": ("oa", "tech", "trees", "viva", "osmid"),
+    "quant": ("quantpath", "quanttest", "sprint", "market", "trees", "oa"),
+    "founder": ("customer", "pitch", "viva", "prof"),
+}
+
+
+def rooms(track: str | None) -> list[dict]:
+    """The rooms of one track, in offer order; none for a goal with no track (civil services)."""
+    return [{"id": r, "name": ROOMS[r][0], "minutes": ROOMS[r][1], "kind": ROOMS[r][2]}
+            for r in TRACK_ROOMS.get(track or "", ())]
+
+
 TITLES = {"oa": "Online assessment mock", "osmid": "OS mid-sem paper", "tech": "Technical round", "viva": "Project viva",
           "pitch": "Seed pitch", "prof": "Meet a professor", "trees": "Practice: trees", "sprint": "Mental maths sprint"}
 
@@ -171,7 +195,8 @@ def home(sid: str) -> dict:
     goal_id = getattr(world().profile(sid), "goal_id", None)
     played = [{"id": str(r["id"]), "room": r["room"], "title": r["title"], "state": r["state"], "headline": r["headline"],
                "at": r["finished_at"].isoformat()} for r in reversed(runs[:40])]  # oldest first: one cell each
-    return {"goal": GOALS.get(goal_id or ""), "goal_id": goal_id, "levels": _levels(runs), "played": played,
+    track = GOALS.get(goal_id or "")
+    return {"goal": track, "goal_id": goal_id, "rooms": rooms(track), "levels": _levels(runs), "played": played,
             "ghost": _ghost(runs), "upcoming": _upcoming(sid), "solo": _solo(runs),
             "recipe": RECIPE}
 

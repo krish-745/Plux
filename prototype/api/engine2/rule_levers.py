@@ -49,7 +49,10 @@ def plan_credits(w, plan: dict) -> float:
 
 
 def _unplaced(plan: dict) -> set[str]:
-    return set(plan.get("programme", {}).get("not_placed", {}))
+    """Required courses and slots the plan could not place. An open elective slot left empty because the student has
+    no open elective slot left is the limit doing its job, not a conflict, so it is not counted."""
+    return {k for k, why in plan.get("programme", {}).get("not_placed", {}).items()
+            if not str(why).startswith(macro.OPEN_SLOTS_USED)}
 
 
 def _try(w, cid: str, changes: dict) -> tuple[dict | None, str | None]:

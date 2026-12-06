@@ -194,3 +194,22 @@ def test_recomposing_a_legacy_plan_rechecks_the_semester_projection():
     refreshed = buddy._compose(profile.student_id, macro, {}, {})
     assert placed(refreshed) == {"CS1003", "CS1004"}
     assert verify_plan(refreshed, profile, buddy.kg, {}, buddy.rules) == []
+
+
+@pytest.mark.parametrize("cgpa,eligible", [(7.4, False), (7.6, True)])
+def test_minor_rows_in_real_codes_join_the_graph_through_the_code_map(tmp_path, cgpa, eligible):
+    """The release names real course codes and the graph X-codes: a minor joins only through course_code_map.csv."""
+    (tmp_path / "rule.jsonl").write_bytes((FIXTURES / "rule.jsonl").read_bytes())
+    (tmp_path / "minor.jsonl").write_text((FIXTURES / "minor.jsonl").read_text().replace('"CS1004"', '"CS2104"'))
+    buddy, profile = world(tmp_path, programme=ME, cgpa=cgpa)
+    assert "missing_source" in initial(buddy, profile)["excluded"]["CS1004"]  # no map: the rule never meets the course
+    (tmp_path / "course_code_map.csv").write_text(
+        "programme,x_code,real_code,kg_title,title,kg_semester,semester,kg_credits,credits,status,note\n"
+        "cs/cse,CS1004,CS2104,Minor course,Minor course,,2,2,2,matched,\n"
+        "cs/cse,CS1006,CS2106,Course 6,Course 6,,,2,2,ambiguous,\n")
+    buddy, profile = world(tmp_path, programme=ME, cgpa=cgpa)
+    plan = initial(buddy, profile)
+    assert ("CS1004" in placed(plan)) is eligible
+    if not eligible:
+        assert plan["excluded"]["CS1004"].startswith("CGPA_BELOW_MIN") and "FX002" in plan["excluded"]["CS1004"]
+    assert "unverified" in plan["excluded"]["CS1006"]  # an unsettled map row joins nothing
