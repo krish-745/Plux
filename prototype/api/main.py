@@ -447,8 +447,12 @@ def demo_students() -> dict:
 
 
 @app.get("/api/students")
-def students() -> list[dict]:
+def students(readiness: bool = False) -> list[dict]:
+    """The student list (admin, onboarding picker, the pass front): profile fields only, so it answers at once.
+    Goal readiness replays every student's evidence; it comes with ?readiness=1, or per student on /model."""
     w = world()
+    if not readiness:
+        return [views.student_card(w, s) for s in w.student_ids]
     return [{**views.student_card(w, s), "readiness": views.readiness(w, s)} for s in w.student_ids]
 
 
