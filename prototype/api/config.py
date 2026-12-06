@@ -54,6 +54,15 @@ class P1Settings:
     kg_from_pg: bool  # the planner reads the graph from Postgres (pg_graph.py); off falls back to stream 4 files on disk
 
 
+# The three students the demo walks through, in order: the Board follows them, the student list puts them first, and
+# GET /api/demo/students publishes them for the frontend and admin. One place to change them: FUNDA_DEMO_STUDENTS
+# (comma-separated ids) overrides the default. N01: Mechanical, software goal; C011: Economics, quant;
+# S037: CSE, founder.
+DEMO_STUDENTS_DEFAULT = ("N01", "C011", "S037")
+DEMO_STUDENTS: tuple[str, ...] = tuple(
+    s.strip() for s in os.environ.get("FUNDA_DEMO_STUDENTS", "").split(",") if s.strip()) or DEMO_STUDENTS_DEFAULT
+
+
 def get_p1_settings() -> P1Settings:
     env = os.environ.get
     return P1Settings(

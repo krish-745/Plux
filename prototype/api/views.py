@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from experiments.prototype_1_3 import macro, ordinance, settings as engine_settings
+from experiments.prototype_1_3 import macro, ordinance, realdata as R, settings as engine_settings
 from experiments.prototype_1_3.academic_rules import Registration
 from experiments.prototype_1_3.coverage import coverage as plan_coverage
 from experiments.prototype_1_3.kt_engine import GATE_N, confident_low, proof_line
@@ -100,6 +100,29 @@ def readiness(w: World, sid: str) -> dict:
         "outside_done": len(ext & (claimed | checked)),
         "outside_checked": len(ext & checked),
     }
+
+
+# goal -> the frontend's persona key (journey.personaId; the Board's studentFor matches on it)
+DEMO_PERSONA = {"GOAL_SDE": "sde", "GOAL_AI": "sde", "GOAL_QUANT": "quant", "GOAL_FOUNDER": "pm",
+                "GOAL_DESIGNER": "designer"}
+
+
+def demo_students(w: World) -> list[dict]:
+    """config.DEMO_STUDENTS that exist in this world, in order, with what a picker needs. No names: synthetic ids."""
+    from prototype.api.config import DEMO_STUDENTS
+
+    out = []
+    for sid in DEMO_STUDENTS:
+        if sid not in w.student_ids:
+            continue
+        p = w.profile(sid)
+        goal = w.kg.goals.get(p.goal_id)
+        goal_name = goal.name if goal else R.GOAL_NAMES.get(p.goal_id, p.goal_id or "no goal yet")
+        programme = (p.programme or "").replace("B.Tech ", "").replace("BS ", "")
+        out.append({"id": sid, "persona": DEMO_PERSONA.get(p.goal_id, (p.goal_id or "").removeprefix("GOAL_").lower()),
+                    "label": f"{programme}, semester {p.current_semester}, aiming at {goal_name.lower()}",
+                    "goal_id": p.goal_id, "programme": p.programme, "semester": p.current_semester})
+    return out
 
 
 def onboarding_name(sid: str) -> str | None:

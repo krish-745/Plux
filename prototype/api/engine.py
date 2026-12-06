@@ -36,11 +36,11 @@ from experiments.prototype_1_3.rules import REAL_RULES
 from experiments.prototype_1_3.schemas import AssessmentProof, Calibration, EvidenceEvent, StudentProfile
 
 from prototype.api import db, kg_read, pg_graph
-from prototype.api.config import get_p1_settings
+from prototype.api.config import DEMO_STUDENTS, get_p1_settings
 
 BELIEF_VARIANT = "V7_floor_decay"  # the variant tech-2's full runs use
 PROOF_TRUST = {"machine-checked", "person-checked", "calibrated"}
-DEMO = ("S028", "S026", "S013")  # software engineer, AI engineer, designer (no topic map)
+DEMO = DEMO_STUDENTS  # the demo's walk-through students (config.DEMO_STUDENTS), listed first
 MIN_WEEKLY_HOURS, MAX_WEEKLY_HOURS = 1, 40
 
 

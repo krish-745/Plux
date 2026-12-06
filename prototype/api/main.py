@@ -435,6 +435,12 @@ def health() -> dict:
     return {"status": "ok"}
 
 
+@app.get("/api/demo/students")
+def demo_students() -> dict:
+    """The demo's walk-through students (config.DEMO_STUDENTS, FUNDA_DEMO_STUDENTS overrides), read-only."""
+    return {"students": views.demo_students(world())}
+
+
 @app.get("/api/students")
 def students() -> list[dict]:
     w = world()
