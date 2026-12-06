@@ -857,6 +857,8 @@ def student_lever(sid: str, kind: str, body: levers_router.LeverBody) -> dict | 
             return _ui_change(sid, "set_placement", {"course": course, "semester": term}, readback=True)
         if kind == "skill_score":
             skill, score, count = levers_router.assessment(w, body)
+            if levers_router.outside_skill(w, skill):  # founder/design skills: done or not, never proof (fix 17)
+                return levers_router.outside_score(w, sid, skill, score, save=True)
             return _ui_change(sid, "record_assessment", {"skill": skill, "score": score, "count": count}, readback=True)
         if kind == "credits":
             return levers_router.refusal_response(levers_router.blocked_answer("missing_source", CREDITS_NOT_WIRED, None))

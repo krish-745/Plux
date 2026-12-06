@@ -46,3 +46,17 @@ def test_a_goal_with_only_outside_skills_has_a_readiness(stub):
     stub.kg.goals["GOAL_FOUNDER"].targets = {}
     r = views.readiness(stub, "S")
     assert r["has_topic_map"] and r["topics"] == 4 and r["proven"] == 1 and r["course_topics"] == 0
+
+
+def test_score_lever_takes_outside_skills_and_never_proves(stub, monkeypatch):
+    """Fix 17: a reported score on an outside skill is done or not, never proven."""
+    from prototype.api.engine2 import levers_router
+
+    w = SimpleNamespace(buddy=SimpleNamespace(kg=SimpleNamespace(micro={"t1"}, ext_goal_targets=stub.kg.ext_goal_targets)),
+                        clock=lambda sid: 3.0)
+    assert levers_router.outside_skill(w, "x3") and not levers_router.outside_skill(w, "t1")
+    assert not levers_router.outside_skill(w, "nope")
+    hi = levers_router.outside_score(w, "S", "x3", 0.8, save=False)
+    lo = levers_router.outside_score(w, "S", "x3", 0.3, save=False)
+    assert hi["done"] and not hi["proven"] and not lo["done"]
+    assert levers_router.outside_score(w, "S", "x1", 0.9, save=False)["proven"]  # x1 passed its return check
