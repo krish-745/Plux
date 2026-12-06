@@ -28,7 +28,7 @@ const SESSION = 25
 /** The course each walk-through student offers to teach a junior: one they've done, that points at their goal
  *  (names as GET /teachable gives them, for their own programme). */
 export const PROVE: Record<string, string> = {
-  N01: 'Foundations of Programming',
+  N01: 'Calculus and Linear Algebra',
   C011: 'Probability and Stochastic Processes',
   S037: 'Data Structure'
 }
