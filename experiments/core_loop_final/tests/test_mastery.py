@@ -154,8 +154,11 @@ def test_parity_with_original_core_loop_mastery():
     except ImportError:
         pytest.skip("proof_gates_v2 reference is not in this package")
 
-    fields = [f.name for f in dataclasses.fields(Signal)]
-    assert fields == [f.name for f in dataclasses.fields(OrigSignal)]
+    fields = [f.name for f in dataclasses.fields(OrigSignal)]
+    ours = dataclasses.fields(Signal)
+    # S2's fields come first, unchanged; B1PL's extra fields (engine 1.2) follow, all with defaults, and S2 ignores them
+    assert [f.name for f in ours[: len(fields)]] == fields
+    assert all(f.default is not dataclasses.MISSING for f in ours[len(fields):])
 
     for seed in range(300):
         rng = random.Random(seed)

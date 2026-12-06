@@ -55,7 +55,7 @@ Copying the new folder over does not fix this. Step 4 does.
 | Job | Owner after integration | What goes |
 | --- | --- | --- |
 | Pick the next practice, confirm and review question | Core loop: `next_question` (IRT for every question, with calibrated item difficulty) | B's block question choice, C's `picker.py` and rapid-fire picker, the qgen picker |
-| Decide mastery ("demonstrated proficiency", not "completed") | Core loop: S2 Signal-Elo plus a fresh, unaided confirm question | B's `kt_engine` proof rule, C's `mastery.py` and `belief.py` |
+| Decide mastery ("demonstrated proficiency", not "completed") | Core loop: B1PL (Bayesian 1PL on the picker's IRT scale) with two levels, Proven and Advanced proven, plus a fresh, unaided confirm question | B's `kt_engine` proof rule, C's `mastery.py` and `belief.py` |
 | Reviews and forgetting | Core loop: FSRS-7, aiming at 90% recall, plus a two-strike check before a topic is marked lapsed | B's `daily_review.py` ladder and `review_log`, D's `engine/fsrs.py` and `review.py` |
 | Rapid guesses | Core loop: `behavior.py` | `prototype_1_3/normalizer.py` |
 | Stuck (wheel-spinning) | Core loop: `stuck.py` | `prototype_1_3/triggers.py` wheel-spin, the admin-only stuck flag in `admin.py` |
@@ -79,6 +79,7 @@ The host keeps everything that is not a learning decision, including `prototype_
 | --- | --- | --- |
 | Question picking | Pooled LKT for the first answers, a switch rule, then IRT | **IRT for every question.** No LKT, no switch, no gate. Tuned starting settings from DBE-KT22. Calibration anchors the whole bank. Evidence: [IRT_REPORT.md](IRT_REPORT.md) |
 | Reviews | FSRS-6 from top-level `engine/`, reviews picked at 70% | **FSRS-7** inside the folder (`fsrs7.py`, `fsrs/`), fed same-day answers, reviews picked at 90% recall, two-strike lapse. Evidence: [FSRS7_REPORT.md](FSRS7_REPORT.md) |
+| Mastery | S2 Signal-Elo, bar 0.75, one level | **B1PL** (`mastery_b1pl.py`), two levels: Proven (bar 0.80) and Advanced proven (bar 0.90 on hard questions + 2 hard unaided + 1 timed). Reads lessons opened before answering, answer changes and timed sets as well. Evidence: `experiments/mastery_bench/results/SUMMARY.md` |
 | Rapid guesses | None | `behavior.py`: under max(2 s, 15% of expected time) moves no model |
 | Stuck | None | `stuck.py`: 5 or more tries, 1 or fewer right in the last 4, score gain under 0.05 |
 | Resources | None | `resources.py`, `catalogue.py` (reads `kg_skill_material`, `kg_notes`, `kg_resources`, `kg_edges`) |
@@ -113,7 +114,7 @@ where each part starts being used by the app.
 | --- | --- | --- |
 | IRT question picking (practice, confirm, review, review confirm) | `core.py`, `models.py`, `items.py` | Step 4 |
 | Nightly item difficulty calibration and FSRS-7 refit | `nightly.py`, `items.py`, `fsrs7.py`, `fsrs/` | Step 3 |
-| Mastery from how the student answers: S2 Signal-Elo (right or wrong, hints and their kind, retries, reveals, time, difficulty, repeated misses, forgetting) plus the unaided confirm question | `mastery.py`, `core.py` | Step 4, with every signal passed (step 4.1) |
+| Mastery from how the student answers: B1PL (right or wrong, hints and their kind, retries, reveals, lessons opened before answering, answer changes, time, difficulty, repeated misses, forgetting), two levels (Proven; Advanced proven), plus the unaided confirm question. S2 stays selectable with `mastery_engine="s2"` | `mastery_b1pl.py`, `mastery.py`, `core.py` | Step 4, with every signal passed (step 4.1) |
 | Reviews and forgetting (FSRS-7, 90% recall, two-strike lapse) | `reviews.py`, `fsrs7.py` | Step 4 |
 | Student behaviour: rapid guesses | `behavior.py` | Step 4 (needs `active_ms`, and expected times from step 3.5) |
 | Student behaviour: summary (totals, per topic, repeatedly missed, pace to proof) | `summary.py`, `CoreLoop.behaviour` | Step 6.6 |
@@ -268,6 +269,17 @@ sees retries, reveals, or whether a hint was a nudge or a worked step. Fix it:
 | `attempts`, `final_correct` | Let the page retry after a wrong first try, and record the first and final results |
 | `revealed` | `True` when the student asked to see the answer. Today `answer()` skips a shown answer entirely, so the loop never learns the student gave up. Record it with `first_correct=False`, `revealed=True` instead |
 | `active_ms` | The seconds the page sends (already done). The page should count time on the question only, not idle time |
+| `answer_changed` | `True` when the student changed the chosen option before submitting |
+| `timed` | `True` for answers inside a timed test, mock or mixed (interleaved) set. Advanced proven needs one hard timed pass |
+| `resources_before` | Leave it out. The loop counts lessons the student opened or completed on the topic since their last answer, from `/resources/events`. So log every lesson open through that route. A solution the student reveals is `revealed`, not a resource |
+
+**Two levels.** `/state` and every answer reply carry `level`: `null` (not proven), `"proven"` or `"advanced"`,
+plus `advanced_at` and `advanced_score`. Proven: the mastery bar 0.80 on a typical question of the topic, 2 clean
+answers on 2 families, then a fresh unaided confirm. Advanced proven: bar 0.90 on the topic's hardest third of
+questions, 2 different hard questions right unaided, and 1 of them answered timed. Show both on the You page in place
+of `engine2/levels.py` (Beginner, Intermediate, Advanced): Proven replaces Intermediate, Advanced proven replaces
+Advanced. Code and long answers (`format` in `LoopConfig.long_formats`) get a softer retry discount and no time
+signal, so register questions with their real format.
 
 **Check:** a test that sends one answer with a step hint, a retry and a reveal through the HTTP routes, and finds each
 in `cl_answer_log`.
