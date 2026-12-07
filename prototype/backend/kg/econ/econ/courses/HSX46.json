@@ -1,0 +1,312 @@
+{
+ "course_id": "HSX46",
+ "course_name": "International Trade and Investment",
+ "course_type": "Core",
+ "semester": 5,
+ "ltpc": "3-1-0-4",
+ "credits": 4,
+ "topics": [
+  {
+   "id": "basic_models_of_trade",
+   "name": "Basic Models of Trade",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "ricardian_comparative_advantage",
+     "name": "Ricardian model and comparative advantage",
+     "source": "syllabus",
+     "requires": [
+      "ppc_opportunity_cost"
+     ]
+    },
+    {
+     "id": "one_factor_production_frontier",
+     "name": "One-factor economy: production possibility frontier and relative supply",
+     "source": "syllabus",
+     "requires": [
+      "ricardian_comparative_advantage"
+     ]
+    },
+    {
+     "id": "autarkic_terms_of_trade",
+     "name": "Autarkic terms of trade from relative demand and supply",
+     "source": "syllabus",
+     "requires": [
+      "one_factor_production_frontier"
+     ]
+    },
+    {
+     "id": "ricardian_terms_of_trade",
+     "name": "Determining the international terms of trade in the Ricardian world",
+     "source": "syllabus",
+     "requires": [
+      "autarkic_terms_of_trade"
+     ]
+    },
+    {
+     "id": "specialisation_gains_from_trade",
+     "name": "Complete specialisation and gains from trade",
+     "source": "syllabus",
+     "requires": [
+      "ricardian_terms_of_trade"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "factor_proportions_income_distribution",
+   "name": "Resources, Comparative Advantage, and Income Distribution, with Empirical Trade Evidence",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "factor_commodity_price_correspondence",
+     "name": "Factor prices and commodity prices in a two-factor economy",
+     "source": "syllabus"
+    },
+    {
+     "id": "stolper_samuelson_effect",
+     "name": "Stolper-Samuelson effect: output prices and factor returns",
+     "source": "syllabus",
+     "requires": [
+      "factor_commodity_price_correspondence"
+     ]
+    },
+    {
+     "id": "rybczynski_effect",
+     "name": "Rybczynski effect: factor endowments and output",
+     "source": "syllabus",
+     "requires": [
+      "factor_commodity_price_correspondence"
+     ]
+    },
+    {
+     "id": "relative_prices_pattern_of_trade",
+     "name": "Relative prices and the pattern of trade between two-factor economies",
+     "source": "syllabus",
+     "requires": [
+      "factor_commodity_price_correspondence"
+     ]
+    },
+    {
+     "id": "trade_income_distribution",
+     "name": "Trade and the distribution of income across factors",
+     "source": "syllabus",
+     "requires": [
+      "stolper_samuelson_effect"
+     ]
+    },
+    {
+     "id": "factor_price_equalisation",
+     "name": "Factor price equalisation",
+     "source": "syllabus",
+     "requires": [
+      "relative_prices_pattern_of_trade"
+     ]
+    },
+    {
+     "id": "leontief_paradox",
+     "name": "Leontief paradox and empirical tests of factor content of trade",
+     "source": "syllabus",
+     "requires": [
+      "relative_prices_pattern_of_trade"
+     ]
+    },
+    {
+     "id": "trade_data_model_validation",
+     "name": "Testing trade models against observed bilateral trade data",
+     "source": "syllabus",
+     "requires": [
+      "leontief_paradox"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "standard_trade_model_prices",
+   "name": "The Standard Trade Model: Relative Prices and Exchange Rates",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "standard_relative_supply",
+     "name": "Relative supply in the standard trade model",
+     "source": "syllabus",
+     "requires": [
+      "one_factor_production_frontier"
+     ]
+    },
+    {
+     "id": "standard_relative_demand",
+     "name": "Relative demand and the determination of relative prices",
+     "source": "syllabus",
+     "requires": [
+      "standard_relative_supply"
+     ]
+    },
+    {
+     "id": "terms_of_trade_welfare",
+     "name": "Welfare effects of changes in the terms of trade",
+     "source": "syllabus",
+     "requires": [
+      "standard_relative_demand"
+     ]
+    },
+    {
+     "id": "exchange_rate_domestic_prices",
+     "name": "Exchange rate changes, domestic prices and the terms of trade",
+     "source": "syllabus",
+     "requires": [
+      "foreign_exchange_demand_supply"
+     ]
+    },
+    {
+     "id": "marshall_lerner_condition",
+     "name": "Marshall-Lerner condition",
+     "source": "syllabus",
+     "requires": [
+      "exchange_rate_domestic_prices"
+     ]
+    },
+    {
+     "id": "j_curve_effect",
+     "name": "J-curve effect on the trade balance",
+     "source": "syllabus",
+     "requires": [
+      "marshall_lerner_condition"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "standard_trade_model_growth_transfers",
+   "name": "The Standard Trade Model: Growth and Transfers",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "growth_relative_supply_shift",
+     "name": "Economic growth shifts the relative supply curve",
+     "source": "syllabus",
+     "requires": [
+      "standard_relative_supply"
+     ]
+    },
+    {
+     "id": "growth_production_frontier",
+     "name": "Growth and the production possibility frontier",
+     "source": "syllabus",
+     "requires": [
+      "growth_relative_supply_shift"
+     ]
+    },
+    {
+     "id": "growth_terms_of_trade",
+     "name": "Growth, relative supply and the terms of trade",
+     "source": "syllabus",
+     "requires": [
+      "growth_relative_supply_shift"
+     ]
+    },
+    {
+     "id": "international_effects_growth",
+     "name": "International effects of economic growth",
+     "source": "syllabus",
+     "requires": [
+      "growth_terms_of_trade"
+     ]
+    },
+    {
+     "id": "transfer_relative_demand_shift",
+     "name": "International transfers shift the relative demand curve",
+     "source": "syllabus",
+     "requires": [
+      "standard_relative_demand"
+     ]
+    },
+    {
+     "id": "transfer_problem_terms_of_trade",
+     "name": "The transfer problem and its effect on the terms of trade",
+     "source": "syllabus",
+     "requires": [
+      "transfer_relative_demand_shift"
+     ]
+    },
+    {
+     "id": "tariffs_export_subsidies_standard",
+     "name": "Tariffs and export subsidies in the standard model",
+     "source": "syllabus",
+     "requires": [
+      "terms_of_trade_welfare"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trade_policy_and_fdi",
+   "name": "Trade Policy and FDI",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "tariff_cost_benefit",
+     "name": "Costs and benefits of a tariff in partial equilibrium",
+     "source": "syllabus",
+     "requires": [
+      "consumer_surplus",
+      "producer_surplus"
+     ]
+    },
+    {
+     "id": "effective_rate_protection",
+     "name": "Effective rate of protection and intermediate goods",
+     "source": "syllabus",
+     "requires": [
+      "tariff_cost_benefit"
+     ]
+    },
+    {
+     "id": "import_quota_partial_equilibrium",
+     "name": "Import quotas in partial equilibrium",
+     "source": "syllabus",
+     "requires": [
+      "tariff_cost_benefit"
+     ]
+    },
+    {
+     "id": "tariff_quota_equivalence",
+     "name": "Tariff-quota equivalence and non-equivalence",
+     "source": "syllabus",
+     "requires": [
+      "import_quota_partial_equilibrium"
+     ]
+    },
+    {
+     "id": "export_subsidy_partial_equilibrium",
+     "name": "Export subsidies in partial equilibrium",
+     "source": "syllabus",
+     "requires": [
+      "tariff_cost_benefit"
+     ]
+    },
+    {
+     "id": "voluntary_export_restraint",
+     "name": "Voluntary export restraint",
+     "source": "syllabus",
+     "requires": [
+      "import_quota_partial_equilibrium"
+     ]
+    },
+    {
+     "id": "monopoly_trade_policy",
+     "name": "Tariffs and import quotas under monopoly",
+     "source": "syllabus",
+     "requires": [
+      "monopoly_deadweight_loss"
+     ]
+    },
+    {
+     "id": "fdi_economic_impact",
+     "name": "Foreign direct investment and its impact on the economy",
+     "source": "syllabus"
+    }
+   ]
+  }
+ ]
+}

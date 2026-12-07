@@ -1,0 +1,299 @@
+{
+ "course_id": "HSX58",
+ "course_name": "Financial Analytics",
+ "course_type": "DE",
+ "semester": 7,
+ "ltpc": "3-1-0-4",
+ "credits": 4,
+ "topics": [
+  {
+   "id": "ensembles_realizations_cleansing",
+   "name": "Module 1: Notion of ensemble and realization in financial time series",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "ensemble_of_realizations"
+    },
+    {
+     "ref": "stochastic_realization"
+    },
+    {
+     "id": "ergodic_sample_average_convergence",
+     "name": "Convergence of sample averages of a financial series",
+     "source": "syllabus",
+     "requires": [
+      "laws_of_large_numbers"
+     ]
+    },
+    {
+     "id": "parsimony_financial_series",
+     "name": "Parsimony: describing a financial series with few parameters",
+     "source": "syllabus"
+    },
+    {
+     "id": "log_return_transformation",
+     "name": "Log prices and log returns as transformations of a financial variable",
+     "source": "syllabus"
+    },
+    {
+     "id": "cleansing_irregular_financial_data",
+     "name": "Cleansing irregular financial data: outliers, jumps and gaps",
+     "source": "syllabus"
+    },
+    {
+     "id": "financial_return_distribution_properties",
+     "name": "Statistical properties of financial returns: mean, variance and skewness",
+     "source": "syllabus",
+     "requires": [
+      "normal_distribution"
+     ]
+    },
+    {
+     "id": "fat_tails_excess_kurtosis",
+     "name": "Fat tails and excess kurtosis in financial returns",
+     "source": "syllabus",
+     "requires": [
+      "financial_return_distribution_properties"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "box_jenkins_forecasting",
+   "name": "Module 2: Univariate Box-Jenkins modelling and out-of-sample forecasting",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "box_jenkins_method"
+    },
+    {
+     "ref": "acf_pacf_identification"
+    },
+    {
+     "ref": "arima_model"
+    },
+    {
+     "id": "out_of_sample_stock_forecast",
+     "name": "Out-of-sample forecasting of stock prices",
+     "source": "syllabus",
+     "requires": [
+      "arima_model"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "seasonality_and_trend",
+   "name": "Module 2: Seasonality and trend in financial data",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "additive_multiplicative_seasonality",
+     "name": "Additive and multiplicative seasonality in financial data",
+     "source": "syllabus"
+    },
+    {
+     "id": "linear_trend_stock_price",
+     "name": "Linear trend analysis of stock prices",
+     "source": "syllabus"
+    },
+    {
+     "id": "nonlinear_trend_stock_price",
+     "name": "Non-linear trend analysis of stock prices",
+     "source": "syllabus",
+     "requires": [
+      "linear_trend_stock_price"
+     ]
+    },
+    {
+     "id": "deseasonalise_detrend_techniques",
+     "name": "Techniques to de-seasonalise and de-trend a series",
+     "source": "syllabus",
+     "requires": [
+      "additive_multiplicative_seasonality",
+      "linear_trend_stock_price"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "financial_cycles_structural_change",
+   "name": "Module 2: Financial cycles, structural change and event analysis",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "financial_cycle_analysis",
+     "name": "Analysing the financial cycle",
+     "source": "syllabus"
+    },
+    {
+     "id": "structural_change_detection",
+     "name": "Structural change in financial time series",
+     "source": "syllabus",
+     "requires": [
+      "structural_break_unit_root"
+     ]
+    },
+    {
+     "id": "event_study_abnormal_returns",
+     "name": "Event analysis: abnormal returns around an event",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "contagion_spillover_integration",
+   "name": "Module 3: Contagion, spillover and market integration",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "financial_contagion_concept",
+     "name": "Financial contagion across countries",
+     "source": "syllabus"
+    },
+    {
+     "id": "volatility_spillover_between_markets",
+     "name": "Volatility spillover between markets",
+     "source": "syllabus"
+    },
+    {
+     "id": "multivariate_contagion_analysis",
+     "name": "Multivariate analysis of contagion",
+     "source": "syllabus",
+     "requires": [
+      "var_model_specification"
+     ]
+    },
+    {
+     "id": "intervention_analysis_multi_country_index",
+     "name": "Intervention analysis for a multi-country financial index",
+     "source": "syllabus",
+     "requires": [
+      "arima_model"
+     ]
+    },
+    {
+     "ref": "impulse_response_function"
+    },
+    {
+     "id": "dynamic_contagion_forecasting",
+     "name": "Dynamic forecasting of contagion",
+     "source": "syllabus",
+     "requires": [
+      "intervention_analysis_multi_country_index"
+     ]
+    },
+    {
+     "id": "market_integration_cointegration",
+     "name": "Market integration between national indices",
+     "source": "syllabus",
+     "requires": [
+      "cointegration"
+     ]
+    },
+    {
+     "ref": "error_correction_model"
+    }
+   ]
+  },
+  {
+   "id": "arch_garch_volatility_models",
+   "name": "Module 4: ARCH and GARCH volatility models",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "volatility_clustering"
+    },
+    {
+     "ref": "arch_model"
+    },
+    {
+     "ref": "garch_model"
+    },
+    {
+     "ref": "egarch_model"
+    },
+    {
+     "id": "tarch_threshold_model",
+     "name": "TARCH: threshold ARCH with a separate response to negative shocks",
+     "source": "syllabus",
+     "requires": [
+      "gjr_garch_model"
+     ]
+    },
+    {
+     "id": "igarch_integrated_model",
+     "name": "IGARCH: integrated GARCH with persistence equal to one",
+     "source": "syllabus",
+     "requires": [
+      "garch_model"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multivariate_volatility_risk",
+   "name": "Module 4: Dynamic and constant conditional correlation, and risk of financial indices",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "ccc_garch_model",
+     "name": "Constant conditional correlation GARCH model",
+     "source": "syllabus",
+     "requires": [
+      "garch_model"
+     ]
+    },
+    {
+     "id": "dcc_garch_model",
+     "name": "Dynamic conditional correlation GARCH model",
+     "source": "syllabus",
+     "requires": [
+      "ccc_garch_model"
+     ]
+    },
+    {
+     "id": "index_risk_conditional_volatility",
+     "name": "Risk of a financial index from its conditional volatility",
+     "source": "syllabus",
+     "requires": [
+      "garch_model"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "volatility_smile_option_greeks",
+   "name": "Module 4: Volatility smile and the Greek letters",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "volatility_smile",
+     "name": "Volatility smile: implied volatility across strike prices",
+     "source": "syllabus"
+    },
+    {
+     "id": "greek_delta_gamma",
+     "name": "Delta and gamma: option price sensitivity to the underlying",
+     "source": "syllabus",
+     "requires": [
+      "partial_derivatives"
+     ]
+    },
+    {
+     "id": "greek_vega",
+     "name": "Vega: option price sensitivity to volatility",
+     "source": "syllabus",
+     "requires": [
+      "volatility_smile"
+     ]
+    },
+    {
+     "id": "greek_theta_rho",
+     "name": "Theta and rho: option sensitivity to time and interest rates",
+     "source": "syllabus"
+    }
+   ]
+  }
+ ]
+}

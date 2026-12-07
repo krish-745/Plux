@@ -1,0 +1,363 @@
+{
+ "course_id": "x_l1_dsa",
+ "course_name": "DSA",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [],
+ "topics": [
+  {
+   "id": "x_l2_arrays_and_strings",
+   "name": "Arrays & Strings",
+   "children": [
+    {
+     "id": "x_two_pointers",
+     "name": "Two pointers"
+    },
+    {
+     "id": "x_sliding_window",
+     "name": "Sliding window"
+    },
+    {
+     "id": "x_prefix_sum",
+     "name": "Prefix sum"
+    },
+    {
+     "id": "x_kadane_s_algorithm",
+     "name": "Kadane's algorithm",
+     "requires": [
+      "x_memoization_vs_tabulation"
+     ]
+    },
+    {
+     "id": "x_string_matching_kmp",
+     "name": "String matching (KMP)",
+     "requires": [
+      "kmp",
+      "radix_sort"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_l2_searching_and_sorting",
+   "name": "Searching & Sorting",
+   "children": [
+    {
+     "id": "x_binary_search",
+     "name": "Binary search"
+    },
+    {
+     "id": "x_binary_search_on_answer",
+     "name": "Binary search on answer",
+     "requires": [
+      "binary_search"
+     ]
+    },
+    {
+     "ref": "merge_sort"
+    },
+    {
+     "id": "x_quick_sort",
+     "name": "Quick sort"
+    },
+    {
+     "ref": "counting_sort"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_hashing",
+   "name": "Hashing",
+   "children": [
+    {
+     "id": "x_hashmap_hashset",
+     "name": "HashMap/HashSet",
+     "requires": [
+      "x_data_structures",
+      "x_frequency_counting"
+     ]
+    },
+    {
+     "id": "x_frequency_counting",
+     "name": "Frequency counting"
+    },
+    {
+     "id": "x_rolling_hash",
+     "name": "Rolling hash",
+     "requires": [
+      "hash_functions"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_l2_linked_lists",
+   "name": "Linked Lists",
+   "children": [
+    {
+     "id": "x_linked_lists_reversal",
+     "name": "Reversal"
+    },
+    {
+     "id": "x_fast_and_slow_pointers",
+     "name": "Fast & slow pointers"
+    },
+    {
+     "id": "x_cycle_detection",
+     "name": "Cycle detection"
+    },
+    {
+     "id": "x_merge_lists",
+     "name": "Merge lists"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_stacks_and_queues",
+   "name": "Stacks & Queues",
+   "children": [
+    {
+     "id": "x_monotonic_stack",
+     "name": "Monotonic stack"
+    },
+    {
+     "id": "x_next_greater_element",
+     "name": "Next greater element"
+    },
+    {
+     "ref": "deque"
+    },
+    {
+     "id": "x_sliding_window_max",
+     "name": "Sliding window max"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_trees_and_bst",
+   "name": "Trees & BST",
+   "children": [
+    {
+     "id": "x_trees_and_bst_traversals",
+     "name": "Traversals",
+     "requires": [
+      "tree_terminology"
+     ]
+    },
+    {
+     "id": "x_trees_and_bst_lca",
+     "name": "LCA",
+     "requires": [
+      "dfs"
+     ]
+    },
+    {
+     "id": "x_bst_insert_delete",
+     "name": "BST insert/delete"
+    },
+    {
+     "id": "x_trees_and_bst_diameter",
+     "name": "Diameter"
+    },
+    {
+     "id": "x_trees_and_bst_serialization",
+     "name": "Serialization"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_heaps",
+   "name": "Heaps",
+   "children": [
+    {
+     "id": "x_top_k",
+     "name": "Top-K"
+    },
+    {
+     "id": "x_merge_k_sorted",
+     "name": "Merge K sorted"
+    },
+    {
+     "id": "x_median_of_stream",
+     "name": "Median of stream"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_graphs",
+   "name": "Graphs",
+   "children": [
+    {
+     "id": "x_bfs_dfs",
+     "name": "BFS/DFS",
+     "requires": [
+      "bfs",
+      "dfs"
+     ]
+    },
+    {
+     "id": "x_topological_sort",
+     "name": "Topological sort",
+     "requires": [
+      "topological_sort"
+     ]
+    },
+    {
+     "id": "x_graphs_dijkstra",
+     "name": "Dijkstra"
+    },
+    {
+     "ref": "disjoint_set_union"
+    },
+    {
+     "id": "x_mst_kruskal_prim",
+     "name": "MST (Kruskal/Prim)"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_recursion_and_backtracking",
+   "name": "Recursion & Backtracking",
+   "children": [
+    {
+     "id": "x_recursion_and_backtracking_subsets",
+     "name": "Subsets",
+     "requires": [
+      "recursion_tracing"
+     ]
+    },
+    {
+     "id": "x_recursion_and_backtracking_permutations",
+     "name": "Permutations"
+    },
+    {
+     "ref": "n_queens"
+    },
+    {
+     "id": "x_recursion_and_backtracking_sudoku",
+     "name": "Sudoku",
+     "requires": [
+      "x_recursion_and_backtracking_subsets"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_l2_dynamic_programming",
+   "name": "Dynamic Programming",
+   "children": [
+    {
+     "id": "x_1d_2d_dp",
+     "name": "1D/2D DP",
+     "requires": [
+      "x_memoization_vs_tabulation"
+     ]
+    },
+    {
+     "id": "x_memoization_vs_tabulation",
+     "name": "Memoization vs tabulation",
+     "requires": [
+      "recursion_tracing"
+     ]
+    },
+    {
+     "ref": "knapsack_01"
+    },
+    {
+     "id": "x_lis_lcs",
+     "name": "LIS/LCS",
+     "requires": [
+      "dp_principles"
+     ]
+    },
+    {
+     "id": "x_dp_on_grids_and_trees",
+     "name": "DP on grids & trees",
+     "requires": [
+      "adjacency_list"
+     ]
+    },
+    {
+     "id": "x_bitmask_dp",
+     "name": "Bitmask DP",
+     "requires": [
+      "dp_principles"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_l2_greedy",
+   "name": "Greedy",
+   "children": [
+    {
+     "ref": "activity_selection"
+    },
+    {
+     "ref": "fractional_knapsack"
+    },
+    {
+     "ref": "huffman_encoding"
+    },
+    {
+     "id": "x_jump_game",
+     "name": "Jump game"
+    },
+    {
+     "id": "x_exchange_argument",
+     "name": "Exchange argument"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_advanced",
+   "name": "Advanced",
+   "children": [
+    {
+     "id": "x_advanced_trie",
+     "name": "Trie",
+     "requires": [
+      "tree_terminology"
+     ]
+    },
+    {
+     "id": "x_segment_tree",
+     "name": "Segment tree",
+     "requires": [
+      "x_fenwick_tree"
+     ]
+    },
+    {
+     "id": "x_fenwick_tree",
+     "name": "Fenwick tree"
+    },
+    {
+     "ref": "c_bitwise_operators"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_complexity",
+   "name": "Complexity",
+   "children": [
+    {
+     "id": "x_big_o",
+     "name": "Big-O",
+     "requires": [
+      "limit_epsilon_delta",
+      "modelling_with_recurrences"
+     ]
+    },
+    {
+     "ref": "amortized_analysis"
+    },
+    {
+     "id": "x_space_time_trade_offs",
+     "name": "Space–time trade-offs"
+    }
+   ]
+  }
+ ]
+}

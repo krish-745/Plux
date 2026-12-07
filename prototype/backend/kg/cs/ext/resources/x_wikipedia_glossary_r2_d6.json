@@ -1,0 +1,49 @@
+{
+ "course": {
+  "id": "x_wikipedia_glossary_r2_d6",
+  "name": "Wikipedia glossary R2 (D6 - Theory of computation and compilers)",
+  "item": "wikipedia:glossary_r2_d6"
+ },
+ "resources": [
+  {
+   "id": "r_5c95b481f53e",
+   "title": "Lexical analysis",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://en.wikipedia.org/wiki/Lexical_analysis",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": "xsrc_5c95b481f53e",
+   "covers": [
+    {
+     "skill": "clr_lalr",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "r_ead8893f42b4",
+   "title": "LR parser",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://en.wikipedia.org/wiki/LR_parser",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": "xsrc_ead8893f42b4",
+   "covers": [
+    {
+     "skill": "clr_lalr",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ]
+}

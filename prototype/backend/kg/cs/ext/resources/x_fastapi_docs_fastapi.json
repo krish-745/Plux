@@ -1,0 +1,2634 @@
+{
+ "course": {
+  "id": "x_fastapi_docs_fastapi",
+  "name": "FastAPI documentation",
+  "url": null,
+  "licence": null,
+  "item": "fastapi_docs:fastapi"
+ },
+ "resources": [
+  {
+   "id": "r_28c52600dd7f",
+   "title": "additional responses",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/advanced/additional-responses.md",
+   "licence": "MIT",
+   "from_source": "xsrc_28c52600dd7f",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0d98e5a16f84",
+   "title": "additional status codes",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/advanced/additional-status-codes.md",
+   "licence": "MIT",
+   "from_source": "xsrc_0d98e5a16f84",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_04ccb47f5679",
+   "title": "advanced dependencies",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/advanced/advanced-dependencies.md",
+   "licence": "MIT",
+   "from_source": "xsrc_04ccb47f5679",
+   "covers": [
+    {
+     "skill": "x_solid_dip",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cabf2d7ccaa1",
+   "title": "advanced python types",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/advanced/advanced-python-types.md",
+   "licence": "MIT",
+   "from_source": "xsrc_cabf2d7ccaa1",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ed15db0cd641",
+   "title": "async tests",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/advanced/async-tests.md",
+   "licence": "MIT",
+   "from_source": "xsrc_ed15db0cd641",
+   "covers": [
+    {
+     "skill": "x_testing_integration",
+     "w": 0.5
+    },
+    {
+     "skill": "x_promises_async_await",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_25f5a7e667a5",
+   "title": "behind a proxy",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/advanced/behind-a-proxy.md",
+   "licence": "MIT",
+   "from_source": "xsrc_25f5a7e667a5",
+   "covers": [
+    {
+     "skill": "x_http_https",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_28083ea9bd28",
+   "title": "custom response",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/advanced/custom-response.md",
+   "licence": "MIT",
+   "from_source": "xsrc_28083ea9bd28",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3ae17f6058d1",
+   "title": "dataclasses",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/advanced/dataclasses.md",
+   "licence": "MIT",
+   "from_source": "xsrc_3ae17f6058d1",
+   "covers": [
+    {
+     "skill": "x_class_design",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bbc4e252c6f2",
+   "title": "events",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/advanced/events.md",
+   "licence": "MIT",
+   "from_source": "xsrc_bbc4e252c6f2",
+   "covers": [
+    {
+     "skill": "x_event_loop",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a7b70e6e851c",
+   "title": "generate clients",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/advanced/generate-clients.md",
+   "licence": "MIT",
+   "from_source": "xsrc_a7b70e6e851c",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.6
+    },
+    {
+     "skill": "x_api_versioning",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7f5135045004",
+   "title": "middleware",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/advanced/middleware.md",
+   "licence": "MIT",
+   "from_source": "xsrc_7f5135045004",
+   "covers": [
+    {
+     "skill": "x_design_patterns_decorator",
+     "w": 0.6
+    },
+    {
+     "skill": "x_apis_rest",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_52ef88169725",
+   "title": "openapi callbacks",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/advanced/openapi-callbacks.md",
+   "licence": "MIT",
+   "from_source": "xsrc_52ef88169725",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.6
+    },
+    {
+     "skill": "x_pub_sub",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_12f0ceed27aa",
+   "title": "openapi webhooks",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/advanced/openapi-webhooks.md",
+   "licence": "MIT",
+   "from_source": "xsrc_12f0ceed27aa",
+   "covers": [
+    {
+     "skill": "x_pub_sub",
+     "w": 0.6
+    },
+    {
+     "skill": "x_apis_rest",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6f49c9e11ed8",
+   "title": "opentelemetry",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/advanced/opentelemetry.md",
+   "licence": "MIT",
+   "from_source": "xsrc_6f49c9e11ed8",
+   "covers": [
+    {
+     "skill": "x_observability_tracing",
+     "w": 0.6
+    },
+    {
+     "skill": "x_observability_logging",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_98401952d5a5",
+   "title": "path operation advanced configuration",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/advanced/path-operation-advanced-configuration.md",
+   "licence": "MIT",
+   "from_source": "xsrc_98401952d5a5",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.6
+    },
+    {
+     "skill": "x_api_versioning",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8fa0d26f3e9d",
+   "title": "response change status code",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/advanced/response-change-status-code.md",
+   "licence": "MIT",
+   "from_source": "xsrc_8fa0d26f3e9d",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c949687cbc70",
+   "title": "response cookies",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/advanced/response-cookies.md",
+   "licence": "MIT",
+   "from_source": "xsrc_c949687cbc70",
+   "covers": [
+    {
+     "skill": "x_sessions_and_cookies",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d4c7e7e040ec",
+   "title": "response directly",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/advanced/response-directly.md",
+   "licence": "MIT",
+   "from_source": "xsrc_d4c7e7e040ec",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f742ad1dc4c0",
+   "title": "response headers",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/advanced/response-headers.md",
+   "licence": "MIT",
+   "from_source": "xsrc_f742ad1dc4c0",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2f544820482b",
+   "title": "oauth2 scopes",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/advanced/security/oauth2-scopes.md",
+   "licence": "MIT",
+   "from_source": "xsrc_2f544820482b",
+   "covers": [
+    {
+     "skill": "x_oauth_2_0",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_036700254028",
+   "title": "strict content type",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/advanced/strict-content-type.md",
+   "licence": "MIT",
+   "from_source": "xsrc_036700254028",
+   "covers": [
+    {
+     "skill": "x_web_security_csrf",
+     "w": 0.6
+    },
+    {
+     "skill": "x_apis_rest",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c9a327efb4ea",
+   "title": "sub applications",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/advanced/sub-applications.md",
+   "licence": "MIT",
+   "from_source": "xsrc_c9a327efb4ea",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e47d7ded4a25",
+   "title": "testing dependencies",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/advanced/testing-dependencies.md",
+   "licence": "MIT",
+   "from_source": "xsrc_e47d7ded4a25",
+   "covers": [
+    {
+     "skill": "x_testing_mocking",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e54ad0e1175f",
+   "title": "testing events",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/advanced/testing-events.md",
+   "licence": "MIT",
+   "from_source": "xsrc_e54ad0e1175f",
+   "covers": [
+    {
+     "skill": "x_testing_integration",
+     "w": 0.5
+    },
+    {
+     "skill": "x_testing_unit",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e6d24beb7d8d",
+   "title": "testing websockets",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/advanced/testing-websockets.md",
+   "licence": "MIT",
+   "from_source": "xsrc_e6d24beb7d8d",
+   "covers": [
+    {
+     "skill": "x_testing_integration",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0c0823d63fcd",
+   "title": "using request directly",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/advanced/using-request-directly.md",
+   "licence": "MIT",
+   "from_source": "xsrc_0c0823d63fcd",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ae2c14def40d",
+   "title": "wsgi",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/advanced/wsgi.md",
+   "licence": "MIT",
+   "from_source": "xsrc_ae2c14def40d",
+   "covers": [
+    {
+     "skill": "x_design_patterns_adapter",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5c112ab0e608",
+   "title": "async",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/async.md",
+   "licence": "MIT",
+   "from_source": "xsrc_5c112ab0e608",
+   "covers": [
+    {
+     "skill": "x_event_loop",
+     "w": 0.4
+    },
+    {
+     "skill": "x_python_gil",
+     "w": 0.3
+    },
+    {
+     "skill": "x_promises_async_await",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dbd7b0dfca7d",
+   "title": "cloud",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/deployment/cloud.md",
+   "licence": "MIT",
+   "from_source": "xsrc_dbd7b0dfca7d",
+   "covers": [
+    {
+     "skill": "x_orchestration_deployments",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cd6e86bb5725",
+   "title": "concepts",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/deployment/concepts.md",
+   "licence": "MIT",
+   "from_source": "xsrc_cd6e86bb5725",
+   "covers": [
+    {
+     "skill": "x_orchestration_deployments",
+     "w": 0.5
+    },
+    {
+     "skill": "x_stateless_services",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0337b98d5177",
+   "title": "docker",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/deployment/docker.md",
+   "licence": "MIT",
+   "from_source": "xsrc_0337b98d5177",
+   "covers": [
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.6
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2b1367d719cb",
+   "title": "fastapicloud",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/deployment/fastapicloud.md",
+   "licence": "MIT",
+   "from_source": "xsrc_2b1367d719cb",
+   "covers": [
+    {
+     "skill": "x_orchestration_deployments",
+     "w": 0.6
+    },
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_96ab47d0bdd5",
+   "title": "https",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/deployment/https.md",
+   "licence": "MIT",
+   "from_source": "xsrc_96ab47d0bdd5",
+   "covers": [
+    {
+     "skill": "x_cryptography_tls",
+     "w": 0.7
+    },
+    {
+     "skill": "x_http_https",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_db01bbd0f4bc",
+   "title": "index",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/deployment/index.md",
+   "licence": "MIT",
+   "from_source": "xsrc_db01bbd0f4bc",
+   "covers": [
+    {
+     "skill": "x_orchestration_deployments",
+     "w": 0.5
+    },
+    {
+     "skill": "x_blue_green_deploys",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_092f1a9a7b85",
+   "title": "manually",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/deployment/manually.md",
+   "licence": "MIT",
+   "from_source": "xsrc_092f1a9a7b85",
+   "covers": [
+    {
+     "skill": "x_orchestration_deployments",
+     "w": 0.4
+    },
+    {
+     "skill": "x_linux_and_shell_processes",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5b4bd1b6afe1",
+   "title": "server workers",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/deployment/server-workers.md",
+   "licence": "MIT",
+   "from_source": "xsrc_5b4bd1b6afe1",
+   "covers": [
+    {
+     "skill": "x_concurrency_multithreading",
+     "w": 0.5
+    },
+    {
+     "skill": "x_linux_and_shell_processes",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_be142679260f",
+   "title": "versions",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/deployment/versions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_be142679260f",
+   "covers": [
+    {
+     "skill": "x_api_versioning",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ad3860dd3036",
+   "title": "fastapi cli",
+   "role": "teach",
+   "ord": 56,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/fastapi-cli.md",
+   "licence": "MIT",
+   "from_source": "xsrc_ad3860dd3036",
+   "covers": [
+    {
+     "skill": "x_linux_and_shell_processes",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bc9913a83373",
+   "title": "authentication error status code",
+   "role": "teach",
+   "ord": 61,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/how-to/authentication-error-status-code.md",
+   "licence": "MIT",
+   "from_source": "xsrc_bc9913a83373",
+   "covers": [
+    {
+     "skill": "x_http_https",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b73412e57dab",
+   "title": "conditional openapi",
+   "role": "teach",
+   "ord": 62,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/how-to/conditional-openapi.md",
+   "licence": "MIT",
+   "from_source": "xsrc_b73412e57dab",
+   "covers": [
+    {
+     "skill": "x_owasp_top_10",
+     "w": 0.4
+    },
+    {
+     "skill": "x_apis_rest",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_726198f07137",
+   "title": "configure swagger ui",
+   "role": "teach",
+   "ord": 63,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/how-to/configure-swagger-ui.md",
+   "licence": "MIT",
+   "from_source": "xsrc_726198f07137",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_81535ba4afc3",
+   "title": "custom docs ui assets",
+   "role": "teach",
+   "ord": 64,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/how-to/custom-docs-ui-assets.md",
+   "licence": "MIT",
+   "from_source": "xsrc_81535ba4afc3",
+   "covers": [
+    {
+     "skill": "x_cdn_edge_caching",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f22f73094531",
+   "title": "custom request and route",
+   "role": "teach",
+   "ord": 65,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/how-to/custom-request-and-route.md",
+   "licence": "MIT",
+   "from_source": "xsrc_f22f73094531",
+   "covers": [
+    {
+     "skill": "x_design_patterns_decorator",
+     "w": 0.5
+    },
+    {
+     "skill": "x_apis_rest",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a101fcc2d2a1",
+   "title": "extending openapi",
+   "role": "teach",
+   "ord": 66,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/how-to/extending-openapi.md",
+   "licence": "MIT",
+   "from_source": "xsrc_a101fcc2d2a1",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fe103fde3a61",
+   "title": "graphql",
+   "role": "teach",
+   "ord": 68,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/how-to/graphql.md",
+   "licence": "MIT",
+   "from_source": "xsrc_fe103fde3a61",
+   "covers": [
+    {
+     "skill": "x_apis_graphql",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_51c83c504660",
+   "title": "separate openapi schemas",
+   "role": "teach",
+   "ord": 71,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/how-to/separate-openapi-schemas.md",
+   "licence": "MIT",
+   "from_source": "xsrc_51c83c504660",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2481c22eea56",
+   "title": "python types",
+   "role": "teach",
+   "ord": 78,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/python-types.md",
+   "licence": "MIT",
+   "from_source": "xsrc_2481c22eea56",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_895ad7f9418b",
+   "title": "background",
+   "role": "teach",
+   "ord": 80,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/reference/background.md",
+   "licence": "MIT",
+   "from_source": "xsrc_895ad7f9418b",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7c4376a61fa0",
+   "title": "dependencies",
+   "role": "teach",
+   "ord": 81,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/reference/dependencies.md",
+   "licence": "MIT",
+   "from_source": "xsrc_7c4376a61fa0",
+   "covers": [
+    {
+     "skill": "x_solid_dip",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_409cadc3d831",
+   "title": "exceptions",
+   "role": "teach",
+   "ord": 83,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/reference/exceptions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_409cadc3d831",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cd65f3b4089c",
+   "title": "middleware",
+   "role": "teach",
+   "ord": 87,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/reference/middleware.md",
+   "licence": "MIT",
+   "from_source": "xsrc_cd65f3b4089c",
+   "covers": [
+    {
+     "skill": "x_design_patterns_decorator",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_205cda636e7a",
+   "title": "parameters",
+   "role": "teach",
+   "ord": 91,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/reference/parameters.md",
+   "licence": "MIT",
+   "from_source": "xsrc_205cda636e7a",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0ce7d18cde49",
+   "title": "request",
+   "role": "teach",
+   "ord": 92,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/reference/request.md",
+   "licence": "MIT",
+   "from_source": "xsrc_0ce7d18cde49",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fffc4a258731",
+   "title": "response",
+   "role": "teach",
+   "ord": 93,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/reference/response.md",
+   "licence": "MIT",
+   "from_source": "xsrc_fffc4a258731",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6ef59328b4a2",
+   "title": "responses",
+   "role": "teach",
+   "ord": 94,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/reference/responses.md",
+   "licence": "MIT",
+   "from_source": "xsrc_6ef59328b4a2",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7ada99ce8cc1",
+   "title": "index",
+   "role": "teach",
+   "ord": 95,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/reference/security/index.md",
+   "licence": "MIT",
+   "from_source": "xsrc_7ada99ce8cc1",
+   "covers": [
+    {
+     "skill": "x_oauth_2_0",
+     "w": 0.5
+    },
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1a70b7a25660",
+   "title": "staticfiles",
+   "role": "teach",
+   "ord": 97,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/reference/staticfiles.md",
+   "licence": "MIT",
+   "from_source": "xsrc_1a70b7a25660",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9b7a73cf2afb",
+   "title": "status",
+   "role": "teach",
+   "ord": 98,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/reference/status.md",
+   "licence": "MIT",
+   "from_source": "xsrc_9b7a73cf2afb",
+   "covers": [
+    {
+     "skill": "x_http_https",
+     "w": 0.5
+    },
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5c2c07456342",
+   "title": "testclient",
+   "role": "teach",
+   "ord": 100,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/reference/testclient.md",
+   "licence": "MIT",
+   "from_source": "xsrc_5c2c07456342",
+   "covers": [
+    {
+     "skill": "x_testing_unit",
+     "w": 0.5
+    },
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_977f6f171246",
+   "title": "uploadfile",
+   "role": "teach",
+   "ord": 101,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/reference/uploadfile.md",
+   "licence": "MIT",
+   "from_source": "xsrc_977f6f171246",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a7c65db4bd58",
+   "title": "websockets",
+   "role": "teach",
+   "ord": 102,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/reference/websockets.md",
+   "licence": "MIT",
+   "from_source": "xsrc_a7c65db4bd58",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2e822de65be1",
+   "title": "background tasks",
+   "role": "teach",
+   "ord": 107,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/background-tasks.md",
+   "licence": "MIT",
+   "from_source": "xsrc_2e822de65be1",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_779545cc4d69",
+   "title": "bigger applications",
+   "role": "teach",
+   "ord": 108,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/bigger-applications.md",
+   "licence": "MIT",
+   "from_source": "xsrc_779545cc4d69",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_09d3ce7b1154",
+   "title": "body fields",
+   "role": "teach",
+   "ord": 109,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/body-fields.md",
+   "licence": "MIT",
+   "from_source": "xsrc_09d3ce7b1154",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ef4a0598b464",
+   "title": "body multiple params",
+   "role": "teach",
+   "ord": 110,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/body-multiple-params.md",
+   "licence": "MIT",
+   "from_source": "xsrc_ef4a0598b464",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.5
+    },
+    {
+     "skill": "x_apis_rest",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_76c0b2e28c6d",
+   "title": "body nested models",
+   "role": "teach",
+   "ord": 111,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/body-nested-models.md",
+   "licence": "MIT",
+   "from_source": "xsrc_76c0b2e28c6d",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.5
+    },
+    {
+     "skill": "x_apis_rest",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_47851de8f8ac",
+   "title": "body updates",
+   "role": "teach",
+   "ord": 112,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/body-updates.md",
+   "licence": "MIT",
+   "from_source": "xsrc_47851de8f8ac",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.6
+    },
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c6a169cc7d6c",
+   "title": "body",
+   "role": "teach",
+   "ord": 113,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/body.md",
+   "licence": "MIT",
+   "from_source": "xsrc_c6a169cc7d6c",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.5
+    },
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f3ca7fc80ef0",
+   "title": "cookie param models",
+   "role": "teach",
+   "ord": 114,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/cookie-param-models.md",
+   "licence": "MIT",
+   "from_source": "xsrc_f3ca7fc80ef0",
+   "covers": [
+    {
+     "skill": "x_sessions_and_cookies",
+     "w": 0.6
+    },
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8adba2a96a9c",
+   "title": "cookie params",
+   "role": "teach",
+   "ord": 115,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/cookie-params.md",
+   "licence": "MIT",
+   "from_source": "xsrc_8adba2a96a9c",
+   "covers": [
+    {
+     "skill": "x_sessions_and_cookies",
+     "w": 0.6
+    },
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5290ab730afc",
+   "title": "debugging",
+   "role": "teach",
+   "ord": 117,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/debugging.md",
+   "licence": "MIT",
+   "from_source": "xsrc_5290ab730afc",
+   "covers": [
+    {
+     "skill": "x_debugging_debuggers",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8fe5d10ccc81",
+   "title": "classes as dependencies",
+   "role": "teach",
+   "ord": 118,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/dependencies/classes-as-dependencies.md",
+   "licence": "MIT",
+   "from_source": "xsrc_8fe5d10ccc81",
+   "covers": [
+    {
+     "skill": "x_solid_dip",
+     "w": 0.4
+    },
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_70ac33b60615",
+   "title": "dependencies in path operation decorators",
+   "role": "teach",
+   "ord": 119,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/dependencies/dependencies-in-path-operation-decorators.md",
+   "licence": "MIT",
+   "from_source": "xsrc_70ac33b60615",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dbf51641d9e6",
+   "title": "dependencies with yield",
+   "role": "teach",
+   "ord": 120,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/dependencies/dependencies-with-yield.md",
+   "licence": "MIT",
+   "from_source": "xsrc_dbf51641d9e6",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e0d1193ef92c",
+   "title": "global dependencies",
+   "role": "teach",
+   "ord": 121,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/dependencies/global-dependencies.md",
+   "licence": "MIT",
+   "from_source": "xsrc_e0d1193ef92c",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8fa701ac03aa",
+   "title": "index",
+   "role": "teach",
+   "ord": 122,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/dependencies/index.md",
+   "licence": "MIT",
+   "from_source": "xsrc_8fa701ac03aa",
+   "covers": [
+    {
+     "skill": "x_solid_dip",
+     "w": 0.5
+    },
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fb5f022e4726",
+   "title": "sub dependencies",
+   "role": "teach",
+   "ord": 123,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/dependencies/sub-dependencies.md",
+   "licence": "MIT",
+   "from_source": "xsrc_fb5f022e4726",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.6
+    },
+    {
+     "skill": "x_solid_dip",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_795afb65a57f",
+   "title": "encoder",
+   "role": "teach",
+   "ord": 124,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/encoder.md",
+   "licence": "MIT",
+   "from_source": "xsrc_795afb65a57f",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.5
+    },
+    {
+     "skill": "x_apis_rest",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0fde7d873612",
+   "title": "extra data types",
+   "role": "teach",
+   "ord": 125,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/extra-data-types.md",
+   "licence": "MIT",
+   "from_source": "xsrc_0fde7d873612",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.5
+    },
+    {
+     "skill": "x_apis_rest",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_675d48cfabec",
+   "title": "extra models",
+   "role": "teach",
+   "ord": 126,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/extra-models.md",
+   "licence": "MIT",
+   "from_source": "xsrc_675d48cfabec",
+   "covers": [
+    {
+     "skill": "x_password_hashing",
+     "w": 0.4
+    },
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d5ad797fb65e",
+   "title": "first steps",
+   "role": "teach",
+   "ord": 127,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/first-steps.md",
+   "licence": "MIT",
+   "from_source": "xsrc_d5ad797fb65e",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_868599ad227d",
+   "title": "frontend",
+   "role": "teach",
+   "ord": 128,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/frontend.md",
+   "licence": "MIT",
+   "from_source": "xsrc_868599ad227d",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_02631dd41c00",
+   "title": "handling errors",
+   "role": "teach",
+   "ord": 129,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/handling-errors.md",
+   "licence": "MIT",
+   "from_source": "xsrc_02631dd41c00",
+   "covers": [
+    {
+     "skill": "x_http_https",
+     "w": 0.5
+    },
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0486066d53b5",
+   "title": "header param models",
+   "role": "teach",
+   "ord": 130,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/header-param-models.md",
+   "licence": "MIT",
+   "from_source": "xsrc_0486066d53b5",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.5
+    },
+    {
+     "skill": "x_http_https",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6c7b021eb4ab",
+   "title": "header params",
+   "role": "teach",
+   "ord": 131,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/header-params.md",
+   "licence": "MIT",
+   "from_source": "xsrc_6c7b021eb4ab",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.5
+    },
+    {
+     "skill": "x_http_https",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_60dee1f6297d",
+   "title": "index",
+   "role": "teach",
+   "ord": 132,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/index.md",
+   "licence": "MIT",
+   "from_source": "xsrc_60dee1f6297d",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6c8cea05fd1c",
+   "title": "metadata",
+   "role": "teach",
+   "ord": 133,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/metadata.md",
+   "licence": "MIT",
+   "from_source": "xsrc_6c8cea05fd1c",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.6
+    },
+    {
+     "skill": "x_apis_rest",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cbeaadf4e1a3",
+   "title": "middleware",
+   "role": "teach",
+   "ord": 134,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/middleware.md",
+   "licence": "MIT",
+   "from_source": "xsrc_cbeaadf4e1a3",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_059ba4348969",
+   "title": "path operation configuration",
+   "role": "teach",
+   "ord": 135,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/path-operation-configuration.md",
+   "licence": "MIT",
+   "from_source": "xsrc_059ba4348969",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.6
+    },
+    {
+     "skill": "x_http_https",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_57ec8cc17cd2",
+   "title": "path params numeric validations",
+   "role": "teach",
+   "ord": 136,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/path-params-numeric-validations.md",
+   "licence": "MIT",
+   "from_source": "xsrc_57ec8cc17cd2",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.5
+    },
+    {
+     "skill": "x_apis_rest",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3a7d794074c1",
+   "title": "path params",
+   "role": "teach",
+   "ord": 137,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/path-params.md",
+   "licence": "MIT",
+   "from_source": "xsrc_3a7d794074c1",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.5
+    },
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_63bbbc5880a4",
+   "title": "query param models",
+   "role": "teach",
+   "ord": 138,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/query-param-models.md",
+   "licence": "MIT",
+   "from_source": "xsrc_63bbbc5880a4",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.5
+    },
+    {
+     "skill": "x_apis_rest",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4b4a8e9918e4",
+   "title": "query params str validations",
+   "role": "teach",
+   "ord": 139,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/query-params-str-validations.md",
+   "licence": "MIT",
+   "from_source": "xsrc_4b4a8e9918e4",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.5
+    },
+    {
+     "skill": "x_apis_rest",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e992ad7135f4",
+   "title": "query params",
+   "role": "teach",
+   "ord": 140,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/query-params.md",
+   "licence": "MIT",
+   "from_source": "xsrc_e992ad7135f4",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.5
+    },
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a3796a64708a",
+   "title": "request files",
+   "role": "teach",
+   "ord": 141,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/request-files.md",
+   "licence": "MIT",
+   "from_source": "xsrc_a3796a64708a",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5fd864ef77bf",
+   "title": "request form models",
+   "role": "teach",
+   "ord": 142,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/request-form-models.md",
+   "licence": "MIT",
+   "from_source": "xsrc_5fd864ef77bf",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.6
+    },
+    {
+     "skill": "x_http_https",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e042ee9117f0",
+   "title": "request forms and files",
+   "role": "teach",
+   "ord": 143,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/request-forms-and-files.md",
+   "licence": "MIT",
+   "from_source": "xsrc_e042ee9117f0",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_03c78e9c1c15",
+   "title": "request forms",
+   "role": "teach",
+   "ord": 144,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/request-forms.md",
+   "licence": "MIT",
+   "from_source": "xsrc_03c78e9c1c15",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.5
+    },
+    {
+     "skill": "x_http_https",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_20b443e3c8a8",
+   "title": "response model",
+   "role": "teach",
+   "ord": 145,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/response-model.md",
+   "licence": "MIT",
+   "from_source": "xsrc_20b443e3c8a8",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.5
+    },
+    {
+     "skill": "x_apis_rest",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9ba821b5a9ea",
+   "title": "response status code",
+   "role": "teach",
+   "ord": 146,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/response-status-code.md",
+   "licence": "MIT",
+   "from_source": "xsrc_9ba821b5a9ea",
+   "covers": [
+    {
+     "skill": "x_http_https",
+     "w": 0.5
+    },
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7759b710e1bc",
+   "title": "schema extra example",
+   "role": "teach",
+   "ord": 147,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/schema-extra-example.md",
+   "licence": "MIT",
+   "from_source": "xsrc_7759b710e1bc",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.5
+    },
+    {
+     "skill": "x_apis_rest",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_869cd38783f9",
+   "title": "first steps",
+   "role": "teach",
+   "ord": 148,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/security/first-steps.md",
+   "licence": "MIT",
+   "from_source": "xsrc_869cd38783f9",
+   "covers": [
+    {
+     "skill": "x_oauth_2_0",
+     "w": 0.5
+    },
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d927ba0bca8e",
+   "title": "get current user",
+   "role": "teach",
+   "ord": 149,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/security/get-current-user.md",
+   "licence": "MIT",
+   "from_source": "xsrc_d927ba0bca8e",
+   "covers": [
+    {
+     "skill": "x_auth_jwt",
+     "w": 0.3
+    },
+    {
+     "skill": "x_oauth_2_0",
+     "w": 0.3
+    },
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6c316110d145",
+   "title": "index",
+   "role": "teach",
+   "ord": 150,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/security/index.md",
+   "licence": "MIT",
+   "from_source": "xsrc_6c316110d145",
+   "covers": [
+    {
+     "skill": "x_auth_jwt",
+     "w": 0.3
+    },
+    {
+     "skill": "x_oauth_2_0",
+     "w": 0.3
+    },
+    {
+     "skill": "x_password_hashing",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c7c0dfee0213",
+   "title": "oauth2 jwt",
+   "role": "teach",
+   "ord": 151,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/security/oauth2-jwt.md",
+   "licence": "MIT",
+   "from_source": "xsrc_c7c0dfee0213",
+   "covers": [
+    {
+     "skill": "x_auth_jwt",
+     "w": 0.4
+    },
+    {
+     "skill": "x_oauth_2_0",
+     "w": 0.3
+    },
+    {
+     "skill": "x_password_hashing",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_99c0601a7bda",
+   "title": "simple oauth2",
+   "role": "teach",
+   "ord": 152,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/security/simple-oauth2.md",
+   "licence": "MIT",
+   "from_source": "xsrc_99c0601a7bda",
+   "covers": [
+    {
+     "skill": "x_oauth_2_0",
+     "w": 0.5
+    },
+    {
+     "skill": "x_auth_jwt",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f9ca5b775d78",
+   "title": "static files",
+   "role": "teach",
+   "ord": 155,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/static-files.md",
+   "licence": "MIT",
+   "from_source": "xsrc_f9ca5b775d78",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f241b926ac6f",
+   "title": "testing",
+   "role": "teach",
+   "ord": 157,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/testing.md",
+   "licence": "MIT",
+   "from_source": "xsrc_f241b926ac6f",
+   "covers": [
+    {
+     "skill": "x_testing_unit",
+     "w": 0.5
+    },
+    {
+     "skill": "x_testing_integration",
+     "w": 0.3
+    },
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_05ce70438b3a",
+   "title": "migrate from pydantic v1 to pydantic v2",
+   "role": "teach",
+   "ord": 70,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/how-to/migrate-from-pydantic-v1-to-pydantic-v2.md",
+   "licence": "MIT",
+   "from_source": "xsrc_05ce70438b3a",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0a3bb9546f80",
+   "title": "http basic auth",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/advanced/security/http-basic-auth.md",
+   "licence": "MIT",
+   "from_source": "xsrc_0a3bb9546f80",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.7
+    },
+    {
+     "skill": "x_apis_rest",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_100e076b86ce",
+   "title": "project generation",
+   "role": "teach",
+   "ord": 77,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/project-generation.md",
+   "licence": "MIT",
+   "from_source": "xsrc_100e076b86ce",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1ab125c65801",
+   "title": "websockets",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/advanced/websockets.md",
+   "licence": "MIT",
+   "from_source": "xsrc_1ab125c65801",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1d04c154caa6",
+   "title": "sql databases",
+   "role": "teach",
+   "ord": 154,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/sql-databases.md",
+   "licence": "MIT",
+   "from_source": "xsrc_1d04c154caa6",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_31e1d81a6e8e",
+   "title": "templates",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/advanced/templates.md",
+   "licence": "MIT",
+   "from_source": "xsrc_31e1d81a6e8e",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_339a5bdf073d",
+   "title": "index",
+   "role": "teach",
+   "ord": 73,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/index.md",
+   "licence": "MIT",
+   "from_source": "xsrc_339a5bdf073d",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5b9e589cbc6a",
+   "title": "server sent events",
+   "role": "teach",
+   "ord": 153,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/server-sent-events.md",
+   "licence": "MIT",
+   "from_source": "xsrc_5b9e589cbc6a",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7b733200900f",
+   "title": "alternatives",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/alternatives.md",
+   "licence": "MIT",
+   "from_source": "xsrc_7b733200900f",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_852907bdae0f",
+   "title": "stream json lines",
+   "role": "teach",
+   "ord": 156,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/stream-json-lines.md",
+   "licence": "MIT",
+   "from_source": "xsrc_852907bdae0f",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8834332af09b",
+   "title": "benchmarks",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/benchmarks.md",
+   "licence": "MIT",
+   "from_source": "xsrc_8834332af09b",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9181734adce7",
+   "title": "sse",
+   "role": "teach",
+   "ord": 96,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/reference/sse.md",
+   "licence": "MIT",
+   "from_source": "xsrc_9181734adce7",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_979f0a7a259b",
+   "title": "settings",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/advanced/settings.md",
+   "licence": "MIT",
+   "from_source": "xsrc_979f0a7a259b",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a2e41b485879",
+   "title": "environment variables",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/environment-variables.md",
+   "licence": "MIT",
+   "from_source": "xsrc_a2e41b485879",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ceab6dbf056a",
+   "title": "features",
+   "role": "teach",
+   "ord": 58,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/features.md",
+   "licence": "MIT",
+   "from_source": "xsrc_ceab6dbf056a",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.7
+    },
+    {
+     "skill": "x_apis_rest",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f2236244fecf",
+   "title": "stream data",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/advanced/stream-data.md",
+   "licence": "MIT",
+   "from_source": "xsrc_f2236244fecf",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f4c699cd7f5f",
+   "title": "json base64 bytes",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/advanced/json-base64-bytes.md",
+   "licence": "MIT",
+   "from_source": "xsrc_f4c699cd7f5f",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

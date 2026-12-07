@@ -1,0 +1,6766 @@
+{
+ "course": {
+  "id": "x_docker_docs_docs",
+  "name": "Docker documentation",
+  "url": null,
+  "licence": null,
+  "item": "docker_docs:docs"
+ },
+ "resources": [
+  {
+   "id": "r_433ed3190636",
+   "title": " index",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/get-started/docker-concepts/building-images/_index.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_433ed3190636",
+   "covers": [
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.6
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ef4210f409bf",
+   "title": "build tag and publish an image",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/get-started/docker-concepts/building-images/build-tag-and-publish-an-image.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ef4210f409bf",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.6
+    },
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6604e6b27b00",
+   "title": "multi stage builds",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/get-started/docker-concepts/building-images/multi-stage-builds.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6604e6b27b00",
+   "covers": [
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.7
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_88cd9a7e425c",
+   "title": "understanding image layers",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/get-started/docker-concepts/building-images/understanding-image-layers.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_88cd9a7e425c",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.6
+    },
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ffbbd2cd52ee",
+   "title": "using the build cache",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/get-started/docker-concepts/building-images/using-the-build-cache.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ffbbd2cd52ee",
+   "covers": [
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.5
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a6efa2d64ffd",
+   "title": "writing a dockerfile",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/get-started/docker-concepts/building-images/writing-a-dockerfile.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a6efa2d64ffd",
+   "covers": [
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.7
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_599cb8b0847a",
+   "title": "multi container applications",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/get-started/docker-concepts/running-containers/multi-container-applications.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_599cb8b0847a",
+   "covers": [
+    {
+     "skill": "x_docker_compose",
+     "w": 0.7
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_af250d8ddc79",
+   "title": "overriding container defaults",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/get-started/docker-concepts/running-containers/overriding-container-defaults.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_af250d8ddc79",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c7613216d945",
+   "title": "persisting container data",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/get-started/docker-concepts/running-containers/persisting-container-data.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c7613216d945",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_aa6e647d5188",
+   "title": "publishing ports",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/get-started/docker-concepts/running-containers/publishing-ports.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_aa6e647d5188",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_686577808951",
+   "title": "sharing local files",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/get-started/docker-concepts/running-containers/sharing-local-files.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_686577808951",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d10f1cc6c8e4",
+   "title": "what is a container",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/get-started/docker-concepts/the-basics/what-is-a-container.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d10f1cc6c8e4",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5879cfb6c741",
+   "title": "what is a registry",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/get-started/docker-concepts/the-basics/what-is-a-registry.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5879cfb6c741",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b9bf6d831cb6",
+   "title": "what is an image",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/get-started/docker-concepts/the-basics/what-is-an-image.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b9bf6d831cb6",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e34af11d5b82",
+   "title": "what is docker compose",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/get-started/docker-concepts/the-basics/what-is-docker-compose.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e34af11d5b82",
+   "covers": [
+    {
+     "skill": "x_docker_compose",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9624ef1839c9",
+   "title": "docker overview",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/get-started/docker-overview.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9624ef1839c9",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4066536655f8",
+   "title": "get docker",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/get-started/get-docker.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4066536655f8",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b05f104f4cbd",
+   "title": "admin set up",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/get-started/tutorials/admin-set-up.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b05f104f4cbd",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9cf697165eec",
+   "title": "run an agent",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/get-started/tutorials/run-an-agent.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9cf697165eec",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_74568f0a2f2c",
+   "title": "run an app",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/get-started/tutorials/run-an-app.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_74568f0a2f2c",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.5
+    },
+    {
+     "skill": "x_docker_compose",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6bd27fe9eae9",
+   "title": "agentic ai",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/agentic-ai.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6bd27fe9eae9",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.5
+    },
+    {
+     "skill": "x_multi_agent_systems",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dd179e45f513",
+   "title": "angular",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/angular.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_dd179e45f513",
+   "covers": [
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.6
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d8b87b963af3",
+   "title": "azure pipelines",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/azure-pipelines.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d8b87b963af3",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8645eb8f53c0",
+   "title": "bun",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/bun.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8645eb8f53c0",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.6
+    },
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ea17f7673cb4",
+   "title": "claude code model runner",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/claude-code-model-runner.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ea17f7673cb4",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_62fd68fdde7f",
+   "title": "claude code sandbox model runner",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/claude-code-sandbox-model-runner.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_62fd68fdde7f",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0ef180998027",
+   "title": "cpp",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/cpp.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0ef180998027",
+   "covers": [
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.6
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_66c5c0d5e71b",
+   "title": "databases",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/databases.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_66c5c0d5e71b",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.5
+    },
+    {
+     "skill": "x_relational_dbs_mysql",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_33c46baf02a3",
+   "title": "deno",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/deno.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_33c46baf02a3",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.5
+    },
+    {
+     "skill": "x_docker_compose",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4eafd34983b2",
+   "title": "dex",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/dex.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4eafd34983b2",
+   "covers": [
+    {
+     "skill": "x_oauth_2_0",
+     "w": 0.6
+    },
+    {
+     "skill": "x_auth_sso",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c7965dab5e17",
+   "title": "dhi backstage",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/dhi-backstage.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c7965dab5e17",
+   "covers": [
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.5
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cc6a54370347",
+   "title": "dhi openshift",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/dhi-openshift.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_cc6a54370347",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.5
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6b19b4d45091",
+   "title": "django",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/django.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6b19b4d45091",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.6
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8c3537e2e2e3",
+   "title": "dotnet",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/dotnet.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8c3537e2e2e3",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.5
+    },
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cf4f1e1ceb3c",
+   "title": "firecrawl sandbox kit",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/firecrawl-sandbox-kit.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_cf4f1e1ceb3c",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6fc492ebaab4",
+   "title": "genai claude code mcp",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/genai-claude-code-mcp.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6fc492ebaab4",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.5
+    },
+    {
+     "skill": "x_docker_compose",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_03e7105891f7",
+   "title": "go prometheus monitoring",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/go-prometheus-monitoring.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_03e7105891f7",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.6
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2679781460bb",
+   "title": "golang",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/golang.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2679781460bb",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.5
+    },
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7ef4233f2f44",
+   "title": "grafana mcp server gemini",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/grafana-mcp-server-gemini.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7ef4233f2f44",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.6
+    },
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6a0fe75fd0a2",
+   "title": "java",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/java.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6a0fe75fd0a2",
+   "covers": [
+    {
+     "skill": "x_spring_boot",
+     "w": 0.6
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_10cd335e6aa0",
+   "title": "jupyter",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/jupyter.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_10cd335e6aa0",
+   "covers": [
+    {
+     "skill": "x_python_for_ml_jupyter",
+     "w": 0.6
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c77d89d1c500",
+   "title": "kafka",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/kafka.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c77d89d1c500",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.6
+    },
+    {
+     "skill": "x_event_driven_design",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1626b155bfeb",
+   "title": "lab agentic apps",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/lab-agentic-apps.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1626b155bfeb",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.5
+    },
+    {
+     "skill": "x_docker_compose",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2f871be2c49a",
+   "title": "lab ai fundamentals",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/lab-ai-fundamentals.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2f871be2c49a",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.3
+    },
+    {
+     "skill": "x_zero_few_shot",
+     "w": 0.3
+    },
+    {
+     "skill": "retrieval_augmented_generation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_493ce89fc15d",
+   "title": "lab building images",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/lab-building-images.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_493ce89fc15d",
+   "covers": [
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.7
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6af1628a28ed",
+   "title": "lab compose quickstart",
+   "role": "teach",
+   "ord": 55,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/lab-compose-quickstart.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6af1628a28ed",
+   "covers": [
+    {
+     "skill": "x_docker_compose",
+     "w": 0.7
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4c63cc363fa3",
+   "title": "lab container getting started",
+   "role": "teach",
+   "ord": 56,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/lab-container-getting-started.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4c63cc363fa3",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6837c318d150",
+   "title": "lab container supported development",
+   "role": "teach",
+   "ord": 57,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/lab-container-supported-development.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6837c318d150",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    },
+    {
+     "skill": "x_docker_compose",
+     "w": 0.3
+    },
+    {
+     "skill": "x_relational_dbs_postgresql",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bca25ef604d8",
+   "title": "lab containerized sdlc",
+   "role": "teach",
+   "ord": 58,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/lab-containerized-sdlc.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_bca25ef604d8",
+   "covers": [
+    {
+     "skill": "x_testing_integration",
+     "w": 0.3
+    },
+    {
+     "skill": "x_docker_compose",
+     "w": 0.3
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.2
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_86c6ced29139",
+   "title": "lab creating ai product reviewer",
+   "role": "teach",
+   "ord": 59,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/lab-creating-ai-product-reviewer.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_86c6ced29139",
+   "covers": [
+    {
+     "skill": "x_nlp_tasks_classification",
+     "w": 0.3
+    },
+    {
+     "skill": "x_sentence_embeddings",
+     "w": 0.3
+    },
+    {
+     "skill": "kmeans_intro",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a32b15f0f09f",
+   "title": "lab dhi node",
+   "role": "teach",
+   "ord": 60,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/lab-dhi-node.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a32b15f0f09f",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    },
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e5f38b2c8400",
+   "title": "lab docker agent",
+   "role": "teach",
+   "ord": 61,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/lab-docker-agent.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e5f38b2c8400",
+   "covers": [
+    {
+     "skill": "x_multi_agent_systems",
+     "w": 0.6
+    },
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e9a253f66230",
+   "title": "lab mcp gateway",
+   "role": "teach",
+   "ord": 62,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/lab-mcp-gateway.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e9a253f66230",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d7ec16a337f6",
+   "title": "laravel",
+   "role": "teach",
+   "ord": 63,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/laravel.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d7ec16a337f6",
+   "covers": [
+    {
+     "skill": "x_docker_compose",
+     "w": 0.5
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1a35fa167266",
+   "title": "localstack",
+   "role": "teach",
+   "ord": 64,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/localstack.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1a35fa167266",
+   "covers": [
+    {
+     "skill": "x_testing_integration",
+     "w": 0.5
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9e98acf505e3",
+   "title": "mistral vibe sandbox",
+   "role": "teach",
+   "ord": 65,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/mistral-vibe-sandbox.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9e98acf505e3",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b884dc529547",
+   "title": "nextjs",
+   "role": "teach",
+   "ord": 66,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/nextjs.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b884dc529547",
+   "covers": [
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.4
+    },
+    {
+     "skill": "x_ssr_ssg",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_053bc380633e",
+   "title": "nodejs",
+   "role": "teach",
+   "ord": 67,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/nodejs.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_053bc380633e",
+   "covers": [
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.4
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9d1b0d2a3c65",
+   "title": "opencode model runner",
+   "role": "teach",
+   "ord": 68,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/opencode-model-runner.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9d1b0d2a3c65",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8af9ec1b701a",
+   "title": "opentelemetry",
+   "role": "teach",
+   "ord": 69,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/opentelemetry.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8af9ec1b701a",
+   "covers": [
+    {
+     "skill": "x_observability_tracing",
+     "w": 0.6
+    },
+    {
+     "skill": "x_observability_logging",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3705c1c2db4e",
+   "title": "pgadmin",
+   "role": "teach",
+   "ord": 70,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/pgadmin.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3705c1c2db4e",
+   "covers": [
+    {
+     "skill": "x_relational_dbs_postgresql",
+     "w": 0.6
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a0ea6ba4d1d3",
+   "title": "php",
+   "role": "teach",
+   "ord": 71,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/php.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a0ea6ba4d1d3",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.5
+    },
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c0c5615f7cb4",
+   "title": "postgresql",
+   "role": "teach",
+   "ord": 72,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/postgresql.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c0c5615f7cb4",
+   "covers": [
+    {
+     "skill": "x_relational_dbs_postgresql",
+     "w": 0.6
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_36443aa6df52",
+   "title": "pre seeding",
+   "role": "teach",
+   "ord": 73,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/pre-seeding.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_36443aa6df52",
+   "covers": [
+    {
+     "skill": "x_relational_dbs_postgresql",
+     "w": 0.4
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3904b95a521e",
+   "title": "python",
+   "role": "teach",
+   "ord": 74,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/python.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3904b95a521e",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.5
+    },
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b33eb362fd9a",
+   "title": "r",
+   "role": "teach",
+   "ord": 75,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/r.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b33eb362fd9a",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.5
+    },
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4df616cb0d33",
+   "title": "reactjs",
+   "role": "teach",
+   "ord": 76,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/reactjs.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4df616cb0d33",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.6
+    },
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_10b537a979cc",
+   "title": "ros2",
+   "role": "teach",
+   "ord": 77,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/ros2.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_10b537a979cc",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.6
+    },
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4e611d76d573",
+   "title": "ruby",
+   "role": "teach",
+   "ord": 78,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/ruby.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4e611d76d573",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.6
+    },
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c34f75cdd9f2",
+   "title": "rust",
+   "role": "teach",
+   "ord": 79,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/rust.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c34f75cdd9f2",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.6
+    },
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a0fced1149f2",
+   "title": "testcontainers dotnet aspnet core",
+   "role": "teach",
+   "ord": 80,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/testcontainers-dotnet-aspnet-core.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a0fced1149f2",
+   "covers": [
+    {
+     "skill": "x_testing_integration",
+     "w": 0.5
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_015f28e5f55f",
+   "title": "testcontainers dotnet getting started",
+   "role": "teach",
+   "ord": 81,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/testcontainers-dotnet-getting-started.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_015f28e5f55f",
+   "covers": [
+    {
+     "skill": "x_testing_integration",
+     "w": 0.5
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_932dbb1184f1",
+   "title": "testcontainers go getting started",
+   "role": "teach",
+   "ord": 82,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/testcontainers-go-getting-started.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_932dbb1184f1",
+   "covers": [
+    {
+     "skill": "x_testing_integration",
+     "w": 0.6
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_206b6ea4da35",
+   "title": "testcontainers java getting started",
+   "role": "teach",
+   "ord": 83,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/testcontainers-java-getting-started.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_206b6ea4da35",
+   "covers": [
+    {
+     "skill": "x_testing_integration",
+     "w": 0.6
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8ba04d71c601",
+   "title": "testcontainers java lifecycle",
+   "role": "teach",
+   "ord": 84,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/testcontainers-java-lifecycle.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8ba04d71c601",
+   "covers": [
+    {
+     "skill": "x_testing_integration",
+     "w": 0.5
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4f0e7ff76281",
+   "title": "testcontainers java replace h2",
+   "role": "teach",
+   "ord": 85,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/testcontainers-java-replace-h2.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4f0e7ff76281",
+   "covers": [
+    {
+     "skill": "x_testing_integration",
+     "w": 0.5
+    },
+    {
+     "skill": "x_relational_dbs_postgresql",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2be43c356a73",
+   "title": "testcontainers java service configuration",
+   "role": "teach",
+   "ord": 86,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/testcontainers-java-service-configuration.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2be43c356a73",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    },
+    {
+     "skill": "x_testing_integration",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e5ffb57e365d",
+   "title": "testcontainers java spring boot rest api",
+   "role": "teach",
+   "ord": 87,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/testcontainers-java-spring-boot-rest-api.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e5ffb57e365d",
+   "covers": [
+    {
+     "skill": "x_spring_boot",
+     "w": 0.4
+    },
+    {
+     "skill": "x_testing_integration",
+     "w": 0.3
+    },
+    {
+     "skill": "x_apis_rest",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_202ef4d638ab",
+   "title": "testcontainers nodejs getting started",
+   "role": "teach",
+   "ord": 88,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/testcontainers-nodejs-getting-started.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_202ef4d638ab",
+   "covers": [
+    {
+     "skill": "x_testing_integration",
+     "w": 0.5
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4ce6c70bd142",
+   "title": "testcontainers python getting started",
+   "role": "teach",
+   "ord": 89,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/testcontainers-python-getting-started.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4ce6c70bd142",
+   "covers": [
+    {
+     "skill": "x_testing_integration",
+     "w": 0.5
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0549de47b4e0",
+   "title": "traefik",
+   "role": "teach",
+   "ord": 90,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/traefik.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0549de47b4e0",
+   "covers": [
+    {
+     "skill": "x_l4_vs_l7",
+     "w": 0.4
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    },
+    {
+     "skill": "x_docker_compose",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_430497e3a49f",
+   "title": "vuejs",
+   "role": "teach",
+   "ord": 91,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/vuejs.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_430497e3a49f",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.6
+    },
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c83892492f6c",
+   "title": "wiremock",
+   "role": "teach",
+   "ord": 92,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/wiremock.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c83892492f6c",
+   "covers": [
+    {
+     "skill": "x_testing_mocking",
+     "w": 0.7
+    },
+    {
+     "skill": "x_apis_rest",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ae9accda793c",
+   "title": "zscaler",
+   "role": "teach",
+   "ord": 93,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/guides/zscaler.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ae9accda793c",
+   "covers": [
+    {
+     "skill": "x_cryptography_tls",
+     "w": 0.4
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_344703642e27",
+   "title": " index",
+   "role": "teach",
+   "ord": 94,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/_index.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_344703642e27",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.5
+    },
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f612b4879907",
+   "title": " index",
+   "role": "teach",
+   "ord": 95,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/bake/_index.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f612b4879907",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.7
+    },
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ab4af7a661c7",
+   "title": "compose file",
+   "role": "teach",
+   "ord": 96,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/bake/compose-file.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ab4af7a661c7",
+   "covers": [
+    {
+     "skill": "x_docker_compose",
+     "w": 0.5
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b767ba10bcbe",
+   "title": "contexts",
+   "role": "teach",
+   "ord": 97,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/bake/contexts.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b767ba10bcbe",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e4be80b428ba",
+   "title": "expressions",
+   "role": "teach",
+   "ord": 98,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/bake/expressions.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e4be80b428ba",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0fbcfe9ada62",
+   "title": "funcs",
+   "role": "teach",
+   "ord": 99,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/bake/funcs.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0fbcfe9ada62",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c85a95018e08",
+   "title": "inheritance",
+   "role": "teach",
+   "ord": 100,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/bake/inheritance.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c85a95018e08",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1750b9c98697",
+   "title": "introduction",
+   "role": "teach",
+   "ord": 101,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/bake/introduction.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1750b9c98697",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c0d782b610f0",
+   "title": "matrices",
+   "role": "teach",
+   "ord": 102,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/bake/matrices.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c0d782b610f0",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6e310b4a93ec",
+   "title": "overrides",
+   "role": "teach",
+   "ord": 103,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/bake/overrides.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6e310b4a93ec",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d4469e3f9f6a",
+   "title": "remote definition",
+   "role": "teach",
+   "ord": 104,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/bake/remote-definition.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d4469e3f9f6a",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d9b07b5b2e3a",
+   "title": "targets",
+   "role": "teach",
+   "ord": 105,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/bake/targets.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d9b07b5b2e3a",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4c4211953789",
+   "title": "variables",
+   "role": "teach",
+   "ord": 106,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/bake/variables.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4c4211953789",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0160416e6421",
+   "title": " index",
+   "role": "teach",
+   "ord": 107,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/builders/_index.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0160416e6421",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0b8606bb82dd",
+   "title": " index",
+   "role": "teach",
+   "ord": 108,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/builders/drivers/_index.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0b8606bb82dd",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.6
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_66c64e3df7fb",
+   "title": "cloud",
+   "role": "teach",
+   "ord": 109,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/builders/drivers/cloud.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_66c64e3df7fb",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0475be67c1e9",
+   "title": "docker container",
+   "role": "teach",
+   "ord": 110,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/builders/drivers/docker-container.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0475be67c1e9",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a9e413abe67d",
+   "title": "docker",
+   "role": "teach",
+   "ord": 111,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/builders/drivers/docker.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a9e413abe67d",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4ef192c1ea4a",
+   "title": "kubernetes",
+   "role": "teach",
+   "ord": 112,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/builders/drivers/kubernetes.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4ef192c1ea4a",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.5
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_78af18732b80",
+   "title": "remote",
+   "role": "teach",
+   "ord": 113,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/builders/drivers/remote.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_78af18732b80",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4f2fcfa8dc87",
+   "title": "manage",
+   "role": "teach",
+   "ord": 114,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/builders/manage.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4f2fcfa8dc87",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bec96a6c2540",
+   "title": "base images",
+   "role": "teach",
+   "ord": 116,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/building/base-images.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_bec96a6c2540",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.5
+    },
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_349577b488b7",
+   "title": "best practices",
+   "role": "teach",
+   "ord": 117,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/building/best-practices.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_349577b488b7",
+   "covers": [
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.6
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_39cb64abcd91",
+   "title": "cdi",
+   "role": "teach",
+   "ord": 118,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/building/cdi.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_39cb64abcd91",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.5
+    },
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7b090b4fd745",
+   "title": "export",
+   "role": "teach",
+   "ord": 119,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/building/export.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7b090b4fd745",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.6
+    },
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c4b727cebc6f",
+   "title": "multi platform",
+   "role": "teach",
+   "ord": 120,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/building/multi-platform.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c4b727cebc6f",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.6
+    },
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0b36c21cda1b",
+   "title": "multi stage",
+   "role": "teach",
+   "ord": 121,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/building/multi-stage.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0b36c21cda1b",
+   "covers": [
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.7
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f7a733cad9bc",
+   "title": "registry auth",
+   "role": "teach",
+   "ord": 122,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/building/registry-auth.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f7a733cad9bc",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.6
+    },
+    {
+     "skill": "x_token_security",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d340b91d0237",
+   "title": "secrets",
+   "role": "teach",
+   "ord": 123,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/building/secrets.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d340b91d0237",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.5
+    },
+    {
+     "skill": "x_token_security",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_34dd4ead8276",
+   "title": "variables",
+   "role": "teach",
+   "ord": 124,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/building/variables.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_34dd4ead8276",
+   "covers": [
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.6
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_acf438cb7965",
+   "title": " index",
+   "role": "teach",
+   "ord": 125,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/buildkit/_index.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_acf438cb7965",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a65956da62b4",
+   "title": "configure",
+   "role": "teach",
+   "ord": 126,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/buildkit/configure.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a65956da62b4",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a3f649446497",
+   "title": "frontend",
+   "role": "teach",
+   "ord": 128,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/buildkit/frontend.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a3f649446497",
+   "covers": [
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.6
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_11ca5f093360",
+   "title": " index",
+   "role": "teach",
+   "ord": 129,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/cache/_index.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_11ca5f093360",
+   "covers": [
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.4
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_04185aae932a",
+   "title": " index",
+   "role": "teach",
+   "ord": 130,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/cache/backends/_index.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_04185aae932a",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8d28ccdaa04f",
+   "title": "azblob",
+   "role": "teach",
+   "ord": 131,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/cache/backends/azblob.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8d28ccdaa04f",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5ca9c86f3c03",
+   "title": "gha",
+   "role": "teach",
+   "ord": 132,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/cache/backends/gha.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5ca9c86f3c03",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.5
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3dd8760ffb6c",
+   "title": "inline",
+   "role": "teach",
+   "ord": 133,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/cache/backends/inline.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3dd8760ffb6c",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_90cd9bd0b7a1",
+   "title": "local",
+   "role": "teach",
+   "ord": 134,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/cache/backends/local.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_90cd9bd0b7a1",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_adde4b985639",
+   "title": "registry",
+   "role": "teach",
+   "ord": 135,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/cache/backends/registry.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_adde4b985639",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d28cbe92a92a",
+   "title": "s3",
+   "role": "teach",
+   "ord": 136,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/cache/backends/s3.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d28cbe92a92a",
+   "covers": [
+    {
+     "skill": "x_cloud_s3",
+     "w": 0.5
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_33ce7f0d9cba",
+   "title": "garbage collection",
+   "role": "teach",
+   "ord": 137,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/cache/garbage-collection.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_33ce7f0d9cba",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.6
+    },
+    {
+     "skill": "x_ttl_and_eviction_lru",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_737fdc7bfb24",
+   "title": "invalidation",
+   "role": "teach",
+   "ord": 138,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/cache/invalidation.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_737fdc7bfb24",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.5
+    },
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_79c5cecedf14",
+   "title": "optimize",
+   "role": "teach",
+   "ord": 139,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/cache/optimize.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_79c5cecedf14",
+   "covers": [
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.5
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6f087a547e62",
+   "title": "checks",
+   "role": "teach",
+   "ord": 140,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/checks.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6f087a547e62",
+   "covers": [
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.4
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3515ed0957f1",
+   "title": " index",
+   "role": "teach",
+   "ord": 141,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/ci/_index.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3515ed0957f1",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    },
+    {
+     "skill": "x_github_actions",
+     "w": 0.3
+    },
+    {
+     "skill": "x_ci_cd_jenkins",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5aea0be2d09e",
+   "title": " index",
+   "role": "teach",
+   "ord": 142,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/ci/github-actions/_index.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5aea0be2d09e",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.6
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d69ab6ed7b5c",
+   "title": "annotations",
+   "role": "teach",
+   "ord": 143,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/ci/github-actions/annotations.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d69ab6ed7b5c",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.5
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6b2db4fc1115",
+   "title": "attestations",
+   "role": "teach",
+   "ord": 144,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/ci/github-actions/attestations.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6b2db4fc1115",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.4
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5ef012e3d6f6",
+   "title": "bake workflow",
+   "role": "teach",
+   "ord": 145,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/ci/github-actions/bake-workflow.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5ef012e3d6f6",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.5
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_26ab9c025fff",
+   "title": "build summary",
+   "role": "teach",
+   "ord": 146,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/ci/github-actions/build-summary.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_26ab9c025fff",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.6
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_31fc07f2649a",
+   "title": "build workflow",
+   "role": "teach",
+   "ord": 147,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/ci/github-actions/build-workflow.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_31fc07f2649a",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.6
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0a03887c5a3a",
+   "title": "cache",
+   "role": "teach",
+   "ord": 148,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/ci/github-actions/cache.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0a03887c5a3a",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.5
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e198e767e7c6",
+   "title": "checks",
+   "role": "teach",
+   "ord": 149,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/ci/github-actions/checks.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e198e767e7c6",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.5
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_97af70d2b5c9",
+   "title": "configure builder",
+   "role": "teach",
+   "ord": 150,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/ci/github-actions/configure-builder.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_97af70d2b5c9",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.5
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d7d916182b32",
+   "title": "copy image registries",
+   "role": "teach",
+   "ord": 151,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/ci/github-actions/copy-image-registries.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d7d916182b32",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.6
+    },
+    {
+     "skill": "x_github_actions",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_01d800a54e49",
+   "title": "export docker",
+   "role": "teach",
+   "ord": 152,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/ci/github-actions/export-docker.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_01d800a54e49",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.5
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_84520aec5bc3",
+   "title": "index",
+   "role": "teach",
+   "ord": 153,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/ci/github-actions/github-builder-architecture/index.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_84520aec5bc3",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.4
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_54dfb350cf38",
+   "title": "local registry",
+   "role": "teach",
+   "ord": 154,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/ci/github-actions/local-registry.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_54dfb350cf38",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.5
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_154fd4eebd6a",
+   "title": "manage tags labels",
+   "role": "teach",
+   "ord": 155,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/ci/github-actions/manage-tags-labels.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_154fd4eebd6a",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.5
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_48ddc0f7551e",
+   "title": "multi platform",
+   "role": "teach",
+   "ord": 156,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/ci/github-actions/multi-platform.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_48ddc0f7551e",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.5
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_04e4348c7b71",
+   "title": "named contexts",
+   "role": "teach",
+   "ord": 157,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/ci/github-actions/named-contexts.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_04e4348c7b71",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.4
+    },
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.3
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1e81ca1305da",
+   "title": "push multi registries",
+   "role": "teach",
+   "ord": 158,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/ci/github-actions/push-multi-registries.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1e81ca1305da",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.6
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4a7fffa508f8",
+   "title": "reproducible builds",
+   "role": "teach",
+   "ord": 159,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/ci/github-actions/reproducible-builds.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4a7fffa508f8",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_59500e754c99",
+   "title": "secrets",
+   "role": "teach",
+   "ord": 160,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/ci/github-actions/secrets.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_59500e754c99",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.5
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_77bc8a141575",
+   "title": "share image jobs",
+   "role": "teach",
+   "ord": 161,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/ci/github-actions/share-image-jobs.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_77bc8a141575",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.7
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a3452e8b5d40",
+   "title": "test before push",
+   "role": "teach",
+   "ord": 162,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/ci/github-actions/test-before-push.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a3452e8b5d40",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.6
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9358aa6f10d1",
+   "title": "update dockerhub desc",
+   "role": "teach",
+   "ord": 163,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/ci/github-actions/update-dockerhub-desc.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9358aa6f10d1",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.6
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cecab606eab0",
+   "title": "context",
+   "role": "teach",
+   "ord": 165,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/concepts/context.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_cecab606eab0",
+   "covers": [
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.6
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c76600c1c01b",
+   "title": "dockerfile",
+   "role": "teach",
+   "ord": 166,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/concepts/dockerfile.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c76600c1c01b",
+   "covers": [
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_188097270c77",
+   "title": "overview",
+   "role": "teach",
+   "ord": 167,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/concepts/overview.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_188097270c77",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5435ee31ec46",
+   "title": "opentelemetry",
+   "role": "teach",
+   "ord": 169,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/debug/opentelemetry.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5435ee31ec46",
+   "covers": [
+    {
+     "skill": "x_observability_tracing",
+     "w": 0.7
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d04dd0fe2dfa",
+   "title": " index",
+   "role": "teach",
+   "ord": 170,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/exporters/_index.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d04dd0fe2dfa",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9661c7b4de2a",
+   "title": "image registry",
+   "role": "teach",
+   "ord": 171,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/exporters/image-registry.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9661c7b4de2a",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d0cb2e672845",
+   "title": "local tar",
+   "role": "teach",
+   "ord": 172,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/exporters/local-tar.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d0cb2e672845",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9c40aa49c937",
+   "title": "oci docker",
+   "role": "teach",
+   "ord": 173,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/exporters/oci-docker.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9c40aa49c937",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5b55fbe35844",
+   "title": "annotations",
+   "role": "teach",
+   "ord": 175,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/build/metadata/annotations.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5b55fbe35844",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d22caaba67c4",
+   "title": " index",
+   "role": "teach",
+   "ord": 191,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/compose/bridge/_index.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d22caaba67c4",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.5
+    },
+    {
+     "skill": "x_docker_compose",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a018ced4c3ae",
+   "title": "customize",
+   "role": "teach",
+   "ord": 192,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/compose/bridge/customize.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a018ced4c3ae",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.4
+    },
+    {
+     "skill": "x_docker_compose",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1444b76da623",
+   "title": "usage",
+   "role": "teach",
+   "ord": 193,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/compose/bridge/usage.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1444b76da623",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.5
+    },
+    {
+     "skill": "x_docker_compose",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ad4cfecef226",
+   "title": "use model runner",
+   "role": "teach",
+   "ord": 194,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/compose/bridge/use-model-runner.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ad4cfecef226",
+   "covers": [
+    {
+     "skill": "x_docker_compose",
+     "w": 0.5
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3eda66584091",
+   "title": "compose sdk",
+   "role": "teach",
+   "ord": 195,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/compose/compose-sdk.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3eda66584091",
+   "covers": [
+    {
+     "skill": "x_docker_compose",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b16a6efb0b82",
+   "title": "gettingstarted",
+   "role": "teach",
+   "ord": 196,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/compose/gettingstarted.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b16a6efb0b82",
+   "covers": [
+    {
+     "skill": "x_docker_compose",
+     "w": 0.7
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b6480a163490",
+   "title": "dependent images",
+   "role": "teach",
+   "ord": 198,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/compose/how-tos/dependent-images.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b6480a163490",
+   "covers": [
+    {
+     "skill": "x_docker_compose",
+     "w": 0.5
+    },
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5b4c76e2225e",
+   "title": "best practices",
+   "role": "teach",
+   "ord": 200,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/compose/how-tos/environment-variables/best-practices.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5b4c76e2225e",
+   "covers": [
+    {
+     "skill": "x_docker_compose",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_839d4d5a69e5",
+   "title": "envvars precedence",
+   "role": "teach",
+   "ord": 201,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/compose/how-tos/environment-variables/envvars-precedence.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_839d4d5a69e5",
+   "covers": [
+    {
+     "skill": "x_docker_compose",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d0095c4b8ee7",
+   "title": "envvars",
+   "role": "teach",
+   "ord": 202,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/compose/how-tos/environment-variables/envvars.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d0095c4b8ee7",
+   "covers": [
+    {
+     "skill": "x_docker_compose",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e76a9c318508",
+   "title": "set environment variables",
+   "role": "teach",
+   "ord": 203,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/compose/how-tos/environment-variables/set-environment-variables.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e76a9c318508",
+   "covers": [
+    {
+     "skill": "x_docker_compose",
+     "w": 0.5
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bbf458c78a82",
+   "title": "variable interpolation",
+   "role": "teach",
+   "ord": 204,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/compose/how-tos/environment-variables/variable-interpolation.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_bbf458c78a82",
+   "covers": [
+    {
+     "skill": "x_docker_compose",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b5704998e317",
+   "title": "file watch",
+   "role": "teach",
+   "ord": 205,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/compose/how-tos/file-watch.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b5704998e317",
+   "covers": [
+    {
+     "skill": "x_docker_compose",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d3f64907b3e2",
+   "title": "gpu support",
+   "role": "teach",
+   "ord": 206,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/compose/how-tos/gpu-support.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d3f64907b3e2",
+   "covers": [
+    {
+     "skill": "x_docker_compose",
+     "w": 0.5
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b5ad7ea413e6",
+   "title": "init containers",
+   "role": "teach",
+   "ord": 207,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/compose/how-tos/init-containers.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b5ad7ea413e6",
+   "covers": [
+    {
+     "skill": "x_docker_compose",
+     "w": 0.6
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e7113c72cf9d",
+   "title": "lifecycle",
+   "role": "teach",
+   "ord": 208,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/compose/how-tos/lifecycle.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e7113c72cf9d",
+   "covers": [
+    {
+     "skill": "x_docker_compose",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7fc6dea3e912",
+   "title": "models and compose",
+   "role": "teach",
+   "ord": 209,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/compose/how-tos/models-and-compose.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7fc6dea3e912",
+   "covers": [
+    {
+     "skill": "x_docker_compose",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9e169ea2453d",
+   "title": " index",
+   "role": "teach",
+   "ord": 210,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/compose/how-tos/multiple-compose-files/_index.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9e169ea2453d",
+   "covers": [
+    {
+     "skill": "x_docker_compose",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_80feacf51d95",
+   "title": "extends",
+   "role": "teach",
+   "ord": 211,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/compose/how-tos/multiple-compose-files/extends.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_80feacf51d95",
+   "covers": [
+    {
+     "skill": "x_docker_compose",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fc48963e541b",
+   "title": "include",
+   "role": "teach",
+   "ord": 212,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/compose/how-tos/multiple-compose-files/include.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_fc48963e541b",
+   "covers": [
+    {
+     "skill": "x_docker_compose",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_32cc095790e2",
+   "title": "merge",
+   "role": "teach",
+   "ord": 213,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/compose/how-tos/multiple-compose-files/merge.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_32cc095790e2",
+   "covers": [
+    {
+     "skill": "x_docker_compose",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_61bf89f924cd",
+   "title": "networking",
+   "role": "teach",
+   "ord": 214,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/compose/how-tos/networking.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_61bf89f924cd",
+   "covers": [
+    {
+     "skill": "x_docker_compose",
+     "w": 0.5
+    },
+    {
+     "skill": "x_computer_networks_dns",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1b6af1f76273",
+   "title": "oci artifact",
+   "role": "teach",
+   "ord": 215,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/compose/how-tos/oci-artifact.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1b6af1f76273",
+   "covers": [
+    {
+     "skill": "x_docker_compose",
+     "w": 0.5
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3f19138eaea0",
+   "title": "production",
+   "role": "teach",
+   "ord": 216,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/compose/how-tos/production.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3f19138eaea0",
+   "covers": [
+    {
+     "skill": "x_docker_compose",
+     "w": 0.6
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1a3e60a68e30",
+   "title": "profiles",
+   "role": "teach",
+   "ord": 217,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/compose/how-tos/profiles.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1a3e60a68e30",
+   "covers": [
+    {
+     "skill": "x_docker_compose",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eb304dd26ad2",
+   "title": "project name",
+   "role": "teach",
+   "ord": 218,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/compose/how-tos/project-name.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_eb304dd26ad2",
+   "covers": [
+    {
+     "skill": "x_docker_compose",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_423a1bef5eae",
+   "title": "provider services",
+   "role": "teach",
+   "ord": 219,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/compose/how-tos/provider-services.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_423a1bef5eae",
+   "covers": [
+    {
+     "skill": "x_docker_compose",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_167fec8c7007",
+   "title": "startup order",
+   "role": "teach",
+   "ord": 220,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/compose/how-tos/startup-order.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_167fec8c7007",
+   "covers": [
+    {
+     "skill": "x_docker_compose",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3741c643b22e",
+   "title": "use secrets",
+   "role": "teach",
+   "ord": 221,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/compose/how-tos/use-secrets.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3741c643b22e",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f916197ab2fd",
+   "title": "compose application model",
+   "role": "teach",
+   "ord": 227,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/compose/intro/compose-application-model.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f916197ab2fd",
+   "covers": [
+    {
+     "skill": "x_docker_compose",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e2a1414003ca",
+   "title": "features uses",
+   "role": "teach",
+   "ord": 228,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/compose/intro/features-uses.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e2a1414003ca",
+   "covers": [
+    {
+     "skill": "x_docker_compose",
+     "w": 0.6
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a287eac35221",
+   "title": "history",
+   "role": "teach",
+   "ord": 229,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/compose/intro/history.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a287eac35221",
+   "covers": [
+    {
+     "skill": "x_docker_compose",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0e35d69a20a1",
+   "title": "faq",
+   "role": "teach",
+   "ord": 232,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/compose/support-and-feedback/faq.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0e35d69a20a1",
+   "covers": [
+    {
+     "skill": "x_docker_compose",
+     "w": 0.5
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_08315766f81b",
+   "title": "trust model",
+   "role": "teach",
+   "ord": 234,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/compose/trust-model.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_08315766f81b",
+   "covers": [
+    {
+     "skill": "x_docker_compose",
+     "w": 0.6
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4a7d586f1818",
+   "title": "filter",
+   "role": "teach",
+   "ord": 238,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/cli/filter.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4a7d586f1818",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3843c77a84f3",
+   "title": "otel",
+   "role": "teach",
+   "ord": 240,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/cli/otel.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3843c77a84f3",
+   "covers": [
+    {
+     "skill": "x_observability_tracing",
+     "w": 0.5
+    },
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2fe923c06e2c",
+   "title": "proxy",
+   "role": "teach",
+   "ord": 241,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/cli/proxy.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2fe923c06e2c",
+   "covers": [
+    {
+     "skill": "x_http_https",
+     "w": 0.5
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_859e39353196",
+   "title": "gpu",
+   "role": "teach",
+   "ord": 243,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/containers/gpu.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_859e39353196",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4bc52837e54a",
+   "title": "multi service container",
+   "role": "teach",
+   "ord": 244,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/containers/multi-service_container.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4bc52837e54a",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.5
+    },
+    {
+     "skill": "x_processes_and_threads",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9da4d8950660",
+   "title": "resource constraints",
+   "role": "teach",
+   "ord": 245,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/containers/resource_constraints.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9da4d8950660",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    },
+    {
+     "skill": "x_memory_management",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9a0e3dc913d9",
+   "title": "runmetrics",
+   "role": "teach",
+   "ord": 246,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/containers/runmetrics.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9a0e3dc913d9",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.4
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_51c7adf0856e",
+   "title": "start containers automatically",
+   "role": "teach",
+   "ord": 247,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/containers/start-containers-automatically.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_51c7adf0856e",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.6
+    },
+    {
+     "skill": "x_linux_and_shell_processes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1320023766d5",
+   "title": " index",
+   "role": "teach",
+   "ord": 248,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/daemon/_index.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1320023766d5",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c235f589f4e5",
+   "title": "alternative runtimes",
+   "role": "teach",
+   "ord": 249,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/daemon/alternative-runtimes.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c235f589f4e5",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_56dee1e7e4d7",
+   "title": "embedded containerd",
+   "role": "teach",
+   "ord": 250,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/daemon/embedded-containerd.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_56dee1e7e4d7",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5f4a69d0425f",
+   "title": "ipv6",
+   "role": "teach",
+   "ord": 251,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/daemon/ipv6.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5f4a69d0425f",
+   "covers": [
+    {
+     "skill": "x_tcp_ip",
+     "w": 0.5
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b6a26c1908d8",
+   "title": "live restore",
+   "role": "teach",
+   "ord": 252,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/daemon/live-restore.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b6a26c1908d8",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3ffa8a052af6",
+   "title": "logs",
+   "role": "teach",
+   "ord": 253,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/daemon/logs.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3ffa8a052af6",
+   "covers": [
+    {
+     "skill": "x_observability_logging",
+     "w": 0.6
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b58e5dded95c",
+   "title": "prometheus",
+   "role": "teach",
+   "ord": 254,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/daemon/prometheus.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b58e5dded95c",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e28e54449f3a",
+   "title": "proxy",
+   "role": "teach",
+   "ord": 255,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/daemon/proxy.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e28e54449f3a",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a97f678f1b39",
+   "title": "remote access",
+   "role": "teach",
+   "ord": 256,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/daemon/remote-access.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a97f678f1b39",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_43e991b017b3",
+   "title": "start",
+   "role": "teach",
+   "ord": 257,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/daemon/start.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_43e991b017b3",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dec32e6cc02b",
+   "title": "troubleshoot",
+   "role": "teach",
+   "ord": 258,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/daemon/troubleshoot.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_dec32e6cc02b",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.5
+    },
+    {
+     "skill": "x_log_analysis",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bb7445242258",
+   "title": " index",
+   "role": "teach",
+   "ord": 259,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/install/_index.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_bb7445242258",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9361c7fb4dfd",
+   "title": "binaries",
+   "role": "teach",
+   "ord": 260,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/install/binaries.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9361c7fb4dfd",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.6
+    },
+    {
+     "skill": "x_linux_and_shell_processes",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8697e68df617",
+   "title": "centos",
+   "role": "teach",
+   "ord": 261,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/install/centos.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8697e68df617",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7c55cb734add",
+   "title": "debian",
+   "role": "teach",
+   "ord": 262,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/install/debian.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7c55cb734add",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8dcfacfdeb6d",
+   "title": "fedora",
+   "role": "teach",
+   "ord": 263,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/install/fedora.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8dcfacfdeb6d",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8b192b31cee2",
+   "title": "linux postinstall",
+   "role": "teach",
+   "ord": 264,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/install/linux-postinstall.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8b192b31cee2",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.5
+    },
+    {
+     "skill": "x_linux_and_shell_processes",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a4ff7711f5bb",
+   "title": "raspberry pi os",
+   "role": "teach",
+   "ord": 265,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/install/raspberry-pi-os.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a4ff7711f5bb",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_85c25df00847",
+   "title": "rhel",
+   "role": "teach",
+   "ord": 266,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/install/rhel.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_85c25df00847",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_963238b4c95b",
+   "title": "ubuntu",
+   "role": "teach",
+   "ord": 267,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/install/ubuntu.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_963238b4c95b",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_32fbe7f71e47",
+   "title": " index",
+   "role": "teach",
+   "ord": 268,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/logging/_index.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_32fbe7f71e47",
+   "covers": [
+    {
+     "skill": "x_observability_logging",
+     "w": 0.6
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_11da4e02cb07",
+   "title": "configure",
+   "role": "teach",
+   "ord": 269,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/logging/configure.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_11da4e02cb07",
+   "covers": [
+    {
+     "skill": "x_observability_logging",
+     "w": 0.7
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8967f7733489",
+   "title": "awslogs",
+   "role": "teach",
+   "ord": 271,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/logging/drivers/awslogs.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8967f7733489",
+   "covers": [
+    {
+     "skill": "x_observability_logging",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5497e9697b31",
+   "title": "etwlogs",
+   "role": "teach",
+   "ord": 272,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/logging/drivers/etwlogs.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5497e9697b31",
+   "covers": [
+    {
+     "skill": "x_observability_logging",
+     "w": 0.6
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_138dbb19178f",
+   "title": "fluentd",
+   "role": "teach",
+   "ord": 273,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/logging/drivers/fluentd.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_138dbb19178f",
+   "covers": [
+    {
+     "skill": "x_observability_logging",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a740178738a7",
+   "title": "gcplogs",
+   "role": "teach",
+   "ord": 274,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/logging/drivers/gcplogs.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a740178738a7",
+   "covers": [
+    {
+     "skill": "x_observability_logging",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_772492bfc5c0",
+   "title": "gelf",
+   "role": "teach",
+   "ord": 275,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/logging/drivers/gelf.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_772492bfc5c0",
+   "covers": [
+    {
+     "skill": "x_observability_logging",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_23db5bf72586",
+   "title": "journald",
+   "role": "teach",
+   "ord": 276,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/logging/drivers/journald.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_23db5bf72586",
+   "covers": [
+    {
+     "skill": "x_observability_logging",
+     "w": 0.6
+    },
+    {
+     "skill": "x_linux_and_shell_processes",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dbbf562cac12",
+   "title": "json file",
+   "role": "teach",
+   "ord": 277,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/logging/drivers/json-file.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_dbbf562cac12",
+   "covers": [
+    {
+     "skill": "x_observability_logging",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_42ce7b5de41f",
+   "title": "local",
+   "role": "teach",
+   "ord": 278,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/logging/drivers/local.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_42ce7b5de41f",
+   "covers": [
+    {
+     "skill": "x_observability_logging",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_35f355a84409",
+   "title": "splunk",
+   "role": "teach",
+   "ord": 279,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/logging/drivers/splunk.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_35f355a84409",
+   "covers": [
+    {
+     "skill": "x_observability_logging",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6242d34daa8a",
+   "title": "syslog",
+   "role": "teach",
+   "ord": 280,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/logging/drivers/syslog.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6242d34daa8a",
+   "covers": [
+    {
+     "skill": "x_observability_logging",
+     "w": 0.7
+    },
+    {
+     "skill": "x_linux_and_shell_processes",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c49dc6f353fc",
+   "title": "dual logging",
+   "role": "teach",
+   "ord": 281,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/logging/dual-logging.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c49dc6f353fc",
+   "covers": [
+    {
+     "skill": "x_observability_logging",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e4ceb8b2f342",
+   "title": "log tags",
+   "role": "teach",
+   "ord": 282,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/logging/log_tags.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e4ceb8b2f342",
+   "covers": [
+    {
+     "skill": "x_observability_logging",
+     "w": 0.6
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c4cbabefcb43",
+   "title": "plugins",
+   "role": "teach",
+   "ord": 283,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/logging/plugins.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c4cbabefcb43",
+   "covers": [
+    {
+     "skill": "x_observability_logging",
+     "w": 0.5
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1161552111b8",
+   "title": "contexts",
+   "role": "teach",
+   "ord": 285,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/manage-resources/contexts.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1161552111b8",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1c0899272cef",
+   "title": "labels",
+   "role": "teach",
+   "ord": 286,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/manage-resources/labels.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1c0899272cef",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a70b068b6413",
+   "title": "pruning",
+   "role": "teach",
+   "ord": 287,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/manage-resources/pruning.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a70b068b6413",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dc84241e9966",
+   "title": " index",
+   "role": "teach",
+   "ord": 288,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/network/_index.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_dc84241e9966",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.5
+    },
+    {
+     "skill": "x_tcp_ip",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8038eb3a0a4a",
+   "title": "ca certs",
+   "role": "teach",
+   "ord": 289,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/network/ca-certs.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8038eb3a0a4a",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    },
+    {
+     "skill": "x_cryptography_tls",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_abac47b03d7e",
+   "title": " index",
+   "role": "teach",
+   "ord": 290,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/network/drivers/_index.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_abac47b03d7e",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.5
+    },
+    {
+     "skill": "x_tcp_ip",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f5d181110042",
+   "title": "bridge",
+   "role": "teach",
+   "ord": 291,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/network/drivers/bridge.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f5d181110042",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.6
+    },
+    {
+     "skill": "x_tcp_ip",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_46dae954a354",
+   "title": "host",
+   "role": "teach",
+   "ord": 292,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/network/drivers/host.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_46dae954a354",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.6
+    },
+    {
+     "skill": "x_tcp_ip",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_39d2034783e6",
+   "title": "ipvlan",
+   "role": "teach",
+   "ord": 293,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/network/drivers/ipvlan.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_39d2034783e6",
+   "covers": [
+    {
+     "skill": "x_osi_model",
+     "w": 0.4
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_26ea278e042b",
+   "title": "macvlan",
+   "role": "teach",
+   "ord": 294,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/network/drivers/macvlan.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_26ea278e042b",
+   "covers": [
+    {
+     "skill": "x_osi_model",
+     "w": 0.4
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ad5803211c9e",
+   "title": "none",
+   "role": "teach",
+   "ord": 295,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/network/drivers/none.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ad5803211c9e",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bde471998a0c",
+   "title": "overlay",
+   "role": "teach",
+   "ord": 296,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/network/drivers/overlay.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_bde471998a0c",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.6
+    },
+    {
+     "skill": "x_tcp_ip",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2a5a6aad7143",
+   "title": "links",
+   "role": "teach",
+   "ord": 299,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/network/links.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2a5a6aad7143",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1af80b5e413b",
+   "title": "port publishing",
+   "role": "teach",
+   "ord": 301,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/network/port-publishing.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1af80b5e413b",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.5
+    },
+    {
+     "skill": "x_tcp_ip",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bf9c126d4fc7",
+   "title": " index",
+   "role": "teach",
+   "ord": 330,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/security/_index.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_bf9c126d4fc7",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_46aaa416276d",
+   "title": "antivirus",
+   "role": "teach",
+   "ord": 331,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/security/antivirus.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_46aaa416276d",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c257652fef3f",
+   "title": "apparmor",
+   "role": "teach",
+   "ord": 332,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/security/apparmor.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c257652fef3f",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_481aaa82a5a8",
+   "title": "certificates",
+   "role": "teach",
+   "ord": 333,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/security/certificates.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_481aaa82a5a8",
+   "covers": [
+    {
+     "skill": "x_cryptography_tls",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7e45149215b8",
+   "title": "non events",
+   "role": "teach",
+   "ord": 335,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/security/non-events.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7e45149215b8",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_44246f444d9e",
+   "title": "protect access",
+   "role": "teach",
+   "ord": 336,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/security/protect-access.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_44246f444d9e",
+   "covers": [
+    {
+     "skill": "x_cryptography_tls",
+     "w": 0.5
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4dcde833115f",
+   "title": " index",
+   "role": "teach",
+   "ord": 337,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/security/rootless/_index.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4dcde833115f",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_71d317799c31",
+   "title": "tips",
+   "role": "teach",
+   "ord": 338,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/security/rootless/tips.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_71d317799c31",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_be1d3ae7560e",
+   "title": "troubleshoot",
+   "role": "teach",
+   "ord": 339,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/security/rootless/troubleshoot.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_be1d3ae7560e",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_babf919dbb9d",
+   "title": "uid gid mapping",
+   "role": "teach",
+   "ord": 340,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/security/rootless/uid-gid-mapping.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_babf919dbb9d",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    },
+    {
+     "skill": "unix_filesystem_basics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6d2168f8d94f",
+   "title": "seccomp",
+   "role": "teach",
+   "ord": 341,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/security/seccomp.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6d2168f8d94f",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_837451d6e75e",
+   "title": " index",
+   "role": "teach",
+   "ord": 342,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/security/trust/_index.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_837451d6e75e",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_afa12b732147",
+   "title": "deploying notary",
+   "role": "teach",
+   "ord": 343,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/security/trust/deploying_notary.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_afa12b732147",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2914d3c81ee6",
+   "title": "trust automation",
+   "role": "teach",
+   "ord": 344,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/security/trust/trust_automation.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2914d3c81ee6",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_40d0a895eb1a",
+   "title": "trust delegation",
+   "role": "teach",
+   "ord": 345,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/security/trust/trust_delegation.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_40d0a895eb1a",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ed136e55b007",
+   "title": "trust sandbox",
+   "role": "teach",
+   "ord": 347,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/security/trust/trust_sandbox.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ed136e55b007",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bbaaae80ca63",
+   "title": "userns remap",
+   "role": "teach",
+   "ord": 348,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/security/userns-remap.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_bbaaae80ca63",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a306a5668361",
+   "title": " index",
+   "role": "teach",
+   "ord": 349,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/storage/_index.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a306a5668361",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_54d5cadcf8b0",
+   "title": "bind mounts",
+   "role": "teach",
+   "ord": 350,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/storage/bind-mounts.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_54d5cadcf8b0",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_25b70cde39aa",
+   "title": "containerd",
+   "role": "teach",
+   "ord": 351,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/storage/containerd.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_25b70cde39aa",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_daa63a8351fd",
+   "title": " index",
+   "role": "teach",
+   "ord": 352,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/storage/drivers/_index.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_daa63a8351fd",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f8729a27d11d",
+   "title": "aufs driver",
+   "role": "teach",
+   "ord": 353,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/storage/drivers/aufs-driver.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f8729a27d11d",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d27abf98a2ca",
+   "title": "btrfs driver",
+   "role": "teach",
+   "ord": 354,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/storage/drivers/btrfs-driver.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d27abf98a2ca",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0ef13950365b",
+   "title": "device mapper driver",
+   "role": "teach",
+   "ord": 355,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/storage/drivers/device-mapper-driver.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0ef13950365b",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_faef88388aed",
+   "title": "overlayfs driver",
+   "role": "teach",
+   "ord": 356,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/storage/drivers/overlayfs-driver.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_faef88388aed",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f8b8175cb214",
+   "title": "select storage driver",
+   "role": "teach",
+   "ord": 357,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/storage/drivers/select-storage-driver.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f8b8175cb214",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_65cde9116182",
+   "title": "vfs driver",
+   "role": "teach",
+   "ord": 358,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/storage/drivers/vfs-driver.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_65cde9116182",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_afaf2b9f26b1",
+   "title": "windowsfilter driver",
+   "role": "teach",
+   "ord": 359,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/storage/drivers/windowsfilter-driver.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_afaf2b9f26b1",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b2d442aadda0",
+   "title": "zfs driver",
+   "role": "teach",
+   "ord": 360,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/storage/drivers/zfs-driver.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b2d442aadda0",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f83868a6c596",
+   "title": "image mounts",
+   "role": "teach",
+   "ord": 361,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/storage/image-mounts.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f83868a6c596",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_746ff1c59c3f",
+   "title": "tmpfs",
+   "role": "teach",
+   "ord": 362,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/storage/tmpfs.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_746ff1c59c3f",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f0a89fa0a6e7",
+   "title": "volumes",
+   "role": "teach",
+   "ord": 363,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/storage/volumes.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f0a89fa0a6e7",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_46528ad2b716",
+   "title": " index",
+   "role": "teach",
+   "ord": 364,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/swarm/_index.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_46528ad2b716",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_08243e1a0742",
+   "title": "admin guide",
+   "role": "teach",
+   "ord": 365,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/swarm/admin_guide.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_08243e1a0742",
+   "covers": [
+    {
+     "skill": "x_consensus_raft_paxos",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2dfd47843f28",
+   "title": "configs",
+   "role": "teach",
+   "ord": 366,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/swarm/configs.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2dfd47843f28",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_11d96c93c0ba",
+   "title": "nodes",
+   "role": "teach",
+   "ord": 368,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/swarm/how-swarm-mode-works/nodes.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_11d96c93c0ba",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d126376c3fdd",
+   "title": "pki",
+   "role": "teach",
+   "ord": 369,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/swarm/how-swarm-mode-works/pki.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d126376c3fdd",
+   "covers": [
+    {
+     "skill": "x_cryptography_tls",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4e7c2902eb18",
+   "title": "services",
+   "role": "teach",
+   "ord": 370,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/swarm/how-swarm-mode-works/services.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4e7c2902eb18",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b3722d7077f6",
+   "title": "swarm task states",
+   "role": "teach",
+   "ord": 371,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/swarm/how-swarm-mode-works/swarm-task-states.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b3722d7077f6",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e170f02637c4",
+   "title": "ingress",
+   "role": "teach",
+   "ord": 372,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/swarm/ingress.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e170f02637c4",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3669e0d2e476",
+   "title": "join nodes",
+   "role": "teach",
+   "ord": 373,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/swarm/join-nodes.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3669e0d2e476",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_378b3e948bab",
+   "title": "key concepts",
+   "role": "teach",
+   "ord": 374,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/swarm/key-concepts.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_378b3e948bab",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cec7447cd29a",
+   "title": "manage nodes",
+   "role": "teach",
+   "ord": 375,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/swarm/manage-nodes.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_cec7447cd29a",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8dc0afe7a962",
+   "title": "networking",
+   "role": "teach",
+   "ord": 376,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/swarm/networking.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8dc0afe7a962",
+   "covers": [
+    {
+     "skill": "x_service_discovery",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_94bc5333934c",
+   "title": "raft",
+   "role": "teach",
+   "ord": 377,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/swarm/raft.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_94bc5333934c",
+   "covers": [
+    {
+     "skill": "x_consensus_raft_paxos",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9133d5b99c77",
+   "title": "secrets",
+   "role": "teach",
+   "ord": 378,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/swarm/secrets.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9133d5b99c77",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0115c5e40b9b",
+   "title": "services",
+   "role": "teach",
+   "ord": 379,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/swarm/services.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0115c5e40b9b",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5c4047d8eabb",
+   "title": "stack deploy",
+   "role": "teach",
+   "ord": 380,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/swarm/stack-deploy.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5c4047d8eabb",
+   "covers": [
+    {
+     "skill": "x_docker_compose",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c428e2615159",
+   "title": "swarm mode",
+   "role": "teach",
+   "ord": 381,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/swarm/swarm-mode.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c428e2615159",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_256816f6fbfe",
+   "title": " index",
+   "role": "teach",
+   "ord": 382,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/swarm/swarm-tutorial/_index.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_256816f6fbfe",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_db1071dccc26",
+   "title": "add nodes",
+   "role": "teach",
+   "ord": 383,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/swarm/swarm-tutorial/add-nodes.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_db1071dccc26",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_31443ca7f7b4",
+   "title": "create swarm",
+   "role": "teach",
+   "ord": 384,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/swarm/swarm-tutorial/create-swarm.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_31443ca7f7b4",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0b3d24b3eb7f",
+   "title": "delete service",
+   "role": "teach",
+   "ord": 385,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/swarm/swarm-tutorial/delete-service.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0b3d24b3eb7f",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_165fd09b8ff9",
+   "title": "deploy service",
+   "role": "teach",
+   "ord": 386,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/swarm/swarm-tutorial/deploy-service.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_165fd09b8ff9",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c1773b345de0",
+   "title": "drain node",
+   "role": "teach",
+   "ord": 387,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/swarm/swarm-tutorial/drain-node.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c1773b345de0",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ac136503dfc6",
+   "title": "inspect service",
+   "role": "teach",
+   "ord": 388,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/swarm/swarm-tutorial/inspect-service.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ac136503dfc6",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1af686c29af2",
+   "title": "rolling update",
+   "role": "teach",
+   "ord": 389,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/swarm/swarm-tutorial/rolling-update.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1af686c29af2",
+   "covers": [
+    {
+     "skill": "x_orchestration_deployments",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f5f071a7988c",
+   "title": "scale service",
+   "role": "teach",
+   "ord": 390,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/swarm/swarm-tutorial/scale-service.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f5f071a7988c",
+   "covers": [
+    {
+     "skill": "x_horizontal_vs_vertical_scaling",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2bc9710131ec",
+   "title": "swarm manager locking",
+   "role": "teach",
+   "ord": 391,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/swarm/swarm_manager_locking.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2bc9710131ec",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_179f0e8d6d9b",
+   "title": " index",
+   "role": "teach",
+   "ord": 222,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/compose/install/_index.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_179f0e8d6d9b",
+   "covers": [
+    {
+     "skill": "x_docker_compose",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2596fe92e993",
+   "title": "firewall nftables",
+   "role": "teach",
+   "ord": 298,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/network/firewall-nftables.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2596fe92e993",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_46cc5cf4a8ae",
+   "title": "linux",
+   "role": "teach",
+   "ord": 223,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/compose/install/linux.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_46cc5cf4a8ae",
+   "covers": [
+    {
+     "skill": "x_docker_compose",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_48741bf9dd80",
+   "title": "uninstall",
+   "role": "teach",
+   "ord": 225,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/compose/install/uninstall.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_48741bf9dd80",
+   "covers": [
+    {
+     "skill": "x_docker_compose",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_696e7abb7d71",
+   "title": "formatting",
+   "role": "teach",
+   "ord": 239,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/cli/formatting.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_696e7abb7d71",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.8
+    },
+    {
+     "skill": "x_observability_logging",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6e2bed86bbb2",
+   "title": "packet filtering firewalls",
+   "role": "teach",
+   "ord": 300,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/network/packet-filtering-firewalls.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6e2bed86bbb2",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_97eaf538b731",
+   "title": "firewall iptables",
+   "role": "teach",
+   "ord": 297,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/network/firewall-iptables.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_97eaf538b731",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9c8b343a8dde",
+   "title": "completion",
+   "role": "teach",
+   "ord": 237,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/cli/completion.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9c8b343a8dde",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d5b79fc89b2b",
+   "title": "standalone",
+   "role": "teach",
+   "ord": 224,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/compose/install/standalone.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d5b79fc89b2b",
+   "covers": [
+    {
+     "skill": "x_docker_compose",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f59224195eaf",
+   "title": "trust key mng",
+   "role": "teach",
+   "ord": 346,
+   "url": "https://github.com/docker/docs/blob/553482ce632f00c6e7faabab863422b4916e7c18/content/manuals/engine/security/trust/trust_key_mng.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f59224195eaf",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

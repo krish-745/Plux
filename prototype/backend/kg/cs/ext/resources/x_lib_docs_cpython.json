@@ -1,0 +1,233 @@
+{
+ "course": {
+  "id": "x_lib_docs_cpython",
+  "name": "Python tutorial (docs.python.org)",
+  "url": null,
+  "licence": null,
+  "item": "lib_docs:cpython"
+ },
+ "resources": [
+  {
+   "id": "r_e322d827e777",
+   "title": "classes",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/python/cpython/blob/0ada998ebbf392238719358432cd723a622fcd5e/Doc/tutorial/classes.rst",
+   "licence": "PSF-2.0",
+   "from_source": "xsrc_e322d827e777",
+   "covers": [
+    {
+     "skill": "x_oop_principles_inheritance",
+     "w": 0.5
+    },
+    {
+     "skill": "x_oop_principles_encapsulation",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3d0ca7d818cf",
+   "title": "controlflow",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/python/cpython/blob/0ada998ebbf392238719358432cd723a622fcd5e/Doc/tutorial/controlflow.rst",
+   "licence": "PSF-2.0",
+   "from_source": "xsrc_3d0ca7d818cf",
+   "covers": [
+    {
+     "skill": "python_basics",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5f1a618b4c6a",
+   "title": "datastructures",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/python/cpython/blob/0ada998ebbf392238719358432cd723a622fcd5e/Doc/tutorial/datastructures.rst",
+   "licence": "PSF-2.0",
+   "from_source": "xsrc_5f1a618b4c6a",
+   "covers": [
+    {
+     "skill": "python_basics",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_091ac1cde4f3",
+   "title": "inputoutput",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/python/cpython/blob/0ada998ebbf392238719358432cd723a622fcd5e/Doc/tutorial/inputoutput.rst",
+   "licence": "PSF-2.0",
+   "from_source": "xsrc_091ac1cde4f3",
+   "covers": [
+    {
+     "skill": "c_formatted_io",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cf1674daf956",
+   "title": "introduction",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/python/cpython/blob/0ada998ebbf392238719358432cd723a622fcd5e/Doc/tutorial/introduction.rst",
+   "licence": "PSF-2.0",
+   "from_source": "xsrc_cf1674daf956",
+   "covers": [
+    {
+     "skill": "python_basics",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4220f728f9ed",
+   "title": "index",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/python/cpython/blob/0ada998ebbf392238719358432cd723a622fcd5e/Doc/tutorial/index.rst",
+   "licence": "PSF-2.0",
+   "from_source": "xsrc_4220f728f9ed",
+   "covers": [
+    {
+     "skill": "values_types",
+     "w": 0.3
+    },
+    {
+     "skill": "x_python_for_ml_numpy",
+     "w": 0.2
+    },
+    {
+     "skill": "x_python_for_ml_pandas",
+     "w": 0.2
+    },
+    {
+     "skill": "imperative_paradigm",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4f51b2ff49cd",
+   "title": "appendix",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/python/cpython/blob/0ada998ebbf392238719358432cd723a622fcd5e/Doc/tutorial/appendix.rst",
+   "licence": "PSF-2.0",
+   "from_source": "xsrc_4f51b2ff49cd",
+   "covers": [
+    {
+     "skill": "x_python_for_ml_jupyter",
+     "w": 0.3
+    },
+    {
+     "skill": "x_python_for_ml_numpy",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_54bb3506fc08",
+   "title": "interpreter",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/python/cpython/blob/0ada998ebbf392238719358432cd723a622fcd5e/Doc/tutorial/interpreter.rst",
+   "licence": "PSF-2.0",
+   "from_source": "xsrc_54bb3506fc08",
+   "covers": [
+    {
+     "skill": "x_python_for_ml_jupyter",
+     "w": 0.3
+    },
+    {
+     "skill": "x_python_for_ml_numpy",
+     "w": 0.2
+    },
+    {
+     "skill": "shell_commands_utilities",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c5766ddd8646",
+   "title": "appetite",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/python/cpython/blob/0ada998ebbf392238719358432cd723a622fcd5e/Doc/tutorial/appetite.rst",
+   "licence": "PSF-2.0",
+   "from_source": "xsrc_c5766ddd8646",
+   "covers": [
+    {
+     "skill": "programming_paradigms_overview",
+     "w": 0.4
+    },
+    {
+     "skill": "file_manipulation_scripts",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f40d6ccbcf14",
+   "title": "interactive",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/python/cpython/blob/0ada998ebbf392238719358432cd723a622fcd5e/Doc/tutorial/interactive.rst",
+   "licence": "PSF-2.0",
+   "from_source": "xsrc_f40d6ccbcf14",
+   "covers": [
+    {
+     "skill": "x_python_for_ml_jupyter",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

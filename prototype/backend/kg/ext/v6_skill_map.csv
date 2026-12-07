@@ -1,0 +1,393 @@
+v6_skill,field,sub_area,graph,skill_id,match,note
+deep_learning,core_cse,D1_Discrete_maths_probability_algorithms,cs,neural_network_intro,close,"Neural networks: neurons, layers and activations (CSX08)."
+deep_learning,core_cse,D1_Discrete_maths_probability_algorithms,cs,vanishing_exploding_gradients,close,"Vanishing and exploding gradients, weight initialisation (CSX26)."
+discrete_maths,core_cse,D1_Discrete_maths_probability_algorithms,cs,set_operations,close,"Sets, set operations and Venn diagrams (CSX09)."
+discrete_maths,core_cse,D1_Discrete_maths_probability_algorithms,cs,groups,close,"Groups, subgroups and Lagrange's theorem (CSX09)."
+discrete_maths,core_cse,D1_Discrete_maths_probability_algorithms,cs,linear_homogeneous_recurrences,close,Solving linear recurrences with the characteristic equation (CSX09).
+dsa,core_cse,D1_Discrete_maths_probability_algorithms,common,dijkstra,close,Dijkstra's algorithm (CSX03).
+dsa,core_cse,D1_Discrete_maths_probability_algorithms,common,binary_heap,close,"Binary heap: heapify, insert, extract-min/max (CSX03)."
+dsa,core_cse,D1_Discrete_maths_probability_algorithms,cs,randomized_quicksort,close,Randomized quicksort and expected running time (CSX06).
+engineering_maths,core_cse,D1_Discrete_maths_probability_algorithms,common,partial_derivatives,close,Partial derivatives and differentiability (MAX01).
+engineering_maths,core_cse,D1_Discrete_maths_probability_algorithms,common,multiple_integrals,close,Double and triple integrals (MAX01).
+engineering_maths,core_cse,D1_Discrete_maths_probability_algorithms,common,euler_cauchy_reduction_of_order,close,Euler-Cauchy equations and reduction of order (MAX02).
+linear_algebra,core_cse,D1_Discrete_maths_probability_algorithms,common,matrix_operations,close,"Matrix addition, multiplication and transpose (MAX01)."
+linear_algebra,core_cse,D1_Discrete_maths_probability_algorithms,common,gram_schmidt_qr,close,Gram-Schmidt orthogonalisation and QR factorisation (MAX01).
+linear_algebra,core_cse,D1_Discrete_maths_probability_algorithms,common,eigenvalues_eigenvectors,close,Computing eigenvalues and eigenvectors (MAX01).
+machine_learning,core_cse,D1_Discrete_maths_probability_algorithms,cs,ml_definition_tasks,close,"Definition and tasks: classification, regression, prediction, clustering (CSX21)."
+machine_learning,core_cse,D1_Discrete_maths_probability_algorithms,cs,knn,close,k-nearest neighbours: distance metrics and choosing k (CSX21).
+machine_learning,core_cse,D1_Discrete_maths_probability_algorithms,cs,bias_variance_decomposition,close,Bias-variance decomposition of expected error (CSX21).
+maths_for_cs,core_cse,D1_Discrete_maths_probability_algorithms,cs,set_operations,close,"Sets, set operations and Venn diagrams (CSX09)."
+maths_for_cs,core_cse,D1_Discrete_maths_probability_algorithms,cs,modelling_with_recurrences,close,Modelling counting problems with recurrences (CSX09).
+probability,core_cse,D1_Discrete_maths_probability_algorithms,common,probability_axioms,close,"Sample spaces, events and probability axioms (MAX02)."
+probability,core_cse,D1_Discrete_maths_probability_algorithms,common,conditional_probability_bayes,close,"Conditional probability, independence and Bayes' theorem (MAX02)."
+probability,core_cse,D1_Discrete_maths_probability_algorithms,common,expectation_variance,close,Expectation and variance (MAX02).
+statistics,core_cse,D1_Discrete_maths_probability_algorithms,common,descriptive_statistics,close,Descriptive statistics (CSX47).
+statistics,core_cse,D1_Discrete_maths_probability_algorithms,common,sampling_distributions,close,Random sampling and sampling distributions (MAX02).
+computer_architecture,core_cse,D2_Computer_architecture,cs,addressing_modes,close,Addressing modes (CSX07).
+computer_architecture,core_cse,D2_Computer_architecture,cs,cache_memory,close,"Cache memory: mapping, hit ratio and multilevel caches (CSX07)."
+computer_architecture,core_cse,D2_Computer_architecture,cs,dma,close,Direct memory access (CSX07).
+computer_architecture,core_cse,D2_Computer_architecture,cs,pipeline_basics,close,"Pipeline stages, throughput and speedup (CSX16)."
+computer_architecture,core_cse,D2_Computer_architecture,cs,computer_registers,close,"Computer registers: PC, IR, AC, MAR, MDR (CSX07)."
+digital_electronics,core_cse,D2_Computer_architecture,cs,combinational_analysis_procedure,close,Analysing a combinational circuit: from gates to Boolean functions (CSX07).
+digital_electronics,core_cse,D2_Computer_architecture,cs,latches_flipflops,close,"Latches and SR, D, JK, T flip-flops (CSX07)."
+digital_electronics,core_cse,D2_Computer_architecture,cs,signed_number_representation,close,"Signed numbers: sign-magnitude, 1's and 2's complement (CSX07)."
+digital_electronics,core_cse,D2_Computer_architecture,common,logic_gates,close,Logic gates and universal gates (EEX02).
+concurrency,core_cse,D3_Operating_systems,cs,mutex_semaphores,close,Mutex locks and semaphores (CSX19).
+concurrency,core_cse,D3_Operating_systems,cs,deadlock_conditions,close,Necessary conditions and resource-allocation graphs (CSX19).
+git_tooling,core_cse,D3_Operating_systems,cs,version_control_git,close,Version control with Git (CSX31).
+git_tooling,core_cse,D3_Operating_systems,cs,x_git_branching,close,Git branching (x_l1_engineering_practice).
+operating_systems,core_cse,D3_Operating_systems,cs,deadlock_conditions,close,Necessary conditions and resource-allocation graphs (CSX19).
+operating_systems,core_cse,D3_Operating_systems,cs,scheduling_criteria,close,"Scheduling criteria: waiting, turnaround and response time (CSX19)."
+operating_systems,core_cse,D3_Operating_systems,cs,mutex_semaphores,close,Mutex locks and semaphores (CSX19).
+operating_systems,core_cse,D3_Operating_systems,cs,paging,close,Paging and address translation (CSX19).
+operating_systems,core_cse,D3_Operating_systems,cs,page_replacement,close,"Page replacement: FIFO, optimal, LRU and Belady's anomaly (CSX19)."
+systems,core_cse,D3_Operating_systems,cs,os_types,close,"Batch, time-sharing, real-time and distributed systems (CSX19)."
+systems,core_cse,D3_Operating_systems,cs,paging,close,Paging and address translation (CSX19).
+computer_networks,core_cse,D4_Computer_networks,cs,bgp,close,Inter-domain routing with BGP (CSX20).
+computer_networks,core_cse,D4_Computer_networks,cs,dns,close,"DNS hierarchy, records and resolution (CSX20)."
+computer_networks,core_cse,D4_Computer_networks,cs,ipv4_subnetting_cidr,close,"IPv4 addresses, subnetting and CIDR (CSX20)."
+computer_networks,core_cse,D4_Computer_networks,cs,ip_forwarding_datagram,close,"IPv4 datagram format, forwarding and fragmentation (CSX20)."
+computer_networks,core_cse,D4_Computer_networks,cs,osi_tcpip_layers,close,OSI and TCP/IP layer models (CSX20).
+databases,core_cse,D5_Databases,cs,acid_properties,close,ACID properties (CSX12).
+databases,core_cse,D5_Databases,cs,normal_forms_1nf_3nf,close,"1NF, 2NF and 3NF (CSX12)."
+databases,core_cse,D5_Databases,cs,relational_algebra,close,"Relational algebra: select, project, join, union, difference (CSX12)."
+databases,core_cse,D5_Databases,cs,sql_indexing,close,Creating indexes and B+ tree indexing (CSX12).
+sql,core_cse,D5_Databases,cs,sql_select_where,close,"SELECT with WHERE, ORDER BY and DISTINCT (CSX12)."
+sql,core_cse,D5_Databases,cs,sql_joins,close,"Inner, outer, self and cross joins (CSX12)."
+sql,core_cse,D5_Databases,cs,sql_aggregation,close,Aggregates with GROUP BY and HAVING (CSX12).
+compilers,core_cse,D6_Theory_of_computation_and_compilers,cs,compiler_phases,close,"Phases of a compiler, front end and back end (CSX22)."
+compilers,core_cse,D6_Theory_of_computation_and_compilers,cs,lexer_from_automata,close,Building a lexer from regular expressions via automata (CSX22).
+compilers,core_cse,D6_Theory_of_computation_and_compilers,cs,clr_lalr,close,Canonical LR(1) and LALR parsing (CSX22).
+compilers,core_cse,D6_Theory_of_computation_and_compilers,cs,three_address_code,close,Three-address code: quadruples and triples (CSX22).
+theory_of_computation,core_cse,D6_Theory_of_computation_and_compilers,cs,cfg_design,close,Writing context-free grammars (CSX11).
+theory_of_computation,core_cse,D6_Theory_of_computation_and_compilers,cs,dfa,close,Deterministic finite automata (CSX11).
+theory_of_computation,core_cse,D6_Theory_of_computation_and_compilers,cs,diagonalization_halting,close,Diagonalisation and the halting problem (CSX11).
+theory_of_computation,core_cse,D6_Theory_of_computation_and_compilers,cs,turing_machine_basics,close,The basic Turing machine model and designing TMs (CSX11).
+programming,core_cse,D7_Programming_paradigms_and_SE,cs,multiparadigm_languages,close,"Multiparadigm languages: Python, modern C++ (CSX36)."
+programming,core_cse,D7_Programming_paradigms_and_SE,cs,x_oop_principles_abstraction,close,Abstraction (x_l1_oop_and_lld).
+programming,core_cse,D7_Programming_paradigms_and_SE,cs,x_oop_principles_polymorphism,close,Polymorphism (x_l1_oop_and_lld).
+python,core_cse,D7_Programming_paradigms_and_SE,cs,x_python_generators,close,Generators (x_l1_languages).
+python,core_cse,D7_Programming_paradigms_and_SE,cs,x_python_decorators,close,Decorators (x_l1_languages).
+software_engineering,core_cse,D7_Programming_paradigms_and_SE,cs,sdlc_phases,close,SDLC phases and effort distribution (CSX31).
+software_engineering,core_cse,D7_Programming_paradigms_and_SE,cs,black_white_box_testing,close,Black-box and white-box test design (CSX31).
+software_engineering,core_cse,D7_Programming_paradigms_and_SE,cs,version_control_git,close,Version control with Git (CSX31).
+web_development,core_cse,D7_Programming_paradigms_and_SE,cs,web_architecture,close,Client-server and web architecture (CSX20).
+consensus,core_cse,D8_Distributed_systems_performance_security,cs,consensus_paxos_raft,close,"Distributed consensus: FLP, Paxos and Raft (CSX62)."
+cryptography,core_cse,D8_Distributed_systems_performance_security,cs,symmetric_crypto_basics,close,Symmetric encryption: block ciphers and AES at a high level (CSX25).
+cryptography,core_cse,D8_Distributed_systems_performance_security,cs,public_key_basics,close,Public-key encryption and RSA at a high level (CSX25).
+cryptography,core_cse,D8_Distributed_systems_performance_security,cs,hashes_macs_signatures,close,"Hash functions, MACs and digital signatures (CSX25)."
+distributed_systems,core_cse,D8_Distributed_systems_performance_security,cs,distributed_system_examples,close,Examples of distributed systems (CSX62).
+distributed_systems,core_cse,D8_Distributed_systems_performance_security,cs,consensus_paxos_raft,close,"Distributed consensus: FLP, Paxos and Raft (CSX62)."
+performance,core_cse,D8_Distributed_systems_performance_security,cs,dc_performance_measurement,close,Performance measurement: latency percentiles and throughput (CSX62).
+performance,core_cse,D8_Distributed_systems_performance_security,cs,bigdata_scalability_tuning,close,Scalability and performance tuning (CSX59).
+security,core_cse,D8_Distributed_systems_performance_security,cs,symmetric_crypto_basics,close,Symmetric encryption: block ciphers and AES at a high level (CSX25).
+security,core_cse,D8_Distributed_systems_performance_security,cs,public_key_basics,close,Public-key encryption and RSA at a high level (CSX25).
+system_design,core_cse,D8_Distributed_systems_performance_security,cs,load_balancing,close,Load balancing (CSX62).
+system_design,core_cse,D8_Distributed_systems_performance_security,cs,scalability_patterns,close,"Scalability patterns: sharding, partitioning, consistent hashing (CSX62)."
+gate_practice,core_cse,D9_GATE_CS_practice,,,none,No directly matching leaf in the applicable graph and goal scope.
+general_aptitude,core_cse,D9_GATE_CS_practice,,,none,No directly matching leaf in the applicable graph and goal scope.
+general_aptitude,core_engg,H1_General_aptitude,,,none,No suitable owned core-branch leaf; T213 needs a tech-lead assignment.
+engineering_maths,core_engg,H2_Engineering_mathematics,common,partial_derivatives,close,Partial derivatives and differentiability (MAX01).
+engineering_maths,core_engg,H2_Engineering_mathematics,common,multiple_integrals,close,Double and triple integrals (MAX01).
+engineering_maths,core_engg,H2_Engineering_mathematics,common,euler_cauchy_reduction_of_order,close,Euler-Cauchy equations and reduction of order (MAX02).
+linear_algebra,core_engg,H2_Engineering_mathematics,common,matrix_operations,close,"Matrix addition, multiplication and transpose (MAX01)."
+linear_algebra,core_engg,H2_Engineering_mathematics,common,eigenvalues_eigenvectors,close,Computing eigenvalues and eigenvectors (MAX01).
+linear_algebra,core_engg,H2_Engineering_mathematics,common,vector_space_axioms,close,Vector spaces over the reals and subspaces (MAX01).
+linear_algebra,core_engg,H2_Engineering_mathematics,common,gram_schmidt_qr,close,Gram-Schmidt orthogonalisation and QR factorisation (MAX01).
+numerical_methods,core_engg,H2_Engineering_mathematics,me,bisection_method,close,Bisection on a bracketed root (MEX26).
+numerical_methods,core_engg,H2_Engineering_mathematics,me,newton_raphson_method,close,Newton-Raphson for one equation and for systems (MEX26).
+numerical_methods,core_engg,H2_Engineering_mathematics,me,runge_kutta_fourth_order,close,Classical fourth-order Runge-Kutta method (MEX26).
+structural_engineering,core_engg,H3_Structural_engineering,me,fem_static_structural,close,Static structural analysis: displacement and stress from nodal loads (MEX25). Syllabus overlap only; T213 still needs a core-branch graph owner.
+structural_engineering,core_engg,H3_Structural_engineering,me,fem_frame_element,close,Frame element combining truss and beam action (MEX45). Syllabus overlap only; T213 still needs a core-branch graph owner.
+structural_engineering,core_engg,H3_Structural_engineering,me,fem_euler_bernoulli_beam_element,close,Euler-Bernoulli beam element with Hermite cubic shape functions (MEX45). Syllabus overlap only; T213 still needs a core-branch graph owner.
+geotechnical_engineering,core_engg,H4_Geotechnical_engineering,,,none,No suitable owned core-branch leaf; T213 needs a tech-lead assignment.
+fluid_mechanics,core_engg,H5_Water_resources,me,bernoulli_streamline_energy,close,Bernoulli equation as energy conservation along a streamline (MEX13). Syllabus overlap only; T213 still needs a core-branch graph owner.
+fluid_mechanics,core_engg,H5_Water_resources,me,navier_stokes_newtonian_flow,close,Navier-Stokes equations for Newtonian viscous flow (MEX40). Syllabus overlap only; T213 still needs a core-branch graph owner.
+water_resources,core_engg,H5_Water_resources,,,none,No suitable owned core-branch leaf; T213 needs a tech-lead assignment.
+environmental_engineering,core_engg,H6_Environmental_engineering,,,none,No suitable owned core-branch leaf; T213 needs a tech-lead assignment.
+water_resources,core_engg,H6_Environmental_engineering,,,none,No suitable owned core-branch leaf; T213 needs a tech-lead assignment.
+transportation_engineering,core_engg,H7_Transportation_engineering,,,none,No suitable owned core-branch leaf; T213 needs a tech-lead assignment.
+surveying_geomatics,core_engg,H8_Geomatics,,,none,No suitable owned core-branch leaf; T213 needs a tech-lead assignment.
+chemical_thermodynamics,core_engg,H9_Process_calculations_and_chemical_thermodynamics,,,none,No suitable owned core-branch leaf; T213 needs a tech-lead assignment.
+process_calculations,core_engg,H9_Process_calculations_and_chemical_thermodynamics,,,none,No suitable owned core-branch leaf; T213 needs a tech-lead assignment.
+fluid_mechanics,core_engg,H10_Transport_operations,me,bernoulli_streamline_energy,close,Bernoulli equation as energy conservation along a streamline (MEX13). Syllabus overlap only; T213 still needs a core-branch graph owner.
+fluid_mechanics,core_engg,H10_Transport_operations,me,navier_stokes_newtonian_flow,close,Navier-Stokes equations for Newtonian viscous flow (MEX40). Syllabus overlap only; T213 still needs a core-branch graph owner.
+heat_transfer,core_engg,H10_Transport_operations,me,conduction_fourier_law_1d,close,Fourier's law and one-dimensional steady heat flux (MEX18). Syllabus overlap only; T213 still needs a core-branch graph owner.
+heat_transfer,core_engg,H10_Transport_operations,me,convection_newton_cooling,close,Newton's law of cooling and the convection coefficient (MEX18). Syllabus overlap only; T213 still needs a core-branch graph owner.
+heat_transfer,core_engg,H10_Transport_operations,me,hx_overall_heat_transfer_coefficient,close,Overall heat transfer coefficient and wall resistance in exchangers (MEX18). Syllabus overlap only; T213 still needs a core-branch graph owner.
+heat_transfer,core_engg,H10_Transport_operations,me,stefan_boltzmann_law,close,Stefan-Boltzmann law for total emissive power (MEX18). Syllabus overlap only; T213 still needs a core-branch graph owner.
+mass_transfer,core_engg,H10_Transport_operations,me,ficks_law_diffusion,close,Fick's law and the diffusion coefficient (MEX18). Syllabus overlap only; T213 still needs a core-branch graph owner.
+mass_transfer,core_engg,H10_Transport_operations,me,species_diffusion_stagnant_film,close,Steady diffusion through a stagnant film (MEX18). Syllabus overlap only; T213 still needs a core-branch graph owner.
+reaction_engineering,core_engg,H11_Chemical_reaction_engineering,,,none,No suitable owned core-branch leaf; T213 needs a tech-lead assignment.
+chemical_technology,core_engg,H12_Process_control_plant_design_and_chemical_technology,,,none,No suitable owned core-branch leaf; T213 needs a tech-lead assignment.
+control_systems,core_engg,H12_Process_control_plant_design_and_chemical_technology,me,open_closed_loop_feedback,close,Open-loop and closed-loop (feedback) control of an actuator (MEX62). Syllabus overlap only; T213 still needs a core-branch graph owner.
+control_systems,core_engg,H12_Process_control_plant_design_and_chemical_technology,me,block_diagram_signal_flow,close,Block diagram and signal flow representation of feedback systems (MEX32). Syllabus overlap only; T213 still needs a core-branch graph owner.
+control_systems,core_engg,H12_Process_control_plant_design_and_chemical_technology,me,pid_controller_introduction,close,"Proportional, integral and derivative actions of a PID controller (MEX32). Syllabus overlap only; T213 still needs a core-branch graph owner."
+control_systems,core_engg,H12_Process_control_plant_design_and_chemical_technology,me,controllability_test,close,Controllability and the controllability matrix (MEX32). Syllabus overlap only; T213 still needs a core-branch graph owner.
+control_systems,core_engg,H12_Process_control_plant_design_and_chemical_technology,me,state_feedback_pole_placement,close,Pole placement by state feedback (MEX32). Syllabus overlap only; T213 still needs a core-branch graph owner.
+plant_design,core_engg,H12_Process_control_plant_design_and_chemical_technology,,,none,No suitable owned core-branch leaf; T213 needs a tech-lead assignment.
+process_calculations,core_engg,H12_Process_control_plant_design_and_chemical_technology,,,none,No suitable owned core-branch leaf; T213 needs a tech-lead assignment.
+process_control,core_engg,H12_Process_control_plant_design_and_chemical_technology,,,none,No suitable owned core-branch leaf; T213 needs a tech-lead assignment.
+analog_electronics,core_engg,H13_Electric_circuits_and_networks,common,bjt_operation_biasing,close,"BJT operation, configurations and biasing (EEX02). Syllabus overlap only; T213 still needs a core-branch graph owner."
+analog_electronics,core_engg,H13_Electric_circuits_and_networks,common,opamp_ideal_model,close,"Op-amp equivalent circuit, DC offset and ideal assumptions (EEX02). Syllabus overlap only; T213 still needs a core-branch graph owner."
+analog_electronics,core_engg,H13_Electric_circuits_and_networks,common,opamp_linear_circuits,close,"Inverting, non-inverting, summing, buffer and constant-gain circuits (EEX02). Syllabus overlap only; T213 still needs a core-branch graph owner."
+analog_electronics,core_engg,H13_Electric_circuits_and_networks,common,small_signal_amplifiers,close,Small-signal analysis and transistor amplifier types (EEX02). Syllabus overlap only; T213 still needs a core-branch graph owner.
+electric_circuits,core_engg,H13_Electric_circuits_and_networks,common,circuit_elements,close,"Circuit elements: R, L, C and independent sources (EEX02). Syllabus overlap only; T213 still needs a core-branch graph owner."
+electric_circuits,core_engg,H13_Electric_circuits_and_networks,common,transient_response,close,"Time-domain response of RC, RL and RLC circuits (EEX02). Syllabus overlap only; T213 still needs a core-branch graph owner."
+electric_circuits,core_engg,H13_Electric_circuits_and_networks,common,three_phase_circuits,close,Three-phase circuits and two-wattmeter power measurement (EEX02). Syllabus overlap only; T213 still needs a core-branch graph owner.
+electromagnetics,core_engg,H14_Electromagnetics,common,magnetic_circuits,close,Magnetic circuits and mutually coupled circuits (EEX02). Syllabus overlap only; T213 still needs a core-branch graph owner.
+communications,core_engg,H15_Signals_and_systems,cs,cdma_ofdm,close,CDMA and OFDM (CSX56). Syllabus overlap only; T213 still needs a core-branch graph owner.
+control_systems,core_engg,H15_Signals_and_systems,me,open_closed_loop_feedback,close,Open-loop and closed-loop (feedback) control of an actuator (MEX62). Syllabus overlap only; T213 still needs a core-branch graph owner.
+control_systems,core_engg,H15_Signals_and_systems,me,block_diagram_signal_flow,close,Block diagram and signal flow representation of feedback systems (MEX32). Syllabus overlap only; T213 still needs a core-branch graph owner.
+control_systems,core_engg,H15_Signals_and_systems,me,pid_controller_introduction,close,"Proportional, integral and derivative actions of a PID controller (MEX32). Syllabus overlap only; T213 still needs a core-branch graph owner."
+control_systems,core_engg,H15_Signals_and_systems,me,controllability_test,close,Controllability and the controllability matrix (MEX32). Syllabus overlap only; T213 still needs a core-branch graph owner.
+control_systems,core_engg,H15_Signals_and_systems,me,state_feedback_pole_placement,close,Pole placement by state feedback (MEX32). Syllabus overlap only; T213 still needs a core-branch graph owner.
+signals_systems,core_engg,H15_Signals_and_systems,me,dft_sampled_signal,close,Discrete Fourier transform of a sampled signal (MEX20). Syllabus overlap only; T213 still needs a core-branch graph owner.
+signals_systems,core_engg,H15_Signals_and_systems,common,transient_response,close,"Time-domain response of RC, RL and RLC circuits (EEX02). Syllabus overlap only; T213 still needs a core-branch graph owner."
+electrical_machines,core_engg,H16_Electrical_machines,common,transformers,close,"Transformers: equivalent circuit, performance, open and short-circuit tests (EEX02). Syllabus overlap only; T213 still needs a core-branch graph owner."
+electrical_machines,core_engg,H17_Power_systems_and_power_electronics,common,transformers,close,"Transformers: equivalent circuit, performance, open and short-circuit tests (EEX02). Syllabus overlap only; T213 still needs a core-branch graph owner."
+power_electronics,core_engg,H17_Power_systems_and_power_electronics,,,none,No suitable owned core-branch leaf; T213 needs a tech-lead assignment.
+power_systems,core_engg,H17_Power_systems_and_power_electronics,,,none,No suitable owned core-branch leaf; T213 needs a tech-lead assignment.
+control_systems,core_engg,H18_Electrical_measurements,me,open_closed_loop_feedback,close,Open-loop and closed-loop (feedback) control of an actuator (MEX62). Syllabus overlap only; T213 still needs a core-branch graph owner.
+control_systems,core_engg,H18_Electrical_measurements,me,block_diagram_signal_flow,close,Block diagram and signal flow representation of feedback systems (MEX32). Syllabus overlap only; T213 still needs a core-branch graph owner.
+control_systems,core_engg,H18_Electrical_measurements,me,pid_controller_introduction,close,"Proportional, integral and derivative actions of a PID controller (MEX32). Syllabus overlap only; T213 still needs a core-branch graph owner."
+control_systems,core_engg,H18_Electrical_measurements,me,controllability_test,close,Controllability and the controllability matrix (MEX32). Syllabus overlap only; T213 still needs a core-branch graph owner.
+control_systems,core_engg,H18_Electrical_measurements,me,state_feedback_pole_placement,close,Pole placement by state feedback (MEX32). Syllabus overlap only; T213 still needs a core-branch graph owner.
+electric_circuits,core_engg,H18_Electrical_measurements,common,circuit_elements,close,"Circuit elements: R, L, C and independent sources (EEX02). Syllabus overlap only; T213 still needs a core-branch graph owner."
+electric_circuits,core_engg,H18_Electrical_measurements,common,transient_response,close,"Time-domain response of RC, RL and RLC circuits (EEX02). Syllabus overlap only; T213 still needs a core-branch graph owner."
+electric_circuits,core_engg,H18_Electrical_measurements,common,three_phase_circuits,close,Three-phase circuits and two-wattmeter power measurement (EEX02). Syllabus overlap only; T213 still needs a core-branch graph owner.
+electrical_measurements,core_engg,H18_Electrical_measurements,,,none,No suitable owned core-branch leaf; T213 needs a tech-lead assignment.
+process_control,core_engg,H18_Electrical_measurements,,,none,No suitable owned core-branch leaf; T213 needs a tech-lead assignment.
+analog_electronics,core_engg,H19_Analog_and_digital_electronics,common,bjt_operation_biasing,close,"BJT operation, configurations and biasing (EEX02). Syllabus overlap only; T213 still needs a core-branch graph owner."
+analog_electronics,core_engg,H19_Analog_and_digital_electronics,common,opamp_ideal_model,close,"Op-amp equivalent circuit, DC offset and ideal assumptions (EEX02). Syllabus overlap only; T213 still needs a core-branch graph owner."
+analog_electronics,core_engg,H19_Analog_and_digital_electronics,common,opamp_linear_circuits,close,"Inverting, non-inverting, summing, buffer and constant-gain circuits (EEX02). Syllabus overlap only; T213 still needs a core-branch graph owner."
+analog_electronics,core_engg,H19_Analog_and_digital_electronics,common,small_signal_amplifiers,close,Small-signal analysis and transistor amplifier types (EEX02). Syllabus overlap only; T213 still needs a core-branch graph owner.
+computer_architecture,core_engg,H19_Analog_and_digital_electronics,cs,computer_registers,close,"Computer registers: PC, IR, AC, MAR, MDR (CSX07). Syllabus overlap only; T213 still needs a core-branch graph owner."
+computer_architecture,core_engg,H19_Analog_and_digital_electronics,cs,cache_memory,close,"Cache memory: mapping, hit ratio and multilevel caches (CSX07). Syllabus overlap only; T213 still needs a core-branch graph owner."
+computer_architecture,core_engg,H19_Analog_and_digital_electronics,cs,pipeline_basics,close,"Pipeline stages, throughput and speedup (CSX16). Syllabus overlap only; T213 still needs a core-branch graph owner."
+digital_electronics,core_engg,H19_Analog_and_digital_electronics,common,logic_gates,close,Logic gates and universal gates (EEX02). Syllabus overlap only; T213 still needs a core-branch graph owner.
+digital_electronics,core_engg,H19_Analog_and_digital_electronics,common,combinational_design_process,close,Designing a combinational circuit from a specification (EEX02). Syllabus overlap only; T213 still needs a core-branch graph owner.
+digital_electronics,core_engg,H19_Analog_and_digital_electronics,common,sequential_intro_ee,close,Sequential circuits: flip-flops and counters (EEX02). Syllabus overlap only; T213 still needs a core-branch graph owner.
+digital_electronics,core_engg,H19_Analog_and_digital_electronics,cs,latches_flipflops,close,"Latches and SR, D, JK, T flip-flops (CSX07). Syllabus overlap only; T213 still needs a core-branch graph owner."
+communications,core_engg,H20_Communications,cs,cdma_ofdm,close,CDMA and OFDM (CSX56). Syllabus overlap only; T213 still needs a core-branch graph owner.
+analog_electronics,core_engg,H21_Semiconductor_devices,common,bjt_operation_biasing,close,"BJT operation, configurations and biasing (EEX02). Syllabus overlap only; T213 still needs a core-branch graph owner."
+analog_electronics,core_engg,H21_Semiconductor_devices,common,opamp_ideal_model,close,"Op-amp equivalent circuit, DC offset and ideal assumptions (EEX02). Syllabus overlap only; T213 still needs a core-branch graph owner."
+analog_electronics,core_engg,H21_Semiconductor_devices,common,opamp_linear_circuits,close,"Inverting, non-inverting, summing, buffer and constant-gain circuits (EEX02). Syllabus overlap only; T213 still needs a core-branch graph owner."
+analog_electronics,core_engg,H21_Semiconductor_devices,common,small_signal_amplifiers,close,Small-signal analysis and transistor amplifier types (EEX02). Syllabus overlap only; T213 still needs a core-branch graph owner.
+semiconductor_devices,core_engg,H21_Semiconductor_devices,common,semiconductor_carriers,close,"Intrinsic and extrinsic semiconductors, carrier concentration and mass-action law (EEX02). Syllabus overlap only; T213 still needs a core-branch graph owner."
+semiconductor_devices,core_engg,H21_Semiconductor_devices,common,pn_diode_zener,close,"PN junction and Zener diodes, voltage regulation (EEX02). Syllabus overlap only; T213 still needs a core-branch graph owner."
+semiconductor_devices,core_engg,H21_Semiconductor_devices,common,bjt_operation_biasing,close,"BJT operation, configurations and biasing (EEX02). Syllabus overlap only; T213 still needs a core-branch graph owner."
+gate_practice,core_engg,H22_GATE_practice,,,none,No suitable owned core-branch leaf; T213 needs a tech-lead assignment.
+engineering_maths,core_mech,C1_Engineering_maths_and_physics,common,partial_derivatives,close,Partial derivatives and differentiability (MAX01).
+engineering_maths,core_mech,C1_Engineering_maths_and_physics,common,multiple_integrals,close,Double and triple integrals (MAX01).
+engineering_maths,core_mech,C1_Engineering_maths_and_physics,common,euler_cauchy_reduction_of_order,close,Euler-Cauchy equations and reduction of order (MAX02).
+linear_algebra,core_mech,C1_Engineering_maths_and_physics,common,matrix_operations,close,"Matrix addition, multiplication and transpose (MAX01)."
+linear_algebra,core_mech,C1_Engineering_maths_and_physics,common,eigenvalues_eigenvectors,close,Computing eigenvalues and eigenvectors (MAX01).
+linear_algebra,core_mech,C1_Engineering_maths_and_physics,common,vector_space_axioms,close,Vector spaces over the reals and subspaces (MAX01).
+physics,core_mech,C1_Engineering_maths_and_physics,common,simple_harmonic_oscillator,close,Small oscillations and the harmonic oscillator (PHX01).
+physics,core_mech,C1_Engineering_maths_and_physics,common,euler_equations_rigid,close,Euler's equations of rigid-body motion (PHX01).
+probability,core_mech,C1_Engineering_maths_and_physics,common,probability_axioms,close,"Sample spaces, events and probability axioms (MAX02)."
+probability,core_mech,C1_Engineering_maths_and_physics,common,conditional_probability_bayes,close,"Conditional probability, independence and Bayes' theorem (MAX02)."
+probability,core_mech,C1_Engineering_maths_and_physics,common,expectation_variance,close,Expectation and variance (MAX02).
+statistics,core_mech,C1_Engineering_maths_and_physics,common,descriptive_statistics,close,Descriptive statistics (CSX47).
+statistics,core_mech,C1_Engineering_maths_and_physics,common,sampling_distributions,close,Random sampling and sampling distributions (MAX02).
+engineering_mechanics,core_mech,C2_Mechanics_and_strength_of_materials,me,particle_newton_second_law,close,"Newton's second law: force, mass and acceleration of a particle (MEX05)."
+engineering_mechanics,core_mech,C2_Mechanics_and_strength_of_materials,me,static_force_analysis_linkage,close,Static force analysis of a linkage from free body diagrams (MEX17).
+engineering_mechanics,core_mech,C2_Mechanics_and_strength_of_materials,me,fem_truss_stress_thermal,close,Stress and temperature effects in truss members (MEX45).
+strength_of_materials,core_mech,C2_Mechanics_and_strength_of_materials,me,euler_column_buckling,close,Euler buckling of straight columns and effective length (MEX19).
+strength_of_materials,core_mech,C2_Mechanics_and_strength_of_materials,me,fem_euler_bernoulli_beam_element,close,Euler-Bernoulli beam element with Hermite cubic shape functions (MEX45).
+strength_of_materials,core_mech,C2_Mechanics_and_strength_of_materials,me,principal_stresses_strains,close,Principal stresses and principal strains (MEX19).
+strength_of_materials,core_mech,C2_Mechanics_and_strength_of_materials,common,torsion_circular_shafts,close,Torsion of axisymmetric shafts (MEX04).
+machine_design,core_mech,C3_Machines_vibrations_and_design,me,goodman_fluctuating_stress,close,Goodman criterion for fluctuating stress (MEX23).
+machine_design,core_mech,C3_Machines_vibrations_and_design,me,fatigue_sn_curve_metals,close,Fatigue failure under cyclic stress and the S-N curve (MEX14).
+machine_design,core_mech,C3_Machines_vibrations_and_design,me,factor_of_safety_design,close,Choosing a factor of safety for ductile and brittle materials (MEX23).
+product_design,core_mech,C3_Machines_vibrations_and_design,,,none,No directly matching leaf in the applicable graph and goal scope.
+theory_of_machines,core_mech,C3_Machines_vibrations_and_design,me,simple_compound_gear_train_ratio,close,Velocity ratio of simple and compound gear trains (MEX17).
+theory_of_machines,core_mech,C3_Machines_vibrations_and_design,me,velocity_polygon_method,close,Velocity polygons for linkage mechanisms (MEX17).
+vibrations,core_mech,C3_Machines_vibrations_and_design,me,free_vibration_damping,close,Free vibration with viscous damping and the damping ratio (MEX05).
+vibrations,core_mech,C3_Machines_vibrations_and_design,me,vibration_isolation_transmissibility,close,Vibration isolation and transmissibility (MEX32).
+vibrations,core_mech,C3_Machines_vibrations_and_design,common,simple_harmonic_oscillator,close,Small oscillations and the harmonic oscillator (PHX01).
+ic_engines_rac,core_mech,C4_Thermodynamics_and_applied_thermal,me,ic_engine_classification,close,"Classifying engines: SI and CI, two-stroke and four-stroke (MEX31)."
+ic_engines_rac,core_mech,C4_Thermodynamics_and_applied_thermal,me,real_engine_cycles,close,Real air-fuel engine cycles and their losses (MEX31).
+ic_engines_rac,core_mech,C4_Thermodynamics_and_applied_thermal,me,vapour_compression_cop,close,Vapour compression refrigeration cycle and its COP (MEX12).
+thermodynamics,core_mech,C4_Thermodynamics_and_applied_thermal,me,first_law_closed_energy_balance,close,Energy balance for a closed system (MEX12).
+thermodynamics,core_mech,C4_Thermodynamics_and_applied_thermal,me,first_law_control_volume,close,Energy and mass balance for a control volume (MEX12).
+thermodynamics,core_mech,C4_Thermodynamics_and_applied_thermal,me,entropy_property_reversible,close,"Entropy as a property, defined from reversible processes (MEX12)."
+fluid_mechanics,core_mech,C5_Fluid_mechanics,me,bernoulli_streamline_energy,close,Bernoulli equation as energy conservation along a streamline (MEX13).
+fluid_mechanics,core_mech,C5_Fluid_mechanics,me,navier_stokes_newtonian_flow,close,Navier-Stokes equations for Newtonian viscous flow (MEX40).
+heat_transfer,core_mech,C6_Heat_transfer,me,conduction_fourier_law_1d,close,Fourier's law and one-dimensional steady heat flux (MEX18).
+heat_transfer,core_mech,C6_Heat_transfer,me,convection_newton_cooling,close,Newton's law of cooling and the convection coefficient (MEX18).
+heat_transfer,core_mech,C6_Heat_transfer,me,hx_overall_heat_transfer_coefficient,close,Overall heat transfer coefficient and wall resistance in exchangers (MEX18).
+heat_transfer,core_mech,C6_Heat_transfer,me,stefan_boltzmann_law,close,Stefan-Boltzmann law for total emissive power (MEX18).
+industrial_engineering,core_mech,C7_Materials_manufacturing_and_IE,me,ie_history_scope,close,History and scope of industrial engineering (MEX34).
+industrial_engineering,core_mech,C7_Materials_manufacturing_and_IE,me,forecast_causal_time_series,close,Causal and time-series forecasting models (MEX34).
+industrial_engineering,core_mech,C7_Materials_manufacturing_and_IE,me,lp_formulation_graphical,close,Formulating linear programs and the graphical method (MEX34).
+industrial_engineering,core_mech,C7_Materials_manufacturing_and_IE,me,cnc_machine_principle,close,CNC machine tools: numerical control and axis systems (MEX33).
+manufacturing,core_mech,C7_Materials_manufacturing_and_IE,me,edm_principle_parameters_mrr,close,"Electric discharge machining: principle, parameters and material removal rate (MEX33)."
+manufacturing,core_mech,C7_Materials_manufacturing_and_IE,me,expendable_mould_casting,close,"Sand, shell, sodium silicate, no-bake, plaster and ceramic shell moulding (MEX24)."
+manufacturing,core_mech,C7_Materials_manufacturing_and_IE,me,orthogonal_cutting_chip_formation,close,Orthogonal cutting and the mechanism of chip formation (MEX33).
+materials_science,core_mech,C7_Materials_manufacturing_and_IE,me,slip_systems_crss,close,Slip systems and the critical resolved shear stress (MEX14).
+materials_science,core_mech,C7_Materials_manufacturing_and_IE,me,grain_structure_castings,close,Columnar and equiaxed grain structure in castings (MEX14).
+materials_science,core_mech,C7_Materials_manufacturing_and_IE,me,fatigue_sn_curve_metals,close,Fatigue failure under cyclic stress and the S-N curve (MEX14).
+optimization,core_mech,C7_Materials_manufacturing_and_IE,me,lp_formulation_graphical,close,Formulating linear programs and the graphical method (MEX34).
+optimization,core_mech,C7_Materials_manufacturing_and_IE,me,simplex_dual_simplex_sensitivity,close,"Simplex, dual simplex and sensitivity analysis (MEX34)."
+control_systems,core_mech,C8_Control_mechatronics_robotics,me,open_closed_loop_feedback,close,Open-loop and closed-loop (feedback) control of an actuator (MEX62).
+control_systems,core_mech,C8_Control_mechatronics_robotics,me,block_diagram_signal_flow,close,Block diagram and signal flow representation of feedback systems (MEX32).
+control_systems,core_mech,C8_Control_mechatronics_robotics,me,pid_controller_introduction,close,"Proportional, integral and derivative actions of a PID controller (MEX32)."
+control_systems,core_mech,C8_Control_mechatronics_robotics,me,controllability_test,close,Controllability and the controllability matrix (MEX32).
+control_systems,core_mech,C8_Control_mechatronics_robotics,me,state_feedback_pole_placement,close,Pole placement by state feedback (MEX32).
+mechatronics_robotics,core_mech,C8_Control_mechatronics_robotics,me,servomotor_position_control,close,Position control of a servomotor with a PID loop (MEX32).
+mechatronics_robotics,core_mech,C8_Control_mechatronics_robotics,me,spatial_rotation_matrices_links,close,Rotation matrices for link orientation in spatial mechanisms (MEX17).
+fea_cad,core_mech,C9_CAD_FEA_CFD_numerical,me,cad_overview_applications,close,"Role of CAD in design, analysis and manufacturing (MEX43)."
+fea_cad,core_mech,C9_CAD_FEA_CFD_numerical,me,fem_element_types,close,"Bar, beam, triangular, quadrilateral, tetrahedral and hexahedral elements (MEX25)."
+fea_cad,core_mech,C9_CAD_FEA_CFD_numerical,me,fem_solid_model_creation,close,Creating a solid model for analysis (MEX25).
+numerical_methods,core_mech,C9_CAD_FEA_CFD_numerical,me,bisection_method,close,Bisection on a bracketed root (MEX26).
+numerical_methods,core_mech,C9_CAD_FEA_CFD_numerical,me,newton_raphson_method,close,Newton-Raphson for one equation and for systems (MEX26).
+numerical_methods,core_mech,C9_CAD_FEA_CFD_numerical,me,runge_kutta_fourth_order,close,Classical fourth-order Runge-Kutta method (MEX26).
+programming,core_mech,C9_CAD_FEA_CFD_numerical,common,c_program_structure,close,"Structure of a C program: headers, main, compile-link-run (CSX02)."
+python,core_mech,C9_CAD_FEA_CFD_numerical,,,none,No directly matching leaf in the applicable graph and goal scope.
+gate_practice,core_mech,C10_GATE_ME_practice,,,none,No directly matching leaf in the applicable graph and goal scope.
+general_aptitude,core_mech,C10_GATE_ME_practice,,,none,No directly matching leaf in the applicable graph and goal scope.
+derivatives_pricing,quant,F1_Probability_and_stochastic_processes,cs,x_option_payoffs_and_profit,close,Option payoffs and profit (x_l1_quant).
+derivatives_pricing,quant,F1_Probability_and_stochastic_processes,cs,x_put_call_parity,close,Put-call parity (x_l1_quant).
+engineering_maths,quant,F1_Probability_and_stochastic_processes,common,partial_derivatives,close,Partial derivatives and differentiability (MAX01).
+engineering_maths,quant,F1_Probability_and_stochastic_processes,common,matrix_operations,close,"Matrix addition, multiplication and transpose (MAX01)."
+engineering_maths,quant,F1_Probability_and_stochastic_processes,common,vector_space_axioms,close,Vector spaces over the reals and subspaces (MAX01).
+linear_algebra,quant,F1_Probability_and_stochastic_processes,common,matrix_operations,close,"Matrix addition, multiplication and transpose (MAX01)."
+linear_algebra,quant,F1_Probability_and_stochastic_processes,common,vector_space_axioms,close,Vector spaces over the reals and subspaces (MAX01).
+linear_algebra,quant,F1_Probability_and_stochastic_processes,common,eigenvalues_eigenvectors,close,Computing eigenvalues and eigenvectors (MAX01).
+linear_algebra,quant,F1_Probability_and_stochastic_processes,common,diagonalization,close,Diagonalisation of a matrix (MAX01).
+linear_algebra,quant,F1_Probability_and_stochastic_processes,common,gram_schmidt_qr,close,Gram-Schmidt orthogonalisation and QR factorisation (MAX01).
+linear_algebra,quant,F1_Probability_and_stochastic_processes,cs,x_linear_algebra_svd,close,SVD (x_l1_math_foundations).
+linear_algebra,quant,F1_Probability_and_stochastic_processes,cs,feature_extraction_projection,close,Feature extraction by projection: PCA and LDA (CSX35).
+portfolio_theory,quant,F1_Probability_and_stochastic_processes,cs,x_kelly_sizing,close,Kelly sizing (x_l1_quant).
+probability,quant,F1_Probability_and_stochastic_processes,common,probability_axioms,close,"Sample spaces, events and probability axioms (MAX02)."
+probability,quant,F1_Probability_and_stochastic_processes,common,conditional_probability_bayes,close,"Conditional probability, independence and Bayes' theorem (MAX02)."
+probability,quant,F1_Probability_and_stochastic_processes,common,expectation_variance,close,Expectation and variance (MAX02).
+probability,quant,F1_Probability_and_stochastic_processes,common,pmf_pdf,close,Discrete and continuous random variables: PMF and PDF (MAX02).
+probability,quant,F1_Probability_and_stochastic_processes,common,cdf,close,Cumulative distribution functions (MAX02).
+probability,quant,F1_Probability_and_stochastic_processes,common,central_limit_theorem,close,Central limit theorem (CSX17).
+probability,quant,F1_Probability_and_stochastic_processes,common,binomial_distribution,close,Binomial distribution (MAX02).
+probability,quant,F1_Probability_and_stochastic_processes,common,normal_distribution,close,Normal and lognormal distributions (MAX02).
+probability,quant,F1_Probability_and_stochastic_processes,cs,markov_chains_basics,close,Markov chains and stationary distributions (CSX32).
+probability,quant,F1_Probability_and_stochastic_processes,cs,x_random_variables,close,Random variables (x_l1_math_foundations).
+risk_management,quant,F1_Probability_and_stochastic_processes,cs,x_kelly_sizing,close,Kelly sizing (x_l1_quant).
+statistics,quant,F1_Probability_and_stochastic_processes,common,descriptive_statistics,close,Descriptive statistics (CSX47).
+statistics,quant,F1_Probability_and_stochastic_processes,common,maximum_likelihood,close,Maximum likelihood estimation (MAX02).
+statistics,quant,F1_Probability_and_stochastic_processes,common,test_normal_mean,close,Testing a hypothesis about a normal mean (MAX02).
+statistics,quant,F1_Probability_and_stochastic_processes,cs,x_hypothesis_testing,close,Hypothesis testing (x_l1_math_foundations).
+statistics,quant,F1_Probability_and_stochastic_processes,cs,x_confidence_intervals,close,Confidence intervals (x_l1_math_foundations).
+statistics,quant,F1_Probability_and_stochastic_processes,cs,bootstrap_subsampling,close,Bootstrap and subsampling (CSX50).
+statistics,quant,F1_Probability_and_stochastic_processes,cs,da_simple_multiple_regression,close,Simple and multiple linear regression (CSX15).
+statistics,quant,F1_Probability_and_stochastic_processes,cs,da_regression_diagnostics,close,"Regression diagnostics: residuals, R-squared, multicollinearity (CSX15)."
+stochastic_calculus,quant,F1_Probability_and_stochastic_processes,,,none,No directly matching leaf in the applicable graph and goal scope.
+time_series,quant,F1_Probability_and_stochastic_processes,cs,acf_pacf,close,Autocorrelation and partial autocorrelation (CSX42).
+time_series,quant,F1_Probability_and_stochastic_processes,cs,box_jenkins,close,"Box-Jenkins identification, estimation and diagnostic checking (CSX42)."
+time_series,quant,F1_Probability_and_stochastic_processes,cs,var_models,close,Multivariate time series and VAR models (CSX42).
+time_series,quant,F1_Probability_and_stochastic_processes,cs,ts_neural_models,close,Neural and probabilistic neural network forecasters (CSX42).
+csat,quant,F2_Statistics_and_econometrics,,,none,No directly matching leaf in the applicable graph and goal scope.
+quant_programming,quant,F2_Statistics_and_econometrics,common,simulating_distributions,close,Simulating probability distributions in Python (CSX17).
+statistics,quant,F2_Statistics_and_econometrics,common,descriptive_statistics,close,Descriptive statistics (CSX47).
+statistics,quant,F2_Statistics_and_econometrics,common,maximum_likelihood,close,Maximum likelihood estimation (MAX02).
+statistics,quant,F2_Statistics_and_econometrics,common,test_normal_mean,close,Testing a hypothesis about a normal mean (MAX02).
+statistics,quant,F2_Statistics_and_econometrics,cs,x_hypothesis_testing,close,Hypothesis testing (x_l1_math_foundations).
+statistics,quant,F2_Statistics_and_econometrics,cs,x_confidence_intervals,close,Confidence intervals (x_l1_math_foundations).
+statistics,quant,F2_Statistics_and_econometrics,cs,bootstrap_subsampling,close,Bootstrap and subsampling (CSX50).
+statistics,quant,F2_Statistics_and_econometrics,cs,da_simple_multiple_regression,close,Simple and multiple linear regression (CSX15).
+statistics,quant,F2_Statistics_and_econometrics,cs,da_regression_diagnostics,close,"Regression diagnostics: residuals, R-squared, multicollinearity (CSX15)."
+statistics,quant,F2_Statistics_and_econometrics,econ,simple_regression_ols,close,Simple regression model and least-squares fit (HSX37).
+statistics,quant,F2_Statistics_and_econometrics,econ,multiple_regression_matrix_fit,close,Multiple regression coefficients by matrix least squares (HSX37).
+statistics,quant,F2_Statistics_and_econometrics,econ,ac_definition,close,Serially correlated disturbances in time-series data (HSX43).
+time_series,quant,F2_Statistics_and_econometrics,cs,acf_pacf,close,Autocorrelation and partial autocorrelation (CSX42).
+time_series,quant,F2_Statistics_and_econometrics,cs,box_jenkins,close,"Box-Jenkins identification, estimation and diagnostic checking (CSX42)."
+time_series,quant,F2_Statistics_and_econometrics,cs,var_models,close,Multivariate time series and VAR models (CSX42).
+time_series,quant,F2_Statistics_and_econometrics,cs,ts_neural_models,close,Neural and probabilistic neural network forecasters (CSX42).
+time_series,quant,F2_Statistics_and_econometrics,econ,arima_model,close,"ARIMA(p,d,q) model for integrated series (HSX44)."
+time_series,quant,F2_Statistics_and_econometrics,econ,unit_root_process,close,Unit root processes and random walks (HSX44).
+time_series,quant,F2_Statistics_and_econometrics,econ,garch_model,close,"GARCH(p,q) model: lagged variance added (HSX44)."
+time_series,quant,F2_Statistics_and_econometrics,econ,ar_process,close,AR(p) processes and their stationarity condition (HSX44).
+fixed_income,quant,F3_Markets_instruments_and_microstructure,,,none,No directly matching leaf in the applicable graph and goal scope.
+markets_instruments,quant,F3_Markets_instruments_and_microstructure,cs,x_two_sided_quotes,close,Two-sided quotes (x_l1_quant).
+markets_instruments,quant,F3_Markets_instruments_and_microstructure,cs,x_option_payoffs_and_profit,close,Option payoffs and profit (x_l1_quant).
+portfolio_theory,quant,F3_Markets_instruments_and_microstructure,cs,x_kelly_sizing,close,Kelly sizing (x_l1_quant).
+derivatives_pricing,quant,F4_Derivatives_pricing,cs,x_option_payoffs_and_profit,close,Option payoffs and profit (x_l1_quant).
+derivatives_pricing,quant,F4_Derivatives_pricing,cs,x_put_call_parity,close,Put-call parity (x_l1_quant).
+fixed_income,quant,F4_Derivatives_pricing,,,none,No directly matching leaf in the applicable graph and goal scope.
+markets_instruments,quant,F4_Derivatives_pricing,cs,x_two_sided_quotes,close,Two-sided quotes (x_l1_quant).
+markets_instruments,quant,F4_Derivatives_pricing,cs,x_option_payoffs_and_profit,close,Option payoffs and profit (x_l1_quant).
+quant_programming,quant,F4_Derivatives_pricing,,,none,No directly matching leaf in the applicable graph and goal scope.
+fixed_income,quant,F5_Fixed_income,,,none,No directly matching leaf in the applicable graph and goal scope.
+industrial_engineering,quant,F6_Portfolio_theory_and_risk,cs,combinatorial_problem_modelling,close,Modelling combinatorial problems as integer programs (CSX61).
+markets_instruments,quant,F6_Portfolio_theory_and_risk,cs,x_two_sided_quotes,close,Two-sided quotes (x_l1_quant).
+markets_instruments,quant,F6_Portfolio_theory_and_risk,cs,x_option_payoffs_and_profit,close,Option payoffs and profit (x_l1_quant).
+optimization,quant,F6_Portfolio_theory_and_risk,cs,constrained_optimization_kkt,close,Constrained optimisation: Lagrangian and KKT conditions (CSX10).
+optimization,quant,F6_Portfolio_theory_and_risk,cs,convex_sets_geometry,close,"Convex sets, extreme points and the geometry of LPP (CSX10)."
+optimization,quant,F6_Portfolio_theory_and_risk,cs,convex_functions,close,Convex functions and why convexity matters (CSX10).
+optimization,quant,F6_Portfolio_theory_and_risk,cs,gradient_descent,close,Gradient descent and learning rate (CSX10).
+optimization,quant,F6_Portfolio_theory_and_risk,cs,lagrangian_duality,close,Lagrangian duality (CSX50).
+optimization,quant,F6_Portfolio_theory_and_risk,common,lagrange_multipliers,close,Lagrange's method of undetermined multipliers (MAX01).
+portfolio_theory,quant,F6_Portfolio_theory_and_risk,cs,x_kelly_sizing,close,Kelly sizing (x_l1_quant).
+risk_management,quant,F6_Portfolio_theory_and_risk,cs,x_kelly_sizing,close,Kelly sizing (x_l1_quant).
+alpha_research,quant,F7_Alpha_backtesting_and_execution,,,none,No directly matching leaf in the applicable graph and goal scope.
+backtesting,quant,F7_Alpha_backtesting_and_execution,,,none,No directly matching leaf in the applicable graph and goal scope.
+execution_market_making,quant,F7_Alpha_backtesting_and_execution,cs,x_two_sided_quotes,close,Two-sided quotes (x_l1_quant).
+execution_market_making,quant,F7_Alpha_backtesting_and_execution,cs,x_inventory_skew,close,Inventory skew (x_l1_quant).
+execution_market_making,quant,F7_Alpha_backtesting_and_execution,cs,x_updating_quotes_on_order_flow,close,Updating quotes on order flow (x_l1_quant).
+ml_finance,quant,F8_Time_series_and_ML_for_finance,cs,ts_neural_models,close,Neural and probabilistic neural network forecasters (CSX42).
+ml_finance,quant,F8_Time_series_and_ML_for_finance,cs,boosting,close,Boosting: AdaBoost and gradient boosting (CSX21).
+ml_finance,quant,F8_Time_series_and_ML_for_finance,cs,bias_variance_decomposition,close,Bias-variance decomposition of expected error (CSX21).
+time_series,quant,F8_Time_series_and_ML_for_finance,cs,acf_pacf,close,Autocorrelation and partial autocorrelation (CSX42).
+time_series,quant,F8_Time_series_and_ML_for_finance,cs,box_jenkins,close,"Box-Jenkins identification, estimation and diagnostic checking (CSX42)."
+time_series,quant,F8_Time_series_and_ML_for_finance,cs,var_models,close,Multivariate time series and VAR models (CSX42).
+time_series,quant,F8_Time_series_and_ML_for_finance,cs,ts_neural_models,close,Neural and probabilistic neural network forecasters (CSX42).
+time_series,quant,F8_Time_series_and_ML_for_finance,econ,arima_model,close,"ARIMA(p,d,q) model for integrated series (HSX44)."
+time_series,quant,F8_Time_series_and_ML_for_finance,econ,unit_root_process,close,Unit root processes and random walks (HSX44).
+time_series,quant,F8_Time_series_and_ML_for_finance,econ,garch_model,close,"GARCH(p,q) model: lagged variance added (HSX44)."
+time_series,quant,F8_Time_series_and_ML_for_finance,econ,ar_process,close,AR(p) processes and their stationarity condition (HSX44).
+cpp,quant,F9_Quant_programming_and_data,,,none,No directly matching leaf in the applicable graph and goal scope.
+quant_programming,quant,F9_Quant_programming_and_data,,,none,No directly matching leaf in the applicable graph and goal scope.
+brainteasers,quant,F10_Mental_maths_puzzles_and_market_games,cs,permutations_combinations,close,Permutations and combinations (CSX09).
+brainteasers,quant,F10_Mental_maths_puzzles_and_market_games,cs,discrete_expectation_linearity,close,Linearity of expectation in counting problems (CSX09).
+market_games,quant,F10_Mental_maths_puzzles_and_market_games,cs,x_two_sided_quotes,close,Two-sided quotes (x_l1_quant).
+market_games,quant,F10_Mental_maths_puzzles_and_market_games,cs,x_inventory_skew,close,Inventory skew (x_l1_quant).
+market_games,quant,F10_Mental_maths_puzzles_and_market_games,cs,x_updating_quotes_on_order_flow,close,Updating quotes on order flow (x_l1_quant).
+mental_math,quant,F10_Mental_maths_puzzles_and_market_games,cs,x_speed_arithmetic,close,Speed arithmetic (x_l1_quant).
+mental_math,quant,F10_Mental_maths_puzzles_and_market_games,cs,x_fractions_and_percentages,close,Fractions and percentages (x_l1_quant).
+mental_math,quant,F10_Mental_maths_puzzles_and_market_games,cs,x_number_sequence_patterns,close,Number sequence patterns (x_l1_quant).
+mental_math,quant,F10_Mental_maths_puzzles_and_market_games,cs,x_fermi_estimation,close,Fermi estimation (x_l1_quant).
+dsa,quant,F11_Quant_interview_rounds,common,binary_heap,close,"Binary heap: heapify, insert, extract-min/max (CSX03)."
+dsa,quant,F11_Quant_interview_rounds,common,binary_search,close,Binary search on a sorted array (CSX03).
+dsa,quant,F11_Quant_interview_rounds,common,bfs,close,Breadth-first search (CSX03).
+dsa,quant,F11_Quant_interview_rounds,common,dfs,close,Depth-first search (CSX03).
+dsa,quant,F11_Quant_interview_rounds,common,dijkstra,close,Dijkstra's algorithm (CSX03).
+dsa,quant,F11_Quant_interview_rounds,cs,memoization_vs_tabulation,close,Top-down memoisation vs. bottom-up tabulation (CSX06).
+quant_interview,quant,F11_Quant_interview_rounds,cs,x_statistics_questions,close,Statistics questions (x_l1_interview_prep).
+quant_interview,quant,F11_Quant_interview_rounds,cs,x_fermi_estimation,close,Fermi estimation (x_l1_quant).
+quant_interview,quant,F11_Quant_interview_rounds,cs,x_speed_arithmetic,close,Speed arithmetic (x_l1_quant).
+art_culture,upsc,G1_History_art_and_culture,,,none,No graph owns the UPSC track at this base; T214 needs a tech-lead assignment.
+indian_history,upsc,G1_History_art_and_culture,,,none,No graph owns the UPSC track at this base; T214 needs a tech-lead assignment.
+social_justice,upsc,G1_History_art_and_culture,,,none,No graph owns the UPSC track at this base; T214 needs a tech-lead assignment.
+environment_ecology,upsc,G2_Geography,,,none,No graph owns the UPSC track at this base; T214 needs a tech-lead assignment.
+geography,upsc,G2_Geography,,,none,No graph owns the UPSC track at this base; T214 needs a tech-lead assignment.
+current_affairs,upsc,G3_Polity_Constitution_and_governance,,,none,No graph owns the UPSC track at this base; T214 needs a tech-lead assignment.
+governance,upsc,G3_Polity_Constitution_and_governance,,,none,No graph owns the UPSC track at this base; T214 needs a tech-lead assignment.
+indian_polity,upsc,G3_Polity_Constitution_and_governance,,,none,No graph owns the UPSC track at this base; T214 needs a tech-lead assignment.
+current_affairs,upsc,G4_Indian_economy,,,none,No graph owns the UPSC track at this base; T214 needs a tech-lead assignment.
+environment_ecology,upsc,G4_Indian_economy,,,none,No graph owns the UPSC track at this base; T214 needs a tech-lead assignment.
+ethics_integrity,upsc,G4_Indian_economy,,,none,No graph owns the UPSC track at this base; T214 needs a tech-lead assignment.
+geography,upsc,G4_Indian_economy,,,none,No graph owns the UPSC track at this base; T214 needs a tech-lead assignment.
+governance,upsc,G4_Indian_economy,,,none,No graph owns the UPSC track at this base; T214 needs a tech-lead assignment.
+indian_economy,upsc,G4_Indian_economy,,,none,No graph owns the UPSC track at this base; T214 needs a tech-lead assignment.
+indian_polity,upsc,G4_Indian_economy,,,none,No graph owns the UPSC track at this base; T214 needs a tech-lead assignment.
+science_tech_gs,upsc,G4_Indian_economy,,,none,No graph owns the UPSC track at this base; T214 needs a tech-lead assignment.
+social_justice,upsc,G4_Indian_economy,,,none,No graph owns the UPSC track at this base; T214 needs a tech-lead assignment.
+environment_ecology,upsc,G5_Environment_ecology_and_disaster_management,,,none,No graph owns the UPSC track at this base; T214 needs a tech-lead assignment.
+science_tech_gs,upsc,G6_Science_and_technology,,,none,No graph owns the UPSC track at this base; T214 needs a tech-lead assignment.
+social_justice,upsc,G7_Society_and_social_justice,,,none,No graph owns the UPSC track at this base; T214 needs a tech-lead assignment.
+internal_security,upsc,G8_International_relations_and_internal_security,,,none,No graph owns the UPSC track at this base; T214 needs a tech-lead assignment.
+ethics_integrity,upsc,G9_Ethics_integrity_and_aptitude,,,none,No graph owns the UPSC track at this base; T214 needs a tech-lead assignment.
+csat,upsc,G10_CSAT,,,none,No graph owns the UPSC track at this base; T214 needs a tech-lead assignment.
+statistics,upsc,G10_CSAT,,,none,No graph owns the UPSC track at this base; T214 needs a tech-lead assignment.
+essay_writing,upsc,G11_Essay_answer_writing_and_language_papers,,,none,No graph owns the UPSC track at this base; T214 needs a tech-lead assignment.
+upsc_optional,upsc,G12_Optional_subject_and_interview,,,none,No graph owns the UPSC track at this base; T214 needs a tech-lead assignment.
+current_affairs,upsc,G13_Current_affairs_sources_PYQs_and_strategy,,,none,No graph owns the UPSC track at this base; T214 needs a tech-lead assignment.

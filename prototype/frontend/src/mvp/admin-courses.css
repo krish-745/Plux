@@ -1,0 +1,53 @@
+/* Admin / Course changes: sections, one idea each. Plux amber is a fill with ink text on it, never text on the dark ground. */
+.ac { display: grid; gap: 18px; --ac-amber: var(--brand-amber, #d8a25e); --ac-ink: #21180f; }
+.ac h2, .ac h3, .ac p { margin: 0; }
+.ac-head { display: grid; gap: 4px; }
+.ac-head h2 { font-size: 1.35rem; }
+.ac-head p, .ac-busy { color: var(--soft); font-size: 14px; line-height: 1.45; }
+.ac-banner { padding: 10px 14px; border-radius: 12px; background: rgb(216 162 94 / 0.16); font-size: 14px; }
+.ac-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); gap: 18px; align-items: start; }
+.ac-main { display: grid; gap: 18px; }
+.ac-card { display: grid; gap: 14px; padding: 18px 20px; border-radius: 16px; background: var(--row); border: 1px solid var(--row-line); }
+.ac-sticky { position: sticky; top: 16px; }
+.ac-h { display: flex; align-items: center; gap: 10px; font-size: 1.02rem; }
+.ac-n { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--ac-amber); color: var(--ac-ink); font-size: 13px; font-weight: 700; }
+.ac-modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.ac-mode { display: grid; gap: 2px; line-height: 1.35; align-content: start; text-align: left; padding: 12px 14px; border-radius: 12px; border: 1px solid rgb(var(--paper-rgb, 244 241 236) / 0.18); background: transparent; color: var(--text); font: inherit; cursor: pointer; }
+.ac-mode b { font-size: 14.5px; }
+.ac-mode span { font-size: 12.5px; color: var(--soft); }
+.ac-mode:hover { background: var(--row-up, #333); }
+.ac-mode[aria-pressed='true'] { border-color: var(--ac-amber); box-shadow: inset 0 0 0 1px var(--ac-amber); background: rgb(216 162 94 / 0.12); }
+.ac-form { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ac-form .wide { grid-column: 1 / -1; }
+.ac-field { display: grid; gap: 5px; font-size: 13px; color: var(--soft); }
+.ac-field input, .ac-field select, .ac-field textarea { padding: 9px 11px; border-radius: 10px; border: 1px solid var(--row-line); background: var(--ground, #1c1c1b); color: var(--text); font: inherit; font-size: 14px; }
+.ac-field input::placeholder, .ac-field textarea::placeholder { color: rgb(var(--paper-rgb, 244 241 236) / 0.28); }
+.ac-field input:focus-visible, .ac-field select:focus-visible, .ac-field textarea:focus-visible, .ac-mode:focus-visible, .ac-btn:focus-visible { outline: 2px solid var(--ac-amber); outline-offset: 2px; }
+.ac-pairs { display: grid; gap: 8px; }
+.ac-pair { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ac-pair input { width: 170px; padding: 7px 9px; border-radius: 10px; border: 1px solid var(--row-line); background: var(--ground, #1c1c1b); color: var(--text); font: inherit; }
+.ac-hits { margin: 0; padding: 0; list-style: none; max-height: 240px; overflow-y: auto; border-radius: 10px; border: 1px solid var(--row-line); }
+.ac-hits button { display: flex; gap: 8px; width: 100%; padding: 8px 12px; background: none; border: 0; color: var(--text); text-align: left; cursor: pointer; font: inherit; }
+.ac-hits button:hover { background: var(--row-up, #333); }
+.ac-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.ac-btn { padding: 9px 16px; border-radius: 999px; border: 1px solid var(--row-line); background: var(--row-up, #333); color: var(--text); font: inherit; font-weight: 600; font-size: 14px; cursor: pointer; }
+.ac-btn:hover:not(:disabled) { filter: brightness(1.12); }
+.ac-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.ac-primary { background: var(--ac-amber); border-color: var(--ac-amber); color: var(--ac-ink); }
+.ac-err { padding: 10px 14px; border-radius: 12px; background: rgb(216 100 74 / 0.16); font-size: 14px; }
+.ac-err ul, .ac-box ul { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 3px; }
+.ac-box { display: grid; gap: 8px; padding: 12px 14px; border-radius: 12px; background: var(--ground, #1c1c1b); border: 1px solid var(--row-line); font-size: 14px; line-height: 1.45; }
+.ac-done { border-color: var(--ac-amber); }
+.ac-warn { color: #f0b060; }
+.ac-ok { color: #8fd19e; }
+.ac-bad { color: #f0a050; font-weight: 650; }
+.ac-hist { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; border-radius: 12px; border: 1px solid var(--row-line); overflow: hidden; }
+.ac-hist li { display: grid; grid-template-columns: 48px minmax(0, 1fr) 86px 150px 70px; gap: 10px; align-items: center; padding: 9px 14px; font-size: 14px; }
+.ac-hist li + li { border-top: 1px solid var(--row-line); }
+.ac-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ac-hist small { color: var(--soft); }
+.ac-badge { justify-self: start; padding: 2px 10px; border-radius: 999px; font-size: 12px; background: var(--row-up, #333); }
+.ac-badge[data-s='applied'] { background: rgb(143 209 158 / 0.2); color: #8fd19e; }
+.ac-link { justify-self: start; background: none; border: 0; padding: 0; color: var(--ac-amber); font: inherit; font-size: 14px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 900px) { .ac-grid { grid-template-columns: 1fr; } .ac-sticky { position: static; } .ac-modes { grid-template-columns: 1fr; } .ac-hist li { grid-template-columns: 40px minmax(0, 1fr) 80px; } .ac-hist small, .ac-gap { display: none; } }
+@media (max-width: 560px) { .ac-form { grid-template-columns: 1fr; } }

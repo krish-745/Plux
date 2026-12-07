@@ -1,0 +1,38 @@
+{
+ "course": {
+  "id": "x_links_google_mlcc",
+  "name": "google_mlcc (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:google_mlcc"
+ },
+ "resources": [
+  {
+   "id": "r_a027505474f5",
+   "title": "Google Machine Learning Crash Course",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://developers.google.com/machine-learning/crash-course",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "linear_regression_gradient_descent",
+     "w": 0.4
+    },
+    {
+     "skill": "sigmoid_log_loss",
+     "w": 0.3
+    },
+    {
+     "skill": "ml_definition_tasks",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

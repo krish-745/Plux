@@ -1,0 +1,361 @@
+{
+ "course_id": "MEX32",
+ "course_name": "System Dynamics and Control",
+ "course_type": "Core",
+ "semester": 6,
+ "ltpc": "3-1-2-5",
+ "credits": 5,
+ "topics": [
+  {
+   "id": "fundamentals_of_system",
+   "name": "Fundamentals of system",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "zero_order_static_gain"
+    },
+    {
+     "ref": "first_order_time_constant"
+    },
+    {
+     "ref": "second_order_natural_damping"
+    },
+    {
+     "ref": "free_vibration_damping"
+    },
+    {
+     "ref": "magnification_amplitude_phase_plots"
+    }
+   ]
+  },
+  {
+   "id": "transfer_function_responses",
+   "name": "Transfer function",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "instrument_transfer_function"
+    },
+    {
+     "id": "sdof_forced_transfer_function",
+     "name": "Transfer function of a single-DOF forced vibration system",
+     "source": "syllabus",
+     "requires": [
+      "forced_harmonic_response"
+     ]
+    },
+    {
+     "id": "shaft_whirling_critical_speed",
+     "name": "Whirling of a rotating shaft and its critical speeds",
+     "source": "syllabus",
+     "requires": [
+      "sdof_forced_transfer_function"
+     ]
+    },
+    {
+     "id": "vibration_isolation_transmissibility",
+     "name": "Vibration isolation and transmissibility",
+     "source": "syllabus",
+     "requires": [
+      "sdof_forced_transfer_function"
+     ]
+    },
+    {
+     "id": "motion_sensor_transfer_functions",
+     "name": "Motion sensors as base-excited systems: accelerometer, seismometer and velocity pickup",
+     "source": "syllabus",
+     "requires": [
+      "instrument_transfer_function"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "feedback_system_block_diagrams",
+   "name": "Feedback System",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "block_diagram_signal_flow",
+     "name": "Block diagram and signal flow representation of feedback systems",
+     "source": "syllabus"
+    },
+    {
+     "id": "state_space_model_representation",
+     "name": "State-space model of a linear system",
+     "source": "syllabus",
+     "requires": [
+      "ode_systems"
+     ]
+    },
+    {
+     "id": "pid_controller_introduction",
+     "name": "Proportional, integral and derivative actions of a PID controller",
+     "source": "syllabus"
+    },
+    {
+     "id": "pid_application_control_system",
+     "name": "Applying a PID controller to a common control system",
+     "source": "syllabus",
+     "requires": [
+      "block_diagram_signal_flow",
+      "pid_controller_introduction"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stability_analysis_controller_design",
+   "name": "Stability and analysis of Dynamical System",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "routh_hurwitz_relative_stability",
+     "name": "Routh-Hurwitz criterion and relative stability",
+     "source": "syllabus",
+     "requires": [
+      "linear_stability_equilibrium"
+     ]
+    },
+    {
+     "id": "root_locus_construction",
+     "name": "Root-locus construction for varying gain",
+     "source": "syllabus",
+     "requires": [
+      "block_diagram_signal_flow"
+     ]
+    },
+    {
+     "id": "bode_diagram_construction",
+     "name": "Bode magnitude and phase diagrams with gain and phase margins",
+     "source": "syllabus"
+    },
+    {
+     "id": "nyquist_stability_criterion",
+     "name": "Nyquist stability criterion and encirclement counting",
+     "source": "syllabus"
+    },
+    {
+     "id": "pi_pd_controller_design",
+     "name": "PI and PD controllers and their effect on error and phase",
+     "source": "syllabus",
+     "requires": [
+      "pid_controller_introduction"
+     ]
+    },
+    {
+     "id": "lead_lag_compensator_design",
+     "name": "Lead, lag and lag-lead compensators shaping gain and phase",
+     "source": "syllabus",
+     "requires": [
+      "bode_diagram_construction"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "passive_two_multi_dof_systems",
+   "name": "Introduction to Passive two and multi-DOF system",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "coordinate_coupling_two_dof",
+     "name": "Coordinate coupling in two-degree-of-freedom systems",
+     "source": "syllabus",
+     "requires": [
+      "sdof_equation_of_motion"
+     ]
+    },
+    {
+     "id": "stiffness_matrix_multi_dof",
+     "name": "Stiffness matrix of a multi-degree-of-freedom spring system",
+     "source": "syllabus",
+     "requires": [
+      "coordinate_coupling_two_dof"
+     ]
+    },
+    {
+     "id": "flexibility_matrix_multi_dof",
+     "name": "Flexibility matrix and its inverse relation to stiffness",
+     "source": "syllabus",
+     "requires": [
+      "stiffness_matrix_multi_dof",
+      "matrix_inverse"
+     ]
+    },
+    {
+     "id": "reciprocity_theorem_flexibility",
+     "name": "Reciprocity theorem and symmetry of the flexibility matrix",
+     "source": "syllabus",
+     "requires": [
+      "flexibility_matrix_multi_dof"
+     ]
+    },
+    {
+     "id": "multi_dof_forced_harmonic",
+     "name": "Steady forced harmonic response of multi-DOF systems",
+     "source": "syllabus",
+     "requires": [
+      "forced_harmonic_response",
+      "stiffness_matrix_multi_dof"
+     ]
+    },
+    {
+     "id": "vibration_absorber_tuned",
+     "name": "Tuned vibration absorber and its anti-resonance",
+     "source": "syllabus",
+     "requires": [
+      "multi_dof_forced_harmonic"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "normal_mode_vibration_summation",
+   "name": "Normal mode vibration and normal mode summation",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "coupled_oscillations_normal_modes"
+    },
+    {
+     "id": "natural_frequencies_mode_shapes",
+     "name": "Natural frequencies and mode shapes from the eigenvalue problem",
+     "source": "syllabus",
+     "requires": [
+      "eigenvalues_eigenvectors",
+      "stiffness_matrix_multi_dof"
+     ]
+    },
+    {
+     "id": "mode_shape_orthogonality",
+     "name": "Orthogonality of mode shapes",
+     "source": "syllabus",
+     "requires": [
+      "natural_frequencies_mode_shapes",
+      "diagonalization"
+     ]
+    },
+    {
+     "id": "modal_matrix_decoupling",
+     "name": "Modal matrix and decoupling of the equations of motion",
+     "source": "syllabus",
+     "requires": [
+      "mode_shape_orthogonality"
+     ]
+    },
+    {
+     "id": "normal_mode_summation",
+     "name": "Response by normal mode summation",
+     "source": "syllabus",
+     "requires": [
+      "modal_matrix_decoupling"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "state_space_control",
+   "name": "Introduction to State Space Control",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "state_space_stability_eigenvalues",
+     "name": "Stability of a state-space model from the eigenvalues of A",
+     "source": "inferred",
+     "requires": [
+      "state_space_model_representation",
+      "eigenvalues_eigenvectors"
+     ]
+    },
+    {
+     "id": "controllability_test",
+     "name": "Controllability and the controllability matrix",
+     "source": "syllabus",
+     "requires": [
+      "state_space_model_representation",
+      "matrix_rank"
+     ]
+    },
+    {
+     "id": "observability_test",
+     "name": "Observability and the observability matrix",
+     "source": "syllabus",
+     "requires": [
+      "state_space_model_representation",
+      "matrix_rank"
+     ]
+    },
+    {
+     "id": "state_feedback_pole_placement",
+     "name": "Pole placement by state feedback",
+     "source": "inferred",
+     "requires": [
+      "controllability_test"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "control_lab_experiments",
+   "name": "Laboratory work in system dynamics and control",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "free_decay_damping_natural_frequency",
+     "name": "Natural frequency and damping from free-decay records",
+     "source": "syllabus",
+     "requires": [
+      "free_vibration_damping"
+     ]
+    },
+    {
+     "id": "system_identification_from_data",
+     "name": "Identifying a system model from measured input and output",
+     "source": "syllabus",
+     "requires": [
+      "sdof_forced_transfer_function"
+     ]
+    },
+    {
+     "id": "magnetic_levitation_control",
+     "name": "Stabilising a magnetic levitation plant with feedback",
+     "source": "syllabus",
+     "requires": [
+      "pid_controller_introduction"
+     ]
+    },
+    {
+     "id": "servomotor_position_control",
+     "name": "Position control of a servomotor with a PID loop",
+     "source": "syllabus",
+     "requires": [
+      "pid_controller_introduction"
+     ]
+    },
+    {
+     "id": "inverted_pendulum_state_feedback",
+     "name": "Balancing an inverted pendulum with state feedback",
+     "source": "syllabus",
+     "requires": [
+      "state_feedback_pole_placement"
+     ]
+    },
+    {
+     "id": "daq_sensor_signal_acquisition",
+     "name": "Acquiring potentiometer, optical encoder and strain-gauge signals",
+     "source": "syllabus",
+     "requires": [
+      "strain_torque_gauge_bridge",
+      "angular_speed_sensing"
+     ]
+    },
+    {
+     "id": "plc_ladder_logic_sequencing",
+     "name": "Sequential control with PLC ladder logic",
+     "source": "syllabus"
+    }
+   ]
+  }
+ ]
+}

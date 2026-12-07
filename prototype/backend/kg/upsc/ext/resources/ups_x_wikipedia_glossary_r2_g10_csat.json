@@ -1,0 +1,263 @@
+{
+ "course": {
+  "id": "ups_x_wikipedia_glossary_r2_g10_csat",
+  "name": "Wikipedia glossary R2 (G10 - CSAT)",
+  "url": "https://en.wikipedia.org/",
+  "licence": "CC-BY-SA-4.0",
+  "item": null
+ },
+ "resources": [
+  {
+   "id": "ups_r_8dec7944a6c9",
+   "title": "Combination",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://en.wikipedia.org/wiki/Combination",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_8dec7944a6c9",
+   "covers": [
+    {
+     "skill": "ups_counting",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_f4bd8a837b47",
+   "title": "Compound interest",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://en.wikipedia.org/wiki/Compound_interest",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f4bd8a837b47",
+   "covers": [
+    {
+     "skill": "ups_percentages_ratios",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_70e2d4120eb0",
+   "title": "Critical thinking",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://en.wikipedia.org/wiki/Critical_thinking",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_70e2d4120eb0",
+   "covers": [
+    {
+     "skill": "ups_argument_assumptions",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_reading_inference",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_c406fe9919ea",
+   "title": "Deductive reasoning",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://en.wikipedia.org/wiki/Deductive_reasoning",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_c406fe9919ea",
+   "covers": [
+    {
+     "skill": "ups_argument_assumptions",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_reading_inference",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_dbcc3e8656ef",
+   "title": "Inductive reasoning",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://en.wikipedia.org/wiki/Inductive_reasoning",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_dbcc3e8656ef",
+   "covers": [
+    {
+     "skill": "ups_argument_assumptions",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_reading_inference",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_366c20dcb3b3",
+   "title": "Inference",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://en.wikipedia.org/wiki/Inference",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_366c20dcb3b3",
+   "covers": [
+    {
+     "skill": "ups_reading_inference",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_argument_assumptions",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_5af503515ec3",
+   "title": "Logical consequence",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://en.wikipedia.org/wiki/Logical_consequence",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_5af503515ec3",
+   "covers": [
+    {
+     "skill": "ups_argument_assumptions",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_reading_inference",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_c1789880cc05",
+   "title": "Logical puzzle",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://en.wikipedia.org/wiki/Logical_puzzle",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_c1789880cc05",
+   "covers": [
+    {
+     "skill": "ups_logical_puzzles",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_a21bf4e9ac50",
+   "title": "Permutation",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://en.wikipedia.org/wiki/Permutation",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_a21bf4e9ac50",
+   "covers": [
+    {
+     "skill": "ups_counting",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_eaaacbb83c02",
+   "title": "Ratio",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://en.wikipedia.org/wiki/Ratio",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_eaaacbb83c02",
+   "covers": [
+    {
+     "skill": "ups_percentages_ratios",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_897c743f41a5",
+   "title": "Reading comprehension",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://en.wikipedia.org/wiki/Reading_comprehension",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_897c743f41a5",
+   "covers": [
+    {
+     "skill": "ups_reading_inference",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_b59bb6940286",
+   "title": "Syllogism",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://en.wikipedia.org/wiki/Syllogism",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_b59bb6940286",
+   "covers": [
+    {
+     "skill": "ups_argument_assumptions",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_logical_puzzles",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  }
+ ]
+}

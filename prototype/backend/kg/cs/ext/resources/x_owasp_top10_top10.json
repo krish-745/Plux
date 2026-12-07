@@ -1,0 +1,290 @@
+{
+ "course": {
+  "id": "x_owasp_top10_top10",
+  "name": "OWASP Top 10 (2025)",
+  "url": null,
+  "licence": null,
+  "item": "owasp_top10:top10"
+ },
+ "resources": [
+  {
+   "id": "r_71e4b9124e76",
+   "title": "0x00 2025 Introduction",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/OWASP/Top10/blob/3a31f35346c3f4e90f350395124382fa53af2afe/2025/docs/en/0x00_2025-Introduction.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_71e4b9124e76",
+   "covers": [
+    {
+     "skill": "x_owasp_top_10",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6bc3550cc066",
+   "title": "0x02 2025 What are Application Security Risks",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/OWASP/Top10/blob/3a31f35346c3f4e90f350395124382fa53af2afe/2025/docs/en/0x02_2025-What_are_Application_Security_Risks.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_6bc3550cc066",
+   "covers": [
+    {
+     "skill": "x_owasp_top_10",
+     "w": 0.5
+    },
+    {
+     "skill": "risk_analysis",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d6ebc4e65422",
+   "title": "A01 2025 Broken Access Control",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/OWASP/Top10/blob/3a31f35346c3f4e90f350395124382fa53af2afe/2025/docs/en/A01_2025-Broken_Access_Control.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_d6ebc4e65422",
+   "covers": [
+    {
+     "skill": "access_control_models",
+     "w": 0.7
+    },
+    {
+     "skill": "x_auth_security_rbac",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0df66f6c3e23",
+   "title": "A02 2025 Security Misconfiguration",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/OWASP/Top10/blob/3a31f35346c3f4e90f350395124382fa53af2afe/2025/docs/en/A02_2025-Security_Misconfiguration.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_0df66f6c3e23",
+   "covers": [
+    {
+     "skill": "x_owasp_top_10",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_43d7da6637dc",
+   "title": "A04 2025 Cryptographic Failures",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/OWASP/Top10/blob/3a31f35346c3f4e90f350395124382fa53af2afe/2025/docs/en/A04_2025-Cryptographic_Failures.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_43d7da6637dc",
+   "covers": [
+    {
+     "skill": "x_symmetric_asymmetric_encryption",
+     "w": 0.4
+    },
+    {
+     "skill": "x_owasp_top_10",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d617676bd8d0",
+   "title": "A05 2025 Injection",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/OWASP/Top10/blob/3a31f35346c3f4e90f350395124382fa53af2afe/2025/docs/en/A05_2025-Injection.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_d617676bd8d0",
+   "covers": [
+    {
+     "skill": "injection_attacks",
+     "w": 0.7
+    },
+    {
+     "skill": "x_owasp_top_10",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9f98e0c8f055",
+   "title": "A07 2025 Authentication Failures",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/OWASP/Top10/blob/3a31f35346c3f4e90f350395124382fa53af2afe/2025/docs/en/A07_2025-Authentication_Failures.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_9f98e0c8f055",
+   "covers": [
+    {
+     "skill": "password_authentication",
+     "w": 0.5
+    },
+    {
+     "skill": "x_owasp_top_10",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_87121126d307",
+   "title": "A09 2025 Security Logging and Alerting Failures",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/OWASP/Top10/blob/3a31f35346c3f4e90f350395124382fa53af2afe/2025/docs/en/A09_2025-Security_Logging_and_Alerting_Failures.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_87121126d307",
+   "covers": [
+    {
+     "skill": "x_observability_logging",
+     "w": 0.7
+    },
+    {
+     "skill": "x_log_analysis",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1e0583753058",
+   "title": "A10 2025 Mishandling of Exceptional Conditions",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/OWASP/Top10/blob/3a31f35346c3f4e90f350395124382fa53af2afe/2025/docs/en/A10_2025-Mishandling_of_Exceptional_Conditions.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_1e0583753058",
+   "covers": [
+    {
+     "skill": "secure_programming",
+     "w": 0.4
+    },
+    {
+     "skill": "x_owasp_top_10",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d0401894e114",
+   "title": "X01 2025 Next Steps",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/OWASP/Top10/blob/3a31f35346c3f4e90f350395124382fa53af2afe/2025/docs/en/X01_2025-Next_Steps.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_d0401894e114",
+   "covers": [
+    {
+     "skill": "x_rate_limiter",
+     "w": 0.3
+    },
+    {
+     "skill": "x_owasp_top_10",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3739748e2cb7",
+   "title": "A08 2025 Software or Data Integrity Failures",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/OWASP/Top10/blob/3a31f35346c3f4e90f350395124382fa53af2afe/2025/docs/en/A08_2025-Software_or_Data_Integrity_Failures.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_3739748e2cb7",
+   "covers": [
+    {
+     "skill": "x_owasp_top_10",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d4108c04991e",
+   "title": "A03 2025 Software Supply Chain Failures",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/OWASP/Top10/blob/3a31f35346c3f4e90f350395124382fa53af2afe/2025/docs/en/A03_2025-Software_Supply_Chain_Failures.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_d4108c04991e",
+   "covers": [
+    {
+     "skill": "x_owasp_top_10",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e2b2f572b43e",
+   "title": "A06 2025 Insecure Design",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/OWASP/Top10/blob/3a31f35346c3f4e90f350395124382fa53af2afe/2025/docs/en/A06_2025-Insecure_Design.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_e2b2f572b43e",
+   "covers": [
+    {
+     "skill": "x_owasp_top_10",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

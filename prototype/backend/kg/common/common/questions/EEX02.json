@@ -1,0 +1,5387 @@
+{
+ "stems": [
+  {
+   "id": "q_eex02_mse2025_c467f3_s2",
+   "from_source": "src_c467f3a379f3",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_eex02_mse2025_c467f3_s3",
+   "from_source": "src_c467f3a379f3",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_eex02_mse2025_c467f3_s5",
+   "from_source": "src_c467f3a379f3",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_eex02_mse2025_c467f3_s8",
+   "from_source": "src_c467f3a379f3",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_eex02_mse2026_53f85b_s4",
+   "from_source": "src_53f85b973e68",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_eex02_mse2026_53f85b_s5",
+   "from_source": "src_53f85b973e68",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_eex02_mse_66247f_s16",
+   "from_source": "src_66247fcf6303",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_eex02_mse_66247f_s17",
+   "from_source": "src_66247fcf6303",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_eex02_ese2025_784b41_s1",
+   "from_source": "src_784b41906207",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_eex02_ese2025_784b41_s2",
+   "from_source": "src_784b41906207",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_eex02_ese2025_784b41_s3",
+   "from_source": "src_784b41906207",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_eex02_ese2025_416bc1_s14_17",
+   "from_source": "src_416bc165b549",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_eex02_ese2025_416bc1_sq4",
+   "from_source": "src_416bc165b549",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_eex02_mse2025_7ad569_s4",
+   "from_source": "src_7ad569678e70",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_eex02_mse2025_7ad569_s5",
+   "from_source": "src_7ad569678e70",
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "q_eex02_mse2025_c467f3_1",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_c467f3a379f3",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "1",
+   "marks": 4,
+   "paper_marks": 40,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "nodal_mesh_analysis",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse2025_c467f3_2_ii",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_c467f3a379f3",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "2(ii)",
+   "marks": 2,
+   "paper_marks": 40,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_mse2025_c467f3_s2",
+   "tests": [
+    {
+     "skill": "thevenin_norton",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse2025_c467f3_3_i",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_c467f3a379f3",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "3(i)",
+   "marks": 4,
+   "paper_marks": 40,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_mse2025_c467f3_s3",
+   "tests": [
+    {
+     "skill": "transient_response",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse2025_c467f3_3_ii",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_c467f3a379f3",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "3(ii)",
+   "marks": 2,
+   "paper_marks": 40,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_mse2025_c467f3_s3",
+   "tests": [
+    {
+     "skill": "transient_response",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse2025_c467f3_4",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_c467f3a379f3",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "4",
+   "marks": 4,
+   "paper_marks": 40,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "ac_power",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse2025_c467f3_5_i",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_c467f3a379f3",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "5(i)",
+   "marks": 3,
+   "paper_marks": 40,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_mse2025_c467f3_s5",
+   "tests": [
+    {
+     "skill": "rlc_resonance",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse2025_c467f3_5_ii",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_c467f3a379f3",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "5(ii)",
+   "marks": 2,
+   "paper_marks": 40,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_mse2025_c467f3_s5",
+   "tests": [
+    {
+     "skill": "rlc_resonance",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse2025_c467f3_5_iii",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_c467f3a379f3",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "5(iii)",
+   "marks": 2,
+   "paper_marks": 40,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_mse2025_c467f3_s5",
+   "tests": [
+    {
+     "skill": "rlc_resonance",
+     "w": 0.5
+    },
+    {
+     "skill": "ac_power",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse2025_c467f3_5_iv",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_c467f3a379f3",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "5(iv)",
+   "marks": 3,
+   "paper_marks": 40,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_mse2025_c467f3_s5",
+   "tests": [
+    {
+     "skill": "ac_power",
+     "w": 0.5
+    },
+    {
+     "skill": "rlc_resonance",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse2025_c467f3_6",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_c467f3a379f3",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "6",
+   "marks": 2,
+   "paper_marks": 40,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "ac_power",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse2025_c467f3_7",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_c467f3a379f3",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "7",
+   "marks": 6,
+   "paper_marks": 40,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "nodal_mesh_analysis",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse2025_c467f3_8_i",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_c467f3a379f3",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "8(i)",
+   "marks": 2,
+   "paper_marks": 40,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_mse2025_c467f3_s8",
+   "tests": [
+    {
+     "skill": "thevenin_norton",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse2025_c467f3_8_ii",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_c467f3a379f3",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "8(ii)",
+   "marks": 2,
+   "paper_marks": 40,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_mse2025_c467f3_s8",
+   "tests": [
+    {
+     "skill": "thevenin_norton",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse2026_53f85b_1",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_53f85b973e68",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "1",
+   "marks": 6,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "impedance_admittance",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse2026_53f85b_2",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_53f85b973e68",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "2",
+   "marks": 6,
+   "paper_marks": 30,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "ac_power",
+     "w": 0.6
+    },
+    {
+     "skill": "thevenin_norton",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse2026_53f85b_4_a",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_53f85b973e68",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "4(a)",
+   "marks": null,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_mse2026_53f85b_s4",
+   "tests": [
+    {
+     "skill": "ac_power",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse2026_53f85b_4_b",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_53f85b973e68",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "4(b)",
+   "marks": null,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_mse2026_53f85b_s4",
+   "tests": [
+    {
+     "skill": "ac_power",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse2026_53f85b_4_c",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_53f85b973e68",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "4(c)",
+   "marks": null,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_mse2026_53f85b_s4",
+   "tests": [
+    {
+     "skill": "ac_power",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse2026_53f85b_4_d",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_53f85b973e68",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "4(d)",
+   "marks": null,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_mse2026_53f85b_s4",
+   "tests": [
+    {
+     "skill": "ac_power",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse2026_53f85b_4_e",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_53f85b973e68",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "4(e)",
+   "marks": null,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_mse2026_53f85b_s4",
+   "tests": [
+    {
+     "skill": "phasors",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse2026_53f85b_4_f",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_53f85b973e68",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "4(f)",
+   "marks": null,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_mse2026_53f85b_s4",
+   "tests": [
+    {
+     "skill": "impedance_admittance",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse2026_53f85b_5_a",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_53f85b973e68",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "5(a)",
+   "marks": null,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_mse2026_53f85b_s5",
+   "tests": [
+    {
+     "skill": "transformers",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse2026_53f85b_5_b",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_53f85b973e68",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "5(b)",
+   "marks": null,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_mse2026_53f85b_s5",
+   "tests": [
+    {
+     "skill": "transformers",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse2026_53f85b_5_c",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_53f85b973e68",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "5(c)",
+   "marks": null,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_mse2026_53f85b_s5",
+   "tests": [
+    {
+     "skill": "transformers",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse2026_53f85b_5_d",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_53f85b973e68",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "5(d)",
+   "marks": null,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_mse2026_53f85b_s5",
+   "tests": [
+    {
+     "skill": "transformers",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse2026_53f85b_5_e",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_53f85b973e68",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "5(e)",
+   "marks": null,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_mse2026_53f85b_s5",
+   "tests": [
+    {
+     "skill": "transformers",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse2026_53f85b_5_f",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_53f85b973e68",
+   "exam": "MSE",
+   "year": 2026,
+   "number": "5(f)",
+   "marks": null,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_mse2026_53f85b_s5",
+   "tests": [
+    {
+     "skill": "transformers",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse_66247f_1",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_66247fcf6303",
+   "exam": "MSE",
+   "year": null,
+   "number": "1",
+   "marks": 1,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "pn_diode_zener",
+     "w": 0.6
+    },
+    {
+     "skill": "kirchhoff_laws",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse_66247f_2",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_66247fcf6303",
+   "exam": "MSE",
+   "year": null,
+   "number": "2",
+   "marks": 1,
+   "paper_marks": 30,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bjt_operation_biasing",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse_66247f_3",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_66247fcf6303",
+   "exam": "MSE",
+   "year": null,
+   "number": "3",
+   "marks": 1,
+   "paper_marks": 30,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bjt_operation_biasing",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse_66247f_4",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_66247fcf6303",
+   "exam": "MSE",
+   "year": null,
+   "number": "4",
+   "marks": 1,
+   "paper_marks": 30,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bjt_operation_biasing",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse_66247f_5",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_66247fcf6303",
+   "exam": "MSE",
+   "year": null,
+   "number": "5",
+   "marks": 1,
+   "paper_marks": 30,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bjt_operation_biasing",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse_66247f_6",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_66247fcf6303",
+   "exam": "MSE",
+   "year": null,
+   "number": "6",
+   "marks": 1,
+   "paper_marks": 30,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bjt_operation_biasing",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse_66247f_7",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_66247fcf6303",
+   "exam": "MSE",
+   "year": null,
+   "number": "7",
+   "marks": 1,
+   "paper_marks": 30,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "rectifiers",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse_66247f_8",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_66247fcf6303",
+   "exam": "MSE",
+   "year": null,
+   "number": "8",
+   "marks": 1,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "pn_diode_zener",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse_66247f_9",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_66247fcf6303",
+   "exam": "MSE",
+   "year": null,
+   "number": "9",
+   "marks": 1,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bjt_operation_biasing",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse_66247f_10",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_66247fcf6303",
+   "exam": "MSE",
+   "year": null,
+   "number": "10",
+   "marks": 1,
+   "paper_marks": 30,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "rectifiers",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse_66247f_11",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_66247fcf6303",
+   "exam": "MSE",
+   "year": null,
+   "number": "11",
+   "marks": 1,
+   "paper_marks": 30,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "logic_gates",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse_66247f_12",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_66247fcf6303",
+   "exam": "MSE",
+   "year": null,
+   "number": "12",
+   "marks": 1,
+   "paper_marks": 30,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "logic_gates",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse_66247f_13",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_66247fcf6303",
+   "exam": "MSE",
+   "year": null,
+   "number": "13",
+   "marks": 1,
+   "paper_marks": 30,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "opamp_ideal_model",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse_66247f_14",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_66247fcf6303",
+   "exam": "MSE",
+   "year": null,
+   "number": "14",
+   "marks": 1,
+   "paper_marks": 30,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "opamp_ideal_model",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse_66247f_15",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_66247fcf6303",
+   "exam": "MSE",
+   "year": null,
+   "number": "15",
+   "marks": 1,
+   "paper_marks": 30,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bjt_operation_biasing",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse_66247f_17_a",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_66247fcf6303",
+   "exam": "MSE",
+   "year": null,
+   "number": "17(a)",
+   "marks": 4,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_mse_66247f_s17",
+   "tests": [
+    {
+     "skill": "mosfet",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse_66247f_17_b",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_66247fcf6303",
+   "exam": "MSE",
+   "year": null,
+   "number": "17(b)",
+   "marks": 3,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_mse_66247f_s17",
+   "tests": [
+    {
+     "skill": "mosfet",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_assignment_2ee655_1",
+   "course_id": "EEX02",
+   "source_kind": "assignment",
+   "from_source": "src_2ee6554b5ef8",
+   "exam": "Assignment",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "nodal_mesh_analysis",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_assignment_2ee655_2",
+   "course_id": "EEX02",
+   "source_kind": "assignment",
+   "from_source": "src_2ee6554b5ef8",
+   "exam": "Assignment",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "kirchhoff_laws",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_assignment_2ee655_3",
+   "course_id": "EEX02",
+   "source_kind": "assignment",
+   "from_source": "src_2ee6554b5ef8",
+   "exam": "Assignment",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "nodal_mesh_analysis",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_assignment_2ee655_4",
+   "course_id": "EEX02",
+   "source_kind": "assignment",
+   "from_source": "src_2ee6554b5ef8",
+   "exam": "Assignment",
+   "year": null,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "nodal_mesh_analysis",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_assignment_2ee655_6",
+   "course_id": "EEX02",
+   "source_kind": "assignment",
+   "from_source": "src_2ee6554b5ef8",
+   "exam": "Assignment",
+   "year": null,
+   "number": "6",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "nodal_mesh_analysis",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_assignment_2ee655_7",
+   "course_id": "EEX02",
+   "source_kind": "assignment",
+   "from_source": "src_2ee6554b5ef8",
+   "exam": "Assignment",
+   "year": null,
+   "number": "7",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "nodal_mesh_analysis",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_assignment_2ee655_8",
+   "course_id": "EEX02",
+   "source_kind": "assignment",
+   "from_source": "src_2ee6554b5ef8",
+   "exam": "Assignment",
+   "year": null,
+   "number": "8",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "nodal_mesh_analysis",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_assignment_2ee655_9",
+   "course_id": "EEX02",
+   "source_kind": "assignment",
+   "from_source": "src_2ee6554b5ef8",
+   "exam": "Assignment",
+   "year": null,
+   "number": "9",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "nodal_mesh_analysis",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_assignment_1e23c5_2",
+   "course_id": "EEX02",
+   "source_kind": "assignment",
+   "from_source": "src_1e23c5a82db1",
+   "exam": "Assignment",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "thevenin_norton",
+     "w": 0.5
+    },
+    {
+     "skill": "superposition_source_transformation",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_assignment_1e23c5_3",
+   "course_id": "EEX02",
+   "source_kind": "assignment",
+   "from_source": "src_1e23c5a82db1",
+   "exam": "Assignment",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "thevenin_norton",
+     "w": 0.5
+    },
+    {
+     "skill": "superposition_source_transformation",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_assignment_1e23c5_6",
+   "course_id": "EEX02",
+   "source_kind": "assignment",
+   "from_source": "src_1e23c5a82db1",
+   "exam": "Assignment",
+   "year": null,
+   "number": "6",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "thevenin_norton",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_assignment_1e23c5_7",
+   "course_id": "EEX02",
+   "source_kind": "assignment",
+   "from_source": "src_1e23c5a82db1",
+   "exam": "Assignment",
+   "year": null,
+   "number": "7",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "thevenin_norton",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_assignment_1e23c5_8",
+   "course_id": "EEX02",
+   "source_kind": "assignment",
+   "from_source": "src_1e23c5a82db1",
+   "exam": "Assignment",
+   "year": null,
+   "number": "8",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "thevenin_norton",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_assignment_aa7906_1",
+   "course_id": "EEX02",
+   "source_kind": "assignment",
+   "from_source": "src_aa7906defc92",
+   "exam": "Assignment",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "transient_response",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_assignment_aa7906_2",
+   "course_id": "EEX02",
+   "source_kind": "assignment",
+   "from_source": "src_aa7906defc92",
+   "exam": "Assignment",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "transient_response",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_assignment_aa7906_3",
+   "course_id": "EEX02",
+   "source_kind": "assignment",
+   "from_source": "src_aa7906defc92",
+   "exam": "Assignment",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "transient_response",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_assignment_aa7906_4",
+   "course_id": "EEX02",
+   "source_kind": "assignment",
+   "from_source": "src_aa7906defc92",
+   "exam": "Assignment",
+   "year": null,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "transient_response",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_assignment_aa7906_5",
+   "course_id": "EEX02",
+   "source_kind": "assignment",
+   "from_source": "src_aa7906defc92",
+   "exam": "Assignment",
+   "year": null,
+   "number": "5",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "transient_response",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_assignment_aa7906_6",
+   "course_id": "EEX02",
+   "source_kind": "assignment",
+   "from_source": "src_aa7906defc92",
+   "exam": "Assignment",
+   "year": null,
+   "number": "6",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "phasors",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_assignment_aa7906_7",
+   "course_id": "EEX02",
+   "source_kind": "assignment",
+   "from_source": "src_aa7906defc92",
+   "exam": "Assignment",
+   "year": null,
+   "number": "7",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "transient_response",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_assignment_aa7906_8",
+   "course_id": "EEX02",
+   "source_kind": "assignment",
+   "from_source": "src_aa7906defc92",
+   "exam": "Assignment",
+   "year": null,
+   "number": "8",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "ac_power",
+     "w": 0.5
+    },
+    {
+     "skill": "phasors",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_assignment_aa7906_9",
+   "course_id": "EEX02",
+   "source_kind": "assignment",
+   "from_source": "src_aa7906defc92",
+   "exam": "Assignment",
+   "year": null,
+   "number": "9",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "ac_power",
+     "w": 0.5
+    },
+    {
+     "skill": "phasors",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_assignment_aa7906_10",
+   "course_id": "EEX02",
+   "source_kind": "assignment",
+   "from_source": "src_aa7906defc92",
+   "exam": "Assignment",
+   "year": null,
+   "number": "10",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "phasors",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_ese2025_784b41_1_i",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_784b41906207",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "1(I)",
+   "marks": 1,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_ese2025_784b41_s1",
+   "tests": [
+    {
+     "skill": "circuit_elements",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_ese2025_784b41_1_ii",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_784b41906207",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "1(II)",
+   "marks": 1,
+   "paper_marks": 60,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_ese2025_784b41_s1",
+   "tests": [
+    {
+     "skill": "thevenin_norton",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_ese2025_784b41_1_iii",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_784b41906207",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "1(III)",
+   "marks": 1,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_ese2025_784b41_s1",
+   "tests": [
+    {
+     "skill": "circuit_elements",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_ese2025_784b41_1_iv",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_784b41906207",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "1(IV)",
+   "marks": 1,
+   "paper_marks": 60,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_ese2025_784b41_s1",
+   "tests": [
+    {
+     "skill": "transient_response",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_ese2025_784b41_1_v",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_784b41906207",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "1(V)",
+   "marks": 1,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_ese2025_784b41_s1",
+   "tests": [
+    {
+     "skill": "transient_response",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_ese2025_784b41_1_vi",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_784b41906207",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "1(VI)",
+   "marks": 1,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_ese2025_784b41_s1",
+   "tests": [
+    {
+     "skill": "phasors",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_ese2025_784b41_1_vii",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_784b41906207",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "1(VII)",
+   "marks": 1,
+   "paper_marks": 60,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_ese2025_784b41_s1",
+   "tests": [
+    {
+     "skill": "phasors",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_ese2025_784b41_1_viii",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_784b41906207",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "1(VIII)",
+   "marks": 1,
+   "paper_marks": 60,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_ese2025_784b41_s1",
+   "tests": [
+    {
+     "skill": "ac_power",
+     "w": 0.7
+    },
+    {
+     "skill": "impedance_admittance",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_ese2025_784b41_1_ix",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_784b41906207",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "1(IX)",
+   "marks": 1,
+   "paper_marks": 60,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_ese2025_784b41_s1",
+   "tests": [
+    {
+     "skill": "semiconductor_carriers",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_ese2025_784b41_1_x",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_784b41906207",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "1(X)",
+   "marks": 1,
+   "paper_marks": 60,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_ese2025_784b41_s1",
+   "tests": [
+    {
+     "skill": "pn_diode_zener",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_ese2025_784b41_1_xi",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_784b41906207",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "1(XI)",
+   "marks": 1,
+   "paper_marks": 60,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_ese2025_784b41_s1",
+   "tests": [
+    {
+     "skill": "bjt_operation_biasing",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_ese2025_784b41_1_xiii",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_784b41906207",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "1(XIII)",
+   "marks": 1,
+   "paper_marks": 60,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_ese2025_784b41_s1",
+   "tests": [
+    {
+     "skill": "small_signal_amplifiers",
+     "w": 0.6
+    },
+    {
+     "skill": "bjt_operation_biasing",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_ese2025_784b41_1_xiv",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_784b41906207",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "1(XIV)",
+   "marks": 1,
+   "paper_marks": 60,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_ese2025_784b41_s1",
+   "tests": [
+    {
+     "skill": "opamp_linear_circuits",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_ese2025_784b41_1_xv",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_784b41906207",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "1(XV)",
+   "marks": 1,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_ese2025_784b41_s1",
+   "tests": [
+    {
+     "skill": "base_conversion",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_ese2025_784b41_1_xvi",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_784b41906207",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "1(XVI)",
+   "marks": 1,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_ese2025_784b41_s1",
+   "tests": [
+    {
+     "skill": "boolean_algebra_laws",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_ese2025_784b41_1_xvii",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_784b41906207",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "1(XVII)",
+   "marks": 1,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_ese2025_784b41_s1",
+   "tests": [
+    {
+     "skill": "boolean_algebra_laws",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_ese2025_784b41_1_xviii",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_784b41906207",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "1(XVIII)",
+   "marks": 1,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_ese2025_784b41_s1",
+   "tests": [
+    {
+     "skill": "sop_pos_forms",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_ese2025_784b41_1_xix",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_784b41906207",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "1(XIX)",
+   "marks": 1,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_ese2025_784b41_s1",
+   "tests": [
+    {
+     "skill": "base_conversion",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_ese2025_784b41_1_xx",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_784b41906207",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "1(XX)",
+   "marks": 1,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_ese2025_784b41_s1",
+   "tests": [
+    {
+     "skill": "bjt_operation_biasing",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_ese2025_784b41_2_i",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_784b41906207",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "2(I)",
+   "marks": 3,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_ese2025_784b41_s2",
+   "tests": [
+    {
+     "skill": "kirchhoff_laws",
+     "w": 0.5
+    },
+    {
+     "skill": "nodal_mesh_analysis",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_ese2025_784b41_2_v",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_784b41906207",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "2(V)",
+   "marks": 3,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_ese2025_784b41_s2",
+   "tests": [
+    {
+     "skill": "kmap_minimization",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_ese2025_784b41_3_iii",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_784b41906207",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "3(III)",
+   "marks": 5,
+   "paper_marks": 60,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_ese2025_784b41_s3",
+   "tests": [
+    {
+     "skill": "rectifiers",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_ese2025_784b41_3_iv",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_784b41906207",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "3(IV)",
+   "marks": 5,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_ese2025_784b41_s3",
+   "tests": [
+    {
+     "skill": "small_signal_amplifiers",
+     "w": 0.6
+    },
+    {
+     "skill": "bjt_operation_biasing",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_ese2025_784b41_3_v",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_784b41906207",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "3(V)",
+   "marks": 5,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_ese2025_784b41_s3",
+   "tests": [
+    {
+     "skill": "kmap_minimization",
+     "w": 0.6
+    },
+    {
+     "skill": "sop_pos_forms",
+     "w": 0.2
+    },
+    {
+     "skill": "logic_gates",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_quiz2025_350efa_a1",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_350efa0e5ed0",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "A1",
+   "marks": 1,
+   "paper_marks": 10,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bjt_operation_biasing",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_quiz2025_350efa_a2",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_350efa0e5ed0",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "A2",
+   "marks": 1,
+   "paper_marks": 10,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "rectifiers",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_quiz2025_350efa_a3",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_350efa0e5ed0",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "A3",
+   "marks": 1,
+   "paper_marks": 10,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "rectifiers",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_quiz2025_350efa_a4",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_350efa0e5ed0",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "A4",
+   "marks": 1,
+   "paper_marks": 10,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "opamp_ideal_model",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_quiz2025_350efa_a5",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_350efa0e5ed0",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "A5",
+   "marks": 1,
+   "paper_marks": 10,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "opamp_linear_circuits",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_quiz2025_350efa_a6",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_350efa0e5ed0",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "A6",
+   "marks": 1,
+   "paper_marks": 10,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bjt_operation_biasing",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_quiz2025_350efa_a7",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_350efa0e5ed0",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "A7",
+   "marks": 1,
+   "paper_marks": 10,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bjt_operation_biasing",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_quiz2025_350efa_a8",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_350efa0e5ed0",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "A8",
+   "marks": 1,
+   "paper_marks": 10,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bjt_operation_biasing",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_quiz2025_350efa_a9",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_350efa0e5ed0",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "A9",
+   "marks": 1,
+   "paper_marks": 10,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bjt_operation_biasing",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_quiz2025_350efa_a10",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_350efa0e5ed0",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "A10",
+   "marks": 1,
+   "paper_marks": 10,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "opamp_linear_circuits",
+     "w": 0.6
+    },
+    {
+     "skill": "opamp_ideal_model",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_quiz2025_350efa_b1",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_350efa0e5ed0",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "B1",
+   "marks": 1,
+   "paper_marks": 10,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bjt_operation_biasing",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_quiz2025_350efa_b2",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_350efa0e5ed0",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "B2",
+   "marks": 1,
+   "paper_marks": 10,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "rectifiers",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_quiz2025_350efa_b3",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_350efa0e5ed0",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "B3",
+   "marks": 1,
+   "paper_marks": 10,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "rectifiers",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_quiz2025_350efa_b4",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_350efa0e5ed0",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "B4",
+   "marks": 1,
+   "paper_marks": 10,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "opamp_ideal_model",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_quiz2025_350efa_b5",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_350efa0e5ed0",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "B5",
+   "marks": 1,
+   "paper_marks": 10,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "opamp_linear_circuits",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_quiz2025_350efa_b6",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_350efa0e5ed0",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "B6",
+   "marks": 1,
+   "paper_marks": 10,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bjt_operation_biasing",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_quiz2025_350efa_b7",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_350efa0e5ed0",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "B7",
+   "marks": 1,
+   "paper_marks": 10,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bjt_operation_biasing",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_quiz2025_350efa_b8",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_350efa0e5ed0",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "B8",
+   "marks": 1,
+   "paper_marks": 10,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bjt_operation_biasing",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_quiz2025_350efa_b9",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_350efa0e5ed0",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "B9",
+   "marks": 1,
+   "paper_marks": 10,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bjt_operation_biasing",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_quiz2025_350efa_b10",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_350efa0e5ed0",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "B10",
+   "marks": 1,
+   "paper_marks": 10,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "opamp_linear_circuits",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_lab2022_720998_1",
+   "course_id": "EEX02",
+   "source_kind": "assignment",
+   "from_source": "src_7209985403de",
+   "exam": "Lab",
+   "year": 2022,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "transient_response",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_ese2025_416bc1_1",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_416bc165b549",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "1",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "rectifiers",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_ese2025_416bc1_2",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_416bc165b549",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "2",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "rectifiers",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_ese2025_416bc1_3",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_416bc165b549",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "3",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "base_conversion",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_ese2025_416bc1_4",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_416bc165b549",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "4",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "base_conversion",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_ese2025_416bc1_5",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_416bc165b549",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "5",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "boolean_algebra_laws",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_ese2025_416bc1_6",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_416bc165b549",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "6",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "rectifiers",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_ese2025_416bc1_7",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_416bc165b549",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "7",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "sop_pos_forms",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_ese2025_416bc1_8",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_416bc165b549",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "8",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bjt_operation_biasing",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_ese2025_416bc1_9",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_416bc165b549",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "9",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "combinational_design_process",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_ese2025_416bc1_10",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_416bc165b549",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "10",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "base_conversion",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_ese2025_416bc1_11",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_416bc165b549",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "11",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "kmap_minimization",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_ese2025_416bc1_12",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_416bc165b549",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "12",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "mux_demux",
+     "w": 0.6
+    },
+    {
+     "skill": "sop_pos_forms",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_ese2025_416bc1_13",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_416bc165b549",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "13",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "opamp_linear_circuits",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_ese2025_416bc1_14",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_416bc165b549",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "14",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_ese2025_416bc1_s14_17",
+   "tests": [
+    {
+     "skill": "bjt_operation_biasing",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_ese2025_416bc1_15",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_416bc165b549",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "15",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_ese2025_416bc1_s14_17",
+   "tests": [
+    {
+     "skill": "bjt_operation_biasing",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_ese2025_416bc1_16",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_416bc165b549",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "16",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_ese2025_416bc1_s14_17",
+   "tests": [
+    {
+     "skill": "bjt_operation_biasing",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_ese2025_416bc1_17",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_416bc165b549",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "17",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_ese2025_416bc1_s14_17",
+   "tests": [
+    {
+     "skill": "bjt_operation_biasing",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_ese2025_416bc1_18",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_416bc165b549",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "18",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "opamp_linear_circuits",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_ese2025_416bc1_19",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_416bc165b549",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "19",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "logic_gates",
+     "w": 0.6
+    },
+    {
+     "skill": "boolean_algebra_laws",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_ese2025_416bc1_20",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_416bc165b549",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "20",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "kmap_minimization",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_ese2025_416bc1_q1",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_416bc165b549",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "Q1",
+   "marks": 5,
+   "paper_marks": 40,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bjt_operation_biasing",
+     "w": 0.8
+    },
+    {
+     "skill": "kirchhoff_laws",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_ese2025_416bc1_q3",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_416bc165b549",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "Q3",
+   "marks": 5,
+   "paper_marks": 40,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "clippers_clampers",
+     "w": 0.8
+    },
+    {
+     "skill": "rectifiers",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_ese2025_416bc1_q4_a",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_416bc165b549",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "Q4(a)",
+   "marks": null,
+   "paper_marks": 40,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_ese2025_416bc1_sq4",
+   "tests": [
+    {
+     "skill": "mux_demux",
+     "w": 0.8
+    },
+    {
+     "skill": "sop_pos_forms",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_ese2025_416bc1_q4_b",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_416bc165b549",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "Q4(b)",
+   "marks": null,
+   "paper_marks": 40,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_ese2025_416bc1_sq4",
+   "tests": [
+    {
+     "skill": "mux_demux",
+     "w": 0.7
+    },
+    {
+     "skill": "combinational_design_process",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse2025_7ad569_1",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_7ad569678e70",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "1",
+   "marks": 4,
+   "paper_marks": 70,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "superposition_source_transformation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse2025_7ad569_2",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_7ad569678e70",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "2",
+   "marks": 4,
+   "paper_marks": 70,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "rotating_machines",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse2025_7ad569_3",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_7ad569678e70",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "3",
+   "marks": 4,
+   "paper_marks": 70,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "three_phase_circuits",
+     "w": 0.7
+    },
+    {
+     "skill": "impedance_admittance",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse2025_7ad569_4_a",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_7ad569678e70",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "4(a)",
+   "marks": null,
+   "paper_marks": 70,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_mse2025_7ad569_s4",
+   "tests": [
+    {
+     "skill": "phasors",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse2025_7ad569_4_b",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_7ad569678e70",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "4(b)",
+   "marks": null,
+   "paper_marks": 70,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_mse2025_7ad569_s4",
+   "tests": [
+    {
+     "skill": "phasors",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse2025_7ad569_4_c",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_7ad569678e70",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "4(c)",
+   "marks": null,
+   "paper_marks": 70,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_mse2025_7ad569_s4",
+   "tests": [
+    {
+     "skill": "phasors",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse2025_7ad569_5_a",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_7ad569678e70",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "5(a)",
+   "marks": null,
+   "paper_marks": 70,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_mse2025_7ad569_s5",
+   "tests": [
+    {
+     "skill": "impedance_admittance",
+     "w": 0.7
+    },
+    {
+     "skill": "phasors",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse2025_7ad569_5_b",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_7ad569678e70",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "5(b)",
+   "marks": null,
+   "paper_marks": 70,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_mse2025_7ad569_s5",
+   "tests": [
+    {
+     "skill": "impedance_admittance",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse2025_7ad569_5_c",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_7ad569678e70",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "5(c)",
+   "marks": null,
+   "paper_marks": 70,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_eex02_mse2025_7ad569_s5",
+   "tests": [
+    {
+     "skill": "ac_power",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse2025_7ad569_7",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_7ad569678e70",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "7",
+   "marks": 6,
+   "paper_marks": 70,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "rlc_resonance",
+     "w": 0.7
+    },
+    {
+     "skill": "ac_power",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse2025_7ad569_8",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_7ad569678e70",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "8",
+   "marks": 6,
+   "paper_marks": 70,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "rlc_resonance",
+     "w": 0.8
+    },
+    {
+     "skill": "impedance_admittance",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse2025_7ad569_9",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_7ad569678e70",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "9",
+   "marks": 6,
+   "paper_marks": 70,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "ac_power",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse2025_7ad569_11",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_7ad569678e70",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "11",
+   "marks": 8,
+   "paper_marks": 70,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "thevenin_norton",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_mse2025_7ad569_12",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_7ad569678e70",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "12",
+   "marks": 10,
+   "paper_marks": 70,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "transient_response",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_quiz_857198_1",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_85719894847e",
+   "exam": "Quiz",
+   "year": null,
+   "number": "1",
+   "marks": 2,
+   "paper_marks": 25,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "kirchhoff_laws",
+     "w": 0.7
+    },
+    {
+     "skill": "circuit_elements",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_quiz_857198_3",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_85719894847e",
+   "exam": "Quiz",
+   "year": null,
+   "number": "3",
+   "marks": 4,
+   "paper_marks": 25,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "nodal_mesh_analysis",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_quiz_857198_5",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_85719894847e",
+   "exam": "Quiz",
+   "year": null,
+   "number": "5",
+   "marks": 6,
+   "paper_marks": 25,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "transient_response",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_eex02_quiz_857198_6",
+   "course_id": "EEX02",
+   "source_kind": "pyq",
+   "from_source": "src_85719894847e",
+   "exam": "Quiz",
+   "year": null,
+   "number": "6",
+   "marks": 5,
+   "paper_marks": 25,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "thevenin_norton",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "n_eex02_0ca260_6ad14048_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_0ca2604c6029",
+   "derived_from": "n_eex02_0ca260_6ad14048",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "phasors",
+     "w": 0.6
+    },
+    {
+     "skill": "impedance_admittance",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_0ca260_920d5090_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_0ca2604c6029",
+   "derived_from": "n_eex02_0ca260_920d5090",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "phasors",
+     "w": 0.6
+    },
+    {
+     "skill": "impedance_admittance",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_0ca260_2367a4fe_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_0ca2604c6029",
+   "derived_from": "n_eex02_0ca260_2367a4fe",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "impedance_admittance",
+     "w": 0.6
+    },
+    {
+     "skill": "phasors",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_0ca260_d9b886ce_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_0ca2604c6029",
+   "derived_from": "n_eex02_0ca260_d9b886ce",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "impedance_admittance",
+     "w": 0.6
+    },
+    {
+     "skill": "phasors",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_0ca260_ea1be97d_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_0ca2604c6029",
+   "derived_from": "n_eex02_0ca260_ea1be97d",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "impedance_admittance",
+     "w": 0.6
+    },
+    {
+     "skill": "phasors",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_0ca260_d7bbf77c_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_0ca2604c6029",
+   "derived_from": "n_eex02_0ca260_d7bbf77c",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "impedance_admittance",
+     "w": 0.5
+    },
+    {
+     "skill": "phasors",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_0ca260_09411a4b_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_0ca2604c6029",
+   "derived_from": "n_eex02_0ca260_09411a4b",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "impedance_admittance",
+     "w": 0.75
+    },
+    {
+     "skill": "rlc_resonance",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_0ca260_2e5fb086_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_0ca2604c6029",
+   "derived_from": "n_eex02_0ca260_2e5fb086",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "impedance_admittance",
+     "w": 0.6
+    },
+    {
+     "skill": "phasors",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_0ca260_a212b76f_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_0ca2604c6029",
+   "derived_from": "n_eex02_0ca260_a212b76f",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "impedance_admittance",
+     "w": 0.5
+    },
+    {
+     "skill": "phasors",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_0ca260_f51c96f9_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_0ca2604c6029",
+   "derived_from": "n_eex02_0ca260_f51c96f9",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "impedance_admittance",
+     "w": 0.6
+    },
+    {
+     "skill": "phasors",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_0ca260_a4f15cf2_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_0ca2604c6029",
+   "derived_from": "n_eex02_0ca260_a4f15cf2",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "impedance_admittance",
+     "w": 0.6
+    },
+    {
+     "skill": "phasors",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_0ca260_10667c8c_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_0ca2604c6029",
+   "derived_from": "n_eex02_0ca260_10667c8c",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "impedance_admittance",
+     "w": 0.6
+    },
+    {
+     "skill": "ac_power",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_0ca260_4ae748a3_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_0ca2604c6029",
+   "derived_from": "n_eex02_0ca260_4ae748a3",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "impedance_admittance",
+     "w": 0.6
+    },
+    {
+     "skill": "phasors",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_1b13df_38a89f1b_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_1b13df393cf9",
+   "derived_from": "n_eex02_1b13df_38a89f1b",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "multistage_amplifiers",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_1b13df_bb05b57a_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_1b13df393cf9",
+   "derived_from": "n_eex02_1b13df_bb05b57a",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "multistage_amplifiers",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_1b13df_f00e6fe3_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_1b13df393cf9",
+   "derived_from": "n_eex02_1b13df_f00e6fe3",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "opamp_ideal_model",
+     "w": 0.571
+    },
+    {
+     "skill": "multistage_amplifiers",
+     "w": 0.429
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_1b13df_4c7fb1b8_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_1b13df393cf9",
+   "derived_from": "n_eex02_1b13df_4c7fb1b8",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "opamp_ideal_model",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_1b13df_2d245c12_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_1b13df393cf9",
+   "derived_from": "n_eex02_1b13df_2d245c12",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "opamp_ideal_model",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_1b13df_381f3ee4_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_1b13df393cf9",
+   "derived_from": "n_eex02_1b13df_381f3ee4",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "opamp_linear_circuits",
+     "w": 0.667
+    },
+    {
+     "skill": "opamp_ideal_model",
+     "w": 0.333
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_1b13df_3eec8cc4_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_1b13df393cf9",
+   "derived_from": "n_eex02_1b13df_3eec8cc4",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "opamp_integrator_differentiator",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_1b13df_8ba2247c_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_1b13df393cf9",
+   "derived_from": "n_eex02_1b13df_8ba2247c",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "opamp_linear_circuits",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_72c102_e597d983_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_72c102773353",
+   "derived_from": "n_eex02_72c102_e597d983",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "rlc_resonance",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_72c102_ad084676_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_72c102773353",
+   "derived_from": "n_eex02_72c102_ad084676",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "impedance_admittance",
+     "w": 0.556
+    },
+    {
+     "skill": "rlc_resonance",
+     "w": 0.444
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_72c102_69eb6d54_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_72c102773353",
+   "derived_from": "n_eex02_72c102_69eb6d54",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "rlc_resonance",
+     "w": 0.6
+    },
+    {
+     "skill": "impedance_admittance",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_72c102_12fc172c_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_72c102773353",
+   "derived_from": "n_eex02_72c102_12fc172c",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "impedance_admittance",
+     "w": 0.556
+    },
+    {
+     "skill": "rlc_resonance",
+     "w": 0.444
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_72c102_27d076d2_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_72c102773353",
+   "derived_from": "n_eex02_72c102_27d076d2",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "rlc_resonance",
+     "w": 0.7
+    },
+    {
+     "skill": "ac_power",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_72c102_088dffbe_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_72c102773353",
+   "derived_from": "n_eex02_72c102_088dffbe",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "rlc_resonance",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_72c102_3c5f1f88_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_72c102773353",
+   "derived_from": "n_eex02_72c102_3c5f1f88",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "phasors",
+     "w": 0.556
+    },
+    {
+     "skill": "rlc_resonance",
+     "w": 0.444
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_72c102_ec5eab2f_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_72c102773353",
+   "derived_from": "n_eex02_72c102_ec5eab2f",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "rlc_resonance",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_72c102_d9160c51_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_72c102773353",
+   "derived_from": "n_eex02_72c102_d9160c51",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "rlc_resonance",
+     "w": 0.7
+    },
+    {
+     "skill": "ac_power",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_72c102_05459883_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_72c102773353",
+   "derived_from": "n_eex02_72c102_05459883",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "rlc_resonance",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_72c102_043125df_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_72c102773353",
+   "derived_from": "n_eex02_72c102_043125df",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "rlc_resonance",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_72c102_f6fc3eb0_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_72c102773353",
+   "derived_from": "n_eex02_72c102_f6fc3eb0",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "rlc_resonance",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_72c102_ea06f9ad_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_72c102773353",
+   "derived_from": "n_eex02_72c102_ea06f9ad",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "rlc_resonance",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_72c102_582cff49_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_72c102773353",
+   "derived_from": "n_eex02_72c102_582cff49",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "rlc_resonance",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_72c102_500b55a6_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_72c102773353",
+   "derived_from": "n_eex02_72c102_500b55a6",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "rlc_resonance",
+     "w": 0.8
+    },
+    {
+     "skill": "impedance_admittance",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_72c102_9e3ca712_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_72c102773353",
+   "derived_from": "n_eex02_72c102_9e3ca712",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "rlc_resonance",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_72c102_602c649a_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_72c102773353",
+   "derived_from": "n_eex02_72c102_602c649a",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "rlc_resonance",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_72c102_056da133_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_72c102773353",
+   "derived_from": "n_eex02_72c102_056da133",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "rlc_resonance",
+     "w": 0.7
+    },
+    {
+     "skill": "impedance_admittance",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_72c102_acdcc2ab_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_72c102773353",
+   "derived_from": "n_eex02_72c102_acdcc2ab",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "rlc_resonance",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_72c102_3dc8b61a_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_72c102773353",
+   "derived_from": "n_eex02_72c102_3dc8b61a",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "rlc_resonance",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_72c102_0ca90a76_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_72c102773353",
+   "derived_from": "n_eex02_72c102_0ca90a76",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "rlc_resonance",
+     "w": 0.6
+    },
+    {
+     "skill": "ac_power",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_72c102_5164cd4a_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_72c102773353",
+   "derived_from": "n_eex02_72c102_5164cd4a",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "rlc_resonance",
+     "w": 0.7
+    },
+    {
+     "skill": "impedance_admittance",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_72c102_c7d12b2b_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_72c102773353",
+   "derived_from": "n_eex02_72c102_c7d12b2b",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "rlc_resonance",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_831f46_f2609b9f_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_831f463a6eb6",
+   "derived_from": "n_eex02_831f46_f2609b9f",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "clippers_clampers",
+     "w": 0.8
+    },
+    {
+     "skill": "pn_diode_zener",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_831f46_7b4149f0_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_831f463a6eb6",
+   "derived_from": "n_eex02_831f46_7b4149f0",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "clippers_clampers",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_831f46_ee556708_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_831f463a6eb6",
+   "derived_from": "n_eex02_831f46_ee556708",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "clippers_clampers",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_831f46_5f303b3e_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_831f463a6eb6",
+   "derived_from": "n_eex02_831f46_5f303b3e",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "clippers_clampers",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_831f46_94a4f175_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_831f463a6eb6",
+   "derived_from": "n_eex02_831f46_94a4f175",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "clippers_clampers",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_831f46_cae29647_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_831f463a6eb6",
+   "derived_from": "n_eex02_831f46_cae29647",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "clippers_clampers",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_831f46_30146c67_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_831f463a6eb6",
+   "derived_from": "n_eex02_831f46_30146c67",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "clippers_clampers",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_831f46_2a7db730_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_831f463a6eb6",
+   "derived_from": "n_eex02_831f46_2a7db730",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "rectifiers",
+     "w": 0.7
+    },
+    {
+     "skill": "transformers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_831f46_efc99c8c_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_831f463a6eb6",
+   "derived_from": "n_eex02_831f46_efc99c8c",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "rectifiers",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_831f46_c9be6ede_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_831f463a6eb6",
+   "derived_from": "n_eex02_831f46_c9be6ede",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "rectifiers",
+     "w": 0.7
+    },
+    {
+     "skill": "kirchhoff_laws",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_831f46_42bab920_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_831f463a6eb6",
+   "derived_from": "n_eex02_831f46_42bab920",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "clippers_clampers",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_831f46_a292d223_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_831f463a6eb6",
+   "derived_from": "n_eex02_831f46_a292d223",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "clippers_clampers",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_831f46_e632e527_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_831f463a6eb6",
+   "derived_from": "n_eex02_831f46_e632e527",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "bjt_operation_biasing",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_831f46_5d229360_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_831f463a6eb6",
+   "derived_from": "n_eex02_831f46_5d229360",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "bjt_operation_biasing",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_831f46_32cac97c_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_831f463a6eb6",
+   "derived_from": "n_eex02_831f46_32cac97c",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "bjt_operation_biasing",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_831f46_878c73c5_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_831f463a6eb6",
+   "derived_from": "n_eex02_831f46_878c73c5",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "bjt_operation_biasing",
+     "w": 0.6
+    },
+    {
+     "skill": "small_signal_amplifiers",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_831f46_ba8f6bc7_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_831f463a6eb6",
+   "derived_from": "n_eex02_831f46_ba8f6bc7",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "bjt_operation_biasing",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_9c01b4_1d6a428c_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_9c01b41955b2",
+   "derived_from": "n_eex02_9c01b4_1d6a428c",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "thevenin_norton",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_9c01b4_12798624_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_9c01b41955b2",
+   "derived_from": "n_eex02_9c01b4_12798624",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "thevenin_norton",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_9c01b4_34be41b4_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_9c01b41955b2",
+   "derived_from": "n_eex02_9c01b4_34be41b4",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "thevenin_norton",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_9c01b4_28fc30ab_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_9c01b41955b2",
+   "derived_from": "n_eex02_9c01b4_28fc30ab",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "thevenin_norton",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_9c01b4_7f3b0ac7_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_9c01b41955b2",
+   "derived_from": "n_eex02_9c01b4_7f3b0ac7",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "thevenin_norton",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_9c01b4_7002b4ad_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_9c01b41955b2",
+   "derived_from": "n_eex02_9c01b4_7002b4ad",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "nodal_mesh_analysis",
+     "w": 0.5
+    },
+    {
+     "skill": "thevenin_norton",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_9c01b4_358e04cb_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_9c01b41955b2",
+   "derived_from": "n_eex02_9c01b4_358e04cb",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "thevenin_norton",
+     "w": 0.6
+    },
+    {
+     "skill": "nodal_mesh_analysis",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_9c01b4_9a709ece_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_9c01b41955b2",
+   "derived_from": "n_eex02_9c01b4_9a709ece",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "thevenin_norton",
+     "w": 0.7
+    },
+    {
+     "skill": "nodal_mesh_analysis",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_9c01b4_3ea29906_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_9c01b41955b2",
+   "derived_from": "n_eex02_9c01b4_3ea29906",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "thevenin_norton",
+     "w": 0.7
+    },
+    {
+     "skill": "nodal_mesh_analysis",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_9c01b4_7dd29c11_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_9c01b41955b2",
+   "derived_from": "n_eex02_9c01b4_7dd29c11",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "thevenin_norton",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_9c01b4_6091846c_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_9c01b41955b2",
+   "derived_from": "n_eex02_9c01b4_6091846c",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "thevenin_norton",
+     "w": 0.7
+    },
+    {
+     "skill": "superposition_source_transformation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_9c01b4_3690c056_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_9c01b41955b2",
+   "derived_from": "n_eex02_9c01b4_3690c056",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "thevenin_norton",
+     "w": 0.7
+    },
+    {
+     "skill": "nodal_mesh_analysis",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_9c01b4_7cdbbb89_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_9c01b41955b2",
+   "derived_from": "n_eex02_9c01b4_7cdbbb89",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "thevenin_norton",
+     "w": 0.6
+    },
+    {
+     "skill": "nodal_mesh_analysis",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_9c01b4_36a0bb2a_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_9c01b41955b2",
+   "derived_from": "n_eex02_9c01b4_36a0bb2a",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "thevenin_norton",
+     "w": 0.7
+    },
+    {
+     "skill": "nodal_mesh_analysis",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_9c01b4_0101773d_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_9c01b41955b2",
+   "derived_from": "n_eex02_9c01b4_0101773d",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "thevenin_norton",
+     "w": 0.6
+    },
+    {
+     "skill": "kirchhoff_laws",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_9c01b4_85f37476_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_9c01b41955b2",
+   "derived_from": "n_eex02_9c01b4_85f37476",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "thevenin_norton",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_9c01b4_c936f7c7_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_9c01b41955b2",
+   "derived_from": "n_eex02_9c01b4_c936f7c7",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "thevenin_norton",
+     "w": 0.5
+    },
+    {
+     "skill": "nodal_mesh_analysis",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_9c01b4_83e4ab0e_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_9c01b41955b2",
+   "derived_from": "n_eex02_9c01b4_83e4ab0e",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "thevenin_norton",
+     "w": 0.6
+    },
+    {
+     "skill": "superposition_source_transformation",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_9c01b4_1294ea00_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_9c01b41955b2",
+   "derived_from": "n_eex02_9c01b4_1294ea00",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "thevenin_norton",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_9c01b4_9895a422_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_9c01b41955b2",
+   "derived_from": "n_eex02_9c01b4_9895a422",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "thevenin_norton",
+     "w": 0.6
+    },
+    {
+     "skill": "nodal_mesh_analysis",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_232e8e_89adb41e_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_232e8e218aad",
+   "derived_from": "n_eex02_232e8e_89adb41e",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "three_phase_circuits",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_232e8e_3dd9b14f_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_232e8e218aad",
+   "derived_from": "n_eex02_232e8e_3dd9b14f",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "three_phase_circuits",
+     "w": 0.667
+    },
+    {
+     "skill": "rotating_machines",
+     "w": 0.333
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_232e8e_811bc176_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_232e8e218aad",
+   "derived_from": "n_eex02_232e8e_811bc176",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "three_phase_circuits",
+     "w": 0.625
+    },
+    {
+     "skill": "rotating_machines",
+     "w": 0.375
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_232e8e_f7a52340_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_232e8e218aad",
+   "derived_from": "n_eex02_232e8e_f7a52340",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "rotating_machines",
+     "w": 0.667
+    },
+    {
+     "skill": "three_phase_circuits",
+     "w": 0.333
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_eex02_232e8e_c1a38a4e_d1",
+   "course_id": "EEX02",
+   "source_kind": "derived",
+   "from_source": "src_232e8e218aad",
+   "derived_from": "n_eex02_232e8e_c1a38a4e",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "three_phase_circuits",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  }
+ ],
+ "unmatched": []
+}

@@ -1,0 +1,601 @@
+{
+ "course": {
+  "id": "x_fullstackopen_fullstack_hy2020_github_io",
+  "name": "Full Stack Open",
+  "url": null,
+  "licence": null,
+  "item": "fullstackopen:fullstack-hy2020.github.io"
+ },
+ "resources": [
+  {
+   "id": "r_a806b4fec641",
+   "title": "part0b",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/fullstack-hy2020/fullstack-hy2020.github.io/blob/9c24482abcf387699d0f36bcdff5811dbe2ce5a7/src/content/0/en/part0b.md",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_a806b4fec641",
+   "covers": [
+    {
+     "skill": "client_server_p2p",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f4409559637a",
+   "title": "part1a",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/fullstack-hy2020/fullstack-hy2020.github.io/blob/9c24482abcf387699d0f36bcdff5811dbe2ce5a7/src/content/1/en/part1a.md",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_f4409559637a",
+   "covers": [
+    {
+     "skill": "x_component_lifecycle",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7e91bd391459",
+   "title": "part1c",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/fullstack-hy2020/fullstack-hy2020.github.io/blob/9c24482abcf387699d0f36bcdff5811dbe2ce5a7/src/content/1/en/part1c.md",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_7e91bd391459",
+   "covers": [
+    {
+     "skill": "x_component_lifecycle",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5c2d79397bc8",
+   "title": "part1d",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/fullstack-hy2020/fullstack-hy2020.github.io/blob/9c24482abcf387699d0f36bcdff5811dbe2ce5a7/src/content/1/en/part1d.md",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_5c2d79397bc8",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d202def352c5",
+   "title": "part11a",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/fullstack-hy2020/fullstack-hy2020.github.io/blob/9c24482abcf387699d0f36bcdff5811dbe2ce5a7/src/content/11/en/part11a.md",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_d202def352c5",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.5
+    },
+    {
+     "skill": "x_blue_green_deploys",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a9dc41fd8e33",
+   "title": "part11b",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/fullstack-hy2020/fullstack-hy2020.github.io/blob/9c24482abcf387699d0f36bcdff5811dbe2ce5a7/src/content/11/en/part11b.md",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_a9dc41fd8e33",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7052107e7776",
+   "title": "part11c",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/fullstack-hy2020/fullstack-hy2020.github.io/blob/9c24482abcf387699d0f36bcdff5811dbe2ce5a7/src/content/11/en/part11c.md",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_7052107e7776",
+   "covers": [
+    {
+     "skill": "x_blue_green_deploys",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f0e2d4ad2000",
+   "title": "part11d",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/fullstack-hy2020/fullstack-hy2020.github.io/blob/9c24482abcf387699d0f36bcdff5811dbe2ce5a7/src/content/11/en/part11d.md",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_f0e2d4ad2000",
+   "covers": [
+    {
+     "skill": "x_blue_green_deploys",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8ebd0d80c68e",
+   "title": "part2a",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://github.com/fullstack-hy2020/fullstack-hy2020.github.io/blob/9c24482abcf387699d0f36bcdff5811dbe2ce5a7/src/content/2/en/part2a.md",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_8ebd0d80c68e",
+   "covers": [
+    {
+     "skill": "x_debugging_debuggers",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_62fac34a57c4",
+   "title": "part2b",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://github.com/fullstack-hy2020/fullstack-hy2020.github.io/blob/9c24482abcf387699d0f36bcdff5811dbe2ce5a7/src/content/2/en/part2b.md",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_62fac34a57c4",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e6093485a766",
+   "title": "part2c",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://github.com/fullstack-hy2020/fullstack-hy2020.github.io/blob/9c24482abcf387699d0f36bcdff5811dbe2ce5a7/src/content/2/en/part2c.md",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_e6093485a766",
+   "covers": [
+    {
+     "skill": "x_promises_async_await",
+     "w": 0.6
+    },
+    {
+     "skill": "x_http_https",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f76fbc115aaa",
+   "title": "part2d",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://github.com/fullstack-hy2020/fullstack-hy2020.github.io/blob/9c24482abcf387699d0f36bcdff5811dbe2ce5a7/src/content/2/en/part2d.md",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_f76fbc115aaa",
+   "covers": [
+    {
+     "skill": "x_http_https",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2d21d77d8121",
+   "title": "part3a",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://github.com/fullstack-hy2020/fullstack-hy2020.github.io/blob/9c24482abcf387699d0f36bcdff5811dbe2ce5a7/src/content/3/en/part3a.md",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_2d21d77d8121",
+   "covers": [
+    {
+     "skill": "x_node_js_express",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a8eda951bca6",
+   "title": "part3b",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://github.com/fullstack-hy2020/fullstack-hy2020.github.io/blob/9c24482abcf387699d0f36bcdff5811dbe2ce5a7/src/content/3/en/part3b.md",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_a8eda951bca6",
+   "covers": [
+    {
+     "skill": "x_node_js_express",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_87316fe45d55",
+   "title": "part3d",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://github.com/fullstack-hy2020/fullstack-hy2020.github.io/blob/9c24482abcf387699d0f36bcdff5811dbe2ce5a7/src/content/3/en/part3d.md",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_87316fe45d55",
+   "covers": [
+    {
+     "skill": "x_node_js_express",
+     "w": 0.4
+    },
+    {
+     "skill": "x_nosql_mongodb",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c6585f3bd88e",
+   "title": "part4a",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://github.com/fullstack-hy2020/fullstack-hy2020.github.io/blob/9c24482abcf387699d0f36bcdff5811dbe2ce5a7/src/content/4/en/part4a.md",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_c6585f3bd88e",
+   "covers": [
+    {
+     "skill": "x_node_js_express",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2952bb6445ae",
+   "title": "part4b",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://github.com/fullstack-hy2020/fullstack-hy2020.github.io/blob/9c24482abcf387699d0f36bcdff5811dbe2ce5a7/src/content/4/en/part4b.md",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_2952bb6445ae",
+   "covers": [
+    {
+     "skill": "x_testing_integration",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5946584791d3",
+   "title": "part4c",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://github.com/fullstack-hy2020/fullstack-hy2020.github.io/blob/9c24482abcf387699d0f36bcdff5811dbe2ce5a7/src/content/4/en/part4c.md",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_5946584791d3",
+   "covers": [
+    {
+     "skill": "er_relationships_cardinality",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4fb2cbd18f79",
+   "title": "part4d",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://github.com/fullstack-hy2020/fullstack-hy2020.github.io/blob/9c24482abcf387699d0f36bcdff5811dbe2ce5a7/src/content/4/en/part4d.md",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_4fb2cbd18f79",
+   "covers": [
+    {
+     "skill": "x_auth_jwt",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1fe6904698c8",
+   "title": "part5a",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://github.com/fullstack-hy2020/fullstack-hy2020.github.io/blob/9c24482abcf387699d0f36bcdff5811dbe2ce5a7/src/content/5/en/part5a.md",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_1fe6904698c8",
+   "covers": [
+    {
+     "skill": "x_auth_jwt",
+     "w": 0.4
+    },
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d55da398b215",
+   "title": "part5c",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://github.com/fullstack-hy2020/fullstack-hy2020.github.io/blob/9c24482abcf387699d0f36bcdff5811dbe2ce5a7/src/content/5/en/part5c.md",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_d55da398b215",
+   "covers": [
+    {
+     "skill": "x_testing_unit",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8a9a0f9f6912",
+   "title": "part5d",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://github.com/fullstack-hy2020/fullstack-hy2020.github.io/blob/9c24482abcf387699d0f36bcdff5811dbe2ce5a7/src/content/5/en/part5d.md",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_8a9a0f9f6912",
+   "covers": [
+    {
+     "skill": "x_testing_e2e",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7de15d9109d1",
+   "title": "part5e",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://github.com/fullstack-hy2020/fullstack-hy2020.github.io/blob/9c24482abcf387699d0f36bcdff5811dbe2ce5a7/src/content/5/en/part5e.md",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_7de15d9109d1",
+   "covers": [
+    {
+     "skill": "x_react_next_js_routing",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3dc0dfa1426e",
+   "title": "part6a",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://github.com/fullstack-hy2020/fullstack-hy2020.github.io/blob/9c24482abcf387699d0f36bcdff5811dbe2ce5a7/src/content/6/en/part6a.md",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_3dc0dfa1426e",
+   "covers": [
+    {
+     "skill": "x_state_management_redux",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_78a3936d7717",
+   "title": "part6b",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://github.com/fullstack-hy2020/fullstack-hy2020.github.io/blob/9c24482abcf387699d0f36bcdff5811dbe2ce5a7/src/content/6/en/part6b.md",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_78a3936d7717",
+   "covers": [
+    {
+     "skill": "x_state_management_redux",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_34dad2e7acaa",
+   "title": "part6c",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://github.com/fullstack-hy2020/fullstack-hy2020.github.io/blob/9c24482abcf387699d0f36bcdff5811dbe2ce5a7/src/content/6/en/part6c.md",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_34dad2e7acaa",
+   "covers": [
+    {
+     "skill": "x_react_query",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9ad92f091515",
+   "title": "part6d",
+   "role": "teach",
+   "ord": 55,
+   "url": "https://github.com/fullstack-hy2020/fullstack-hy2020.github.io/blob/9c24482abcf387699d0f36bcdff5811dbe2ce5a7/src/content/6/en/part6d.md",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_9ad92f091515",
+   "covers": [
+    {
+     "skill": "x_state_management_redux",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_49530f40cf28",
+   "title": "part7a",
+   "role": "teach",
+   "ord": 57,
+   "url": "https://github.com/fullstack-hy2020/fullstack-hy2020.github.io/blob/9c24482abcf387699d0f36bcdff5811dbe2ce5a7/src/content/7/en/part7a.md",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_49530f40cf28",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_90777d8f7b5e",
+   "title": "part7c",
+   "role": "teach",
+   "ord": 59,
+   "url": "https://github.com/fullstack-hy2020/fullstack-hy2020.github.io/blob/9c24482abcf387699d0f36bcdff5811dbe2ce5a7/src/content/7/en/part7c.md",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_90777d8f7b5e",
+   "covers": [
+    {
+     "skill": "x_component_lifecycle",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2daeee33265c",
+   "title": "part8c",
+   "role": "teach",
+   "ord": 64,
+   "url": "https://github.com/fullstack-hy2020/fullstack-hy2020.github.io/blob/9c24482abcf387699d0f36bcdff5811dbe2ce5a7/src/content/8/en/part8c.md",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_2daeee33265c",
+   "covers": [
+    {
+     "skill": "x_relational_dbs_postgresql",
+     "w": 0.4
+    },
+    {
+     "skill": "x_node_js_express",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+/* The side sheet and its rows (Sheet.tsx). Grown out of Today v2's .td-sheet / .td-t; every value from base.css and
+   ui.css tokens. The sheet is matte card stock with a lit rim (taste.md: not glassy), never a raw blur. */
+
+/* ── rows ── */
+.ui-rows { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.ui-row { position: relative; border-radius: var(--r-lg); transition: background-color 160ms ease; }
+.ui-row:hover, .ui-row.on { background: rgb(var(--paper-rgb) / 0.045); }
+.ui-row.on { box-shadow: inset 0 0 0 1px rgb(var(--paper-rgb) / 0.08); }
+.ui-row-main { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 10px 12px 10px 10px; border: 0; border-radius: inherit; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.ui-row-main:focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 2px; }
+.ui-row.has-quick .ui-row-main { padding-right: 56px; }
+.ui-row-ic, .ui-sheet-ic { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: var(--r-md); color: var(--tint); background: color-mix(in oklab, var(--tint) 13%, transparent); }
+.ui-row-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.ui-row-title { font-size: var(--t-body); font-weight: 550; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-row-meta { font-size: var(--t-small); color: var(--soft); line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-row-status { margin-right: 8px; font-weight: 500; color: var(--faint); }
+.ui-row-chev { flex: none; color: var(--faint); transition: translate 200ms var(--ease-settle), color 160ms ease; }
+.ui-row:hover .ui-row-chev { color: var(--soft); translate: 2px 0; }
+.ui-row.has-quick .ui-row-chev { display: none; }
+.ui-row.dim .ui-row-title { color: var(--soft); }
+.ui-row.dim .ui-row-ic { opacity: 0.5; }
+.ui-row-quick { position: absolute; right: 12px; top: 50%; translate: 0 -50%; }
+
+/* ── ActRow: a row decided in place (the changes tray) ── */
+.ui-act { display: flex; align-items: flex-start; gap: 14px; padding: 10px 12px 10px 10px; }
+.ui-act .ui-row-ic { margin-top: 1px; }
+.ui-act-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.ui-act-title { font-size: var(--t-body); font-weight: 550; line-height: 1.3; overflow-wrap: anywhere; text-wrap: pretty; }
+.ui-act-meta { font-size: var(--t-small); line-height: 1.4; color: var(--soft); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ui-act-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.ui-act.dim .ui-act-title { color: var(--soft); }
+/* a list's group: a quiet label, then its rows */
+.ui-group { display: grid; gap: 4px; }
+.ui-group + .ui-group { margin-top: 12px; }
+.ui-group-h { display: flex; align-items: baseline; gap: 8px; margin: 0; padding: 0 10px; font-size: var(--t-small); font-weight: 600; color: var(--soft); }
+.ui-group-h span { color: var(--faint); font-weight: 500; font-variant-numeric: tabular-nums; }
+
+/* a state with a dot: <span class="ui-dot amber">1 question</span> */
+.ui-dot { display: inline-flex; align-items: center; gap: 6px; }
+.ui-dot::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.ui-dot.amber { color: var(--brand-amber); }
+.ui-dot.green { color: var(--c-pis); }
+.ui-dot.lav { color: var(--c-lav); }
+
+/* ── the sheet ── */
+.ui-sheet-scrim { position: fixed; inset: 0; z-index: 140; background: rgb(0 0 0 / 0.5); transition: opacity 240ms ease; }
+.ui-sheet-scrim[data-starting-style], .ui-sheet-scrim[data-ending-style] { opacity: 0; }
+.ui-sheet { position: fixed; top: 16px; right: 16px; bottom: 16px; z-index: 141; width: min(480px, calc(100vw - 32px)); display: flex; flex-direction: column;
+  border: 1px solid transparent; border-radius: var(--r-card); color: var(--text); font-family: var(--ui);
+  background: var(--face) padding-box, linear-gradient(180deg, var(--lit-rest), rgb(255 255 255 / 0.03) 38%, rgb(255 255 255 / 0.015) 62%, var(--lip-rest)) border-box;
+  box-shadow: var(--float), 0 40px 120px -40px rgb(0 0 0 / 0.8); outline: none;
+  transition: transform 320ms cubic-bezier(0.32, 0.72, 0, 1), opacity 240ms ease; }
+.ui-sheet.wide { width: min(720px, calc(100vw - 32px)); }
+.ui-sheet[data-starting-style], .ui-sheet[data-ending-style] { transform: translateX(24px); opacity: 0; }
+.ui-sheet ::selection { background: color-mix(in oklab, var(--brand-amber) 32%, transparent); color: var(--paper); }
+.ui-sheet :focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 3px; }
+.ui-sheet-head { position: relative; display: flex; align-items: center; gap: 14px; padding: 22px 64px 14px 24px; }
+.ui-sheet-title { margin: 0; font-size: var(--t-title); line-height: 1.2; font-weight: 650; letter-spacing: -0.02em; text-wrap: balance; }
+.ui-sheet-x { position: absolute; top: 18px; right: 18px; display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 50%; color: var(--soft); background: rgb(var(--paper-rgb) / 0.06); cursor: pointer; transition: background-color 160ms ease, color 160ms ease; }
+.ui-sheet-x:hover { color: var(--text); background: rgb(var(--paper-rgb) / 0.12); }
+.ui-sheet-body { flex: 1; display: flex; flex-direction: column; gap: 18px; padding: 8px 28px 28px; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgb(var(--paper-rgb) / 0.16) transparent; }
+.ui-sheet-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 18px 28px 24px; border-top: 1px solid var(--line); }
+
+/* facts inside a sheet */
+.ui-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; margin: 0; }
+.ui-fact dt { font-size: var(--t-caption); color: var(--faint); margin-bottom: 4px; }
+.ui-fact dd { margin: 0; font-size: var(--t-body); line-height: 1.4; }
+
+@media (prefers-reduced-motion: reduce) { .ui-sheet, .ui-sheet-scrim { transition: none; } .ui-row-chev { transition: none; } }

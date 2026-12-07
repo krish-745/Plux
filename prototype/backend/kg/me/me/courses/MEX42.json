@@ -1,0 +1,277 @@
+{
+ "course_id": "MEX42",
+ "course_name": "Vehicle Dynamics",
+ "course_type": "DE",
+ "semester": 7,
+ "ltpc": "3-0-0-3",
+ "credits": 3,
+ "topics": [
+  {
+   "id": "introduction_vehicle_dynamics",
+   "name": "Introduction to vehicle dynamics",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "vehicle_coordinate_systems",
+     "name": "Vehicle coordinate systems",
+     "source": "syllabus"
+    },
+    {
+     "id": "vehicle_axle_loads_parked",
+     "name": "Axle loads of a parked car",
+     "source": "syllabus",
+     "requires": [
+      "equilibrium_equations"
+     ]
+    },
+    {
+     "id": "vehicle_axle_loads_accelerating",
+     "name": "Axle loads of an accelerating car",
+     "source": "syllabus",
+     "requires": [
+      "vehicle_axle_loads_parked"
+     ]
+    },
+    {
+     "id": "power_limited_acceleration",
+     "name": "Power-limited acceleration",
+     "source": "syllabus",
+     "requires": [
+      "work_variable_force_power"
+     ]
+    },
+    {
+     "id": "traction_limited_acceleration",
+     "name": "Traction-limited acceleration",
+     "source": "syllabus",
+     "requires": []
+    }
+   ]
+  },
+  {
+   "id": "tire_models",
+   "name": "Tire models",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "tire_construction_terminology",
+     "name": "Tire construction and terminology",
+     "source": "syllabus"
+    },
+    {
+     "id": "tire_longitudinal_force_slip",
+     "name": "Longitudinal tire force versus slip ratio",
+     "source": "syllabus",
+     "requires": [
+      "tire_construction_terminology"
+     ]
+    },
+    {
+     "id": "tire_lateral_force_slip_angle",
+     "name": "Lateral tire force versus slip angle",
+     "source": "syllabus",
+     "requires": [
+      "tire_construction_terminology"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aerodynamic_effects",
+   "name": "Aerodynamic effects on a vehicle",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "aero_drag_coefficient_frontal_area",
+     "name": "Drag coefficient and frontal area of a vehicle",
+     "source": "syllabus"
+    },
+    {
+     "id": "aero_drag_force",
+     "name": "Aerodynamic drag force from the airflow around the body",
+     "source": "syllabus",
+     "requires": [
+      "bernoulli_streamline_energy"
+     ]
+    },
+    {
+     "id": "aero_wake_flow_separation",
+     "name": "Flow separation and wake behind the vehicle",
+     "source": "inferred",
+     "requires": [
+      "boundary_layer_separation"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "braking_performance",
+   "name": "Braking performance",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "braking_constant_deceleration",
+     "name": "Stopping distance under constant deceleration",
+     "source": "syllabus",
+     "requires": [
+      "rectilinear_motion_kinematics"
+     ]
+    },
+    {
+     "id": "braking_wind_resistance_deceleration",
+     "name": "Deceleration with aerodynamic wind resistance",
+     "source": "syllabus",
+     "requires": [
+      "aero_drag_force"
+     ]
+    },
+    {
+     "id": "braking_wheel_lock_traction_limit",
+     "name": "Maximum braking limited by tire-road friction",
+     "source": "inferred",
+     "requires": [
+      "traction_limited_acceleration"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "steering_cornering",
+   "name": "Steering systems and cornering",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "ackermann_steering_geometry"
+    },
+    {
+     "id": "steering_geometry_error",
+     "name": "Steering geometry error from linkage misalignment",
+     "source": "syllabus",
+     "requires": [
+      "ackermann_steering_geometry"
+     ]
+    },
+    {
+     "id": "steering_system_model",
+     "name": "Kinematic model of a steering system",
+     "source": "syllabus",
+     "requires": [
+      "steering_geometry_error"
+     ]
+    },
+    {
+     "id": "steady_cornering_understeer",
+     "name": "Understeer and oversteer in steady cornering",
+     "source": "inferred",
+     "requires": [
+      "tire_lateral_force_slip_angle",
+      "normal_tangential_components"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "suspension_ride",
+   "name": "Suspension and ride",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "suspension_types_solid_independent",
+     "name": "Solid axle and independent suspension types",
+     "source": "syllabus"
+    },
+    {
+     "id": "roll_center_analysis",
+     "name": "Roll center height from suspension geometry",
+     "source": "syllabus",
+     "requires": [
+      "instantaneous_centres_kennedy"
+     ]
+    },
+    {
+     "id": "quarter_car_suspension_model",
+     "name": "Quarter-car model of sprung and unsprung mass",
+     "source": "inferred",
+     "requires": [
+      "sdof_equation_of_motion",
+      "free_vibration_damping"
+     ]
+    },
+    {
+     "id": "active_suspension_control",
+     "name": "Active suspension as state feedback control",
+     "source": "syllabus",
+     "requires": [
+      "state_space_model_representation",
+      "pid_controller_introduction"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rider_excitation_comfort",
+   "name": "Vehicle rider excitation and comfort",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "road_input_base_excitation",
+     "name": "Road input as base excitation of the vehicle",
+     "source": "syllabus",
+     "requires": [
+      "sdof_forced_transfer_function"
+     ]
+    },
+    {
+     "ref": "vibration_isolation_transmissibility"
+    },
+    {
+     "id": "human_vibration_comfort_limits",
+     "name": "Human sensitivity to vibration frequency and comfort limits",
+     "source": "inferred",
+     "requires": [
+      "road_input_base_excitation"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rollover",
+   "name": "Roll-over",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "quasi_static_rollover_rigid",
+     "name": "Quasi-static rollover threshold of a rigid vehicle",
+     "source": "syllabus",
+     "requires": []
+    },
+    {
+     "id": "quasi_static_rollover_suspended",
+     "name": "Rollover threshold of a suspended vehicle with body roll",
+     "source": "syllabus",
+     "requires": [
+      "quasi_static_rollover_rigid",
+      "roll_center_analysis"
+     ]
+    },
+    {
+     "id": "yaw_roll_transient_rollover",
+     "name": "Transient rollover in the yaw-roll model",
+     "source": "syllabus",
+     "requires": [
+      "coordinate_coupling_two_dof",
+      "euler_equations_application"
+     ]
+    },
+    {
+     "id": "tripping_rollover_standards",
+     "name": "Tripping mechanisms and rollover design standards",
+     "source": "syllabus",
+     "requires": [
+      "quasi_static_rollover_rigid"
+     ]
+    }
+   ]
+  }
+ ]
+}

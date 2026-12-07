@@ -1,0 +1,260 @@
+{
+ "course_id": "HSX48",
+ "course_name": "Categorical Data Analysis",
+ "course_type": "Core",
+ "semester": 6,
+ "ltpc": "3-1-2-5",
+ "credits": 5,
+ "topics": [
+  {
+   "id": "categorical_data_contingency",
+   "name": "Module 1: Categorical data and contingency tables",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "categorical_data_nature",
+     "name": "Categorical data: nominal and ordinal variables",
+     "source": "syllabus"
+    },
+    {
+     "id": "binary_multichotomous_variables",
+     "name": "Binary and multichotomous response variables",
+     "source": "syllabus",
+     "requires": [
+      "categorical_data_nature"
+     ]
+    },
+    {
+     "id": "contingency_table_structure",
+     "name": "Two-way contingency tables: joint, marginal and conditional distributions",
+     "source": "syllabus",
+     "requires": [
+      "categorical_data_nature"
+     ]
+    },
+    {
+     "ref": "chi_square_tests"
+    },
+    {
+     "id": "small_count_exact_test",
+     "name": "Fisher's exact test for small counts",
+     "source": "syllabus",
+     "requires": [
+      "chi_square_tests"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "independence_association_collapsibility",
+   "name": "Module 1: Tests of independence, association and collapsibility",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "independence_expected_counts",
+     "name": "Independence model: expected counts and residuals",
+     "source": "syllabus",
+     "requires": [
+      "contingency_table_structure"
+     ]
+    },
+    {
+     "id": "g2_likelihood_ratio_test",
+     "name": "Likelihood-ratio G-squared test of independence",
+     "source": "inferred",
+     "requires": [
+      "independence_expected_counts",
+      "maximum_likelihood"
+     ]
+    },
+    {
+     "id": "odds_ratio_association",
+     "name": "Odds ratio as a measure of association",
+     "source": "inferred",
+     "requires": [
+      "contingency_table_structure"
+     ]
+    },
+    {
+     "id": "collapsibility_simpsons_paradox",
+     "name": "Collapsibility of tables and Simpson's paradox",
+     "source": "syllabus",
+     "requires": [
+      "odds_ratio_association"
+     ]
+    },
+    {
+     "id": "graphs_categorical_data",
+     "name": "Graphs for contingency tables and categorical data",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "generalized_linear_models",
+   "name": "Module 2: Generalized linear models",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "glm_components",
+     "name": "Random, systematic and link components of a GLM",
+     "source": "syllabus"
+    },
+    {
+     "id": "glm_exponential_family",
+     "name": "Exponential family and canonical link functions",
+     "source": "inferred",
+     "requires": [
+      "glm_components"
+     ]
+    },
+    {
+     "id": "poisson_regression",
+     "name": "Poisson regression for count responses",
+     "source": "inferred",
+     "requires": [
+      "glm_components",
+      "poisson_distribution"
+     ]
+    },
+    {
+     "id": "glm_wald_inference",
+     "name": "Wald tests and confidence intervals for GLM coefficients",
+     "source": "syllabus",
+     "requires": [
+      "glm_components"
+     ]
+    },
+    {
+     "id": "glm_likelihood_ratio_test",
+     "name": "Likelihood-ratio and deviance tests for nested GLMs",
+     "source": "inferred",
+     "requires": [
+      "glm_components",
+      "maximum_likelihood"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "binary_and_ordinal_response_models",
+   "name": "Module 2: Logistic, probit, tobit and ordinal models",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "dav_logistic_regression"
+    },
+    {
+     "id": "logistic_mle_fitting",
+     "name": "Fitting logistic regression by maximum likelihood",
+     "source": "inferred",
+     "requires": [
+      "maximum_likelihood",
+      "glm_components"
+     ]
+    },
+    {
+     "id": "probit_model",
+     "name": "Probit model as a latent-normal binary response model",
+     "source": "syllabus",
+     "requires": [
+      "glm_components"
+     ]
+    },
+    {
+     "id": "tobit_model",
+     "name": "Tobit model for censored responses",
+     "source": "syllabus",
+     "requires": [
+      "probit_model"
+     ]
+    },
+    {
+     "id": "ordinal_response_analysis",
+     "name": "Analysis of ordinal response variables",
+     "source": "syllabus",
+     "requires": [
+      "categorical_data_nature"
+     ]
+    },
+    {
+     "id": "proportional_odds_assumption",
+     "name": "Proportional odds assumption for cumulative logits",
+     "source": "inferred",
+     "requires": [
+      "ordinal_response_analysis"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multicategory_logit_models",
+   "name": "Module 3: Multi-category logit models",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "multinomial_logit_model",
+     "name": "Multi-category (multinomial) logit model for nominal responses",
+     "source": "syllabus",
+     "requires": [
+      "logistic_mle_fitting"
+     ]
+    },
+    {
+     "id": "multicategory_logit_interpretation",
+     "name": "Interpreting multi-category logit coefficients and odds ratios",
+     "source": "syllabus",
+     "requires": [
+      "multinomial_logit_model"
+     ]
+    },
+    {
+     "id": "multicategory_predicted_probabilities",
+     "name": "Predicted category probabilities from a multi-category logit",
+     "source": "inferred",
+     "requires": [
+      "multinomial_logit_model"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "discriminant_selection_regularization",
+   "name": "Module 3: Discriminant functions, model selection and regularization",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "discriminant_functions_multichotomous",
+     "name": "Discriminant functions for a multichotomous response",
+     "source": "syllabus",
+     "requires": [
+      "classification_bayes_rule"
+     ]
+    },
+    {
+     "ref": "aic_criterion"
+    },
+    {
+     "ref": "sbi_criterion"
+    },
+    {
+     "id": "regularised_logistic_regression",
+     "name": "Ridge and lasso penalties for logistic regression",
+     "source": "syllabus",
+     "requires": [
+      "logistic_mle_fitting"
+     ]
+    },
+    {
+     "id": "penalty_choice_cross_validation",
+     "name": "Choosing the penalty by cross-validation",
+     "source": "inferred",
+     "requires": [
+      "classification_error_rates",
+      "regularised_logistic_regression"
+     ]
+    }
+   ]
+  }
+ ]
+}

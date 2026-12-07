@@ -1,0 +1,6 @@
+'use client'
+/* What plux.html's main.ts loaded: Plux's face first, then its tokens and the lab's own styles. */
+import './register'
+import './tokens.css'
+import './lab.css'
+export { default } from './PluxLab'

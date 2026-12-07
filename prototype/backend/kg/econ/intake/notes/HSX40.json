@@ -1,0 +1,20 @@
+[
+ {
+  "id": "n_hsx40_5808f7_0afde956",
+  "course_id": "HSX40",
+  "from_source": "src_5808f71f380d",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "india_gdp_limits_welfare",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed"
+  }
+ }
+]

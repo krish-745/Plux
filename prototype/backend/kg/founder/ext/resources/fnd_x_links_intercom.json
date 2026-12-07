@@ -1,0 +1,80 @@
+{
+ "course": {
+  "id": "fnd_x_links_intercom",
+  "name": "intercom (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:intercom"
+ },
+ "resources": [
+  {
+   "id": "fnd_r_39f31a304b9b",
+   "title": "Intercom on Jobs-to-be-Done",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://www.intercom.com/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fnd_jtbd_framework",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_job_statements",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_5930ecfff699",
+   "title": "Intercom on Product",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://www.intercom.com/blog/product-management-book",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fnd_prioritising_rice",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_prioritising_roadmaps",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_shipping_fast",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_cb482ff0ece3",
+   "title": "Intercom: RICE prioritisation",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fnd_prioritising_rice",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "course": {
+  "id": "x_links_eng_blogs",
+  "name": "eng_blogs (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:eng_blogs"
+ },
+ "resources": [
+  {
+   "id": "r_b14d9d5f9d1a",
+   "title": "Flipkart Tech Blog",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://blog.flipkart.tech/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "scalability_patterns",
+     "w": 0.4
+    },
+    {
+     "skill": "load_balancing",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b8964568dd0e",
+   "title": "The Cloudflare Blog",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://blog.cloudflare.com/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "dns",
+     "w": 0.4
+    },
+    {
+     "skill": "network_attacks",
+     "w": 0.3
+    },
+    {
+     "skill": "cloud_to_edge",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b8f51a525c29",
+   "title": "Stripe engineering blog",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://stripe.com/blog/engineering",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fd97c5c93d19",
+   "title": "Uber Engineering blog",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://www.uber.com/in/en/blog/engineering/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "distributed_databases_nosql",
+     "w": 0.3
+    },
+    {
+     "skill": "scalability_patterns",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

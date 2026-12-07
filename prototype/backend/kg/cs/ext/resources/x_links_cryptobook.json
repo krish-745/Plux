@@ -1,0 +1,34 @@
+{
+ "course": {
+  "id": "x_links_cryptobook",
+  "name": "cryptobook (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:cryptobook"
+ },
+ "resources": [
+  {
+   "id": "r_36648a565d11",
+   "title": "A Graduate Course in Applied Cryptography (Boneh & Shoup)",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://toc.cryptobook.us/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_symmetric_asymmetric_encryption",
+     "w": 0.5
+    },
+    {
+     "skill": "x_cryptography_hashing",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

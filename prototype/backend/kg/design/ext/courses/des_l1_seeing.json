@@ -1,0 +1,115 @@
+{
+ "course_id": "des_l1_seeing",
+ "course_name": "Seeing",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [],
+ "topics": [
+  {
+   "id": "des_l2_visual_hierarchy",
+   "name": "Visual hierarchy",
+   "children": [
+    {
+     "id": "des_size_and_weight",
+     "name": "Size & weight"
+    },
+    {
+     "id": "des_visual_hierarchy_contrast",
+     "name": "Contrast"
+    },
+    {
+     "id": "des_visual_hierarchy_proximity",
+     "name": "Proximity"
+    },
+    {
+     "id": "des_gestalt_principles",
+     "name": "Gestalt principles"
+    },
+    {
+     "id": "des_f_and_z_reading_patterns",
+     "name": "F- and Z-reading patterns"
+    }
+   ]
+  },
+  {
+   "id": "des_l2_layout_and_spacing",
+   "name": "Layout and spacing",
+   "children": [
+    {
+     "id": "des_layout_and_spacing_grids",
+     "name": "Grids"
+    },
+    {
+     "id": "des_8pt_spacing_system",
+     "name": "8pt spacing system"
+    },
+    {
+     "id": "des_layout_and_spacing_alignment",
+     "name": "Alignment"
+    },
+    {
+     "id": "des_layout_and_spacing_whitespace",
+     "name": "Whitespace"
+    },
+    {
+     "id": "des_responsive_layouts",
+     "name": "Responsive layouts"
+    }
+   ]
+  },
+  {
+   "id": "des_l2_colour_and_contrast",
+   "name": "Colour and contrast",
+   "children": [
+    {
+     "id": "des_colour_theory",
+     "name": "Colour theory"
+    },
+    {
+     "id": "des_building_palettes",
+     "name": "Building palettes"
+    },
+    {
+     "id": "des_wcag_contrast_ratios",
+     "name": "WCAG contrast ratios"
+    },
+    {
+     "id": "des_semantic_colours",
+     "name": "Semantic colours"
+    },
+    {
+     "id": "des_dark_mode",
+     "name": "Dark mode"
+    }
+   ]
+  },
+  {
+   "id": "des_l2_typography",
+   "name": "Typography",
+   "children": [
+    {
+     "id": "des_type_scale",
+     "name": "Type scale"
+    },
+    {
+     "id": "des_font_pairing",
+     "name": "Font pairing"
+    },
+    {
+     "id": "des_line_height_and_line_length",
+     "name": "Line height & line length"
+    },
+    {
+     "id": "des_typography_readability",
+     "name": "Readability"
+    },
+    {
+     "id": "des_hierarchy_with_type",
+     "name": "Hierarchy with type"
+    }
+   ]
+  }
+ ]
+}

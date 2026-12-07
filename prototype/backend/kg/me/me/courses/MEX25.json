@@ -1,0 +1,191 @@
+{
+ "course_id": "MEX25",
+ "course_name": "Engineering Software Laboratory",
+ "course_type": "Core",
+ "semester": 5,
+ "ltpc": "1-0-3-2.5",
+ "credits": 2.5,
+ "topics": [
+  {
+   "id": "cad_transformations_curves_surfaces",
+   "name": "CAD: geometric transformation, curves and surfaces",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "cad_2d_3d_transformations",
+     "name": "2D and 3D geometric transformation matrices",
+     "source": "syllabus",
+     "requires": [
+      "matrix_operations"
+     ]
+    },
+    {
+     "id": "cad_bezier_curves",
+     "name": "Bezier curves and de Casteljau's construction",
+     "source": "syllabus"
+    },
+    {
+     "id": "cad_bspline_curves",
+     "name": "B-spline curves, knot vectors and control points",
+     "source": "syllabus",
+     "requires": [
+      "cad_bezier_curves"
+     ]
+    },
+    {
+     "id": "cad_surface_patches",
+     "name": "Tensor-product surface patches in CAD",
+     "source": "syllabus",
+     "requires": [
+      "cad_bspline_curves"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fem_model_and_mesh",
+   "name": "FEM: solid model, elements and meshing",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "fem_solid_model_creation",
+     "name": "Creating a solid model for analysis",
+     "source": "syllabus"
+    },
+    {
+     "id": "fem_element_types",
+     "name": "Bar, beam, triangular, quadrilateral, tetrahedral and hexahedral elements",
+     "source": "syllabus",
+     "requires": [
+      "fem_solid_model_creation"
+     ]
+    },
+    {
+     "id": "fem_model_chunking",
+     "name": "Chunking a model into sub-regions for meshing",
+     "source": "syllabus"
+    },
+    {
+     "id": "fem_mesh_quality",
+     "name": "Meshing and mesh quality: aspect ratio, skewness and Jacobian",
+     "source": "syllabus",
+     "requires": [
+      "fem_element_types"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fem_analysis_types_and_convergence",
+   "name": "FEM: analysis types, sub-structuring and convergence",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "fem_static_structural",
+     "name": "Static structural analysis: displacement and stress from nodal loads",
+     "source": "syllabus",
+     "requires": [
+      "stress_strain_relation",
+      "fem_mesh_quality"
+     ]
+    },
+    {
+     "id": "fem_dynamic_transient_response",
+     "name": "Dynamic and transient response: modal and time-stepping analysis",
+     "source": "syllabus",
+     "requires": [
+      "coupled_oscillations_normal_modes",
+      "ode_systems"
+     ]
+    },
+    {
+     "id": "fem_thermal_analysis",
+     "name": "Steady and transient thermal analysis with FEM",
+     "source": "syllabus",
+     "requires": [
+      "conduction_fourier_law_1d"
+     ]
+    },
+    {
+     "id": "fem_electromagnetic_acoustic_analysis",
+     "name": "Electromagnetic and acoustic field analysis",
+     "source": "syllabus",
+     "requires": [
+      "wave_equation"
+     ]
+    },
+    {
+     "id": "fem_substructuring_condensation",
+     "name": "Sub-structuring and static condensation of degrees of freedom",
+     "source": "syllabus",
+     "requires": [
+      "linear_systems",
+      "fem_static_structural"
+     ]
+    },
+    {
+     "id": "fem_error_convergence",
+     "name": "Discretisation error and convergence under mesh refinement",
+     "source": "syllabus",
+     "requires": [
+      "fem_mesh_quality"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cfd_method_and_codes",
+   "name": "CFD: preprocessing, solution and postprocessing",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "cfd_governing_equations_boundary_conditions",
+     "name": "CFD governing equations and boundary conditions for a flow problem",
+     "source": "syllabus",
+     "requires": []
+    },
+    {
+     "id": "cfd_grid_generation",
+     "name": "Grid generation for a computational domain",
+     "source": "syllabus",
+     "requires": [
+      "fem_mesh_quality"
+     ]
+    },
+    {
+     "id": "cfd_discretisation_methods",
+     "name": "Finite difference, finite volume and finite element discretisation",
+     "source": "syllabus",
+     "requires": [
+      "partial_derivatives"
+     ]
+    },
+    {
+     "id": "cfd_solution_schemes_solvers",
+     "name": "Solution schemes and linear solvers for discretised equations",
+     "source": "syllabus",
+     "requires": [
+      "linear_systems"
+     ]
+    },
+    {
+     "id": "cfd_laminar_turbulent_heat_transfer_codes",
+     "name": "Solving laminar and turbulent flow with heat transfer in a commercial CFD code",
+     "source": "syllabus",
+     "requires": [
+      "rans_reynolds_stress",
+      "forced_convection_internal"
+     ]
+    },
+    {
+     "id": "cfd_postprocessing_validation_grid_independence",
+     "name": "Post-processing results: validation against benchmarks and grid independence",
+     "source": "syllabus",
+     "requires": [
+      "cfd_grid_generation"
+     ]
+    }
+   ]
+  }
+ ]
+}

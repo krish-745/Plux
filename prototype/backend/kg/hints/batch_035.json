@@ -1,0 +1,202 @@
+{
+ "n_csx23_9f3a01_5b6ef13f_d1": {
+  "nudge": "Think about what a transformer is built from, compared with a recurrent network.",
+  "step": "Check which option describes an architecture built on attention. Rule out A: a recurrent network reads one token at a time."
+ },
+ "n_csx23_9f3a01_872bf62d_d1": {
+  "nudge": "Sampling uses probabilities, not raw scores.",
+  "step": "Think about which step turns the logits into a probability distribution over the vocabulary. Rule out B: logits are scores and cannot be sampled directly."
+ },
+ "n_csx23_9f3a01_8801b038_d1": {
+  "nudge": "The number of scores is N squared for N tokens.",
+  "step": "Work out the number of scores for a sequence of 2N tokens and compare it with the count for N."
+ },
+ "n_csx23_9f3a01_a1d617af_d1": {
+  "nudge": "Think about which residual stream an attention head reads from and which it writes to.",
+  "step": "Identify the stream that the head reads from and the stream that it adds to. Rule out B: the residual stream is added to, not erased."
+ },
+ "n_csx23_9f3a01_bf000121_d1": {
+  "nudge": "Follow the order of operations: a linear map with bias, ReLU, a second linear map, then a bias.",
+  "step": "Compute the first linear step, apply ReLU to it, then apply the second linear map and the final bias."
+ },
+ "n_csx23_9f3a01_cdfcff29_d1": {
+  "nudge": "Self-attention on its own does not know which token comes first.",
+  "step": "Think about which information is missing when all tokens are processed together. Rule out D: positional embeddings are added to the token embeddings, not used instead of them."
+ },
+ "n_csx23_9f3a01_d76a96ef_d1": {
+  "nudge": "Think about each head's own matrices, and how the head outputs are combined.",
+  "step": "Check each claim about the matrices and about whether the heads are concatenated or averaged. Rule out B: the heads are concatenated, not averaged."
+ },
+ "n_csx23_9f3a01_e85e14bd_d1": {
+  "nudge": "Attention mixes information from other tokens into each token.",
+  "step": "Describe how a new embedding is built from the vectors of neighbouring tokens. Rule out D: that describes layer norm, a separate step."
+ },
+ "n_csx23_9f3a01_ea426765_d1": {
+  "nudge": "The block output includes both residual connections.",
+  "step": "Trace the residual inputs and outputs through the equations of the block. Rule out A: the second residual connection is missing."
+ },
+ "n_csx23_9f3a01_eb388e6e_d1": {
+  "nudge": "Query, key and value play different roles in attention.",
+  "step": "Think about whether one shared vector could serve all three roles. Rule out D: softmax takes a single vector of scores."
+ },
+ "n_csx23_9f3a01_fea0a93a_d1": {
+  "nudge": "Multiply the hidden state by the transpose of the embedding matrix.",
+  "step": "Work out the shape of the product of a 1 by d row and a d by vocabulary matrix. Rule out A: that is the shape of the hidden state."
+ },
+ "n_csx26_f09640_052865c3_d1": {
+  "nudge": "A CNN stage has a filter step, an activation step and a downsampling step.",
+  "step": "Think about which step must come first so that features exist to activate and pool. Rule out C: applying ReLU to the raw image skips the features."
+ },
+ "n_csx26_f09640_2c869224_d1": {
+  "nudge": "ReLU keeps positive values and sets negative values to zero.",
+  "step": "Apply the rule to each input in turn. Rule out D: ReLU never flips the sign of a positive input."
+ },
+ "n_csx26_f09640_3c7ace7e_d1": {
+  "nudge": "The task outputs a label and a box for each object.",
+  "step": "Identify the task that draws a box around each object and labels it. Rule out A: classification gives one label for the whole image, with no boxes."
+ },
+ "n_csx26_f09640_43567e2a_d1": {
+  "nudge": "Multiply the matching cells of the filter and the patch, then add the products.",
+  "step": "Count the matching pairs of cells and work out each pair's product. Rule out C: it forgets the division by nine."
+ },
+ "n_csx26_f09640_555f1f51_d1": {
+  "nudge": "Average pooling takes the mean of each block.",
+  "step": "Pick out the bottom-right two-by-two block and add its four values before averaging. Rule out A: six is the largest value in that block, not its average."
+ },
+ "n_csx26_f09640_6bab5778_d1": {
+  "nudge": "Each output is the dot product of the filter with one window of the input.",
+  "step": "Work out one output window and multiply each row by the filter. Rule out A: the window covers both sides of the edge, so the result is not zero."
+ },
+ "n_csx26_f09640_7558269a_d1": {
+  "nudge": "Flattening keeps every value and only changes the shape.",
+  "step": "Count the values in one feature map, then multiply by the number of maps."
+ },
+ "n_csx26_f09640_75d55105_d1": {
+  "nudge": "Think about what max pooling does to the size of each feature map.",
+  "step": "Check which option describes shrinking the spatial dimensions of each map. Rule out C: max pooling has no learnable weights."
+ },
+ "n_csx26_f09640_83a293ff_d1": {
+  "nudge": "Using one set of weights at every position is a known property of convolution.",
+  "step": "Name the property that cuts the number of parameters by reusing weights. Rule out B: sparsity is a different property, where each unit sees only a small region."
+ },
+ "n_csx26_f09640_9012cdff_d1": {
+  "nudge": "The predicted class is the one with the highest probability.",
+  "step": "Find the largest of the three probabilities. Rule out D: the three probabilities add up to one."
+ },
+ "n_csx26_f09640_90f82c47_d1": {
+  "nudge": "Compute the output size from the padded input size, the filter size and the stride.",
+  "step": "Add the padding to each side, then apply the output formula with the filter size and the stride. Rule out D: a stride of two always shrinks the output."
+ },
+ "n_csx26_f09640_977d6422_d1": {
+  "nudge": "Think about what the update step scales.",
+  "step": "Identify the role of the coefficient in front of the gradient. Rule out C: the number of filters is an architecture choice."
+ },
+ "n_csx26_f09640_994e9068_d1": {
+  "nudge": "Multiply the number of input features by the number of hidden units.",
+  "step": "Count the input features from the height, width and channels, then multiply by the number of units in the first hidden layer."
+ },
+ "n_csx26_f09640_a0a5592e_d1": {
+  "nudge": "Pooling works on each feature map separately, and halves each side here.",
+  "step": "Work out the new side length and keep the number of maps. Rule out B: pooling does not merge channels."
+ },
+ "n_csx26_f09640_a31b2844_d1": {
+  "nudge": "The depth of the output equals the number of filters.",
+  "step": "Work out the spatial size from the input size minus the filter size plus one, then add the depth. Rule out D: the filter size is not the output size."
+ },
+ "n_csx26_f09640_a5f032ab_d1": {
+  "nudge": "Slide the filter across the input and take a dot product at each position.",
+  "step": "Compute the dot product for the first window, then the second, and so on. Rule out D: it reverses the order of the windows."
+ },
+ "n_csx26_f09640_d753ea25_d1": {
+  "nudge": "A dark-to-light edge gives a positive response, so a light-to-dark edge gives a negative one.",
+  "step": "Work out one output window and multiply it by the filter. Rule out A: the sign is negative, so the positive value is wrong."
+ },
+ "n_csx44_5b71d4_01c6b947_d1": {
+  "nudge": "Nodes do not need identical pending pools to agree on the chain.",
+  "step": "Think about what consensus must agree on. Rule out C: nodes do validate pending transactions."
+ },
+ "n_csx44_5b71d4_080d7316_d1": {
+  "nudge": "Block timestamps are approximate and bounded by protocol rules.",
+  "step": "Check which option describes approximate chronology. Rule out C: nodes see blocks at different real times."
+ },
+ "n_csx44_5b71d4_081847f0_d1": {
+  "nudge": "Think about where large or private records are kept, and what the chain stores.",
+  "step": "Identify the design that keeps the record off-chain and anchors it on-chain. Rule out C: headers hold compact metadata, not records."
+ },
+ "n_csx44_5b71d4_0d2979fc_d1": {
+  "nudge": "The miner's reward is the subsidy plus the transaction fees.",
+  "step": "Add the subsidy and the fees."
+ },
+ "n_csx44_5b71d4_10ac0085_d1": {
+  "nudge": "Validation checks protocol rules, not what the user meant.",
+  "step": "Think about whether the network can know the recipient the user intended. Rule out C: refunds are not automatic."
+ },
+ "n_csx44_5b71d4_1160171f_d1": {
+  "nudge": "Track the inputs, the payment, the fee and the change.",
+  "step": "Add the two spent UTXOs, subtract the payment and the fee to get the change, then add the change to the UTXO that was not spent."
+ },
+ "n_csx44_5b71d4_2cb77fd6_d1": {
+  "nudge": "Ledgers keep history visible, so a change is appended rather than overwritten.",
+  "step": "Check which method appends a record of the change to the shared ledger. Rule out D: keeping the correction off the ledger leaves the shared record wrong."
+ },
+ "n_csx44_5b71d4_2d06e611_d1": {
+  "nudge": "History is the sequence of accepted blocks, and state is what results from applying it.",
+  "step": "Check which option separates the two as sequence and result. Rule out D: pending transactions are not accepted state."
+ },
+ "n_csx44_5b71d4_3047ef2f_d1": {
+  "nudge": "Bits and difficulty describe the same target in two forms.",
+  "step": "Check which option says that Bits is the compact form of the target and difficulty is a readable measure. Rule out D: the Merkle root is not the target."
+ },
+ "n_csx44_5b71d4_3a0eb414_d1": {
+  "nudge": "Which header field points back to the preceding block?",
+  "step": "Identify the field that names the block before this one. Rule out B: the Merkle root commits to this block's transactions."
+ },
+ "n_csx44_5b71d4_4c012098_d1": {
+  "nudge": "Block space is limited, so producers choose which transactions to include.",
+  "step": "Think about what makes a valid transaction wait in the pool. Rule out A: a valid transaction has a valid signature."
+ },
+ "n_csx44_5b71d4_51ea9b0a_d1": {
+  "nudge": "Proof of work needs a header hash below a target.",
+  "step": "Think about what changing the nonce does to the header hash. Rule out C: the nonce does not encrypt data."
+ },
+ "n_csx44_5b71d4_52de5813_d1": {
+  "nudge": "The seal is one value that changes when any record in the block changes.",
+  "step": "Identify which value summarises all the transactions in the block. Rule out A: the block hash identifies the block as a whole."
+ },
+ "n_csx44_5b71d4_5853a954_d1": {
+  "nudge": "Which statistic is robust to a few extreme values?",
+  "step": "Think about the middle value after sorting. Rule out D: the highest fee is itself the extreme value."
+ },
+ "n_csx44_5b71d4_6126dc57_d1": {
+  "nudge": "A transaction ID is a fingerprint derived from the transaction data.",
+  "step": "Check which option describes what the ID is and what it does not prove. Rule out D: different platforms calculate it in different ways."
+ },
+ "n_csx44_5b71d4_6a04f218_d1": {
+  "nudge": "Bigger blocks change throughput and the cost of running a node.",
+  "step": "Check which trade-off follows from larger blocks. Rule out C: slow propagation increases temporary competing blocks."
+ },
+ "n_csx44_5b71d4_74bd7f25_d1": {
+  "nudge": "SegWit changes where part of each transaction is stored.",
+  "step": "Identify what the segregated witness does. Rule out D: signatures are still required."
+ },
+ "n_csx44_5b71d4_7670ed78_d1": {
+  "nudge": "An explorer shows indexed data, which may be delayed or wrong.",
+  "step": "Check which conclusion one explorer's view justifies. Rule out C: confirmation is not the same as finality."
+ },
+ "n_csx44_5b71d4_784be4c2_d1": {
+  "nudge": "Conservation of value says the inputs equal the outputs plus the fee.",
+  "step": "Add the two inputs, subtract the payment and the fee, and the rest is the change."
+ },
+ "n_csx44_5b71d4_7b65553b_d1": {
+  "nudge": "The ledger records claims and the order in which they were accepted.",
+  "step": "Check which option describes what the ledger records. Rule out D: the ledger cannot guarantee that inspections were honest."
+ },
+ "n_csx44_5b71d4_7ef87bba_d1": {
+  "nudge": "Nonces are per-account sequence numbers.",
+  "step": "Work out the next value after the last nonce the account used. Rule out C: nonces do not restart after every block."
+ },
+ "n_csx44_5b71d4_7f8a759c_d1": {
+  "nudge": "Reusing one address links separate payments on a public ledger.",
+  "step": "Check which practice creates that link. Rule out A: new addresses for each payment reduce the link."
+ }
+}

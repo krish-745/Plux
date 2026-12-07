@@ -1,0 +1,152 @@
+{
+ "course_id": "x_l1_mlops_and_deployment",
+ "course_name": "MLOps & Deployment",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [],
+ "topics": [
+  {
+   "id": "x_l2_experiment_tracking",
+   "name": "Experiment Tracking",
+   "children": [
+    {
+     "id": "x_experiment_tracking_mlflow",
+     "name": "MLflow"
+    },
+    {
+     "id": "x_weights_and_biases",
+     "name": "Weights & Biases"
+    },
+    {
+     "id": "x_experiment_tracking_reproducibility",
+     "name": "Reproducibility"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_model_serving",
+   "name": "Model Serving",
+   "children": [
+    {
+     "id": "x_model_serving_fastapi",
+     "name": "FastAPI",
+     "requires": [
+      "x_django_fastapi"
+     ]
+    },
+    {
+     "id": "x_model_serving_torchserve",
+     "name": "TorchServe"
+    },
+    {
+     "id": "x_model_serving_triton",
+     "name": "Triton"
+    },
+    {
+     "id": "x_model_serving_onnx",
+     "name": "ONNX",
+     "requires": [
+      "x_apis_rest"
+     ]
+    },
+    {
+     "id": "x_batch_vs_real_time_inference",
+     "name": "Batch vs real-time inference"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_containers_and_orchestration",
+   "name": "Containers & Orchestration",
+   "children": [
+    {
+     "ref": "containers_docker"
+    },
+    {
+     "ref": "x_orchestration_kubernetes"
+    },
+    {
+     "id": "x_containers_and_orchestration_kubeflow",
+     "name": "Kubeflow"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_pipelines_and_ci_cd",
+   "name": "Pipelines & CI/CD",
+   "children": [
+    {
+     "id": "x_ml_pipelines",
+     "name": "ML pipelines"
+    },
+    {
+     "id": "x_feature_stores_feast",
+     "name": "Feature stores (Feast)"
+    },
+    {
+     "id": "x_model_registry",
+     "name": "Model registry"
+    },
+    {
+     "id": "x_ci_cd_for_ml",
+     "name": "CI/CD for ML"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_monitoring",
+   "name": "Monitoring",
+   "children": [
+    {
+     "id": "x_data_drift",
+     "name": "Data drift",
+     "requires": [
+      "data_augmentation"
+     ]
+    },
+    {
+     "id": "x_concept_drift",
+     "name": "Concept drift"
+    },
+    {
+     "id": "x_model_performance_monitoring",
+     "name": "Model performance monitoring"
+    },
+    {
+     "id": "x_retraining_triggers",
+     "name": "Retraining triggers"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_cloud_ml_platforms",
+   "name": "Cloud ML Platforms",
+   "children": [
+    {
+     "id": "x_aws_sagemaker",
+     "name": "AWS SageMaker"
+    },
+    {
+     "id": "x_gcp_vertex_ai",
+     "name": "GCP Vertex AI"
+    },
+    {
+     "id": "x_azure_ml",
+     "name": "Azure ML",
+     "requires": [
+      "scikit_learn_workflow"
+     ]
+    },
+    {
+     "id": "x_distributed_training_ddp",
+     "name": "Distributed training (DDP)",
+     "requires": [
+      "x_gpu_utilization"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "course": {
+  "id": "me_x_wikipedia_glossary_r2_c4",
+  "name": "Wikipedia glossary R2 (C4 - Thermodynamics and applied thermal)",
+  "item": "wikipedia:glossary_r2_c4"
+ },
+ "resources": [
+  {
+   "id": "me_r_543b40596c99",
+   "title": "Entropy",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://en.wikipedia.org/wiki/Entropy",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": "xsrc_543b40596c99",
+   "covers": [
+    {
+     "skill": "entropy_property_reversible",
+     "w": 0.5
+    },
+    {
+     "skill": "first_law_closed_energy_balance",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "me_r_8e1ce24c128d",
+   "title": "Rankine cycle",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://en.wikipedia.org/wiki/Rankine_cycle",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": "xsrc_8e1ce24c128d",
+   "covers": [
+    {
+     "skill": "first_law_closed_energy_balance",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "me_r_a51987c8cb29",
+   "title": "Laws of thermodynamics",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://en.wikipedia.org/wiki/Laws_of_thermodynamics",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": "xsrc_a51987c8cb29",
+   "covers": [
+    {
+     "skill": "first_law_closed_energy_balance",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "me_r_d3193cae96ab",
+   "title": "Carnot cycle",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://en.wikipedia.org/wiki/Carnot_cycle",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": "xsrc_d3193cae96ab",
+   "covers": [
+    {
+     "skill": "first_law_closed_energy_balance",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ]
+}

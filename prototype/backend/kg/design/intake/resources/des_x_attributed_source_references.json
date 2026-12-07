@@ -1,0 +1,464 @@
+{
+ "course": {
+  "id": "des_x_attributed_source_references",
+  "name": "Attributed source references"
+ },
+ "resources": [
+  {
+   "id": "des_r_c96c8fd97024",
+   "title": "Calendar",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://ocw.mit.edu/courses/15-783j-product-design-and-development-spring-2006/pages/calendar/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 15.783J Product Design and Development, Spring 2006. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "des_a_case_study_process",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "des_r_30f0008d41be",
+   "title": "technical",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/security/fuzz/technical.md",
+   "licence": "CC-BY-4.0",
+   "nc": false,
+   "attribution": "Go documentation (go.dev/doc) (github.com/golang/website), CC-BY-4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "des_a_case_study_process",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "des_r_4cb99665064c",
+   "title": "Exams",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://ocw.mit.edu/courses/2-003j-dynamics-and-control-i-fall-2007/pages/exams/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.003J Dynamics and Control I, Fall 2007. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "des_a_case_study_problem",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "des_r_7e39533544c0",
+   "title": "Exams",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://ocw.mit.edu/courses/2-830j-control-of-manufacturing-processes-sma-6303-spring-2008/pages/exams/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.830J Control of Manufacturing Processes (SMA 6303), Spring 2008. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "des_a_case_study_problem",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "des_r_34546b845f1e",
+   "title": "Lecture Slides",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://ocw.mit.edu/courses/2-830j-control-of-manufacturing-processes-sma-6303-spring-2008/pages/lecture-slides/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.830J Control of Manufacturing Processes (SMA 6303), Spring 2008. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "des_a_case_study_process",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "des_r_871b088767ab",
+   "title": "Readings",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://ocw.mit.edu/courses/2-830j-control-of-manufacturing-processes-sma-6303-spring-2008/pages/readings/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.830J Control of Manufacturing Processes (SMA 6303), Spring 2008. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "des_a_case_study_process",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "des_r_5bf762806428",
+   "title": "Assignments",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://ocw.mit.edu/courses/3-012-fundamentals-of-materials-science-fall-2005/pages/assignments/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 3.012 Fundamentals of Materials Science, Fall 2005. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "des_a_case_study_problem",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "des_r_99a0d10dcf8c",
+   "title": "Assignments",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://ocw.mit.edu/courses/mas-962-digital-typography-fall-1997/pages/assignments/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, MAS.962 Digital Typography, Fall 1997. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "des_typography_readability",
+     "w": 0.3
+    },
+    {
+     "skill": "des_type_scale",
+     "w": 0.2
+    },
+    {
+     "skill": "des_working_in_a_design_tool_styles",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "des_r_0bcbd5bda05d",
+   "title": "Assignments",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/pages/assignments/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 6.831 User Interface Design and Implementation, Spring 2011. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "des_design_thinking",
+     "w": 0.3
+    },
+    {
+     "skill": "des_testing_with_prototypes",
+     "w": 0.2
+    },
+    {
+     "skill": "des_user_flows",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "des_r_ae498a1e4498",
+   "title": "In-Class Activities",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/pages/in-class-activities/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 6.831 User Interface Design and Implementation, Spring 2011. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "des_design_thinking",
+     "w": 0.3
+    },
+    {
+     "skill": "des_design_critique_round_iterating",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "des_r_5b62b7e72be2",
+   "title": "Efficiency",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/pages/in-class-activities/efficiency/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 6.831 User Interface Design and Implementation, Spring 2011. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "des_doherty_threshold",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "des_r_c151b27398aa",
+   "title": "Errors and User Control",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/pages/in-class-activities/errors-and-user-control/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 6.831 User Interface Design and Implementation, Spring 2011. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "des_confirm_and_undo",
+     "w": 0.4
+    },
+    {
+     "skill": "des_error_identification",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "des_r_359bdd7bc417",
+   "title": "Heuristic Evaluation",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/pages/in-class-activities/heuristic-evaluation/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 6.831 User Interface Design and Implementation, Spring 2011. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "des_aesthetic_usability_effect",
+     "w": 0.2
+    },
+    {
+     "skill": "des_user_flows",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "des_r_52e237cc56c8",
+   "title": "Information Visualization",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/pages/in-class-activities/information-visualization/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 6.831 User Interface Design and Implementation, Spring 2011. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "des_information_architecture",
+     "w": 0.3
+    },
+    {
+     "skill": "des_visual_hierarchy_contrast",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "des_r_8d9ab38d6a38",
+   "title": "Task Analysis",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/pages/in-class-activities/task-analysis/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 6.831 User Interface Design and Implementation, Spring 2011. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "des_research_planning",
+     "w": 0.3
+    },
+    {
+     "skill": "des_user_flows",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "des_r_093d78d5252e",
+   "title": "User-centered Design",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/pages/in-class-activities/user-centered-design/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 6.831 User Interface Design and Implementation, Spring 2011. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "des_design_thinking",
+     "w": 0.3
+    },
+    {
+     "skill": "des_user_flows",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "des_r_e9af23035c24",
+   "title": "User Testing",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/pages/in-class-activities/user-testing/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 6.831 User Interface Design and Implementation, Spring 2011. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "des_think_aloud",
+     "w": 0.3
+    },
+    {
+     "skill": "des_error_identification",
+     "w": 0.2
+    },
+    {
+     "skill": "des_testing_with_prototypes",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "des_r_07811480acb5",
+   "title": "Projects",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/pages/projects/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 6.831 User Interface Design and Implementation, Spring 2011. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "des_design_thinking",
+     "w": 0.3
+    },
+    {
+     "skill": "des_interactive_prototypes",
+     "w": 0.2
+    },
+    {
+     "skill": "des_low_fidelity_sketches",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "des_r_4f9bae95b684",
+   "title": "Problem Sets",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/pages/problem-sets/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.642 Topics in Mathematics with Applications in Finance, Fall 2024. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "des_a_case_study_problem",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "des_r_71378fe60b8e",
+   "title": "Assignments",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://ocw.mit.edu/courses/1-72-groundwater-hydrology-fall-2005/pages/assignments/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 1.72 Groundwater Hydrology, Fall 2005. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "des_a_case_study_problem",
+     "w": 1.0
+    }
+   ]
+  }
+ ]
+}

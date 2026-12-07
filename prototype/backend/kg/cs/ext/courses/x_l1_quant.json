@@ -1,0 +1,131 @@
+{
+ "course_id": "x_l1_quant",
+ "course_name": "Quant",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [],
+ "topics": [
+  {
+   "id": "x_l2_mental_arithmetic",
+   "name": "Mental Arithmetic",
+   "children": [
+    {
+     "id": "x_speed_arithmetic",
+     "name": "Speed arithmetic"
+    },
+    {
+     "id": "x_fractions_and_percentages",
+     "name": "Fractions and percentages"
+    },
+    {
+     "id": "x_number_sequence_patterns",
+     "name": "Number sequence patterns"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_estimation",
+   "name": "Estimation",
+   "children": [
+    {
+     "id": "x_fermi_estimation",
+     "name": "Fermi estimation"
+    },
+    {
+     "id": "x_estimation_sanity_checks",
+     "name": "Estimation sanity checks"
+    },
+    {
+     "id": "x_fermi_uncertainty_ranges",
+     "name": "Propagating uncertainty ranges in Fermi estimates",
+     "requires": ["x_fermi_estimation", "x_estimation_sanity_checks"]
+    }
+   ]
+  },
+  {
+   "id": "x_l2_market_making",
+   "name": "Market Making",
+   "children": [
+    {
+     "id": "x_two_sided_quotes",
+     "name": "Two-sided quotes"
+    },
+    {
+     "id": "x_inventory_skew",
+     "name": "Inventory skew"
+    },
+    {
+     "id": "x_updating_quotes_on_order_flow",
+     "name": "Updating quotes on order flow"
+    },
+    {
+     "id": "x_market_making_adverse_selection",
+     "name": "Adverse selection and break-even spreads",
+     "requires": ["x_two_sided_quotes", "conditional_probability_bayes"]
+    }
+   ]
+  },
+  {
+   "id": "x_l2_options_and_betting",
+   "name": "Options and Betting",
+   "children": [
+    {
+     "id": "x_option_payoffs_and_profit",
+     "name": "Option payoffs and profit"
+    },
+    {
+     "id": "x_put_call_parity",
+     "name": "Put-call parity"
+    },
+    {
+     "id": "x_kelly_sizing",
+     "name": "Kelly sizing"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_options_basics",
+   "name": "Options Basics",
+   "children": [
+    {"ref": "x_option_payoffs_and_profit"},
+    {"ref": "x_put_call_parity"},
+    {
+     "id": "x_option_static_replication",
+     "name": "Static replication with calls, puts and cash",
+     "requires": ["x_option_payoffs_and_profit", "x_put_call_parity"]
+    }
+   ]
+  },
+  {
+   "id": "x_l2_combinatorics_ev",
+   "name": "Combinatorics and Expected Value",
+   "children": [
+    {"ref": "permutations_combinations"},
+    {"ref": "inclusion_exclusion"},
+    {"ref": "generating_functions"},
+    {"ref": "discrete_expectation_linearity"}
+   ]
+  },
+  {
+   "id": "x_l2_quant_econometrics",
+   "name": "Econometrics for Quantitative Research",
+   "children": [
+    {"ref": "da_simple_multiple_regression"},
+    {"ref": "da_regression_diagnostics"},
+    {"ref": "ts_components_stationarity"},
+    {
+     "id": "x_quant_ols_gauss_markov",
+     "name": "Gauss–Markov assumptions for least squares",
+     "requires": ["da_simple_multiple_regression", "expectation_variance"]
+    },
+    {
+     "id": "x_quant_heteroscedasticity_robust_inference",
+     "name": "Heteroscedasticity-robust inference for returns regressions",
+     "requires": ["x_quant_ols_gauss_markov", "da_regression_diagnostics", "confidence_intervals"]
+    }
+   ]
+  }
+ ]
+}

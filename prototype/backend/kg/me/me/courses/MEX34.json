@@ -1,0 +1,321 @@
+{
+ "course_id": "MEX34",
+ "course_name": "Industrial Engineering and Operations Research",
+ "course_type": "Core",
+ "semester": 6,
+ "ltpc": "3-1-0-4",
+ "credits": 4,
+ "topics": [
+  {
+   "id": "introduction_ie_or",
+   "name": "Introduction: history, method and organisation",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "ie_history_scope",
+     "name": "History and scope of industrial engineering",
+     "source": "syllabus"
+    },
+    {
+     "id": "or_modelling_method",
+     "name": "The operations research method: from problem to model",
+     "source": "syllabus"
+    },
+    {
+     "id": "organisation_theory_structure",
+     "name": "Organisation theory, principles and structure",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "product_design_development",
+   "name": "Product design and development",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "product_design_principles_tolerance",
+     "name": "Principles of product design and tolerance design",
+     "source": "syllabus"
+    },
+    {
+     "id": "product_life_cycle",
+     "name": "Product life cycle stages and their decisions",
+     "source": "syllabus"
+    },
+    {
+     "id": "standardisation_simplification",
+     "name": "Standardisation, simplification and diversification",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "engineering_economy_costing",
+   "name": "Engineering economy and costing",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "cost_elements_depreciation",
+     "name": "Cost elements, cost accounting and depreciation methods",
+     "source": "syllabus"
+    },
+    {
+     "id": "break_even_elasticity",
+     "name": "Break-even analysis and elasticity of demand",
+     "source": "syllabus"
+    },
+    {
+     "id": "job_evaluation_wage_incentives",
+     "name": "Job evaluation, merit rating and wage incentive schemes",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "production_planning_control",
+   "name": "Production planning and control",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "forecast_causal_time_series",
+     "name": "Causal and time-series forecasting models",
+     "source": "syllabus"
+    },
+    {
+     "id": "forecast_smoothing_trend_seasonality",
+     "name": "Moving average, exponential smoothing, trend and seasonality",
+     "source": "syllabus"
+    },
+    {
+     "id": "aggregate_master_scheduling",
+     "name": "Aggregate planning, master scheduling and priority dispatching",
+     "source": "syllabus"
+    },
+    {
+     "id": "mrp_mrp2_erp_cim",
+     "name": "MRP, MRP-II, ERP and CIM",
+     "source": "syllabus"
+    },
+    {
+     "id": "push_pull_lean_jit",
+     "name": "Push and pull systems, lean and JIT manufacturing",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "inventory_control",
+   "name": "Inventory control",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "inventory_functions_costs_abc_ved",
+     "name": "Inventory functions, costs and ABC and VED classification",
+     "source": "syllabus"
+    },
+    {
+     "id": "eoq_epq_quantity_discounts",
+     "name": "Economic order and production quantities, with quantity discounts",
+     "source": "syllabus",
+     "requires": [
+      "inventory_functions_costs_abc_ved"
+     ]
+    },
+    {
+     "id": "perpetual_periodic_control",
+     "name": "Perpetual and periodic inventory control systems",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "work_study_productivity",
+   "name": "Work study and productivity",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "taylor_gilbreth_scientific_management",
+     "name": "Taylor's scientific management and Gilbreths' contributions",
+     "source": "syllabus"
+    },
+    {
+     "id": "method_study_motion_economy",
+     "name": "Method study, micro-motion study and principles of motion economy",
+     "source": "syllabus"
+    },
+    {
+     "id": "productivity_measurement",
+     "name": "Productivity concepts and measurement",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "work_measurement_ergonomics",
+   "name": "Work measurement and ergonomics",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "time_study_standard_time",
+     "name": "Time study, cycle time and standard time",
+     "source": "syllabus"
+    },
+    {
+     "id": "learning_curve",
+     "name": "Learning curve effects on time standards",
+     "source": "syllabus",
+     "requires": [
+      "time_study_standard_time"
+     ]
+    },
+    {
+     "id": "work_sampling_pmts",
+     "name": "Work sampling and predetermined motion time systems (PMTS)",
+     "source": "syllabus"
+    },
+    {
+     "id": "ergonomics_objectives_types",
+     "name": "Ergonomics: objectives, system components and types",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "facility_design",
+   "name": "Facility design",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "facility_location_evaluation",
+     "name": "Facility location factors and evaluation of alternative sites",
+     "source": "syllabus"
+    },
+    {
+     "id": "plant_layout_process_charts",
+     "name": "Plant layout types, layout planning and process and flow charts",
+     "source": "syllabus"
+    },
+    {
+     "id": "assembly_line_balancing",
+     "name": "Assembly line balancing",
+     "source": "syllabus",
+     "requires": [
+      "time_study_standard_time"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reliability_maintenance",
+   "name": "Reliability and maintenance",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "reliability_availability_mtbf",
+     "name": "Reliability, availability, MTBF and MTTR from failure and repair times",
+     "source": "syllabus"
+    },
+    {
+     "id": "system_reliability_models",
+     "name": "Series and parallel system reliability models",
+     "source": "syllabus"
+    },
+    {
+     "id": "maintenance_policies_tpm",
+     "name": "Preventive, predictive and replacement maintenance, and TPM",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "quality_engineering",
+   "name": "Quality engineering",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "quality_dimensions_costs_loss",
+     "name": "Quality dimensions, quality costs and the quality loss function",
+     "source": "syllabus"
+    },
+    {
+     "id": "control_charts_capability",
+     "name": "Control charts for variables and attributes, and process capability",
+     "source": "syllabus",
+     "requires": [
+      "normal_distribution"
+     ]
+    },
+    {
+     "id": "six_sigma_tqm_iso",
+     "name": "Six sigma, total quality management and ISO 9000 and 14000",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "linear_integer_programming",
+   "name": "Linear and integer programming",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "lp_formulation_graphical",
+     "name": "Formulating linear programs and the graphical method",
+     "source": "syllabus"
+    },
+    {
+     "id": "simplex_dual_simplex_sensitivity",
+     "name": "Simplex, dual simplex and sensitivity analysis",
+     "source": "syllabus",
+     "requires": [
+      "lp_formulation_graphical",
+      "linear_systems"
+     ]
+    },
+    {
+     "id": "transportation_assignment",
+     "name": "Transportation and assignment problems",
+     "source": "syllabus"
+    },
+    {
+     "id": "integer_programming_branch_bound",
+     "name": "Integer programming by branch and bound",
+     "source": "syllabus",
+     "requires": [
+      "simplex_dual_simplex_sensitivity"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "network_models_queuing",
+   "name": "Network models and queuing",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "pert_cpm_critical_path",
+     "name": "PERT and CPM critical-path analysis",
+     "source": "syllabus",
+     "requires": [
+      "beta_gamma"
+     ]
+    },
+    {
+     "ref": "prim_mst"
+    },
+    {
+     "ref": "kruskal_mst"
+    },
+    {
+     "id": "markovian_queue_models",
+     "name": "Markovian queuing models",
+     "source": "syllabus",
+     "requires": [
+      "poisson_distribution",
+      "uniform_exponential"
+     ]
+    }
+   ]
+  }
+ ]
+}

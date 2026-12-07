@@ -1,0 +1,34 @@
+{
+ "course": {
+  "id": "des_x_links_shopify",
+  "name": "shopify (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:shopify"
+ },
+ "resources": [
+  {
+   "id": "des_r_339a5eb61d66",
+   "title": "Shopify Polaris",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://shopify.dev/docs/api/polaris",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "des_design_systems_documentation",
+     "w": 0.4
+    },
+    {
+     "skill": "des_component_libraries",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

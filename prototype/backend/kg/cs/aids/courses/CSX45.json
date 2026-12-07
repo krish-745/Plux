@@ -1,0 +1,33 @@
+{
+  "course_id": "CSX45",
+  "course_name": "Evolutionary Computing",
+  "course_type": "DE",
+  "semester": 7,
+  "ltpc": "3-0-0-3",
+  "credits": 3,
+  "topics": [
+    {"id": "binary_ga", "name": "Binary-coded genetic algorithm", "source": "syllabus", "children": [
+      {"id": "ec_principles_types", "name": "Evolutionary computation: principles and types", "source": "syllabus", "requires": ["hill_climbing"]},
+      {"id": "fitness_population", "name": "Fitness functions, populations and generations", "requires": ["ec_principles_types"]},
+      {"id": "bga_representation", "name": "Binary encoding of solutions", "source": "syllabus", "requires": ["fitness_population", "base_conversion"]},
+      {"id": "selection_operators", "name": "Selection: roulette wheel, tournament, rank", "source": "syllabus", "requires": ["fitness_population", "pmf_pdf"]},
+      {"id": "bga_crossover_mutation", "name": "Crossover and mutation for binary genes", "source": "syllabus", "requires": ["bga_representation"]},
+      {"id": "bga_simulation", "name": "Simulating a BGA and its applications", "source": "syllabus", "requires": ["selection_operators", "bga_crossover_mutation"]}
+    ]},
+    {"id": "real_coded_ga", "name": "Real-coded genetic algorithm", "source": "syllabus", "children": [
+      {"id": "rga_vs_bga", "name": "Real coding and how it differs from binary coding", "source": "syllabus", "requires": ["bga_simulation"]},
+      {"id": "rga_operators", "name": "Real-coded crossover and mutation: SBX, polynomial mutation", "source": "syllabus", "requires": ["rga_vs_bga"]},
+      {"id": "rga_simulation", "name": "RGA simulations and applications", "source": "syllabus", "requires": ["rga_operators"]}
+    ]},
+    {"id": "ec_pso", "name": "Particle swarm optimisation", "source": "syllabus", "children": [
+      {"id": "pso_principles", "name": "PSO principles: velocity and position updates", "source": "syllabus", "requires": ["fitness_population"]},
+      {"id": "pso_implementation", "name": "Coding and simulating PSO", "source": "syllabus", "requires": ["pso_principles"]},
+      {"id": "pso_performance", "name": "Performance analysis of PSO", "source": "syllabus", "requires": ["pso_implementation"]}
+    ]},
+    {"id": "differential_evolution", "name": "Differential evolution", "source": "syllabus", "children": [
+      {"id": "de_fundamentals", "name": "DE mutation, crossover and selection", "source": "syllabus", "requires": ["rga_operators"]},
+      {"id": "de_applications", "name": "Implementing DE and its applications", "source": "syllabus", "requires": ["de_fundamentals"]},
+      {"id": "ea_benchmarks_metrics", "name": "Benchmarks, metrics and comparing algorithm variants", "source": "syllabus", "requires": ["pso_performance", "de_applications"]}
+    ]}
+  ]
+}

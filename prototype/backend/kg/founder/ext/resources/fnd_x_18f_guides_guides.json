@@ -1,0 +1,515 @@
+{
+ "course": {
+  "id": "fnd_x_18f_guides_guides",
+  "name": "18F Guides",
+  "url": null,
+  "licence": null,
+  "item": "18f_guides:guides"
+ },
+ "resources": [
+  {
+   "id": "fnd_r_7ed93e007c15",
+   "title": "affinity mapping",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/_includes/methods/markdown/affinity-mapping.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_7ed93e007c15",
+   "covers": [
+    {
+     "skill": "fnd_synthesis_and_affinity_mapping",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_3177ef58998b",
+   "title": "18f agile based project approach",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/agile/18f-agile-based-project-approach.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_3177ef58998b",
+   "covers": [
+    {
+     "skill": "fnd_a_first_version_iterating",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_shipping_fast",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_c58ce2d7db88",
+   "title": "gather feedback",
+   "role": "teach",
+   "ord": 55,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/content-guide/our-approach/gather-feedback.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_c58ce2d7db88",
+   "covers": [
+    {
+     "skill": "fnd_collecting_feedback",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_3daf3d23ded6",
+   "title": "3 planning",
+   "role": "teach",
+   "ord": 92,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/derisking/federal-field-guide/3-planning.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_3daf3d23ded6",
+   "covers": [
+    {
+     "skill": "fnd_scoping_an_mvp",
+     "w": 0.4
+    },
+    {
+     "skill": "fnd_collecting_feedback",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_f940d1525b71",
+   "title": "release strategies",
+   "role": "teach",
+   "ord": 133,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/engineering/our-approach/release-strategies.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_f940d1525b71",
+   "covers": [
+    {
+     "skill": "fnd_shipping_fast",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_a_first_version_iterating",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_8d9e367732da",
+   "title": "affinity mapping",
+   "role": "teach",
+   "ord": 156,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/methods/decide/affinity-mapping.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_8d9e367732da",
+   "covers": [
+    {
+     "skill": "fnd_synthesis_and_affinity_mapping",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_c614729e54d8",
+   "title": "archetypes",
+   "role": "teach",
+   "ord": 157,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/methods/decide/archetypes.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_c614729e54d8",
+   "covers": [
+    {
+     "skill": "fnd_picking_a_segment_personas",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_12d6b690639d",
+   "title": "comparative analysis",
+   "role": "teach",
+   "ord": 158,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/methods/decide/comparative-analysis.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_12d6b690639d",
+   "covers": [
+    {
+     "skill": "fnd_competing_alternatives",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_53fd39bf33ea",
+   "title": "design hypothesis",
+   "role": "teach",
+   "ord": 160,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/methods/decide/design-hypothesis.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_53fd39bf33ea",
+   "covers": [
+    {
+     "skill": "fnd_assumption_mapping",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_riskiest_assumption",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_215f6695d9e1",
+   "title": "personas",
+   "role": "teach",
+   "ord": 166,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/methods/decide/personas.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_215f6695d9e1",
+   "covers": [
+    {
+     "skill": "fnd_picking_a_segment_personas",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_1c148f6f0eec",
+   "title": "qualitative data analysis",
+   "role": "teach",
+   "ord": 167,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/methods/decide/qualitative-data-analysis.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_1c148f6f0eec",
+   "covers": [
+    {
+     "skill": "fnd_synthesis_and_affinity_mapping",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_3652442b6887",
+   "title": "stakeholder and user interviews",
+   "role": "teach",
+   "ord": 185,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/methods/discover/stakeholder-and-user-interviews.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_3652442b6887",
+   "covers": [
+    {
+     "skill": "fnd_open_ended_questions",
+     "w": 0.4
+    },
+    {
+     "skill": "fnd_avoiding_leading_questions",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_recruiting_interviewees",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_9bd61f178dd0",
+   "title": "compensation",
+   "role": "teach",
+   "ord": 188,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/methods/fundamentals/compensation.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_9bd61f178dd0",
+   "covers": [
+    {
+     "skill": "fnd_recruiting_interviewees",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_9f9e690b707b",
+   "title": "recruiting",
+   "role": "teach",
+   "ord": 191,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/methods/fundamentals/recruiting.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_9f9e690b707b",
+   "covers": [
+    {
+     "skill": "fnd_recruiting_interviewees",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_b0b1d1683129",
+   "title": "prototyping",
+   "role": "teach",
+   "ord": 195,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/methods/make/prototyping.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_b0b1d1683129",
+   "covers": [
+    {
+     "skill": "fnd_paper_prototypes",
+     "w": 0.4
+    },
+    {
+     "skill": "fnd_clickable_mockups_figma",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_c04d6b6a3c83",
+   "title": "metrics",
+   "role": "teach",
+   "ord": 202,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/methods/validate/metrics.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_c04d6b6a3c83",
+   "covers": [
+    {
+     "skill": "fnd_vanity_vs_actionable_metrics",
+     "w": 0.4
+    },
+    {
+     "skill": "fnd_north_star_metric",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_a944dc174dba",
+   "title": "problem",
+   "role": "teach",
+   "ord": 210,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/product/define/problem.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_a944dc174dba",
+   "covers": [
+    {
+     "skill": "fnd_problem_statements",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_62409b43354b",
+   "title": "roadmap",
+   "role": "teach",
+   "ord": 211,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/product/define/roadmap.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_62409b43354b",
+   "covers": [
+    {
+     "skill": "fnd_prioritising_roadmaps",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_db0c147f069a",
+   "title": "measure",
+   "role": "teach",
+   "ord": 217,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/product/deliver/measure.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_db0c147f069a",
+   "covers": [
+    {
+     "skill": "fnd_vanity_vs_actionable_metrics",
+     "w": 0.4
+    },
+    {
+     "skill": "fnd_north_star_metric",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_eda520174697",
+   "title": "build a prototype",
+   "role": "teach",
+   "ord": 229,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/ux-guide/design/build-a-prototype.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_eda520174697",
+   "covers": [
+    {
+     "skill": "fnd_paper_prototypes",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_clickable_mockups_figma",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_396dd2aa6954",
+   "title": "make research actionable",
+   "role": "teach",
+   "ord": 245,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/ux-guide/research/make-research-actionable.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_396dd2aa6954",
+   "covers": [
+    {
+     "skill": "fnd_synthesis_and_affinity_mapping",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_8fd10569ac94",
+   "title": "researcher introduces themselves",
+   "role": "teach",
+   "ord": 251,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/ux-guide/resources/email-templates/researcher-introduces-themselves.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_8fd10569ac94",
+   "covers": [
+    {
+     "skill": "fnd_recruiting_interviewees",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_a74527611e28",
+   "title": "interview checklist",
+   "role": "teach",
+   "ord": 254,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/ux-guide/resources/interview-checklist.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_a74527611e28",
+   "covers": [
+    {
+     "skill": "fnd_open_ended_questions",
+     "w": 0.4
+    },
+    {
+     "skill": "fnd_avoiding_leading_questions",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_b47c89f5d5d5",
+   "title": "interview guide",
+   "role": "teach",
+   "ord": 256,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/ux-guide/resources/interview-guide.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_b47c89f5d5d5",
+   "covers": [
+    {
+     "skill": "fnd_open_ended_questions",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_avoiding_leading_questions",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

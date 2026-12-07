@@ -1,0 +1,287 @@
+{
+ "course": {
+  "id": "ups_x_mit_ocw_17_50_introduction_to_comparative_politics",
+  "name": "MIT OCW 17.50 Introduction to Comparative Politics",
+  "url": "https://ocw.mit.edu/courses/17-50-introduction-to-comparative-politics-fall-2022/",
+  "licence": "CC-BY-NC-SA-4.0",
+  "item": null
+ },
+ "resources": [
+  {
+   "id": "ups_r_9cf5e22ccbb9",
+   "title": "Introduction to Comparative Politics, Lecture Slides: Lecture 12a, Federalism",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://ocw.mit.edu/courses/17-50-introduction-to-comparative-politics-fall-2022/resources/mit17_50f22_lec12a/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9cf5e22ccbb9",
+   "covers": [
+    {
+     "skill": "ups_federalism",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_comparative_politics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_4f8d3db35ca5",
+   "title": "Introduction to Comparative Politics, Lecture Slides: Lecture 12b, Clientelism",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://ocw.mit.edu/courses/17-50-introduction-to-comparative-politics-fall-2022/resources/mit17_50f22_lec12b/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4f8d3db35ca5",
+   "covers": [
+    {
+     "skill": "ups_comparative_politics",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_rti_accountability",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_2f83132dd6be",
+   "title": "Introduction to Comparative Politics, Lecture Slides: Lecture 12c, Culture and Democracy",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://ocw.mit.edu/courses/17-50-introduction-to-comparative-politics-fall-2022/resources/mit17_50f22_lec12c/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2f83132dd6be",
+   "covers": [
+    {
+     "skill": "ups_caste_secularism",
+     "w": 0.5
+    },
+    {
+     "skill": "ups_comparative_politics",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_ed4f69f3211c",
+   "title": "Introduction to Comparative Politics, Lecture Slides: Lecture 13, Corruption",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://ocw.mit.edu/courses/17-50-introduction-to-comparative-politics-fall-2022/resources/mit17_50f22_lec13/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ed4f69f3211c",
+   "covers": [
+    {
+     "skill": "ups_rti_accountability",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_comparative_politics",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_adc7cffb901a",
+   "title": "Introduction to Comparative Politics, Lecture Slides: Lecture 15, National Identity",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://ocw.mit.edu/courses/17-50-introduction-to-comparative-politics-fall-2022/resources/mit17_50f22_lec15/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_adc7cffb901a",
+   "covers": [
+    {
+     "skill": "ups_caste_secularism",
+     "w": 0.5
+    },
+    {
+     "skill": "ups_comparative_politics",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_17200498ce8b",
+   "title": "Introduction to Comparative Politics, Lecture Slides: Lecture 17, Immigration",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://ocw.mit.edu/courses/17-50-introduction-to-comparative-politics-fall-2022/resources/mit17_50f22_lec17/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_17200498ce8b",
+   "covers": [
+    {
+     "skill": "ups_migration_diaspora",
+     "w": 0.5
+    },
+    {
+     "skill": "ups_comparative_politics",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_40e168a56638",
+   "title": "Introduction to Comparative Politics, Lecture Slides: Lecture 24, Democratization",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://ocw.mit.edu/courses/17-50-introduction-to-comparative-politics-fall-2022/resources/mit17_50f22_lec24/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_40e168a56638",
+   "covers": [
+    {
+     "skill": "ups_comparative_politics",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_constitution_making",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_b35da85f9d06",
+   "title": "Introduction to Comparative Politics, Lecture Slides: Lecture 26, Technology and Political Impact",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://ocw.mit.edu/courses/17-50-introduction-to-comparative-politics-fall-2022/resources/mit17_50f22_lec26/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b35da85f9d06",
+   "covers": [
+    {
+     "skill": "ups_it_cyber",
+     "w": 0.5
+    },
+    {
+     "skill": "ups_comparative_politics",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_7600d2a0d413",
+   "title": "Introduction to Comparative Politics, Lecture Slides: Lecture 4, Boundaries of the State",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://ocw.mit.edu/courses/17-50-introduction-to-comparative-politics-fall-2022/resources/mit17_50f22_lec4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7600d2a0d413",
+   "covers": [
+    {
+     "skill": "ups_comparative_politics",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_constitution_making",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_25328fd5cb65",
+   "title": "Introduction to Comparative Politics, Lecture Slides: Lecture 8, Institutions of Representative Democracy",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://ocw.mit.edu/courses/17-50-introduction-to-comparative-politics-fall-2022/resources/mit17_50f22_lec8/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_25328fd5cb65",
+   "covers": [
+    {
+     "skill": "ups_constitution_making",
+     "w": 0.5
+    },
+    {
+     "skill": "ups_comparative_politics",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_4e32591e07b9",
+   "title": "Introduction to Comparative Politics, Lecture Slides: Lectures 2 and 3, The State",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://ocw.mit.edu/courses/17-50-introduction-to-comparative-politics-fall-2022/resources/mit17_50f22_lec2_and_lec3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4e32591e07b9",
+   "covers": [
+    {
+     "skill": "ups_comparative_politics",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_constitution_making",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_364bfd09f635",
+   "title": "Introduction to Comparative Politics, Lecture Slides: Lectures 6 and 7, Constraining the State and Rulers",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://ocw.mit.edu/courses/17-50-introduction-to-comparative-politics-fall-2022/resources/mit17_50f22_lec6_and_lec7/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_364bfd09f635",
+   "covers": [
+    {
+     "skill": "ups_constitution_making",
+     "w": 0.5
+    },
+    {
+     "skill": "ups_comparative_politics",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  }
+ ]
+}

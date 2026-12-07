@@ -1,0 +1,114 @@
+{
+  "course_id": "CSX06",
+  "course_name": "Algorithm",
+  "course_type": "Core",
+  "semester": 3,
+  "ltpc": "3-0-3-4.5",
+  "credits": 4.5,
+  "topics": [
+    {"ref": "linked_lists"},
+    {"ref": "stacks"},
+    {"ref": "queues"},
+    {"id": "analysis_framework", "name": "Analysis framework: asymptotic notations, analysis and Master Theorem", "source": "syllabus", "children": [
+      {"id": "algorithm_specification", "name": "Specifying an algorithm: input, output, pseudocode"},
+      {"id": "loop_invariants", "name": "Proving correctness with loop invariants", "requires": ["algorithm_specification", "insertion_sort"]},
+      {"ref": "big_o"},
+      {"ref": "big_omega"},
+      {"ref": "big_theta"},
+      {"ref": "growth_rate_ordering"},
+      {"id": "amortized_analysis", "name": "Amortised analysis: aggregate, accounting and potential methods"}
+    ]},
+    {"id": "recurrences", "name": "Recurrence relations", "children": [
+      {"id": "recurrence_from_code", "name": "Writing the recurrence for a recursive algorithm", "requires": ["recursion_tracing", "step_counting"]},
+      {"id": "substitution_method", "name": "Solving recurrences by substitution", "requires": ["recurrence_from_code", "big_o"]},
+      {"id": "recursion_tree_method", "name": "Solving recurrences with a recursion tree", "requires": ["recurrence_from_code", "big_theta"]},
+      {"id": "master_theorem", "name": "Master Theorem and its three cases", "source": "syllabus", "requires": ["recursion_tree_method"]}
+    ]},
+    {"id": "recursion_applications", "name": "Unfolding of recursion: sorting, searching, Huffman, string matching, hashing, trees, subset sum", "source": "syllabus", "children": [
+      {"ref": "linear_search"},
+      {"ref": "binary_search"},
+      {"id": "huffman_encoding", "name": "Huffman encoding", "source": "syllabus", "requires": ["binary_heap", "preorder_traversal"]},
+      {"ref": "bst_search_insert"},
+      {"ref": "bst_delete"},
+      {"id": "subset_sum_recursive", "name": "Subset sum by recursion", "source": "syllabus", "requires": ["recursion_tracing", "recurrence_from_code"]},
+      {"id": "linear_time_selection", "name": "Selection in linear time: randomised select and median of medians"},
+      {"id": "m_way_search_trees", "name": "M-way search trees"}
+    ]},
+    {"ref": "sorting"},
+    {"id": "string_matching", "name": "String matching", "source": "syllabus", "children": [
+      {"id": "naive_string_matching", "name": "Naive string matching", "requires": ["c_string_char_arrays", "c_nested_loops"]},
+      {"id": "rabin_karp", "name": "Rabin-Karp rolling hash", "requires": ["naive_string_matching", "hash_functions"]},
+      {"id": "kmp", "name": "Knuth-Morris-Pratt and the prefix function", "requires": ["naive_string_matching"]},
+      {"id": "finite_automaton_matching", "name": "String matching with a finite automaton"}
+    ]},
+    {"id": "hashing", "name": "Hashing", "source": "syllabus", "children": [
+      {"id": "hash_functions", "name": "Hash functions and load factor", "requires": ["c_1d_arrays"]},
+      {"id": "separate_chaining", "name": "Collision resolution by separate chaining", "requires": ["hash_functions", "singly_linked_list"]},
+      {"id": "open_addressing", "name": "Open addressing: linear and quadratic probing, double hashing", "requires": ["hash_functions"]},
+      {"id": "bloom_filter", "name": "Bloom filters and their false-positive rate"}
+    ]},
+    {"id": "linear_time_sorting", "name": "Sorting in linear time", "children": [
+      {"id": "comparison_sort_lower_bound", "name": "Decision-tree lower bound for comparison sorts"},
+      {"id": "counting_sort", "name": "Counting sort"},
+      {"id": "radix_sort", "name": "Radix sort", "requires": ["counting_sort"]},
+      {"id": "bucket_sort", "name": "Bucket sort"}
+    ]},
+    {"id": "design_paradigms", "name": "Algorithm design paradigms", "source": "syllabus", "children": [
+      {"id": "brute_force", "name": "Brute force and exhaustive search", "source": "syllabus", "requires": ["growth_rate_ordering"]},
+      {"id": "greedy_choice_property", "name": "Greedy-choice property and exchange arguments", "requires": ["loop_invariants"]},
+      {"id": "activity_selection", "name": "Activity selection", "requires": ["greedy_choice_property", "sort_properties"]},
+      {"id": "fractional_knapsack", "name": "Fractional knapsack", "requires": ["greedy_choice_property"]},
+      {"id": "branch_and_bound", "name": "Branch-and-bound: bounding functions and pruning", "source": "syllabus", "requires": ["state_space_tree"]}
+    ]},
+    {"id": "divide_and_conquer", "name": "Divide and conquer", "source": "syllabus", "children": [
+      {"id": "divide_and_conquer_pattern", "name": "Divide, conquer, combine: designing and analysing", "requires": ["merge_sort", "master_theorem"]},
+      {"id": "closest_pair_of_points", "name": "Closest pair of points", "requires": ["divide_and_conquer_pattern"]},
+      {"id": "maximum_subarray", "name": "Maximum subarray by divide and conquer"},
+      {"id": "strassen_matrix_multiplication", "name": "Strassen's matrix multiplication"}
+    ]},
+    {"id": "backtracking", "name": "Backtracking", "source": "syllabus", "children": [
+      {"id": "state_space_tree", "name": "State-space trees and pruning", "requires": ["recursion_tracing"]},
+      {"id": "n_queens", "name": "N-Queens", "requires": ["state_space_tree"]},
+      {"id": "hamiltonian_cycle", "name": "Hamiltonian cycle by backtracking"}
+    ]},
+    {"id": "dynamic_programming", "name": "Dynamic programming", "source": "syllabus", "children": [
+      {"id": "dp_principles", "name": "Optimal substructure and overlapping subproblems", "requires": ["recurrence_from_code"]},
+      {"id": "memoization_vs_tabulation", "name": "Top-down memoisation vs. bottom-up tabulation", "requires": ["dp_principles", "c_2d_arrays"]},
+      {"id": "matrix_chain_multiplication", "name": "Matrix chain multiplication", "source": "syllabus", "requires": ["memoization_vs_tabulation"]},
+      {"id": "knapsack_01", "name": "0/1 knapsack", "source": "syllabus", "requires": ["memoization_vs_tabulation", "fractional_knapsack"]},
+      {"id": "longest_common_subsequence", "name": "Longest common subsequence", "requires": ["dp_principles"]},
+      {"id": "assembly_line_scheduling", "name": "Assembly-line scheduling", "requires": ["dp_principles"]}
+    ]},
+    {"id": "graph_algorithms", "name": "Graph-based algorithms: MST, shortest distance, colouring, vertex cover, TSP", "source": "syllabus", "children": [
+      {"id": "graph_colouring", "name": "Graph colouring: greedy colouring and chromatic number", "source": "syllabus", "requires": ["adjacency_list", "greedy_choice_property"]},
+      {"id": "vertex_cover", "name": "Vertex cover", "source": "syllabus", "requires": ["graph_terminology"]},
+      {"id": "travelling_salesman", "name": "Travelling salesman problem", "source": "syllabus", "requires": ["adjacency_matrix", "brute_force"]},
+      {"id": "floyd_warshall", "name": "Floyd-Warshall all-pairs shortest paths", "requires": ["memoization_vs_tabulation", "adjacency_matrix"]},
+      {"ref": "relation_closures"}
+    ]},
+    {"ref": "minimum_spanning_tree"},
+    {"ref": "shortest_paths"},
+    {"id": "network_flow", "name": "Maximum flow", "children": [
+      {"id": "flow_networks", "name": "Flow networks, residual graphs and augmenting paths", "requires": ["graph_terminology"]},
+      {"id": "ford_fulkerson_edmonds_karp", "name": "Ford-Fulkerson and Edmonds-Karp", "requires": ["flow_networks", "bfs"]},
+      {"id": "max_flow_min_cut", "name": "Max-flow min-cut theorem", "requires": ["ford_fulkerson_edmonds_karp"]}
+    ]},
+    {"id": "complexity_classes", "name": "Reducibility: P, NP, NP-complete and NP-hard", "source": "syllabus", "children": [
+      {"id": "class_p", "name": "Decision problems and the class P", "source": "syllabus", "requires": ["growth_rate_ordering"]},
+      {"id": "class_np", "name": "The class NP and polynomial-time verification", "source": "syllabus", "requires": ["class_p"]},
+      {"id": "polynomial_reductions", "name": "Polynomial-time reductions", "source": "syllabus", "requires": ["class_np"]},
+      {"id": "np_complete", "name": "NP-completeness and proving a problem NP-complete", "source": "syllabus", "requires": ["polynomial_reductions", "vertex_cover"]},
+      {"id": "np_hard", "name": "NP-hard problems and how they differ from NP-complete", "source": "syllabus", "requires": ["np_complete"]},
+      {"id": "clique_problem", "name": "Clique problem and its NP-completeness", "requires": ["np_complete"]}
+    ]},
+    {"id": "randomized_approximation", "name": "Elements of randomized and approximation algorithms", "source": "syllabus", "children": [
+      {"id": "las_vegas_monte_carlo", "name": "Las Vegas vs. Monte Carlo algorithms", "requires": ["case_analysis"]},
+      {"id": "randomized_quicksort", "name": "Randomized quicksort and expected running time", "requires": ["quick_sort", "las_vegas_monte_carlo"]},
+      {"id": "karger_min_cut", "name": "Karger's randomised min-cut"},
+      {"id": "primality_testing", "name": "Randomised primality testing: Fermat and Miller-Rabin"},
+      {"id": "approximation_ratio", "name": "Approximation ratio", "requires": ["np_hard"]},
+      {"id": "vertex_cover_2_approx", "name": "2-approximation for vertex cover", "requires": ["approximation_ratio", "vertex_cover"]},
+      {"id": "metric_tsp_approx", "name": "2-approximation for metric TSP via MST", "requires": ["approximation_ratio", "travelling_salesman", "prim_mst", "preorder_traversal"]}
+    ]}
+  ]
+}

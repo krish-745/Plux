@@ -1,0 +1,127 @@
+/* The card pack (Pack.tsx, pouch.ts). Ported from the team's own card-pack demo (NOTICE.md): the pouch, its crimped
+   seals, the light on its foil, the tear strip and the ribbon flow are its CSS, retinted to Plux and without its mascot. */
+
+.pk-layer {
+  /* pouch is 0.69:1 */
+  --ph: min(420px, 58vh, 58svh, 120vw);
+  --pw: calc(var(--ph) * 0.69);
+  --crimp: calc(var(--ph) * 0.068);
+  --d: 16px;
+  position: fixed;
+  inset: 0;
+  z-index: 94;
+  font-family: var(--ui);
+  animation: pk-in 300ms var(--ease-settle) backwards;
+  transition: opacity 200ms ease-out;
+}
+@keyframes pk-in { from { opacity: 0; } }
+.pk-layer[data-state='out'] { opacity: 0; }
+.pk-backdrop { position: absolute; inset: 0; background: radial-gradient(60% 46% at 50% 44%, rgb(232 154 60 / 0.2), #0000 70%), radial-gradient(120% 90% at 50% 40%, rgb(var(--ground-rgb) / 0.9), rgb(var(--ground-rgb) / 0.97)); -webkit-backdrop-filter: var(--scrim-blur); backdrop-filter: var(--scrim-blur); }
+/* all the confetti on one canvas, over the card too */
+.pk-fx { position: fixed; inset: 0; z-index: 96; pointer-events: none; overflow: hidden; contain: strict; }
+/* a bit of confetti: drawn round its own centre, then placed and turned by its transform (pouch.ts) */
+.pk-bit { position: absolute; left: 0; top: 0; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; will-change: transform, opacity; }
+.pk-bit.k1 { width: 7px; height: 12px; margin: -6px 0 0 -3.5px; border-radius: 2px; }
+.pk-bit.k2 { width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 0; clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); }
+/* reduced motion: the card fades in under a stamp */
+.pk-stamp { position: fixed; left: 50%; top: max(24px, calc(50% - min(240px, 36vh) - 56px)); z-index: 97; margin: 0; padding: 6px 16px; translate: -50% 0;
+  border: 2px solid currentColor; border-radius: var(--r-sm); color: var(--c-pis, #b9d68a); font: 800 var(--t-lead)/1 var(--ui, system-ui); letter-spacing: 0.12em; text-transform: uppercase;
+  animation: pk-stamp 150ms ease-out both; pointer-events: none; }
+@keyframes pk-stamp { from { opacity: 0; } }
+
+/* one 3D context so the pack's front face can hide the card and the flow inside it */
+.pk-stage { position: absolute; inset: 0; overflow: hidden; perspective: 1400px; perspective-origin: 50% 40%; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+/* its own box is a plane at z=0 that would swallow presses on anything tilted behind it */
+.pk-scene { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
+.pk-pack, .pk-flow { position: absolute; left: 50%; top: 50%; width: var(--pw); height: var(--ph); margin: calc(var(--ph) / -2) 0 0 calc(var(--pw) / -2); transform-style: preserve-3d; will-change: transform; }
+.pk-flow { pointer-events: none; }
+.pk-ground { position: absolute; left: 50%; top: 50%; width: calc(var(--pw) * 0.95); height: calc(var(--pw) * 0.16); margin: calc(var(--pw) * -0.08) 0 0 calc(var(--pw) * -0.475); border-radius: 50%; background: radial-gradient(closest-side, rgb(10 8 4 / 0.45), transparent); filter: blur(6px); }
+/* where the card waits inside: measured, never seen */
+.pk-slot { position: absolute; left: 8%; width: 84%; top: 21%; aspect-ratio: 3 / 4; visibility: hidden; }
+
+/* pouch skin: shared by both faces and the tear strip so the strip matches pixel for pixel */
+.pk-skin {
+  --tooth: calc(var(--pw) / 26);
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(calc(var(--d) / 2));
+  background:
+    var(--shade, none) 0 0 / 100% 100%,
+    linear-gradient(90deg, transparent 91%, rgb(0 0 0 / 0.14) 97.6%) 0 50% / 100% calc(100% - 2 * var(--crimp)) no-repeat,
+    repeating-linear-gradient(90deg, rgb(0 0 0 / 0.18) 0 1px, rgb(255 255 255 / 0.08) 1px 2px, transparent 2px 5px) 0 0 / 100% var(--crimp) no-repeat,
+    repeating-linear-gradient(90deg, rgb(0 0 0 / 0.18) 0 1px, rgb(255 255 255 / 0.08) 1px 2px, transparent 2px 5px) 0 100% / 100% var(--crimp) no-repeat,
+    var(--pack);
+  /* crimped teeth, and a filled body a little narrower than its flat seals */
+  -webkit-mask:
+    conic-gradient(from 135deg at 50% 0, #0000, #000 1deg 89deg, #0000 90deg) 0 0 / var(--tooth) calc(var(--tooth) / 2) repeat-x,
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><path d='M0 0H100V5.6C100 8 97.6 7.6 97.6 10V90C97.6 92.4 100 92 100 94.4V100H0V94.4C0 92 2.4 92.4 2.4 90V10C2.4 7.6 0 8 0 5.6Z'/></svg>") 0 50% / 100% calc(100% - var(--tooth)) no-repeat,
+    conic-gradient(from -45deg at 50% 100%, #0000, #000 1deg 89deg, #0000 90deg) 0 100% / var(--tooth) calc(var(--tooth) / 2) repeat-x;
+  mask:
+    conic-gradient(from 135deg at 50% 0, #0000, #000 1deg 89deg, #0000 90deg) 0 0 / var(--tooth) calc(var(--tooth) / 2) repeat-x,
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><path d='M0 0H100V5.6C100 8 97.6 7.6 97.6 10V90C97.6 92.4 100 92 100 94.4V100H0V94.4C0 92 2.4 92.4 2.4 90V10C2.4 7.6 0 8 0 5.6Z'/></svg>") 0 50% / 100% calc(100% - var(--tooth)) no-repeat,
+    conic-gradient(from -45deg at 50% 100%, #0000, #000 1deg 89deg, #0000 90deg) 0 100% / var(--tooth) calc(var(--tooth) / 2) repeat-x;
+}
+.pk-skin.pk-back { transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); }
+/* light on the foil, over the print so it reads as a reflection: a glint down the left edge that slides as the pack
+   turns, and a shine where the foil swells under the top seal, brightening as the top tips toward the light */
+.pk-skin::before, .pk-skin::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.pk-skin::before { background: linear-gradient(90deg, transparent 2.4%, rgb(255 255 255 / 0.7) 3%, rgb(255 255 255 / 0.28) 5%, transparent 9%); -webkit-mask: linear-gradient(transparent 7%, #000 13% 48%, transparent 84%); mask: linear-gradient(transparent 7%, #000 13% 48%, transparent 84%); translate: calc(var(--gx, 0) * 1%) 0; opacity: var(--gl, 0.8); }
+.pk-skin::after { background: var(--shine, none) 0 0 / 100% 100%; opacity: var(--gt, 0.85); -webkit-mask: linear-gradient(90deg, rgb(0 0 0 / 0.45), #000 40% 60%, rgb(0 0 0 / 0.45)) calc(var(--gm, 50) * 1%) 0 / 250% 100%; mask: linear-gradient(90deg, rgb(0 0 0 / 0.45), #000 40% 60%, rgb(0 0 0 / 0.45)) calc(var(--gm, 50) * 1%) 0 / 250% 100%; }
+.pk-rim { position: absolute; }
+
+/* the print: the card's name big, what it is, and Plux's name small */
+.pk-tag { position: absolute; left: 9%; top: calc(var(--crimp) + 0.9%); font: 700 calc(var(--pw) * 0.034) / 1 var(--ui); letter-spacing: 0.12em; text-transform: uppercase; color: rgb(255 248 236 / 0.8); }
+.pk-tag { transition: opacity 120ms ease-out; }
+.pk-ripping .pk-tag { opacity: 0; }
+.pk-mark { position: absolute; left: 9%; right: 9%; top: 26%; font: 800 calc(var(--pw) * 0.15) / 0.98 var(--ui); letter-spacing: -0.035em; color: #fff8ec; text-wrap: balance; }
+.pk-series { position: absolute; left: 9%; top: 21%; font: 700 calc(var(--pw) * 0.042) / 1 var(--ui); letter-spacing: 0.12em; text-transform: uppercase; color: rgb(255 248 236 / 0.78); }
+.pk-foot { position: absolute; bottom: calc(var(--crimp) + 3.4%); font: 600 calc(var(--pw) * 0.046) / 1 var(--ui); color: rgb(255 248 236 / 0.82); }
+.pk-foot.pk-l { left: 9%; }
+.pk-foot.pk-r { right: 9%; }
+.pk-fin { position: absolute; left: 45%; width: 10%; top: 0; bottom: 0; background: repeating-linear-gradient(rgb(0 0 0 / 0.14) 0 1px, transparent 1px 4px), linear-gradient(90deg, rgb(0 0 0 / 0.3), rgb(255 255 255 / 0.18) 45%, rgb(0 0 0 / 0.22)); }
+/* the card's drawing pressed into the front: a darker orange, lit along its lower edge */
+.pk-emboss { position: absolute; left: 27%; top: 47%; width: 46%; aspect-ratio: 1; color: rgb(60 22 0 / 0.25); filter: drop-shadow(0 1px 0 rgb(255 236 210 / 0.35)); pointer-events: none; }
+.pk-emboss svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.pk-mark.pk-sm { left: 0; right: 0; top: 22%; text-align: center; font-size: calc(var(--pw) * 0.11); }
+.pk-blurb { position: absolute; left: 10%; right: 10%; top: 42%; margin: 0; text-align: center; font: 500 calc(var(--pw) * 0.05) / 1.5 var(--ui); color: rgb(255 248 236 / 0.86); }
+
+/* the tear strip: slices along its length, each bent a little further than the last so the loose end curls */
+.pk-flap { position: absolute; inset: 0; transform-style: preserve-3d; visibility: hidden; pointer-events: none; }
+.pk-flap.on { visibility: visible; }
+.pk-ply { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 0 0; }
+.pk-ply .pk-front { transform: translateZ(0.4px); }
+.pk-skin.pk-foil { transform: rotateY(180deg) translateZ(0.4px); background: linear-gradient(97deg, #ece6dc, #fff 12%, #ddd5c8 26%, #fff 44%, #e6dfd3 58%, #fff 76%, #dfd7ca); }
+.pk-skin.pk-foil::before, .pk-skin.pk-foil::after { display: none; }
+.pk-tone { position: absolute; inset: 0; z-index: 3; background: #140f08; opacity: 0; }
+/* the torn edge: the bright metal layer of the foil, thin and uneven, casting a little shadow onto the print */
+.pk-lips { position: absolute; inset: 0; z-index: 2; filter: drop-shadow(0 1.5px 1.2px rgb(0 0 0 / 0.42)); }
+.pk-lip { position: absolute; inset: 0; z-index: 2; clip-path: polygon(0 0); background: linear-gradient(100deg, #fbf7f0, #fff 14%, #d6cdbf 27%, #fff 42%, #ddd4c7 58%, #fffdf8 72%, #d1c7b8 86%, #f4efe6); }
+/* reaches past the edges: people grab a pack by its top */
+.pk-hit { position: absolute; inset: -24px -16px -8px; margin: 0; padding: 0; border: 0; border-radius: var(--r-md); background: none; appearance: none; cursor: grab; touch-action: none; pointer-events: auto; transform: translateZ(calc(var(--d) / 2 + 1px)); -webkit-tap-highlight-color: transparent; }
+.pk-hit:focus-visible { outline: none; }
+/* the ring hugs the pouch, not the wider grab area around it */
+.pk-hit:focus-visible::after { content: ''; position: absolute; inset: 24px 16px 8px; border-radius: var(--r-xs); outline: 2px solid var(--paper); outline-offset: 6px; }
+.pk-pack.held .pk-hit, .pk-pack.tug .pk-hit { cursor: grabbing; }
+.pk-hit:disabled { pointer-events: none; }
+
+/* the rainbow flow, in warm ribbons: it sits between the faces, so only the torn part lets it out */
+.pk-rays { position: absolute; left: 0; width: 100%; top: calc(10.5% - var(--pw) * 0.6); height: calc(var(--pw) * 0.76); overflow: visible; opacity: 0; transform: translateZ(-6px); }
+
+/* chrome */
+.pk-sound { position: absolute; right: 16px; top: max(16px, env(safe-area-inset-top)); width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: rgb(var(--paper-rgb, 244 241 236) / 0.14); color: var(--paper); cursor: pointer; transition: scale 160ms var(--ease-settle), background-color 160ms ease; -webkit-tap-highlight-color: transparent; }
+.pk-sound:active { scale: 0.96; }
+.pk-sound:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+@media (hover: hover) { .pk-sound:hover { background: rgb(var(--paper-rgb, 244 241 236) / 0.22); } }
+.pk-hint { position: absolute; left: 0; right: 0; bottom: max(28px, 6vh); margin: 0; text-align: center; color: var(--soft); font-size: var(--t-body); line-height: 22px; transition: opacity 200ms ease-out; }
+.pk-layer[data-torn] .pk-hint { opacity: 0; }
+.pk-say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* phones: one edge layer is enough at this size */
+@media (pointer: coarse) { .pk-rim:nth-of-type(odd) { display: none; } }
+/* reduced motion: the pack fades in and out; the press opens it with no tear to watch */
+.pk-layer[data-still] .pk-flap, .pk-layer[data-still] .pk-rays { display: none; }
+
+/* ── #dev/holo ── */
+.hc-dev-pack { min-height: 44px; }

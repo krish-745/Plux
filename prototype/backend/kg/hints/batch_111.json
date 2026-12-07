@@ -1,0 +1,202 @@
+{
+ "g_me_numeric_0101": {
+  "nudge": "Write the bending moment along the beam, then integrate its square for the strain energy.",
+  "step": "Use the cantilever moment from the free end and the strain energy integral of moment squared over twice the flexural rigidity. Keep the units consistent, with kilonewton converted to newton."
+ },
+ "g_me_numeric_0102": {
+  "nudge": "The bending moment is constant along the beam, so the energy integral is simple.",
+  "step": "Write the strain energy as the moment squared over twice the flexural rigidity, times the length. Convert the kilonewton metre units before you multiply."
+ },
+ "g_me_numeric_0103": {
+  "nudge": "Use symmetry to split the simply supported beam into two halves with the same moment.",
+  "step": "Write the moment on one half from the reaction and the distance from the support. Integrate its square over that half, double it, and keep the units consistent."
+ },
+ "g_me_numeric_0104": {
+  "nudge": "Use symmetry to split the simply supported beam into two halves with the same moment.",
+  "step": "Write the moment on one half from the reaction and the distance from the support. Integrate its square over that half, double it, and keep the units consistent."
+ },
+ "g_me_numeric_0105": {
+  "nudge": "Write the distributed-load moment as a function of distance from the free end, then integrate its square.",
+  "step": "The moment is the load times distance squared over two. Integrate its square over the length, divide by twice the flexural rigidity, and convert kilonewton to newton."
+ },
+ "g_me_numeric_0106": {
+  "nudge": "Find the reactions first, then integrate the moment squared over each segment of the beam.",
+  "step": "Write each reaction from the load position, and the moment in each segment. Integrate the square over both segments, divide by twice the flexural rigidity, and combine."
+ },
+ "g_me_numeric_0107": {
+  "nudge": "Find the reactions first, then integrate the moment squared over each segment of the beam.",
+  "step": "Write each reaction from the load position, and the moment in each segment. Integrate the square over both segments, divide by twice the flexural rigidity, and combine."
+ },
+ "g_me_numeric_0108": {
+  "nudge": "Add the moment from the point load and the distributed load, then square the total before integrating.",
+  "step": "Write the combined moment as a function of distance from the free end. Square it, integrate over the length, and divide by twice the flexural rigidity."
+ },
+ "g_me_numeric_0109": {
+  "nudge": "Use the momentum balance on the plate: the force equals mass flow rate times the jet speed.",
+  "step": "Find the jet area from the diameter, then the mass flow rate from density, area and speed. Since the jet leaves the plate with no normal velocity, the force is that mass flow times the speed."
+ },
+ "g_me_numeric_0110": {
+  "nudge": "Use the momentum balance on the plate: the force equals mass flow rate times the jet speed.",
+  "step": "Find the jet area from the diameter, then the mass flow rate from density, area and speed. Since the jet leaves the plate with no normal velocity, the force is that mass flow times the speed."
+ },
+ "g_me_numeric_0111": {
+  "nudge": "Use the momentum balance on the plate: the force equals mass flow rate times the jet speed.",
+  "step": "Find the jet area from the diameter, then the mass flow rate from density, area and speed. Since the jet leaves the plate with no normal velocity, the force is that mass flow times the speed."
+ },
+ "g_me_numeric_0112": {
+  "nudge": "Use the momentum balance on the vane: split the force into components along and across the incoming jet.",
+  "step": "Write the x-force from the change in momentum along the incoming direction, and the y-force from the sideways component. Combine the two components by Pythagoras for the resultant."
+ },
+ "g_me_numeric_0113": {
+  "nudge": "Use the momentum balance on the vane: split the force into components along and across the incoming jet.",
+  "step": "Write the x-force from the change in momentum along the incoming direction, and the y-force from the sideways component. Combine the two components by Pythagoras for the resultant."
+ },
+ "g_me_numeric_0114": {
+  "nudge": "Use the momentum balance along the incoming direction: the change in momentum equals the force.",
+  "step": "Write the mass flow rate from density, area and speed, then the change in the x-velocity component across the vane. Multiply by the mass flow to get the force."
+ },
+ "g_me_numeric_0115": {
+  "nudge": "Apply the momentum balance to the bend in both directions, including the pressure forces at each end.",
+  "step": "Find the inlet and outlet velocities from the flow rate and areas, then the mass flow rate. Add the pressure force and the momentum flux along each axis, then combine the two components."
+ },
+ "g_me_numeric_0116": {
+  "nudge": "Apply the momentum balance to the bend in both directions, including the pressure forces at each end.",
+  "step": "Find the inlet and outlet velocities from the flow rate and areas, then the mass flow rate. Add the pressure force and the momentum flux along each axis, then combine the two components."
+ },
+ "g_me_numeric_0117": {
+  "nudge": "Use the relative speed of the jet and the moving vane in the momentum balance.",
+  "step": "Subtract the vane speed from the jet speed to get the relative speed. Use the relative speed in the momentum flux, with the turning factor for the angle, to get the force."
+ },
+ "g_me_numeric_0118": {
+  "nudge": "Use the Hertz formulas: first the reduced modulus and radius, then the maximum pressure.",
+  "step": "Find the effective modulus from the two Poisson ratios and moduli, and the effective radius from the two radii. Substitute into the sphere formula with the cube root."
+ },
+ "g_me_numeric_0119": {
+  "nudge": "Use the Hertz formulas: first the reduced modulus and radius, then the maximum pressure.",
+  "step": "Find the effective modulus from the two Poisson ratios and moduli, and the effective radius from the two radii. Substitute into the sphere formula with the cube root."
+ },
+ "g_me_numeric_0120": {
+  "nudge": "Use the Hertz formulas: first the reduced modulus and radius, then the maximum pressure.",
+  "step": "Find the effective modulus from the two Poisson ratios and moduli, and the effective radius from the two radii. Substitute into the sphere formula with the cube root."
+ },
+ "g_me_numeric_0121": {
+  "nudge": "Use the Hertz line-contact formula with the load per unit length and the reduced properties.",
+  "step": "Divide the load by the length, and find the effective radius and modulus from the two cylinders. Substitute into the square-root formula for the maximum pressure."
+ },
+ "g_me_numeric_0122": {
+  "nudge": "Use the Hertz line-contact formula with the load per unit length and the reduced properties.",
+  "step": "Divide the load by the length, and find the effective radius and modulus from the two cylinders. Substitute into the square-root formula for the maximum pressure."
+ },
+ "g_me_numeric_0123": {
+  "nudge": "Use the Hertz line-contact formula with the load per unit length and the reduced properties.",
+  "step": "Divide the load by the length, and find the effective radius and modulus from the two cylinders. Substitute into the square-root formula for the maximum pressure."
+ },
+ "g_me_numeric_0124": {
+  "nudge": "For a flat plate the second radius is infinite, so the effective radius is just the sphere's radius.",
+  "step": "Find the effective modulus from both materials' moduli and Poisson ratios, then substitute into the sphere formula with the cube root."
+ },
+ "g_me_numeric_0125": {
+  "nudge": "For a flat plate the second radius is infinite, so the effective radius is just the sphere's radius.",
+  "step": "Find the effective modulus from both materials' moduli and Poisson ratios, then substitute into the sphere formula with the cube root."
+ },
+ "g_me_numeric_0126": {
+  "nudge": "For a concave seat the curvatures subtract, so the effective radius uses a difference of reciprocals.",
+  "step": "Find the load per unit length, the effective modulus, and the effective radius from the difference of the two reciprocal radii. Substitute into the square-root formula."
+ },
+ "g_econ_numeric_0001": {
+  "nudge": "A cell is an equilibrium when each player's payoff is the best reply to the other's choice.",
+  "step": "For each cell, compare the row player's payoff with the other rows in the same column, and the column player's payoff with the other columns in the same row. Count the cells where both hold."
+ },
+ "g_econ_numeric_0002": {
+  "nudge": "A cell is an equilibrium when each player's payoff is the best reply to the other's choice.",
+  "step": "For each cell, compare the row player's payoff with the other rows in the same column, and the column player's payoff with the other columns in the same row. Count the cells where both hold."
+ },
+ "g_econ_numeric_0003": {
+  "nudge": "A cell is an equilibrium when each player's payoff is the best reply to the other's choice.",
+  "step": "For each cell, compare the row player's payoff with the other rows in the same column, and the column player's payoff with the other columns in the same row. Count the cells where both hold."
+ },
+ "g_econ_numeric_0011": {
+  "nudge": "A cell is an equilibrium when each player's payoff is the best reply to the other's choice.",
+  "step": "For each cell, compare the row player's payoff with the other rows in the same column, and the column player's payoff with the other columns in the same row. Count the cells where both hold."
+ },
+ "g_econ_numeric_0012": {
+  "nudge": "A cell is an equilibrium when each player's payoff is the best reply to the other's choice.",
+  "step": "For each cell, compare the row player's payoff with the other rows in the same column, and the column player's payoff with the other columns in the same row. Count the cells where both hold."
+ },
+ "g_econ_numeric_0013": {
+  "nudge": "A cell is an equilibrium when each player's payoff is the best reply to the other's choice.",
+  "step": "For each cell, compare the row player's payoff with the other rows in the same column, and the column player's payoff with the other columns in the same row. Count the cells where both hold."
+ },
+ "g_econ_numeric_0021": {
+  "nudge": "A cell is an equilibrium when each player's payoff is the best reply to the other's choice.",
+  "step": "For each cell, compare the row player's payoff with the other rows in the same column, and the column player's payoff with the other columns in the same row. Count the cells where both hold."
+ },
+ "g_econ_numeric_0022": {
+  "nudge": "A cell is an equilibrium when each player's payoff is the best reply to the other's choice.",
+  "step": "For each cell, compare the row player's payoff with the other rows in the same column, and the column player's payoff with the other columns in the same row. Count the cells where both hold."
+ },
+ "g_econ_numeric_0023": {
+  "nudge": "A cell is an equilibrium when each player's payoff is the best reply to the other's choice.",
+  "step": "For each cell, compare the row player's payoff with the other rows in the same column, and the column player's payoff with the other columns in the same row. Count the cells where both hold."
+ },
+ "g_econ_numeric_0101": {
+  "nudge": "Make the other player indifferent between their two strategies, then solve the resulting equation.",
+  "step": "Write the other player's expected payoff from each strategy as a function of the probability you need. Set the two expressions equal and solve for that probability."
+ },
+ "g_econ_numeric_0102": {
+  "nudge": "Make the other player indifferent between their two strategies, then solve the resulting equation.",
+  "step": "Write the other player's expected payoff from each strategy as a function of the probability you need. Set the two expressions equal and solve for that probability."
+ },
+ "g_econ_numeric_0103": {
+  "nudge": "Make the other player indifferent between their two strategies, then solve the resulting equation.",
+  "step": "Write the other player's expected payoff from each strategy as a function of the probability you need. Set the two expressions equal and solve for that probability."
+ },
+ "g_econ_numeric_0111": {
+  "nudge": "Make the other player indifferent between their two strategies, then solve the resulting equation.",
+  "step": "Write the other player's expected payoff from each strategy as a function of the probability you need. Set the two expressions equal and solve for that probability."
+ },
+ "g_econ_numeric_0112": {
+  "nudge": "Make the other player indifferent between their two strategies, then solve the resulting equation.",
+  "step": "Write the other player's expected payoff from each strategy as a function of the probability you need. Set the two expressions equal and solve for that probability."
+ },
+ "g_econ_numeric_0113": {
+  "nudge": "Make the other player indifferent between their two strategies, then solve the resulting equation.",
+  "step": "Write the other player's expected payoff from each strategy as a function of the probability you need. Set the two expressions equal and solve for that probability."
+ },
+ "g_econ_numeric_0121": {
+  "nudge": "Make the other player indifferent between their two strategies, then solve the resulting equation.",
+  "step": "Write the other player's expected payoff from each strategy as a function of the probability you need. Set the two expressions equal and solve for that probability."
+ },
+ "g_econ_numeric_0122": {
+  "nudge": "Make the other player indifferent between their two strategies, then solve the resulting equation.",
+  "step": "Write the other player's expected payoff from each strategy as a function of the probability you need. Set the two expressions equal and solve for that probability."
+ },
+ "g_econ_numeric_0123": {
+  "nudge": "Make the other player indifferent between their two strategies, then solve the resulting equation.",
+  "step": "Write the other player's expected payoff from each strategy as a function of the probability you need. Set the two expressions equal and solve for that probability."
+ },
+ "g_econ_numeric_0201": {
+  "nudge": "Set the steady-state condition s k to the power alpha equal to the growth-plus-depreciation term times k.",
+  "step": "Divide the saving rate by the growth-plus-depreciation rate, then raise that ratio to the power one over one minus alpha to get capital per worker."
+ },
+ "g_econ_numeric_0202": {
+  "nudge": "Set the steady-state condition s k to the power alpha equal to the growth-plus-depreciation term times k.",
+  "step": "Divide the saving rate by the growth-plus-depreciation rate, then raise that ratio to the power one over one minus alpha to get capital per worker."
+ },
+ "g_econ_numeric_0203": {
+  "nudge": "Set the steady-state condition s k to the power alpha equal to the growth-plus-depreciation term times k.",
+  "step": "Divide the saving rate by the growth-plus-depreciation rate, then raise that ratio to the power one over one minus alpha to get capital per worker."
+ },
+ "g_econ_numeric_0211": {
+  "nudge": "Find capital per worker first, then take the output per worker as capital to the power alpha.",
+  "step": "Divide the saving rate by the growth-plus-depreciation rate. With alpha equal to one half, the square root of capital equals that ratio, so output per worker follows from it directly."
+ },
+ "g_econ_numeric_0212": {
+  "nudge": "Find capital per worker first, then take the output per worker as capital to the power alpha.",
+  "step": "Divide the saving rate by the growth-plus-depreciation rate. With alpha equal to one half, the square root of capital equals that ratio, so output per worker follows from it directly."
+ },
+ "g_econ_numeric_0213": {
+  "nudge": "Find capital per worker first, then take the output per worker as capital to the power alpha.",
+  "step": "Divide the saving rate by the growth-plus-depreciation rate. With alpha equal to one half, the square root of capital equals that ratio, so output per worker follows from it directly."
+ }
+}

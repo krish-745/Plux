@@ -1,0 +1,202 @@
+{
+ "g_mental_maths_sprint_0164": {
+  "nudge": "Add 7 to 33 to reach a round number first.",
+  "step": "Add 7 to 33 to reach 40. Then add the last 1 of the 8."
+ },
+ "g_mental_maths_sprint_0165": {
+  "nudge": "Only the tens and units of 40 are involved, so look at the units digit.",
+  "step": "Add 2 to the units digit of 40, which is 0. Keep the tens digit unchanged."
+ },
+ "g_mental_maths_sprint_0166": {
+  "nudge": "Check whether the units digit is big enough to take 3 away.",
+  "step": "The units digit is 4, which is at least 3, so the tens digit stays the same. Subtract 3 from the units digit."
+ },
+ "g_mental_maths_sprint_0167": {
+  "nudge": "Add 3 to 47 to reach a round number first.",
+  "step": "Add 3 to 47 to reach 50. Then add the remaining 5 of the 8."
+ },
+ "g_mental_maths_sprint_0168": {
+  "nudge": "Subtract 10 first, then correct for the extra you took away.",
+  "step": "Subtract 10 from 48, then add back the 1 you removed too many."
+ },
+ "g_mental_maths_sprint_0169": {
+  "nudge": "Take 6 from 56 to reach a round number first.",
+  "step": "Take 6 from 56 to reach 50. Then take the remaining 2 from 50."
+ },
+ "g_mental_maths_sprint_0170": {
+  "nudge": "Add 2 to 58 and check whether the tens digit changes.",
+  "step": "Add 2 to the units digit 8 and see whether the total passes ten."
+ },
+ "g_mental_maths_sprint_0171": {
+  "nudge": "Subtract 10 first, then add back what you did not need to take.",
+  "step": "Subtract 10 from 60, then add back the 5 you took too many."
+ },
+ "g_mental_maths_sprint_0172": {
+  "nudge": "Add 6 to 64 to reach 70, then correct by 2.",
+  "step": "Add 6 to 64 to reach 70. Then take back the 2 you added too many."
+ },
+ "g_mental_maths_sprint_0173": {
+  "nudge": "Add 10 first, then correct for the 4 you added too many.",
+  "step": "Add 10 to 71 first. Then subtract the 4 you added too many."
+ },
+ "g_mental_maths_sprint_0174": {
+  "nudge": "Take 2 from 72 to reach a round number first.",
+  "step": "Take 2 from 72 to reach 70. Then take the remaining 3 from 70."
+ },
+ "g_mental_maths_sprint_0175": {
+  "nudge": "Add 3 to 77 to reach a round number first.",
+  "step": "Add 3 to 77 to reach 80. Then add the rest of the 6."
+ },
+ "g_mental_maths_sprint_0176": {
+  "nudge": "Subtract 10 first, then add back the difference.",
+  "step": "Subtract 10 from 80 first, then add back the 5 you took too many."
+ },
+ "g_mental_maths_sprint_0177": {
+  "nudge": "Split 25 into 20 and 5 before multiplying by 6.",
+  "step": "Multiply 20 by 6 and 5 by 6 separately, then add the two products."
+ },
+ "g_mental_maths_sprint_0178": {
+  "nudge": "Write 29 as 30 minus 1 so the multiplication uses a round number.",
+  "step": "Find $30 \\times 14$ first, then subtract one copy of 14 from that product."
+ },
+ "g_mental_maths_sprint_0179": {
+  "nudge": "Split 224 into parts that 7 divides evenly.",
+  "step": "Write $224 = 210 + 14$. Divide 210 by 7 first, then divide 14 by 7 and add the two quotients."
+ },
+ "g_mental_maths_sprint_0180": {
+  "nudge": "Write 9 as 10 minus 1 so you can use a round number.",
+  "step": "Find $33 \\times 10$ first, then subtract one copy of 33 from that product."
+ },
+ "g_mental_maths_sprint_0181": {
+  "nudge": "Dividing by 4 is the same as halving twice.",
+  "step": "Halve 164 once to get the first half. Then halve that result again."
+ },
+ "g_mental_maths_sprint_0182": {
+  "nudge": "Split 42 into 40 and 2 before multiplying by 4.",
+  "step": "Multiply 40 by 4 first, then multiply 2 by 4, and add the two products."
+ },
+ "g_mental_maths_sprint_0183": {
+  "nudge": "Split 13 into 10 and 3 before multiplying by 46.",
+  "step": "Find $46 \\times 10$ first, then $46 \\times 3$. Add the two products."
+ },
+ "g_mental_maths_sprint_0184": {
+  "nudge": "Split 384 into parts that 8 divides evenly.",
+  "step": "Write $384 = 320 + 64$. Divide 320 by 8 first, then divide 64 by 8 and add the two quotients."
+ },
+ "g_mental_maths_sprint_0185": {
+  "nudge": "Split 15 into 10 and 5 before multiplying by 56.",
+  "step": "Find $56 \\times 10$ first, then $56 \\times 5$ as half of that product. Add the two products."
+ },
+ "g_mental_maths_sprint_0186": {
+  "nudge": "Split 171 into parts that 3 divides evenly.",
+  "step": "Write $171 = 150 + 21$. Divide 150 by 3 first, then divide 21 by 3 and add the two quotients."
+ },
+ "g_mental_maths_sprint_0187": {
+  "nudge": "Split 62 into a round part and a small part before multiplying by 8.",
+  "step": "Write $62 = 60 + 2$. Multiply each part by 8 separately, then add the two products."
+ },
+ "g_mental_maths_sprint_0188": {
+  "nudge": "Split 13 into 10 and 3 before multiplying by 63.",
+  "step": "Find $63 \\times 10$ first, then $63 \\times 3$. Add the two products."
+ },
+ "g_mental_maths_sprint_0189": {
+  "nudge": "Write 69 as 70 minus 1 so the multiplication uses a round number.",
+  "step": "Multiply 70 by 6 first, then subtract one 6 from that product."
+ },
+ "g_mental_maths_sprint_0190": {
+  "nudge": "Split 12 into 10 and 2 before multiplying by 72.",
+  "step": "Find $72 \\times 10$ first, then $72 \\times 2$. Add the two products."
+ },
+ "g_mental_maths_sprint_0191": {
+  "nudge": "Halving is easiest when you halve each part separately.",
+  "step": "Halve 150 first, then halve 4, and add the two results."
+ },
+ "g_mental_maths_sprint_0192": {
+  "nudge": "Double a round number close to 79, then correct for the difference.",
+  "step": "Double 80 first, then subtract the amount you added by rounding up."
+ },
+ "g_mental_maths_sprint_0193": {
+  "nudge": "Split 14 into 10 and 4 before multiplying by 24.",
+  "step": "Find $24 \\times 10$ first, then $24 \\times 4$ by doubling twice. Subtract 40 and divide by 10."
+ },
+ "g_mental_maths_sprint_0194": {
+  "nudge": "Write 29 as 30 minus 1 before multiplying by 18.",
+  "step": "Find $30 \\times 18$ first, then subtract one copy of 18. Subtract 80 and divide by 10."
+ },
+ "g_mental_maths_sprint_0195": {
+  "nudge": "Multiply the digit 3 first, then put back the zero from 30.",
+  "step": "Work out $3 \\times 19$ first, then restore the zero to scale the answer. Subtract 90 and divide by 10."
+ },
+ "g_mental_maths_sprint_0196": {
+  "nudge": "Split 13 into 10 and 3 before multiplying by 41.",
+  "step": "Find $41 \\times 10$ first, then $41 \\times 3$. Add, subtract 30, and divide by 10."
+ },
+ "g_mental_maths_sprint_0197": {
+  "nudge": "Split 14 into 10 and 4 before multiplying by 46.",
+  "step": "Find $46 \\times 10$ first, then $46 \\times 4$ by doubling twice. Subtract 40 and divide by 10."
+ },
+ "g_mental_maths_sprint_0198": {
+  "nudge": "Write 19 as 20 minus 1 so the multiplication uses a round number.",
+  "step": "Find $48 \\times 20$ first, then subtract one copy of 48. Subtract 90 and divide by 10."
+ },
+ "g_mental_maths_sprint_0199": {
+  "nudge": "Write 18 as 20 minus 2 before multiplying by 56.",
+  "step": "Find $56 \\times 20$ first, then subtract $2 \\times 56$ from that product. Subtract 80 and divide by 10."
+ },
+ "g_mental_maths_sprint_0200": {
+  "nudge": "Split 12 into 10 and 2 before multiplying by 58.",
+  "step": "Find $58 \\times 10$ first, then $58 \\times 2$. Add, subtract 20, and divide by 10."
+ },
+ "g_mental_maths_sprint_0201": {
+  "nudge": "Write 19 as 20 minus 1 so the multiplication uses a round number.",
+  "step": "Find $61 \\times 20$ first, then subtract one copy of 61. Subtract 90 and divide by 10."
+ },
+ "g_mental_maths_sprint_0202": {
+  "nudge": "Split 12 into 10 and 2 before multiplying by 64.",
+  "step": "Find $64 \\times 10$ first, then $64 \\times 2$. Add, subtract 20, and divide by 10."
+ },
+ "g_mental_maths_sprint_0203": {
+  "nudge": "Multiply the digit 7 first, then put back the zero from 70.",
+  "step": "Work out $7 \\times 18$ first, then restore the zero to scale the answer. Subtract 80 and divide by 10."
+ },
+ "g_mental_maths_sprint_0204": {
+  "nudge": "Split 15 into 10 and 5 before multiplying by 72.",
+  "step": "Find $72 \\times 10$ first, then $72 \\times 5$ as half of that product. Subtract 50 and divide by 10."
+ },
+ "g_mental_maths_sprint_0205": {
+  "nudge": "Split 14 into 10 and 4 before multiplying by 76.",
+  "step": "Find $76 \\times 10$ first, then $76 \\times 4$ by doubling twice. Subtract 40 and divide by 10."
+ },
+ "g_mental_maths_sprint_0206": {
+  "nudge": "Write 19 as 20 minus 1 so the multiplication uses a round number.",
+  "step": "Find $79 \\times 20$ first, then subtract one copy of 79. Subtract 90 and divide by 10."
+ },
+ "g_mental_maths_sprint_0207": {
+  "nudge": "Find one tenth of 250 first, then scale it up by four.",
+  "step": "One tenth of 250 is 25. Multiply that by 4 to finish."
+ },
+ "g_mental_maths_sprint_0208": {
+  "nudge": "Find one tenth of 270 first, then scale it up by seven.",
+  "step": "One tenth of 270 is 27. Multiply that by 7 to finish."
+ },
+ "g_mental_maths_sprint_0209": {
+  "nudge": "Find one tenth of 310 first, then scale it up by seven.",
+  "step": "One tenth of 310 is 31. Multiply that by 7 to finish."
+ },
+ "g_mental_maths_sprint_0210": {
+  "nudge": "Five tenths is half, so halve the number.",
+  "step": "Split 350 into 300 and 50. Halve each part separately and add the two halves."
+ },
+ "g_mental_maths_sprint_0211": {
+  "nudge": "Find one tenth of 400 first, then scale it up by two.",
+  "step": "One tenth of 400 is 40. Double that value to finish."
+ },
+ "g_mental_maths_sprint_0212": {
+  "nudge": "Find one tenth of 440 first, then scale it up by six.",
+  "step": "One tenth of 440 is 44. Multiply that by 6 to finish."
+ },
+ "g_mental_maths_sprint_0213": {
+  "nudge": "Find one tenth of 450 first, then scale it up by seven.",
+  "step": "One tenth of 450 is 45. Multiply that by 7 to finish."
+ }
+}

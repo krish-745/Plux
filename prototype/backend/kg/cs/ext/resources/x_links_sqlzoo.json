@@ -1,0 +1,38 @@
+{
+ "course": {
+  "id": "x_links_sqlzoo",
+  "name": "sqlzoo (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:sqlzoo"
+ },
+ "resources": [
+  {
+   "id": "r_003a0e57fef3",
+   "title": "SQLZoo",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://sqlzoo.net/wiki/SQL_Tutorial",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "sql_select_where",
+     "w": 0.3
+    },
+    {
+     "skill": "sql_joins",
+     "w": 0.2
+    },
+    {
+     "skill": "sql_aggregation",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+  "course_id": "EEX02",
+  "course_name": "Electrical Sciences",
+  "course_type": "Core",
+  "semester": 1,
+  "ltpc": "3-0-3-4.5",
+  "credits": 4.5,
+  "topics": [
+    {"id": "circuit_analysis", "name": "Circuit analysis techniques", "source": "syllabus", "children": [
+      {"id": "circuit_elements", "name": "Circuit elements: R, L, C and independent sources", "source": "syllabus"},
+      {"id": "kirchhoff_laws", "name": "Kirchhoff's current and voltage laws", "source": "syllabus", "requires": ["circuit_elements"]},
+      {"id": "nodal_mesh_analysis", "name": "Nodal and mesh analysis", "source": "syllabus", "requires": ["kirchhoff_laws", "linear_systems"]},
+      {"id": "superposition_source_transformation", "name": "Linearity, superposition and source transformation", "source": "syllabus", "requires": ["kirchhoff_laws"]},
+      {"id": "thevenin_norton", "name": "Thévenin's and Norton's theorems", "source": "syllabus", "requires": ["superposition_source_transformation"]},
+      {"id": "transient_response", "name": "Time-domain response of RC, RL and RLC circuits", "source": "syllabus", "requires": ["kirchhoff_laws"]}
+    ]},
+    {"id": "ac_circuits", "name": "Sinusoidal steady state and power", "source": "syllabus", "children": [
+      {"id": "phasors", "name": "Sinusoidal forcing and phasor relationships for R, L and C", "source": "syllabus", "requires": ["transient_response"]},
+      {"id": "impedance_admittance", "name": "Impedance and admittance", "source": "syllabus", "requires": ["phasors"]},
+      {"id": "ac_power", "name": "Instantaneous, real and reactive power, power factor", "source": "syllabus", "requires": ["impedance_admittance"]},
+      {"id": "rlc_resonance", "name": "Series and parallel resonance: Q factor and bandwidth", "requires": ["impedance_admittance"]}
+    ]},
+    {"id": "electronic_devices", "name": "Semiconductor devices and circuits", "source": "syllabus", "children": [
+      {"id": "pn_diode_zener", "name": "PN junction and Zener diodes, voltage regulation", "source": "syllabus", "requires": ["kirchhoff_laws"]},
+      {"id": "rectifiers", "name": "Half-wave and full-wave rectifiers", "source": "syllabus", "requires": ["pn_diode_zener", "phasors"]},
+      {"id": "clippers_clampers", "name": "Clipper and clamper circuits", "source": "syllabus", "requires": ["pn_diode_zener"]},
+      {"id": "semiconductor_carriers", "name": "Intrinsic and extrinsic semiconductors, carrier concentration and mass-action law"}
+    ]},
+    {"id": "transistors", "name": "Transistors", "source": "syllabus", "children": [
+      {"id": "ujt", "name": "Unijunction transistor", "source": "syllabus", "requires": ["pn_diode_zener"]},
+      {"id": "bjt_operation_biasing", "name": "BJT operation, configurations and biasing", "source": "syllabus", "requires": ["pn_diode_zener"]},
+      {"id": "mosfet", "name": "MOSFET characteristics", "source": "syllabus", "requires": ["bjt_operation_biasing"]},
+      {"id": "small_signal_amplifiers", "name": "Small-signal analysis and transistor amplifier types", "source": "syllabus", "requires": ["bjt_operation_biasing", "thevenin_norton"]},
+      {"id": "multistage_amplifiers", "name": "Multistage and direct-coupled amplifiers"}
+    ]},
+    {"id": "op_amps", "name": "Operational amplifiers", "source": "syllabus", "children": [
+      {"id": "opamp_ideal_model", "name": "Op-amp equivalent circuit, DC offset and ideal assumptions", "source": "syllabus", "requires": ["small_signal_amplifiers"]},
+      {"id": "opamp_linear_circuits", "name": "Inverting, non-inverting, summing, buffer and constant-gain circuits", "source": "syllabus", "requires": ["opamp_ideal_model"]},
+      {"id": "instrumentation_amplifier", "name": "Controlled sources and instrumentation amplifiers", "source": "syllabus", "requires": ["opamp_linear_circuits"]},
+      {"id": "active_filters_oscillators", "name": "Active filters and oscillators", "source": "syllabus", "requires": ["opamp_linear_circuits", "impedance_admittance"]},
+      {"id": "opamp_integrator_differentiator", "name": "Op-amp integrator and differentiator"}
+    ]},
+    {"id": "digital_basics_ee", "name": "Digital systems basics", "source": "syllabus", "children": [
+      {"id": "base_conversion", "name": "Binary, octal, hexadecimal and base conversion", "source": "syllabus"},
+      {"id": "encoders_decoders", "name": "Encoders, decoders and priority encoders", "source": "syllabus", "requires": ["logic_gates"]},
+      {"id": "mux_demux", "name": "Multiplexers and demultiplexers", "source": "syllabus", "requires": ["logic_gates"]},
+      {"id": "combinational_design_process", "name": "Designing a combinational circuit from a specification", "source": "syllabus", "requires": ["kmap_minimization"]},
+      {"id": "sequential_intro_ee", "name": "Sequential circuits: flip-flops and counters", "source": "syllabus", "requires": ["logic_gates"]}
+    ]},
+    {"id": "boolean_logic", "name": "Boolean algebra and logic gates", "source": "syllabus", "children": [
+      {"id": "boolean_algebra_laws", "name": "Boolean algebra laws and De Morgan's theorems", "source": "syllabus"},
+      {"id": "logic_gates", "name": "Logic gates and universal gates", "source": "syllabus", "requires": ["boolean_algebra_laws"]},
+      {"id": "sop_pos_forms", "name": "Canonical SOP and POS forms, algebraic simplification", "source": "syllabus", "requires": ["boolean_algebra_laws"]},
+      {"id": "kmap_minimization", "name": "Karnaugh-map minimisation with don't-cares", "source": "syllabus", "requires": ["sop_pos_forms"]}
+    ]},
+    {"id": "magnetics_machines", "name": "Magnetic circuits, three-phase systems and machines", "source": "syllabus", "children": [
+      {"id": "magnetic_circuits", "name": "Magnetic circuits and mutually coupled circuits", "source": "syllabus", "requires": ["circuit_elements"]},
+      {"id": "transformers", "name": "Transformers: equivalent circuit, performance, open and short-circuit tests", "source": "syllabus", "requires": ["magnetic_circuits", "phasors"]},
+      {"id": "three_phase_circuits", "name": "Three-phase circuits and two-wattmeter power measurement", "source": "syllabus", "requires": []},
+      {"id": "electromechanical_conversion", "name": "Electromechanical energy conversion", "source": "syllabus", "requires": ["magnetic_circuits"]},
+      {"id": "rotating_machines", "name": "DC and AC rotating machines: construction and working principle", "source": "syllabus", "requires": ["electromechanical_conversion", "three_phase_circuits"]}
+    ]}
+  ]
+}

@@ -1,0 +1,34 @@
+{
+ "course": {
+  "id": "fnd_x_links_producthunt",
+  "name": "producthunt (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:producthunt"
+ },
+ "resources": [
+  {
+   "id": "fnd_r_b56c4107289e",
+   "title": "Product Hunt",
+   "role": "platform",
+   "ord": 0,
+   "url": "https://www.producthunt.com/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fnd_channel_selection",
+     "w": 0.4
+    },
+    {
+     "skill": "fnd_shipping_fast",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

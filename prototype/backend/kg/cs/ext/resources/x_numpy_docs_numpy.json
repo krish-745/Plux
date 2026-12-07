@@ -1,0 +1,530 @@
+{
+ "course": {
+  "id": "x_numpy_docs_numpy",
+  "name": "NumPy user guide",
+  "url": null,
+  "licence": null,
+  "item": "numpy_docs:numpy"
+ },
+ "resources": [
+  {
+   "id": "r_945a0a598d08",
+   "title": "absolute beginners",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/numpy/numpy/blob/8b5a32a47c6d571bea2af50b4240d16283efb7f0/doc/source/user/absolute_beginners.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_945a0a598d08",
+   "covers": [
+    {
+     "skill": "x_python_for_ml_numpy",
+     "w": 0.6
+    },
+    {
+     "skill": "da_numpy_pandas",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d1379801e96e",
+   "title": "basics.broadcasting",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/numpy/numpy/blob/8b5a32a47c6d571bea2af50b4240d16283efb7f0/doc/source/user/basics.broadcasting.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_d1379801e96e",
+   "covers": [
+    {
+     "skill": "x_python_for_ml_numpy",
+     "w": 0.5
+    },
+    {
+     "skill": "x_python_for_ml_vectorization",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4d16f5c890f9",
+   "title": "basics.copies",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/numpy/numpy/blob/8b5a32a47c6d571bea2af50b4240d16283efb7f0/doc/source/user/basics.copies.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_4d16f5c890f9",
+   "covers": [
+    {
+     "skill": "x_python_for_ml_numpy",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_23ea005c950a",
+   "title": "basics.creation",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/numpy/numpy/blob/8b5a32a47c6d571bea2af50b4240d16283efb7f0/doc/source/user/basics.creation.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_23ea005c950a",
+   "covers": [
+    {
+     "skill": "x_python_for_ml_numpy",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_44801e3f7312",
+   "title": "basics.dispatch",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/numpy/numpy/blob/8b5a32a47c6d571bea2af50b4240d16283efb7f0/doc/source/user/basics.dispatch.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_44801e3f7312",
+   "covers": [
+    {
+     "skill": "x_python_for_ml_numpy",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f9b9a6b5da76",
+   "title": "basics.indexing",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/numpy/numpy/blob/8b5a32a47c6d571bea2af50b4240d16283efb7f0/doc/source/user/basics.indexing.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_f9b9a6b5da76",
+   "covers": [
+    {
+     "skill": "x_python_for_ml_numpy",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e9ecb3b44432",
+   "title": "basics.interoperability",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/numpy/numpy/blob/8b5a32a47c6d571bea2af50b4240d16283efb7f0/doc/source/user/basics.interoperability.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_e9ecb3b44432",
+   "covers": [
+    {
+     "skill": "x_python_for_ml_numpy",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_426c929405be",
+   "title": "basics.io.genfromtxt",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/numpy/numpy/blob/8b5a32a47c6d571bea2af50b4240d16283efb7f0/doc/source/user/basics.io.genfromtxt.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_426c929405be",
+   "covers": [
+    {
+     "skill": "da_data_types_repositories",
+     "w": 0.4
+    },
+    {
+     "skill": "x_python_for_ml_numpy",
+     "w": 0.3
+    },
+    {
+     "skill": "x_missing_values",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e95820eef567",
+   "title": "basics.performant code",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/numpy/numpy/blob/8b5a32a47c6d571bea2af50b4240d16283efb7f0/doc/source/user/basics.performant_code.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_e95820eef567",
+   "covers": [
+    {
+     "skill": "x_concurrency_multithreading",
+     "w": 0.4
+    },
+    {
+     "skill": "x_python_for_ml_vectorization",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2ac634af90ac",
+   "title": "basics.rec",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/numpy/numpy/blob/8b5a32a47c6d571bea2af50b4240d16283efb7f0/doc/source/user/basics.rec.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_2ac634af90ac",
+   "covers": [
+    {
+     "skill": "x_python_for_ml_numpy",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c01e18fe8dfb",
+   "title": "basics",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/numpy/numpy/blob/8b5a32a47c6d571bea2af50b4240d16283efb7f0/doc/source/user/basics.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_c01e18fe8dfb",
+   "covers": [
+    {
+     "skill": "x_python_for_ml_numpy",
+     "w": 0.6
+    },
+    {
+     "skill": "x_python_for_ml_vectorization",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_48235600ec42",
+   "title": "basics.strings",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/numpy/numpy/blob/8b5a32a47c6d571bea2af50b4240d16283efb7f0/doc/source/user/basics.strings.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_48235600ec42",
+   "covers": [
+    {
+     "skill": "x_python_for_ml_numpy",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_549fac501cf9",
+   "title": "basics.subclassing",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/numpy/numpy/blob/8b5a32a47c6d571bea2af50b4240d16283efb7f0/doc/source/user/basics.subclassing.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_549fac501cf9",
+   "covers": [
+    {
+     "skill": "x_python_for_ml_numpy",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8b0468c1336a",
+   "title": "basics.types",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/numpy/numpy/blob/8b5a32a47c6d571bea2af50b4240d16283efb7f0/doc/source/user/basics.types.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_8b0468c1336a",
+   "covers": [
+    {
+     "skill": "c_data_types",
+     "w": 0.4
+    },
+    {
+     "skill": "c_type_conversion",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f5f57cb39ca2",
+   "title": "basics.ufuncs",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/numpy/numpy/blob/8b5a32a47c6d571bea2af50b4240d16283efb7f0/doc/source/user/basics.ufuncs.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_f5f57cb39ca2",
+   "covers": [
+    {
+     "skill": "x_python_for_ml_vectorization",
+     "w": 0.6
+    },
+    {
+     "skill": "x_python_for_ml_numpy",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7a1ccc58aeca",
+   "title": "c info.beyond basics",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/numpy/numpy/blob/8b5a32a47c6d571bea2af50b4240d16283efb7f0/doc/source/user/c-info.beyond-basics.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_7a1ccc58aeca",
+   "covers": [
+    {
+     "skill": "x_python_for_ml_numpy",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eb979b932a76",
+   "title": "how to index",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://github.com/numpy/numpy/blob/8b5a32a47c6d571bea2af50b4240d16283efb7f0/doc/source/user/how-to-index.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_eb979b932a76",
+   "covers": [
+    {
+     "skill": "x_python_for_ml_numpy",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f0e17cc057e4",
+   "title": "how to io",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://github.com/numpy/numpy/blob/8b5a32a47c6d571bea2af50b4240d16283efb7f0/doc/source/user/how-to-io.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_f0e17cc057e4",
+   "covers": [
+    {
+     "skill": "x_python_for_ml_numpy",
+     "w": 0.6
+    },
+    {
+     "skill": "x_missing_values",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7fad27f0e268",
+   "title": "how to partition",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://github.com/numpy/numpy/blob/8b5a32a47c6d571bea2af50b4240d16283efb7f0/doc/source/user/how-to-partition.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_7fad27f0e268",
+   "covers": [
+    {
+     "skill": "x_python_for_ml_numpy",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bd76b8cebac4",
+   "title": "how to print",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/numpy/numpy/blob/8b5a32a47c6d571bea2af50b4240d16283efb7f0/doc/source/user/how-to-print.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_bd76b8cebac4",
+   "covers": [
+    {
+     "skill": "x_python_for_ml_numpy",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_21a0dd14578e",
+   "title": "how to stack",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://github.com/numpy/numpy/blob/8b5a32a47c6d571bea2af50b4240d16283efb7f0/doc/source/user/how-to-stack.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_21a0dd14578e",
+   "covers": [
+    {
+     "skill": "x_python_for_ml_numpy",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0bf134d5e071",
+   "title": "how to verify bug",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://github.com/numpy/numpy/blob/8b5a32a47c6d571bea2af50b4240d16283efb7f0/doc/source/user/how-to-verify-bug.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_0bf134d5e071",
+   "covers": [
+    {
+     "skill": "x_debugging_debuggers",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cbfdf74be04d",
+   "title": "misc",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://github.com/numpy/numpy/blob/8b5a32a47c6d571bea2af50b4240d16283efb7f0/doc/source/user/misc.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_cbfdf74be04d",
+   "covers": [
+    {
+     "skill": "x_python_for_ml_numpy",
+     "w": 0.5
+    },
+    {
+     "skill": "x_missing_values",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_51c529a92efe",
+   "title": "quickstart",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://github.com/numpy/numpy/blob/8b5a32a47c6d571bea2af50b4240d16283efb7f0/doc/source/user/quickstart.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_51c529a92efe",
+   "covers": [
+    {
+     "skill": "x_python_for_ml_numpy",
+     "w": 0.8
+    },
+    {
+     "skill": "x_vectors_and_matrices",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_476428606ddc",
+   "title": "whatisnumpy",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://github.com/numpy/numpy/blob/8b5a32a47c6d571bea2af50b4240d16283efb7f0/doc/source/user/whatisnumpy.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_476428606ddc",
+   "covers": [
+    {
+     "skill": "x_python_for_ml_numpy",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

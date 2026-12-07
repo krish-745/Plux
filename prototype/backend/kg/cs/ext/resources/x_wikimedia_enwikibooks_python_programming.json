@@ -1,0 +1,659 @@
+{
+ "course": {
+  "id": "x_wikimedia_enwikibooks_python_programming",
+  "name": "Wikibooks: Python Programming",
+  "url": null,
+  "licence": null,
+  "item": "wikimedia:enwikibooks/Python_Programming"
+ },
+ "resources": [
+  {
+   "id": "r_0037c14523e4",
+   "title": "Python Programming/Basic Syntax",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://en.wikibooks.org/wiki/Python_Programming/Basic_Syntax",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_0037c14523e4",
+   "covers": [
+    {
+     "skill": "python_basics",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bedbeb942b65",
+   "title": "Python Programming/Control Flow",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://en.wikibooks.org/wiki/Python_Programming/Control_Flow",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_bedbeb942b65",
+   "covers": [
+    {
+     "skill": "python_basics",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b84efab122f6",
+   "title": "Python Programming/Input and Output",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://en.wikibooks.org/wiki/Python_Programming/Input_and_Output",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_b84efab122f6",
+   "covers": [
+    {
+     "skill": "c_formatted_io",
+     "w": 0.5
+    },
+    {
+     "skill": "python_basics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4cf96d5bc133",
+   "title": "Python Programming/Data Types",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://en.wikibooks.org/wiki/Python_Programming/Data_Types",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_4cf96d5bc133",
+   "covers": [
+    {
+     "skill": "python_basics",
+     "w": 0.5
+    },
+    {
+     "skill": "c_data_types",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_98bb8db9efd5",
+   "title": "Python Programming/Scoping",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://en.wikibooks.org/wiki/Python_Programming/Scoping",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_98bb8db9efd5",
+   "covers": [
+    {
+     "skill": "c_scope_lifetime",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3abe5f14c9a8",
+   "title": "Python Programming/Operators",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://en.wikibooks.org/wiki/Python_Programming/Operators",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_3abe5f14c9a8",
+   "covers": [
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.5
+    },
+    {
+     "skill": "c_operator_precedence",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0f72726f2777",
+   "title": "Python Programming/Functions",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://en.wikibooks.org/wiki/Python_Programming/Functions",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_0f72726f2777",
+   "covers": [
+    {
+     "skill": "python_basics",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ecbc8dc51cd1",
+   "title": "Python Programming/Classes",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://en.wikibooks.org/wiki/Python_Programming/Classes",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_ecbc8dc51cd1",
+   "covers": [
+    {
+     "skill": "x_oop_principles_encapsulation",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f9185d7b1a8b",
+   "title": "Python Programming/Lists",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://en.wikibooks.org/wiki/Python_Programming/Lists",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f9185d7b1a8b",
+   "covers": [
+    {
+     "skill": "python_basics",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f1f7eccaec7e",
+   "title": "Python Programming/Creating Python programs/Solutions",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://en.wikibooks.org/wiki/Python_Programming/Creating_Python_programs/Solutions",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f1f7eccaec7e",
+   "covers": [
+    {
+     "skill": "python_basics",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_97a2dd111a9c",
+   "title": "Python Programming/Numbers",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://en.wikibooks.org/wiki/Python_Programming/Numbers",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_97a2dd111a9c",
+   "covers": [
+    {
+     "skill": "python_basics",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a11c7946d461",
+   "title": "Python Programming/Tuples",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://en.wikibooks.org/wiki/Python_Programming/Tuples",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_a11c7946d461",
+   "covers": [
+    {
+     "skill": "python_basics",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9a63a6dc60d4",
+   "title": "Python Programming/Dictionaries",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://en.wikibooks.org/wiki/Python_Programming/Dictionaries",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_9a63a6dc60d4",
+   "covers": [
+    {
+     "skill": "python_basics",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1d16077ce0fd",
+   "title": "Python Programming/Sets",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://en.wikibooks.org/wiki/Python_Programming/Sets",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_1d16077ce0fd",
+   "covers": [
+    {
+     "skill": "python_basics",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d386af2dbf6f",
+   "title": "Python Programming/Loops",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://en.wikibooks.org/wiki/Python_Programming/Loops",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_d386af2dbf6f",
+   "covers": [
+    {
+     "skill": "c_while_do_while",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_19f85871de56",
+   "title": "Python Programming/Decision Control",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://en.wikibooks.org/wiki/Python_Programming/Decision_Control",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_19f85871de56",
+   "covers": [
+    {
+     "skill": "c_if_else",
+     "w": 0.5
+    },
+    {
+     "skill": "c_relational_logical_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_06caa0c1b2bb",
+   "title": "Python Programming/Conditional Statements",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://en.wikibooks.org/wiki/Python_Programming/Conditional_Statements",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_06caa0c1b2bb",
+   "covers": [
+    {
+     "skill": "c_if_else",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5d02290cfdfd",
+   "title": "Python Programming/Variables and Strings",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://en.wikibooks.org/wiki/Python_Programming/Variables_and_Strings",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_5d02290cfdfd",
+   "covers": [
+    {
+     "skill": "python_basics",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5be4609b086f",
+   "title": "Python Programming/Basic Math",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://en.wikibooks.org/wiki/Python_Programming/Basic_Math",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_5be4609b086f",
+   "covers": [
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.5
+    },
+    {
+     "skill": "python_basics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_aecfe0b03d87",
+   "title": "Python Programming/Sequences",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://en.wikibooks.org/wiki/Python_Programming/Sequences",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_aecfe0b03d87",
+   "covers": [
+    {
+     "skill": "python_basics",
+     "w": 0.5
+    },
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f2a08ed331ac",
+   "title": "Python Programming/Variables and Strings/Solutions",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://en.wikibooks.org/wiki/Python_Programming/Variables_and_Strings/Solutions",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f2a08ed331ac",
+   "covers": [
+    {
+     "skill": "python_basics",
+     "w": 0.5
+    },
+    {
+     "skill": "c_string_library",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d0aa32e51cbb",
+   "title": "Python Programming/Loops/Solutions",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://en.wikibooks.org/wiki/Python_Programming/Loops/Solutions",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_d0aa32e51cbb",
+   "covers": [
+    {
+     "skill": "c_for_loop",
+     "w": 0.5
+    },
+    {
+     "skill": "c_while_do_while",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f825a51dd282",
+   "title": "Python Programming/Decision Control/Solutions",
+   "role": "teach",
+   "ord": 59,
+   "url": "https://en.wikibooks.org/wiki/Python_Programming/Decision_Control/Solutions",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_f825a51dd282",
+   "covers": [
+    {
+     "skill": "c_if_else",
+     "w": 0.5
+    },
+    {
+     "skill": "c_while_do_while",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_41305b114031",
+   "title": "Python Programming/Quiz 2",
+   "role": "teach",
+   "ord": 60,
+   "url": "https://en.wikibooks.org/wiki/Python_Programming/Quiz_2",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_41305b114031",
+   "covers": [
+    {
+     "skill": "python_basics",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8c393ca582d6",
+   "title": "Python Programming/matplotlib",
+   "role": "teach",
+   "ord": 64,
+   "url": "https://en.wikibooks.org/wiki/Python_Programming/matplotlib",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_8c393ca582d6",
+   "covers": [
+    {
+     "skill": "matplotlib_plots",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_89c7690ffa58",
+   "title": "Python Programming/numpy",
+   "role": "teach",
+   "ord": 65,
+   "url": "https://en.wikibooks.org/wiki/Python_Programming/numpy",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_89c7690ffa58",
+   "covers": [
+    {
+     "skill": "numpy_arrays",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_50064e824c7e",
+   "title": "Python Programming/Natural Language Toolkit",
+   "role": "teach",
+   "ord": 69,
+   "url": "https://en.wikibooks.org/wiki/Python_Programming/Natural_Language_Toolkit",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_50064e824c7e",
+   "covers": [
+    {
+     "skill": "x_stemming_lemmatization",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2385686e87f6",
+   "title": "Python Programming/Math",
+   "role": "teach",
+   "ord": 79,
+   "url": "https://en.wikibooks.org/wiki/Python_Programming/Math",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_2385686e87f6",
+   "covers": [
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4cdced9bed86",
+   "title": "Python Programming/Performance",
+   "role": "teach",
+   "ord": 82,
+   "url": "https://en.wikibooks.org/wiki/Python_Programming/Performance",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_4cdced9bed86",
+   "covers": [
+    {
+     "skill": "programming_paradigms_overview",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4af9b6b9a9e8",
+   "title": "Python Programming/Password checker",
+   "role": "teach",
+   "ord": 84,
+   "url": "https://en.wikibooks.org/wiki/Python_Programming/Password_checker",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_4af9b6b9a9e8",
+   "covers": [
+    {
+     "skill": "c_nested_loops",
+     "w": 0.5
+    },
+    {
+     "skill": "python_basics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f1ab9cf6fba6",
+   "title": "Python Programming/Web",
+   "role": "teach",
+   "ord": 85,
+   "url": "https://en.wikibooks.org/wiki/Python_Programming/Web",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_f1ab9cf6fba6",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_783fcd46c17b",
+   "title": "Python Programming/PyPy",
+   "role": "teach",
+   "ord": 90,
+   "url": "https://en.wikibooks.org/wiki/Python_Programming/PyPy",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_783fcd46c17b",
+   "covers": [
+    {
+     "skill": "programming_paradigms_overview",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

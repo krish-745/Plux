@@ -1,0 +1,1453 @@
+{
+ "stems": [
+  {
+   "id": "q_csx19_mse_6e1e59_s1",
+   "from_source": "src_6e1e59fdb090",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_csx19_mse_6e1e59_s2",
+   "from_source": "src_6e1e59fdb090",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_csx19_mse_6e1e59_s3",
+   "from_source": "src_6e1e59fdb090",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_csx19_mse_6e1e59_s5",
+   "from_source": "src_6e1e59fdb090",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_csx19_mse2013_61c680_s2",
+   "from_source": "src_61c6803d66ec",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_csx19_mse2013_61c680_s3",
+   "from_source": "src_61c6803d66ec",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_csx19_mse2013_61c680_s4",
+   "from_source": "src_61c6803d66ec",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_csx19_ese_fe54b6_s4",
+   "from_source": "src_fe54b6a335d4",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_csx19_ese_fe54b6_s9",
+   "from_source": "src_fe54b6a335d4",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_csx19_ese_fc7618_s2",
+   "from_source": "src_fc7618678915",
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "q_csx19_mse_6e1e59_1_a",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_6e1e59fdb090",
+   "exam": "MSE",
+   "year": null,
+   "number": "1(a)",
+   "marks": 2,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx19_mse_6e1e59_s1",
+   "tests": [
+    {
+     "skill": "process_concept",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_mse_6e1e59_1_b",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_6e1e59fdb090",
+   "exam": "MSE",
+   "year": null,
+   "number": "1(b)",
+   "marks": 4,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx19_mse_6e1e59_s1",
+   "tests": [
+    {
+     "skill": "process_concept",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_mse_6e1e59_1_c",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_6e1e59fdb090",
+   "exam": "MSE",
+   "year": null,
+   "number": "1(c)",
+   "marks": 4,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx19_mse_6e1e59_s1",
+   "tests": [
+    {
+     "skill": "process_concept",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_mse_6e1e59_2_a",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_6e1e59fdb090",
+   "exam": "MSE",
+   "year": null,
+   "number": "2(a)",
+   "marks": 2,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx19_mse_6e1e59_s2",
+   "tests": [
+    {
+     "skill": "threads_vs_processes",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_mse_6e1e59_2_b",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_6e1e59fdb090",
+   "exam": "MSE",
+   "year": null,
+   "number": "2(b)",
+   "marks": 3,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx19_mse_6e1e59_s2",
+   "tests": [
+    {
+     "skill": "context_switching",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_mse_6e1e59_2_c",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_6e1e59fdb090",
+   "exam": "MSE",
+   "year": null,
+   "number": "2(c)",
+   "marks": 5,
+   "paper_marks": 60,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx19_mse_6e1e59_s2",
+   "tests": [
+    {
+     "skill": "threads_vs_processes",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_mse_6e1e59_3_a",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_6e1e59fdb090",
+   "exam": "MSE",
+   "year": null,
+   "number": "3(a)",
+   "marks": 4,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx19_mse_6e1e59_s3",
+   "tests": [
+    {
+     "skill": "scheduling_criteria",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_mse_6e1e59_3_b",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_6e1e59fdb090",
+   "exam": "MSE",
+   "year": null,
+   "number": "3(b)",
+   "marks": 15,
+   "paper_marks": 60,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx19_mse_6e1e59_s3",
+   "tests": [
+    {
+     "skill": "fcfs_sjf_srtf",
+     "w": 0.4
+    },
+    {
+     "skill": "priority_round_robin",
+     "w": 0.4
+    },
+    {
+     "skill": "scheduling_criteria",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_mse_6e1e59_4",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_6e1e59fdb090",
+   "exam": "MSE",
+   "year": null,
+   "number": "4",
+   "marks": 5,
+   "paper_marks": 60,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "classic_sync_problems",
+     "w": 0.6
+    },
+    {
+     "skill": "mutex_semaphores",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_mse_6e1e59_5_a",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_6e1e59fdb090",
+   "exam": "MSE",
+   "year": null,
+   "number": "5(a)",
+   "marks": 3,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx19_mse_6e1e59_s5",
+   "tests": [
+    {
+     "skill": "deadlock_conditions",
+     "w": 0.6
+    },
+    {
+     "skill": "mutex_semaphores",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_mse_6e1e59_5_b",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_6e1e59fdb090",
+   "exam": "MSE",
+   "year": null,
+   "number": "5(b)",
+   "marks": 3,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx19_mse_6e1e59_s5",
+   "tests": [
+    {
+     "skill": "deadlock_conditions",
+     "w": 0.7
+    },
+    {
+     "skill": "mutex_semaphores",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_mse_6e1e59_6",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_6e1e59fdb090",
+   "exam": "MSE",
+   "year": null,
+   "number": "6",
+   "marks": null,
+   "paper_marks": 60,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bankers_algorithm",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_mse2013_61c680_1",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_61c6803d66ec",
+   "exam": "MSE",
+   "year": 2013,
+   "number": "1",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "context_switching",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_mse2013_61c680_2_a",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_61c6803d66ec",
+   "exam": "MSE",
+   "year": 2013,
+   "number": "2(a)",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx19_mse2013_61c680_s2",
+   "tests": [
+    {
+     "skill": "threads_vs_processes",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_mse2013_61c680_2_b",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_61c6803d66ec",
+   "exam": "MSE",
+   "year": 2013,
+   "number": "2(b)",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx19_mse2013_61c680_s2",
+   "tests": [
+    {
+     "skill": "threads_vs_processes",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_mse2013_61c680_3_a",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_61c6803d66ec",
+   "exam": "MSE",
+   "year": 2013,
+   "number": "3(a)",
+   "marks": 6,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx19_mse2013_61c680_s3",
+   "tests": [
+    {
+     "skill": "fcfs_sjf_srtf",
+     "w": 0.4
+    },
+    {
+     "skill": "priority_round_robin",
+     "w": 0.6
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_mse2013_61c680_3_b",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_61c6803d66ec",
+   "exam": "MSE",
+   "year": 2013,
+   "number": "3(b)",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx19_mse2013_61c680_s3",
+   "tests": [
+    {
+     "skill": "scheduling_criteria",
+     "w": 0.5
+    },
+    {
+     "skill": "priority_round_robin",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_mse2013_61c680_4_a",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_61c6803d66ec",
+   "exam": "MSE",
+   "year": 2013,
+   "number": "4(a)",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx19_mse2013_61c680_s4",
+   "tests": [
+    {
+     "skill": "priority_round_robin",
+     "w": 0.5
+    },
+    {
+     "skill": "fcfs_sjf_srtf",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_mse2013_61c680_4_b",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_61c6803d66ec",
+   "exam": "MSE",
+   "year": 2013,
+   "number": "4(b)",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx19_mse2013_61c680_s4",
+   "tests": [
+    {
+     "skill": "priority_round_robin",
+     "w": 0.5
+    },
+    {
+     "skill": "fcfs_sjf_srtf",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_mse2013_61c680_5",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_61c6803d66ec",
+   "exam": "MSE",
+   "year": 2013,
+   "number": "5",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "peterson_hardware_sync",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_mse2013_61c680_6",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_61c6803d66ec",
+   "exam": "MSE",
+   "year": 2013,
+   "number": "6",
+   "marks": 6,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "mutex_semaphores",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_mse2013_61c680_8",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_61c6803d66ec",
+   "exam": "MSE",
+   "year": 2013,
+   "number": "8",
+   "marks": 10,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "classic_sync_problems",
+     "w": 0.6
+    },
+    {
+     "skill": "peterson_hardware_sync",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_ese_fe54b6_1",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_fe54b6a335d4",
+   "exam": "ESE",
+   "year": null,
+   "number": "1",
+   "marks": 6,
+   "paper_marks": 70,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "file_allocation_methods",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_ese_fe54b6_2",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_fe54b6a335d4",
+   "exam": "ESE",
+   "year": null,
+   "number": "2",
+   "marks": 4,
+   "paper_marks": 70,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "file_allocation_methods",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_ese_fe54b6_3",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_fe54b6a335d4",
+   "exam": "ESE",
+   "year": null,
+   "number": "3",
+   "marks": 5,
+   "paper_marks": 70,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "page_replacement",
+     "w": 0.5
+    },
+    {
+     "skill": "file_operations_access",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_ese_fe54b6_4_a",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_fe54b6a335d4",
+   "exam": "ESE",
+   "year": null,
+   "number": "4(a)",
+   "marks": 3,
+   "paper_marks": 70,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx19_ese_fe54b6_s4",
+   "tests": [
+    {
+     "skill": "page_replacement",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_ese_fe54b6_4_b",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_fe54b6a335d4",
+   "exam": "ESE",
+   "year": null,
+   "number": "4(b)",
+   "marks": 3,
+   "paper_marks": 70,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx19_ese_fe54b6_s4",
+   "tests": [
+    {
+     "skill": "io_subsystem_design",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_ese_fe54b6_4_c",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_fe54b6a335d4",
+   "exam": "ESE",
+   "year": null,
+   "number": "4(c)",
+   "marks": 3,
+   "paper_marks": 70,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx19_ese_fe54b6_s4",
+   "tests": [
+    {
+     "skill": "page_replacement",
+     "w": 0.5
+    },
+    {
+     "skill": "frame_allocation_thrashing",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_ese_fe54b6_4_d",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_fe54b6a335d4",
+   "exam": "ESE",
+   "year": null,
+   "number": "4(d)",
+   "marks": 3,
+   "paper_marks": 70,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx19_ese_fe54b6_s4",
+   "tests": [
+    {
+     "skill": "dma",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_ese_fe54b6_4_e",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_fe54b6a335d4",
+   "exam": "ESE",
+   "year": null,
+   "number": "4(e)",
+   "marks": 3,
+   "paper_marks": 70,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx19_ese_fe54b6_s4",
+   "tests": [
+    {
+     "skill": "interrupts",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_ese_fe54b6_4_f",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_fe54b6a335d4",
+   "exam": "ESE",
+   "year": null,
+   "number": "4(f)",
+   "marks": 3,
+   "paper_marks": 70,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx19_ese_fe54b6_s4",
+   "tests": [
+    {
+     "skill": "frame_allocation_thrashing",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_ese_fe54b6_5",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_fe54b6a335d4",
+   "exam": "ESE",
+   "year": null,
+   "number": "5",
+   "marks": 9,
+   "paper_marks": 70,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "page_replacement",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_ese_fe54b6_6",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_fe54b6a335d4",
+   "exam": "ESE",
+   "year": null,
+   "number": "6",
+   "marks": 12,
+   "paper_marks": 70,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "disk_scheduling",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_ese_fe54b6_7",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_fe54b6a335d4",
+   "exam": "ESE",
+   "year": null,
+   "number": "7",
+   "marks": 7,
+   "paper_marks": 70,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "demand_paging",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_ese_fe54b6_8",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_fe54b6a335d4",
+   "exam": "ESE",
+   "year": null,
+   "number": "8",
+   "marks": 6,
+   "paper_marks": 70,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "paging",
+     "w": 0.6
+    },
+    {
+     "skill": "demand_paging",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_ese_fe54b6_9_a",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_fe54b6a335d4",
+   "exam": "ESE",
+   "year": null,
+   "number": "9(a)",
+   "marks": null,
+   "paper_marks": 70,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx19_ese_fe54b6_s9",
+   "tests": [
+    {
+     "skill": "logical_physical_addresses",
+     "w": 0.5
+    },
+    {
+     "skill": "paging",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_ese_fe54b6_9_b",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_fe54b6a335d4",
+   "exam": "ESE",
+   "year": null,
+   "number": "9(b)",
+   "marks": null,
+   "paper_marks": 70,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx19_ese_fe54b6_s9",
+   "tests": [
+    {
+     "skill": "logical_physical_addresses",
+     "w": 0.5
+    },
+    {
+     "skill": "paging",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_ese_fc7618_1",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_fc7618678915",
+   "exam": "ESE",
+   "year": null,
+   "number": "1",
+   "marks": 8,
+   "paper_marks": 100,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "segmentation",
+     "w": 0.4
+    },
+    {
+     "skill": "paging",
+     "w": 0.3
+    },
+    {
+     "skill": "contiguous_allocation",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_ese_fc7618_2_a",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_fc7618678915",
+   "exam": "ESE",
+   "year": null,
+   "number": "2(a)",
+   "marks": 4,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx19_ese_fc7618_s2",
+   "tests": [
+    {
+     "skill": "file_allocation_methods",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_ese_fc7618_2_b",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_fc7618678915",
+   "exam": "ESE",
+   "year": null,
+   "number": "2(b)",
+   "marks": 4,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx19_ese_fc7618_s2",
+   "tests": [
+    {
+     "skill": "directory_structure",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_ese_fc7618_2_c",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_fc7618678915",
+   "exam": "ESE",
+   "year": null,
+   "number": "2(c)",
+   "marks": 4,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx19_ese_fc7618_s2",
+   "tests": [
+    {
+     "skill": "page_replacement",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_ese_fc7618_2_d",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_fc7618678915",
+   "exam": "ESE",
+   "year": null,
+   "number": "2(d)",
+   "marks": 4,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx19_ese_fc7618_s2",
+   "tests": [
+    {
+     "skill": "io_subsystem_design",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_ese_fc7618_2_e",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_fc7618678915",
+   "exam": "ESE",
+   "year": null,
+   "number": "2(e)",
+   "marks": 4,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx19_ese_fc7618_s2",
+   "tests": [
+    {
+     "skill": "page_replacement",
+     "w": 0.5
+    },
+    {
+     "skill": "frame_allocation_thrashing",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_ese_fc7618_2_f",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_fc7618678915",
+   "exam": "ESE",
+   "year": null,
+   "number": "2(f)",
+   "marks": 4,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx19_ese_fc7618_s2",
+   "tests": [
+    {
+     "skill": "frame_allocation_thrashing",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_ese_fc7618_3",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_fc7618678915",
+   "exam": "ESE",
+   "year": null,
+   "number": "3",
+   "marks": 3,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "demand_paging",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_ese_fc7618_4",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_fc7618678915",
+   "exam": "ESE",
+   "year": null,
+   "number": "4",
+   "marks": 3,
+   "paper_marks": 100,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "paging",
+     "w": 0.6
+    },
+    {
+     "skill": "page_table_structures",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_ese_fc7618_5",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_fc7618678915",
+   "exam": "ESE",
+   "year": null,
+   "number": "5",
+   "marks": 4,
+   "paper_marks": 100,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "amat",
+     "w": 0.7
+    },
+    {
+     "skill": "cache_basics",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_ese_fc7618_6",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_fc7618678915",
+   "exam": "ESE",
+   "year": null,
+   "number": "6",
+   "marks": 5,
+   "paper_marks": 100,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "disk_scheduling",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_ese_fc7618_7",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_fc7618678915",
+   "exam": "ESE",
+   "year": null,
+   "number": "7",
+   "marks": 6,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "page_replacement",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_ese_fc7618_8",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_fc7618678915",
+   "exam": "ESE",
+   "year": null,
+   "number": "8",
+   "marks": 5,
+   "paper_marks": 100,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "file_allocation_methods",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_ese_fc7618_9",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_fc7618678915",
+   "exam": "ESE",
+   "year": null,
+   "number": "9",
+   "marks": 4,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "demand_paging",
+     "w": 0.7
+    },
+    {
+     "skill": "paging",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_ese_fc7618_10",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_fc7618678915",
+   "exam": "ESE",
+   "year": null,
+   "number": "10",
+   "marks": 3,
+   "paper_marks": 100,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "logical_physical_addresses",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_ese_fc7618_11",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_fc7618678915",
+   "exam": "ESE",
+   "year": null,
+   "number": "11",
+   "marks": 7,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "page_replacement",
+     "w": 0.6
+    },
+    {
+     "skill": "demand_paging",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_ese_fc7618_12",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_fc7618678915",
+   "exam": "ESE",
+   "year": null,
+   "number": "12",
+   "marks": 8,
+   "paper_marks": 100,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "interrupts",
+     "w": 0.6
+    },
+    {
+     "skill": "dma",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_ese_fc7618_13",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_fc7618678915",
+   "exam": "ESE",
+   "year": null,
+   "number": "13",
+   "marks": 7,
+   "paper_marks": 100,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "protection_access_matrix",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_ese_fc7618_14",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_fc7618678915",
+   "exam": "ESE",
+   "year": null,
+   "number": "14",
+   "marks": 6,
+   "paper_marks": 100,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "page_replacement",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx19_ese_fc7618_15",
+   "course_id": "CSX19",
+   "source_kind": "pyq",
+   "from_source": "src_fc7618678915",
+   "exam": "ESE",
+   "year": null,
+   "number": "15",
+   "marks": 7,
+   "paper_marks": 100,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "file_allocation_methods",
+     "w": 1
+    }
+   ]
+  }
+ ],
+ "unmatched": []
+}

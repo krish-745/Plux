@@ -1,0 +1,47 @@
+{
+ "course": {
+  "id": "x_deep_goals_open_data_structures",
+  "name": "Open Data Structures",
+  "url": "https://opendatastructures.org/",
+  "licence": "CC BY 2.5 CA"
+ },
+ "resources": [
+  {
+   "id": "x_r_deep_goals_open_data_structures_text",
+   "title": "Open Data Structures, Java edition",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://opendatastructures.org/",
+   "licence": "CC BY 2.5 CA",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "array_vs_linked_list",
+     "w": 0.5
+    },
+    {
+     "skill": "x_hashmap_hashset",
+     "w": 0.25
+    },
+    {
+     "skill": "bst_search_insert",
+     "w": 0.15
+    },
+    {
+     "skill": "binary_heap",
+     "w": 0.1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": false,
+   "as_of": "2026-11-30 (Java ed. 0.1G)",
+   "source_key": "open_data_structures",
+   "sha256": "a2bfbe56f09897ded27c535cca87f92be45470df2983003b1040c09281beaa30",
+   "corpus_path": "open_data_structures/ods-java.pdf",
+   "answer_availability": "hints_only"
+  }
+ ]
+}

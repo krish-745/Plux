@@ -1,0 +1,215 @@
+/* Fork A's screens on /mvp: the rail, the dock at rest, the changes tray, the dock's reply states, You and the Board's
+   additions. Built on base.css tokens only; class names start with fa- so the shared sheets stay untouched. */
+
+/* ── The dock at rest: the tray on the left, the ask in the middle (NAV-02, NAV-03) ── */
+.fa-dock-rest { position: absolute; inset: 3px; z-index: 1; display: flex; align-items: center; gap: 4px; transition: opacity 240ms ease 80ms, filter 240ms ease 80ms, scale var(--morph) var(--ease-settle); }
+.navp-bar.open .fa-dock-rest { opacity: 0; filter: blur(4px); scale: 0.96; pointer-events: none; transition: opacity 150ms ease, filter 150ms ease, scale var(--morph) var(--ease-settle); }
+/* The tray is one round icon; changes waiting show as a small glass count on its corner (its label says what it counts). The bar is mostly the prompt. */
+.fa-tray-btn { position: relative; flex: none; display: flex; align-items: center; justify-content: center; gap: 8px; width: 46px; height: 46px; padding: 0; border-radius: 50%; color: var(--icon); transition: width var(--m-release) var(--m-out), color var(--m-hover) var(--m-out), background-color var(--m-hover) var(--m-out), scale var(--m-press) var(--m-out); }
+.fa-tray-btn .fa-count { position: absolute; top: 5px; right: 3px; width: 18px; height: 18px; min-width: 0; padding: 0; font-size: var(--t-micro); font-weight: 700; }
+.fa-tray-btn svg { transition: scale var(--m-release) var(--m-out); }
+.fa-tray-btn.on { color: var(--text); background: var(--glass-on); }
+.fa-tray-btn:active, .fa-ask:active { scale: var(--press-btn); transition-duration: var(--m-press); }
+.fa-tray-btn:active { transform: none; }
+.fa-tray-btn:active svg { scale: 0.92; transition-duration: var(--m-press); }
+.fa-tray-btn:focus-visible, .fa-ask:focus-visible { outline: var(--ring-w) solid var(--ring, var(--brand-amber)); outline-offset: var(--ring-gap); }
+/* Glass the whole way. The page under the bar is blurred hard enough that a card behind it reads as light, not as a
+   shape (the reason it was once solid); a lit top edge and a soft drop give it its thickness. Its chips match. */
+.navp-bar:has(> .fa-dock-rest), .navp:has(.fa-dock-rest) .ask-chips button {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.03)), rgb(var(--ground-rgb) / 0.42);
+  border-color: rgb(255 255 255 / 0.14);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), inset 0 -1px 0 rgb(255 255 255 / 0.04), 0 10px 30px -8px rgb(0 0 0 / 0.45);
+  -webkit-backdrop-filter: blur(28px) saturate(1.7); backdrop-filter: blur(28px) saturate(1.7);
+  transition: background-color var(--m-hover) var(--m-out), border-color var(--m-hover) var(--m-out), box-shadow var(--m-hover) var(--m-out);
+}
+.navp-bar:has(> .fa-dock-rest).open { background: linear-gradient(180deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.02)), rgb(var(--ground-rgb) / 0.5); }
+/* The glow lives on one layer from press to open (over the fill, under the content), so it never jumps between them. */
+.navp-bar:has(> .fa-dock-rest)::before { z-index: 0; }
+.navp-bar:has(> .fa-dock-rest) > :is(.field, .tool, .end) { position: relative; z-index: 1; }
+/* The bar warms from below while it is pressed. At rest the glass covers the glow, so while pressed the glow lifts over the fill (z 0, under the content's z 1). Open keeps its own layering. */
+.navp-bar:has(> .fa-dock-rest):not(.open):active::before { opacity: 0.5; transition-duration: var(--m-press); }
+.fa-ask { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 46px; padding: 0 12px 0 16px; border-radius: 80px; color: var(--soft); font-size: var(--t-body); font-weight: 600; text-align: left; white-space: nowrap; transition: color var(--m-hover) var(--m-out), background-color var(--m-hover) var(--m-out), scale var(--m-press) var(--m-out); }
+.fa-ask .ui-kbd { margin-left: auto; }
+@media (hover: hover) and (pointer: fine) {
+  .fa-tray-btn:hover { color: var(--icon-on); background: var(--glass-on); }
+  .fa-tray-btn:hover svg { scale: 1.08; }
+  /* Hover lifts the glass itself, a brighter rim and sheen over the whole capsule, not a gray pad inside it. */
+  .fa-ask:hover { color: var(--text); }
+  .navp-bar:has(> .fa-dock-rest):not(.open):hover { background: linear-gradient(180deg, rgb(255 255 255 / 0.15), rgb(255 255 255 / 0.05)), rgb(var(--ground-rgb) / 0.36); border-color: rgb(255 255 255 / 0.22); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.26), inset 0 -1px 0 rgb(255 255 255 / 0.06), 0 14px 36px -8px rgb(0 0 0 / 0.5); }
+  .fa-tray-btn:hover { background: rgb(255 255 255 / 0.08); }
+}
+
+/* What's selected, at the start of the dock's chips (NAV-02). */
+.fa-subject { display: inline-flex; align-items: center; gap: 6px; height: 34px; max-width: 280px; padding: 0 6px 0 13px; border-radius: 80px; background: var(--glass-on); border: 1px solid var(--glass-line); color: var(--text); font-size: var(--t-small); font-weight: 700; overflow: hidden; opacity: 0; translate: 0 8px; transition: opacity 120ms ease, translate 160ms ease; }
+.fa-subject small { flex: none; color: var(--faint); font-weight: 600; }
+.fa-subject button { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; color: var(--soft); }
+.navp.open .fa-subject { opacity: 1; translate: 0 0; transition: opacity 200ms ease 120ms, translate 240ms var(--ease-settle) 120ms; }
+@media (hover: hover) and (pointer: fine) { .fa-subject button:hover { color: var(--text); background: rgb(255 255 255 / 0.08); } }
+
+/* ── The changes tray (NAV-03) ── */
+.fa-tray { position: absolute; z-index: 3; display: grid; gap: 8px; padding: 14px 10px 10px; border-radius: var(--r-card); box-shadow: var(--raised); text-align: left; white-space: normal; overflow: hidden; overscroll-behavior: contain; }
+.fa-tray-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 2px 4px 0 10px; }
+.fa-tray-head h2 { font-size: var(--t-lead); line-height: 22px; font-weight: 800; letter-spacing: -0.01em; outline: none; }
+.fa-tray-head small { display: block; margin-top: 2px; font-size: var(--t-caption); color: var(--faint); font-variant-numeric: tabular-nums; }
+/* The list is the scroller: the wheel stays in it, even at its ends. */
+.fa-tray-list { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 4px 0 2px; scrollbar-width: thin; scrollbar-color: var(--faint) transparent; }
+.fa-tray .es { padding: 12px 10px 8px; }
+.fa-tray .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Sheet: rises out of the dock, like a reply. */
+.fa-tray--sheet { bottom: calc(100% + 16px); left: 50%; translate: -50% 0; width: min(520px, calc(100vw - 32px)); max-height: min(64dvh, 560px); grid-template-rows: auto minmax(0, 1fr); transform-origin: 50% 100%; animation: fa-sheet-in 260ms var(--ease-settle) both; }
+/* Ledger: the day as a timeline down the right edge. */
+.fa-tray--ledger { position: fixed; top: 96px; right: 20px; bottom: 112px; width: min(420px, calc(100vw - 32px)); grid-template-rows: auto minmax(0, 1fr); animation: fa-ledger-in 280ms var(--ease-settle) both; }
+
+@keyframes fa-sheet-in { from { opacity: 0; transform: translateY(10px) scale(0.97); filter: blur(4px); } }
+@keyframes fa-ledger-in { from { opacity: 0; transform: translateX(24px); } }
+@keyframes fa-rise { from { opacity: 0; transform: translateY(6px); } }
+@keyframes fa-fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .fa-tray--sheet, .fa-tray--ledger { animation-name: fa-fade; }
+}
+
+/* ── The dock's reply states (R-042, R-011, R-012, R-271) ── */
+.fa-reply header small { display: grid; gap: 6px; }
+.fa-about { justify-self: start; display: inline-flex; padding: 2px 9px; border-radius: 80px; background: var(--glass-on); color: var(--soft); font-size: var(--t-caption); font-weight: 700; }
+.fa-tool { display: flex; align-items: center; gap: 8px; color: var(--soft); font-size: var(--t-small); font-weight: 600; animation: fa-fade 150ms ease both; }
+.fa-stream:empty { display: none; }
+.fa-sent { animation: fa-sent-in 220ms var(--ease-settle) both; }
+@keyframes fa-sent-in { from { opacity: 0; filter: blur(2px); } }
+.fa-made { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; animation: fa-rise 240ms var(--ease-settle) both; }
+.fa-made .mv-reply-cards li { animation: fa-rise 220ms var(--ease-settle) both; animation-delay: calc(var(--i, 0) * 50ms); }
+.fa-madeby { font-size: var(--t-caption); font-weight: 700; color: var(--faint); }
+.fa-plain { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: var(--t-small); color: var(--soft); }
+.fa-tries { display: flex; flex-wrap: wrap; gap: 6px; }
+.fa-rule { display: grid; gap: 4px; justify-items: start; padding: 12px 14px; border-radius: var(--r-lg); background: var(--row); }
+.fa-rule b { font-size: var(--t-body); line-height: 20px; }
+.fa-rule small { font-size: var(--t-caption); color: var(--faint); }
+.fa-near { display: grid; gap: 4px; justify-items: start; padding: 12px 14px 14px; border-radius: var(--r-lg); background: var(--paper); color: var(--ground); box-shadow: var(--drop); }
+.fa-near .an-eyebrow { color: #5c5c5c; }
+.fa-near b { font-size: var(--t-body); line-height: 21px; }
+.fa-near p { font-size: var(--t-small); line-height: 19px; color: #3f3f3f; }
+.fa-near .pill { margin-top: 6px; }
+.fa-near .pill.small.accent { background: var(--ground); color: var(--paper); border-color: var(--ground); box-shadow: none; }
+.fa-near .ui-status { margin-top: 6px; color: #2f5d3a; }
+.fa-filed { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 6px 12px; align-items: center; }
+.fa-filed-mark { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-md); background: var(--paper); color: var(--ground); animation: fa-stamp 280ms var(--ease-spring) both; }
+.fa-filed p { font-size: var(--t-body); line-height: 20px; color: var(--soft); }
+.fa-filed b { color: var(--text); }
+.fa-filed-acts { grid-column: 2; display: flex; gap: 6px; }
+@keyframes fa-stamp { from { opacity: 0; transform: scale(0.9) rotate(-6deg); } }
+.fa-capped { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 8px 12px; align-items: start; }
+.fa-capped small { font-size: var(--t-caption); color: var(--faint); }
+.fa-capped .pill { grid-column: 2; justify-self: start; }
+@media (prefers-reduced-motion: reduce) {
+  .fa-sent, .fa-made, .fa-made .mv-reply-cards li, .fa-filed-mark { animation-name: fa-fade; }
+}
+
+/* ── The prototype picker: dev-only harness chrome, lifted above the dock ── */
+.proto-picker { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%); z-index: 2147483647; display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; background: rgba(14, 13, 12, 0.92); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1) inset, 0 8px 24px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.2); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 13px; line-height: 1; -webkit-font-smoothing: antialiased; user-select: none; -webkit-user-select: none; white-space: nowrap; }
+.proto-picker-highlight { position: absolute; top: 4px; left: 0; height: 28px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); }
+.proto-picker[data-ready] .proto-picker-highlight { transition: transform 250ms cubic-bezier(0.23, 1, 0.32, 1), width 250ms cubic-bezier(0.23, 1, 0.32, 1); }
+@media (prefers-reduced-motion: reduce) { .proto-picker[data-ready] .proto-picker-highlight { transition: none; } }
+.proto-picker-item { position: relative; display: flex; align-items: center; height: 28px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: rgba(255, 255, 255, 0.58); font: inherit; cursor: pointer; transition: color 150ms ease-out, transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+@media (hover: hover) and (pointer: fine) { .proto-picker-item:hover { color: rgba(255, 255, 255, 0.9); } }
+.proto-picker-item:active { transform: scale(0.97); }
+.proto-picker-item:focus-visible { outline: 2px solid var(--brand-amber, #d8a25e); outline-offset: 2px; }
+.proto-picker-item[data-active] { color: #fff; font-weight: 600; }
+.proto-picker-divider { width: 1px; height: 16px; margin: 0 4px; background: rgba(255, 255, 255, 0.14); }
+.proto-picker-replay { padding: 0 10px; font-size: 14px; }
+.proto-picker[data-position='top'] { bottom: auto; top: 74px; }
+
+/* ── You (YOU-10, R-033, KNW-33, R-046) ── */
+.fa-sub { margin: -4px 0 14px; font-size: var(--t-small); color: var(--soft); text-wrap: pretty; }
+.fa-empty { padding: 18px 0; font-size: var(--t-body); color: var(--soft); }
+.fa-link { min-height: 32px; font-size: var(--t-small); font-weight: 700; color: var(--soft); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--glass-line); }
+@media (hover: hover) and (pointer: fine) { .fa-link:hover { color: var(--text); } }
+
+/* What Plux thinks you know: each card is an object, its proof word the one coloured thing on it. */
+.fa-bel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.fa-bel { display: grid; grid-template-rows: auto auto 1fr auto; gap: 4px; padding: 14px 16px 12px; border-radius: var(--r-card); background: var(--row); border: 0.5px solid var(--row-line); }
+.fa-bel-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.fa-bel-top b { font-size: var(--t-body); line-height: 21px; font-weight: 700; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.fa-word { flex: none; padding: 2px 9px; border-radius: 80px; font-size: var(--t-caption); line-height: 18px; font-weight: 700; background: rgb(255 255 255 / 0.06); color: var(--soft); }
+.fa-word[data-word='Proven'] { background: color-mix(in srgb, var(--good) 22%, transparent); color: var(--text); }
+.fa-word[data-word='Shaky'] { background: color-mix(in srgb, var(--warm) 22%, transparent); color: var(--text); }
+.fa-word[data-word='In progress'] { background: color-mix(in srgb, var(--c-blue) 18%, transparent); color: var(--text); }
+.fa-bel-line { font-size: var(--t-small); line-height: 20px; color: var(--text); text-wrap: pretty; }
+.fa-bel-why { font-size: var(--t-caption); color: var(--faint); font-variant-numeric: tabular-nums; }
+.fa-bel-acts { margin-top: 6px; min-height: 34px; display: flex; align-items: center; }
+/* Every row has That's wrong (YOU-10), kept quiet so the cards stay the main thing. */
+.fa-bel-acts .pill.ghosted { color: var(--soft); box-shadow: none; }
+/* Ten cards, ten identical "That's wrong" buttons read as a template. On a pointer, the dispute shows on the card you're on;
+   the accent "prove it" offer and any reply stay visible. Keyboard focus reveals it too. */
+@media (hover: hover) and (pointer: fine) {
+  .fa-bel-acts .pill.ghosted { opacity: 0; transition: opacity var(--m-hover, 150ms) var(--m-out, ease-out); }
+  .fa-bel:is(:hover, :focus-within) .fa-bel-acts .pill.ghosted { opacity: 1; }
+}
+
+/* The two reads: rings, and a quiet dotted ring until there's enough data. */
+.fa-reads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 4px 0 14px; }
+.fa-ring { margin: 0; position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; gap: 14px; padding: 14px 16px; border-radius: var(--r-card); background: var(--row); border: 0.5px solid var(--row-line); }
+.fa-ring svg { grid-row: 1; width: 64px; height: 64px; rotate: -90deg; }
+.fa-ring-track { fill: none; stroke: rgb(255 255 255 / 0.08); stroke-width: 6; }
+.fa-ring.is-waiting .fa-ring-track { stroke-dasharray: 2 5; stroke-linecap: round; }
+.fa-ring-fill { fill: none; stroke: var(--primary); stroke-width: 6; stroke-linecap: round; stroke-dasharray: var(--v) 1; animation: fa-ring 300ms var(--ease-settle) 80ms both; }
+@keyframes fa-ring { from { stroke-dasharray: 0 1; } }
+.fa-ring-num { position: absolute; left: 16px; width: 64px; text-align: center; font-size: var(--t-lead); font-weight: 800; font-variant-numeric: tabular-nums; }
+
+.fa-ring figcaption { display: grid; gap: 2px; }
+.fa-ring figcaption b { font-size: var(--t-body); }
+.fa-ring figcaption small { font-size: var(--t-small); line-height: 18px; color: var(--soft); text-wrap: pretty; }
+.fa-ring.is-waiting .fa-ring-num { color: var(--faint); }
+
+/* What Plux keeps: one panel, sections inside it, hairlines between rows rather than a stack of slabs. */
+.fa-mem-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 10px; }
+.fa-mem-head h3 { margin: 0; }
+.fa-switches { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.fa-set { display: inline-flex; align-items: center; gap: 8px; font-size: var(--t-caption); font-weight: 700; color: var(--soft); }
+.fa-set small { font-size: var(--t-caption); font-weight: 700; color: var(--faint); }
+.fa-mem-panel { display: grid; gap: 4px; padding: 6px 18px 10px; border-radius: var(--r-card); background: var(--row); border: 0.5px solid var(--row-line); }
+.fa-mem-sec h4 { padding: 12px 0 2px; font-size: var(--t-caption); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); }
+.fa-mem-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 14px; align-items: center; padding: 10px 0; }
+.fa-mem-row + .fa-mem-row { box-shadow: inset 0 1px 0 var(--line); }
+.fa-mem-row b { grid-column: 1; font-size: var(--t-body); line-height: 21px; font-weight: 500; overflow-wrap: anywhere; }
+.fa-mem-row small { grid-column: 1; font-size: var(--t-caption); color: var(--faint); }
+.fa-mem-row.is-proposed small { color: var(--soft); }
+.fa-mem-acts { grid-column: 2; grid-row: 1 / span 2; display: flex; gap: 6px; opacity: 0; transition: opacity 150ms ease; }
+.fa-mem-row:focus-within .fa-mem-acts, .fa-mem-row.is-proposed .fa-mem-acts { opacity: 1; }
+@media (hover: hover) and (pointer: fine) { .fa-mem-row:hover .fa-mem-acts { opacity: 1; } }
+@media (hover: none) { .fa-mem-acts { opacity: 1; } }
+.fa-mem-row .know-edit { grid-column: 1 / -1; }
+.fa-mem-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 14px; font-size: var(--t-small); color: var(--soft); }
+.pill.small.fa-danger { background: color-mix(in srgb, #d8644a 85%, var(--ground)); color: #fff; border-color: transparent; }
+/* Forget everything: a slide of glass, filled brick red as it goes (glass-slide-to-confirm). */
+.fa-forget-all .fa-slide { width: 100%; color: var(--text); }
+.fa-slide-fill { background: color-mix(in srgb, #d8644a 85%, var(--ground)); color: #fff; }
+
+/* Settings: three choices as objects, each with its speed. */
+.fa-efforts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+.fa-effort { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 14px 16px; border-radius: var(--r-lg); background: var(--row); border: 0.5px solid var(--row-line); text-align: left; transition: background-color 150ms ease, color 150ms ease, transform 150ms var(--ease-settle); }
+.fa-effort b { font-size: var(--t-body); }
+.fa-effort small { font-size: var(--t-small); color: var(--soft); }
+.fa-hint { margin-top: auto; padding-top: 8px; font-size: var(--t-caption); font-weight: 700; color: var(--faint); font-variant-numeric: tabular-nums; }
+.fa-effort.on { background: var(--primary); color: var(--primary-ink); }
+.fa-effort.on small, .fa-effort.on .fa-hint { color: var(--primary-ink); opacity: 0.75; }
+.fa-effort:active { transform: scale(0.97); }
+.fa-effort:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .fa-effort:not(.on):hover { background: var(--row-up); } }
+.fa-model { margin-bottom: 18px; }
+.fa-settings .mv-voice { margin-top: 18px; }
+@media (prefers-reduced-motion: reduce) {
+  .fa-ring-fill { animation: none; }
+}
+
+/* Dev-only test-data switch (break-ui): plain chrome at the top centre, out of the screen's way. */
+.fa-data-toggle { position: fixed; bottom: 84px; left: 24px; z-index: 2147483646; display: flex; gap: 2px; padding: 3px; border-radius: var(--r-pill); background: #e9e9e9; font: 12px/1 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; box-shadow: 0 2px 8px rgb(0 0 0 / 0.2); }
+.fa-data-toggle button { height: 24px; padding: 0 10px; border-radius: var(--r-pill); color: #555; }
+.fa-data-toggle button[aria-pressed='true'] { background: #fff; color: #111; box-shadow: 0 1px 2px rgb(0 0 0 / 0.15); }
+.fa-lang { margin-top: 22px; } .fa-lang .chips-row { margin-top: 0; }
+
+/* Reduced motion: the dock's hover and press keep their colour and glow, and lose the scale. */
+@media (prefers-reduced-motion: reduce) {
+  .fa-tray-btn, .fa-tray-btn svg, .fa-ask { transition-property: color, background-color; }
+  .fa-tray-btn:active, .fa-ask:active, .fa-tray-btn:active svg, .fa-tray-btn:hover svg { scale: 1; }
+  .navp-bar:has(> .fa-dock-rest):not(.open):active::before { transition-duration: 1ms; }
+}

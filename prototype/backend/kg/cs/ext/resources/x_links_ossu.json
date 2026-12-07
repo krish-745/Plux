@@ -1,0 +1,42 @@
+{
+ "course": {
+  "id": "x_links_ossu",
+  "name": "ossu (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:ossu"
+ },
+ "resources": [
+  {
+   "id": "r_9ceca0e64de0",
+   "title": "OSSU Computer Science",
+   "role": "platform",
+   "ord": 0,
+   "url": "https://github.com/ossu/computer-science",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "c_program_structure",
+     "w": 0.2
+    },
+    {
+     "skill": "big_o",
+     "w": 0.2
+    },
+    {
+     "skill": "graph_terminology",
+     "w": 0.2
+    },
+    {
+     "skill": "dfs",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

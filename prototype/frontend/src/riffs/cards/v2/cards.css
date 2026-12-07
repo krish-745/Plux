@@ -1,0 +1,32 @@
+/* Cards v2 page layout only; every card's look lives in src/base/cards/cards.css. */
+.cards-v2 { min-height: 100vh; color: var(--paper); font-family: var(--ui); padding: 0 56px 140px; box-sizing: border-box; }
+.cards-v2 > section { position: relative; max-width: 1360px; margin: 0 auto; }
+.cards-v2 h2 { display: flex; align-items: baseline; gap: 12px; margin: 0 0 36px; font-size: 17px; font-weight: 660; font-variation-settings: 'ROND' var(--rond-label); }
+.cards-v2 h2 span { font-size: 13px; font-weight: 450; color: var(--faint); }
+.cards-v2 h3 { margin: 56px 0 28px; font-size: 13px; font-weight: 600; color: var(--soft); }
+.c2-top { display: grid; grid-template-columns: 400px 1fr; align-items: center; gap: 72px; min-height: 92vh; padding-top: 72px; box-sizing: border-box; }
+.c2-hero { display: grid; justify-items: center; }
+.c2-cap, .c2-note { margin: 22px 0 0; font-size: 12px; color: var(--faint); }
+.c2-note { margin-top: 36px; font-size: 13px; color: var(--soft); }
+.c2-row { display: flex; align-items: flex-end; gap: 22px; flex-wrap: wrap; }
+.c2-row.tight { gap: 16px; }
+.c2-pick { all: unset; cursor: pointer; display: grid; justify-items: center; gap: 14px; }
+.c2-pick > span { font-size: 12px; color: var(--faint); white-space: nowrap; transition: color 160ms ease-out; }
+.c2-pick[aria-pressed='true'] > span { color: var(--paper); }
+.c2-pick:focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 6px; border-radius: 12px; }
+.c2-sec { padding-top: 96px; }
+.c2-deck { display: grid; grid-template-columns: repeat(5, 200px); gap: 40px 28px; }
+.c2-packs { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 56px 72px; min-height: 420px; }
+.c2-again { margin-left: auto; align-self: center; }
+.c2-own { display: grid; justify-items: center; align-content: start; gap: 12px; }
+.c2-own > span { display: grid; gap: 2px; max-width: 200px; font-size: 12px; line-height: 1.35; color: var(--faint); text-align: center; text-wrap: pretty; }
+.c2-own > span b { font-weight: 600; color: var(--soft); }
+.c2-loose { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px 28px; margin: 0; padding: 0; list-style: none; }
+.c2-loose li { display: grid; gap: 2px; font-size: 13px; line-height: 1.35; color: var(--faint); }
+.c2-loose b { font-weight: 560; color: var(--soft); text-wrap: pretty; }
+.c2-deck.c2-tasks { grid-template-columns: repeat(6, 160px); gap: 32px 40px; }
+/* the header and the small lines sit on the sky's bright pattern: a solid backing for the header, a halo for the small lines */
+.cards-v2 h2 { width: fit-content; margin-left: -14px; padding: 8px 14px; border-radius: var(--r-md); background: color-mix(in oklab, var(--ground) 82%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.cards-v2 h2 span { color: var(--soft); }
+.cards-v2 .c2-cap, .cards-v2 .c2-note, .cards-v2 .c2-pick > span { text-shadow: 0 0 6px var(--ground), 0 0 14px var(--ground); }
+.cards-v2 .c2-own > span { text-shadow: 0 0 6px var(--ground), 0 0 14px var(--ground); }

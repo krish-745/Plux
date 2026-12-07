@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "fnd_x_links_bubble",
+  "name": "bubble (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:bubble"
+ },
+ "resources": [
+  {
+   "id": "fnd_r_5b061fa55006",
+   "title": "Bubble Academy",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://bubble.io/academy",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fnd_no_code_tools",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

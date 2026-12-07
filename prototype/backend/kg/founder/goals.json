@@ -1,0 +1,315 @@
+[
+ {
+  "id": "goal_founder",
+  "name": "Founder",
+  "skills": [
+   {
+    "skill": "fnd_a_first_version_iterating",
+    "w": 1.0
+   },
+   {
+    "skill": "fnd_a_first_version_onboarding",
+    "w": 1.0
+   },
+   {
+    "skill": "fnd_aarrr_funnel",
+    "w": 1.0
+   },
+   {
+    "skill": "fnd_assumption_mapping",
+    "w": 1.0
+   },
+   {
+    "skill": "fnd_avoiding_leading_questions",
+    "w": 1.0
+   },
+   {
+    "skill": "fnd_burn_rate_and_runway",
+    "w": 1.0
+   },
+   {
+    "skill": "fnd_clickable_mockups_figma",
+    "w": 1.0,
+    "group": "fnd_l2_prototyping"
+   },
+   {
+    "skill": "fnd_collecting_feedback",
+    "w": 1.0
+   },
+   {
+    "skill": "fnd_common_investor_questions",
+    "w": 1.0
+   },
+   {
+    "skill": "fnd_follow_ups",
+    "w": 1.0
+   },
+   {
+    "skill": "fnd_gross_margin",
+    "w": 1.0
+   },
+   {
+    "skill": "fnd_handling_q_and_a",
+    "w": 1.0
+   },
+   {
+    "skill": "fnd_ltv_cac_ratio",
+    "w": 1.0
+   },
+   {
+    "skill": "fnd_metrics_activation",
+    "w": 1.0
+   },
+   {
+    "skill": "fnd_mvp_types_landing_page_concierge_wizard_of_oz",
+    "w": 1.0
+   },
+   {
+    "skill": "fnd_no_code_tools",
+    "w": 1.0,
+    "group": "fnd_l2_prototyping"
+   },
+   {
+    "skill": "fnd_north_star_metric",
+    "w": 1.0
+   },
+   {
+    "skill": "fnd_open_ended_questions",
+    "w": 1.0
+   },
+   {
+    "skill": "fnd_pain_vs_nice_to_have",
+    "w": 1.0
+   },
+   {
+    "skill": "fnd_paper_prototypes",
+    "w": 1.0
+   },
+   {
+    "skill": "fnd_payback_period",
+    "w": 1.0
+   },
+   {
+    "skill": "fnd_pitch_deck_structure",
+    "w": 1.0
+   },
+   {
+    "skill": "fnd_pitching_storytelling",
+    "w": 1.0
+   },
+   {
+    "skill": "fnd_pitching_to_a_panel",
+    "w": 1.0
+   },
+   {
+    "skill": "fnd_problem_solution_fit",
+    "w": 1.0
+   },
+   {
+    "skill": "fnd_problem_solution_traction_slides",
+    "w": 1.0
+   },
+   {
+    "skill": "fnd_problem_statements",
+    "w": 1.0
+   },
+   {
+    "skill": "fnd_recruiting_interviewees",
+    "w": 1.0
+   },
+   {
+    "skill": "fnd_retention_and_cohorts",
+    "w": 1.0
+   },
+   {
+    "skill": "fnd_riskiest_assumption",
+    "w": 1.0
+   },
+   {
+    "skill": "fnd_scoping_an_mvp",
+    "w": 1.0
+   },
+   {
+    "skill": "fnd_shipping_fast",
+    "w": 1.0
+   },
+   {
+    "skill": "fnd_synthesis_and_affinity_mapping",
+    "w": 1.0
+   },
+   {
+    "skill": "fnd_the_mom_test",
+    "w": 1.0
+   },
+   {
+    "skill": "fnd_traction_story",
+    "w": 1.0
+   },
+   {
+    "skill": "fnd_unit_economics_cac",
+    "w": 1.0
+   },
+   {
+    "skill": "fnd_unit_economics_ltv",
+    "w": 1.0
+   },
+   {
+    "skill": "fnd_vanity_vs_actionable_metrics",
+    "w": 1.0
+   },
+   {
+    "skill": "fnd_beachhead_market",
+    "w": 0.7
+   },
+   {
+    "skill": "fnd_bottom_up_sizing",
+    "w": 0.7
+   },
+   {
+    "skill": "fnd_channel_selection",
+    "w": 0.7
+   },
+   {
+    "skill": "fnd_cold_outreach",
+    "w": 0.7,
+    "group": "fnd_l2_getting_users"
+   },
+   {
+    "skill": "fnd_content_and_seo",
+    "w": 0.7,
+    "group": "fnd_l2_getting_users"
+   },
+   {
+    "skill": "fnd_doing_things_that_don_t_scale",
+    "w": 0.7
+   },
+   {
+    "skill": "fnd_early_adopters",
+    "w": 0.7
+   },
+   {
+    "skill": "fnd_getting_users_communities",
+    "w": 0.7,
+    "group": "fnd_l2_getting_users"
+   },
+   {
+    "skill": "fnd_impact_vs_effort",
+    "w": 0.7,
+    "group": "fnd_l2_prioritising"
+   },
+   {
+    "skill": "fnd_kano_model",
+    "w": 0.7,
+    "group": "fnd_l2_prioritising"
+   },
+   {
+    "skill": "fnd_market_segmentation",
+    "w": 0.7
+   },
+   {
+    "skill": "fnd_picking_a_segment_personas",
+    "w": 0.7
+   },
+   {
+    "skill": "fnd_prioritising_moscow",
+    "w": 0.7,
+    "group": "fnd_l2_prioritising"
+   },
+   {
+    "skill": "fnd_prioritising_rice",
+    "w": 0.7,
+    "group": "fnd_l2_prioritising"
+   },
+   {
+    "skill": "fnd_prioritising_roadmaps",
+    "w": 0.7
+   },
+   {
+    "skill": "fnd_referral_loops",
+    "w": 0.7,
+    "group": "fnd_l2_getting_users"
+   },
+   {
+    "skill": "fnd_sanity_checking_an_estimate",
+    "w": 0.7
+   },
+   {
+    "skill": "fnd_saying_no",
+    "w": 0.7
+   },
+   {
+    "skill": "fnd_tam_sam_som",
+    "w": 0.7
+   },
+   {
+    "skill": "fnd_top_down_sizing",
+    "w": 0.7
+   },
+   {
+    "skill": "fnd_cap_tables",
+    "w": 0.4
+   },
+   {
+    "skill": "fnd_competing_alternatives",
+    "w": 0.4
+   },
+   {
+    "skill": "fnd_convertible_notes",
+    "w": 0.4
+   },
+   {
+    "skill": "fnd_fake_door_tests",
+    "w": 0.4
+   },
+   {
+    "skill": "fnd_forces_of_progress_push_pull_anxiety_habit",
+    "w": 0.4
+   },
+   {
+    "skill": "fnd_job_statements",
+    "w": 0.4
+   },
+   {
+    "skill": "fnd_jtbd_framework",
+    "w": 0.4
+   },
+   {
+    "skill": "fnd_pre_post_money_valuation",
+    "w": 0.4
+   },
+   {
+    "skill": "fnd_pricing_models_freemium_subscription_usage",
+    "w": 0.4
+   },
+   {
+    "skill": "fnd_term_sheets_dilution",
+    "w": 0.4
+   },
+   {
+    "skill": "fnd_term_sheets_safes",
+    "w": 0.4
+   },
+   {
+    "skill": "fnd_term_sheets_vesting",
+    "w": 0.4
+   },
+   {
+    "skill": "fnd_van_westendorp_survey",
+    "w": 0.4
+   },
+   {
+    "skill": "fnd_willingness_to_pay",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "skill-map"
+  },
+  "groups": {
+   "fnd_l2_prioritising": 2,
+   "fnd_l2_prototyping": 1,
+   "fnd_l2_getting_users": 2
+  }
+ }
+]

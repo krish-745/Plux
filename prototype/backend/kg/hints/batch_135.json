@@ -1,0 +1,202 @@
+{
+ "g_econ_numeric2_0001": {
+  "nudge": "Set marginal benefit equal to the relevant marginal cost, private or social.",
+  "step": "Find marginal benefit and marginal cost. Solve for the quantity. For the social optimum add the external cost to marginal cost."
+ },
+ "g_econ_numeric2_0002": {
+  "nudge": "Set marginal benefit equal to the relevant marginal cost, private or social.",
+  "step": "Find marginal benefit and marginal cost. Solve for the quantity. For the social optimum add the external cost to marginal cost."
+ },
+ "g_econ_numeric2_0003": {
+  "nudge": "Set marginal benefit equal to the relevant marginal cost, private or social.",
+  "step": "Find marginal benefit and marginal cost. Solve for the quantity. For the social optimum add the external cost to marginal cost."
+ },
+ "g_econ_numeric2_0004": {
+  "nudge": "Set marginal benefit equal to the relevant marginal cost, private or social.",
+  "step": "Find marginal benefit and marginal cost. Solve for the quantity. For the social optimum add the external cost to marginal cost."
+ },
+ "g_econ_numeric2_0005": {
+  "nudge": "Set marginal benefit equal to the relevant marginal cost, private or social.",
+  "step": "Find marginal benefit and marginal cost. Solve for the quantity. For the social optimum add the external cost to marginal cost."
+ },
+ "g_econ_numeric2_0006": {
+  "nudge": "Set marginal benefit equal to the relevant marginal cost, private or social.",
+  "step": "Find marginal benefit and marginal cost. Solve for the quantity. For the social optimum add the external cost to marginal cost."
+ },
+ "g_econ_numeric2_0007": {
+  "nudge": "Set marginal benefit equal to the relevant marginal cost, private or social.",
+  "step": "Find marginal benefit and marginal cost. Solve for the quantity. For the social optimum add the external cost to marginal cost."
+ },
+ "g_econ_numeric2_0008": {
+  "nudge": "Set marginal benefit equal to the relevant marginal cost, private or social.",
+  "step": "Find marginal benefit and marginal cost. Solve for the quantity. For the social optimum add the external cost to marginal cost."
+ },
+ "g_econ_numeric2_0009": {
+  "nudge": "Set marginal benefit equal to the relevant marginal cost, private or social.",
+  "step": "Find marginal benefit and marginal cost. Solve for the quantity. For the social optimum add the external cost to marginal cost."
+ },
+ "g_econ_numeric2_0011": {
+  "nudge": "Plug the squared shock and the lagged variance into the GARCH equation.",
+  "step": "Square the shock, weight it by alpha, weight the lagged variance by beta, and add omega."
+ },
+ "g_econ_numeric2_0012": {
+  "nudge": "Plug the squared shock and the lagged variance into the GARCH equation.",
+  "step": "Square the shock, weight it by alpha, weight the lagged variance by beta, and add omega."
+ },
+ "g_econ_numeric2_0013": {
+  "nudge": "Plug the squared shock and the lagged variance into the GARCH equation.",
+  "step": "Square the shock, weight it by alpha, weight the lagged variance by beta, and add omega."
+ },
+ "g_econ_numeric2_0014": {
+  "nudge": "Long-run variance is the constant over one minus the total persistence.",
+  "step": "Add the two persistence weights, subtract the sum from one, then divide omega by that gap."
+ },
+ "g_econ_numeric2_0015": {
+  "nudge": "Long-run variance is the constant over one minus the total persistence.",
+  "step": "Add the two persistence weights, subtract the sum from one, then divide omega by that gap."
+ },
+ "g_econ_numeric2_0016": {
+  "nudge": "Long-run variance is the constant over one minus the total persistence.",
+  "step": "Add the two persistence weights, subtract the sum from one, then divide omega by that gap."
+ },
+ "g_econ_numeric2_0017": {
+  "nudge": "Two-step forecast is the constant plus persistence times the one-step variance.",
+  "step": "Compute the one-step variance first from the shock and lagged variance. Then apply the constant plus persistence times it."
+ },
+ "g_econ_numeric2_0018": {
+  "nudge": "Two-step forecast is the constant plus persistence times the one-step variance.",
+  "step": "Compute the one-step variance first from the shock and lagged variance. Then apply the constant plus persistence times it."
+ },
+ "g_econ_numeric2_0019": {
+  "nudge": "Two-step forecast is the constant plus persistence times the one-step variance.",
+  "step": "Compute the one-step variance first from the shock and lagged variance. Then apply the constant plus persistence times it."
+ },
+ "g_econ_numeric2_0021": {
+  "nudge": "OLS slope is the cross-deviation sum over the squared x-deviation sum.",
+  "step": "Compute the means, then the cross-deviations and squared x-deviations. Divide one sum by the other."
+ },
+ "g_econ_numeric2_0022": {
+  "nudge": "OLS slope is the cross-deviation sum over the squared x-deviation sum.",
+  "step": "Compute the means, then the cross-deviations and squared x-deviations. Divide one sum by the other."
+ },
+ "g_econ_numeric2_0023": {
+  "nudge": "Intercept is the mean of y minus the slope times the mean of x.",
+  "step": "Compute the means and the slope first. Then subtract slope times the mean of x from the mean of y."
+ },
+ "g_econ_numeric2_0024": {
+  "nudge": "Write each relation from the question, then solve step by step.",
+  "step": "Set up the equation from the given data and solve it, checking the units asked for."
+ },
+ "g_econ_numeric2_0025": {
+  "nudge": "Write each relation from the question, then solve step by step.",
+  "step": "Set up the equation from the given data and solve it, checking the units asked for."
+ },
+ "g_econ_numeric2_0026": {
+  "nudge": "Intercept is the mean of y minus the slope times the mean of x.",
+  "step": "Compute the means and the slope first. Then subtract slope times the mean of x from the mean of y."
+ },
+ "g_econ_numeric2_0027": {
+  "nudge": "Residual is the observed y minus the fitted value.",
+  "step": "Find the fitted value from the intercept and slope at this x. Subtract it from the observed y."
+ },
+ "g_econ_numeric2_0028": {
+  "nudge": "Residual is the observed y minus the fitted value.",
+  "step": "Find the fitted value from the intercept and slope at this x. Subtract it from the observed y."
+ },
+ "g_econ_numeric2_0029": {
+  "nudge": "Residual is the observed y minus the fitted value.",
+  "step": "Find the fitted value from the intercept and slope at this x. Subtract it from the observed y."
+ },
+ "g_econ_numeric2_0031": {
+  "nudge": "The test statistic is n minus one times the sample variance over the hypothesised variance.",
+  "step": "Compute the sample mean and the sum of squared deviations. Divide by the hypothesised variance and multiply by n minus one."
+ },
+ "g_econ_numeric2_0032": {
+  "nudge": "The test statistic is n minus one times the sample variance over the hypothesised variance.",
+  "step": "Compute the sample mean and the sum of squared deviations. Divide by the hypothesised variance and multiply by n minus one."
+ },
+ "g_econ_numeric2_0033": {
+  "nudge": "The test statistic is n minus one times the sample variance over the hypothesised variance.",
+  "step": "Compute the sample mean and the sum of squared deviations. Divide by the hypothesised variance and multiply by n minus one."
+ },
+ "g_econ_numeric2_0034": {
+  "nudge": "The test statistic is n minus one times the sample variance over the hypothesised variance.",
+  "step": "Compute the sample mean and the sum of squared deviations. Divide by the hypothesised variance and multiply by n minus one."
+ },
+ "g_econ_numeric2_0035": {
+  "nudge": "Compare the statistic with the critical values to decide.",
+  "step": "Compute the statistic. Check whether it falls in the rejection region, then enter the decision."
+ },
+ "g_econ_numeric2_0036": {
+  "nudge": "Compare the statistic with the critical values to decide.",
+  "step": "Compute the statistic. Check whether it falls in the rejection region, then enter the decision."
+ },
+ "g_econ_numeric2_0037": {
+  "nudge": "The test statistic is n minus one times the sample variance over the hypothesised variance.",
+  "step": "Compute the sample mean and the sum of squared deviations. Divide by the hypothesised variance and multiply by n minus one."
+ },
+ "g_econ_numeric2_0038": {
+  "nudge": "Compare the statistic with the critical values to decide.",
+  "step": "Compute the statistic. Check whether it falls in the rejection region, then enter the decision."
+ },
+ "g_econ_numeric2_0039": {
+  "nudge": "Write each relation from the question, then solve step by step.",
+  "step": "Set up the equation from the given data and solve it, checking the units asked for."
+ },
+ "g_econ_numeric2_0041": {
+  "nudge": "Subtract the unit mean from each observation of that unit.",
+  "step": "Average the unit's x values over its periods, then subtract that mean from the observation."
+ },
+ "g_econ_numeric2_0042": {
+  "nudge": "Subtract the unit mean from each observation of that unit.",
+  "step": "Average the unit's x values over its periods, then subtract that mean from the observation."
+ },
+ "g_econ_numeric2_0043": {
+  "nudge": "Subtract the unit mean from each observation of that unit.",
+  "step": "Average the unit's x values over its periods, then subtract that mean from the observation."
+ },
+ "g_econ_numeric2_0044": {
+  "nudge": "The within slope is the sum of demeaned products over the sum of demeaned x squared.",
+  "step": "Demean x and y within each unit. Divide the cross-product sum by the squared-x sum."
+ },
+ "g_econ_numeric2_0045": {
+  "nudge": "The within slope is the sum of demeaned products over the sum of demeaned x squared.",
+  "step": "Demean x and y within each unit. Divide the cross-product sum by the squared-x sum."
+ },
+ "g_econ_numeric2_0046": {
+  "nudge": "The within slope is the sum of demeaned products over the sum of demeaned x squared.",
+  "step": "Demean x and y within each unit. Divide the cross-product sum by the squared-x sum."
+ },
+ "g_econ_numeric2_0047": {
+  "nudge": "The unit fixed effect is the unit mean of y minus the slope times the unit mean of x.",
+  "step": "Find the within slope first. Then subtract slope times the unit mean of x from the unit mean of y."
+ },
+ "g_econ_numeric2_0048": {
+  "nudge": "The unit fixed effect is the unit mean of y minus the slope times the unit mean of x.",
+  "step": "Find the within slope first. Then subtract slope times the unit mean of x from the unit mean of y."
+ },
+ "g_econ_numeric2_0049": {
+  "nudge": "The fixed-effect difference is the gap between two unit intercepts.",
+  "step": "Compute the within slope, then each unit's fixed effect. Subtract one from the other."
+ },
+ "g_econ_numeric2_0051": {
+  "nudge": "Pick the entering column by the most negative objective entry, then the leaving row by the smallest ratio.",
+  "step": "After the pivot, the objective equals the entering coefficient times the leaving ratio, added to the old value."
+ },
+ "g_econ_numeric2_0052": {
+  "nudge": "The entering variable has the most negative objective-row entry.",
+  "step": "Find the most negative entry in the objective row. Compute each row's ratio and choose the smallest."
+ },
+ "g_econ_numeric2_0053": {
+  "nudge": "Pick the entering column by the most negative objective entry, then the leaving row by the smallest ratio.",
+  "step": "After the pivot, the objective equals the entering coefficient times the leaving ratio, added to the old value."
+ },
+ "g_econ_numeric2_0054": {
+  "nudge": "Pick the entering column by the most negative objective entry, then the leaving row by the smallest ratio.",
+  "step": "After the pivot, the objective equals the entering coefficient times the leaving ratio, added to the old value."
+ },
+ "g_econ_numeric2_0055": {
+  "nudge": "The entering variable has the most negative objective-row entry.",
+  "step": "Find the most negative entry in the objective row. Compute each row's ratio and choose the smallest."
+ }
+}

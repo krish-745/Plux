@@ -1,0 +1,202 @@
+{
+ "g_me_numeric2_0221": {
+  "nudge": "Power is mass flow times the change in tip speed times whirl, at outlet and inlet.",
+  "step": "Compute the outlet product of tip speed and whirl, then the inlet product. Subtract the inlet product from the outlet product. Multiply by the mass flow."
+ },
+ "g_me_numeric2_0222": {
+  "nudge": "Use the mass flow, then the difference of the two speed-times-whirl products.",
+  "step": "Multiply outlet tip speed by outlet whirl, and inlet tip speed by inlet whirl. Subtract, then multiply by the mass flow in kg per s to get watts."
+ },
+ "g_me_numeric2_0223": {
+  "nudge": "Power in watts equals mass flow times the change in the speed-whirl products.",
+  "step": "Find the outlet and inlet products of speed and whirl. Subtract the inlet from the outlet. Multiply the difference by the mass flow."
+ },
+ "g_me_numeric2_0301": {
+  "nudge": "Hydraulic power is density times gravity times flow times head.",
+  "step": "Multiply water density, g, flow and head to get watts. Divide by 1000 to convert watts to kilowatts, as the question asks."
+ },
+ "g_me_numeric2_0302": {
+  "nudge": "Use the same product of density, gravity, flow and head.",
+  "step": "Multiply the density, g, flow rate and head together. The product is in watts. Divide by 1000 to report kilowatts."
+ },
+ "g_me_numeric2_0303": {
+  "nudge": "Hydraulic power in watts divided by 1000 gives kilowatts.",
+  "step": "Multiply density, g, flow and head. Then convert the product from watts to kilowatts by dividing by 1000."
+ },
+ "g_me_numeric2_0311": {
+  "nudge": "Shaft power is hydraulic power divided by efficiency.",
+  "step": "Compute hydraulic power in watts from density, g, flow and head. Divide by the efficiency, then by 1000 for kilowatts. Round if asked."
+ },
+ "g_me_numeric2_0312": {
+  "nudge": "Divide the hydraulic power by the efficiency to find the shaft power.",
+  "step": "Multiply density, g, flow and head for the hydraulic power. Divide by the efficiency, then convert watts to kilowatts."
+ },
+ "g_me_numeric2_0313": {
+  "nudge": "Shaft power is larger than hydraulic power, by the factor of efficiency.",
+  "step": "Compute hydraulic power from density, g, flow and head. Divide by efficiency to get shaft power in watts, then divide by 1000 for kilowatts."
+ },
+ "g_me_numeric2_0321": {
+  "nudge": "Solve the shaft power equation for head.",
+  "step": "Convert shaft power to watts. Multiply by efficiency. Divide by density, g and flow to get the head in metres."
+ },
+ "g_me_numeric2_0322": {
+  "nudge": "Rearrange the shaft power relation to get head on its own.",
+  "step": "Multiply the shaft power, in watts, by the efficiency. Divide by density times g times flow. The quotient is the head in metres."
+ },
+ "g_me_numeric2_0323": {
+  "nudge": "Head is shaft power times efficiency over density times g times flow.",
+  "step": "Convert the shaft power to watts first. Multiply by efficiency. Divide by the product of density, g and flow."
+ },
+ "g_me_numeric2_0401": {
+  "nudge": "Use the amplitude ratio formula with squared terms under a square root.",
+  "step": "Compute 1 minus r squared, and square it. Add the square of two zeta r. Take the reciprocal of the square root of that sum. Round as asked."
+ },
+ "g_me_numeric2_0402": {
+  "nudge": "The amplitude ratio is the reciprocal of a square root of two squared terms.",
+  "step": "Compute one minus r squared, squared, plus the square of two zeta r. Take the reciprocal of its square root."
+ },
+ "g_me_numeric2_0403": {
+  "nudge": "Use the formula with the stiffness term and damping term under the root.",
+  "step": "Find one minus r squared and square it. Find two zeta r and square it. Add, take the square root, then take the reciprocal."
+ },
+ "g_me_numeric2_0411": {
+  "nudge": "A frequency ratio above one still uses the same amplitude ratio formula.",
+  "step": "Compute one minus r squared and square it. Add the square of two zeta r. Take the square root, then the reciprocal, and round."
+ },
+ "g_me_numeric2_0412": {
+  "nudge": "Use the same amplitude ratio formula and check the sign of one minus r squared.",
+  "step": "Compute 1 minus r squared, square it, and add the square of 2 zeta r. Take the reciprocal of the square root."
+ },
+ "g_me_numeric2_0413": {
+  "nudge": "Substitute r and zeta into the formula, then round the result.",
+  "step": "Square 1 minus r squared and add the square of two zeta r. Take the reciprocal of the square root. Round to 3 decimal places."
+ },
+ "g_me_numeric2_0421": {
+  "nudge": "Small damping keeps the amplitude ratio close to the stiffness-only value.",
+  "step": "Compute one minus r squared and square it. Add the square of two zeta r. Take the reciprocal of the square root, then round."
+ },
+ "g_me_numeric2_0422": {
+  "nudge": "Use the amplitude ratio formula with squared terms under the square root.",
+  "step": "Find one minus r squared, square it, and add the square of two zeta r. Take the reciprocal of the square root."
+ },
+ "g_me_numeric2_0423": {
+  "nudge": "Check each piece of the formula before combining them.",
+  "step": "Compute the stiffness part, one minus r squared, and the damping part, two zeta r. Square each, add, take the square root, then the reciprocal."
+ },
+ "g_me_numeric2_0501": {
+  "nudge": "Use the two-argument arctangent so that the quadrant of the phase is right.",
+  "step": "Compute the numerator 2 zeta r and the denominator 1 minus r squared with their signs. Take the arctangent in degrees."
+ },
+ "g_me_numeric2_0502": {
+  "nudge": "The phase depends on both the numerator and the denominator, so keep their signs.",
+  "step": "Compute 2 zeta r as the numerator and 1 minus r squared as the denominator. Take atan2 of the two and convert to degrees."
+ },
+ "g_me_numeric2_0503": {
+  "nudge": "Phase lag above a frequency ratio of one passes 90 degrees.",
+  "step": "Compute the numerator 2 zeta r and the denominator 1 minus r squared. Use atan2 with that order, then convert to degrees."
+ },
+ "g_me_numeric2_0511": {
+  "nudge": "Multiply the static deflection by the amplitude ratio to get the amplitude.",
+  "step": "Compute the amplitude ratio from r and zeta using its formula. Multiply by the static deflection given in mm."
+ },
+ "g_me_numeric2_0512": {
+  "nudge": "Amplitude equals static deflection times the amplitude ratio.",
+  "step": "Find the amplitude ratio from the formula with r and zeta. Multiply by the static deflection in mm, then read the result."
+ },
+ "g_me_numeric2_0513": {
+  "nudge": "Scale the amplitude ratio by the static deflection, then round.",
+  "step": "Compute the amplitude ratio with its formula. Multiply by the static deflection in mm. Round to 3 decimal places."
+ },
+ "g_me_numeric2_0521": {
+  "nudge": "Use the two-argument arctangent so the quadrant comes out right.",
+  "step": "Compute the numerator 2 zeta r and the denominator 1 minus r squared. Take atan2 in degrees, keeping the sign convention of the lag."
+ },
+ "g_me_numeric2_0522": {
+  "nudge": "Phase depends on both parts of the arctangent, so keep their signs.",
+  "step": "Compute 2 zeta r and 1 minus r squared. Take atan2 with that order, then convert the angle to degrees."
+ },
+ "g_me_numeric2_0523": {
+  "nudge": "Compute the phase with the two-argument arctangent and round.",
+  "step": "Compute the numerator 2 zeta r and the denominator 1 minus r squared. Take atan2 in degrees, then round to 3 decimal places."
+ },
+ "g_me_numeric2_0601": {
+  "nudge": "Damped frequency uses the natural frequency and the damping ratio.",
+  "step": "Compute the natural frequency as the square root of k over m. Compute the damping ratio from c, m and k. Multiply by the square root of one minus zeta squared."
+ },
+ "g_me_numeric2_0602": {
+  "nudge": "Find the damping ratio first, then use it in the damped frequency.",
+  "step": "Compute the natural frequency from k and m. Compute the damping ratio from c and the critical damping. Multiply natural frequency by the square root of one minus zeta squared."
+ },
+ "g_me_numeric2_0603": {
+  "nudge": "The damped frequency is always below the natural frequency.",
+  "step": "Compute the natural frequency from k and m, then the damping ratio from c. Multiply by the square root of one minus zeta squared, and round."
+ },
+ "g_me_numeric2_0611": {
+  "nudge": "Log decrement depends only on the damping ratio.",
+  "step": "Compute the damping ratio from c, k and m. Then multiply 2 pi zeta by the reciprocal of the square root of one minus zeta squared."
+ },
+ "g_me_numeric2_0612": {
+  "nudge": "Find the damping ratio, then use the log decrement formula.",
+  "step": "Compute the critical damping from k and m. Take the ratio of c to critical damping. Multiply 2 pi zeta by the reciprocal of the square root of one minus zeta squared."
+ },
+ "g_me_numeric2_0613": {
+  "nudge": "The log decrement is a function of the damping ratio alone.",
+  "step": "Compute the damping ratio from c, m and k. Then compute 2 pi zeta over the square root of one minus zeta squared, and round."
+ },
+ "g_me_numeric2_0621": {
+  "nudge": "Each cycle multiplies the amplitude by one fixed factor.",
+  "step": "Find the decay factor per cycle from the log decrement, using the exponential. Raise it to the number of cycles and multiply by the first peak."
+ },
+ "g_me_numeric2_0622": {
+  "nudge": "The amplitude shrinks by the same factor each cycle, so use a power.",
+  "step": "Compute the decay factor from the log decrement. Raise it to the number of cycles, then multiply by the first peak amplitude."
+ },
+ "g_me_numeric2_0623": {
+  "nudge": "Use the decay factor per cycle, raised to the cycle count.",
+  "step": "Find the per-cycle factor from the log decrement. Raise it to the number of cycles and multiply by the first peak. Round to 3 decimal places."
+ },
+ "g_me_numeric2_0701": {
+  "nudge": "The companion form has the stiffness and damping divided by the mass in the second row.",
+  "step": "Divide stiffness and damping by the mass. Place them in the second row of the state matrix, with the signs from the equation of motion."
+ },
+ "g_me_numeric2_0702": {
+  "nudge": "Read the entry from the second row, which holds the stiffness and damping terms.",
+  "step": "Divide the stiffness by the mass, with a minus sign. That is the first entry of the second row. Check the sign carefully."
+ },
+ "g_me_numeric2_0703": {
+  "nudge": "Only the stiffness term over mass goes in the first column of row two.",
+  "step": "Divide stiffness by mass and keep the minus sign from the equation. That value is the entry in row 2, column 1."
+ },
+ "g_me_numeric2_0711": {
+  "nudge": "The input enters the second state equation divided by mass.",
+  "step": "Write the equation for the second state. The input term appears with the mass in the denominator. Read the coefficient and round."
+ },
+ "g_me_numeric2_0712": {
+  "nudge": "The input gain is the reciprocal of the mass.",
+  "step": "Put the input term in the second state equation. Divide by the mass. Read the coefficient in that equation."
+ },
+ "g_me_numeric2_0713": {
+  "nudge": "Divide the input term by the mass to get the input gain.",
+  "step": "The input appears in the second state equation with no other factor. Its gain is one over the mass. Round to 3 decimal places."
+ },
+ "g_me_numeric2_0721": {
+  "nudge": "The determinant of a two-by-two matrix is the diagonal product minus the off-diagonal product.",
+  "step": "Write the state matrix from mass, damping and stiffness. Compute the determinant as the diagonal product minus the off-diagonal product."
+ },
+ "g_me_numeric2_0722": {
+  "nudge": "Write the state matrix and use the determinant of a two-by-two matrix.",
+  "step": "The off-diagonal entries are 1 and minus stiffness over mass. Compute the diagonal product minus the off-diagonal product."
+ },
+ "g_me_numeric2_0723": {
+  "nudge": "Use the determinant formula for a two-by-two matrix.",
+  "step": "Form the state matrix from m, c and k. Multiply the diagonal entries, then subtract the product of the off-diagonal entries."
+ },
+ "g_me_numeric2_0801": {
+  "nudge": "Carnot efficiency uses the ratio of absolute temperatures.",
+  "step": "Use temperatures in kelvin. Divide the temperature difference by the hot temperature. Give an exact fraction or a rounded decimal, as asked."
+ },
+ "g_me_numeric2_0802": {
+  "nudge": "Carnot efficiency is one minus the cold over the hot absolute temperature.",
+  "step": "Compute the cold temperature over the hot temperature, then subtract from one. Keep kelvin values, and reduce the fraction."
+ }
+}

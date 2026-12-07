@@ -1,0 +1,130 @@
+{
+ "course_id": "x_l1_databases",
+ "course_name": "Databases",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [],
+ "topics": [
+  {
+   "id": "x_l2_sql",
+   "name": "SQL",
+   "children": [
+    {
+     "id": "x_sql_joins",
+     "name": "Joins"
+    },
+    {
+     "id": "x_sql_subqueries",
+     "name": "Subqueries",
+     "requires": [
+      "sql_subqueries"
+     ]
+    },
+    {
+     "id": "x_window_functions",
+     "name": "Window functions",
+     "requires": [
+      "sql_aggregation"
+     ]
+    },
+    {
+     "id": "x_sql_aggregations",
+     "name": "Aggregations"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_schema_design",
+   "name": "Schema Design",
+   "children": [
+    {
+     "id": "x_normalization_1nf_bcnf",
+     "name": "Normalization (1NF–BCNF)",
+     "requires": [
+      "x_sql_joins"
+     ]
+    },
+    {
+     "id": "x_schema_design_denormalization",
+     "name": "Denormalization"
+    },
+    {
+     "id": "x_er_modelling",
+     "name": "ER modelling",
+     "requires": [
+      "x_normalization_1nf_bcnf"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_l2_indexing_and_transactions",
+   "name": "Indexing & Transactions",
+   "children": [
+    {
+     "id": "x_b_tree_indexes",
+     "name": "B-tree indexes"
+    },
+    {
+     "ref": "acid_properties"
+    },
+    {
+     "id": "x_isolation_levels",
+     "name": "Isolation levels"
+    },
+    {
+     "id": "x_indexing_and_transactions_locking",
+     "name": "Locking"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_relational_dbs",
+   "name": "Relational DBs",
+   "children": [
+    {
+     "id": "x_relational_dbs_postgresql",
+     "name": "PostgreSQL",
+     "requires": [
+      "x_sql_joins"
+     ]
+    },
+    {
+     "id": "x_relational_dbs_mysql",
+     "name": "MySQL"
+    },
+    {
+     "id": "x_query_optimization",
+     "name": "Query optimization"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_nosql",
+   "name": "NoSQL",
+   "children": [
+    {
+     "id": "x_nosql_mongodb",
+     "name": "MongoDB",
+     "requires": [
+      "x_node_js_express"
+     ]
+    },
+    {
+     "id": "x_nosql_cassandra",
+     "name": "Cassandra"
+    },
+    {
+     "id": "x_nosql_dynamodb",
+     "name": "DynamoDB"
+    },
+    {
+     "id": "x_nosql_redis",
+     "name": "Redis"
+    }
+   ]
+  }
+ ]
+}

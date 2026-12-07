@@ -1,0 +1,83 @@
+{
+  "course_id": "CSX07",
+  "course_name": "Digital Logic and Computer Organization",
+  "course_type": "Core",
+  "semester": 3,
+  "ltpc": "3-0-3-4.5",
+  "credits": 4.5,
+  "topics": [
+    {"id": "number_systems_codes", "name": "Number systems and codes", "source": "syllabus", "children": [
+      {"ref": "base_conversion"},
+      {"id": "signed_number_representation", "name": "Signed numbers: sign-magnitude, 1's and 2's complement", "requires": ["base_conversion"]},
+      {"id": "binary_arithmetic", "name": "Binary addition and subtraction with overflow", "requires": ["signed_number_representation"]},
+      {"id": "floating_point_ieee754", "name": "IEEE 754 floating point", "requires": ["signed_number_representation"]},
+      {"id": "codes_bcd_gray_parity", "name": "BCD, Gray code and parity codes", "requires": ["base_conversion"]},
+      {"id": "digital_vs_analog", "name": "Digital vs. analog signals, bits and bytes"},
+      {"id": "hamming_code", "name": "Error-correcting codes: Hamming code and code distance"}
+    ]},
+    {"ref": "boolean_logic"},
+    {"id": "combinational_circuits", "name": "Combinational logic circuits", "source": "syllabus", "children": [
+      {"id": "adders_subtractors", "name": "Half and full adders, ripple-carry adder and subtractor", "requires": ["logic_gates", "binary_arithmetic"]},
+      {"id": "carry_lookahead_adder", "name": "Carry-lookahead adder", "requires": ["adders_subtractors"]},
+      {"id": "comparators", "name": "Magnitude comparators", "requires": ["logic_gates"]},
+      {"id": "combinational_analysis_procedure", "name": "Analysing a combinational circuit: from gates to Boolean functions"},
+      {"id": "bcd_adder_multiplier", "name": "BCD adder, serial adder and binary multiplier"}
+    ]},
+    {"id": "msi_components", "name": "Multiplexers, decoders and programmable logic", "children": [
+      {"ref": "mux_demux"},
+      {"ref": "encoders_decoders"},
+      {"id": "programmable_logic_devices", "name": "Programmable logic: ROM, PLA and PAL"},
+      {"id": "gate_delay_simulation", "name": "Gate delay models and timing simulation"}
+    ]},
+    {"id": "sequential_circuits", "name": "Sequential logic circuits", "source": "syllabus", "children": [
+      {"id": "latches_flipflops", "name": "Latches and SR, D, JK, T flip-flops", "requires": ["logic_gates"]},
+      {"id": "registers_shift_registers", "name": "Registers and shift registers", "requires": ["latches_flipflops"]},
+      {"id": "counters", "name": "Synchronous and asynchronous counters", "requires": ["latches_flipflops"]},
+      {"id": "sequential_timing", "name": "Clocking, setup and hold time", "requires": ["latches_flipflops"]},
+      {"id": "async_sequential_circuits", "name": "Asynchronous sequential circuits: flow tables, races and hazards"}
+    ]},
+    {"id": "finite_state_machines", "name": "Finite state machines", "source": "syllabus", "children": [
+      {"id": "moore_mealy", "name": "Moore and Mealy machines", "requires": ["latches_flipflops"]},
+      {"id": "fsm_design", "name": "Designing an FSM: state diagram, table, encoding and circuit", "requires": ["moore_mealy", "kmap_minimization"]},
+      {"id": "fsm_state_reduction", "name": "State reduction and state assignment", "requires": ["fsm_design"]}
+    ]},
+    {"id": "basic_computer_organization", "name": "Basic computer organisation and design", "source": "syllabus", "children": [
+      {"id": "von_neumann_components", "name": "CPU, memory, I/O and the stored-program concept", "source": "syllabus"},
+      {"id": "instruction_codes_formats", "name": "Instruction codes and formats", "source": "syllabus", "requires": ["von_neumann_components"]},
+      {"id": "computer_registers", "name": "Computer registers: PC, IR, AC, MAR, MDR", "source": "syllabus", "requires": ["von_neumann_components", "registers_shift_registers"]},
+      {"id": "instruction_cycle", "name": "Fetch-decode-execute: executing a complete instruction", "source": "syllabus", "requires": ["computer_registers", "instruction_codes_formats"]},
+      {"id": "cpu_performance_power", "name": "CPU performance: execution time, CPI, benchmarks and power"},
+      {"id": "byte_ordering_endianness", "name": "Byte ordering: big- and little-endian"}
+    ]},
+    {"id": "isa_assembly", "name": "Instructions, addressing modes and assembly", "children": [
+      {"ref": "mips_arithmetic_memory"},
+      {"ref": "mips_branches_procedures"},
+      {"id": "addressing_modes", "name": "Addressing modes", "requires": ["instruction_codes_formats"]},
+      {"id": "assembly_basics", "name": "Assembly language programming basics", "source": "syllabus", "requires": ["addressing_modes"]}
+    ]},
+    {"id": "memory_organization", "name": "Memory organisation", "source": "syllabus", "children": [
+      {"id": "memory_hierarchy", "name": "Memory hierarchy and locality", "source": "syllabus"},
+      {"id": "ram_rom_types", "name": "RAM and ROM types, memory chip organisation", "requires": ["encoders_decoders"]},
+      {"id": "cache_memory", "name": "Cache memory: mapping, hit ratio and multilevel caches", "requires": ["memory_hierarchy"]}
+    ]},
+    {"id": "io_organization", "name": "I/O organisation", "source": "syllabus", "children": [
+      {"id": "programmed_io", "name": "Programmed I/O", "source": "syllabus", "requires": ["von_neumann_components"]},
+      {"id": "interrupts", "name": "Interrupts and interrupt handling", "source": "syllabus", "requires": ["programmed_io", "instruction_cycle"]},
+      {"id": "dma", "name": "Direct memory access", "source": "syllabus", "requires": ["interrupts"]},
+      {"id": "buses", "name": "Buses and bus arbitration", "source": "syllabus", "requires": ["von_neumann_components"]}
+    ]},
+    {"id": "logic_minimization_advanced", "name": "Tabular and multi-level logic minimisation", "children": [
+      {"id": "quine_mccluskey", "name": "Quine-McCluskey tabulation and prime-implicant charts", "requires": ["kmap_minimization"]},
+      {"id": "espresso_heuristic", "name": "Espresso heuristic minimisation"},
+      {"id": "multilevel_logic_factoring", "name": "Multi-level logic: factoring, kernels and decomposition"}
+    ]},
+    {"id": "verilog_hdl", "name": "Hardware description with Verilog", "children": [
+      {"id": "verilog_modules_structural", "name": "Verilog modules, ports and structural (gate-level) modelling"},
+      {"id": "verilog_dataflow_behavioral", "name": "Dataflow (assign) and behavioural (always) modelling"},
+      {"id": "verilog_blocking_nonblocking", "name": "Blocking vs. non-blocking assignments"},
+      {"id": "verilog_parameters", "name": "Parameters and localparam"},
+      {"id": "verilog_sequential_fsm", "name": "Modelling flip-flops, registers and FSMs in Verilog"},
+      {"id": "verilog_testbench", "name": "Writing a Verilog testbench"}
+    ]}
+  ]
+}

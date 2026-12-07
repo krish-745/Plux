@@ -1,0 +1,303 @@
+{
+ "course": {
+  "id": "fnd_x_digitalgov_digitalgov_gov",
+  "name": "Digital.gov resources (incl. usability.gov material)",
+  "url": null,
+  "licence": null,
+  "item": "digitalgov:digitalgov.gov"
+ },
+ "resources": [
+  {
+   "id": "fnd_r_037e0cda13b4",
+   "title": "stakeholder user interview checklist",
+   "role": "teach",
+   "ord": 216,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/stakeholder-user-interview-checklist.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_037e0cda13b4",
+   "covers": [
+    {
+     "skill": "fnd_open_ended_questions",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_the_mom_test",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_0daae6b2e15c",
+   "title": "government usability case studies",
+   "role": "teach",
+   "ord": 105,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/government-usability-case-studies.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_0daae6b2e15c",
+   "covers": [
+    {
+     "skill": "fnd_collecting_feedback",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_paper_prototypes",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_19b385c2aa86",
+   "title": "an introduction to analytics",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/an-introduction-to-analytics.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_19b385c2aa86",
+   "covers": [
+    {
+     "skill": "fnd_north_star_metric",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_vanity_vs_actionable_metrics",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_metrics_activation",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_3bb5a3f0a8de",
+   "title": "service delivery transition plan",
+   "role": "teach",
+   "ord": 208,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/service-delivery-transition-plan.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_3bb5a3f0a8de",
+   "covers": [
+    {
+     "skill": "fnd_prioritising_roadmaps",
+     "w": 0.2
+    },
+    {
+     "skill": "fnd_shipping_fast",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_47369c69b0b2",
+   "title": "how track performance",
+   "role": "teach",
+   "ord": 129,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/how-track-performance.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_47369c69b0b2",
+   "covers": [
+    {
+     "skill": "fnd_north_star_metric",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_vanity_vs_actionable_metrics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_590cc1e786f1",
+   "title": "how to build an analytics strategy",
+   "role": "teach",
+   "ord": 122,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/how-to-build-an-analytics-strategy.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_590cc1e786f1",
+   "covers": [
+    {
+     "skill": "fnd_north_star_metric",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_vanity_vs_actionable_metrics",
+     "w": 0.2
+    },
+    {
+     "skill": "fnd_retention_and_cohorts",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_659f697ee786",
+   "title": "18f research guidelines",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/18f-research-guidelines.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_659f697ee786",
+   "covers": [
+    {
+     "skill": "fnd_recruiting_interviewees",
+     "w": 0.4
+    },
+    {
+     "skill": "fnd_collecting_feedback",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_avoiding_leading_questions",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_6abe2c60d238",
+   "title": "omb circular a11 section 280",
+   "role": "teach",
+   "ord": 173,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/omb-circular-a11-section-280.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_6abe2c60d238",
+   "covers": [
+    {
+     "skill": "fnd_collecting_feedback",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_north_star_metric",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_8f04587fda35",
+   "title": "federal it dashboard",
+   "role": "teach",
+   "ord": 91,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/federal-it-dashboard.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_8f04587fda35",
+   "covers": [
+    {
+     "skill": "fnd_north_star_metric",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_vanity_vs_actionable_metrics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_995d12cd0857",
+   "title": "customer experience toolkit",
+   "role": "teach",
+   "ord": 64,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/customer-experience-toolkit.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_995d12cd0857",
+   "covers": [
+    {
+     "skill": "fnd_collecting_feedback",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_job_statements",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_synthesis_and_affinity_mapping",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_9d26ff4534e8",
+   "title": "18f de risking guides",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/18f-de-risking-guides.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_9d26ff4534e8",
+   "covers": [
+    {
+     "skill": "fnd_shipping_fast",
+     "w": 0.2
+    },
+    {
+     "skill": "fnd_prioritising_roadmaps",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_f72f6db64bb7",
+   "title": "do dont table",
+   "role": "teach",
+   "ord": 75,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/do-dont-table.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_f72f6db64bb7",
+   "covers": [
+    {
+     "skill": "fnd_paper_prototypes",
+     "w": 0.2
+    },
+    {
+     "skill": "fnd_collecting_feedback",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

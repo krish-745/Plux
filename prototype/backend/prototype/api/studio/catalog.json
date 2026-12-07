@@ -1,0 +1,66 @@
+[
+  {
+    "id": "mock:flow-critique",
+    "kind": "mock",
+    "workspace": "pad",
+    "title": "Critique a checkout flow",
+    "prep_skills": ["des_error_identification"],
+    "brief": "A checkout opens with an empty cart and a blank screen. A failed payment returns to the cart without explanation. Tapping Pay submits immediately. Identify the problems and explain how to address them.",
+    "reference": {
+      "empty_state": ["empty state", "empty cart message", "explain the empty cart", "message when the cart is empty"],
+      "payment_error": ["payment error", "error message", "explain the failure", "show why the payment failed"],
+      "confirmation": ["confirm payment", "confirmation step", "review before paying", "confirm before charging"]
+    }
+  },
+  {
+    "id": "viva:viva_01:q1",
+    "kind": "viva",
+    "workspace": "talk",
+    "title": "Design case study",
+    "brief": "How did you make the design case study, from the first step to the finished version?",
+    "reference": {
+      "starting point": ["starting point", "started with", "first step"],
+      "steps": ["steps", "then I", "after that"],
+      "your contribution": ["your contribution", "my contribution", "I was responsible for"]
+    }
+  },
+  {
+    "id": "roleplay:probability_01",
+    "kind": "roleplay",
+    "workspace": "talk",
+    "title": "Two heads in a row",
+    "brief": "A fair coin is tossed until HH appears.",
+    "reference": {
+      "states": ["no head", "one head", "last toss was a head", "one consecutive head"],
+      "equations": ["equation", "recurrence", "recursive relation", "system of equations"],
+      "answer": ["six", "6 tosses"]
+    }
+  },
+  {
+    "id": "studio:sop_01",
+    "kind": "studio",
+    "workspace": "pad",
+    "title": "Research MS in computing",
+    "brief": "Write a statement for a Research MS in computing application, explaining your preparation and research direction.",
+    "word_limit": 800,
+    "reference": {
+      "motivation": ["motivation", "why this field"],
+      "preparation": ["preparation", "prior work"],
+      "research fit": ["research fit", "lab fit"],
+      "goals": ["goals", "career aims"]
+    }
+  },
+  {
+    "id": "studio:market-sizing",
+    "kind": "studio",
+    "workspace": "pad",
+    "title": "Size a campus market",
+    "prep_skills": ["fnd_tam_sam_som"],
+    "brief": "Estimate the first-year market for a bicycle repair service on a campus. State who can buy, which buyers you can reach, and how you would test your assumptions.",
+    "reference": {
+      "segment": ["segment", "reachable buyers", "target buyers"],
+      "assumptions": ["assumptions", "estimate", "range"],
+      "validation": ["interview", "survey", "pilot", "test demand"]
+    }
+  }
+]

@@ -1,0 +1,21 @@
+[
+  {
+    "id": "note_csat_tables",
+    "course_id": "ups_l1_csat",
+    "from_source": "xsrc_dd9241af11a9",
+    "title": "Weighted means and tables",
+    "pages": [],
+    "covers": [
+      {
+        "skill": "ups_data_interpretation",
+        "w": 1
+      }
+    ],
+    "review": {
+      "status": "proposed",
+      "tagged_by": "Y2b-upsc-notes",
+      "tagged_from": "authored_note"
+    },
+    "text_path": "kg/packs/notes/csat_tables.md"
+  }
+]

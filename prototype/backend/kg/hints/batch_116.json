@@ -1,0 +1,106 @@
+{
+ "g_gate_numeric_0101": {
+  "nudge": "Apply the three leader rules: the first line, each jump target, and each line after a jump.",
+  "step": "Mark line one as a leader. Mark each target of a goto or if, and each line right after one. List the distinct leader lines."
+ },
+ "g_gate_numeric_0102": {
+  "nudge": "Apply the three leader rules: the first line, each jump target, and each line after a jump.",
+  "step": "Mark line one as a leader. Mark each target of a goto or if, and each line right after one. Each leader starts a block, so count them."
+ },
+ "g_gate_numeric_0103": {
+  "nudge": "Apply the three leader rules: the first line, each jump target, and each line after a jump.",
+  "step": "Mark line one as a leader. Mark each target of a goto or if, and each line right after one. Each leader starts a block, so count them."
+ },
+ "g_gate_numeric_0104": {
+  "nudge": "Apply the three leader rules: the first line, each jump target, and each line after a jump.",
+  "step": "Mark line one as a leader. Mark each target of a goto or if, and each line right after one. List the distinct leader lines."
+ },
+ "g_gate_numeric_0105": {
+  "nudge": "Build the blocks from the leaders, then count the edges out of each block.",
+  "step": "Split the code at its leaders. Each conditional block has two outgoing edges, and each fall-through or unconditional jump has one. Add the edges over all blocks."
+ },
+ "g_gate_numeric_0106": {
+  "nudge": "Build the blocks from the leaders, then count the edges out of each block.",
+  "step": "Split the code at its leaders. Each conditional block has two outgoing edges, and each fall-through or unconditional jump has one. Add the edges over all blocks."
+ },
+ "g_gate_numeric_0107": {
+  "nudge": "Apply the three leader rules: the first line, each jump target, and each line after a jump.",
+  "step": "Mark line one as a leader. Mark each target of a goto or if, and each line right after one. List the distinct leader lines."
+ },
+ "g_gate_numeric_0108": {
+  "nudge": "Build the blocks from the leaders, then count the edges out of each block.",
+  "step": "Split the code at its leaders. Each conditional block has two outgoing edges, and each fall-through or unconditional jump has one. Add the edges over all blocks."
+ },
+ "g_gate_numeric_0109": {
+  "nudge": "Add the two values in 8-bit two's complement and keep only the low eight bits.",
+  "step": "Write each operand in 8-bit two's complement, add them, and drop any carry beyond bit seven. Read the result as a signed value."
+ },
+ "g_gate_numeric_0110": {
+  "nudge": "Compute the 8-bit sum, then set each flag from the sum, the carry-out, and the sign of the operands.",
+  "step": "Add the two bytes and find the carry out of the top bit. Check the sign bit and zero of the result, then compare the carries into and out of the top bit for overflow."
+ },
+ "g_gate_numeric_0111": {
+  "nudge": "Overflow in an addition occurs when the signed sum leaves the range from minus 128 to 127.",
+  "step": "Find the largest positive value A can take without overflow, using 127. The smallest B that overflows makes the sum exceed 127."
+ },
+ "g_gate_numeric_0112": {
+  "nudge": "Subtraction is addition of the complement plus one, so work out the complement first.",
+  "step": "Write the two's complement of B, add it to A, and add one. Read the result as a signed byte."
+ },
+ "g_gate_numeric_0113": {
+  "nudge": "Use the complement-plus-one addition, then read the carry and overflow flags from the top bits.",
+  "step": "Compute A plus the complement of B plus one in eight bits. Set sign and zero from the result, and overflow from the carry into and out of the top bit."
+ },
+ "g_gate_numeric_0114": {
+  "nudge": "Subtraction overflows only when the true result falls below minus 128.",
+  "step": "Find the largest positive B for which A minus B stays at or above minus 128. Solve the inequality for B."
+ },
+ "g_gate_numeric_0115": {
+  "nudge": "Subtraction underflows when the true result falls below minus 128.",
+  "step": "Find the smallest positive B for which A minus B is below minus 128. Solve the inequality for B."
+ },
+ "g_gate_numeric_0116": {
+  "nudge": "Work out the true signed result first to see whether overflow happens, then the carry out of the top bit.",
+  "step": "Compute A minus B as a signed value and compare with the range. Then find the carry out from the complement-plus-one addition."
+ },
+ "g_gate_numeric_0117": {
+  "nudge": "Overflow in an addition needs the signed sum to exceed the top of the range.",
+  "step": "Find the threshold for B that makes the sum reach 128. Count the signed values of B from that threshold up to the largest one."
+ },
+ "g_gate_numeric_0118": {
+  "nudge": "Follow the continue and the loop bounds, adding only the values that are not skipped.",
+  "step": "Walk through the loop counter from start to end. Skip the values that continue passes over, and add the rest."
+ },
+ "g_gate_numeric_0119": {
+  "nudge": "A break stops the loop before the statement after it runs.",
+  "step": "Walk through the loop. Stop at the value where break is taken, adding only the values before it."
+ },
+ "g_gate_numeric_0120": {
+  "nudge": "The running sum is checked after each addition, and the loop stops as soon as the condition holds.",
+  "step": "Add the counter to the sum each pass, and check the threshold after each addition. Stop at the first pass where the sum reaches it, and print the sum."
+ },
+ "g_gate_numeric_0121": {
+  "nudge": "Two conditions act in each pass: continue skips even values, and break stops once the counter passes six.",
+  "step": "Walk through the counter in order. Skip the even values, stop when the counter exceeds the limit, and add the rest."
+ },
+ "g_gate_numeric_0122": {
+  "nudge": "The counter is incremented before the checks in each pass, so track its value after the increment.",
+  "step": "Walk through each pass. Skip the values divisible by three, stop at the value that triggers break, and add the other values."
+ },
+ "g_gate_numeric_0123": {
+  "nudge": "Track the running count and the product with the count, pass by pass.",
+  "step": "Walk through the counter. Skip the even values. Each time an odd value is kept, increase the count and add the value times the count. Stop when the count reaches its limit."
+ },
+ "g_gate_numeric_0124": {
+  "nudge": "Each break ends only the inner loop, so track each outer pass separately.",
+  "step": "For each outer value, walk through the inner counter. Skip the equal case, stop the inner loop when the sum passes the limit, and add the remaining sums."
+ },
+ "g_gate_numeric_0125": {
+  "nudge": "The inner break ends only the inner loop, and the continue skips the even sums.",
+  "step": "For each outer value, walk through the inner counter. Skip the even sums, stop the inner loop past the limit, and add the counter values that remain."
+ },
+ "g_gate_numeric_0126": {
+  "nudge": "The outer continue skips one whole outer value, and the inner break stops the inner loop early.",
+  "step": "Skip the outer value that the continue covers. For each other outer value, count the inner passes before the break, and add the outer value for each pass."
+ }
+}

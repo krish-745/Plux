@@ -1,0 +1,849 @@
+{
+ "course": {
+  "id": "x_govuk_service_manual",
+  "name": "GOV.UK Service Manual",
+  "url": null,
+  "licence": null,
+  "item": "govuk:service-manual"
+ },
+ "resources": [
+  {
+   "id": "r_bdc8e5f4e587",
+   "title": "Agile and government services: an introduction",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://www.gov.uk/service-manual/agile-delivery/agile-government-services-introduction",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_bdc8e5f4e587",
+   "covers": [
+    {
+     "skill": "agile_manifesto",
+     "w": 0.4
+    },
+    {
+     "skill": "agile_vs_waterfall",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a8832fb0a1e5",
+   "title": "Agile methods: an introduction",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://www.gov.uk/service-manual/agile-delivery/agile-methodologies",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_a8832fb0a1e5",
+   "covers": [
+    {
+     "skill": "kanban_boards_wip",
+     "w": 0.3
+    },
+    {
+     "skill": "lean_principles",
+     "w": 0.3
+    },
+    {
+     "skill": "scrum_events",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_844d7d9f52c7",
+   "title": "Agile tools and techniques",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://www.gov.uk/service-manual/agile-delivery/agile-tools-techniques",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_844d7d9f52c7",
+   "covers": [
+    {
+     "skill": "scrum_events",
+     "w": 0.4
+    },
+    {
+     "skill": "agile_tools_case_studies",
+     "w": 0.3
+    },
+    {
+     "skill": "continuous_improvement",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fd81acfbc9bc",
+   "title": "Core principles of agile",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://www.gov.uk/service-manual/agile-delivery/core-principles-agile",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_fd81acfbc9bc",
+   "covers": [
+    {
+     "skill": "agile_manifesto",
+     "w": 0.5
+    },
+    {
+     "skill": "continuous_improvement",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0aa34be45998",
+   "title": "Creating an agile working environment",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://www.gov.uk/service-manual/agile-delivery/create-agile-working-environment",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_0aa34be45998",
+   "covers": [
+    {
+     "skill": "kanban_boards_wip",
+     "w": 0.4
+    },
+    {
+     "skill": "agile_tools_case_studies",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6a45818eaee9",
+   "title": "Deciding on priorities",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://www.gov.uk/service-manual/agile-delivery/deciding-on-priorities",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_6a45818eaee9",
+   "covers": [
+    {
+     "skill": "scrum_artifacts",
+     "w": 0.3
+    },
+    {
+     "skill": "release_sprint_planning",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_43079825f7be",
+   "title": "Developing a roadmap",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://www.gov.uk/service-manual/agile-delivery/developing-a-roadmap",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_43079825f7be",
+   "covers": [
+    {
+     "skill": "release_sprint_planning",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_451dd83f1389",
+   "title": "Measuring and reporting progress",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://www.gov.uk/service-manual/agile-delivery/measuring-reporting-progress",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_451dd83f1389",
+   "covers": [
+    {
+     "skill": "agile_metrics",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9593d878b260",
+   "title": "Planning in agile",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://www.gov.uk/service-manual/agile-delivery/planning-agile",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_9593d878b260",
+   "covers": [
+    {
+     "skill": "agile_vs_waterfall",
+     "w": 0.5
+    },
+    {
+     "skill": "release_sprint_planning",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_230e736f1fae",
+   "title": "Set up a physical team wall",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://www.gov.uk/service-manual/agile-delivery/team-wall",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_230e736f1fae",
+   "covers": [
+    {
+     "skill": "kanban_boards_wip",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_11ed49f6040a",
+   "title": "Writing user stories",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://www.gov.uk/service-manual/agile-delivery/writing-user-stories",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_11ed49f6040a",
+   "covers": [
+    {
+     "skill": "user_stories",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bd189f732933",
+   "title": "Designing with data: an introduction",
+   "role": "teach",
+   "ord": 56,
+   "url": "https://www.gov.uk/service-manual/design/designing-with-data-an-introduction",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_bd189f732933",
+   "covers": [
+    {
+     "skill": "da_data_types_repositories",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_17975e990be6",
+   "title": "Making your service more inclusive",
+   "role": "teach",
+   "ord": 63,
+   "url": "https://www.gov.uk/service-manual/design/making-your-service-more-inclusive",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_17975e990be6",
+   "covers": [
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2259fe8189d6",
+   "title": "Understanding and meeting policy intent",
+   "role": "teach",
+   "ord": 69,
+   "url": "https://www.gov.uk/service-manual/design/understanding-and-meeting-policy-intent",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_2259fe8189d6",
+   "covers": [
+    {
+     "skill": "requirements_elicitation",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3ac507b32f54",
+   "title": "Getting an accessibility audit",
+   "role": "teach",
+   "ord": 78,
+   "url": "https://www.gov.uk/service-manual/helping-people-to-use-your-service/getting-an-accessibility-audit",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_3ac507b32f54",
+   "covers": [
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f5d507943983",
+   "title": "Making your service accessible: an introduction",
+   "role": "teach",
+   "ord": 80,
+   "url": "https://www.gov.uk/service-manual/helping-people-to-use-your-service/making-your-service-accessible-an-introduction",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_f5d507943983",
+   "covers": [
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7ca0994a80bc",
+   "title": "Testing for accessibility",
+   "role": "teach",
+   "ord": 82,
+   "url": "https://www.gov.uk/service-manual/helping-people-to-use-your-service/testing-for-accessibility",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_7ca0994a80bc",
+   "covers": [
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_39e52509cf81",
+   "title": "Understanding WCAG 2.2",
+   "role": "teach",
+   "ord": 83,
+   "url": "https://www.gov.uk/service-manual/helping-people-to-use-your-service/understanding-wcag",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_39e52509cf81",
+   "covers": [
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ca4709d8b1e8",
+   "title": "14. Operate a reliable service",
+   "role": "teach",
+   "ord": 108,
+   "url": "https://www.gov.uk/service-manual/service-standard/point-14-operate-a-reliable-service",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_ca4709d8b1e8",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_81aa0c181508",
+   "title": "5. Make sure everyone can use the service",
+   "role": "teach",
+   "ord": 112,
+   "url": "https://www.gov.uk/service-manual/service-standard/point-5-make-sure-everyone-can-use-the-service",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_81aa0c181508",
+   "covers": [
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_507a17ac6937",
+   "title": "6. Have a multidisciplinary team",
+   "role": "teach",
+   "ord": 113,
+   "url": "https://www.gov.uk/service-manual/service-standard/point-6-have-a-multidisciplinary-team",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_507a17ac6937",
+   "covers": [
+    {
+     "skill": "team_structures",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b0af9ebe5ee8",
+   "title": "7. Use agile ways of working",
+   "role": "teach",
+   "ord": 114,
+   "url": "https://www.gov.uk/service-manual/service-standard/point-7-use-agile-ways-of-working",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_b0af9ebe5ee8",
+   "covers": [
+    {
+     "skill": "agile_manifesto",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bd68da984f23",
+   "title": "8. Iterate and improve frequently",
+   "role": "teach",
+   "ord": 115,
+   "url": "https://www.gov.uk/service-manual/service-standard/point-8-iterate-and-improve-frequently",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_bd68da984f23",
+   "covers": [
+    {
+     "skill": "continuous_improvement",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_92d7aca725ec",
+   "title": "Making your frontend accessible",
+   "role": "teach",
+   "ord": 117,
+   "url": "https://www.gov.uk/service-manual/technology/accessibility-for-developers-an-introduction",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_92d7aca725ec",
+   "covers": [
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f33834e9e715",
+   "title": "Application programming interfaces (APIs)",
+   "role": "teach",
+   "ord": 118,
+   "url": "https://www.gov.uk/service-manual/technology/application-programming-interfaces-apis",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_f33834e9e715",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_39a603447667",
+   "title": "Deploying software regularly",
+   "role": "teach",
+   "ord": 122,
+   "url": "https://www.gov.uk/service-manual/technology/deploying-software-regularly",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_39a603447667",
+   "covers": [
+    {
+     "skill": "continuous_integration_refactoring",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e9bd2b6935ca",
+   "title": "Designing for different browsers and devices",
+   "role": "teach",
+   "ord": 123,
+   "url": "https://www.gov.uk/service-manual/technology/designing-for-different-browsers-and-devices",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_e9bd2b6935ca",
+   "covers": [
+    {
+     "skill": "x_testing_e2e",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cbbac1081b7b",
+   "title": "How to test frontend performance",
+   "role": "teach",
+   "ord": 127,
+   "url": "https://www.gov.uk/service-manual/technology/how-to-test-frontend-performance",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_cbbac1081b7b",
+   "covers": [
+    {
+     "skill": "x_debugging_profilers",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2c73ef42d62f",
+   "title": "Maintaining version control in coding",
+   "role": "teach",
+   "ord": 128,
+   "url": "https://www.gov.uk/service-manual/technology/maintaining-version-control-in-coding",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_2c73ef42d62f",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e005ad9c3a03",
+   "title": "Monitoring the status of your service",
+   "role": "teach",
+   "ord": 133,
+   "url": "https://www.gov.uk/service-manual/technology/monitoring-the-status-of-your-service",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_e005ad9c3a03",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c9e8a6800314",
+   "title": "Quality assurance: testing your service regularly",
+   "role": "teach",
+   "ord": 136,
+   "url": "https://www.gov.uk/service-manual/technology/quality-assurance-testing-your-service-regularly",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_c9e8a6800314",
+   "covers": [
+    {
+     "skill": "testing_levels",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ecce3b5fb9a4",
+   "title": "Testing with assistive technologies",
+   "role": "teach",
+   "ord": 141,
+   "url": "https://www.gov.uk/service-manual/technology/testing-with-assistive-technologies",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_ecce3b5fb9a4",
+   "covers": [
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b23066838042",
+   "title": "Uptime and availability: keeping your service online",
+   "role": "teach",
+   "ord": 142,
+   "url": "https://www.gov.uk/service-manual/technology/uptime-and-availability-keeping-your-service-online",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_b23066838042",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_80720a67654b",
+   "title": "Using HTTPS",
+   "role": "teach",
+   "ord": 146,
+   "url": "https://www.gov.uk/service-manual/technology/using-https",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_80720a67654b",
+   "covers": [
+    {
+     "skill": "x_http_https",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_acc4469e8964",
+   "title": "Vulnerability and penetration testing",
+   "role": "teach",
+   "ord": 148,
+   "url": "https://www.gov.uk/service-manual/technology/vulnerability-and-penetration-testing",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_acc4469e8964",
+   "covers": [
+    {
+     "skill": "x_owasp_top_10",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_df4030d0101e",
+   "title": "Working in pre-production environments",
+   "role": "teach",
+   "ord": 149,
+   "url": "https://www.gov.uk/service-manual/technology/working-in-pre-production-environments",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_df4030d0101e",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8bc7560bc268",
+   "title": "Working with cookies and similar technologies",
+   "role": "teach",
+   "ord": 150,
+   "url": "https://www.gov.uk/service-manual/technology/working-with-cookies-and-similar-technologies",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_8bc7560bc268",
+   "covers": [
+    {
+     "skill": "x_sessions_and_cookies",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fcbf29e5b9db",
+   "title": "Making sure your service works well on mobile",
+   "role": "teach",
+   "ord": 151,
+   "url": "https://www.gov.uk/service-manual/technology/working-with-mobile-technology",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_fcbf29e5b9db",
+   "covers": [
+    {
+     "skill": "x_responsive_design",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_334728b4f538",
+   "title": "Running more than one service team",
+   "role": "teach",
+   "ord": 156,
+   "url": "https://www.gov.uk/service-manual/the-team/running-more-than-one-team",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_334728b4f538",
+   "covers": [
+    {
+     "skill": "scaling_frameworks",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0e8acfecc326",
+   "title": "Set up a service team at each phase",
+   "role": "teach",
+   "ord": 157,
+   "url": "https://www.gov.uk/service-manual/the-team/set-up-a-service-team",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_0e8acfecc326",
+   "covers": [
+    {
+     "skill": "team_structures",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5cf7e590baf5",
+   "title": "How the discovery phase works",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://www.gov.uk/service-manual/agile-delivery/how-the-discovery-phase-works",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_5cf7e590baf5",
+   "covers": [
+    {
+     "skill": "lifecycle_discovery",
+     "w": 0.7
+    },
+    {
+     "skill": "requirements_elicitation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9a6524015540",
+   "title": "Change the size of a service team",
+   "role": "teach",
+   "ord": 154,
+   "url": "https://www.gov.uk/service-manual/the-team/change-size-of-service-team",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_9a6524015540",
+   "covers": [
+    {
+     "skill": "team_structures",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

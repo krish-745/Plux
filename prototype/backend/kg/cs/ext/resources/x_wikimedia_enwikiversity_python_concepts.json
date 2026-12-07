@@ -1,0 +1,703 @@
+{
+ "course": {
+  "id": "x_wikimedia_enwikiversity_python_concepts",
+  "name": "Wikiversity: Python Concepts",
+  "url": null,
+  "licence": null,
+  "item": "wikimedia:enwikiversity/Python_Concepts"
+ },
+ "resources": [
+  {
+   "id": "r_5351a18ca533",
+   "title": "Python Concepts/Basic data types",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://en.wikiversity.org/wiki/Python_Concepts/Basic_data_types",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_5351a18ca533",
+   "covers": [
+    {
+     "skill": "python_basics",
+     "w": 0.6
+    },
+    {
+     "skill": "c_data_types",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c56f208040ec",
+   "title": "Python Concepts/Operators",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://en.wikiversity.org/wiki/Python_Concepts/Operators",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_c56f208040ec",
+   "covers": [
+    {
+     "skill": "python_basics",
+     "w": 0.5
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d4ffa756b1d2",
+   "title": "Python Concepts/Flow control",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://en.wikiversity.org/wiki/Python_Concepts/Flow_control",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_d4ffa756b1d2",
+   "covers": [
+    {
+     "skill": "c_relational_logical_operators",
+     "w": 0.5
+    },
+    {
+     "skill": "python_basics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_40b744851985",
+   "title": "Python Concepts/Functions",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://en.wikiversity.org/wiki/Python_Concepts/Functions",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_40b744851985",
+   "covers": [
+    {
+     "skill": "python_basics",
+     "w": 0.5
+    },
+    {
+     "skill": "c_function_definition_call",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_11c93d1529d4",
+   "title": "Python Concepts/Classes",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://en.wikiversity.org/wiki/Python_Concepts/Classes",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_11c93d1529d4",
+   "covers": [
+    {
+     "skill": "x_oop_principles_encapsulation",
+     "w": 0.6
+    },
+    {
+     "skill": "x_data_structures",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c76b20912607",
+   "title": "Python Concepts/Quizzes/Basic data types",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://en.wikiversity.org/wiki/Python_Concepts/Quizzes/Basic_data_types",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_c76b20912607",
+   "covers": [
+    {
+     "skill": "python_basics",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3249dc0661a9",
+   "title": "Python Concepts/Quizzes/Introduction",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://en.wikiversity.org/wiki/Python_Concepts/Quizzes/Introduction",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_3249dc0661a9",
+   "covers": [
+    {
+     "skill": "python_basics",
+     "w": 0.5
+    },
+    {
+     "skill": "c_data_types",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7559b43a3ef7",
+   "title": "Python Concepts/Quizzes/Functions & classes",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://en.wikiversity.org/wiki/Python_Concepts/Quizzes/Functions_&_classes",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_7559b43a3ef7",
+   "covers": [
+    {
+     "skill": "python_basics",
+     "w": 0.5
+    },
+    {
+     "skill": "c_function_definition_call",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2aeddf83811a",
+   "title": "Python Concepts/Quizzes/NumPy & Co.",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://en.wikiversity.org/wiki/Python_Concepts/Quizzes/NumPy_&_Co.",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_2aeddf83811a",
+   "covers": [
+    {
+     "skill": "python_basics",
+     "w": 0.4
+    },
+    {
+     "skill": "da_numpy_pandas",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f08c9d2f8610",
+   "title": "Python Concepts/Strings",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://en.wikiversity.org/wiki/Python_Concepts/Strings",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f08c9d2f8610",
+   "covers": [
+    {
+     "skill": "python_basics",
+     "w": 0.5
+    },
+    {
+     "skill": "c_formatted_io",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_437fba2f9619",
+   "title": "Python Concepts/Numbers",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://en.wikiversity.org/wiki/Python_Concepts/Numbers",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_437fba2f9619",
+   "covers": [
+    {
+     "skill": "c_data_types",
+     "w": 0.6
+    },
+    {
+     "skill": "python_basics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a7d3f122a2d2",
+   "title": "Python Concepts/Lists",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://en.wikiversity.org/wiki/Python_Concepts/Lists",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_a7d3f122a2d2",
+   "covers": [
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "python_basics",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_16b71a156d3f",
+   "title": "Python Concepts/Tuples",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://en.wikiversity.org/wiki/Python_Concepts/Tuples",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_16b71a156d3f",
+   "covers": [
+    {
+     "skill": "python_basics",
+     "w": 0.6
+    },
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_763c018d80cc",
+   "title": "Python Concepts/To Get You Started",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://en.wikiversity.org/wiki/Python_Concepts/To_Get_You_Started",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_763c018d80cc",
+   "covers": [
+    {
+     "skill": "python_basics",
+     "w": 0.5
+    },
+    {
+     "skill": "c_program_structure",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7ad35cee929d",
+   "title": "Python Concepts/Dictionaries",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://en.wikiversity.org/wiki/Python_Concepts/Dictionaries",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_7ad35cee929d",
+   "covers": [
+    {
+     "skill": "python_basics",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_82aebe5e372d",
+   "title": "Python Concepts/Sets",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://en.wikiversity.org/wiki/Python_Concepts/Sets",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_82aebe5e372d",
+   "covers": [
+    {
+     "skill": "python_basics",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e15e2e65e82c",
+   "title": "Python Concepts/If Statement",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://en.wikiversity.org/wiki/Python_Concepts/If_Statement",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_e15e2e65e82c",
+   "covers": [
+    {
+     "skill": "c_if_else",
+     "w": 0.7
+    },
+    {
+     "skill": "python_basics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6e9e25fb3115",
+   "title": "Python Concepts/While Statement",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://en.wikiversity.org/wiki/Python_Concepts/While_Statement",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_6e9e25fb3115",
+   "covers": [
+    {
+     "skill": "c_while_do_while",
+     "w": 0.6
+    },
+    {
+     "skill": "c_break_continue",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3b45ef53d6ac",
+   "title": "Python Concepts/For Statement",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://en.wikiversity.org/wiki/Python_Concepts/For_Statement",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_3b45ef53d6ac",
+   "covers": [
+    {
+     "skill": "c_for_loop",
+     "w": 0.6
+    },
+    {
+     "skill": "c_break_continue",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3f04defd4928",
+   "title": "Python Concepts/Try Statement",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://en.wikiversity.org/wiki/Python_Concepts/Try_Statement",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_3f04defd4928",
+   "covers": [
+    {
+     "skill": "c_error_handling",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c40d84e90127",
+   "title": "Python Concepts/List Comprehension",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://en.wikiversity.org/wiki/Python_Concepts/List_Comprehension",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_c40d84e90127",
+   "covers": [
+    {
+     "skill": "python_basics",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4f149b50369f",
+   "title": "Python Concepts/Other Statements",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://en.wikiversity.org/wiki/Python_Concepts/Other_Statements",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_4f149b50369f",
+   "covers": [
+    {
+     "skill": "c_runtime_debugging",
+     "w": 0.4
+    },
+    {
+     "skill": "python_basics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_66ba2c1bf319",
+   "title": "Python Concepts/Console Output",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://en.wikiversity.org/wiki/Python_Concepts/Console_Output",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_66ba2c1bf319",
+   "covers": [
+    {
+     "skill": "c_formatted_io",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7d505efbdaea",
+   "title": "Python Concepts/Console Input",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://en.wikiversity.org/wiki/Python_Concepts/Console_Input",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_7d505efbdaea",
+   "covers": [
+    {
+     "skill": "c_formatted_io",
+     "w": 0.5
+    },
+    {
+     "skill": "c_string_io",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_93e06e5a4cb3",
+   "title": "Python Concepts/Files",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://en.wikiversity.org/wiki/Python_Concepts/Files",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_93e06e5a4cb3",
+   "covers": [
+    {
+     "skill": "c_file_open_close",
+     "w": 0.5
+    },
+    {
+     "skill": "c_file_text_io",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_668aaff0f15c",
+   "title": "Python Concepts/Directories",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://en.wikiversity.org/wiki/Python_Concepts/Directories",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_668aaff0f15c",
+   "covers": [
+    {
+     "skill": "file_manipulation_scripts",
+     "w": 0.4
+    },
+    {
+     "skill": "unix_filesystem_basics",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_679f76141d7a",
+   "title": "Python Concepts/Built-in Functions",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://en.wikiversity.org/wiki/Python_Concepts/Built-in_Functions",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_679f76141d7a",
+   "covers": [
+    {
+     "skill": "python_basics",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ba9416f623ff",
+   "title": "Python Concepts/Variable Scoping",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://en.wikiversity.org/wiki/Python_Concepts/Variable_Scoping",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_ba9416f623ff",
+   "covers": [
+    {
+     "skill": "c_scope_lifetime",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b64cbba3d152",
+   "title": "Python Concepts/Iteration and Iterators",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://en.wikiversity.org/wiki/Python_Concepts/Iteration_and_Iterators",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_b64cbba3d152",
+   "covers": [
+    {
+     "skill": "x_python_generators",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2e4ed2237360",
+   "title": "Python Concepts/Interfacing with Unix",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://en.wikiversity.org/wiki/Python_Concepts/Interfacing_with_Unix",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_2e4ed2237360",
+   "covers": [
+    {
+     "skill": "shell_commands_utilities",
+     "w": 0.4
+    },
+    {
+     "skill": "first_shell_script",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f631f7836c7e",
+   "title": "Python Concepts/Match-case Statement",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://en.wikiversity.org/wiki/Python_Concepts/Match-case_Statement",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f631f7836c7e",
+   "covers": [
+    {
+     "skill": "c_switch",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1db1cb09940b",
+   "title": "Python Concepts/lambda, map(), filter(), reduce()",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://en.wikiversity.org/wiki/Python_Concepts/lambda,_map(),_filter(),_reduce()",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_1db1cb09940b",
+   "covers": [
+    {
+     "skill": "python_basics",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "course": {
+  "id": "x_lm_eval_harness_docs_lm_evaluation_harness",
+  "name": "EleutherAI lm-evaluation-harness docs",
+  "url": null,
+  "licence": null,
+  "item": "lm_eval_harness_docs:lm-evaluation-harness"
+ },
+ "resources": [
+  {
+   "id": "r_5983ff35066a",
+   "title": "API guide",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/EleutherAI/lm-evaluation-harness/blob/d6de81643928d653435c431bae19945d41d32520/docs/API_guide.md",
+   "licence": "MIT",
+   "from_source": "xsrc_5983ff35066a",
+   "covers": [
+    {
+     "skill": "x_llm_evaluation_benchmarks",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0400d32014c3",
+   "title": "chat template readme",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/EleutherAI/lm-evaluation-harness/blob/d6de81643928d653435c431bae19945d41d32520/docs/chat-template-readme.md",
+   "licence": "MIT",
+   "from_source": "xsrc_0400d32014c3",
+   "covers": [
+    {
+     "skill": "x_system_prompts",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b30a50c2acc8",
+   "title": "decontamination",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/EleutherAI/lm-evaluation-harness/blob/d6de81643928d653435c431bae19945d41d32520/docs/decontamination.md",
+   "licence": "MIT",
+   "from_source": "xsrc_b30a50c2acc8",
+   "covers": [
+    {
+     "skill": "x_llm_evaluation_benchmarks",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_354a8e1beb1f",
+   "title": "interface",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/EleutherAI/lm-evaluation-harness/blob/d6de81643928d653435c431bae19945d41d32520/docs/interface.md",
+   "licence": "MIT",
+   "from_source": "xsrc_354a8e1beb1f",
+   "covers": [
+    {
+     "skill": "x_llm_evaluation_benchmarks",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_868b6f2bea09",
+   "title": "model guide",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/EleutherAI/lm-evaluation-harness/blob/d6de81643928d653435c431bae19945d41d32520/docs/model_guide.md",
+   "licence": "MIT",
+   "from_source": "xsrc_868b6f2bea09",
+   "covers": [
+    {
+     "skill": "x_llm_evaluation_benchmarks",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fc055cbea652",
+   "title": "new task guide",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/EleutherAI/lm-evaluation-harness/blob/d6de81643928d653435c431bae19945d41d32520/docs/new_task_guide.md",
+   "licence": "MIT",
+   "from_source": "xsrc_fc055cbea652",
+   "covers": [
+    {
+     "skill": "x_llm_evaluation_benchmarks",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f24292035c87",
+   "title": "python api",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/EleutherAI/lm-evaluation-harness/blob/d6de81643928d653435c431bae19945d41d32520/docs/python-api.md",
+   "licence": "MIT",
+   "from_source": "xsrc_f24292035c87",
+   "covers": [
+    {
+     "skill": "x_llm_evaluation_benchmarks",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b16a131beac0",
+   "title": "task guide",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/EleutherAI/lm-evaluation-harness/blob/d6de81643928d653435c431bae19945d41d32520/docs/task_guide.md",
+   "licence": "MIT",
+   "from_source": "xsrc_b16a131beac0",
+   "covers": [
+    {
+     "skill": "x_llm_evaluation_benchmarks",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

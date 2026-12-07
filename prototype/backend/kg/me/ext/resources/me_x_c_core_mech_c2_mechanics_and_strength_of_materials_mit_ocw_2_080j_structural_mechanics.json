@@ -1,0 +1,89 @@
+{
+ "course": {
+  "id": "me_x_c_core_mech_c2_mechanics_and_strength_of_materials_mit_ocw_2_080j_structural_mechanics",
+  "name": "MIT OCW 2.080J Structural Mechanics",
+  "item": "C_Core_Mech/C2_Mechanics_and_strength_of_materials/MIT OCW 2.080J Structural Mechanics"
+ },
+ "resources": [
+  {
+   "id": "me_r_389e05453c64",
+   "title": "2.080J Structural Mechanics Lecture 11: Buckling of Plates and Sections",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://ocw.mit.edu/courses/2-080j-structural-mechanics-fall-2013/resources/mit2_080jf13_lecture11/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.080J Structural Mechanics, Fall 2013. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_389e05453c64",
+   "covers": [
+    {
+     "skill": "euler_column_buckling",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "me_r_4241bb1a45f9",
+   "title": "2.080J Structural Mechanics Recitation 9: Buckling of Sections",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://ocw.mit.edu/courses/2-080j-structural-mechanics-fall-2013/resources/mit2_080jf13_recitation9/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.080J Structural Mechanics, Fall 2013. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_4241bb1a45f9",
+   "covers": [
+    {
+     "skill": "euler_column_buckling",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "me_r_4edcf3c55969",
+   "title": "2.080J Structural Mechanics Recitation 7: Column Buckling Solutions Using Equilibrium",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://ocw.mit.edu/courses/2-080j-structural-mechanics-fall-2013/resources/mit2_080jf13_recitation7/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.080J Structural Mechanics, Fall 2013. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_4edcf3c55969",
+   "covers": [
+    {
+     "skill": "euler_column_buckling",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "me_r_b67230f67be9",
+   "title": "2.080J Structural Mechanics Lecture 10: Advanced Topic in Column Buckling",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://ocw.mit.edu/courses/2-080j-structural-mechanics-fall-2013/resources/mit2_080jf13_lecture10/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.080J Structural Mechanics, Fall 2013. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_b67230f67be9",
+   "covers": [
+    {
+     "skill": "euler_column_buckling",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ]
+}

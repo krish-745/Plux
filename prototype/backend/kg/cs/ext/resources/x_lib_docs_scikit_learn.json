@@ -1,0 +1,783 @@
+{
+ "course": {
+  "id": "x_lib_docs_scikit_learn",
+  "name": "scikit-learn user guide",
+  "url": null,
+  "licence": null,
+  "item": "lib_docs:scikit-learn"
+ },
+ "resources": [
+  {
+   "id": "r_486e92440c8f",
+   "title": "calibration",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/scikit-learn/scikit-learn/blob/98408191f7e021819b5b39c82db92c116ed03619/doc/modules/calibration.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_486e92440c8f",
+   "covers": [
+    {
+     "skill": "loss_functions",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dda1917be5be",
+   "title": "classification threshold",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/scikit-learn/scikit-learn/blob/98408191f7e021819b5b39c82db92c116ed03619/doc/modules/classification_threshold.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_dda1917be5be",
+   "covers": [
+    {
+     "skill": "x_precision_recall",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_62d23d5220e1",
+   "title": "clustering",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/scikit-learn/scikit-learn/blob/98408191f7e021819b5b39c82db92c116ed03619/doc/modules/clustering.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_62d23d5220e1",
+   "covers": [
+    {
+     "skill": "kmeans_algorithm",
+     "w": 0.4
+    },
+    {
+     "skill": "hierarchical_clustering",
+     "w": 0.3
+    },
+    {
+     "skill": "dbscan",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_12b5d5838898",
+   "title": "compose",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/scikit-learn/scikit-learn/blob/98408191f7e021819b5b39c82db92c116ed03619/doc/modules/compose.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_12b5d5838898",
+   "covers": [
+    {
+     "skill": "x_scikit_learn",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_06f22c6b86b0",
+   "title": "cross validation",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/scikit-learn/scikit-learn/blob/98408191f7e021819b5b39c82db92c116ed03619/doc/modules/cross_validation.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_06f22c6b86b0",
+   "covers": [
+    {
+     "skill": "model_selection_criteria",
+     "w": 0.7
+    },
+    {
+     "skill": "overfitting_underfitting",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_aa64860dc9b4",
+   "title": "decomposition",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/scikit-learn/scikit-learn/blob/98408191f7e021819b5b39c82db92c116ed03619/doc/modules/decomposition.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_aa64860dc9b4",
+   "covers": [
+    {
+     "skill": "pca",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bd008d4669b3",
+   "title": "density",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/scikit-learn/scikit-learn/blob/98408191f7e021819b5b39c82db92c116ed03619/doc/modules/density.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_bd008d4669b3",
+   "covers": [
+    {
+     "skill": "kernel_density_estimation",
+     "w": 0.4
+    },
+    {
+     "skill": "mixture_models_em",
+     "w": 0.3
+    },
+    {
+     "skill": "nonparametric_density_estimation",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c599d8d9274f",
+   "title": "ensemble",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/scikit-learn/scikit-learn/blob/98408191f7e021819b5b39c82db92c116ed03619/doc/modules/ensemble.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_c599d8d9274f",
+   "covers": [
+    {
+     "skill": "boosting",
+     "w": 0.3
+    },
+    {
+     "skill": "random_forest",
+     "w": 0.2
+    },
+    {
+     "skill": "bagging",
+     "w": 0.2
+    },
+    {
+     "skill": "stacking_voting",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1344a3f09cfd",
+   "title": "feature extraction",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/scikit-learn/scikit-learn/blob/98408191f7e021819b5b39c82db92c116ed03619/doc/modules/feature_extraction.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_1344a3f09cfd",
+   "covers": [
+    {
+     "skill": "da_text_mining",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ad258b4b4f72",
+   "title": "feature selection",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/scikit-learn/scikit-learn/blob/98408191f7e021819b5b39c82db92c116ed03619/doc/modules/feature_selection.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_ad258b4b4f72",
+   "covers": [
+    {
+     "skill": "feature_selection_methods",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d4df61b865c4",
+   "title": "grid search",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/scikit-learn/scikit-learn/blob/98408191f7e021819b5b39c82db92c116ed03619/doc/modules/grid_search.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_d4df61b865c4",
+   "covers": [
+    {
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_82d555884d0b",
+   "title": "impute",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/scikit-learn/scikit-learn/blob/98408191f7e021819b5b39c82db92c116ed03619/doc/modules/impute.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_82d555884d0b",
+   "covers": [
+    {
+     "skill": "x_missing_values",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8e7922949262",
+   "title": "kernel approximation",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://github.com/scikit-learn/scikit-learn/blob/98408191f7e021819b5b39c82db92c116ed03619/doc/modules/kernel_approximation.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_8e7922949262",
+   "covers": [
+    {
+     "skill": "kernel_trick",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f47fa9f04ec3",
+   "title": "kernel ridge",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/scikit-learn/scikit-learn/blob/98408191f7e021819b5b39c82db92c116ed03619/doc/modules/kernel_ridge.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_f47fa9f04ec3",
+   "covers": [
+    {
+     "skill": "kernel_trick",
+     "w": 0.4
+    },
+    {
+     "skill": "regularization_l1_l2",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_37b8c1da4693",
+   "title": "lda qda",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/scikit-learn/scikit-learn/blob/98408191f7e021819b5b39c82db92c116ed03619/doc/modules/lda_qda.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_37b8c1da4693",
+   "covers": [
+    {
+     "skill": "lda_fisher",
+     "w": 0.6
+    },
+    {
+     "skill": "bayes_classifier",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4de94b0e724f",
+   "title": "learning curve",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/scikit-learn/scikit-learn/blob/98408191f7e021819b5b39c82db92c116ed03619/doc/modules/learning_curve.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_4de94b0e724f",
+   "covers": [
+    {
+     "skill": "overfitting_underfitting",
+     "w": 0.5
+    },
+    {
+     "skill": "bias_variance_decomposition",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_01f90181b689",
+   "title": "linear model",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://github.com/scikit-learn/scikit-learn/blob/98408191f7e021819b5b39c82db92c116ed03619/doc/modules/linear_model.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_01f90181b689",
+   "covers": [
+    {
+     "skill": "linear_regression_gradient_descent",
+     "w": 0.3
+    },
+    {
+     "skill": "sigmoid_log_loss",
+     "w": 0.2
+    },
+    {
+     "skill": "regularization_l1_l2",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_345b997dfe45",
+   "title": "manifold",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://github.com/scikit-learn/scikit-learn/blob/98408191f7e021819b5b39c82db92c116ed03619/doc/modules/manifold.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_345b997dfe45",
+   "covers": [
+    {
+     "skill": "manifold_spectral_methods",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_20a83d6e60cc",
+   "title": "metrics",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://github.com/scikit-learn/scikit-learn/blob/98408191f7e021819b5b39c82db92c116ed03619/doc/modules/metrics.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_20a83d6e60cc",
+   "covers": [
+    {
+     "skill": "distance_metrics",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7b7014872892",
+   "title": "mixture",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://github.com/scikit-learn/scikit-learn/blob/98408191f7e021819b5b39c82db92c116ed03619/doc/modules/mixture.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_7b7014872892",
+   "covers": [
+    {
+     "skill": "gmm_em",
+     "w": 0.6
+    },
+    {
+     "skill": "mixture_models_em",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4301ba7093c1",
+   "title": "model evaluation",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/scikit-learn/scikit-learn/blob/98408191f7e021819b5b39c82db92c116ed03619/doc/modules/model_evaluation.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_4301ba7093c1",
+   "covers": [
+    {
+     "skill": "x_precision_recall",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e04ca186d658",
+   "title": "multiclass",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://github.com/scikit-learn/scikit-learn/blob/98408191f7e021819b5b39c82db92c116ed03619/doc/modules/multiclass.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_e04ca186d658",
+   "covers": [
+    {
+     "skill": "da_logistic_classification",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2b7583aa2534",
+   "title": "naive bayes",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://github.com/scikit-learn/scikit-learn/blob/98408191f7e021819b5b39c82db92c116ed03619/doc/modules/naive_bayes.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_2b7583aa2534",
+   "covers": [
+    {
+     "skill": "bayes_classifier",
+     "w": 0.6
+    },
+    {
+     "skill": "naive_bayes_ai",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_250a80c691d6",
+   "title": "neighbors",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://github.com/scikit-learn/scikit-learn/blob/98408191f7e021819b5b39c82db92c116ed03619/doc/modules/neighbors.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_250a80c691d6",
+   "covers": [
+    {
+     "skill": "knn",
+     "w": 0.7
+    },
+    {
+     "skill": "distance_metrics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_063cde3085bc",
+   "title": "neural networks supervised",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://github.com/scikit-learn/scikit-learn/blob/98408191f7e021819b5b39c82db92c116ed03619/doc/modules/neural_networks_supervised.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_063cde3085bc",
+   "covers": [
+    {
+     "skill": "backpropagation",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_22cec7f37256",
+   "title": "outlier detection",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://github.com/scikit-learn/scikit-learn/blob/98408191f7e021819b5b39c82db92c116ed03619/doc/modules/outlier_detection.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_22cec7f37256",
+   "covers": [
+    {
+     "skill": "distance_density_outliers",
+     "w": 0.5
+    },
+    {
+     "skill": "statistical_outliers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_22aed0bd54e5",
+   "title": "partial dependence",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://github.com/scikit-learn/scikit-learn/blob/98408191f7e021819b5b39c82db92c116ed03619/doc/modules/partial_dependence.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_22aed0bd54e5",
+   "covers": [
+    {
+     "skill": "x_feature_importance",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cfecc5258aed",
+   "title": "permutation importance",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://github.com/scikit-learn/scikit-learn/blob/98408191f7e021819b5b39c82db92c116ed03619/doc/modules/permutation_importance.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_cfecc5258aed",
+   "covers": [
+    {
+     "skill": "x_feature_importance",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_83ee400de1ac",
+   "title": "preprocessing",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://github.com/scikit-learn/scikit-learn/blob/98408191f7e021819b5b39c82db92c116ed03619/doc/modules/preprocessing.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_83ee400de1ac",
+   "covers": [
+    {
+     "skill": "data_transformation_normalization",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2ba3c0c6a121",
+   "title": "random projection",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://github.com/scikit-learn/scikit-learn/blob/98408191f7e021819b5b39c82db92c116ed03619/doc/modules/random_projection.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_2ba3c0c6a121",
+   "covers": [
+    {
+     "skill": "data_reduction_sampling",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_33aa2c364d5b",
+   "title": "semi supervised",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://github.com/scikit-learn/scikit-learn/blob/98408191f7e021819b5b39c82db92c116ed03619/doc/modules/semi_supervised.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_33aa2c364d5b",
+   "covers": [
+    {
+     "skill": "semi_supervised_learning",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8d562db07351",
+   "title": "sgd",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://github.com/scikit-learn/scikit-learn/blob/98408191f7e021819b5b39c82db92c116ed03619/doc/modules/sgd.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_8d562db07351",
+   "covers": [
+    {
+     "skill": "linear_regression_gradient_descent",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1b851a50774f",
+   "title": "svm",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://github.com/scikit-learn/scikit-learn/blob/98408191f7e021819b5b39c82db92c116ed03619/doc/modules/svm.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_1b851a50774f",
+   "covers": [
+    {
+     "skill": "max_margin_classifier",
+     "w": 0.3
+    },
+    {
+     "skill": "soft_margin_svm",
+     "w": 0.3
+    },
+    {
+     "skill": "kernel_trick",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_34e1aa6f9433",
+   "title": "tree",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://github.com/scikit-learn/scikit-learn/blob/98408191f7e021819b5b39c82db92c116ed03619/doc/modules/tree.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_34e1aa6f9433",
+   "covers": [
+    {
+     "skill": "split_criteria",
+     "w": 0.4
+    },
+    {
+     "skill": "tree_pruning",
+     "w": 0.3
+    },
+    {
+     "skill": "decision_tree_id3",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_957fcfbf0363",
+   "title": "unsupervised reduction",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://github.com/scikit-learn/scikit-learn/blob/98408191f7e021819b5b39c82db92c116ed03619/doc/modules/unsupervised_reduction.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_957fcfbf0363",
+   "covers": [
+    {
+     "skill": "pca",
+     "w": 0.5
+    },
+    {
+     "skill": "data_reduction_sampling",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_29525ca7515a",
+   "title": "gaussian process",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/scikit-learn/scikit-learn/blob/98408191f7e021819b5b39c82db92c116ed03619/doc/modules/gaussian_process.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_29525ca7515a",
+   "covers": [
+    {
+     "skill": "nonparametric_bayes",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

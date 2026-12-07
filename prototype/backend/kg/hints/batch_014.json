@@ -1,0 +1,202 @@
+{
+ "g_probability_0070": {
+  "nudge": "Equal priors cancel only when the boxes are chosen equally often. Here they are not, so weight each box first.",
+  "step": "Multiply each box's prior by its red fraction: A gives $\\tfrac13 \\times \\tfrac{6}{10}$ and B gives $\\tfrac23 \\times \\tfrac{5}{10}$. Divide A's product by the sum of both products."
+ },
+ "g_probability_0071": {
+  "nudge": "Work out the chance of two reds from each urn, then compare the two. Equal priors cancel.",
+  "step": "From urn A the chance both draws are red is $\\binom{3}{2}/\\binom{10}{2}$. Do the same for urn B, then divide A's value by the sum. Option B is urn B's share, the wrong urn."
+ },
+ "g_probability_0072": {
+  "nudge": "Work out the chance of two reds from each urn, then compare the two. Equal priors cancel.",
+  "step": "From urn A the chance both draws are red is $\\binom{4}{2}/\\binom{10}{2}$. Do the same for urn B, then divide A's value by the sum of both."
+ },
+ "g_probability_0073": {
+  "nudge": "Work out the chance of two reds from each urn, then compare the two. Equal priors cancel. Option D is urn B's share.",
+  "step": "From urn A the chance both draws are red is $\\binom{5}{2}/\\binom{10}{2}$. Do the same for urn B, then divide A's value by the sum of both."
+ },
+ "g_probability_0074": {
+  "nudge": "Work out the chance of two reds from each urn, then compare the two. Equal priors cancel.",
+  "step": "From urn A the chance both draws are red is $\\binom{6}{2}/\\binom{10}{2}$. Do the same for urn B, then divide A's value by the sum of both."
+ },
+ "g_probability_0075": {
+  "nudge": "Work out the chance of two reds from each urn, then compare the two. Equal priors cancel. Option B is urn B's share.",
+  "step": "From urn A the chance both draws are red is $\\binom{7}{2}/\\binom{10}{2}$. Do the same for urn B, then divide A's value by the sum of both."
+ },
+ "g_probability_0076": {
+  "nudge": "The two rolls are independent, so the chance of both is the chance of one roll, multiplied by itself.",
+  "step": "Count the faces on one roll that are at most 2, and divide by the number of faces. Then square that chance for the two rolls."
+ },
+ "g_probability_0077": {
+  "nudge": "The two rolls are independent, so multiply the chance for one roll by itself. Option D is the chance for one roll only.",
+  "step": "Count the faces on one roll that are at most 2, divide by 5, then square the result."
+ },
+ "g_probability_0078": {
+  "nudge": "The two rolls are independent, so multiply the chance for one roll by itself.",
+  "step": "Count the faces on one roll that are at most 2, divide by the number of faces, then square the result."
+ },
+ "g_probability_0079": {
+  "nudge": "The two rolls are independent, so multiply the chance for one roll by itself. Option A is the chance for one roll only.",
+  "step": "Count the faces on one roll that are at most 2, divide by the number of faces, then square the result."
+ },
+ "g_probability_0080": {
+  "nudge": "The two rolls are independent, so multiply the chance for one roll by itself.",
+  "step": "Count the faces on one roll that are at most 2, divide by the number of faces, then square the result."
+ },
+ "g_probability_0081": {
+  "nudge": "Three independent rolls mean three equal factors, one per roll.",
+  "step": "Count the faces on one roll that are at most 2, and divide by the number of faces. Multiply that chance by itself three times. Option A is the chance for one roll only."
+ },
+ "g_probability_0082": {
+  "nudge": "Three independent rolls mean three equal factors, one per roll.",
+  "step": "Count the faces on one roll that are at most 2, divide by the number of faces, then multiply that chance by itself three times."
+ },
+ "g_probability_0083": {
+  "nudge": "Three independent rolls mean three equal factors, one per roll. Option D is certainty, which cannot be right.",
+  "step": "Count the faces on one roll that are at most 2, divide by the number of faces, then multiply that chance by itself three times."
+ },
+ "g_probability_0084": {
+  "nudge": "Three independent rolls mean three equal factors, one per roll.",
+  "step": "Count the faces on one roll that are at most 2, divide by the number of faces, then multiply that chance by itself three times."
+ },
+ "g_probability_0085": {
+  "nudge": "Three independent rolls mean three equal factors, one per roll. Option D is the chance that at least one roll fails.",
+  "step": "Count the faces on one roll that are at most 2, divide by the number of faces, then multiply that chance by itself three times."
+ },
+ "g_probability_0086": {
+  "nudge": "Work in counts of ordered outcomes. Each roll has the same number of success faces and failure faces.",
+  "step": "Count the ordered outcomes with exactly one success: pick the success position, then the success faces and the failure faces. Count all outcomes with at least one success, then divide."
+ },
+ "g_probability_0087": {
+  "nudge": "Count ordered outcomes, not chances. Option B ignores the condition, so rule it out.",
+  "step": "With five faces, a roll is a success if it is at most 2. Count outcomes with exactly one success, then count outcomes with at least one success, and divide."
+ },
+ "g_probability_0088": {
+  "nudge": "Count ordered outcomes with exactly one success, then count outcomes with at least one success.",
+  "step": "Count the success faces and the failure faces on one roll. Build the exactly-one count from those, and get the at-least-one count by subtracting the all-failure outcomes from every outcome."
+ },
+ "g_probability_0089": {
+  "nudge": "Count ordered outcomes with exactly one success, then count outcomes with at least one success. Option B ignores the condition.",
+  "step": "Count the success faces and failure faces on one roll. The exactly-one count is three positions times those choices. The at-least-one count is every outcome minus the all-failure outcomes."
+ },
+ "g_probability_0090": {
+  "nudge": "Count ordered outcomes with exactly one success, then count outcomes with at least one success.",
+  "step": "Count the success faces and failure faces on one roll. The exactly-one count uses three positions. The at-least-one count is every outcome minus the all-failure outcomes."
+ },
+ "g_probability_0091": {
+  "nudge": "Use linearity: the expected sum is the sum of the expected values. Start with one die.",
+  "step": "Find the average face of one die, $(4+1)/2$. Then add the two dice's expected values together. Option B is the mean of one die only."
+ },
+ "g_probability_0092": {
+  "nudge": "Use linearity: the expected sum is the sum of the expected values. Start with one die.",
+  "step": "Find the average face of one die, $(5+1)/2$. Then add the two dice's expected values together."
+ },
+ "g_probability_0093": {
+  "nudge": "Use linearity: the expected sum is the sum of the expected values. Start with one die. Option D is the mean of one die only.",
+  "step": "Find the average face of one die, $(6+1)/2$. Then add the two dice's expected values together."
+ },
+ "g_probability_0094": {
+  "nudge": "Use linearity: the expected sum is the sum of the expected values. Start with one die.",
+  "step": "Find the average face of one die, $(7+1)/2$. Then add the two dice's expected values together."
+ },
+ "g_probability_0095": {
+  "nudge": "Use linearity: the expected sum is the sum of the expected values. Start with one die. Option A is the mean of one die only.",
+  "step": "Find the average face of one die, $(8+1)/2$. Then add the two dice's expected values together."
+ },
+ "g_probability_0096": {
+  "nudge": "Use linearity: the expected sum is the sum of the expected values. Start with one die.",
+  "step": "Find the average face of one die, $(4+1)/2$. Then multiply by the number of dice, which is three."
+ },
+ "g_probability_0097": {
+  "nudge": "Use linearity: the expected sum is the sum of the expected values. Option C is the answer for four-sided dice, not five-sided.",
+  "step": "Find the average face of one die, $(5+1)/2$. Then multiply by the number of dice, which is three."
+ },
+ "g_probability_0098": {
+  "nudge": "Use linearity: the expected sum is the sum of the expected values. Start with one die.",
+  "step": "Find the average face of one die, $(6+1)/2$. Then multiply by the number of dice, which is three."
+ },
+ "g_probability_0099": {
+  "nudge": "Use linearity: the expected sum is the sum of the expected values. Option A is the answer for six-sided dice.",
+  "step": "Find the average face of one die, $(7+1)/2$. Then multiply by the number of dice, which is three."
+ },
+ "g_probability_0100": {
+  "nudge": "Use linearity: the expected sum is the sum of the expected values. Start with one die.",
+  "step": "Find the average face of one die, $(8+1)/2$. Then multiply by the number of dice, which is three."
+ },
+ "g_probability_0101": {
+  "nudge": "Give each letter an indicator for matching its own envelope, then add the expectations.",
+  "step": "Each letter matches with chance $1/4$. Add the four indicator expectations together. Option C is the chance for a single letter, not the expected total."
+ },
+ "g_probability_0102": {
+  "nudge": "Give each letter an indicator for matching its own envelope, then add the expectations.",
+  "step": "Each letter matches with chance $1/5$. Add the five indicator expectations together."
+ },
+ "g_probability_0103": {
+  "nudge": "Give each letter an indicator for matching its own envelope, then add the expectations. Option D is one letter's chance.",
+  "step": "Each letter matches with chance $1/6$. Add the six indicator expectations together."
+ },
+ "g_probability_0104": {
+  "nudge": "Give each letter an indicator for matching its own envelope, then add the expectations.",
+  "step": "Each letter matches with chance $1/7$. Add the seven indicator expectations together."
+ },
+ "g_probability_0105": {
+  "nudge": "Give each letter an indicator for matching its own envelope, then add the expectations. Option B is one letter's chance.",
+  "step": "Each letter matches with chance $1/8$. Add the eight indicator expectations together."
+ },
+ "g_probability_0106": {
+  "nudge": "Fill the first position with any applicant, then the second has one fewer choice.",
+  "step": "Multiply the choices for each position, reducing the pool by one each time. There are two positions, so there are two factors."
+ },
+ "g_probability_0107": {
+  "nudge": "Positions are ordered, so count ordered picks. Option B counts unordered pairs.",
+  "step": "The first position has five choices, and the second has one fewer. Multiply the two numbers."
+ },
+ "g_probability_0108": {
+  "nudge": "Fill the first position with any applicant, then the second has one fewer choice.",
+  "step": "Multiply the choices for each position, reducing the pool by one each time."
+ },
+ "g_probability_0109": {
+  "nudge": "Positions are ordered, and nobody can repeat. Option C allows the same applicant twice, which is not allowed.",
+  "step": "The first position has seven choices, and the second has one fewer. Multiply the two numbers."
+ },
+ "g_probability_0110": {
+  "nudge": "Fill the first position with any applicant, then the second has one fewer choice.",
+  "step": "Multiply the choices for each position, reducing the pool by one each time."
+ },
+ "g_probability_0111": {
+  "nudge": "Three positions now, so three factors that each shrink by one. Option B allows repeats, which is not allowed.",
+  "step": "The first position has five choices, then four, then three. Multiply those three numbers."
+ },
+ "g_probability_0112": {
+  "nudge": "Three positions now, so three factors that each shrink by one.",
+  "step": "Multiply the choices for each position, reducing the pool by one each time."
+ },
+ "g_probability_0113": {
+  "nudge": "Three positions now, so three factors that each shrink by one. Option A allows repeats.",
+  "step": "The first position has seven choices, then six, then five. Multiply those three numbers."
+ },
+ "g_probability_0114": {
+  "nudge": "Three positions now, so three factors that each shrink by one.",
+  "step": "Multiply the choices for each position, reducing the pool by one each time."
+ },
+ "g_probability_0115": {
+  "nudge": "Three positions now, so three factors that each shrink by one. Option D ignores the order of positions.",
+  "step": "The first position has nine choices, then eight, then seven. Multiply those three numbers."
+ },
+ "g_probability_0116": {
+  "nudge": "Count the assignments with no letter in its matching envelope, then subtract from all assignments.",
+  "step": "Use inclusion-exclusion: subtract the cases where one letter matches, add back the cases where two match, and continue with three and four."
+ },
+ "g_probability_0117": {
+  "nudge": "Count assignments with no matches, then subtract from all assignments. Option A is the count with no matches, the opposite event.",
+  "step": "Use inclusion-exclusion over the sets of letters that match, starting from all $5!$ assignments."
+ },
+ "g_probability_0118": {
+  "nudge": "Count assignments with no matches, then subtract from all assignments.",
+  "step": "Use inclusion-exclusion over the sets of letters that match, starting from all $6!$ assignments."
+ },
+ "g_probability_0119": {
+  "nudge": "Count assignments with no matches, then subtract from all assignments. Option A is the count with no matches, the opposite event.",
+  "step": "Use inclusion-exclusion over the sets of letters that match, starting from all $7!$ assignments."
+ }
+}

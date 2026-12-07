@@ -1,0 +1,6097 @@
+{
+ "course": {
+  "id": "x_mit_ocw_6_004_computation_structures_spring_2017",
+  "name": "Computation Structures",
+  "url": null,
+  "licence": null,
+  "item": "mit_ocw:6-004-computation-structures-spring-2017"
+ },
+ "resources": [
+  {
+   "id": "r_dfe858612344",
+   "title": "Computation Structures: Symbols and Labels (4:24)",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=CbcJFO6VtsY",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "assembly_basics",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 264
+  },
+  {
+   "id": "r_780c5bd54d06",
+   "title": "L20_answers",
+   "role": "practice",
+   "ord": 4,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/synchronization_answers/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_780c5bd54d06",
+   "covers": [
+    {
+     "skill": "x_concurrency_semaphores",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1a71a31dc842",
+   "title": "11.2 Topic Videos",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c11/c11s2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1a71a31dc842",
+   "covers": [
+    {
+     "skill": "programming_paradigms_overview",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f600de6bd475",
+   "title": "12.1 Annotated Slides",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c12/c12s1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f600de6bd475",
+   "covers": [
+    {
+     "skill": "mips_branches_procedures",
+     "w": 0.6
+    },
+    {
+     "skill": "recursion_call_stack",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_004a43f6eb17",
+   "title": "12.2 Topic Videos",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c12/c12s2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_004a43f6eb17",
+   "covers": [
+    {
+     "skill": "mips_branches_procedures",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_30247799f6bd",
+   "title": "12.2 Topic Videos",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c12/c12s2/c12s2v2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_30247799f6bd",
+   "covers": [
+    {
+     "skill": "mips_branches_procedures",
+     "w": 0.5
+    },
+    {
+     "skill": "recursion_call_stack",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9ffa75292572",
+   "title": "12.2 Topic Videos",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c12/c12s2/c12s2v3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9ffa75292572",
+   "covers": [
+    {
+     "skill": "mips_branches_procedures",
+     "w": 0.6
+    },
+    {
+     "skill": "recursion_call_stack",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_34ef25f36472",
+   "title": "12.2 Topic Videos",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c12/c12s2/c12s2v4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_34ef25f36472",
+   "covers": [
+    {
+     "skill": "mips_branches_procedures",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_84c4dd6af999",
+   "title": "12.2 Topic Videos",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c12/c12s2/c12s2v5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_84c4dd6af999",
+   "covers": [
+    {
+     "skill": "mips_branches_procedures",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2e14b04e5a85",
+   "title": "12.2 Topic Videos",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c12/c12s2/c12s2v6/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2e14b04e5a85",
+   "covers": [
+    {
+     "skill": "mips_branches_procedures",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f329a4e14e5c",
+   "title": "12.3 Worksheet",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c12/c12s3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f329a4e14e5c",
+   "covers": [
+    {
+     "skill": "mips_branches_procedures",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bff9f523f418",
+   "title": "13.1 Annotated Slides",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c13/c13s1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_bff9f523f418",
+   "covers": [
+    {
+     "skill": "single_cycle_datapath",
+     "w": 0.5
+    },
+    {
+     "skill": "alu_design",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_df30bbde8f8c",
+   "title": "13.2 Topic Videos",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c13/c13s2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_df30bbde8f8c",
+   "covers": [
+    {
+     "skill": "single_cycle_datapath",
+     "w": 0.5
+    },
+    {
+     "skill": "alu_design",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e244ce916328",
+   "title": "13.2 Topic Videos",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c13/c13s2/c13s2v2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e244ce916328",
+   "covers": [
+    {
+     "skill": "alu_design",
+     "w": 0.6
+    },
+    {
+     "skill": "mips_arithmetic_memory",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_06f3fa5b751e",
+   "title": "13.2 Topic Videos",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c13/c13s2/c13s2v3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_06f3fa5b751e",
+   "covers": [
+    {
+     "skill": "mips_arithmetic_memory",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ab0615b5eda1",
+   "title": "13.2 Topic Videos",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c13/c13s2/c13s2v4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ab0615b5eda1",
+   "covers": [
+    {
+     "skill": "mips_branches_procedures",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_60da9b7bc941",
+   "title": "13.2 Topic Videos",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c13/c13s2/c13s2v5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_60da9b7bc941",
+   "covers": [
+    {
+     "skill": "interrupts",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c1529852d01f",
+   "title": "13.2 Topic Videos",
+   "role": "teach",
+   "ord": 55,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c13/c13s2/c13s2v6/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c1529852d01f",
+   "covers": [
+    {
+     "skill": "single_cycle_datapath",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9dd58f9e83f9",
+   "title": "13.2 Topic Videos",
+   "role": "teach",
+   "ord": 56,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c13/c13s2/c13s2v7/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9dd58f9e83f9",
+   "covers": [
+    {
+     "skill": "hardwired_control",
+     "w": 0.5
+    },
+    {
+     "skill": "single_cycle_datapath",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ba407e07b366",
+   "title": "13.3 Worksheet",
+   "role": "teach",
+   "ord": 57,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c13/c13s3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ba407e07b366",
+   "covers": [
+    {
+     "skill": "single_cycle_datapath",
+     "w": 0.6
+    },
+    {
+     "skill": "alu_design",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_24ec110c46a7",
+   "title": "14.1 Annotated Slides",
+   "role": "teach",
+   "ord": 59,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_24ec110c46a7",
+   "covers": [
+    {
+     "skill": "memory_hierarchy",
+     "w": 0.3
+    },
+    {
+     "skill": "cache_basics",
+     "w": 0.3
+    },
+    {
+     "skill": "ram_rom_types",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8d21647ffc5f",
+   "title": "14.2 Topic Videos",
+   "role": "teach",
+   "ord": 60,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8d21647ffc5f",
+   "covers": [
+    {
+     "skill": "ram_rom_types",
+     "w": 0.6
+    },
+    {
+     "skill": "memory_hierarchy",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_101fb0c1ebb0",
+   "title": "14.2 Topic Videos",
+   "role": "teach",
+   "ord": 61,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s2/c14s2v10/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_101fb0c1ebb0",
+   "covers": [
+    {
+     "skill": "cache_write_policy",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e333fb869acf",
+   "title": "14.2 Topic Videos",
+   "role": "teach",
+   "ord": 62,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s2/c14s2v11/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e333fb869acf",
+   "covers": [
+    {
+     "skill": "cache_basics",
+     "w": 0.5
+    },
+    {
+     "skill": "memory_hierarchy",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b3b633b228e3",
+   "title": "14.2 Topic Videos",
+   "role": "teach",
+   "ord": 63,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s2/c14s2v2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b3b633b228e3",
+   "covers": [
+    {
+     "skill": "ram_rom_types",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b3ada6cc628a",
+   "title": "14.2 Topic Videos",
+   "role": "teach",
+   "ord": 64,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s2/c14s2v3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b3ada6cc628a",
+   "covers": [
+    {
+     "skill": "memory_hierarchy",
+     "w": 0.5
+    },
+    {
+     "skill": "ram_rom_types",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c7bc4dca3b94",
+   "title": "14.2 Topic Videos",
+   "role": "teach",
+   "ord": 65,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s2/c14s2v4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c7bc4dca3b94",
+   "covers": [
+    {
+     "skill": "memory_hierarchy",
+     "w": 0.6
+    },
+    {
+     "skill": "ram_rom_types",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_17ba584a6d78",
+   "title": "14.2 Topic Videos",
+   "role": "teach",
+   "ord": 66,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s2/c14s2v5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_17ba584a6d78",
+   "covers": [
+    {
+     "skill": "memory_hierarchy",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c53e62e10f60",
+   "title": "14.2 Topic Videos",
+   "role": "teach",
+   "ord": 67,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s2/c14s2v6/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c53e62e10f60",
+   "covers": [
+    {
+     "skill": "cache_basics",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c9f53184d7ed",
+   "title": "14.2 Topic Videos",
+   "role": "teach",
+   "ord": 68,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s2/c14s2v7/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c9f53184d7ed",
+   "covers": [
+    {
+     "skill": "cache_mapping",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c28fb38525c7",
+   "title": "14.2 Topic Videos",
+   "role": "teach",
+   "ord": 69,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s2/c14s2v8/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c28fb38525c7",
+   "covers": [
+    {
+     "skill": "cache_basics",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_68c4d854d856",
+   "title": "14.2 Topic Videos",
+   "role": "teach",
+   "ord": 70,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s2/c14s2v9/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_68c4d854d856",
+   "covers": [
+    {
+     "skill": "cache_mapping",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_60745250ca8b",
+   "title": "14.3 Worksheet",
+   "role": "teach",
+   "ord": 71,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_60745250ca8b",
+   "covers": [
+    {
+     "skill": "cache_basics",
+     "w": 0.4
+    },
+    {
+     "skill": "cache_mapping",
+     "w": 0.3
+    },
+    {
+     "skill": "memory_hierarchy",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4b1f3efc9a01",
+   "title": "15.1 Annotated Slides",
+   "role": "teach",
+   "ord": 73,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c15/c15s1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4b1f3efc9a01",
+   "covers": [
+    {
+     "skill": "data_hazards_forwarding",
+     "w": 0.4
+    },
+    {
+     "skill": "pipeline_basics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3ec76795fb36",
+   "title": "15.2 Topic Videos",
+   "role": "teach",
+   "ord": 74,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c15/c15s2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3ec76795fb36",
+   "covers": [
+    {
+     "skill": "pipeline_basics",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c46b3adf0dac",
+   "title": "15.2 Topic Videos",
+   "role": "teach",
+   "ord": 75,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c15/c15s2/c15s2v2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c46b3adf0dac",
+   "covers": [
+    {
+     "skill": "pipeline_basics",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_47bd56c2aae5",
+   "title": "15.2 Topic Videos",
+   "role": "teach",
+   "ord": 76,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c15/c15s2/c15s2v3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_47bd56c2aae5",
+   "covers": [
+    {
+     "skill": "data_hazards_forwarding",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cd69993be08d",
+   "title": "15.2 Topic Videos",
+   "role": "teach",
+   "ord": 77,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c15/c15s2/c15s2v4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_cd69993be08d",
+   "covers": [
+    {
+     "skill": "control_hazards_branch_prediction",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7a7d18dd4b3b",
+   "title": "15.2 Topic Videos",
+   "role": "teach",
+   "ord": 78,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c15/c15s2/c15s2v5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7a7d18dd4b3b",
+   "covers": [
+    {
+     "skill": "interrupts",
+     "w": 0.6
+    },
+    {
+     "skill": "pipeline_basics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_13ff3cca61b6",
+   "title": "15.2 Topic Videos",
+   "role": "teach",
+   "ord": 79,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c15/c15s2/c15s2v6/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_13ff3cca61b6",
+   "covers": [
+    {
+     "skill": "pipeline_basics",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0166a4831488",
+   "title": "15.2 Topic Videos",
+   "role": "teach",
+   "ord": 80,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c15/c15s2/c15s2v7/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0166a4831488",
+   "covers": [
+    {
+     "skill": "pipeline_basics",
+     "w": 0.5
+    },
+    {
+     "skill": "data_hazards_forwarding",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_77cd007dff97",
+   "title": "15.3 Worksheet",
+   "role": "teach",
+   "ord": 81,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c15/c15s3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_77cd007dff97",
+   "covers": [
+    {
+     "skill": "pipeline_basics",
+     "w": 0.5
+    },
+    {
+     "skill": "data_hazards_forwarding",
+     "w": 0.3
+    },
+    {
+     "skill": "control_hazards_branch_prediction",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c459a96bfdf0",
+   "title": "16.1 Annotated Slides",
+   "role": "teach",
+   "ord": 83,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c16/c16s1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c459a96bfdf0",
+   "covers": [
+    {
+     "skill": "x_memory_management",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_69a98f23eb6a",
+   "title": "16.2 Topic Videos",
+   "role": "teach",
+   "ord": 84,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c16/c16s2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_69a98f23eb6a",
+   "covers": [
+    {
+     "skill": "memory_hierarchy",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f16fb22c9e52",
+   "title": "16.2 Topic Videos",
+   "role": "teach",
+   "ord": 85,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c16/c16s2/c16s2v2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f16fb22c9e52",
+   "covers": [
+    {
+     "skill": "x_memory_management",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0c694d91927a",
+   "title": "16.2 Topic Videos",
+   "role": "teach",
+   "ord": 86,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c16/c16s2/c16s2v3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0c694d91927a",
+   "covers": [
+    {
+     "skill": "x_memory_management",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1136bc7084b5",
+   "title": "16.2 Topic Videos",
+   "role": "teach",
+   "ord": 87,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c16/c16s2/c16s2v4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1136bc7084b5",
+   "covers": [
+    {
+     "skill": "x_memory_management",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_14d6cd51e97b",
+   "title": "16.2 Topic Videos",
+   "role": "teach",
+   "ord": 88,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c16/c16s2/c16s2v5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_14d6cd51e97b",
+   "covers": [
+    {
+     "skill": "x_memory_management",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c5d30fe187eb",
+   "title": "16.2 Topic Videos",
+   "role": "teach",
+   "ord": 89,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c16/c16s2/c16s2v6/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c5d30fe187eb",
+   "covers": [
+    {
+     "skill": "x_memory_management",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3589ea9c6a72",
+   "title": "16.3 Worksheet",
+   "role": "teach",
+   "ord": 91,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c16/c16s3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3589ea9c6a72",
+   "covers": [
+    {
+     "skill": "x_memory_management",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f37c2c71e461",
+   "title": "17.1 Annotated Slides",
+   "role": "teach",
+   "ord": 93,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c17/c17s1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f37c2c71e461",
+   "covers": [
+    {
+     "skill": "x_processes_and_threads",
+     "w": 0.5
+    },
+    {
+     "skill": "x_operating_systems_scheduling",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6f49cef9870c",
+   "title": "17.2 Topic Videos",
+   "role": "teach",
+   "ord": 94,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c17/c17s2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6f49cef9870c",
+   "covers": [
+    {
+     "skill": "x_memory_management",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_45ed884f38c6",
+   "title": "17.2 Topic Videos",
+   "role": "teach",
+   "ord": 95,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c17/c17s2/c17s2v2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_45ed884f38c6",
+   "covers": [
+    {
+     "skill": "x_processes_and_threads",
+     "w": 0.5
+    },
+    {
+     "skill": "x_operating_systems_scheduling",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bd1b6018e9a1",
+   "title": "17.2 Topic Videos",
+   "role": "teach",
+   "ord": 96,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c17/c17s2/c17s2v3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_bd1b6018e9a1",
+   "covers": [
+    {
+     "skill": "x_processes_and_threads",
+     "w": 0.5
+    },
+    {
+     "skill": "x_operating_systems_scheduling",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6fcaab733f5f",
+   "title": "17.2 Topic Videos",
+   "role": "teach",
+   "ord": 97,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c17/c17s2/c17s2v4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6fcaab733f5f",
+   "covers": [
+    {
+     "skill": "interrupts",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0dd26f13147a",
+   "title": "17.2 Topic Videos",
+   "role": "teach",
+   "ord": 98,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c17/c17s2/c17s2v5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0dd26f13147a",
+   "covers": [
+    {
+     "skill": "x_processes_and_threads",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ca8a87c56409",
+   "title": "17.2 Topic Videos",
+   "role": "teach",
+   "ord": 99,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c17/c17s2/c17s2v6/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ca8a87c56409",
+   "covers": [
+    {
+     "skill": "x_processes_and_threads",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1fec3d069ec1",
+   "title": "17.3 Worksheet",
+   "role": "teach",
+   "ord": 100,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c17/c17s3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1fec3d069ec1",
+   "covers": [
+    {
+     "skill": "x_processes_and_threads",
+     "w": 0.5
+    },
+    {
+     "skill": "x_operating_systems_scheduling",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b9cfc9aaf9b3",
+   "title": "18.1 Annotated Slides",
+   "role": "teach",
+   "ord": 102,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c18/c18s1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b9cfc9aaf9b3",
+   "covers": [
+    {
+     "skill": "interrupts",
+     "w": 0.5
+    },
+    {
+     "skill": "programmed_io",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c968333238ec",
+   "title": "18.2 Topic Videos",
+   "role": "teach",
+   "ord": 103,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c18/c18s2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c968333238ec",
+   "covers": [
+    {
+     "skill": "programmed_io",
+     "w": 0.5
+    },
+    {
+     "skill": "interrupts",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f6330b11ec49",
+   "title": "18.2 Topic Videos",
+   "role": "teach",
+   "ord": 104,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c18/c18s2/c18s2v2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f6330b11ec49",
+   "covers": [
+    {
+     "skill": "programmed_io",
+     "w": 0.5
+    },
+    {
+     "skill": "interrupts",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7be2b25fbb0a",
+   "title": "18.2 Topic Videos",
+   "role": "teach",
+   "ord": 105,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c18/c18s2/c18s2v3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7be2b25fbb0a",
+   "covers": [
+    {
+     "skill": "interrupts",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6f3055a181ef",
+   "title": "18.2 Topic Videos",
+   "role": "teach",
+   "ord": 106,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c18/c18s2/c18s2v4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6f3055a181ef",
+   "covers": [
+    {
+     "skill": "x_operating_systems_scheduling",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1f0cdb97f1fa",
+   "title": "18.2 Topic Videos",
+   "role": "teach",
+   "ord": 107,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c18/c18s2/c18s2v5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1f0cdb97f1fa",
+   "covers": [
+    {
+     "skill": "interrupts",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b922a66d2552",
+   "title": "18.2 Topic Videos",
+   "role": "teach",
+   "ord": 108,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c18/c18s2/c18s2v6/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b922a66d2552",
+   "covers": [
+    {
+     "skill": "interrupts",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d3adff8b561a",
+   "title": "18.2 Topic Videos",
+   "role": "teach",
+   "ord": 109,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c18/c18s2/c18s2v7/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d3adff8b561a",
+   "covers": [
+    {
+     "skill": "interrupts",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4fb86035cd82",
+   "title": "18.2 Topic Videos",
+   "role": "teach",
+   "ord": 110,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c18/c18s2/c18s2v8/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4fb86035cd82",
+   "covers": [
+    {
+     "skill": "interrupts",
+     "w": 0.4
+    },
+    {
+     "skill": "programmed_io",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e0ff29130348",
+   "title": "18.3 Worksheet",
+   "role": "teach",
+   "ord": 111,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c18/c18s3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e0ff29130348",
+   "covers": [
+    {
+     "skill": "interrupts",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_90a1894c0bd5",
+   "title": "19.1 Annotated Slides",
+   "role": "teach",
+   "ord": 113,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c19/c19s1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_90a1894c0bd5",
+   "covers": [
+    {
+     "skill": "x_concurrency_semaphores",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_14853ba01d00",
+   "title": "19.2 Topic Videos",
+   "role": "teach",
+   "ord": 114,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c19/c19s2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_14853ba01d00",
+   "covers": [
+    {
+     "skill": "x_processes_and_threads",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5698d7f8f9d4",
+   "title": "19.2 Topic Videos",
+   "role": "teach",
+   "ord": 115,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c19/c19s2/c19s2v2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5698d7f8f9d4",
+   "covers": [
+    {
+     "skill": "x_concurrency_semaphores",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_82f545694af9",
+   "title": "19.2 Topic Videos",
+   "role": "teach",
+   "ord": 116,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c19/c19s2/c19s2v3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_82f545694af9",
+   "covers": [
+    {
+     "skill": "x_locks_and_mutexes",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7bde8c78805b",
+   "title": "19.2 Topic Videos",
+   "role": "teach",
+   "ord": 117,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c19/c19s2/c19s2v4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7bde8c78805b",
+   "covers": [
+    {
+     "skill": "x_concurrency_semaphores",
+     "w": 0.5
+    },
+    {
+     "skill": "x_processes_and_threads",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ea0144d63f37",
+   "title": "19.2 Topic Videos",
+   "role": "teach",
+   "ord": 118,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c19/c19s2/c19s2v5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ea0144d63f37",
+   "covers": [
+    {
+     "skill": "x_operating_systems_deadlocks",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_288295a35843",
+   "title": "19.3 Worksheet",
+   "role": "teach",
+   "ord": 120,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c19/c19s3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_288295a35843",
+   "covers": [
+    {
+     "skill": "x_concurrency_semaphores",
+     "w": 0.5
+    },
+    {
+     "skill": "x_operating_systems_deadlocks",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2809b2225fe6",
+   "title": "2.1 Annotated Slides",
+   "role": "teach",
+   "ord": 122,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c2/c2s1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2809b2225fe6",
+   "covers": [
+    {
+     "skill": "digital_vs_analog",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ae22dd7919a4",
+   "title": "2.2 Topic Videos",
+   "role": "teach",
+   "ord": 123,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c2/c2s2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ae22dd7919a4",
+   "covers": [
+    {
+     "skill": "digital_vs_analog",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cc47d347dcfa",
+   "title": "2.2 Topic Videos",
+   "role": "teach",
+   "ord": 124,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c2/c2s2/c2s2v2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_cc47d347dcfa",
+   "covers": [
+    {
+     "skill": "digital_vs_analog",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ecb9762e7665",
+   "title": "2.2 Topic Videos",
+   "role": "teach",
+   "ord": 125,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c2/c2s2/c2s2v3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ecb9762e7665",
+   "covers": [
+    {
+     "skill": "digital_vs_analog",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c4f2b1f5cd91",
+   "title": "2.2 Topic Videos",
+   "role": "teach",
+   "ord": 126,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c2/c2s2/c2s2v4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c4f2b1f5cd91",
+   "covers": [
+    {
+     "skill": "logic_gates",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_37708bf73704",
+   "title": "2.3 Worksheet",
+   "role": "teach",
+   "ord": 131,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c2/c2s3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_37708bf73704",
+   "covers": [
+    {
+     "skill": "digital_vs_analog",
+     "w": 0.4
+    },
+    {
+     "skill": "logic_gates",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b3e136c4bfd0",
+   "title": "20.1 Annotated Slides",
+   "role": "teach",
+   "ord": 133,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c20/c20s1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b3e136c4bfd0",
+   "covers": [
+    {
+     "skill": "buses",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6e5276465cf6",
+   "title": "20.2 Topic Videos",
+   "role": "teach",
+   "ord": 137,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c20/c20s2/c20s2v4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6e5276465cf6",
+   "covers": [
+    {
+     "skill": "buses",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_671a76d72b13",
+   "title": "20.2 Topic Videos",
+   "role": "teach",
+   "ord": 138,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c20/c20s2/c20s2v5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_671a76d72b13",
+   "covers": [
+    {
+     "skill": "buses",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e2af729a902b",
+   "title": "21.1 Annotated Slides",
+   "role": "teach",
+   "ord": 141,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c21/c21s1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e2af729a902b",
+   "covers": [
+    {
+     "skill": "superscalar",
+     "w": 0.4
+    },
+    {
+     "skill": "performance_metrics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4145f7a84e06",
+   "title": "21.2 Topic Videos",
+   "role": "teach",
+   "ord": 142,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c21/c21s2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4145f7a84e06",
+   "covers": [
+    {
+     "skill": "superscalar",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_23e62d3da67c",
+   "title": "21.2 Topic Videos",
+   "role": "teach",
+   "ord": 144,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c21/c21s2/c21s2v3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_23e62d3da67c",
+   "covers": [
+    {
+     "skill": "x_concurrency_multithreading",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_477a6f986199",
+   "title": "21.2 Topic Videos",
+   "role": "teach",
+   "ord": 145,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c21/c21s2/c21s2v4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_477a6f986199",
+   "covers": [
+    {
+     "skill": "cache_memory",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_91afac3c441c",
+   "title": "21.2 Topic Videos",
+   "role": "teach",
+   "ord": 146,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c21/c21s2/c21s2v5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_91afac3c441c",
+   "covers": [
+    {
+     "skill": "cache_memory",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3195a378053c",
+   "title": "3.2 Topic Videos",
+   "role": "teach",
+   "ord": 153,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c3/c3s2/c3s2v4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3195a378053c",
+   "covers": [
+    {
+     "skill": "logic_gates",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_58bdd1b757c0",
+   "title": "3.2 Topic Videos",
+   "role": "teach",
+   "ord": 154,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c3/c3s2/c3s2v5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_58bdd1b757c0",
+   "covers": [
+    {
+     "skill": "logic_gates",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7c57672827ab",
+   "title": "3.2 Topic Videos",
+   "role": "teach",
+   "ord": 157,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c3/c3s2/c3s2v8/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7c57672827ab",
+   "covers": [
+    {
+     "skill": "logic_gates",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_912c1dc6786c",
+   "title": "3.3 Worksheet",
+   "role": "teach",
+   "ord": 158,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c3/c3s3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_912c1dc6786c",
+   "covers": [
+    {
+     "skill": "logic_gates",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cabfb68c3f2f",
+   "title": "4.1 Annotated Slides",
+   "role": "teach",
+   "ord": 160,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c4/c4s1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_cabfb68c3f2f",
+   "covers": [
+    {
+     "skill": "sop_pos_forms",
+     "w": 0.3
+    },
+    {
+     "skill": "kmap_minimization",
+     "w": 0.3
+    },
+    {
+     "skill": "logic_gates",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2f4649530756",
+   "title": "4.2 Topic Videos",
+   "role": "teach",
+   "ord": 161,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c4/c4s2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2f4649530756",
+   "covers": [
+    {
+     "skill": "sop_pos_forms",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5664225a77ae",
+   "title": "4.2 Topic Videos",
+   "role": "teach",
+   "ord": 162,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c4/c4s2/c4s2v2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5664225a77ae",
+   "covers": [
+    {
+     "skill": "logic_gates",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f6fb34a5b644",
+   "title": "4.2 Topic Videos",
+   "role": "teach",
+   "ord": 164,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c4/c4s2/c4s2v4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f6fb34a5b644",
+   "covers": [
+    {
+     "skill": "boolean_algebra_laws",
+     "w": 0.4
+    },
+    {
+     "skill": "kmap_minimization",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b9dc109f5fe2",
+   "title": "4.2 Topic Videos",
+   "role": "teach",
+   "ord": 165,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c4/c4s2/c4s2v5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b9dc109f5fe2",
+   "covers": [
+    {
+     "skill": "kmap_minimization",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_16ab545bfc44",
+   "title": "4.2 Topic Videos",
+   "role": "teach",
+   "ord": 166,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c4/c4s2/c4s2v6/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_16ab545bfc44",
+   "covers": [
+    {
+     "skill": "mux_demux",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ce2ad2798f47",
+   "title": "4.2 Topic Videos",
+   "role": "teach",
+   "ord": 167,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c4/c4s2/c4s2v7/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ce2ad2798f47",
+   "covers": [
+    {
+     "skill": "programmable_logic_devices",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_09222029f39e",
+   "title": "4.2 Topic Videos",
+   "role": "teach",
+   "ord": 168,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c4/c4s2/c4s2v8/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_09222029f39e",
+   "covers": [
+    {
+     "skill": "logic_gates",
+     "w": 0.3
+    },
+    {
+     "skill": "kmap_minimization",
+     "w": 0.3
+    },
+    {
+     "skill": "gate_delay_simulation",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8e34a9dc8b7e",
+   "title": "4.3 Worksheet",
+   "role": "teach",
+   "ord": 169,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c4/c4s3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8e34a9dc8b7e",
+   "covers": [
+    {
+     "skill": "logic_gates",
+     "w": 0.4
+    },
+    {
+     "skill": "kmap_minimization",
+     "w": 0.3
+    },
+    {
+     "skill": "sop_pos_forms",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5cc6d92a9426",
+   "title": "5.1 Annotated Slides",
+   "role": "teach",
+   "ord": 171,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5cc6d92a9426",
+   "covers": [
+    {
+     "skill": "latches_flipflops",
+     "w": 0.6
+    },
+    {
+     "skill": "sequential_timing",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_44bafe904718",
+   "title": "5.2 Topic Videos",
+   "role": "teach",
+   "ord": 173,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s2/c5s2v2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_44bafe904718",
+   "covers": [
+    {
+     "skill": "latches_flipflops",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_01045883f956",
+   "title": "5.2 Topic Videos",
+   "role": "teach",
+   "ord": 174,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s2/c5s2v3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_01045883f956",
+   "covers": [
+    {
+     "skill": "registers_shift_registers",
+     "w": 0.6
+    },
+    {
+     "skill": "latches_flipflops",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_713aeccca138",
+   "title": "5.2 Topic Videos",
+   "role": "teach",
+   "ord": 175,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s2/c5s2v4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_713aeccca138",
+   "covers": [
+    {
+     "skill": "sequential_timing",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f0b125459484",
+   "title": "5.2 Topic Videos",
+   "role": "teach",
+   "ord": 176,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s2/c5s2v5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f0b125459484",
+   "covers": [
+    {
+     "skill": "sequential_timing",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e471326f49c7",
+   "title": "5.2 Topic Videos",
+   "role": "teach",
+   "ord": 177,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s2/c5s2v6/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e471326f49c7",
+   "covers": [
+    {
+     "skill": "sequential_timing",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e0a5ede40238",
+   "title": "5.2 Topic Videos",
+   "role": "teach",
+   "ord": 178,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s2/c5s2v7/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e0a5ede40238",
+   "covers": [
+    {
+     "skill": "latches_flipflops",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2bc18e4842be",
+   "title": "5.2 Topic Videos",
+   "role": "teach",
+   "ord": 179,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s2/c5s2v8/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2bc18e4842be",
+   "covers": [
+    {
+     "skill": "sequential_timing",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_244454b7be1f",
+   "title": "5.3 Worksheet",
+   "role": "teach",
+   "ord": 180,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_244454b7be1f",
+   "covers": [
+    {
+     "skill": "latches_flipflops",
+     "w": 0.4
+    },
+    {
+     "skill": "sequential_timing",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_72af1cf8feec",
+   "title": "6.1 Annotated Slides",
+   "role": "teach",
+   "ord": 182,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c6/c6s1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_72af1cf8feec",
+   "covers": [
+    {
+     "skill": "fsm_design",
+     "w": 0.4
+    },
+    {
+     "skill": "fsm_state_reduction",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_756143ea2fec",
+   "title": "6.2 Topic Videos",
+   "role": "teach",
+   "ord": 183,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c6/c6s2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_756143ea2fec",
+   "covers": [
+    {
+     "skill": "fsm_design",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8b725f5faf17",
+   "title": "6.2 Topic Videos",
+   "role": "teach",
+   "ord": 184,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c6/c6s2/c6s2v2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8b725f5faf17",
+   "covers": [
+    {
+     "skill": "fsm_design",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1e46f2346619",
+   "title": "6.2 Topic Videos",
+   "role": "teach",
+   "ord": 185,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c6/c6s2/c6s2v3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1e46f2346619",
+   "covers": [
+    {
+     "skill": "fsm_design",
+     "w": 0.5
+    },
+    {
+     "skill": "moore_mealy",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bd01e5213eaa",
+   "title": "6.2 Topic Videos",
+   "role": "teach",
+   "ord": 186,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c6/c6s2/c6s2v4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_bd01e5213eaa",
+   "covers": [
+    {
+     "skill": "fsm_design",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5c374c6031a1",
+   "title": "6.2 Topic Videos",
+   "role": "teach",
+   "ord": 187,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c6/c6s2/c6s2v5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5c374c6031a1",
+   "covers": [
+    {
+     "skill": "fsm_state_reduction",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_12b81a45715d",
+   "title": "6.2 Topic Videos",
+   "role": "teach",
+   "ord": 189,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c6/c6s2/c6s2v7/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_12b81a45715d",
+   "covers": [
+    {
+     "skill": "fsm_design",
+     "w": 0.5
+    },
+    {
+     "skill": "fsm_state_reduction",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6c1e49075a98",
+   "title": "6.3 Worksheet",
+   "role": "teach",
+   "ord": 190,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c6/c6s3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6c1e49075a98",
+   "covers": [
+    {
+     "skill": "performance_metrics",
+     "w": 0.6
+    },
+    {
+     "skill": "fsm_design",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_756f1dad9cb4",
+   "title": "7.1 Annotated Slides",
+   "role": "teach",
+   "ord": 192,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c7/c7s1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_756f1dad9cb4",
+   "covers": [
+    {
+     "skill": "pipeline_basics",
+     "w": 0.5
+    },
+    {
+     "skill": "performance_metrics",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b7566bd48bc9",
+   "title": "7.2 Topic Videos",
+   "role": "teach",
+   "ord": 193,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c7/c7s2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b7566bd48bc9",
+   "covers": [
+    {
+     "skill": "performance_metrics",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f48dfb72533c",
+   "title": "7.2 Topic Videos",
+   "role": "teach",
+   "ord": 194,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c7/c7s2/c7s2v2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f48dfb72533c",
+   "covers": [
+    {
+     "skill": "pipeline_basics",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c7d51b1ca6d9",
+   "title": "7.2 Topic Videos",
+   "role": "teach",
+   "ord": 195,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c7/c7s2/c7s2v3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c7d51b1ca6d9",
+   "covers": [
+    {
+     "skill": "pipeline_basics",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8d04612cfc61",
+   "title": "7.2 Topic Videos",
+   "role": "teach",
+   "ord": 199,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c7/c7s2/c7s2v7/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8d04612cfc61",
+   "covers": [
+    {
+     "skill": "pipeline_basics",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_07006927a283",
+   "title": "8.1 Annotated Slides",
+   "role": "teach",
+   "ord": 202,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c8/c8s1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_07006927a283",
+   "covers": [
+    {
+     "skill": "carry_lookahead_adder",
+     "w": 0.4
+    },
+    {
+     "skill": "adders_subtractors",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d7cad437a29e",
+   "title": "8.2 Topic Videos",
+   "role": "teach",
+   "ord": 205,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c8/c8s2/c8s2v3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d7cad437a29e",
+   "covers": [
+    {
+     "skill": "carry_lookahead_adder",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6238faac476c",
+   "title": "9.1 Annotated Slides",
+   "role": "teach",
+   "ord": 210,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c9/c9s1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6238faac476c",
+   "covers": [
+    {
+     "skill": "von_neumann_components",
+     "w": 0.5
+    },
+    {
+     "skill": "instruction_codes_formats",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c73d5a43823a",
+   "title": "9.2 Topic Videos",
+   "role": "teach",
+   "ord": 213,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c9/c9s2/c9s2v2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c73d5a43823a",
+   "covers": [
+    {
+     "skill": "von_neumann_components",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d20d5d62e480",
+   "title": "9.2 Topic Videos",
+   "role": "teach",
+   "ord": 214,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c9/c9s2/c9s2v3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d20d5d62e480",
+   "covers": [
+    {
+     "skill": "von_neumann_components",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3b2b6b71d4c6",
+   "title": "9.2 Topic Videos",
+   "role": "teach",
+   "ord": 215,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c9/c9s2/c9s2v4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3b2b6b71d4c6",
+   "covers": [
+    {
+     "skill": "von_neumann_components",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_19e59191ab3e",
+   "title": "9.2 Topic Videos",
+   "role": "teach",
+   "ord": 216,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c9/c9s2/c9s2v5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_19e59191ab3e",
+   "covers": [
+    {
+     "skill": "instruction_codes_formats",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e1346ac9ea61",
+   "title": "9.2 Topic Videos",
+   "role": "teach",
+   "ord": 218,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c9/c9s2/c9s2v7/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e1346ac9ea61",
+   "covers": [
+    {
+     "skill": "mips_arithmetic_memory",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f09991cb548f",
+   "title": "9.2 Topic Videos",
+   "role": "teach",
+   "ord": 219,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c9/c9s2/c9s2v8/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f09991cb548f",
+   "covers": [
+    {
+     "skill": "mips_branches_procedures",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7085ce250d18",
+   "title": "9.2 Topic Videos",
+   "role": "teach",
+   "ord": 220,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c9/c9s2/c9s2v9/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7085ce250d18",
+   "covers": [
+    {
+     "skill": "mips_branches_procedures",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0aa33aadbb58",
+   "title": "9.3 Worksheet",
+   "role": "teach",
+   "ord": 221,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c9/c9s3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0aa33aadbb58",
+   "covers": [
+    {
+     "skill": "assembly_basics",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dd31c9c2986e",
+   "title": "3636264 (transcript)",
+   "role": "teach",
+   "ord": 223,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/3636264-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_dd31c9c2986e",
+   "covers": [
+    {
+     "skill": "assembly_basics",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_61de00d95248",
+   "title": "Computation Structures: Activation Records and Stacks (8:41)",
+   "role": "video",
+   "ord": 226,
+   "url": "https://www.youtube.com/watch?v=3eQh_W8YF_g",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "recursion_call_stack",
+     "w": 0.5
+    },
+    {
+     "skill": "mips_branches_procedures",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 521
+  },
+  {
+   "id": "r_f7220ba1d27a",
+   "title": "Computation Structures: ALU Instructions (6:57)",
+   "role": "video",
+   "ord": 227,
+   "url": "https://www.youtube.com/watch?v=yRvgtY49eXE",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "instruction_codes_formats",
+     "w": 0.5
+    },
+    {
+     "skill": "mips_instruction_formats",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 418
+  },
+  {
+   "id": "r_1e809964392c",
+   "title": "Computation Structures: ALU Instructions (7:00)",
+   "role": "video",
+   "ord": 228,
+   "url": "https://www.youtube.com/watch?v=0Q6kYWnhaks",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "instruction_cycle",
+     "w": 0.7
+    },
+    {
+     "skill": "computer_registers",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 421
+  },
+  {
+   "id": "r_1481c9678bdb",
+   "title": "Computation Structures: Analog Signaling (7:20)",
+   "role": "video",
+   "ord": 229,
+   "url": "https://www.youtube.com/watch?v=AlT3zLxcHmw",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "digital_vs_analog",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 440
+  },
+  {
+   "id": "r_255f1a67e71d",
+   "title": "Computation Structures: Assembly Wrap-up (4:44)",
+   "role": "video",
+   "ord": 230,
+   "url": "https://www.youtube.com/watch?v=Ouk7t7ViTfI",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "assembly_basics",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 284
+  },
+  {
+   "id": "r_4c91b200d3ac",
+   "title": "Computation Structures: Associative Caches (9:32)",
+   "role": "video",
+   "ord": 231,
+   "url": "https://www.youtube.com/watch?v=q30W7ApRqjI",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "cache_mapping",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 572
+  },
+  {
+   "id": "r_1612b1b83a4b",
+   "title": "Computation Structures: Atomic Transactions",
+   "role": "video",
+   "ord": 232,
+   "url": "https://www.youtube.com/watch?v=776ZuSOo6hg",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_race_conditions",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 505
+  },
+  {
+   "id": "r_52eaf2e12fba",
+   "title": "Computation Structures: Basic 5-Stage Pipeline",
+   "role": "video",
+   "ord": 233,
+   "url": "https://www.youtube.com/watch?v=yauQ7o1ZAAw",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "pipeline_basics",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 421
+  },
+  {
+   "id": "r_d8653e53ac6d",
+   "title": "Computation Structures: Basics of Virtual Memory",
+   "role": "video",
+   "ord": 234,
+   "url": "https://www.youtube.com/watch?v=8yO2FBBfaB0",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_memory_management",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 740
+  },
+  {
+   "id": "r_b904738b4a38",
+   "title": "Computation Structures: Beta Junkyard",
+   "role": "video",
+   "ord": 235,
+   "url": "https://www.youtube.com/watch?v=-RqKDpeILyU",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "data_hazards_forwarding",
+     "w": 0.5
+    },
+    {
+     "skill": "control_hazards_branch_prediction",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 496
+  },
+  {
+   "id": "r_478700197222",
+   "title": "Computation Structures: Block Size; Cache Conflicts (6:04)",
+   "role": "video",
+   "ord": 238,
+   "url": "https://www.youtube.com/watch?v=YOABS3tTHVc",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "cache_basics",
+     "w": 0.6
+    },
+    {
+     "skill": "cache_mapping",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 365
+  },
+  {
+   "id": "r_0b9cc1ea34b1",
+   "title": "Computation Structures: Branches (6:19)",
+   "role": "video",
+   "ord": 239,
+   "url": "https://www.youtube.com/watch?v=m42nkRJwCKY",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "mips_branches_procedures",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 379
+  },
+  {
+   "id": "r_5e32f3fb819f",
+   "title": "Computation Structures: Building Blocks (10:13)",
+   "role": "video",
+   "ord": 240,
+   "url": "https://www.youtube.com/watch?v=Um6UH_PRJ4k",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "cpu_performance_power",
+     "w": 0.4
+    },
+    {
+     "skill": "single_cycle_datapath",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 614
+  },
+  {
+   "id": "r_8e85d4bd2fa7",
+   "title": "Computation Structures: Building the MMU",
+   "role": "video",
+   "ord": 241,
+   "url": "https://www.youtube.com/watch?v=sz4kq_ltDrM",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_memory_management",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 617
+  },
+  {
+   "id": "r_7055020873fd",
+   "title": "Computation Structures: Buses",
+   "role": "video",
+   "ord": 242,
+   "url": "https://www.youtube.com/watch?v=CDUH8T6Yg8A",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "buses",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 294
+  },
+  {
+   "id": "r_fddb62602206",
+   "title": "Computation Structures: Cache Coherence",
+   "role": "video",
+   "ord": 243,
+   "url": "https://www.youtube.com/watch?v=ISaYWm8T8n4",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "cache_memory",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 571
+  },
+  {
+   "id": "r_7aefdb026c32",
+   "title": "Computation Structures: Caches (5:54)",
+   "role": "video",
+   "ord": 244,
+   "url": "https://www.youtube.com/watch?v=TV6AtNbmLBE",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "cache_basics",
+     "w": 0.6
+    },
+    {
+     "skill": "amat",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 354
+  },
+  {
+   "id": "r_a0f2cd58ec09",
+   "title": "Computation Structures: Carry-lookahead Adders (5:19)",
+   "role": "video",
+   "ord": 245,
+   "url": "https://www.youtube.com/watch?v=i1tUBZLWD3o",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "carry_lookahead_adder",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 319
+  },
+  {
+   "id": "r_1816c5234ca5",
+   "title": "Computation Structures: Compiling a Procedure (4:45)",
+   "role": "video",
+   "ord": 254,
+   "url": "https://www.youtube.com/watch?v=-Zg3fxOmjVs",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "mips_branches_procedures",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 285
+  },
+  {
+   "id": "r_a7867e974fe7",
+   "title": "Computation Structures: Concrete Encoding of Information (4:16)",
+   "role": "video",
+   "ord": 258,
+   "url": "https://www.youtube.com/watch?v=pUmMZqwzZ10",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "digital_vs_analog",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 255
+  },
+  {
+   "id": "r_4148a842e01e",
+   "title": "Computation Structures: Constant Operands (5:29)",
+   "role": "video",
+   "ord": 259,
+   "url": "https://www.youtube.com/watch?v=185WS_ZzobA",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "instruction_codes_formats",
+     "w": 0.5
+    },
+    {
+     "skill": "alu_design",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 329
+  },
+  {
+   "id": "r_24c70cbe7b19",
+   "title": "Computation Structures: Contexts",
+   "role": "video",
+   "ord": 260,
+   "url": "https://www.youtube.com/watch?v=Z7pKkCDmHh0",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_memory_management",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 297
+  },
+  {
+   "id": "r_461a724f00fa",
+   "title": "Computation Structures: Control Hazards",
+   "role": "video",
+   "ord": 261,
+   "url": "https://www.youtube.com/watch?v=0LqS5QtpSVE",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "control_hazards_branch_prediction",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 686
+  },
+  {
+   "id": "r_b6d19cd946f2",
+   "title": "Computation Structures: D Latch (6:12)",
+   "role": "video",
+   "ord": 263,
+   "url": "https://www.youtube.com/watch?v=LiO-HMhxAtY",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "latches_flipflops",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 372
+  },
+  {
+   "id": "r_9a3de28f6356",
+   "title": "Computation Structures: D Register (5:06)",
+   "role": "video",
+   "ord": 264,
+   "url": "https://www.youtube.com/watch?v=CcInkh1mKZA",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "latches_flipflops",
+     "w": 0.6
+    },
+    {
+     "skill": "sequential_timing",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 306
+  },
+  {
+   "id": "r_0d587cb9f06d",
+   "title": "Computation Structures: D Register Timing (5:46)",
+   "role": "video",
+   "ord": 265,
+   "url": "https://www.youtube.com/watch?v=VkVe_wNU6RI",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "latches_flipflops",
+     "w": 0.6
+    },
+    {
+     "skill": "sequential_timing",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 346
+  },
+  {
+   "id": "r_34e53f44c307",
+   "title": "Computation Structures: Data Hazards",
+   "role": "video",
+   "ord": 266,
+   "url": "https://www.youtube.com/watch?v=6XV3uLfKzog",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "data_hazards_forwarding",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 882
+  },
+  {
+   "id": "r_8fd22cf59068",
+   "title": "Computation Structures: Datapaths and FSMs (5:17)",
+   "role": "video",
+   "ord": 268,
+   "url": "https://www.youtube.com/watch?v=oi1Jb-dGsWU",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fsm_design",
+     "w": 0.6
+    },
+    {
+     "skill": "computer_registers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 318
+  },
+  {
+   "id": "r_5fe0d722349e",
+   "title": "Computation Structures: Deadlock",
+   "role": "video",
+   "ord": 269,
+   "url": "https://www.youtube.com/watch?v=Teo5DweypWU",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_operating_systems_deadlocks",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 456
+  },
+  {
+   "id": "r_b318867c8728",
+   "title": "Computation Structures: Direct-mapped Caches (7:09)",
+   "role": "video",
+   "ord": 272,
+   "url": "https://www.youtube.com/watch?v=p2DReFbW35c",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "cache_mapping",
+     "w": 0.6
+    },
+    {
+     "skill": "cache_basics",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 430
+  },
+  {
+   "id": "r_1f3dcdc21f92",
+   "title": "Computation Structures: DRAM (5:10)",
+   "role": "video",
+   "ord": 273,
+   "url": "https://www.youtube.com/watch?v=9eWKuWyXYKY",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "ram_rom_types",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 310
+  },
+  {
+   "id": "r_eccaaa660962",
+   "title": "Computation Structures: Equivalent States; Implementation (6:03)",
+   "role": "video",
+   "ord": 275,
+   "url": "https://www.youtube.com/watch?v=Ht_tyuAWmpM",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fsm_state_reduction",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 363
+  },
+  {
+   "id": "r_4bb932cd50d8",
+   "title": "Computation Structures: Error Correction (1:34)",
+   "role": "video",
+   "ord": 276,
+   "url": "https://www.youtube.com/watch?v=FkFYxaWhn8g",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "hamming_code",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 94
+  },
+  {
+   "id": "r_7a17ebce9f7f",
+   "title": "Computation Structures: Error Detection (5:09)",
+   "role": "video",
+   "ord": 277,
+   "url": "https://www.youtube.com/watch?v=4fTOrb1yBFU",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "hamming_code",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 308
+  },
+  {
+   "id": "r_463c352e0b7d",
+   "title": "Computation Structures: Even More Memory Hierarchy",
+   "role": "video",
+   "ord": 278,
+   "url": "https://www.youtube.com/watch?v=5oOdsbRPb2Y",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "cache_memory",
+     "w": 0.5
+    },
+    {
+     "skill": "memory_hierarchy",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 429
+  },
+  {
+   "id": "r_0287c1ac7465",
+   "title": "Computation Structures: Example: Match Handler with OS (5:23)",
+   "role": "video",
+   "ord": 279,
+   "url": "https://www.youtube.com/watch?v=ckZo366TWGk",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "interrupts",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 324
+  },
+  {
+   "id": "r_29e6bf3f39a7",
+   "title": "Computation Structures: Example: Priorities in Action!",
+   "role": "video",
+   "ord": 280,
+   "url": "https://www.youtube.com/watch?v=aR6X3OUAKkI",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "interrupts",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 412
+  },
+  {
+   "id": "r_cea5ea594f7a",
+   "title": "Computation Structures: Exceptions (6:04)",
+   "role": "video",
+   "ord": 281,
+   "url": "https://www.youtube.com/watch?v=QBcQJdJk9r8",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "interrupts",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 365
+  },
+  {
+   "id": "r_8398fc1ec4fe",
+   "title": "Computation Structures: Exceptions and Interrupts",
+   "role": "video",
+   "ord": 282,
+   "url": "https://www.youtube.com/watch?v=iQR_6f5Jdns",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "interrupts",
+     "w": 0.5
+    },
+    {
+     "skill": "pipeline_basics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 319
+  },
+  {
+   "id": "r_aa1396d5ceef",
+   "title": "Computation Structures: Finite State Machines (5:56)",
+   "role": "video",
+   "ord": 283,
+   "url": "https://www.youtube.com/watch?v=5mJd--JCwBI",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fsm_design",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 356
+  },
+  {
+   "id": "r_dc9d37aed3af",
+   "title": "Computation Structures: Fixed-length Encodings (5:51)",
+   "role": "video",
+   "ord": 284,
+   "url": "https://www.youtube.com/watch?v=cVEj5p9GiBA",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "codes_bcd_gray_parity",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 350
+  },
+  {
+   "id": "r_6a1643b97ace",
+   "title": "Computation Structures: FSM States (3:45)",
+   "role": "video",
+   "ord": 285,
+   "url": "https://www.youtube.com/watch?v=aheyquidLO8",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fsm_design",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 225
+  },
+  {
+   "id": "r_a8b6b0d1c7f6",
+   "title": "Computation Structures: Handling Illegal Instructions",
+   "role": "video",
+   "ord": 286,
+   "url": "https://www.youtube.com/watch?v=usMPXTDOIn0",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "interrupts",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 448
+  },
+  {
+   "id": "r_8c4685120fe9",
+   "title": "Computation Structures: Huffman Code (1:20)",
+   "role": "video",
+   "ord": 287,
+   "url": "https://www.youtube.com/watch?v=JuvrTQapI_k",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "huffman_encoding",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 79
+  },
+  {
+   "id": "r_5506a1e038ef",
+   "title": "Computation Structures: Huffman's Algorithm (2:09)",
+   "role": "video",
+   "ord": 288,
+   "url": "https://www.youtube.com/watch?v=f866lUTRXE4",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "huffman_encoding",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 128
+  },
+  {
+   "id": "r_a84f99a45bd8",
+   "title": "Computation Structures: Improving Beta Performance",
+   "role": "video",
+   "ord": 289,
+   "url": "https://www.youtube.com/watch?v=IE9cFQ9b33U",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "pipeline_basics",
+     "w": 0.7
+    },
+    {
+     "skill": "cpu_performance_power",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 590
+  },
+  {
+   "id": "r_3c8bf7ff920b",
+   "title": "Computation Structures: Instruction Macros (7:39)",
+   "role": "video",
+   "ord": 290,
+   "url": "https://www.youtube.com/watch?v=ffgPLOLPCYU",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "assembly_basics",
+     "w": 0.6
+    },
+    {
+     "skill": "byte_ordering_endianness",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 459
+  },
+  {
+   "id": "r_389b875f12fe",
+   "title": "Computation Structures: Instruction-level Parallelism",
+   "role": "video",
+   "ord": 291,
+   "url": "https://www.youtube.com/watch?v=IK9OVbj_Ir0",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "cpu_performance_power",
+     "w": 0.5
+    },
+    {
+     "skill": "pipeline_basics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 838
+  },
+  {
+   "id": "r_6aaa03d41e63",
+   "title": "Computation Structures: Interprocess Communication",
+   "role": "video",
+   "ord": 293,
+   "url": "https://www.youtube.com/watch?v=Y_PNOmL_yqY",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_processes_and_threads",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 541
+  },
+  {
+   "id": "r_e17de234ff69",
+   "title": "Computation Structures: Intro to Assembly Language (8:13)",
+   "role": "video",
+   "ord": 294,
+   "url": "https://www.youtube.com/watch?v=j35fYO_ASeY",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "instruction_codes_formats",
+     "w": 0.5
+    },
+    {
+     "skill": "computer_registers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 493
+  },
+  {
+   "id": "r_da421332f0d2",
+   "title": "Computation Structures: Inverting Logic (7:26)",
+   "role": "video",
+   "ord": 295,
+   "url": "https://www.youtube.com/watch?v=Z8jR--1_2e4",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "logic_gates",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 446
+  },
+  {
+   "id": "r_a41ce7a6da8e",
+   "title": "Computation Structures: Jumps (3:24)",
+   "role": "video",
+   "ord": 296,
+   "url": "https://www.youtube.com/watch?v=3VGZANOQXAM",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "mips_branches_procedures",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 205
+  },
+  {
+   "id": "r_326bb24b55cb",
+   "title": "Computation Structures: Jumps and Branches (7:46)",
+   "role": "video",
+   "ord": 297,
+   "url": "https://www.youtube.com/watch?v=v-5w8ZDIa4w",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "mips_branches_procedures",
+     "w": 0.5
+    },
+    {
+     "skill": "single_cycle_datapath",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 467
+  },
+  {
+   "id": "r_f1ee61310e18",
+   "title": "Computation Structures: Karnaugh Maps (10:57)",
+   "role": "video",
+   "ord": 298,
+   "url": "https://www.youtube.com/watch?v=VdRC2raV8fA",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "kmap_minimization",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 657
+  },
+  {
+   "id": "r_170bfa751991",
+   "title": "Computation Structures: Latency and Throughput (6:17)",
+   "role": "video",
+   "ord": 299,
+   "url": "https://www.youtube.com/watch?v=3HIV4MnLGCw",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "pipeline_basics",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 377
+  },
+  {
+   "id": "r_6826d0ae9fba",
+   "title": "Computation Structures: Lenient Gates (4:21)",
+   "role": "video",
+   "ord": 300,
+   "url": "https://www.youtube.com/watch?v=EnmOjVUSfdY",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "gate_delay_simulation",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 261
+  },
+  {
+   "id": "r_a443519e6433",
+   "title": "Computation Structures: Load and Store (4:34)",
+   "role": "video",
+   "ord": 301,
+   "url": "https://www.youtube.com/watch?v=RFu2N_6lkmw",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "mips_arithmetic_memory",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 275
+  },
+  {
+   "id": "r_9fc41c2c17e4",
+   "title": "Computation Structures: Logic Simplification (5:00)",
+   "role": "video",
+   "ord": 302,
+   "url": "https://www.youtube.com/watch?v=r6Tk1-jZxzg",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "boolean_algebra_laws",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 300
+  },
+  {
+   "id": "r_a067dff47d59",
+   "title": "Computation Structures: Memory Access (2:56)",
+   "role": "video",
+   "ord": 303,
+   "url": "https://www.youtube.com/watch?v=S1PUUyVdC9M",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "mips_arithmetic_memory",
+     "w": 0.7
+    },
+    {
+     "skill": "addressing_modes",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 176
+  },
+  {
+   "id": "r_2a783ebd3d8b",
+   "title": "Computation Structures: Memory Technologies (4:16)",
+   "role": "video",
+   "ord": 304,
+   "url": "https://www.youtube.com/watch?v=6OKvJRyeKUQ",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "memory_hierarchy",
+     "w": 0.6
+    },
+    {
+     "skill": "ram_rom_types",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 256
+  },
+  {
+   "id": "r_ddb8da98c41d",
+   "title": "Computation Structures: MMU Improvements",
+   "role": "video",
+   "ord": 305,
+   "url": "https://www.youtube.com/watch?v=-OduZBd1aHw",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_memory_management",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 453
+  },
+  {
+   "id": "r_35aa49ae2068",
+   "title": "Computation Structures: Multiplexers (3:14)",
+   "role": "video",
+   "ord": 309,
+   "url": "https://www.youtube.com/watch?v=BZX8qSrMNyo",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "mux_demux",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 194
+  },
+  {
+   "id": "r_c8256d089e45",
+   "title": "Computation Structures: Multiplier Tradeoffs (5:13)",
+   "role": "video",
+   "ord": 310,
+   "url": "https://www.youtube.com/watch?v=r3c31nh_iOc",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "pipeline_basics",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 313
+  },
+  {
+   "id": "r_9afb86cd62e4",
+   "title": "Computation Structures: Non-volatile Storage; Using the Hierarchy (8:43)",
+   "role": "video",
+   "ord": 311,
+   "url": "https://www.youtube.com/watch?v=zvQPV1j7SSU",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "memory_hierarchy",
+     "w": 0.5
+    },
+    {
+     "skill": "ram_rom_types",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 523
+  },
+  {
+   "id": "r_c650d58732d3",
+   "title": "Computation Structures: OS Device Handlers",
+   "role": "video",
+   "ord": 313,
+   "url": "https://www.youtube.com/watch?v=8MWU1PxvaDY",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "interrupts",
+     "w": 0.6
+    },
+    {
+     "skill": "io_subsystem_design",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 368
+  },
+  {
+   "id": "r_a9181d9c30ee",
+   "title": "Computation Structures: Page Faults",
+   "role": "video",
+   "ord": 314,
+   "url": "https://www.youtube.com/watch?v=RrZ8-1w7iok",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_memory_management",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 408
+  },
+  {
+   "id": "r_3d17b550d2e8",
+   "title": "Computation Structures: Part 1 Wrap-up (3:02)",
+   "role": "video",
+   "ord": 315,
+   "url": "https://www.youtube.com/watch?v=UuUPG_amkWc",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "logic_gates",
+     "w": 0.3
+    },
+    {
+     "skill": "latches_flipflops",
+     "w": 0.2
+    },
+    {
+     "skill": "hamming_code",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 182
+  },
+  {
+   "id": "r_f9a287d14a9f",
+   "title": "Computation Structures: Pipelined Beta",
+   "role": "video",
+   "ord": 316,
+   "url": "https://www.youtube.com/watch?v=6mS1BHgm4u8",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "pipeline_basics",
+     "w": 0.5
+    },
+    {
+     "skill": "data_hazards_forwarding",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 610
+  },
+  {
+   "id": "r_318ed0bda126",
+   "title": "Computation Structures: Pipelined Circuits (6:11)",
+   "role": "video",
+   "ord": 317,
+   "url": "https://www.youtube.com/watch?v=56QUjMD3xoI",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "pipeline_basics",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 371
+  },
+  {
+   "id": "r_865050e3cbf9",
+   "title": "Computation Structures: Pipelining Methodology (5:59)",
+   "role": "video",
+   "ord": 318,
+   "url": "https://www.youtube.com/watch?v=LW-8wbtPQIE",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "pipeline_basics",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 359
+  },
+  {
+   "id": "r_5658ca9eedca",
+   "title": "Computation Structures: Pipelining Summary",
+   "role": "video",
+   "ord": 319,
+   "url": "https://www.youtube.com/watch?v=p2j16ebu14U",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "data_hazards_forwarding",
+     "w": 0.4
+    },
+    {
+     "skill": "control_hazards_branch_prediction",
+     "w": 0.4
+    },
+    {
+     "skill": "pipeline_basics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 116
+  },
+  {
+   "id": "r_a888c3335823",
+   "title": "Computation Structures: Point-to-point Communication",
+   "role": "video",
+   "ord": 320,
+   "url": "https://www.youtube.com/watch?v=B7F6vh_plHw",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_osi_model",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 406
+  },
+  {
+   "id": "r_d968c202151d",
+   "title": "Computation Structures: Procedures (10:04)",
+   "role": "video",
+   "ord": 322,
+   "url": "https://www.youtube.com/watch?v=ZUWb9HHXGHM",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "mips_branches_procedures",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 604
+  },
+  {
+   "id": "r_0b5213011dfe",
+   "title": "Computation Structures: Processes",
+   "role": "video",
+   "ord": 323,
+   "url": "https://www.youtube.com/watch?v=UW9k06c63ts",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_processes_and_threads",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 516
+  },
+  {
+   "id": "r_ffbfb30201f9",
+   "title": "Computation Structures: Programmable Datapaths (4:50)",
+   "role": "video",
+   "ord": 324,
+   "url": "https://www.youtube.com/watch?v=781P9Ixmi0g",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fsm_design",
+     "w": 0.5
+    },
+    {
+     "skill": "von_neumann_components",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 296
+  },
+  {
+   "id": "r_c474a8bdea7f",
+   "title": "Computation Structures: Read-only Memories (5:38)",
+   "role": "video",
+   "ord": 326,
+   "url": "https://www.youtube.com/watch?v=58edfKe-LO8",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "programmable_logic_devices",
+     "w": 0.6
+    },
+    {
+     "skill": "encoders_decoders",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 338
+  },
+  {
+   "id": "r_42634fba4f1c",
+   "title": "Computation Structures: Real Time (5:47)",
+   "role": "video",
+   "ord": 327,
+   "url": "https://www.youtube.com/watch?v=7dhuZ6V9tcY",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_operating_systems_scheduling",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 347
+  },
+  {
+   "id": "r_5c6c624b841c",
+   "title": "Computation Structures: Recap: Virtual Memory",
+   "role": "video",
+   "ord": 328,
+   "url": "https://www.youtube.com/watch?v=muLn57VrGAA",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_memory_management",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 297
+  },
+  {
+   "id": "r_da174e2dd678",
+   "title": "Computation Structures: Roboant Example (5:33)",
+   "role": "video",
+   "ord": 329,
+   "url": "https://www.youtube.com/watch?v=luHnuoDkAtU",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fsm_design",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 333
+  },
+  {
+   "id": "r_a2439b734ee8",
+   "title": "Computation Structures: Semaphore Implementation (4:16)",
+   "role": "video",
+   "ord": 331,
+   "url": "https://www.youtube.com/watch?v=VxVF6QzwtwI",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_concurrency_semaphores",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 256
+  },
+  {
+   "id": "r_605f55d13a2b",
+   "title": "Computation Structures: Semaphores (7:31)",
+   "role": "video",
+   "ord": 332,
+   "url": "https://www.youtube.com/watch?v=70auqrv84y8",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_concurrency_semaphores",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 451
+  },
+  {
+   "id": "r_4c69e6dc1188",
+   "title": "Computation Structures: Sequential Circuit Timing (6:52)",
+   "role": "video",
+   "ord": 333,
+   "url": "https://www.youtube.com/watch?v=3LQUrpSADx8",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "sequential_timing",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 412
+  },
+  {
+   "id": "r_7a72714d4ccf",
+   "title": "Computation Structures: Shared Memory &amp; Caches",
+   "role": "video",
+   "ord": 334,
+   "url": "https://www.youtube.com/watch?v=IbKCGrVGpco",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "cache_write_policy",
+     "w": 0.6
+    },
+    {
+     "skill": "cache_basics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 351
+  },
+  {
+   "id": "r_e45ecb06a32f",
+   "title": "Computation Structures: Signed Integers: 2's complement (4:34)",
+   "role": "video",
+   "ord": 335,
+   "url": "https://www.youtube.com/watch?v=RbJV-g9Lob8",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "signed_number_representation",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 274
+  },
+  {
+   "id": "r_b9f5d14d0301",
+   "title": "Computation Structures: SRAM (6:58)",
+   "role": "video",
+   "ord": 336,
+   "url": "https://www.youtube.com/watch?v=GBL28_Tw6UQ",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "ram_rom_types",
+     "w": 0.6
+    },
+    {
+     "skill": "memory_hierarchy",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 419
+  },
+  {
+   "id": "r_168268b0c86a",
+   "title": "Computation Structures: Stack Detective (5:57)",
+   "role": "video",
+   "ord": 337,
+   "url": "https://www.youtube.com/watch?v=xd35dftjRrc",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "recursion_call_stack",
+     "w": 0.6
+    },
+    {
+     "skill": "mips_branches_procedures",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 357
+  },
+  {
+   "id": "r_1c5ea020906f",
+   "title": "Computation Structures: Stack Frame Organization (5:49)",
+   "role": "video",
+   "ord": 338,
+   "url": "https://www.youtube.com/watch?v=00KTZ7t_rWw",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "mips_branches_procedures",
+     "w": 0.7
+    },
+    {
+     "skill": "recursion_call_stack",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 349
+  },
+  {
+   "id": "r_bbba51e6998d",
+   "title": "Computation Structures: State Transition Diagrams (11:18)",
+   "role": "video",
+   "ord": 339,
+   "url": "https://www.youtube.com/watch?v=UDow47-q5KI",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fsm_design",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 679
+  },
+  {
+   "id": "r_bbd8131e9502",
+   "title": "Computation Structures: Storage (6:37)",
+   "role": "video",
+   "ord": 340,
+   "url": "https://www.youtube.com/watch?v=JSm74ghAvJc",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "risc_vs_cisc",
+     "w": 0.4
+    },
+    {
+     "skill": "computer_registers",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 397
+  },
+  {
+   "id": "r_67240ea862fc",
+   "title": "Computation Structures: Strong Priorities (7:56)",
+   "role": "video",
+   "ord": 341,
+   "url": "https://www.youtube.com/watch?v=PmOq8G_hs4o",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "interrupts",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 477
+  },
+  {
+   "id": "r_e18ad4382298",
+   "title": "Computation Structures: Sum of Products (9:38)",
+   "role": "video",
+   "ord": 342,
+   "url": "https://www.youtube.com/watch?v=1eIFnKOZ-oY",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "sop_pos_forms",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 578
+  },
+  {
+   "id": "r_cece8921af69",
+   "title": "Computation Structures: Summary (3:42)",
+   "role": "video",
+   "ord": 343,
+   "url": "https://www.youtube.com/watch?v=ff2hWbJAipY",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "single_cycle_datapath",
+     "w": 0.5
+    },
+    {
+     "skill": "hardwired_control",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 223
+  },
+  {
+   "id": "r_408b21baa7d8",
+   "title": "Computation Structures: Supervisor Calls",
+   "role": "video",
+   "ord": 344,
+   "url": "https://www.youtube.com/watch?v=Ykep0YaxgYw",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_processes_and_threads",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 412
+  },
+  {
+   "id": "r_52ca45dc1ab7",
+   "title": "Computation Structures: SVCs for Input/Output (8:52)",
+   "role": "video",
+   "ord": 345,
+   "url": "https://www.youtube.com/watch?v=LWE5p2sCI6o",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "programmed_io",
+     "w": 0.5
+    },
+    {
+     "skill": "interrupts",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 533
+  },
+  {
+   "id": "r_4c8848da3a24",
+   "title": "Computation Structures: System-level Interconnect",
+   "role": "video",
+   "ord": 347,
+   "url": "https://www.youtube.com/watch?v=K1dbnQDAG8Q",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "buses",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 237
+  },
+  {
+   "id": "r_fc62cca29b0d",
+   "title": "Computation Structures: The Locality Principle (7:12)",
+   "role": "video",
+   "ord": 349,
+   "url": "https://www.youtube.com/watch?v=M-ZgVhzvh24",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "memory_hierarchy",
+     "w": 0.7
+    },
+    {
+     "skill": "cache_basics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 433
+  },
+  {
+   "id": "r_83ad437cf8dc",
+   "title": "Computation Structures: The von Neumann Model (10:29)",
+   "role": "video",
+   "ord": 350,
+   "url": "https://www.youtube.com/watch?v=H0xGKKpKaRE",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "von_neumann_components",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 629
+  },
+  {
+   "id": "r_b12c677d3b74",
+   "title": "Computation Structures: Thread-level Parallelism",
+   "role": "video",
+   "ord": 351,
+   "url": "https://www.youtube.com/watch?v=y5gPFB6uiYA",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_concurrency_multithreading",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 317
+  },
+  {
+   "id": "r_fc12a08db594",
+   "title": "Computation Structures: Timesharing",
+   "role": "video",
+   "ord": 352,
+   "url": "https://www.youtube.com/watch?v=R7U0Xezxo_0",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "interrupts",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 625
+  },
+  {
+   "id": "r_9c52e09975ff",
+   "title": "Computation Structures: Timing Example (3:28)",
+   "role": "video",
+   "ord": 353,
+   "url": "https://www.youtube.com/watch?v=TSmui37yrL8",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "sequential_timing",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 208
+  },
+  {
+   "id": "r_1301a0bf5f7a",
+   "title": "Computation Structures: Useful Logic Gates (5:56)",
+   "role": "video",
+   "ord": 355,
+   "url": "https://www.youtube.com/watch?v=3YjMdixww4c",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "logic_gates",
+     "w": 0.7
+    },
+    {
+     "skill": "boolean_algebra_laws",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 356
+  },
+  {
+   "id": "r_d955a9c1c33c",
+   "title": "Computation Structures: Using Voltages Digitally (4:28)",
+   "role": "video",
+   "ord": 356,
+   "url": "https://www.youtube.com/watch?v=OaT9zGXjAmQ",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "digital_vs_analog",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 268
+  },
+  {
+   "id": "r_885f602ef4c3",
+   "title": "Computation Structures: Variable-length Encoding (3:40)",
+   "role": "video",
+   "ord": 357,
+   "url": "https://www.youtube.com/watch?v=wPwWtFMkxLo",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "huffman_encoding",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 219
+  },
+  {
+   "id": "r_ca8ebab831cb",
+   "title": "Computation Structures: Weak Priorities (5:10)",
+   "role": "video",
+   "ord": 360,
+   "url": "https://www.youtube.com/watch?v=dLeI7A7VezQ",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "interrupts",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 311
+  },
+  {
+   "id": "r_aac13181f6b5",
+   "title": "Computation Structures: Worked Example: Beta Assembly",
+   "role": "video",
+   "ord": 370,
+   "url": "https://www.youtube.com/watch?v=M278hILkZlE",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "assembly_basics",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 425
+  },
+  {
+   "id": "r_c53827f0c008",
+   "title": "Computation Structures: Worked Example: Beta Control Signals",
+   "role": "video",
+   "ord": 371,
+   "url": "https://www.youtube.com/watch?v=b-jgbeTojrk",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "hardwired_control",
+     "w": 0.6
+    },
+    {
+     "skill": "instruction_cycle",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 730
+  },
+  {
+   "id": "r_1c1ed22f1944",
+   "title": "Computation Structures: Worked Example: Cache Benefits",
+   "role": "video",
+   "ord": 372,
+   "url": "https://www.youtube.com/watch?v=gxU2Eo3oBPg",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "cache_mapping",
+     "w": 0.5
+    },
+    {
+     "skill": "cache_replacement",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 860
+  },
+  {
+   "id": "r_5c8c08bf1851",
+   "title": "Computation Structures: Worked Example: Caches",
+   "role": "video",
+   "ord": 373,
+   "url": "https://www.youtube.com/watch?v=v2X-sTKCVMs",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "cache_mapping",
+     "w": 0.6
+    },
+    {
+     "skill": "cache_basics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 791
+  },
+  {
+   "id": "r_23b7ebc2c6d7",
+   "title": "Computation Structures: Worked Example: Compilers",
+   "role": "video",
+   "ord": 377,
+   "url": "https://www.youtube.com/watch?v=5BRcFgMJLCs",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "assembly_basics",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 569
+  },
+  {
+   "id": "r_bc5b38e8bd82",
+   "title": "Computation Structures: Worked Example: Devices and Interrupts",
+   "role": "video",
+   "ord": 378,
+   "url": "https://www.youtube.com/watch?v=0aMDzMhf528",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "interrupts",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 403
+  },
+  {
+   "id": "r_2168114abc2a",
+   "title": "Computation Structures: Worked Example: Error Correction",
+   "role": "video",
+   "ord": 379,
+   "url": "https://www.youtube.com/watch?v=2IQxigpPMns",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "hamming_code",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 348
+  },
+  {
+   "id": "r_b3e4b446bbed",
+   "title": "Computation Structures: Worked Example: FSM Implementation",
+   "role": "video",
+   "ord": 380,
+   "url": "https://www.youtube.com/watch?v=Z3-WzUhl9nQ",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fsm_design",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 211
+  },
+  {
+   "id": "r_18538a13ddd2",
+   "title": "Computation Structures: Worked Example: FSM States and Transitions",
+   "role": "video",
+   "ord": 381,
+   "url": "https://www.youtube.com/watch?v=Sj18t7hdbt8",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "moore_mealy",
+     "w": 0.7
+    },
+    {
+     "skill": "fsm_design",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 378
+  },
+  {
+   "id": "r_6b9df436dbb9",
+   "title": "Computation Structures: Worked Example: Gates and Boolean Logic",
+   "role": "video",
+   "ord": 382,
+   "url": "https://www.youtube.com/watch?v=zZfr7Zqfqm4",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "logic_gates",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 471
+  },
+  {
+   "id": "r_ab29e89e960c",
+   "title": "Computation Structures: Worked Example: Huffman Encoding",
+   "role": "video",
+   "ord": 383,
+   "url": "https://www.youtube.com/watch?v=cTU43KgGLFw",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "huffman_encoding",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 389
+  },
+  {
+   "id": "r_d28dfbb92d27",
+   "title": "Computation Structures: Worked Example: Karnaugh Maps",
+   "role": "video",
+   "ord": 384,
+   "url": "https://www.youtube.com/watch?v=tjIFsdM-hBA",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "kmap_minimization",
+     "w": 0.8
+    },
+    {
+     "skill": "sop_pos_forms",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 219
+  },
+  {
+   "id": "r_9d59b4243e0e",
+   "title": "Computation Structures: Worked Example: Latch Implementation",
+   "role": "video",
+   "ord": 385,
+   "url": "https://www.youtube.com/watch?v=d4Auh7uWEjY",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "latches_flipflops",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 157
+  },
+  {
+   "id": "r_d1a3a56b6e25",
+   "title": "Computation Structures: Worked Example: Operating Systems",
+   "role": "video",
+   "ord": 386,
+   "url": "https://www.youtube.com/watch?v=jsJ0nR38zvo",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_processes_and_threads",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 436
+  },
+  {
+   "id": "r_4d3c73f5511a",
+   "title": "Computation Structures: Worked Example: Pipelining",
+   "role": "video",
+   "ord": 387,
+   "url": "https://www.youtube.com/watch?v=VdLJMPppocU",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "pipeline_basics",
+     "w": 0.6
+    },
+    {
+     "skill": "comparators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 505
+  },
+  {
+   "id": "r_9b614ed139d0",
+   "title": "Computation Structures: Worked Example: Pipelining 2",
+   "role": "video",
+   "ord": 388,
+   "url": "https://www.youtube.com/watch?v=hmPiuS0PqCs",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "pipeline_basics",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 373
+  },
+  {
+   "id": "r_22cda0d8ea3e",
+   "title": "Computation Structures: Worked Example: Procedures and Stacks",
+   "role": "video",
+   "ord": 389,
+   "url": "https://www.youtube.com/watch?v=YEZUywtDJQ4",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "mips_branches_procedures",
+     "w": 0.7
+    },
+    {
+     "skill": "recursion_call_stack",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 1201
+  },
+  {
+   "id": "r_24fc667a06de",
+   "title": "Computation Structures: Worked Example: Programmable Architectures",
+   "role": "video",
+   "ord": 390,
+   "url": "https://www.youtube.com/watch?v=O6yw1qkECig",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "single_cycle_datapath",
+     "w": 0.5
+    },
+    {
+     "skill": "alu_design",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 542
+  },
+  {
+   "id": "r_bfd814a9f913",
+   "title": "Computation Structures: Worked Example: Semaphores",
+   "role": "video",
+   "ord": 392,
+   "url": "https://www.youtube.com/watch?v=3KJeK-UUADA",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_concurrency_semaphores",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 452
+  },
+  {
+   "id": "r_ce8a12e4d6aa",
+   "title": "Computation Structures: Worked Example: Sequential Logic Timing",
+   "role": "video",
+   "ord": 393,
+   "url": "https://www.youtube.com/watch?v=LN0k-boDvOk",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "sequential_timing",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 212
+  },
+  {
+   "id": "r_19e98b25a999",
+   "title": "Computation Structures: Worked Example: Truth Tables",
+   "role": "video",
+   "ord": 395,
+   "url": "https://www.youtube.com/watch?v=VHVsCE9XmQk",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "sop_pos_forms",
+     "w": 0.6
+    },
+    {
+     "skill": "combinational_analysis_procedure",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 286
+  },
+  {
+   "id": "r_8a1cde09eb30",
+   "title": "Computation Structures: Worked Example: Two's Complement Addition",
+   "role": "video",
+   "ord": 396,
+   "url": "https://www.youtube.com/watch?v=ydboHy_yNts",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "signed_number_representation",
+     "w": 0.7
+    },
+    {
+     "skill": "binary_arithmetic",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 297
+  },
+  {
+   "id": "r_0f7524a8dee0",
+   "title": "Computation Structures: Worked Example: Two's Complement Representation",
+   "role": "video",
+   "ord": 397,
+   "url": "https://www.youtube.com/watch?v=m_G3z-C1C2g",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "signed_number_representation",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 349
+  },
+  {
+   "id": "r_376c4346f10f",
+   "title": "Computation Structures: Worked Example: Virtual Memory",
+   "role": "video",
+   "ord": 398,
+   "url": "https://www.youtube.com/watch?v=swdDzsfFflo",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_memory_management",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 669
+  },
+  {
+   "id": "r_f9d8107e3083",
+   "title": "Computation Structures: Write Strategies (4:16)",
+   "role": "video",
+   "ord": 399,
+   "url": "https://www.youtube.com/watch?v=nlKV2hX1AZs",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "cache_write_policy",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 282
+  },
+  {
+   "id": "r_dc4f73a05d9b",
+   "title": "beta_worksheet.pdf",
+   "role": "practice",
+   "ord": 400,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/beta_worksheet/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_dc4f73a05d9b",
+   "covers": [
+    {
+     "skill": "instruction_cycle",
+     "w": 0.4
+    },
+    {
+     "skill": "alu_design",
+     "w": 0.3
+    },
+    {
+     "skill": "instruction_codes_formats",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ea630f333cab",
+   "title": "caches_worksheet.pdf",
+   "role": "practice",
+   "ord": 401,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/caches_worksheet/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ea630f333cab",
+   "covers": [
+    {
+     "skill": "amat",
+     "w": 0.3
+    },
+    {
+     "skill": "cache_mapping",
+     "w": 0.3
+    },
+    {
+     "skill": "cache_write_policy",
+     "w": 0.2
+    },
+    {
+     "skill": "cache_replacement",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_217f292c6b3a",
+   "title": "cmos_worksheet.pdf",
+   "role": "practice",
+   "ord": 402,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/cmos_worksheet/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_217f292c6b3a",
+   "covers": [
+    {
+     "skill": "gate_delay_simulation",
+     "w": 0.6
+    },
+    {
+     "skill": "logic_gates",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3ba8b9188537",
+   "title": "combinational_worksheet.pdf",
+   "role": "practice",
+   "ord": 403,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/combinational_worksheet/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3ba8b9188537",
+   "covers": [
+    {
+     "skill": "kmap_minimization",
+     "w": 0.4
+    },
+    {
+     "skill": "sop_pos_forms",
+     "w": 0.3
+    },
+    {
+     "skill": "boolean_algebra_laws",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6d1821d8cbb6",
+   "title": "digital_worksheet.pdf",
+   "role": "practice",
+   "ord": 405,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/digital_worksheet/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6d1821d8cbb6",
+   "covers": [
+    {
+     "skill": "digital_vs_analog",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_03ddb5552196",
+   "title": "fsm_worksheet.pdf",
+   "role": "practice",
+   "ord": 406,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/fsm_worksheet/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_03ddb5552196",
+   "covers": [
+    {
+     "skill": "fsm_design",
+     "w": 0.4
+    },
+    {
+     "skill": "fsm_state_reduction",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3b6f2746c3c4",
+   "title": "information_worksheet.pdf",
+   "role": "practice",
+   "ord": 407,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/information_worksheet/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3b6f2746c3c4",
+   "covers": [
+    {
+     "skill": "huffman_encoding",
+     "w": 0.3
+    },
+    {
+     "skill": "hamming_code",
+     "w": 0.3
+    },
+    {
+     "skill": "signed_number_representation",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_15155b188283",
+   "title": "interrupts_worksheet.pdf",
+   "role": "practice",
+   "ord": 408,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/interrupts_worksheet/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_15155b188283",
+   "covers": [
+    {
+     "skill": "interrupts",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_96f464700401",
+   "title": "isa_worksheet.pdf",
+   "role": "practice",
+   "ord": 409,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/isa_worksheet/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_96f464700401",
+   "covers": [
+    {
+     "skill": "instruction_codes_formats",
+     "w": 0.6
+    },
+    {
+     "skill": "computer_registers",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3f661ac4c49e",
+   "title": "os_worksheet.pdf",
+   "role": "practice",
+   "ord": 410,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/os_worksheet/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3f661ac4c49e",
+   "covers": [
+    {
+     "skill": "x_processes_and_threads",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_87defcee2dc0",
+   "title": "pipelined_worksheet.pdf",
+   "role": "practice",
+   "ord": 411,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/pipelined_worksheet/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_87defcee2dc0",
+   "covers": [
+    {
+     "skill": "pipeline_basics",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_63c053e2bf20",
+   "title": "pipelinedbeta_worksheet.pdf",
+   "role": "practice",
+   "ord": 412,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/pipelinedbeta_worksheet/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_63c053e2bf20",
+   "covers": [
+    {
+     "skill": "data_hazards_forwarding",
+     "w": 0.4
+    },
+    {
+     "skill": "control_hazards_branch_prediction",
+     "w": 0.3
+    },
+    {
+     "skill": "pipeline_basics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_84be34d64ce6",
+   "title": "procedures_worksheet.pdf",
+   "role": "practice",
+   "ord": 413,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/procedures_worksheet/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_84be34d64ce6",
+   "covers": [
+    {
+     "skill": "mips_branches_procedures",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d056f1105d39",
+   "title": "sequential_worksheet.pdf",
+   "role": "practice",
+   "ord": 414,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/sequential_worksheet/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d056f1105d39",
+   "covers": [
+    {
+     "skill": "sequential_timing",
+     "w": 0.6
+    },
+    {
+     "skill": "latches_flipflops",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2a984702fd1e",
+   "title": "synchronization_worksheet.pdf",
+   "role": "practice",
+   "ord": 415,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/synchronization_worksheet/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2a984702fd1e",
+   "covers": [
+    {
+     "skill": "x_concurrency_semaphores",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_460ec524d424",
+   "title": "vm_worksheet.pdf",
+   "role": "practice",
+   "ord": 416,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/vm_worksheet/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_460ec524d424",
+   "covers": [
+    {
+     "skill": "x_memory_management",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d2f4c9262065",
+   "title": "caches_answers.pdf",
+   "role": "practice",
+   "ord": 418,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/caches_answers/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d2f4c9262065",
+   "covers": [
+    {
+     "skill": "amat",
+     "w": 0.3
+    },
+    {
+     "skill": "cache_mapping",
+     "w": 0.3
+    },
+    {
+     "skill": "cache_write_policy",
+     "w": 0.2
+    },
+    {
+     "skill": "cache_replacement",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_796f0e9dfc9c",
+   "title": "fsm_answers.pdf",
+   "role": "practice",
+   "ord": 423,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/fsm_answers/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_796f0e9dfc9c",
+   "covers": [
+    {
+     "skill": "fsm_design",
+     "w": 0.4
+    },
+    {
+     "skill": "fsm_state_reduction",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0b5b7632c55b",
+   "title": "isa_answers.pdf",
+   "role": "practice",
+   "ord": 426,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/isa_answers/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0b5b7632c55b",
+   "covers": [
+    {
+     "skill": "instruction_codes_formats",
+     "w": 0.6
+    },
+    {
+     "skill": "computer_registers",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8e339d04f595",
+   "title": "pipelined_answers.pdf",
+   "role": "practice",
+   "ord": 428,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/pipelined_answers/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8e339d04f595",
+   "covers": [
+    {
+     "skill": "pipeline_basics",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f8d811fe9584",
+   "title": "pipelinedbeta_answers.pdf",
+   "role": "practice",
+   "ord": 429,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/pipelinedbeta_answers/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f8d811fe9584",
+   "covers": [
+    {
+     "skill": "data_hazards_forwarding",
+     "w": 0.4
+    },
+    {
+     "skill": "control_hazards_branch_prediction",
+     "w": 0.3
+    },
+    {
+     "skill": "pipeline_basics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d135efe7ae49",
+   "title": "procedures_answers.pdf",
+   "role": "practice",
+   "ord": 430,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/procedures_answers/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d135efe7ae49",
+   "covers": [
+    {
+     "skill": "mips_branches_procedures",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_deb5e3507909",
+   "title": "vm_answers.pdf",
+   "role": "practice",
+   "ord": 432,
+   "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/vm_answers/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_deb5e3507909",
+   "covers": [
+    {
+     "skill": "x_memory_management",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

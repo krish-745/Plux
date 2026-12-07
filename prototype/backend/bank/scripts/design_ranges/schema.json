@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Canvas design check export v1",
+  "type": "object",
+  "required": ["version", "tokens", "frames", "components"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {"const": 1},
+    "tokens": {
+      "type": "object",
+      "propertyNames": {"pattern": "^[a-z][a-z0-9_-]*$"},
+      "additionalProperties": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"}
+    },
+    "frames": {"type": "array", "items": {"$ref": "#/$defs/frame"}},
+    "components": {"type": "array", "items": {"$ref": "#/$defs/component"}}
+  },
+  "$defs": {
+    "id": {"type": "string", "minLength": 1},
+    "size": {"type": "number", "minimum": 0.01, "maximum": 1000000},
+    "coordinate": {"type": "number", "minimum": -1000000, "maximum": 1000000},
+    "spacing": {"type": "array", "items": {"type": "number", "minimum": 0, "maximum": 1000000}},
+    "paint": {"type": "string", "minLength": 1},
+    "surface": {
+      "type": "object",
+      "required": ["fill", "spacing", "layers"],
+      "properties": {
+        "fill": {"$ref": "#/$defs/paint"},
+        "spacing": {"$ref": "#/$defs/spacing"},
+        "layers": {"type": "array"}
+      }
+    },
+    "frame": {
+      "$ref": "#/$defs/surface",
+      "required": ["id"],
+      "unevaluatedProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "layers": {
+          "items": {"oneOf": [{"$ref": "#/$defs/layer"}, {"$ref": "#/$defs/instance"}]}
+        }
+      }
+    },
+    "variant": {
+      "$ref": "#/$defs/surface",
+      "unevaluatedProperties": false,
+      "properties": {"layers": {"items": {"$ref": "#/$defs/layer"}}}
+    },
+    "component": {
+      "type": "object",
+      "required": ["id", "kind", "width", "height", "variants"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "kind": {"enum": ["button", "input"]},
+        "width": {"$ref": "#/$defs/size"},
+        "height": {"$ref": "#/$defs/size"},
+        "variants": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {"pattern": "^[a-z][a-z0-9_-]*$"},
+          "additionalProperties": {"$ref": "#/$defs/variant"}
+        }
+      }
+    },
+    "position": {
+      "type": "object",
+      "required": ["id", "x", "y"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "x": {"$ref": "#/$defs/coordinate"},
+        "y": {"$ref": "#/$defs/coordinate"}
+      }
+    },
+    "instance": {
+      "$ref": "#/$defs/position",
+      "required": ["kind", "component_ref", "variant"],
+      "unevaluatedProperties": false,
+      "properties": {
+        "kind": {"const": "instance"},
+        "component_ref": {"$ref": "#/$defs/id"},
+        "variant": {"$ref": "#/$defs/id"}
+      }
+    },
+    "layer": {
+      "$ref": "#/$defs/position",
+      "required": ["kind"],
+      "unevaluatedProperties": false,
+      "oneOf": [
+        {
+          "required": ["role", "text", "size", "line_height", "weight", "color"],
+          "properties": {
+            "kind": {"const": "text"},
+            "role": {"enum": ["body", "label", "heading"]},
+            "text": {"type": "string", "pattern": "\\S"},
+            "size": {"$ref": "#/$defs/size"},
+            "line_height": {"$ref": "#/$defs/size"},
+            "weight": {"type": "integer", "minimum": 1, "maximum": 1000},
+            "color": {"$ref": "#/$defs/paint"},
+            "fill": {"$ref": "#/$defs/paint"}
+          }
+        },
+        {
+          "required": ["fill", "width", "height"],
+          "properties": {
+            "kind": {"enum": ["target", "rect"]},
+            "fill": {"$ref": "#/$defs/paint"},
+            "width": {"$ref": "#/$defs/size"},
+            "height": {"$ref": "#/$defs/size"}
+          }
+        }
+      ]
+    }
+  }
+}

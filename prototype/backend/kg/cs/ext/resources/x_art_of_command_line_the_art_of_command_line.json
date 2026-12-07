@@ -1,0 +1,38 @@
+{
+ "course": {
+  "id": "x_art_of_command_line_the_art_of_command_line",
+  "name": "The Art of Command Line",
+  "url": null,
+  "licence": null,
+  "item": "art_of_command_line:the-art-of-command-line"
+ },
+ "resources": [
+  {
+   "id": "r_4d2d70679c81",
+   "title": "README",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/jlevy/the-art-of-command-line/blob/6b50745d2e788add2e8f1ed29010e72659a9a074/README.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_4d2d70679c81",
+   "covers": [
+    {
+     "skill": "x_bash_scripting",
+     "w": 0.4
+    },
+    {
+     "skill": "x_linux_and_shell_processes",
+     "w": 0.3
+    },
+    {
+     "skill": "unix_filesystem_basics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "course": {
+  "id": "x_wikipedia_glossary_r2_d3",
+  "name": "Wikipedia glossary R2 (D3 - Operating systems)",
+  "item": "wikipedia:glossary_r2_d3"
+ },
+ "resources": [
+  {
+   "id": "r_74f4903e76fa",
+   "title": "Deadlock (computer science)",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://en.wikipedia.org/wiki/Deadlock_(computer_science)",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": "xsrc_74f4903e76fa",
+   "covers": [
+    {
+     "skill": "deadlock_conditions",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "r_cfcdc95c465c",
+   "title": "Virtual memory",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://en.wikipedia.org/wiki/Virtual_memory",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": "xsrc_cfcdc95c465c",
+   "covers": [
+    {
+     "skill": "page_replacement",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ]
+}

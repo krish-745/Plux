@@ -1,0 +1,6765 @@
+{
+ "course": {
+  "id": "x_exercism_problem_specifications",
+  "name": "Exercism problem specifications",
+  "url": null,
+  "licence": null,
+  "item": "exercism:problem-specifications"
+ },
+ "resources": [
+  {
+   "id": "r_c19ea3a93d9c",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 1,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/accumulate/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_c19ea3a93d9c",
+   "covers": [
+    {
+     "skill": "higher_order_functions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_77f023722b03",
+   "title": "description",
+   "role": "practice",
+   "ord": 2,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/accumulate/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_77f023722b03",
+   "covers": [
+    {
+     "skill": "higher_order_functions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_009b8ae28b22",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 4,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/acronym/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_009b8ae28b22",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_772c1af1c2bd",
+   "title": "description",
+   "role": "practice",
+   "ord": 5,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/acronym/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_772c1af1c2bd",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b8d5b6ba1b57",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 7,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/affine-cipher/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_b8d5b6ba1b57",
+   "covers": [
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.5
+    },
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fc4a38507a3a",
+   "title": "description",
+   "role": "practice",
+   "ord": 8,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/affine-cipher/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_fc4a38507a3a",
+   "covers": [
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.5
+    },
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0c26c0fd4ba9",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 10,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/all-your-base/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_0c26c0fd4ba9",
+   "covers": [
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.6
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_082c4a397183",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 11,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/all-your-base/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_082c4a397183",
+   "covers": [
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.6
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3d008d3f661f",
+   "title": "introduction",
+   "role": "practice",
+   "ord": 12,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/all-your-base/introduction.md",
+   "licence": "MIT",
+   "from_source": "xsrc_3d008d3f661f",
+   "covers": [
+    {
+     "skill": "c_bitwise_operators",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3d75ba360afd",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 14,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/allergies/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_3d75ba360afd",
+   "covers": [
+    {
+     "skill": "c_bitwise_operators",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_90b620aa23a9",
+   "title": "description",
+   "role": "practice",
+   "ord": 15,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/allergies/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_90b620aa23a9",
+   "covers": [
+    {
+     "skill": "c_bitwise_operators",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_334856909520",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 17,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/alphametics/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_334856909520",
+   "covers": [
+    {
+     "skill": "x_recursion_and_backtracking_sudoku",
+     "w": 0.5
+    },
+    {
+     "skill": "x_recursion_and_backtracking_subsets",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8f798632934c",
+   "title": "description",
+   "role": "practice",
+   "ord": 18,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/alphametics/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_8f798632934c",
+   "covers": [
+    {
+     "skill": "x_recursion_and_backtracking_sudoku",
+     "w": 0.5
+    },
+    {
+     "skill": "x_recursion_and_backtracking_subsets",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b2bd108a1da8",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 20,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/anagram/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_b2bd108a1da8",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dc5595b08571",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 21,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/anagram/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_dc5595b08571",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_417bb211f77d",
+   "title": "introduction",
+   "role": "practice",
+   "ord": 22,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/anagram/introduction.md",
+   "licence": "MIT",
+   "from_source": "xsrc_417bb211f77d",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e8567a19cfaa",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 24,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/armstrong-numbers/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_e8567a19cfaa",
+   "covers": [
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.5
+    },
+    {
+     "skill": "c_while_do_while",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b71552cf5576",
+   "title": "description",
+   "role": "practice",
+   "ord": 25,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/armstrong-numbers/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_b71552cf5576",
+   "covers": [
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.5
+    },
+    {
+     "skill": "c_while_do_while",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f5e7f43f7996",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 27,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/atbash-cipher/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_f5e7f43f7996",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bed40ef5a376",
+   "title": "description",
+   "role": "practice",
+   "ord": 28,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/atbash-cipher/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_bed40ef5a376",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6b44f34ae47f",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 30,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/baffling-birthdays/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_6b44f34ae47f",
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0a3726cb6259",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 31,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/baffling-birthdays/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_0a3726cb6259",
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_222d8908f8a3",
+   "title": "introduction",
+   "role": "practice",
+   "ord": 32,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/baffling-birthdays/introduction.md",
+   "licence": "MIT",
+   "from_source": "xsrc_222d8908f8a3",
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3aede4ade23e",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 34,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/bank-account/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_3aede4ade23e",
+   "covers": [
+    {
+     "skill": "oop_multithreading",
+     "w": 0.5
+    },
+    {
+     "skill": "pl_concurrency",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ad0c5ba4f4fe",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 35,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/bank-account/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_ad0c5ba4f4fe",
+   "covers": [
+    {
+     "skill": "oop_multithreading",
+     "w": 0.5
+    },
+    {
+     "skill": "pl_concurrency",
+     "w": 0.3
+    },
+    {
+     "skill": "getters_setters_invariants",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2e727a4587e1",
+   "title": "introduction",
+   "role": "practice",
+   "ord": 36,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/bank-account/introduction.md",
+   "licence": "MIT",
+   "from_source": "xsrc_2e727a4587e1",
+   "covers": [
+    {
+     "skill": "oop_multithreading",
+     "w": 0.5
+    },
+    {
+     "skill": "pl_concurrency",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4cbf75922517",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 38,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/beer-song/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_4cbf75922517",
+   "covers": [
+    {
+     "skill": "c_for_loop",
+     "w": 0.5
+    },
+    {
+     "skill": "c_formatted_io",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_74f85047feab",
+   "title": "description",
+   "role": "practice",
+   "ord": 39,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/beer-song/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_74f85047feab",
+   "covers": [
+    {
+     "skill": "c_formatted_io",
+     "w": 0.4
+    },
+    {
+     "skill": "c_for_loop",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_768ecb0aac4c",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 41,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/binary-search-tree/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_768ecb0aac4c",
+   "covers": [
+    {
+     "skill": "bst_search_insert",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f96d9e51481a",
+   "title": "description",
+   "role": "practice",
+   "ord": 42,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/binary-search-tree/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_f96d9e51481a",
+   "covers": [
+    {
+     "skill": "bst_search_insert",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d224e68b4351",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 44,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/binary-search/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_d224e68b4351",
+   "covers": [
+    {
+     "skill": "binary_search",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7040e8211325",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 45,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/binary-search/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_7040e8211325",
+   "covers": [
+    {
+     "skill": "binary_search",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ddcffe773f13",
+   "title": "introduction",
+   "role": "practice",
+   "ord": 46,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/binary-search/introduction.md",
+   "licence": "MIT",
+   "from_source": "xsrc_ddcffe773f13",
+   "covers": [
+    {
+     "skill": "binary_search",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_52b96f7ba20c",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 48,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/binary/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_52b96f7ba20c",
+   "covers": [
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.6
+    },
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_977316be91db",
+   "title": "description",
+   "role": "practice",
+   "ord": 49,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/binary/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_977316be91db",
+   "covers": [
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.6
+    },
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_02b79f535d76",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 51,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/bob/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_02b79f535d76",
+   "covers": [
+    {
+     "skill": "c_if_else",
+     "w": 0.5
+    },
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_810f3d27ac31",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 52,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/bob/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_810f3d27ac31",
+   "covers": [
+    {
+     "skill": "c_if_else",
+     "w": 0.5
+    },
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e5c393399421",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 58,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/bottle-song/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_e5c393399421",
+   "covers": [
+    {
+     "skill": "c_for_loop",
+     "w": 0.5
+    },
+    {
+     "skill": "c_formatted_io",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0e4fd6e0e839",
+   "title": "description",
+   "role": "practice",
+   "ord": 59,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/bottle-song/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_0e4fd6e0e839",
+   "covers": [
+    {
+     "skill": "c_for_loop",
+     "w": 0.5
+    },
+    {
+     "skill": "c_formatted_io",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3470ab86e0e5",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 61,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/bowling/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_3470ab86e0e5",
+   "covers": [
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "c_error_handling",
+     "w": 0.2
+    },
+    {
+     "skill": "c_if_else",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_38a7d249928a",
+   "title": "description",
+   "role": "practice",
+   "ord": 62,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/bowling/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_38a7d249928a",
+   "covers": [
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "c_error_handling",
+     "w": 0.2
+    },
+    {
+     "skill": "c_if_else",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9386512c91af",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 64,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/camicia/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_9386512c91af",
+   "covers": [
+    {
+     "skill": "queue_operations",
+     "w": 0.5
+    },
+    {
+     "skill": "stack_operations",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0b1cb227f278",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 65,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/camicia/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_0b1cb227f278",
+   "covers": [
+    {
+     "skill": "queue_operations",
+     "w": 0.5
+    },
+    {
+     "skill": "stack_operations",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1dca8ddd508c",
+   "title": "introduction",
+   "role": "practice",
+   "ord": 66,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/camicia/introduction.md",
+   "licence": "MIT",
+   "from_source": "xsrc_1dca8ddd508c",
+   "covers": [
+    {
+     "skill": "queue_operations",
+     "w": 0.5
+    },
+    {
+     "skill": "stack_operations",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a60728f642b4",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 68,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/change/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_a60728f642b4",
+   "covers": [
+    {
+     "skill": "knapsack_01",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_28d477951d8f",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 69,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/change/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_28d477951d8f",
+   "covers": [
+    {
+     "skill": "knapsack_01",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5032a783b6f2",
+   "title": "introduction",
+   "role": "practice",
+   "ord": 70,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/change/introduction.md",
+   "licence": "MIT",
+   "from_source": "xsrc_5032a783b6f2",
+   "covers": [
+    {
+     "skill": "knapsack_01",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_51cb2d53e8c3",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 72,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/circular-buffer/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_51cb2d53e8c3",
+   "covers": [
+    {
+     "skill": "circular_queue",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_903288050731",
+   "title": "description",
+   "role": "practice",
+   "ord": 73,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/circular-buffer/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_903288050731",
+   "covers": [
+    {
+     "skill": "circular_queue",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1ece368b234d",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 75,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/clock/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_1ece368b234d",
+   "covers": [
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.5
+    },
+    {
+     "skill": "c_struct_basics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eeeb1924bd07",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 78,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/collatz-conjecture/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_eeeb1924bd07",
+   "covers": [
+    {
+     "skill": "c_while_do_while",
+     "w": 0.5
+    },
+    {
+     "skill": "c_if_else",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0f6dea108e70",
+   "title": "introduction",
+   "role": "practice",
+   "ord": 80,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/collatz-conjecture/introduction.md",
+   "licence": "MIT",
+   "from_source": "xsrc_0f6dea108e70",
+   "covers": [
+    {
+     "skill": "c_while_do_while",
+     "w": 0.5
+    },
+    {
+     "skill": "c_if_else",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_98a5c9fd455e",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 82,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/complex-numbers/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_98a5c9fd455e",
+   "covers": [
+    {
+     "skill": "c_struct_basics",
+     "w": 0.6
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_00eed55de82d",
+   "title": "description",
+   "role": "practice",
+   "ord": 83,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/complex-numbers/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_00eed55de82d",
+   "covers": [
+    {
+     "skill": "c_struct_basics",
+     "w": 0.6
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c43697920412",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 85,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/connect/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_c43697920412",
+   "covers": [
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "dfs",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3c717817dc88",
+   "title": "description",
+   "role": "practice",
+   "ord": 86,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/connect/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_3c717817dc88",
+   "covers": [
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.4
+    },
+    {
+     "skill": "dfs",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c3b8b0c6392a",
+   "title": "description",
+   "role": "practice",
+   "ord": 88,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/counter/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_c3b8b0c6392a",
+   "covers": [
+    {
+     "skill": "testing_levels",
+     "w": 0.5
+    },
+    {
+     "skill": "black_white_box_testing",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_758593049891",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 90,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/crypto-square/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_758593049891",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.6
+    },
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1c64e2087dfb",
+   "title": "description",
+   "role": "practice",
+   "ord": 91,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/crypto-square/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_1c64e2087dfb",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.6
+    },
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2cffe8f28ced",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 93,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/custom-set/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_2cffe8f28ced",
+   "covers": [
+    {
+     "skill": "adt_interface_vs_implementation",
+     "w": 0.7
+    },
+    {
+     "skill": "classes_objects_methods",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2c1f80439e84",
+   "title": "description",
+   "role": "practice",
+   "ord": 94,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/custom-set/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_2c1f80439e84",
+   "covers": [
+    {
+     "skill": "adt_interface_vs_implementation",
+     "w": 0.6
+    },
+    {
+     "skill": "classes_objects_methods",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bc815b29fafe",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 96,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/darts/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_bc815b29fafe",
+   "covers": [
+    {
+     "skill": "c_if_else",
+     "w": 0.5
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_080480cf90b3",
+   "title": "description",
+   "role": "practice",
+   "ord": 97,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/darts/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_080480cf90b3",
+   "covers": [
+    {
+     "skill": "c_if_else",
+     "w": 0.5
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_463426cdd616",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 99,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/diamond/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_463426cdd616",
+   "covers": [
+    {
+     "skill": "c_nested_loops",
+     "w": 0.7
+    },
+    {
+     "skill": "c_for_loop",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ff20bbc2d91c",
+   "title": "description",
+   "role": "practice",
+   "ord": 100,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/diamond/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_ff20bbc2d91c",
+   "covers": [
+    {
+     "skill": "c_nested_loops",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d097c48a4783",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 102,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/difference-of-squares/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_d097c48a4783",
+   "covers": [
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.6
+    },
+    {
+     "skill": "c_for_loop",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_08368fae6a03",
+   "title": "description",
+   "role": "practice",
+   "ord": 103,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/difference-of-squares/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_08368fae6a03",
+   "covers": [
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.6
+    },
+    {
+     "skill": "c_for_loop",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f7f31347af8e",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 105,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/diffie-hellman/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_f7f31347af8e",
+   "covers": [
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.4
+    },
+    {
+     "skill": "c_data_types",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_93dbc7e3a81c",
+   "title": "description",
+   "role": "practice",
+   "ord": 106,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/diffie-hellman/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_93dbc7e3a81c",
+   "covers": [
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.5
+    },
+    {
+     "skill": "c_data_types",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0831484983f9",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 108,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/dnd-character/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_0831484983f9",
+   "covers": [
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.4
+    },
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.3
+    },
+    {
+     "skill": "c_struct_basics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_289bfe2a6471",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 109,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/dnd-character/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_289bfe2a6471",
+   "covers": [
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.4
+    },
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.3
+    },
+    {
+     "skill": "c_struct_basics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b7cc1433c8bd",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 112,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/dominoes/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_b7cc1433c8bd",
+   "covers": [
+    {
+     "skill": "x_topological_sort",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1f653818ce41",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 113,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/dominoes/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_1f653818ce41",
+   "covers": [
+    {
+     "skill": "x_topological_sort",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7c1dd9c804a5",
+   "title": "introduction",
+   "role": "practice",
+   "ord": 114,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/dominoes/introduction.md",
+   "licence": "MIT",
+   "from_source": "xsrc_7c1dd9c804a5",
+   "covers": [
+    {
+     "skill": "x_topological_sort",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_77272d088652",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 119,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/eliuds-eggs/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_77272d088652",
+   "covers": [
+    {
+     "skill": "c_bitwise_operators",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3374814258d8",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 120,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/eliuds-eggs/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_3374814258d8",
+   "covers": [
+    {
+     "skill": "c_bitwise_operators",
+     "w": 0.7
+    },
+    {
+     "skill": "c_while_do_while",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_992555189308",
+   "title": "description",
+   "role": "practice",
+   "ord": 123,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/error-handling/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_992555189308",
+   "covers": [
+    {
+     "skill": "c_error_handling",
+     "w": 0.6
+    },
+    {
+     "skill": "c_file_open_close",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_293bc1cfb4ad",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 125,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/etl/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_293bc1cfb4ad",
+   "covers": [
+    {
+     "skill": "x_hashmap_hashset",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_580c4e73a8ef",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 126,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/etl/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_580c4e73a8ef",
+   "covers": [
+    {
+     "skill": "x_hashmap_hashset",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8361edb236f5",
+   "title": "introduction",
+   "role": "practice",
+   "ord": 127,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/etl/introduction.md",
+   "licence": "MIT",
+   "from_source": "xsrc_8361edb236f5",
+   "covers": [
+    {
+     "skill": "x_hashmap_hashset",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fa6c236333d5",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 129,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/flatten-array/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_fa6c236333d5",
+   "covers": [
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_63565a5050e1",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 130,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/flatten-array/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_63565a5050e1",
+   "covers": [
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e58832080182",
+   "title": "introduction",
+   "role": "practice",
+   "ord": 131,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/flatten-array/introduction.md",
+   "licence": "MIT",
+   "from_source": "xsrc_e58832080182",
+   "covers": [
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f29b89a783b6",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 133,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/flower-field/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_f29b89a783b6",
+   "covers": [
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.7
+    },
+    {
+     "skill": "c_nested_loops",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e464f1bd3e42",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 134,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/flower-field/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_e464f1bd3e42",
+   "covers": [
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.6
+    },
+    {
+     "skill": "c_nested_loops",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f3469e1bc3e0",
+   "title": "introduction",
+   "role": "practice",
+   "ord": 135,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/flower-field/introduction.md",
+   "licence": "MIT",
+   "from_source": "xsrc_f3469e1bc3e0",
+   "covers": [
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.3
+    },
+    {
+     "skill": "c_nested_loops",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8fd16b2a7f20",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 137,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/food-chain/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_8fd16b2a7f20",
+   "covers": [
+    {
+     "skill": "c_for_loop",
+     "w": 0.5
+    },
+    {
+     "skill": "c_string_io",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_282ba689e065",
+   "title": "description",
+   "role": "practice",
+   "ord": 138,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/food-chain/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_282ba689e065",
+   "covers": [
+    {
+     "skill": "c_for_loop",
+     "w": 0.5
+    },
+    {
+     "skill": "c_string_io",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6578301f6345",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 140,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/forth/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_6578301f6345",
+   "covers": [
+    {
+     "skill": "stack_operations",
+     "w": 0.7
+    },
+    {
+     "skill": "stack_applications",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_06875da79159",
+   "title": "description",
+   "role": "practice",
+   "ord": 141,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/forth/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_06875da79159",
+   "covers": [
+    {
+     "skill": "stack_operations",
+     "w": 0.5
+    },
+    {
+     "skill": "stack_applications",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eb09d20472b4",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 143,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/game-of-life/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_eb09d20472b4",
+   "covers": [
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.6
+    },
+    {
+     "skill": "c_nested_loops",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0df4b76861c8",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 144,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/game-of-life/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_0df4b76861c8",
+   "covers": [
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.6
+    },
+    {
+     "skill": "c_nested_loops",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_295f73baf67e",
+   "title": "introduction",
+   "role": "practice",
+   "ord": 145,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/game-of-life/introduction.md",
+   "licence": "MIT",
+   "from_source": "xsrc_295f73baf67e",
+   "covers": [
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "c_nested_loops",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_610f764fe8de",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 151,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/go-counting/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_610f764fe8de",
+   "covers": [
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f774382c9c34",
+   "title": "description",
+   "role": "practice",
+   "ord": 152,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/go-counting/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_f774382c9c34",
+   "covers": [
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a6ce57befa0f",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 154,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/grade-school/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_a6ce57befa0f",
+   "covers": [
+    {
+     "skill": "c_struct_arrays_nesting",
+     "w": 0.6
+    },
+    {
+     "skill": "c_string_io",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ef33fbfa868c",
+   "title": "description",
+   "role": "practice",
+   "ord": 155,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/grade-school/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_ef33fbfa868c",
+   "covers": [
+    {
+     "skill": "c_struct_arrays_nesting",
+     "w": 0.6
+    },
+    {
+     "skill": "c_string_io",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b5c2c1a38ed4",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 157,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/grains/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_b5c2c1a38ed4",
+   "covers": [
+    {
+     "skill": "c_data_types",
+     "w": 0.5
+    },
+    {
+     "skill": "c_error_handling",
+     "w": 0.3
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_574333e4960d",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 158,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/grains/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_574333e4960d",
+   "covers": [
+    {
+     "skill": "c_data_types",
+     "w": 0.5
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_beb32bf8cf35",
+   "title": "introduction",
+   "role": "practice",
+   "ord": 159,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/grains/introduction.md",
+   "licence": "MIT",
+   "from_source": "xsrc_beb32bf8cf35",
+   "covers": [
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.5
+    },
+    {
+     "skill": "c_data_types",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b6eed026aeca",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 161,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/grep/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_b6eed026aeca",
+   "covers": [
+    {
+     "skill": "c_file_text_io",
+     "w": 0.6
+    },
+    {
+     "skill": "c_string_library",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c68254de5f7f",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 162,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/grep/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_c68254de5f7f",
+   "covers": [
+    {
+     "skill": "c_file_text_io",
+     "w": 0.5
+    },
+    {
+     "skill": "c_string_library",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a8e13d11e6b2",
+   "title": "introduction",
+   "role": "practice",
+   "ord": 163,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/grep/introduction.md",
+   "licence": "MIT",
+   "from_source": "xsrc_a8e13d11e6b2",
+   "covers": [
+    {
+     "skill": "c_string_library",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c932d8511912",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 165,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/hamming/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_c932d8511912",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.6
+    },
+    {
+     "skill": "c_error_handling",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fa4a9bb11d01",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 166,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/hamming/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_fa4a9bb11d01",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "c_for_loop",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_47fcfd8355aa",
+   "title": "introduction",
+   "role": "practice",
+   "ord": 167,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/hamming/introduction.md",
+   "licence": "MIT",
+   "from_source": "xsrc_47fcfd8355aa",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_67b922274c54",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 169,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/hangman/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_67b922274c54",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.4
+    },
+    {
+     "skill": "c_if_else",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d880093f0152",
+   "title": "description",
+   "role": "practice",
+   "ord": 173,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/hello-world/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_d880093f0152",
+   "covers": [
+    {
+     "skill": "c_program_structure",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d4910935fc36",
+   "title": "description",
+   "role": "practice",
+   "ord": 175,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/hexadecimal/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_d4910935fc36",
+   "covers": [
+    {
+     "skill": "c_type_conversion",
+     "w": 0.4
+    },
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.3
+    },
+    {
+     "skill": "c_error_handling",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_28d6f2200026",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 177,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/high-scores/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_28d6f2200026",
+   "covers": [
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6faf9db3e6ec",
+   "title": "description",
+   "role": "practice",
+   "ord": 178,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/high-scores/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_6faf9db3e6ec",
+   "covers": [
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_83e6df0ca4ed",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 180,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/house/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_83e6df0ca4ed",
+   "covers": [
+    {
+     "skill": "c_for_loop",
+     "w": 0.5
+    },
+    {
+     "skill": "c_string_io",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_70540211217b",
+   "title": "description",
+   "role": "practice",
+   "ord": 181,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/house/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_70540211217b",
+   "covers": [
+    {
+     "skill": "c_for_loop",
+     "w": 0.5
+    },
+    {
+     "skill": "c_string_io",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e92b59fb4746",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 183,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/intergalactic-transmission/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_e92b59fb4746",
+   "covers": [
+    {
+     "skill": "c_bitwise_operators",
+     "w": 0.5
+    },
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_444f3917e025",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 184,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/intergalactic-transmission/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_444f3917e025",
+   "covers": [
+    {
+     "skill": "c_bitwise_operators",
+     "w": 0.6
+    },
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_809f1ba7ae7e",
+   "title": "introduction",
+   "role": "practice",
+   "ord": 185,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/intergalactic-transmission/introduction.md",
+   "licence": "MIT",
+   "from_source": "xsrc_809f1ba7ae7e",
+   "covers": [
+    {
+     "skill": "c_bitwise_operators",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2f590fde1491",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 187,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/isbn-verifier/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_2f590fde1491",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f5fb98c13a95",
+   "title": "description",
+   "role": "practice",
+   "ord": 188,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/isbn-verifier/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_f5fb98c13a95",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.4
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fdf198907ba9",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 190,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/isogram/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_fdf198907ba9",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "c_for_loop",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_305c8c909e7d",
+   "title": "description",
+   "role": "practice",
+   "ord": 191,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/isogram/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_305c8c909e7d",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "c_nested_loops",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dbb687b33b0c",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 193,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/killer-sudoku-helper/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_dbb687b33b0c",
+   "covers": [
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_629626bf0f7c",
+   "title": "description",
+   "role": "practice",
+   "ord": 194,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/killer-sudoku-helper/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_629626bf0f7c",
+   "covers": [
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.5
+    },
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b867395dcd16",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 196,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/kindergarten-garden/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_b867395dcd16",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0deebfb40706",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 197,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/kindergarten-garden/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_0deebfb40706",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e31ce5a2d0d2",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 200,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/knapsack/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_e31ce5a2d0d2",
+   "covers": [
+    {
+     "skill": "knapsack_01",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ce34c464d117",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 201,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/knapsack/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_ce34c464d117",
+   "covers": [
+    {
+     "skill": "knapsack_01",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f92946c2531a",
+   "title": "introduction",
+   "role": "practice",
+   "ord": 202,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/knapsack/introduction.md",
+   "licence": "MIT",
+   "from_source": "xsrc_f92946c2531a",
+   "covers": [
+    {
+     "skill": "knapsack_01",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c651ff48ea56",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 204,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/largest-series-product/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_c651ff48ea56",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.4
+    },
+    {
+     "skill": "c_for_loop",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_540819422ee4",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 205,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/largest-series-product/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_540819422ee4",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.4
+    },
+    {
+     "skill": "c_nested_loops",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7df67cd020a9",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 208,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/leap/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_7df67cd020a9",
+   "covers": [
+    {
+     "skill": "c_if_else",
+     "w": 0.7
+    },
+    {
+     "skill": "c_relational_logical_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4e2dcf9878db",
+   "title": "introduction",
+   "role": "practice",
+   "ord": 210,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/leap/introduction.md",
+   "licence": "MIT",
+   "from_source": "xsrc_4e2dcf9878db",
+   "covers": [
+    {
+     "skill": "c_relational_logical_operators",
+     "w": 0.5
+    },
+    {
+     "skill": "c_if_else",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6c184b58d53b",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 212,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/ledger/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_6c184b58d53b",
+   "covers": [
+    {
+     "skill": "c_formatted_io",
+     "w": 0.6
+    },
+    {
+     "skill": "c_string_io",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_392cc1b8610a",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 217,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/line-up/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_392cc1b8610a",
+   "covers": [
+    {
+     "skill": "c_formatted_io",
+     "w": 0.5
+    },
+    {
+     "skill": "c_string_io",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c864b3b72b6e",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 218,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/line-up/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_c864b3b72b6e",
+   "covers": [
+    {
+     "skill": "c_if_else",
+     "w": 0.4
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    },
+    {
+     "skill": "c_string_io",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_59e9908c6f74",
+   "title": "introduction",
+   "role": "practice",
+   "ord": 219,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/line-up/introduction.md",
+   "licence": "MIT",
+   "from_source": "xsrc_59e9908c6f74",
+   "covers": [
+    {
+     "skill": "c_string_io",
+     "w": 0.4
+    },
+    {
+     "skill": "c_formatted_io",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2627e4496040",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 221,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/linked-list/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_2627e4496040",
+   "covers": [
+    {
+     "skill": "doubly_linked_list",
+     "w": 0.7
+    },
+    {
+     "skill": "singly_linked_list",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_97b802c9c2f4",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 222,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/linked-list/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_97b802c9c2f4",
+   "covers": [
+    {
+     "skill": "doubly_linked_list",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1fcba4532037",
+   "title": "introduction",
+   "role": "practice",
+   "ord": 223,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/linked-list/introduction.md",
+   "licence": "MIT",
+   "from_source": "xsrc_1fcba4532037",
+   "covers": [
+    {
+     "skill": "doubly_linked_list",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_85c8a5debacc",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 225,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/list-ops/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_85c8a5debacc",
+   "covers": [
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.4
+    },
+    {
+     "skill": "c_arrays_in_functions",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_99b119333c4f",
+   "title": "description",
+   "role": "practice",
+   "ord": 226,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/list-ops/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_99b119333c4f",
+   "covers": [
+    {
+     "skill": "c_arrays_in_functions",
+     "w": 0.4
+    },
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.3
+    },
+    {
+     "skill": "higher_order_functions",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fa4147c4efbb",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 228,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/luhn/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_fa4147c4efbb",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.4
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bf03a99ff784",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 229,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/luhn/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_bf03a99ff784",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.4
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a6789783b26e",
+   "title": "introduction",
+   "role": "practice",
+   "ord": 230,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/luhn/introduction.md",
+   "licence": "MIT",
+   "from_source": "xsrc_a6789783b26e",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.3
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_445bd9e8a222",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 232,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/markdown/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_445bd9e8a222",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.4
+    },
+    {
+     "skill": "c_string_library",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_02e422009e4e",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 235,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/matching-brackets/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_02e422009e4e",
+   "covers": [
+    {
+     "skill": "stack_applications",
+     "w": 0.7
+    },
+    {
+     "skill": "stack_operations",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_931a9807a9dc",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 236,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/matching-brackets/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_931a9807a9dc",
+   "covers": [
+    {
+     "skill": "stack_applications",
+     "w": 0.7
+    },
+    {
+     "skill": "stack_operations",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8da856097913",
+   "title": "introduction",
+   "role": "practice",
+   "ord": 237,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/matching-brackets/introduction.md",
+   "licence": "MIT",
+   "from_source": "xsrc_8da856097913",
+   "covers": [
+    {
+     "skill": "stack_applications",
+     "w": 0.7
+    },
+    {
+     "skill": "stack_operations",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_02a39f22dfb7",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 239,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/matrix/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_02a39f22dfb7",
+   "covers": [
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0a52fb404642",
+   "title": "description",
+   "role": "practice",
+   "ord": 240,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/matrix/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_0a52fb404642",
+   "covers": [
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2e8eb200605d",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 249,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/minesweeper/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_2e8eb200605d",
+   "covers": [
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.6
+    },
+    {
+     "skill": "c_nested_loops",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_677e06625ae3",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 250,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/minesweeper/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_677e06625ae3",
+   "covers": [
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "c_nested_loops",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_af60f8fba91f",
+   "title": "description",
+   "role": "practice",
+   "ord": 256,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/nucleotide-codons/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_af60f8fba91f",
+   "covers": [
+    {
+     "skill": "c_switch",
+     "w": 0.4
+    },
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_92500361a810",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 258,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/nucleotide-count/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_92500361a810",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_25ff7c054182",
+   "title": "description",
+   "role": "practice",
+   "ord": 259,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/nucleotide-count/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_25ff7c054182",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f883efce391e",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 261,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/ocr-numbers/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_f883efce391e",
+   "covers": [
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_92c9bd803a46",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 262,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/ocr-numbers/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_92c9bd803a46",
+   "covers": [
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2ef784be69a5",
+   "title": "introduction",
+   "role": "practice",
+   "ord": 263,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/ocr-numbers/introduction.md",
+   "licence": "MIT",
+   "from_source": "xsrc_2ef784be69a5",
+   "covers": [
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e628db745652",
+   "title": "description",
+   "role": "practice",
+   "ord": 265,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/octal/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_e628db745652",
+   "covers": [
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.5
+    },
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4f389a21f0b3",
+   "title": "description",
+   "role": "practice",
+   "ord": 267,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/paasio/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_4f389a21f0b3",
+   "covers": [
+    {
+     "skill": "oop_file_io",
+     "w": 0.6
+    },
+    {
+     "skill": "interfaces",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6832224d7971",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 269,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/palindrome-products/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_6832224d7971",
+   "covers": [
+    {
+     "skill": "c_nested_loops",
+     "w": 0.5
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ee1440dcdb65",
+   "title": "description",
+   "role": "practice",
+   "ord": 270,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/palindrome-products/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_ee1440dcdb65",
+   "covers": [
+    {
+     "skill": "c_nested_loops",
+     "w": 0.5
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_75f7356fcaa3",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 272,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/pangram/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_75f7356fcaa3",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b86ade3a947b",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 273,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/pangram/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_b86ade3a947b",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ee9ded9703aa",
+   "title": "introduction",
+   "role": "practice",
+   "ord": 274,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/pangram/introduction.md",
+   "licence": "MIT",
+   "from_source": "xsrc_ee9ded9703aa",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7199fe87fcc9",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 276,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/parallel-letter-frequency/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_7199fe87fcc9",
+   "covers": [
+    {
+     "skill": "oop_multithreading",
+     "w": 0.5
+    },
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2a1c8f08bb58",
+   "title": "description",
+   "role": "practice",
+   "ord": 277,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/parallel-letter-frequency/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_2a1c8f08bb58",
+   "covers": [
+    {
+     "skill": "oop_multithreading",
+     "w": 0.5
+    },
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_49e36666e1f4",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 279,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/pascals-triangle/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_49e36666e1f4",
+   "covers": [
+    {
+     "skill": "c_nested_loops",
+     "w": 0.4
+    },
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bebba98d1091",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 280,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/pascals-triangle/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_bebba98d1091",
+   "covers": [
+    {
+     "skill": "c_nested_loops",
+     "w": 0.4
+    },
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_64ec2f7b9209",
+   "title": "introduction",
+   "role": "practice",
+   "ord": 281,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/pascals-triangle/introduction.md",
+   "licence": "MIT",
+   "from_source": "xsrc_64ec2f7b9209",
+   "covers": [
+    {
+     "skill": "c_nested_loops",
+     "w": 0.4
+    },
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2167c8fc61d4",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 283,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/perfect-numbers/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_2167c8fc61d4",
+   "covers": [
+    {
+     "skill": "c_for_loop",
+     "w": 0.5
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8db797c5f8e9",
+   "title": "description",
+   "role": "practice",
+   "ord": 284,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/perfect-numbers/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_8db797c5f8e9",
+   "covers": [
+    {
+     "skill": "c_for_loop",
+     "w": 0.5
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d79901ba50bb",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 286,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/phone-number/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_d79901ba50bb",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.6
+    },
+    {
+     "skill": "c_relational_logical_operators",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a742d267f1cc",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 287,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/phone-number/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_a742d267f1cc",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.6
+    },
+    {
+     "skill": "c_relational_logical_operators",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1c2db9c6e42c",
+   "title": "introduction",
+   "role": "practice",
+   "ord": 288,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/phone-number/introduction.md",
+   "licence": "MIT",
+   "from_source": "xsrc_1c2db9c6e42c",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.6
+    },
+    {
+     "skill": "c_relational_logical_operators",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b1766d61f7c0",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 290,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/piecing-it-together/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_b1766d61f7c0",
+   "covers": [
+    {
+     "skill": "x_recursion_and_backtracking_sudoku",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_032055ee9bd6",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 291,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/piecing-it-together/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_032055ee9bd6",
+   "covers": [
+    {
+     "skill": "x_recursion_and_backtracking_sudoku",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7d5de0ef0731",
+   "title": "introduction",
+   "role": "practice",
+   "ord": 292,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/piecing-it-together/introduction.md",
+   "licence": "MIT",
+   "from_source": "xsrc_7d5de0ef0731",
+   "covers": [
+    {
+     "skill": "x_recursion_and_backtracking_sudoku",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fa0b1c6a9426",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 294,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/pig-latin/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_fa0b1c6a9426",
+   "covers": [
+    {
+     "skill": "c_if_else",
+     "w": 0.4
+    },
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_549115cb33a5",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 295,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/pig-latin/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_549115cb33a5",
+   "covers": [
+    {
+     "skill": "c_if_else",
+     "w": 0.4
+    },
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_215d592a2a5b",
+   "title": "introduction",
+   "role": "practice",
+   "ord": 296,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/pig-latin/introduction.md",
+   "licence": "MIT",
+   "from_source": "xsrc_215d592a2a5b",
+   "covers": [
+    {
+     "skill": "c_if_else",
+     "w": 0.4
+    },
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_24ea074b4386",
+   "title": "description",
+   "role": "practice",
+   "ord": 298,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/point-mutations/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_24ea074b4386",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.6
+    },
+    {
+     "skill": "c_for_loop",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_962bae90551d",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 303,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/pov/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_962bae90551d",
+   "covers": [
+    {
+     "skill": "x_dp_on_grids_and_trees",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3276ced63a92",
+   "title": "description",
+   "role": "practice",
+   "ord": 304,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/pov/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_3276ced63a92",
+   "covers": [
+    {
+     "skill": "x_dp_on_grids_and_trees",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9ce5ca771d51",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 313,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/protein-translation/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_9ce5ca771d51",
+   "covers": [
+    {
+     "skill": "c_switch",
+     "w": 0.5
+    },
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c9c2b8287405",
+   "title": "description",
+   "role": "practice",
+   "ord": 314,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/protein-translation/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_c9c2b8287405",
+   "covers": [
+    {
+     "skill": "c_switch",
+     "w": 0.5
+    },
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ac9a30637e61",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 316,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/proverb/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_ac9a30637e61",
+   "covers": [
+    {
+     "skill": "c_string_library",
+     "w": 0.4
+    },
+    {
+     "skill": "c_for_loop",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_db74a89ac1c9",
+   "title": "description",
+   "role": "practice",
+   "ord": 317,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/proverb/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_db74a89ac1c9",
+   "covers": [
+    {
+     "skill": "c_string_library",
+     "w": 0.4
+    },
+    {
+     "skill": "c_for_loop",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c054b7fbd921",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 319,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/pythagorean-triplet/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_c054b7fbd921",
+   "covers": [
+    {
+     "skill": "c_nested_loops",
+     "w": 0.5
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a7ed05e789b1",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 320,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/pythagorean-triplet/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_a7ed05e789b1",
+   "covers": [
+    {
+     "skill": "c_nested_loops",
+     "w": 0.5
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_faba18f6d505",
+   "title": "introduction",
+   "role": "practice",
+   "ord": 321,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/pythagorean-triplet/introduction.md",
+   "licence": "MIT",
+   "from_source": "xsrc_faba18f6d505",
+   "covers": [
+    {
+     "skill": "c_nested_loops",
+     "w": 0.5
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cc06732b2e09",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 323,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/queen-attack/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_cc06732b2e09",
+   "covers": [
+    {
+     "skill": "c_relational_logical_operators",
+     "w": 0.5
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_159a9bda6a12",
+   "title": "description",
+   "role": "practice",
+   "ord": 324,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/queen-attack/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_159a9bda6a12",
+   "covers": [
+    {
+     "skill": "c_relational_logical_operators",
+     "w": 0.5
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9fd6e9666851",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 326,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/rail-fence-cipher/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_9fd6e9666851",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.4
+    },
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a679c3333cc0",
+   "title": "description",
+   "role": "practice",
+   "ord": 327,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/rail-fence-cipher/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_a679c3333cc0",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.4
+    },
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4628e229cd1c",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 329,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/raindrops/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_4628e229cd1c",
+   "covers": [
+    {
+     "skill": "c_if_else",
+     "w": 0.5
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a0062bfd8e60",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 330,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/raindrops/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_a0062bfd8e60",
+   "covers": [
+    {
+     "skill": "c_if_else",
+     "w": 0.5
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_910bbc582d97",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 333,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/rational-numbers/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_910bbc582d97",
+   "covers": [
+    {
+     "skill": "c_struct_basics",
+     "w": 0.5
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_982aefbb4814",
+   "title": "description",
+   "role": "practice",
+   "ord": 334,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/rational-numbers/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_982aefbb4814",
+   "covers": [
+    {
+     "skill": "c_struct_basics",
+     "w": 0.5
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b1eb7f97df30",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 336,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/react/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_b1eb7f97df30",
+   "covers": [
+    {
+     "skill": "observer_pattern",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2d227f7e0b99",
+   "title": "description",
+   "role": "practice",
+   "ord": 337,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/react/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_2d227f7e0b99",
+   "covers": [
+    {
+     "skill": "observer_pattern",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5ac0ca032904",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 339,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/rectangles/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_5ac0ca032904",
+   "covers": [
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "c_nested_loops",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9d79ea05c518",
+   "title": "description",
+   "role": "practice",
+   "ord": 340,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/rectangles/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_9d79ea05c518",
+   "covers": [
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "c_nested_loops",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f73ccd43e2ce",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 342,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/relative-distance/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_f73ccd43e2ce",
+   "covers": [
+    {
+     "skill": "bfs_unweighted_shortest_path",
+     "w": 0.6
+    },
+    {
+     "skill": "adjacency_list",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bde3a4f2ffd3",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 343,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/relative-distance/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_bde3a4f2ffd3",
+   "covers": [
+    {
+     "skill": "bfs_unweighted_shortest_path",
+     "w": 0.6
+    },
+    {
+     "skill": "adjacency_list",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b4017a6a008a",
+   "title": "introduction",
+   "role": "practice",
+   "ord": 344,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/relative-distance/introduction.md",
+   "licence": "MIT",
+   "from_source": "xsrc_b4017a6a008a",
+   "covers": [
+    {
+     "skill": "bfs_unweighted_shortest_path",
+     "w": 0.6
+    },
+    {
+     "skill": "adjacency_list",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_73e8de096ef2",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 346,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/resistor-color-duo/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_73e8de096ef2",
+   "covers": [
+    {
+     "skill": "c_enums",
+     "w": 0.5
+    },
+    {
+     "skill": "c_switch",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ea9b9a2b0a82",
+   "title": "description",
+   "role": "practice",
+   "ord": 347,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/resistor-color-duo/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_ea9b9a2b0a82",
+   "covers": [
+    {
+     "skill": "c_enums",
+     "w": 0.5
+    },
+    {
+     "skill": "c_switch",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e1a80bd35f19",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 349,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/resistor-color-tolerance/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_e1a80bd35f19",
+   "covers": [
+    {
+     "skill": "c_enums",
+     "w": 0.4
+    },
+    {
+     "skill": "c_if_else",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7128287f1728",
+   "title": "description",
+   "role": "practice",
+   "ord": 350,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/resistor-color-tolerance/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_7128287f1728",
+   "covers": [
+    {
+     "skill": "c_enums",
+     "w": 0.4
+    },
+    {
+     "skill": "c_if_else",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_85a3e0d849d1",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 352,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/resistor-color-trio/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_85a3e0d849d1",
+   "covers": [
+    {
+     "skill": "c_enums",
+     "w": 0.4
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2f9e3ed82470",
+   "title": "description",
+   "role": "practice",
+   "ord": 353,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/resistor-color-trio/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_2f9e3ed82470",
+   "covers": [
+    {
+     "skill": "c_enums",
+     "w": 0.4
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d1532c997068",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 355,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/resistor-color/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_d1532c997068",
+   "covers": [
+    {
+     "skill": "c_enums",
+     "w": 0.5
+    },
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eb3746255eaa",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 358,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/rest-api/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_eb3746255eaa",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c73521d19ed4",
+   "title": "description",
+   "role": "practice",
+   "ord": 359,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/rest-api/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_c73521d19ed4",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7127d2b0ba43",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 361,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/reverse-string/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_7127d2b0ba43",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0da78e5e9e0a",
+   "title": "introduction",
+   "role": "practice",
+   "ord": 363,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/reverse-string/introduction.md",
+   "licence": "MIT",
+   "from_source": "xsrc_0da78e5e9e0a",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d1f8eee5a92a",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 365,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/rna-transcription/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_d1f8eee5a92a",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_536c5cafa069",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 366,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/rna-transcription/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_536c5cafa069",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_96bf95b98307",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 371,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/robot-simulator/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_96bf95b98307",
+   "covers": [
+    {
+     "skill": "c_struct_basics",
+     "w": 0.5
+    },
+    {
+     "skill": "c_enums",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a4b286f97cc7",
+   "title": "description",
+   "role": "practice",
+   "ord": 372,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/robot-simulator/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_a4b286f97cc7",
+   "covers": [
+    {
+     "skill": "c_struct_basics",
+     "w": 0.4
+    },
+    {
+     "skill": "c_switch",
+     "w": 0.3
+    },
+    {
+     "skill": "c_enums",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c375f7c41c7b",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 374,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/roman-numerals/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_c375f7c41c7b",
+   "covers": [
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.5
+    },
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b7756f45216d",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 375,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/roman-numerals/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_b7756f45216d",
+   "covers": [
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.5
+    },
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4f518139b28a",
+   "title": "introduction",
+   "role": "practice",
+   "ord": 376,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/roman-numerals/introduction.md",
+   "licence": "MIT",
+   "from_source": "xsrc_4f518139b28a",
+   "covers": [
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9563055ab1ee",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 378,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/rotational-cipher/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_9563055ab1ee",
+   "covers": [
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.5
+    },
+    {
+     "skill": "c_type_conversion",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_063e18971693",
+   "title": "description",
+   "role": "practice",
+   "ord": 379,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/rotational-cipher/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_063e18971693",
+   "covers": [
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.5
+    },
+    {
+     "skill": "c_type_conversion",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fe23d28d79d3",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 381,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/run-length-encoding/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_fe23d28d79d3",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "c_for_loop",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b49dda3f0e03",
+   "title": "description",
+   "role": "practice",
+   "ord": 382,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/run-length-encoding/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_b49dda3f0e03",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "c_for_loop",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7d519b53680e",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 384,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/saddle-points/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_7d519b53680e",
+   "covers": [
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.6
+    },
+    {
+     "skill": "c_nested_loops",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0ba4521a1a6f",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 385,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/saddle-points/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_0ba4521a1a6f",
+   "covers": [
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.6
+    },
+    {
+     "skill": "c_nested_loops",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3a8ea328d083",
+   "title": "introduction",
+   "role": "practice",
+   "ord": 386,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/saddle-points/introduction.md",
+   "licence": "MIT",
+   "from_source": "xsrc_3a8ea328d083",
+   "covers": [
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2f29090e4785",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 388,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/satellite/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_2f29090e4785",
+   "covers": [
+    {
+     "skill": "tree_from_traversals",
+     "w": 0.6
+    },
+    {
+     "skill": "preorder_traversal",
+     "w": 0.2
+    },
+    {
+     "skill": "inorder_traversal",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_67550e94d453",
+   "title": "description",
+   "role": "practice",
+   "ord": 389,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/satellite/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_67550e94d453",
+   "covers": [
+    {
+     "skill": "tree_from_traversals",
+     "w": 0.6
+    },
+    {
+     "skill": "preorder_traversal",
+     "w": 0.2
+    },
+    {
+     "skill": "inorder_traversal",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d33714290e52",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 391,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/save-the-cow/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_d33714290e52",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.4
+    },
+    {
+     "skill": "c_if_else",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6ad38ff030fd",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 392,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/save-the-cow/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_6ad38ff030fd",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.4
+    },
+    {
+     "skill": "c_if_else",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c74e34da4d3d",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 395,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/say/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_c74e34da4d3d",
+   "covers": [
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.4
+    },
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_780a0a101620",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 396,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/say/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_780a0a101620",
+   "covers": [
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.4
+    },
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6629749a3ffd",
+   "title": "introduction",
+   "role": "practice",
+   "ord": 397,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/say/introduction.md",
+   "licence": "MIT",
+   "from_source": "xsrc_6629749a3ffd",
+   "covers": [
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.2
+    },
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_31ef67e48909",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 399,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/scale-generator/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_31ef67e48909",
+   "covers": [
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4101835869d2",
+   "title": "description",
+   "role": "practice",
+   "ord": 400,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/scale-generator/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_4101835869d2",
+   "covers": [
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6ffd0f66596c",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 402,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/scrabble-score/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_6ffd0f66596c",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "c_for_loop",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_307baa031c69",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 403,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/scrabble-score/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_307baa031c69",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "c_for_loop",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e2b27117f69a",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 406,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/secret-handshake/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_e2b27117f69a",
+   "covers": [
+    {
+     "skill": "c_bitwise_operators",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4f22ab8aea51",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 407,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/secret-handshake/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_4f22ab8aea51",
+   "covers": [
+    {
+     "skill": "c_bitwise_operators",
+     "w": 0.6
+    },
+    {
+     "skill": "c_if_else",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1c9b9d077ea8",
+   "title": "introduction",
+   "role": "practice",
+   "ord": 408,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/secret-handshake/introduction.md",
+   "licence": "MIT",
+   "from_source": "xsrc_1c9b9d077ea8",
+   "covers": [
+    {
+     "skill": "c_bitwise_operators",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5f0ab26274dd",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 410,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/series/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_5f0ab26274dd",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.6
+    },
+    {
+     "skill": "c_for_loop",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ee8c3ef97120",
+   "title": "description",
+   "role": "practice",
+   "ord": 411,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/series/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_ee8c3ef97120",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.6
+    },
+    {
+     "skill": "c_for_loop",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e55e81032859",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 420,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/simple-cipher/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_e55e81032859",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c8649c2babf5",
+   "title": "description",
+   "role": "practice",
+   "ord": 421,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/simple-cipher/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_c8649c2babf5",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.4
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_118a75a31050",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 423,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/simple-linked-list/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_118a75a31050",
+   "covers": [
+    {
+     "skill": "singly_linked_list",
+     "w": 0.7
+    },
+    {
+     "skill": "stack_operations",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ddf0b0d7a6d0",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 424,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/simple-linked-list/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_ddf0b0d7a6d0",
+   "covers": [
+    {
+     "skill": "singly_linked_list",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d00702ca0a3c",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 427,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/space-age/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_d00702ca0a3c",
+   "covers": [
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.5
+    },
+    {
+     "skill": "c_data_types",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5154666b09c7",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 428,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/space-age/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_5154666b09c7",
+   "covers": [
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.5
+    },
+    {
+     "skill": "c_data_types",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_353421ecdbb3",
+   "title": "introduction",
+   "role": "practice",
+   "ord": 429,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/space-age/introduction.md",
+   "licence": "MIT",
+   "from_source": "xsrc_353421ecdbb3",
+   "covers": [
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    },
+    {
+     "skill": "c_data_types",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8e8ed900c270",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 431,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/spiral-matrix/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_8e8ed900c270",
+   "covers": [
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.7
+    },
+    {
+     "skill": "c_nested_loops",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a738351bf8fc",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 432,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/spiral-matrix/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_a738351bf8fc",
+   "covers": [
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.7
+    },
+    {
+     "skill": "c_nested_loops",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c18e1fec0358",
+   "title": "introduction",
+   "role": "practice",
+   "ord": 433,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/spiral-matrix/introduction.md",
+   "licence": "MIT",
+   "from_source": "xsrc_c18e1fec0358",
+   "covers": [
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1014b630126a",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 435,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/split-second-stopwatch/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_1014b630126a",
+   "covers": [
+    {
+     "skill": "c_formatted_io",
+     "w": 0.5
+    },
+    {
+     "skill": "c_if_else",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_aae011195d33",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 436,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/split-second-stopwatch/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_aae011195d33",
+   "covers": [
+    {
+     "skill": "c_switch",
+     "w": 0.4
+    },
+    {
+     "skill": "c_enums",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_586016a8a76a",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 439,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/square-root/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_586016a8a76a",
+   "covers": [
+    {
+     "skill": "binary_search",
+     "w": 0.5
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eaa0edd55e99",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 440,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/square-root/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_eaa0edd55e99",
+   "covers": [
+    {
+     "skill": "binary_search",
+     "w": 0.5
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_78a22d3d8c0c",
+   "title": "introduction",
+   "role": "practice",
+   "ord": 441,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/square-root/introduction.md",
+   "licence": "MIT",
+   "from_source": "xsrc_78a22d3d8c0c",
+   "covers": [
+    {
+     "skill": "binary_search",
+     "w": 0.4
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_17af90811de4",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 443,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/state-of-tic-tac-toe/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_17af90811de4",
+   "covers": [
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.6
+    },
+    {
+     "skill": "c_if_else",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3b4c78cd40e4",
+   "title": "description",
+   "role": "practice",
+   "ord": 444,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/state-of-tic-tac-toe/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_3b4c78cd40e4",
+   "covers": [
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.6
+    },
+    {
+     "skill": "c_if_else",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_007e4724c73e",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 446,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/strain/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_007e4724c73e",
+   "covers": [
+    {
+     "skill": "higher_order_functions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0709d5cea2a0",
+   "title": "description",
+   "role": "practice",
+   "ord": 447,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/strain/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_0709d5cea2a0",
+   "covers": [
+    {
+     "skill": "higher_order_functions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_17ecae26a93d",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 449,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/sublist/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_17ecae26a93d",
+   "covers": [
+    {
+     "skill": "c_nested_loops",
+     "w": 0.5
+    },
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e2e0e3d2a34e",
+   "title": "description",
+   "role": "practice",
+   "ord": 450,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/sublist/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_e2e0e3d2a34e",
+   "covers": [
+    {
+     "skill": "c_nested_loops",
+     "w": 0.5
+    },
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_937d208704d2",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 452,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/sum-of-multiples/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_937d208704d2",
+   "covers": [
+    {
+     "skill": "c_for_loop",
+     "w": 0.5
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_44e411cc4cbd",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 453,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/sum-of-multiples/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_44e411cc4cbd",
+   "covers": [
+    {
+     "skill": "c_for_loop",
+     "w": 0.4
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ced3c0400d4c",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 460,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/tournament/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_ced3c0400d4c",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "c_formatted_io",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a545d4c4160a",
+   "title": "description",
+   "role": "practice",
+   "ord": 461,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/tournament/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_a545d4c4160a",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "c_formatted_io",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_23a61ac36c7c",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 463,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/transpose/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_23a61ac36c7c",
+   "covers": [
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.6
+    },
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4107fc3ed25c",
+   "title": "description",
+   "role": "practice",
+   "ord": 464,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/transpose/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_4107fc3ed25c",
+   "covers": [
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.6
+    },
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_394236ff5aaa",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 466,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/tree-building/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_394236ff5aaa",
+   "covers": [
+    {
+     "skill": "x_trees_and_bst_traversals",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bc6707eaca08",
+   "title": "description",
+   "role": "practice",
+   "ord": 467,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/tree-building/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_bc6707eaca08",
+   "covers": [
+    {
+     "skill": "x_trees_and_bst_traversals",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f200205e5652",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 469,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/triangle/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_f200205e5652",
+   "covers": [
+    {
+     "skill": "c_relational_logical_operators",
+     "w": 0.5
+    },
+    {
+     "skill": "c_if_else",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a842a1d3a028",
+   "title": "description",
+   "role": "practice",
+   "ord": 470,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/triangle/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_a842a1d3a028",
+   "covers": [
+    {
+     "skill": "c_relational_logical_operators",
+     "w": 0.5
+    },
+    {
+     "skill": "c_if_else",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2c21ca6019d9",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 472,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/trinary/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_2c21ca6019d9",
+   "covers": [
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.6
+    },
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0089580f9870",
+   "title": "description",
+   "role": "practice",
+   "ord": 473,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/trinary/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_0089580f9870",
+   "covers": [
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.6
+    },
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fe27fc073c54",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 475,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/twelve-days/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_fe27fc073c54",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.4
+    },
+    {
+     "skill": "c_for_loop",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b166677b0868",
+   "title": "description",
+   "role": "practice",
+   "ord": 476,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/twelve-days/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_b166677b0868",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "c_for_loop",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c050ac8239c4",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 478,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/two-bucket/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_c050ac8239c4",
+   "covers": [
+    {
+     "skill": "bfs_unweighted_shortest_path",
+     "w": 0.7
+    },
+    {
+     "skill": "bfs",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_69471472c9db",
+   "title": "description",
+   "role": "practice",
+   "ord": 479,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/two-bucket/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_69471472c9db",
+   "covers": [
+    {
+     "skill": "bfs_unweighted_shortest_path",
+     "w": 0.6
+    },
+    {
+     "skill": "bfs",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_40cb4dd31831",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 481,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/two-fer/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_40cb4dd31831",
+   "covers": [
+    {
+     "skill": "c_string_library",
+     "w": 0.4
+    },
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dba15e6cec7e",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 482,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/two-fer/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_dba15e6cec7e",
+   "covers": [
+    {
+     "skill": "c_string_library",
+     "w": 0.4
+    },
+    {
+     "skill": "c_if_else",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7b75075e576a",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 485,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/variable-length-quantity/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_7b75075e576a",
+   "covers": [
+    {
+     "skill": "c_bitwise_operators",
+     "w": 0.7
+    },
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_665731f052d6",
+   "title": "description",
+   "role": "practice",
+   "ord": 486,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/variable-length-quantity/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_665731f052d6",
+   "covers": [
+    {
+     "skill": "c_bitwise_operators",
+     "w": 0.6
+    },
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_896f79beea5c",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 488,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/word-count/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_896f79beea5c",
+   "covers": [
+    {
+     "skill": "x_frequency_counting",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_65364f9d1f4a",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 489,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/word-count/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_65364f9d1f4a",
+   "covers": [
+    {
+     "skill": "x_frequency_counting",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_776056adc64f",
+   "title": "introduction",
+   "role": "practice",
+   "ord": 490,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/word-count/introduction.md",
+   "licence": "MIT",
+   "from_source": "xsrc_776056adc64f",
+   "covers": [
+    {
+     "skill": "x_frequency_counting",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_163f6bb80b8f",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 492,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/word-search/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_163f6bb80b8f",
+   "covers": [
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.6
+    },
+    {
+     "skill": "c_nested_loops",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ec749d7e2303",
+   "title": "description",
+   "role": "practice",
+   "ord": 493,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/word-search/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_ec749d7e2303",
+   "covers": [
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "c_nested_loops",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6e01ea79561e",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 498,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/yacht/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_6e01ea79561e",
+   "covers": [
+    {
+     "skill": "c_switch",
+     "w": 0.4
+    },
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d70d3ee85423",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 499,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/yacht/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_d70d3ee85423",
+   "covers": [
+    {
+     "skill": "c_switch",
+     "w": 0.3
+    },
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_475239352eed",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 503,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/zebra-puzzle/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_475239352eed",
+   "covers": [
+    {
+     "skill": "x_recursion_and_backtracking_sudoku",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_557972251937",
+   "title": "introduction",
+   "role": "practice",
+   "ord": 504,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/zebra-puzzle/introduction.md",
+   "licence": "MIT",
+   "from_source": "xsrc_557972251937",
+   "covers": [
+    {
+     "skill": "x_recursion_and_backtracking_sudoku",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4ecec2d66cc0",
+   "title": "canonical data",
+   "role": "practice",
+   "ord": 506,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/zipper/canonical-data.json",
+   "licence": "MIT",
+   "from_source": "xsrc_4ecec2d66cc0",
+   "covers": [
+    {
+     "skill": "c_struct_pointers",
+     "w": 0.4
+    },
+    {
+     "skill": "binary_tree_representation",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_30c3fa8f9de3",
+   "title": "description",
+   "role": "practice",
+   "ord": 507,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/zipper/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_30c3fa8f9de3",
+   "covers": [
+    {
+     "skill": "binary_tree_representation",
+     "w": 0.4
+    },
+    {
+     "skill": "c_struct_pointers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_025999b58db6",
+   "title": "description",
+   "role": "practice",
+   "ord": 56,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/book-store/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_025999b58db6",
+   "covers": [
+    {
+     "skill": "growth_rate_ordering",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_03b07be272ad",
+   "title": "description",
+   "role": "practice",
+   "ord": 215,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/lens-person/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_03b07be272ad",
+   "covers": [
+    {
+     "skill": "immutability_purity",
+     "w": 0.4
+    },
+    {
+     "skill": "abstract_classes",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9dfa600a13b8",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 310,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/prism/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_9dfa600a13b8",
+   "covers": [
+    {
+     "skill": "growth_rate_ordering",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b206cf223181",
+   "title": "description",
+   "role": "practice",
+   "ord": 233,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/markdown/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_b206cf223181",
+   "covers": [
+    {
+     "skill": "text_processing_tools",
+     "w": 0.3
+    },
+    {
+     "skill": "c_runtime_debugging",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b9c5c1c5fc41",
+   "title": "description",
+   "role": "practice",
+   "ord": 356,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/resistor-color/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_b9c5c1c5fc41",
+   "covers": [
+    {
+     "skill": "growth_rate_ordering",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bbb01d54e892",
+   "title": "description",
+   "role": "practice",
+   "ord": 369,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/robot-name/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_bbb01d54e892",
+   "covers": [
+    {
+     "skill": "file_manipulation_scripts",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ed73c7cbfd96",
+   "title": "description",
+   "role": "practice",
+   "ord": 170,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/hangman/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_ed73c7cbfd96",
+   "covers": [
+    {
+     "skill": "gui_event_handling",
+     "w": 0.2
+    },
+    {
+     "skill": "higher_order_functions",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f14fb62c9cec",
+   "title": "description",
+   "role": "practice",
+   "ord": 213,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/ledger/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_f14fb62c9cec",
+   "covers": [
+    {
+     "skill": "c_runtime_debugging",
+     "w": 0.6
+    },
+    {
+     "skill": "oop_file_io",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

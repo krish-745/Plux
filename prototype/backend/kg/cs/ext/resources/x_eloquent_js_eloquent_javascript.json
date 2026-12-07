@@ -1,0 +1,412 @@
+{
+ "course": {
+  "id": "x_eloquent_js_eloquent_javascript",
+  "name": "Eloquent JavaScript 4e (Marijn Haverbeke)",
+  "url": null,
+  "licence": null,
+  "item": "eloquent_js:eloquent-javascript"
+ },
+ "resources": [
+  {
+   "id": "r_569b4b8b0a14",
+   "title": "00 intro",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/marijnh/Eloquent-JavaScript/blob/4a58fbd76ef38763f2f3d850621c80295ccb0361/00_intro.md",
+   "licence": "CC-BY-NC-3.0",
+   "from_source": "xsrc_569b4b8b0a14",
+   "covers": [
+    {
+     "skill": "programming_paradigms_overview",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b52813d98ee0",
+   "title": "01 values",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/marijnh/Eloquent-JavaScript/blob/4a58fbd76ef38763f2f3d850621c80295ccb0361/01_values.md",
+   "licence": "CC-BY-NC-3.0",
+   "from_source": "xsrc_b52813d98ee0",
+   "covers": [
+    {
+     "skill": "values_types",
+     "w": 0.5
+    },
+    {
+     "skill": "c_data_types",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dbd88e78b9f0",
+   "title": "02 program structure",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/marijnh/Eloquent-JavaScript/blob/4a58fbd76ef38763f2f3d850621c80295ccb0361/02_program_structure.md",
+   "licence": "CC-BY-NC-3.0",
+   "from_source": "xsrc_dbd88e78b9f0",
+   "covers": [
+    {
+     "skill": "c_program_structure",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b8115209d5cc",
+   "title": "03 functions",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/marijnh/Eloquent-JavaScript/blob/4a58fbd76ef38763f2f3d850621c80295ccb0361/03_functions.md",
+   "licence": "CC-BY-NC-3.0",
+   "from_source": "xsrc_b8115209d5cc",
+   "covers": [
+    {
+     "skill": "c_function_definition_call",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_65edc7390a40",
+   "title": "04 data",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/marijnh/Eloquent-JavaScript/blob/4a58fbd76ef38763f2f3d850621c80295ccb0361/04_data.md",
+   "licence": "CC-BY-NC-3.0",
+   "from_source": "xsrc_65edc7390a40",
+   "covers": [
+    {
+     "skill": "c_struct_basics",
+     "w": 0.4
+    },
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ab58f4b40303",
+   "title": "05 higher order",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/marijnh/Eloquent-JavaScript/blob/4a58fbd76ef38763f2f3d850621c80295ccb0361/05_higher_order.md",
+   "licence": "CC-BY-NC-3.0",
+   "from_source": "xsrc_ab58f4b40303",
+   "covers": [
+    {
+     "skill": "higher_order_functions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_375b9d17c3f0",
+   "title": "06 object",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/marijnh/Eloquent-JavaScript/blob/4a58fbd76ef38763f2f3d850621c80295ccb0361/06_object.md",
+   "licence": "CC-BY-NC-3.0",
+   "from_source": "xsrc_375b9d17c3f0",
+   "covers": [
+    {
+     "skill": "classes_objects_methods",
+     "w": 0.4
+    },
+    {
+     "skill": "adt_interface_vs_implementation",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eff2c1fdc15b",
+   "title": "07 robot",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/marijnh/Eloquent-JavaScript/blob/4a58fbd76ef38763f2f3d850621c80295ccb0361/07_robot.md",
+   "licence": "CC-BY-NC-3.0",
+   "from_source": "xsrc_eff2c1fdc15b",
+   "covers": [
+    {
+     "skill": "graph_terminology",
+     "w": 0.4
+    },
+    {
+     "skill": "adjacency_list",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7023ce1f187d",
+   "title": "08 error",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/marijnh/Eloquent-JavaScript/blob/4a58fbd76ef38763f2f3d850621c80295ccb0361/08_error.md",
+   "licence": "CC-BY-NC-3.0",
+   "from_source": "xsrc_7023ce1f187d",
+   "covers": [
+    {
+     "skill": "exceptions",
+     "w": 0.4
+    },
+    {
+     "skill": "c_runtime_debugging",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f39ec8d28e17",
+   "title": "10 modules",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/marijnh/Eloquent-JavaScript/blob/4a58fbd76ef38763f2f3d850621c80295ccb0361/10_modules.md",
+   "licence": "CC-BY-NC-3.0",
+   "from_source": "xsrc_f39ec8d28e17",
+   "covers": [
+    {
+     "skill": "procedural_data_abstraction",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_be5e174d3413",
+   "title": "11 async",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/marijnh/Eloquent-JavaScript/blob/4a58fbd76ef38763f2f3d850621c80295ccb0361/11_async.md",
+   "licence": "CC-BY-NC-3.0",
+   "from_source": "xsrc_be5e174d3413",
+   "covers": [
+    {
+     "skill": "x_promises_async_await",
+     "w": 0.5
+    },
+    {
+     "skill": "x_event_loop",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8ef828f7d510",
+   "title": "12 language",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/marijnh/Eloquent-JavaScript/blob/4a58fbd76ef38763f2f3d850621c80295ccb0361/12_language.md",
+   "licence": "CC-BY-NC-3.0",
+   "from_source": "xsrc_8ef828f7d510",
+   "covers": [
+    {
+     "skill": "compiler_vs_interpreter",
+     "w": 0.5
+    },
+    {
+     "skill": "bnf_syntax",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_42b6d8d20343",
+   "title": "13 browser",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/marijnh/Eloquent-JavaScript/blob/4a58fbd76ef38763f2f3d850621c80295ccb0361/13_browser.md",
+   "licence": "CC-BY-NC-3.0",
+   "from_source": "xsrc_42b6d8d20343",
+   "covers": [
+    {
+     "skill": "x_browser_rendering",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_24e0b8b51c16",
+   "title": "14 dom",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/marijnh/Eloquent-JavaScript/blob/4a58fbd76ef38763f2f3d850621c80295ccb0361/14_dom.md",
+   "licence": "CC-BY-NC-3.0",
+   "from_source": "xsrc_24e0b8b51c16",
+   "covers": [
+    {
+     "skill": "x_dom_manipulation",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e88fffc43ea7",
+   "title": "15 event",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/marijnh/Eloquent-JavaScript/blob/4a58fbd76ef38763f2f3d850621c80295ccb0361/15_event.md",
+   "licence": "CC-BY-NC-3.0",
+   "from_source": "xsrc_e88fffc43ea7",
+   "covers": [
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5591c8a49429",
+   "title": "18 http",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/marijnh/Eloquent-JavaScript/blob/4a58fbd76ef38763f2f3d850621c80295ccb0361/18_http.md",
+   "licence": "CC-BY-NC-3.0",
+   "from_source": "xsrc_5591c8a49429",
+   "covers": [
+    {
+     "skill": "x_http_https",
+     "w": 0.6
+    },
+    {
+     "skill": "x_html_semantics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1b96e39fe987",
+   "title": "19 paint",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://github.com/marijnh/Eloquent-JavaScript/blob/4a58fbd76ef38763f2f3d850621c80295ccb0361/19_paint.md",
+   "licence": "CC-BY-NC-3.0",
+   "from_source": "xsrc_1b96e39fe987",
+   "covers": [
+    {
+     "skill": "x_dom_manipulation",
+     "w": 0.4
+    },
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c3b9361b59a3",
+   "title": "20 node",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/marijnh/Eloquent-JavaScript/blob/4a58fbd76ef38763f2f3d850621c80295ccb0361/20_node.md",
+   "licence": "CC-BY-NC-3.0",
+   "from_source": "xsrc_c3b9361b59a3",
+   "covers": [
+    {
+     "skill": "x_node_js_express",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4a7f7a9abb66",
+   "title": "21 skillsharing",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/marijnh/Eloquent-JavaScript/blob/4a58fbd76ef38763f2f3d850621c80295ccb0361/21_skillsharing.md",
+   "licence": "CC-BY-NC-3.0",
+   "from_source": "xsrc_4a7f7a9abb66",
+   "covers": [
+    {
+     "skill": "x_node_js_express",
+     "w": 0.5
+    },
+    {
+     "skill": "x_apis_rest",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+# Context is prototype/: send only the backend source and the seed data.
+**
+!backend/**
+!seed_data/**
+backend/Dockerfile*
+**/__pycache__
+**/*.pyc
+**/.env
+**/*.log

@@ -1,0 +1,38 @@
+{
+ "course": {
+  "id": "x_links_statsmodels",
+  "name": "statsmodels (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:statsmodels"
+ },
+ "resources": [
+  {
+   "id": "r_14f8494df83d",
+   "title": "statsmodels documentation",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://www.statsmodels.org/stable/index.html",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "arima",
+     "w": 0.4
+    },
+    {
+     "skill": "sarima",
+     "w": 0.2
+    },
+    {
+     "skill": "ts_components_stationarity",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

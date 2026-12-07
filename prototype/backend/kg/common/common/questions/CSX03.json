@@ -1,0 +1,5615 @@
+{
+ "stems": [
+  {
+   "id": "q_csx03_quiz2026_3fbfab_si",
+   "from_source": "src_3fbfab624abd",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_csx03_quiz2026_3fbfab_sii",
+   "from_source": "src_3fbfab624abd",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_csx03_quiz2026_3fbfab_siii",
+   "from_source": "src_3fbfab624abd",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_csx03_quiz2011_434010_sa40",
+   "from_source": "src_43401068c8f2",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_csx03_ese2014_024187_s1",
+   "from_source": "src_02418786476c",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_csx03_ese2014_024187_s2",
+   "from_source": "src_02418786476c",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_csx03_ese2014_024187_s3",
+   "from_source": "src_02418786476c",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_csx03_ese2014_024187_s4",
+   "from_source": "src_02418786476c",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_csx03_ese2014_024187_s5",
+   "from_source": "src_02418786476c",
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "q_csx03_mse2025_512892_1",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_512892896a21",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "1",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "binary_search",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_mse2025_512892_2",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_512892896a21",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "2",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "step_counting",
+     "w": 0.7
+    },
+    {
+     "skill": "big_theta",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_mse2025_512892_3",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_512892896a21",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "3",
+   "marks": 4,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "recurrence_from_code",
+     "w": 0.5
+    },
+    {
+     "skill": "substitution_method",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_mse2025_512892_4",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_512892896a21",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "4",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "master_theorem",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_mse2025_512892_5",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_512892896a21",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "5",
+   "marks": 6,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "recursion_tracing",
+     "w": 0.4
+    },
+    {
+     "skill": "space_complexity",
+     "w": 0.3
+    },
+    {
+     "skill": "step_counting",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_mse2025_512892_6",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_512892896a21",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "6",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "stack_operations",
+     "w": 0.7
+    },
+    {
+     "skill": "stack_implementations",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_mse2025_512892_7",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_512892896a21",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "7",
+   "marks": 4,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "singly_linked_list",
+     "w": 0.6
+    },
+    {
+     "skill": "c_struct_pointers",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_mse2025_512892_8",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_512892896a21",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "8",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "singly_linked_list",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_mse2025_512892_10",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_512892896a21",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "10",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "singly_linked_list",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_mse2025_512892_11",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_512892896a21",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "11",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "stack_implementations",
+     "w": 0.6
+    },
+    {
+     "skill": "singly_linked_list",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_mse2025_512892_12",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_512892896a21",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "12",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "singly_linked_list",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_mse2025_512892_13",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_512892896a21",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "13",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "singly_linked_list",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_mse2025_512892_14",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_512892896a21",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "14",
+   "marks": 4,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "singly_linked_list",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_mse2025_512892_15",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_512892896a21",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "15",
+   "marks": 4,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "circular_queue",
+     "w": 0.5
+    },
+    {
+     "skill": "doubly_linked_list",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_mse2025_512892_16",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_512892896a21",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "16",
+   "marks": 6,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "singly_linked_list",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_mse2025_512892_17",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_512892896a21",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "17",
+   "marks": 6,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "stack_applications",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_mse2025_512892_18",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_512892896a21",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "18",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "stack_applications",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_mse2025_512892_19",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_512892896a21",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "19",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "stack_applications",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_mse2025_512892_20",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_512892896a21",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "20",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "stack_applications",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2026_3fbfab_i_1",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_3fbfab624abd",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "I.1",
+   "marks": 1,
+   "paper_marks": 20,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx03_quiz2026_3fbfab_si",
+   "tests": [
+    {
+     "skill": "adt_interface_vs_implementation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2026_3fbfab_i_2",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_3fbfab624abd",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "I.2",
+   "marks": 1,
+   "paper_marks": 20,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx03_quiz2026_3fbfab_si",
+   "tests": [
+    {
+     "skill": "stack_applications",
+     "w": 0.7
+    },
+    {
+     "skill": "stack_operations",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2026_3fbfab_i_3",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_3fbfab624abd",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "I.3",
+   "marks": 1,
+   "paper_marks": 20,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx03_quiz2026_3fbfab_si",
+   "tests": [
+    {
+     "skill": "stack_applications",
+     "w": 0.6
+    },
+    {
+     "skill": "stack_operations",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2026_3fbfab_i_4",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_3fbfab624abd",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "I.4",
+   "marks": 1,
+   "paper_marks": 20,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx03_quiz2026_3fbfab_si",
+   "tests": [
+    {
+     "skill": "stack_operations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2026_3fbfab_i_5",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_3fbfab624abd",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "I.5",
+   "marks": 1,
+   "paper_marks": 20,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx03_quiz2026_3fbfab_si",
+   "tests": [
+    {
+     "skill": "circular_queue",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2026_3fbfab_i_6",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_3fbfab624abd",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "I.6",
+   "marks": 1,
+   "paper_marks": 20,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx03_quiz2026_3fbfab_si",
+   "tests": [
+    {
+     "skill": "deque",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2026_3fbfab_i_7",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_3fbfab624abd",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "I.7",
+   "marks": 1,
+   "paper_marks": 20,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx03_quiz2026_3fbfab_si",
+   "tests": [
+    {
+     "skill": "singly_linked_list",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2026_3fbfab_i_8",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_3fbfab624abd",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "I.8",
+   "marks": 1,
+   "paper_marks": 20,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx03_quiz2026_3fbfab_si",
+   "tests": [
+    {
+     "skill": "singly_linked_list",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2026_3fbfab_i_9",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_3fbfab624abd",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "I.9",
+   "marks": 1,
+   "paper_marks": 20,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx03_quiz2026_3fbfab_si",
+   "tests": [
+    {
+     "skill": "doubly_linked_list",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2026_3fbfab_i_10",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_3fbfab624abd",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "I.10",
+   "marks": 1,
+   "paper_marks": 20,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx03_quiz2026_3fbfab_si",
+   "tests": [
+    {
+     "skill": "tree_terminology",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2026_3fbfab_ii_1",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_3fbfab624abd",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "II.1",
+   "marks": 2,
+   "paper_marks": 20,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx03_quiz2026_3fbfab_sii",
+   "tests": [
+    {
+     "skill": "stack_applications",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2026_3fbfab_ii_2",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_3fbfab624abd",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "II.2",
+   "marks": 2,
+   "paper_marks": 20,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx03_quiz2026_3fbfab_sii",
+   "tests": [
+    {
+     "skill": "stack_applications",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2026_3fbfab_iii_1",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_3fbfab624abd",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "III.1",
+   "marks": 3,
+   "paper_marks": 20,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx03_quiz2026_3fbfab_siii",
+   "tests": [
+    {
+     "skill": "stack_operations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2026_3fbfab_iii_2",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_3fbfab624abd",
+   "exam": "Quiz",
+   "year": 2026,
+   "number": "III.2",
+   "marks": 3,
+   "paper_marks": 20,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx03_quiz2026_3fbfab_siii",
+   "tests": [
+    {
+     "skill": "singly_linked_list",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2011_434010_a1",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_43401068c8f2",
+   "exam": "Quiz",
+   "year": 2011,
+   "number": "A1",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "b_trees",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2011_434010_a2",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_43401068c8f2",
+   "exam": "Quiz",
+   "year": 2011,
+   "number": "A2",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "msq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bst_delete",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2011_434010_a3",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_43401068c8f2",
+   "exam": "Quiz",
+   "year": 2011,
+   "number": "A3",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "msq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "big_o",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2011_434010_a4",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_43401068c8f2",
+   "exam": "Quiz",
+   "year": 2011,
+   "number": "A4",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bst_search_insert",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2011_434010_a5",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_43401068c8f2",
+   "exam": "Quiz",
+   "year": 2011,
+   "number": "A5",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "doubly_linked_list",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2011_434010_a6",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_43401068c8f2",
+   "exam": "Quiz",
+   "year": 2011,
+   "number": "A6",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "matrix_chain_multiplication",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2011_434010_a7",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_43401068c8f2",
+   "exam": "Quiz",
+   "year": 2011,
+   "number": "A7",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bst_search_insert",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2011_434010_a8",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_43401068c8f2",
+   "exam": "Quiz",
+   "year": 2011,
+   "number": "A8",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "growth_rate_ordering",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2011_434010_a9",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_43401068c8f2",
+   "exam": "Quiz",
+   "year": 2011,
+   "number": "A9",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "merge_sort",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2011_434010_a10",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_43401068c8f2",
+   "exam": "Quiz",
+   "year": 2011,
+   "number": "A10",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2011_434010_a11",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_43401068c8f2",
+   "exam": "Quiz",
+   "year": 2011,
+   "number": "A11",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "array_vs_linked_list",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2011_434010_a12",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_43401068c8f2",
+   "exam": "Quiz",
+   "year": 2011,
+   "number": "A12",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "step_counting",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2011_434010_a13",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_43401068c8f2",
+   "exam": "Quiz",
+   "year": 2011,
+   "number": "A13",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "space_complexity",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2011_434010_a14",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_43401068c8f2",
+   "exam": "Quiz",
+   "year": 2011,
+   "number": "A14",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "array_vs_linked_list",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2011_434010_a15",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_43401068c8f2",
+   "exam": "Quiz",
+   "year": 2011,
+   "number": "A15",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "avl_insert_delete",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2011_434010_a16",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_43401068c8f2",
+   "exam": "Quiz",
+   "year": 2011,
+   "number": "A16",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "red_black_trees",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2011_434010_a17",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_43401068c8f2",
+   "exam": "Quiz",
+   "year": 2011,
+   "number": "A17",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "tree_terminology",
+     "w": 0.6
+    },
+    {
+     "skill": "avl_rotations",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2011_434010_a18",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_43401068c8f2",
+   "exam": "Quiz",
+   "year": 2011,
+   "number": "A18",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "array_vs_linked_list",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2011_434010_a19",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_43401068c8f2",
+   "exam": "Quiz",
+   "year": 2011,
+   "number": "A19",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "binary_heap",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2011_434010_a20",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_43401068c8f2",
+   "exam": "Quiz",
+   "year": 2011,
+   "number": "A20",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "tree_from_traversals",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2011_434010_a21",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_43401068c8f2",
+   "exam": "Quiz",
+   "year": 2011,
+   "number": "A21",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2011_434010_a22",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_43401068c8f2",
+   "exam": "Quiz",
+   "year": 2011,
+   "number": "A22",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "avl_insert_delete",
+     "w": 0.5
+    },
+    {
+     "skill": "avl_rotations",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2011_434010_a23",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_43401068c8f2",
+   "exam": "Quiz",
+   "year": 2011,
+   "number": "A23",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "recursion_tracing",
+     "w": 0.6
+    },
+    {
+     "skill": "tree_terminology",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2011_434010_a24",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_43401068c8f2",
+   "exam": "Quiz",
+   "year": 2011,
+   "number": "A24",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "inorder_traversal",
+     "w": 0.5
+    },
+    {
+     "skill": "preorder_traversal",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2011_434010_a25",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_43401068c8f2",
+   "exam": "Quiz",
+   "year": 2011,
+   "number": "A25",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "binary_tree_representation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2011_434010_a26",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_43401068c8f2",
+   "exam": "Quiz",
+   "year": 2011,
+   "number": "A26",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "b_trees",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2011_434010_a27",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_43401068c8f2",
+   "exam": "Quiz",
+   "year": 2011,
+   "number": "A27",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bst_search_insert",
+     "w": 0.5
+    },
+    {
+     "skill": "tree_terminology",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2011_434010_a28",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_43401068c8f2",
+   "exam": "Quiz",
+   "year": 2011,
+   "number": "A28",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "open_addressing",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2011_434010_a29",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_43401068c8f2",
+   "exam": "Quiz",
+   "year": 2011,
+   "number": "A29",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "hash_functions",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2011_434010_a30",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_43401068c8f2",
+   "exam": "Quiz",
+   "year": 2011,
+   "number": "A30",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "hash_functions",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2011_434010_a31",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_43401068c8f2",
+   "exam": "Quiz",
+   "year": 2011,
+   "number": "A31",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "binary_heap",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2011_434010_a32",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_43401068c8f2",
+   "exam": "Quiz",
+   "year": 2011,
+   "number": "A32",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "binary_heap",
+     "w": 0.5
+    },
+    {
+     "skill": "bst_search_insert",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2011_434010_a33",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_43401068c8f2",
+   "exam": "Quiz",
+   "year": 2011,
+   "number": "A33",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "splay_trees",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2011_434010_a34",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_43401068c8f2",
+   "exam": "Quiz",
+   "year": 2011,
+   "number": "A34",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "splay_trees",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2011_434010_a35",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_43401068c8f2",
+   "exam": "Quiz",
+   "year": 2011,
+   "number": "A35",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "red_black_trees",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2011_434010_a36",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_43401068c8f2",
+   "exam": "Quiz",
+   "year": 2011,
+   "number": "A36",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "msq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "adjacency_list",
+     "w": 0.4
+    },
+    {
+     "skill": "adjacency_matrix",
+     "w": 0.4
+    },
+    {
+     "skill": "graph_terminology",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2011_434010_a37",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_43401068c8f2",
+   "exam": "Quiz",
+   "year": 2011,
+   "number": "A37",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "msq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "quick_sort",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2011_434010_a38",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_43401068c8f2",
+   "exam": "Quiz",
+   "year": 2011,
+   "number": "A38",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "dfs",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2011_434010_a39",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_43401068c8f2",
+   "exam": "Quiz",
+   "year": 2011,
+   "number": "A39",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "msq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "avl_rotations",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2011_434010_a40_a",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_43401068c8f2",
+   "exam": "Quiz",
+   "year": 2011,
+   "number": "A40(A)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx03_quiz2011_434010_sa40",
+   "tests": [
+    {
+     "skill": "binary_search",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2011_434010_a40_b",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_43401068c8f2",
+   "exam": "Quiz",
+   "year": 2011,
+   "number": "A40(B)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx03_quiz2011_434010_sa40",
+   "tests": [
+    {
+     "skill": "insertion_sort",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2011_434010_a40_c",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_43401068c8f2",
+   "exam": "Quiz",
+   "year": 2011,
+   "number": "A40(C)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx03_quiz2011_434010_sa40",
+   "tests": [
+    {
+     "skill": "bfs",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2011_434010_a40_d",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_43401068c8f2",
+   "exam": "Quiz",
+   "year": 2011,
+   "number": "A40(D)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx03_quiz2011_434010_sa40",
+   "tests": [
+    {
+     "skill": "quick_sort",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2011_434010_a40_e",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_43401068c8f2",
+   "exam": "Quiz",
+   "year": 2011,
+   "number": "A40(E)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx03_quiz2011_434010_sa40",
+   "tests": [
+    {
+     "skill": "splay_trees",
+     "w": 0.5
+    },
+    {
+     "skill": "amortized_analysis",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2011_434010_a40_f",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_43401068c8f2",
+   "exam": "Quiz",
+   "year": 2011,
+   "number": "A40(F)",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx03_quiz2011_434010_sa40",
+   "tests": [
+    {
+     "skill": "heap_sort",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2011_434010_b1",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_43401068c8f2",
+   "exam": "Quiz",
+   "year": 2011,
+   "number": "B1",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "b_trees",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2011_434010_b2",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_43401068c8f2",
+   "exam": "Quiz",
+   "year": 2011,
+   "number": "B2",
+   "marks": 4,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "avl_insert_delete",
+     "w": 0.7
+    },
+    {
+     "skill": "bst_delete",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2011_434010_b4",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_43401068c8f2",
+   "exam": "Quiz",
+   "year": 2011,
+   "number": "B4",
+   "marks": 6,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "red_black_trees",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2011_434010_b5",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_43401068c8f2",
+   "exam": "Quiz",
+   "year": 2011,
+   "number": "B5",
+   "marks": 10,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "growth_rate_ordering",
+     "w": 0.5
+    },
+    {
+     "skill": "big_theta",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2011_434010_b6",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_43401068c8f2",
+   "exam": "Quiz",
+   "year": 2011,
+   "number": "B6",
+   "marks": 10,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "dfs",
+     "w": 0.8
+    },
+    {
+     "skill": "adjacency_list",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_quiz2011_434010_b7",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_43401068c8f2",
+   "exam": "Quiz",
+   "year": 2011,
+   "number": "B7",
+   "marks": 10,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "dfs",
+     "w": 0.5
+    },
+    {
+     "skill": "graph_terminology",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_ese2014_024187_1a",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_02418786476c",
+   "exam": "ESE",
+   "year": 2014,
+   "number": "1a",
+   "marks": 4,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx03_ese2014_024187_s1",
+   "tests": [
+    {
+     "skill": "binary_heap",
+     "w": 0.5
+    },
+    {
+     "skill": "bst_search_insert",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_ese2014_024187_1b",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_02418786476c",
+   "exam": "ESE",
+   "year": 2014,
+   "number": "1b",
+   "marks": 4,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx03_ese2014_024187_s1",
+   "tests": [
+    {
+     "skill": "bfs",
+     "w": 0.5
+    },
+    {
+     "skill": "dfs",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_ese2014_024187_1c",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_02418786476c",
+   "exam": "ESE",
+   "year": 2014,
+   "number": "1c",
+   "marks": 4,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx03_ese2014_024187_s1",
+   "tests": [
+    {
+     "skill": "topological_sort",
+     "w": 0.7
+    },
+    {
+     "skill": "graph_terminology",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_ese2014_024187_1d",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_02418786476c",
+   "exam": "ESE",
+   "year": 2014,
+   "number": "1d",
+   "marks": 4,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx03_ese2014_024187_s1",
+   "tests": [
+    {
+     "skill": "hash_functions",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_ese2014_024187_1e",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_02418786476c",
+   "exam": "ESE",
+   "year": 2014,
+   "number": "1e",
+   "marks": 4,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx03_ese2014_024187_s1",
+   "tests": [
+    {
+     "skill": "bst_search_insert",
+     "w": 0.6
+    },
+    {
+     "skill": "inorder_traversal",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_ese2014_024187_1f",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_02418786476c",
+   "exam": "ESE",
+   "year": 2014,
+   "number": "1f",
+   "marks": 4,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx03_ese2014_024187_s1",
+   "tests": [
+    {
+     "skill": "binary_heap",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_ese2014_024187_1g",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_02418786476c",
+   "exam": "ESE",
+   "year": 2014,
+   "number": "1g",
+   "marks": 4,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx03_ese2014_024187_s1",
+   "tests": [
+    {
+     "skill": "tree_from_traversals",
+     "w": 0.6
+    },
+    {
+     "skill": "postorder_traversal",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_ese2014_024187_1h",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_02418786476c",
+   "exam": "ESE",
+   "year": 2014,
+   "number": "1h",
+   "marks": 4,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx03_ese2014_024187_s1",
+   "tests": [
+    {
+     "skill": "recurrence_from_code",
+     "w": 0.7
+    },
+    {
+     "skill": "step_counting",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_ese2014_024187_1i",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_02418786476c",
+   "exam": "ESE",
+   "year": 2014,
+   "number": "1i",
+   "marks": 4,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx03_ese2014_024187_s1",
+   "tests": [
+    {
+     "skill": "b_trees",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_ese2014_024187_2a",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_02418786476c",
+   "exam": "ESE",
+   "year": 2014,
+   "number": "2a",
+   "marks": 5,
+   "paper_marks": 100,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx03_ese2014_024187_s2",
+   "tests": [
+    {
+     "skill": "quick_sort",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_ese2014_024187_2b",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_02418786476c",
+   "exam": "ESE",
+   "year": 2014,
+   "number": "2b",
+   "marks": 3,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx03_ese2014_024187_s2",
+   "tests": [
+    {
+     "skill": "quick_sort",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_ese2014_024187_2c",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_02418786476c",
+   "exam": "ESE",
+   "year": 2014,
+   "number": "2c",
+   "marks": 5,
+   "paper_marks": 100,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx03_ese2014_024187_s2",
+   "tests": [
+    {
+     "skill": "binary_search",
+     "w": 0.5
+    },
+    {
+     "skill": "merge_sort",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_ese2014_024187_2d",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_02418786476c",
+   "exam": "ESE",
+   "year": 2014,
+   "number": "2d",
+   "marks": 3,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx03_ese2014_024187_s2",
+   "tests": [
+    {
+     "skill": "binary_search",
+     "w": 0.5
+    },
+    {
+     "skill": "merge_sort",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_ese2014_024187_3a",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_02418786476c",
+   "exam": "ESE",
+   "year": 2014,
+   "number": "3a",
+   "marks": 5,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx03_ese2014_024187_s3",
+   "tests": [
+    {
+     "skill": "avl_insert_delete",
+     "w": 0.6
+    },
+    {
+     "skill": "avl_rotations",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_ese2014_024187_3b",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_02418786476c",
+   "exam": "ESE",
+   "year": 2014,
+   "number": "3b",
+   "marks": 3,
+   "paper_marks": 100,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx03_ese2014_024187_s3",
+   "tests": [
+    {
+     "skill": "bst_search_insert",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_ese2014_024187_3c",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_02418786476c",
+   "exam": "ESE",
+   "year": 2014,
+   "number": "3c",
+   "marks": 3,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx03_ese2014_024187_s3",
+   "tests": [
+    {
+     "skill": "splay_trees",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_ese2014_024187_3d",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_02418786476c",
+   "exam": "ESE",
+   "year": 2014,
+   "number": "3d",
+   "marks": 5,
+   "paper_marks": 100,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx03_ese2014_024187_s3",
+   "tests": [
+    {
+     "skill": "recursion_tracing",
+     "w": 0.5
+    },
+    {
+     "skill": "preorder_traversal",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_ese2014_024187_4a",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_02418786476c",
+   "exam": "ESE",
+   "year": 2014,
+   "number": "4a",
+   "marks": 6,
+   "paper_marks": 100,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx03_ese2014_024187_s4",
+   "tests": [
+    {
+     "skill": "heap_sort",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_ese2014_024187_4b",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_02418786476c",
+   "exam": "ESE",
+   "year": 2014,
+   "number": "4b",
+   "marks": 4,
+   "paper_marks": 100,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx03_ese2014_024187_s4",
+   "tests": [
+    {
+     "skill": "binary_heap",
+     "w": 0.6
+    },
+    {
+     "skill": "step_counting",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_ese2014_024187_4c",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_02418786476c",
+   "exam": "ESE",
+   "year": 2014,
+   "number": "4c",
+   "marks": 2,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx03_ese2014_024187_s4",
+   "tests": [
+    {
+     "skill": "binary_heap",
+     "w": 0.5
+    },
+    {
+     "skill": "binary_tree_representation",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_ese2014_024187_4d",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_02418786476c",
+   "exam": "ESE",
+   "year": 2014,
+   "number": "4d",
+   "marks": 4,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx03_ese2014_024187_s4",
+   "tests": [
+    {
+     "skill": "binary_heap",
+     "w": 0.5
+    },
+    {
+     "skill": "b_trees",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_ese2014_024187_5a",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_02418786476c",
+   "exam": "ESE",
+   "year": 2014,
+   "number": "5a",
+   "marks": 5,
+   "paper_marks": 100,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx03_ese2014_024187_s5",
+   "tests": [
+    {
+     "skill": "bfs",
+     "w": 0.6
+    },
+    {
+     "skill": "adjacency_matrix",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_ese2014_024187_5b",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_02418786476c",
+   "exam": "ESE",
+   "year": 2014,
+   "number": "5b",
+   "marks": 3,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx03_ese2014_024187_s5",
+   "tests": [
+    {
+     "skill": "bfs",
+     "w": 0.5
+    },
+    {
+     "skill": "adjacency_matrix",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_ese2014_024187_5c",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_02418786476c",
+   "exam": "ESE",
+   "year": 2014,
+   "number": "5c",
+   "marks": 5,
+   "paper_marks": 100,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx03_ese2014_024187_s5",
+   "tests": [
+    {
+     "skill": "dfs",
+     "w": 0.8
+    },
+    {
+     "skill": "graph_terminology",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "q_csx03_ese2014_024187_5d",
+   "course_id": "CSX03",
+   "source_kind": "pyq",
+   "from_source": "src_02418786476c",
+   "exam": "ESE",
+   "year": 2014,
+   "number": "5d",
+   "marks": 3,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx03_ese2014_024187_s5",
+   "tests": [
+    {
+     "skill": "adjacency_list",
+     "w": 0.5
+    },
+    {
+     "skill": "adjacency_matrix",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "n_csx03_0667db_51270da2_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_0667db0dab1d",
+   "derived_from": "n_csx03_0667db_51270da2",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "dijkstra",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_0667db_c8d278af_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_0667db0dab1d",
+   "derived_from": "n_csx03_0667db_c8d278af",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "dijkstra",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_0667db_3f2a1f99_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_0667db0dab1d",
+   "derived_from": "n_csx03_0667db_3f2a1f99",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "dijkstra",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_0667db_b6e4b66b_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_0667db0dab1d",
+   "derived_from": "n_csx03_0667db_b6e4b66b",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "dijkstra",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_0667db_cef71a2a_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_0667db0dab1d",
+   "derived_from": "n_csx03_0667db_cef71a2a",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "dijkstra",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_0667db_c2c6e046_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_0667db0dab1d",
+   "derived_from": "n_csx03_0667db_c2c6e046",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "dijkstra",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_0667db_3a41659f_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_0667db0dab1d",
+   "derived_from": "n_csx03_0667db_3a41659f",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "dijkstra",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_0667db_29666acc_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_0667db0dab1d",
+   "derived_from": "n_csx03_0667db_29666acc",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "dijkstra",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_0667db_93379d92_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_0667db0dab1d",
+   "derived_from": "n_csx03_0667db_93379d92",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "dijkstra",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_0667db_9d934001_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_0667db0dab1d",
+   "derived_from": "n_csx03_0667db_9d934001",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "dijkstra",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_0667db_baadef0c_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_0667db0dab1d",
+   "derived_from": "n_csx03_0667db_baadef0c",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "dijkstra",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_0667db_7acab0c2_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_0667db0dab1d",
+   "derived_from": "n_csx03_0667db_7acab0c2",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "dijkstra",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_0667db_eb06965e_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_0667db0dab1d",
+   "derived_from": "n_csx03_0667db_eb06965e",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "dijkstra",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_0667db_a1322502_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_0667db0dab1d",
+   "derived_from": "n_csx03_0667db_a1322502",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "dijkstra",
+     "w": 0.5
+    },
+    {
+     "skill": "binary_heap",
+     "w": 0.3
+    },
+    {
+     "skill": "big_o",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_0667db_0c10e399_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_0667db0dab1d",
+   "derived_from": "n_csx03_0667db_0c10e399",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "dijkstra",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_0667db_eef406ea_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_0667db0dab1d",
+   "derived_from": "n_csx03_0667db_eef406ea",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "dijkstra",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_0667db_94b94933_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_0667db0dab1d",
+   "derived_from": "n_csx03_0667db_94b94933",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "dijkstra",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_0667db_8d12f532_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_0667db0dab1d",
+   "derived_from": "n_csx03_0667db_8d12f532",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "dijkstra",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_077c14_f24afa77_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_077c148d699b",
+   "derived_from": "n_csx03_077c14_f24afa77",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "stack_operations",
+     "w": 0.7
+    },
+    {
+     "skill": "ds_classification",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_077c14_5a33fa77_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_077c148d699b",
+   "derived_from": "n_csx03_077c14_5a33fa77",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "stack_implementations",
+     "w": 0.6
+    },
+    {
+     "skill": "stack_operations",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_077c14_df43da7e_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_077c148d699b",
+   "derived_from": "n_csx03_077c14_df43da7e",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "stack_implementations",
+     "w": 0.6
+    },
+    {
+     "skill": "array_vs_linked_list",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_077c14_3e6094f4_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_077c148d699b",
+   "derived_from": "n_csx03_077c14_3e6094f4",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "stack_applications",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_077c14_b4353947_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_077c148d699b",
+   "derived_from": "n_csx03_077c14_b4353947",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "stack_operations",
+     "w": 0.7
+    },
+    {
+     "skill": "big_o",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_077c14_6add86a7_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_077c148d699b",
+   "derived_from": "n_csx03_077c14_6add86a7",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "stack_implementations",
+     "w": 0.6
+    },
+    {
+     "skill": "c_function_definition_call",
+     "w": 0.2
+    },
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_077c14_b37fed0b_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_077c148d699b",
+   "derived_from": "n_csx03_077c14_b37fed0b",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "stack_implementations",
+     "w": 0.5
+    },
+    {
+     "skill": "c_struct_pointers",
+     "w": 0.3
+    },
+    {
+     "skill": "c_malloc_calloc",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_077c14_cf0d1225_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_077c148d699b",
+   "derived_from": "n_csx03_077c14_cf0d1225",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "stack_operations",
+     "w": 0.6
+    },
+    {
+     "skill": "stack_implementations",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_077c14_e330f444_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_077c148d699b",
+   "derived_from": "n_csx03_077c14_e330f444",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "stack_applications",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_077c14_24bbcc44_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_077c148d699b",
+   "derived_from": "n_csx03_077c14_24bbcc44",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "stack_applications",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_71739a_efe87746_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_71739ab7275f",
+   "derived_from": "n_csx03_71739a_efe87746",
+   "format": "msq",
+   "tests": [
+    {
+     "skill": "sort_properties",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_71739a_245bfb4b_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_71739ab7275f",
+   "derived_from": "n_csx03_71739a_245bfb4b",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "sort_properties",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_71739a_21f8489b_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_71739ab7275f",
+   "derived_from": "n_csx03_71739a_21f8489b",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "bubble_sort",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_71739a_423c56ee_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_71739ab7275f",
+   "derived_from": "n_csx03_71739a_423c56ee",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "bubble_sort",
+     "w": 0.5
+    },
+    {
+     "skill": "big_o",
+     "w": 0.3
+    },
+    {
+     "skill": "sort_properties",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_71739a_ffb3ad71_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_71739ab7275f",
+   "derived_from": "n_csx03_71739a_ffb3ad71",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "selection_sort",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_71739a_ae0abe5f_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_71739ab7275f",
+   "derived_from": "n_csx03_71739a_ae0abe5f",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "selection_sort",
+     "w": 0.5
+    },
+    {
+     "skill": "big_o",
+     "w": 0.3
+    },
+    {
+     "skill": "sort_properties",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_71739a_2858fc8c_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_71739ab7275f",
+   "derived_from": "n_csx03_71739a_2858fc8c",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "insertion_sort",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_71739a_bd862986_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_71739ab7275f",
+   "derived_from": "n_csx03_71739a_bd862986",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "insertion_sort",
+     "w": 0.6
+    },
+    {
+     "skill": "big_o",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_777739_a72e8d68_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_777739af4c5a",
+   "derived_from": "n_csx03_777739_a72e8d68",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "c_operator_precedence",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_777739_9133cd19_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_777739af4c5a",
+   "derived_from": "n_csx03_777739_9133cd19",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "stack_applications",
+     "w": 0.8
+    },
+    {
+     "skill": "stack_operations",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_777739_66e5059f_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_777739af4c5a",
+   "derived_from": "n_csx03_777739_66e5059f",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "stack_applications",
+     "w": 0.8
+    },
+    {
+     "skill": "stack_operations",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_777739_ce675d81_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_777739af4c5a",
+   "derived_from": "n_csx03_777739_ce675d81",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "stack_applications",
+     "w": 0.8
+    },
+    {
+     "skill": "c_operator_precedence",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_777739_32f182bf_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_777739af4c5a",
+   "derived_from": "n_csx03_777739_32f182bf",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "stack_applications",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_777739_7a8d402d_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_777739af4c5a",
+   "derived_from": "n_csx03_777739_7a8d402d",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "stack_applications",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_cf525a_17196c7b_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_cf525a6bd6ab",
+   "derived_from": "n_csx03_cf525a_17196c7b",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "stack_operations",
+     "w": 0.6
+    },
+    {
+     "skill": "stack_implementations",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_cf525a_28587c2c_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_cf525a6bd6ab",
+   "derived_from": "n_csx03_cf525a_28587c2c",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "stack_operations",
+     "w": 0.6
+    },
+    {
+     "skill": "stack_implementations",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_cf525a_f5105375_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_cf525a6bd6ab",
+   "derived_from": "n_csx03_cf525a_f5105375",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "stack_implementations",
+     "w": 0.667
+    },
+    {
+     "skill": "singly_linked_list",
+     "w": 0.333
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_cf525a_df3e8108_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_cf525a6bd6ab",
+   "derived_from": "n_csx03_cf525a_df3e8108",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "stack_implementations",
+     "w": 0.6
+    },
+    {
+     "skill": "stack_operations",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_cf525a_d4be3117_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_cf525a6bd6ab",
+   "derived_from": "n_csx03_cf525a_d4be3117",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "stack_operations",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_cf525a_0f742fe9_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_cf525a6bd6ab",
+   "derived_from": "n_csx03_cf525a_0f742fe9",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "stack_implementations",
+     "w": 0.7
+    },
+    {
+     "skill": "c_struct_basics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_cf525a_dc1d413f_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_cf525a6bd6ab",
+   "derived_from": "n_csx03_cf525a_dc1d413f",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "stack_implementations",
+     "w": 0.5
+    },
+    {
+     "skill": "c_unions",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_cf525a_d9505402_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_cf525a6bd6ab",
+   "derived_from": "n_csx03_cf525a_d9505402",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "stack_applications",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_cf525a_8dde1fa2_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_cf525a6bd6ab",
+   "derived_from": "n_csx03_cf525a_8dde1fa2",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "stack_applications",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_cf525a_cfcb54e3_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_cf525a6bd6ab",
+   "derived_from": "n_csx03_cf525a_cfcb54e3",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "stack_applications",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_cf525a_87eb7aa7_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_cf525a6bd6ab",
+   "derived_from": "n_csx03_cf525a_87eb7aa7",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "stack_applications",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_cf525a_4c5b322e_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_cf525a6bd6ab",
+   "derived_from": "n_csx03_cf525a_4c5b322e",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "stack_applications",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_cf525a_f7744e2f_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_cf525a6bd6ab",
+   "derived_from": "n_csx03_cf525a_f7744e2f",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "queue_operations",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_cf525a_22023d1e_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_cf525a6bd6ab",
+   "derived_from": "n_csx03_cf525a_22023d1e",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "queue_operations",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_cf525a_ca26aea7_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_cf525a6bd6ab",
+   "derived_from": "n_csx03_cf525a_ca26aea7",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "linked_queue",
+     "w": 0.7
+    },
+    {
+     "skill": "queue_operations",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_cf525a_1d04dc46_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_cf525a6bd6ab",
+   "derived_from": "n_csx03_cf525a_1d04dc46",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "linked_queue",
+     "w": 0.6
+    },
+    {
+     "skill": "queue_operations",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_cf525a_67bdb68b_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_cf525a6bd6ab",
+   "derived_from": "n_csx03_cf525a_67bdb68b",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "circular_queue",
+     "w": 0.6
+    },
+    {
+     "skill": "queue_operations",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_cf525a_40b130e5_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_cf525a6bd6ab",
+   "derived_from": "n_csx03_cf525a_40b130e5",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "priority_queue_adt",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_cf525a_a738a0bd_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_cf525a6bd6ab",
+   "derived_from": "n_csx03_cf525a_a738a0bd",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "priority_queue_adt",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_09eb9e_04e281a4_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_09eb9ec38644",
+   "derived_from": "n_csx03_09eb9e_04e281a4",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "circular_linked_list",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_09eb9e_2c98d41e_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_09eb9ec38644",
+   "derived_from": "n_csx03_09eb9e_2c98d41e",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "circular_linked_list",
+     "w": 0.8
+    },
+    {
+     "skill": "doubly_linked_list",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_09eb9e_97cc5e1d_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_09eb9ec38644",
+   "derived_from": "n_csx03_09eb9e_97cc5e1d",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "circular_linked_list",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_09eb9e_856872c5_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_09eb9ec38644",
+   "derived_from": "n_csx03_09eb9e_856872c5",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "circular_linked_list",
+     "w": 0.7
+    },
+    {
+     "skill": "singly_linked_list",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_09eb9e_08bfb3eb_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_09eb9ec38644",
+   "derived_from": "n_csx03_09eb9e_08bfb3eb",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "circular_linked_list",
+     "w": 0.8
+    },
+    {
+     "skill": "singly_linked_list",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_09eb9e_28dd4b11_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_09eb9ec38644",
+   "derived_from": "n_csx03_09eb9e_28dd4b11",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "circular_linked_list",
+     "w": 0.8
+    },
+    {
+     "skill": "singly_linked_list",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_09eb9e_17951a32_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_09eb9ec38644",
+   "derived_from": "n_csx03_09eb9e_17951a32",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "circular_linked_list",
+     "w": 0.8
+    },
+    {
+     "skill": "big_o",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_09eb9e_98f71239_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_09eb9ec38644",
+   "derived_from": "n_csx03_09eb9e_98f71239",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "circular_linked_list",
+     "w": 0.8
+    },
+    {
+     "skill": "singly_linked_list",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_09eb9e_5b9eb2d8_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_09eb9ec38644",
+   "derived_from": "n_csx03_09eb9e_5b9eb2d8",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "circular_linked_list",
+     "w": 0.8
+    },
+    {
+     "skill": "singly_linked_list",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_09eb9e_61eddd17_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_09eb9ec38644",
+   "derived_from": "n_csx03_09eb9e_61eddd17",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "circular_linked_list",
+     "w": 0.8
+    },
+    {
+     "skill": "big_o",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_09eb9e_782d5b4a_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_09eb9ec38644",
+   "derived_from": "n_csx03_09eb9e_782d5b4a",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "circular_linked_list",
+     "w": 0.8
+    },
+    {
+     "skill": "singly_linked_list",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_09eb9e_9347937c_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_09eb9ec38644",
+   "derived_from": "n_csx03_09eb9e_9347937c",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "circular_linked_list",
+     "w": 0.8
+    },
+    {
+     "skill": "singly_linked_list",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_09eb9e_46cde6c6_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_09eb9ec38644",
+   "derived_from": "n_csx03_09eb9e_46cde6c6",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "circular_linked_list",
+     "w": 0.8
+    },
+    {
+     "skill": "singly_linked_list",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_09eb9e_3627f5ff_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_09eb9ec38644",
+   "derived_from": "n_csx03_09eb9e_3627f5ff",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "circular_linked_list",
+     "w": 0.8
+    },
+    {
+     "skill": "big_o",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_09eb9e_349e2f1a_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_09eb9ec38644",
+   "derived_from": "n_csx03_09eb9e_349e2f1a",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "circular_linked_list",
+     "w": 0.8
+    },
+    {
+     "skill": "singly_linked_list",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_09eb9e_8a51bc30_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_09eb9ec38644",
+   "derived_from": "n_csx03_09eb9e_8a51bc30",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "circular_linked_list",
+     "w": 0.8
+    },
+    {
+     "skill": "singly_linked_list",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_09eb9e_da787df0_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_09eb9ec38644",
+   "derived_from": "n_csx03_09eb9e_da787df0",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "circular_linked_list",
+     "w": 0.8
+    },
+    {
+     "skill": "singly_linked_list",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_09eb9e_0c7cec80_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_09eb9ec38644",
+   "derived_from": "n_csx03_09eb9e_0c7cec80",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "circular_linked_list",
+     "w": 0.8
+    },
+    {
+     "skill": "big_o",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_09eb9e_28d6e394_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_09eb9ec38644",
+   "derived_from": "n_csx03_09eb9e_28d6e394",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "circular_linked_list",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_09eb9e_f0573561_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_09eb9ec38644",
+   "derived_from": "n_csx03_09eb9e_f0573561",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "circular_linked_list",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_09eb9e_0609dbfd_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_09eb9ec38644",
+   "derived_from": "n_csx03_09eb9e_0609dbfd",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "circular_linked_list",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_09eb9e_de8682e0_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_09eb9ec38644",
+   "derived_from": "n_csx03_09eb9e_de8682e0",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "circular_linked_list",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_2ac938_ee61c8f5_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_2ac9385f718a",
+   "derived_from": "n_csx03_2ac938_ee61c8f5",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "tree_terminology",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_2ac938_bfd2197a_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_2ac9385f718a",
+   "derived_from": "n_csx03_2ac938_bfd2197a",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "tree_terminology",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_2ac938_021433d4_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_2ac9385f718a",
+   "derived_from": "n_csx03_2ac938_021433d4",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "tree_terminology",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_2ac938_59004891_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_2ac9385f718a",
+   "derived_from": "n_csx03_2ac938_59004891",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "tree_terminology",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_2ac938_4a636da9_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_2ac9385f718a",
+   "derived_from": "n_csx03_2ac938_4a636da9",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "tree_terminology",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_2ac938_ed64939a_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_2ac9385f718a",
+   "derived_from": "n_csx03_2ac938_ed64939a",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "tree_terminology",
+     "w": 0.778
+    },
+    {
+     "skill": "binary_tree_representation",
+     "w": 0.222
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_2ac938_bc1e0ecf_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_2ac9385f718a",
+   "derived_from": "n_csx03_2ac938_bc1e0ecf",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "tree_terminology",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_2ac938_cda34089_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_2ac9385f718a",
+   "derived_from": "n_csx03_2ac938_cda34089",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "tree_terminology",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_2ac938_dcd59329_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_2ac9385f718a",
+   "derived_from": "n_csx03_2ac938_dcd59329",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "tree_terminology",
+     "w": 0.75
+    },
+    {
+     "skill": "binary_tree_representation",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_2ac938_50270596_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_2ac9385f718a",
+   "derived_from": "n_csx03_2ac938_50270596",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "binary_tree_representation",
+     "w": 0.7
+    },
+    {
+     "skill": "c_struct_pointers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_2ac938_e978ed9c_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_2ac9385f718a",
+   "derived_from": "n_csx03_2ac938_e978ed9c",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "preorder_traversal",
+     "w": 0.333
+    },
+    {
+     "skill": "inorder_traversal",
+     "w": 0.333
+    },
+    {
+     "skill": "postorder_traversal",
+     "w": 0.333
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_4aca85_bdbc4b60_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_4aca85373317",
+   "derived_from": "n_csx03_4aca85_bdbc4b60",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "bst_search_insert",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_4aca85_45bfb71c_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_4aca85373317",
+   "derived_from": "n_csx03_4aca85_45bfb71c",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "bst_search_insert",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_4aca85_38244400_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_4aca85373317",
+   "derived_from": "n_csx03_4aca85_38244400",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "avl_rotations",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_4aca85_e026fe9f_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_4aca85373317",
+   "derived_from": "n_csx03_4aca85_e026fe9f",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "avl_rotations",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_4aca85_ef8a06c3_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_4aca85373317",
+   "derived_from": "n_csx03_4aca85_ef8a06c3",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "avl_rotations",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_4aca85_c15c59c0_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_4aca85373317",
+   "derived_from": "n_csx03_4aca85_c15c59c0",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "avl_rotations",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_4aca85_30307ebf_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_4aca85373317",
+   "derived_from": "n_csx03_4aca85_30307ebf",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "avl_rotations",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_4aca85_a4203a2e_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_4aca85373317",
+   "derived_from": "n_csx03_4aca85_a4203a2e",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "avl_rotations",
+     "w": 0.556
+    },
+    {
+     "skill": "avl_insert_delete",
+     "w": 0.444
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_4aca85_4c5c135c_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_4aca85373317",
+   "derived_from": "n_csx03_4aca85_4c5c135c",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "avl_insert_delete",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_4aca85_74b58920_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_4aca85373317",
+   "derived_from": "n_csx03_4aca85_74b58920",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "avl_insert_delete",
+     "w": 0.667
+    },
+    {
+     "skill": "avl_rotations",
+     "w": 0.333
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_4aca85_6b70d26d_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_4aca85373317",
+   "derived_from": "n_csx03_4aca85_6b70d26d",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "avl_rotations",
+     "w": 0.667
+    },
+    {
+     "skill": "avl_insert_delete",
+     "w": 0.333
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_4aca85_782843ab_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_4aca85373317",
+   "derived_from": "n_csx03_4aca85_782843ab",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "avl_insert_delete",
+     "w": 0.778
+    },
+    {
+     "skill": "avl_rotations",
+     "w": 0.222
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_4aca85_0b92d5e6_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_4aca85373317",
+   "derived_from": "n_csx03_4aca85_0b92d5e6",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "avl_rotations",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_4aca85_675ba687_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_4aca85373317",
+   "derived_from": "n_csx03_4aca85_675ba687",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "avl_insert_delete",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_a12a25_6c332825_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_a12a2586115c",
+   "derived_from": "n_csx03_a12a25_6c332825",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "graph_terminology",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_a12a25_0ce28d5f_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_a12a2586115c",
+   "derived_from": "n_csx03_a12a25_0ce28d5f",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "graph_terminology",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_a12a25_c40e63b7_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_a12a2586115c",
+   "derived_from": "n_csx03_a12a25_c40e63b7",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "graph_terminology",
+     "w": 0.778
+    },
+    {
+     "skill": "big_o",
+     "w": 0.222
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_a12a25_a734bdc4_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_a12a2586115c",
+   "derived_from": "n_csx03_a12a25_a734bdc4",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "adjacency_matrix",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_a12a25_d1023b64_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_a12a2586115c",
+   "derived_from": "n_csx03_a12a25_d1023b64",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "adjacency_matrix",
+     "w": 0.5
+    },
+    {
+     "skill": "adjacency_list",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_a12a25_b2b2a7a1_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_a12a2586115c",
+   "derived_from": "n_csx03_a12a25_b2b2a7a1",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "bfs",
+     "w": 0.625
+    },
+    {
+     "skill": "dfs",
+     "w": 0.375
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_a12a25_d2d39e71_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_a12a2586115c",
+   "derived_from": "n_csx03_a12a25_d2d39e71",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "bfs",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_a12a25_5d78e57c_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_a12a2586115c",
+   "derived_from": "n_csx03_a12a25_5d78e57c",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "bfs",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_a12a25_d9ae5bac_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_a12a2586115c",
+   "derived_from": "n_csx03_a12a25_d9ae5bac",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "dfs",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_a12a25_16a115f7_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_a12a2586115c",
+   "derived_from": "n_csx03_a12a25_16a115f7",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "dfs",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_a12a25_375b4bad_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_a12a2586115c",
+   "derived_from": "n_csx03_a12a25_375b4bad",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "dfs",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_e4233f_4facb6c1_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_e4233f0d8720",
+   "derived_from": "n_csx03_e4233f_4facb6c1",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "doubly_linked_list",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_e4233f_95bad55a_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_e4233f0d8720",
+   "derived_from": "n_csx03_e4233f_95bad55a",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "doubly_linked_list",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_e4233f_61f9b628_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_e4233f0d8720",
+   "derived_from": "n_csx03_e4233f_61f9b628",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "doubly_linked_list",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_e4233f_7fdf388c_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_e4233f0d8720",
+   "derived_from": "n_csx03_e4233f_7fdf388c",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "doubly_linked_list",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_e4233f_ea50dc68_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_e4233f0d8720",
+   "derived_from": "n_csx03_e4233f_ea50dc68",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "doubly_linked_list",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_e4233f_714a251c_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_e4233f0d8720",
+   "derived_from": "n_csx03_e4233f_714a251c",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "doubly_linked_list",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_e4233f_36fe958b_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_e4233f0d8720",
+   "derived_from": "n_csx03_e4233f_36fe958b",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "doubly_linked_list",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_e4233f_b03c4514_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_e4233f0d8720",
+   "derived_from": "n_csx03_e4233f_b03c4514",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "doubly_linked_list",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_e4233f_c86da94a_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_e4233f0d8720",
+   "derived_from": "n_csx03_e4233f_c86da94a",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "doubly_linked_list",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_e4233f_8c985421_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_e4233f0d8720",
+   "derived_from": "n_csx03_e4233f_8c985421",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "doubly_linked_list",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_e4233f_c77d9e8f_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_e4233f0d8720",
+   "derived_from": "n_csx03_e4233f_c77d9e8f",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "doubly_linked_list",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_e4233f_eec5448d_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_e4233f0d8720",
+   "derived_from": "n_csx03_e4233f_eec5448d",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "doubly_linked_list",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_e4233f_5e1627a4_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_e4233f0d8720",
+   "derived_from": "n_csx03_e4233f_5e1627a4",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "doubly_linked_list",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_e4233f_b43497a5_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_e4233f0d8720",
+   "derived_from": "n_csx03_e4233f_b43497a5",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "doubly_linked_list",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_e4233f_2fedfdcc_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_e4233f0d8720",
+   "derived_from": "n_csx03_e4233f_2fedfdcc",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "doubly_linked_list",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_e4233f_b73f986e_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_e4233f0d8720",
+   "derived_from": "n_csx03_e4233f_b73f986e",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "doubly_linked_list",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_e4233f_112ef4c2_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_e4233f0d8720",
+   "derived_from": "n_csx03_e4233f_112ef4c2",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "doubly_linked_list",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_e4233f_dc8f8cd9_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_e4233f0d8720",
+   "derived_from": "n_csx03_e4233f_dc8f8cd9",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "doubly_linked_list",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_e4233f_392a7d8b_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_e4233f0d8720",
+   "derived_from": "n_csx03_e4233f_392a7d8b",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "doubly_linked_list",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_e4233f_525cee67_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_e4233f0d8720",
+   "derived_from": "n_csx03_e4233f_525cee67",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "doubly_linked_list",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_e4233f_b4df3da3_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_e4233f0d8720",
+   "derived_from": "n_csx03_e4233f_b4df3da3",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "doubly_linked_list",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_e4233f_ee661386_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_e4233f0d8720",
+   "derived_from": "n_csx03_e4233f_ee661386",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "doubly_linked_list",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_e4233f_c44f1dad_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_e4233f0d8720",
+   "derived_from": "n_csx03_e4233f_c44f1dad",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "doubly_linked_list",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_e4233f_4133f32a_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_e4233f0d8720",
+   "derived_from": "n_csx03_e4233f_4133f32a",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "doubly_linked_list",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_e4233f_e79c0dcb_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_e4233f0d8720",
+   "derived_from": "n_csx03_e4233f_e79c0dcb",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "doubly_linked_list",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_e4233f_0c62ccbb_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_e4233f0d8720",
+   "derived_from": "n_csx03_e4233f_0c62ccbb",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "doubly_linked_list",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_e4233f_af69b116_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_e4233f0d8720",
+   "derived_from": "n_csx03_e4233f_af69b116",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "doubly_linked_list",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_e4233f_b946ce9b_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_e4233f0d8720",
+   "derived_from": "n_csx03_e4233f_b946ce9b",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "doubly_linked_list",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_e4233f_c399c83e_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_e4233f0d8720",
+   "derived_from": "n_csx03_e4233f_c399c83e",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "doubly_linked_list",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_e4233f_1db7d570_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_e4233f0d8720",
+   "derived_from": "n_csx03_e4233f_1db7d570",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "doubly_linked_list",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_e4233f_1b58ad3a_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_e4233f0d8720",
+   "derived_from": "n_csx03_e4233f_1b58ad3a",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "doubly_linked_list",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx03_e4233f_9c509319_d1",
+   "course_id": "CSX03",
+   "source_kind": "derived",
+   "from_source": "src_e4233f0d8720",
+   "derived_from": "n_csx03_e4233f_9c509319",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "doubly_linked_list",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  }
+ ],
+ "unmatched": []
+}

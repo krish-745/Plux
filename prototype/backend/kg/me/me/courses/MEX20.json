@@ -1,0 +1,330 @@
+{
+ "course_id": "MEX20",
+ "course_name": "Mechanical Measurements and Instrumentation",
+ "course_type": "Core",
+ "semester": 4,
+ "ltpc": "3-0-2-4",
+ "credits": 4,
+ "topics": [
+  {
+   "id": "measurement_fundamentals",
+   "name": "Fundamentals of measurement",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "measurement_system_elements",
+     "name": "Elements of a generalised measurement system",
+     "source": "syllabus"
+    },
+    {
+     "id": "measurement_standards_traceability",
+     "name": "Measurement standards and traceability",
+     "source": "syllabus"
+    },
+    {
+     "id": "signal_types_analog_digital",
+     "name": "Analog, digital and discrete signal types",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "static_performance_characteristics",
+   "name": "Static performance characteristics",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "static_accuracy_precision",
+     "name": "Accuracy and precision of an instrument",
+     "source": "syllabus"
+    },
+    {
+     "id": "static_sensitivity_linearity_hysteresis",
+     "name": "Sensitivity, linearity and hysteresis",
+     "source": "syllabus"
+    },
+    {
+     "id": "static_resolution_range",
+     "name": "Resolution, range and threshold",
+     "source": "inferred"
+    }
+   ]
+  },
+  {
+   "id": "dynamic_performance_instrument_types",
+   "name": "Dynamic performance and instrument types",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "zero_order_static_gain",
+     "name": "Zero-order instruments and their static gain",
+     "source": "syllabus"
+    },
+    {
+     "id": "first_order_time_constant",
+     "name": "First-order instruments and their time constant",
+     "source": "syllabus"
+    },
+    {
+     "id": "second_order_natural_damping",
+     "name": "Second-order instruments: natural frequency and damping ratio",
+     "source": "syllabus",
+     "requires": [
+      "free_vibration_damping"
+     ]
+    },
+    {
+     "id": "instrument_transfer_function",
+     "name": "Transfer function of an instrument from its governing equation",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "standard_input_response",
+   "name": "System response to standard input signals",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "step_response_instrument",
+     "name": "Step response of first- and second-order instruments",
+     "source": "syllabus",
+     "requires": [
+      "first_order_time_constant",
+      "second_order_natural_damping"
+     ]
+    },
+    {
+     "id": "ramp_response_steady_error",
+     "name": "Ramp response and steady-state error",
+     "source": "syllabus"
+    },
+    {
+     "id": "impulse_response_instrument",
+     "name": "Impulse response of an instrument",
+     "source": "syllabus"
+    },
+    {
+     "ref": "magnification_amplitude_phase_plots"
+    }
+   ]
+  },
+  {
+   "id": "treatment_of_uncertainties",
+   "name": "Treatment of uncertainties",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "error_classification_systematic_random",
+     "name": "Systematic, random and gross errors",
+     "source": "syllabus"
+    },
+    {
+     "id": "repeated_readings_statistics",
+     "name": "Mean, standard deviation and standard error of repeated readings",
+     "source": "syllabus"
+    },
+    {
+     "id": "uncertainty_propagation_expression",
+     "name": "Propagating and expressing uncertainty in a calculated result",
+     "source": "syllabus",
+     "requires": [
+      "repeated_readings_statistics"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "displacement_velocity_force_measurement",
+   "name": "Measurement of displacement, velocity and force",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "linear_displacement_sensing",
+     "name": "Linear displacement with potentiometers and LVDTs",
+     "source": "syllabus"
+    },
+    {
+     "id": "angular_speed_sensing",
+     "name": "Angular displacement and speed with encoders and tachogenerators",
+     "source": "syllabus"
+    },
+    {
+     "id": "force_load_cell_measurement",
+     "name": "Force measurement with load cells and proving rings",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "strain_torque_pressure_temperature_flow",
+   "name": "Measurement of strain, torque, pressure, flow and temperature",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "strain_torque_gauge_bridge",
+     "name": "Strain and torque from strain-gauge bridges",
+     "source": "syllabus"
+    },
+    {
+     "id": "pressure_sensing_transducers",
+     "name": "Pressure sensing with manometers and pressure transducers",
+     "source": "syllabus"
+    },
+    {
+     "id": "temperature_thermocouple_rtd",
+     "name": "Temperature sensing with thermocouples and RTDs",
+     "source": "syllabus"
+    },
+    {
+     "ref": "venturi_orifice_discharge"
+    }
+   ]
+  },
+  {
+   "id": "metrology",
+   "name": "Metrology",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "thread_three_wire_measurement",
+     "name": "Thread measurement by the three-wire method",
+     "source": "syllabus"
+    },
+    {
+     "id": "gear_tooth_thickness_profile",
+     "name": "Gear tooth thickness and profile measurement",
+     "source": "syllabus"
+    },
+    {
+     "id": "surface_roughness_measurement",
+     "name": "Surface roughness parameters and stylus measurement",
+     "source": "syllabus"
+    },
+    {
+     "id": "straightness_flatness_alignment",
+     "name": "Checking straightness, flatness and alignment",
+     "source": "syllabus"
+    },
+    {
+     "id": "cmm_point_measurement",
+     "name": "Coordinate measuring machine: probing and point coordinates",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "digitisation_data_acquisition",
+   "name": "Digitisation and data acquisition",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "analog_to_digital_conversion",
+     "name": "Digitisation: quantisation and analog-to-digital conversion",
+     "source": "syllabus"
+    },
+    {
+     "id": "sampling_rate_nyquist",
+     "name": "Sampling rate and the Nyquist sampling frequency",
+     "source": "syllabus",
+     "requires": [
+      "analog_to_digital_conversion"
+     ]
+    },
+    {
+     "id": "aliasing_anti_aliasing",
+     "name": "Aliasing error and anti-aliasing filtering",
+     "source": "syllabus",
+     "requires": []
+    }
+   ]
+  },
+  {
+   "id": "spectral_analysis_fft",
+   "name": "Fourier spectra, DFT and FFT",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "dft_sampled_signal",
+     "name": "Discrete Fourier transform of a sampled signal",
+     "source": "syllabus"
+    },
+    {
+     "id": "fft_frequency_spectrum",
+     "name": "Reading a frequency spectrum with the FFT",
+     "source": "syllabus",
+     "requires": [
+      "dft_sampled_signal"
+     ]
+    },
+    {
+     "id": "spectral_leakage_windowing",
+     "name": "Spectral leakage and windowing",
+     "source": "syllabus",
+     "requires": [
+      "fft_frequency_spectrum"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "internet_of_things_sensing",
+   "name": "Internet of Things",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "iot_measurement_node_components",
+     "name": "Components of an IoT measurement node",
+     "source": "syllabus"
+    },
+    {
+     "id": "signal_recovery_from_samples",
+     "name": "Recovering a signal from sampled data at the receiver",
+     "source": "syllabus",
+     "requires": [
+      "sampling_rate_nyquist"
+     ]
+    },
+    {
+     "id": "sensor_wireless_transmission",
+     "name": "Wireless transmission of sensor data",
+     "source": "syllabus",
+     "requires": [
+      "analog_to_digital_conversion"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "laboratory_sensor_calibration",
+   "name": "Laboratory sensor and calibration work",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "calibrate_strain_gauge_known_loads",
+     "name": "Calibrating a strain gauge with known loads",
+     "source": "inferred",
+     "requires": [
+      "strain_torque_gauge_bridge"
+     ]
+    },
+    {
+     "id": "calibrate_thermocouple_reference",
+     "name": "Calibrating a thermocouple against a reference",
+     "source": "syllabus",
+     "requires": [
+      "temperature_thermocouple_rtd"
+     ]
+    },
+    {
+     "id": "accelerometer_vibration_measurement",
+     "name": "Vibration measurement with an accelerometer",
+     "source": "syllabus",
+     "requires": [
+      "second_order_natural_damping"
+     ]
+    }
+   ]
+  }
+ ]
+}

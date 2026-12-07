@@ -1,0 +1,31 @@
+/* Market-making room: reuses the sunk board and tokens from the sprint (studio/game.css) */
+.mk-stage { display: grid; justify-items: center; gap: 18px; width: min(760px, 100%); margin-top: 36px; }
+.mk-round { color: var(--faint); font: 500 var(--t-small)/1 var(--ui); }
+.mk-round b { color: var(--text); font-variant-numeric: tabular-nums; }
+.mk-board { display: grid; justify-items: center; gap: 14px; width: 100%; padding: 28px 20px; border-radius: var(--r-card); background: var(--stock-sunk, #1e1c1b); box-shadow: var(--sunk); }
+.mk-dice { display: flex; gap: 16px; }
+.mk-die { display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); place-items: center; width: 64px; height: 64px; padding: 9px; border-radius: var(--r-lg); background: var(--stock-up, #33302d); box-shadow: inset 0 1px 0 rgb(var(--paper-rgb) / 0.08), 0 4px 0 rgb(0 0 0 / 0.38); animation: mk-in 260ms var(--m-out) both; }
+.mk-die i { width: 9px; height: 9px; border-radius: 50%; }
+.mk-die i[data-on] { background: var(--text); }
+.mk-die.is-hidden { opacity: 0.55; animation: none; }
+.mk-die b { grid-area: 2 / 2; color: var(--faint); font: 700 var(--t-lead)/1 var(--ui); }
+@keyframes mk-in { from { transform: translateY(8px) scale(0.92); opacity: 0; } }
+.mk-line { margin: 0; font: 600 var(--t-title)/1.3 var(--ui); text-align: center; }
+.mk-line b, .mk-pos b { font-variant-numeric: tabular-nums; }
+.mk-pos { margin: 0; color: var(--soft); font: 500 var(--t-small)/1.4 var(--ui); }
+.mk-quote { display: flex; flex-wrap: wrap; align-items: end; justify-content: center; gap: 12px; }
+.mk-quote label { display: grid; gap: 6px; color: var(--soft); font: 500 var(--t-small)/1 var(--ui); }
+.mk-quote input { width: 150px; font-variant-numeric: tabular-nums; }
+.mk-err { margin: 0; color: rgb(240 160 140); font: 500 var(--t-small)/1.4 var(--ui); }
+.mk-hint { margin: 0; color: var(--faint); font: 500 var(--t-caption)/1.4 var(--ui); }
+.mk-last { margin: 0; color: var(--soft); font: 500 var(--t-small)/1.5 var(--ui); text-align: center; }
+.mk-last span + span::before { content: ', '; }
+.mk-tape { display: grid; gap: 6px; width: min(560px, 100%); margin: 6px 0 0; padding: 0; list-style: none; }
+.mk-tape li { display: grid; grid-template-columns: 80px 90px 1fr; align-items: baseline; gap: 12px; font: 500 var(--t-small)/1.3 var(--ui); }
+.mk-tape b { font-variant-numeric: tabular-nums; }
+.mk-n { color: var(--faint); }
+.mk-fills { color: var(--soft); }
+.mk-fills i { font-style: normal; }
+.mk-fills i + i::before { content: ', '; }
+.mk-art { display: grid; gap: 14px; justify-items: center; width: 100%; }
+@media (prefers-reduced-motion: reduce) { .mk-die { animation: none; } }

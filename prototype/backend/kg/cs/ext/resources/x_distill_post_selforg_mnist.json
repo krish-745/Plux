@@ -1,0 +1,10 @@
+{
+ "course": {
+  "id": "x_distill_post_selforg_mnist",
+  "name": "Distill: selforg mnist",
+  "url": null,
+  "licence": null,
+  "item": "distill:post--selforg-mnist"
+ },
+ "resources": []
+}

@@ -1,0 +1,348 @@
+{
+ "stems": [
+  {
+   "id": "q_csx16_mse_2758d1_s1",
+   "from_source": "src_2758d1f9d059",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_csx16_mse_2758d1_s2",
+   "from_source": "src_2758d1f9d059",
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "q_csx16_mse_2758d1_1_i",
+   "course_id": "CSX16",
+   "source_kind": "pyq",
+   "from_source": "src_2758d1f9d059",
+   "exam": "MSE",
+   "year": null,
+   "number": "1(i)",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx16_mse_2758d1_s1",
+   "tests": [
+    {
+     "skill": "signed_number_representation",
+     "w": 0.6
+    },
+    {
+     "skill": "binary_arithmetic",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_csx16_mse_2758d1_1_ii",
+   "course_id": "CSX16",
+   "source_kind": "pyq",
+   "from_source": "src_2758d1f9d059",
+   "exam": "MSE",
+   "year": null,
+   "number": "1(ii)",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx16_mse_2758d1_s1",
+   "tests": [
+    {
+     "skill": "adders_subtractors",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx16_mse_2758d1_1_iv",
+   "course_id": "CSX16",
+   "source_kind": "pyq",
+   "from_source": "src_2758d1f9d059",
+   "exam": "MSE",
+   "year": null,
+   "number": "1(iv)",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx16_mse_2758d1_s1",
+   "tests": [
+    {
+     "skill": "instruction_codes_formats",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx16_mse_2758d1_1_vi",
+   "course_id": "CSX16",
+   "source_kind": "pyq",
+   "from_source": "src_2758d1f9d059",
+   "exam": "MSE",
+   "year": null,
+   "number": "1(vi)",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx16_mse_2758d1_s1",
+   "tests": [
+    {
+     "skill": "adders_subtractors",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx16_mse_2758d1_1_viii",
+   "course_id": "CSX16",
+   "source_kind": "pyq",
+   "from_source": "src_2758d1f9d059",
+   "exam": "MSE",
+   "year": null,
+   "number": "1(viii)",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx16_mse_2758d1_s1",
+   "tests": [
+    {
+     "skill": "instruction_codes_formats",
+     "w": 0.5
+    },
+    {
+     "skill": "mips_instruction_formats",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_csx16_mse_2758d1_1_ix",
+   "course_id": "CSX16",
+   "source_kind": "pyq",
+   "from_source": "src_2758d1f9d059",
+   "exam": "MSE",
+   "year": null,
+   "number": "1(ix)",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx16_mse_2758d1_s1",
+   "tests": [
+    {
+     "skill": "mips_instruction_formats",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx16_mse_2758d1_1_x",
+   "course_id": "CSX16",
+   "source_kind": "pyq",
+   "from_source": "src_2758d1f9d059",
+   "exam": "MSE",
+   "year": null,
+   "number": "1(x)",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx16_mse_2758d1_s1",
+   "tests": [
+    {
+     "skill": "kmap_minimization",
+     "w": 0.6
+    },
+    {
+     "skill": "boolean_algebra_laws",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_csx16_mse_2758d1_2_i_a",
+   "course_id": "CSX16",
+   "source_kind": "pyq",
+   "from_source": "src_2758d1f9d059",
+   "exam": "MSE",
+   "year": null,
+   "number": "2(i)(a)",
+   "marks": 5,
+   "paper_marks": 50,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx16_mse_2758d1_s2",
+   "tests": [
+    {
+     "skill": "binary_arithmetic",
+     "w": 0.5
+    },
+    {
+     "skill": "signed_number_representation",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_csx16_mse_2758d1_2_i_b",
+   "course_id": "CSX16",
+   "source_kind": "pyq",
+   "from_source": "src_2758d1f9d059",
+   "exam": "MSE",
+   "year": null,
+   "number": "2(i)(b)",
+   "marks": 5,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx16_mse_2758d1_s2",
+   "tests": [
+    {
+     "skill": "binary_arithmetic",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx16_mse_2758d1_2_ii_a",
+   "course_id": "CSX16",
+   "source_kind": "pyq",
+   "from_source": "src_2758d1f9d059",
+   "exam": "MSE",
+   "year": null,
+   "number": "2(ii)(a)",
+   "marks": 5,
+   "paper_marks": 50,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx16_mse_2758d1_s2",
+   "tests": [
+    {
+     "skill": "mips_branches_procedures",
+     "w": 0.6
+    },
+    {
+     "skill": "mips_arithmetic_memory",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_csx16_mse_2758d1_2_ii_b",
+   "course_id": "CSX16",
+   "source_kind": "pyq",
+   "from_source": "src_2758d1f9d059",
+   "exam": "MSE",
+   "year": null,
+   "number": "2(ii)(b)",
+   "marks": 5,
+   "paper_marks": 50,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx16_mse_2758d1_s2",
+   "tests": [
+    {
+     "skill": "mips_branches_procedures",
+     "w": 0.7
+    },
+    {
+     "skill": "mips_arithmetic_memory",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_csx16_mse_2758d1_2_iii_a",
+   "course_id": "CSX16",
+   "source_kind": "pyq",
+   "from_source": "src_2758d1f9d059",
+   "exam": "MSE",
+   "year": null,
+   "number": "2(iii)(a)",
+   "marks": 5,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx16_mse_2758d1_s2",
+   "tests": [
+    {
+     "skill": "mips_instruction_formats",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx16_mse_2758d1_2_iii_b",
+   "course_id": "CSX16",
+   "source_kind": "pyq",
+   "from_source": "src_2758d1f9d059",
+   "exam": "MSE",
+   "year": null,
+   "number": "2(iii)(b)",
+   "marks": 5,
+   "paper_marks": 50,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx16_mse_2758d1_s2",
+   "tests": [
+    {
+     "skill": "binary_arithmetic",
+     "w": 0.5
+    },
+    {
+     "skill": "signed_number_representation",
+     "w": 0.5
+    }
+   ]
+  }
+ ],
+ "unmatched": []
+}

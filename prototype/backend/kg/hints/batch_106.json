@@ -1,0 +1,202 @@
+{
+ "q_hsx41_assignment2023_a2c194_3_1": {
+  "nudge": "Write income as the wage times time worked, plus the transfer, and see what the worker spends on goods.",
+  "step": "Let leisure be the hours not worked and write the budget with consumption times price on one side. Include the transfer and the wage income, then sketch it against leisure."
+ },
+ "q_hsx41_assignment2023_a2c194_3_2": {
+  "nudge": "Use the optimum condition for a log utility: marginal utility per price equals marginal utility per wage.",
+  "step": "Write the two marginal utilities, set their ratios equal, and combine with the budget constraint. Solve the two equations for consumption and leisure."
+ },
+ "q_hsx41_assignment2023_a2c194_3_3": {
+  "nudge": "Think about what an extra transfer does to wealth and whether it changes the price of leisure.",
+  "step": "A transfer is pure income, so it changes wealth but not the wage. Work out the sign of the income effect on leisure for a normal good, then the sign for hours."
+ },
+ "q_hsx41_assignment2023_a2c194_3_4": {
+  "nudge": "Compare how the transfer and the price level enter the budget constraint.",
+  "step": "Write the budget in real terms, dividing by the price, and see which combination of variables matters. Compare the effect of the transfer with that of a change in prices."
+ },
+ "q_hsx41_assignment2023_a2c194_3_5": {
+  "nudge": "Split the change in wage into a substitution effect and an income effect, and compare both with the leisure choice.",
+  "step": "Find the optimal leisure at the old and new wage from the optimum condition, then sketch the budget lines and the two effects. Explain each effect in words."
+ },
+ "q_hsx41_assignment2023_a2c194_3_6": {
+  "nudge": "Find each worker's labour supply, then add across workers and match with labour demand.",
+  "step": "Multiply the individual supply by the number of workers to get aggregate labour, then substitute into the labour demand equation to get the wage. Check how each depends on N."
+ },
+ "q_hsx41_assignment2023_a2c194_4_1": {
+  "nudge": "Write the period budgets and eliminate savings to get the lifetime budget.",
+  "step": "Write each period's budget with savings linking them, then combine the two to remove savings. Draw the resulting line in consumption space."
+ },
+ "q_hsx41_assignment2023_a2c194_4_2": {
+  "nudge": "Compare the present value of the second-period income before and after the rate change.",
+  "step": "Look at how the intercept and slope of the lifetime budget change when r rises, and decide whether the consumer can afford more or less."
+ },
+ "q_hsx41_assignment2023_a2c194_4_3": {
+  "nudge": "Set up the utility with a discount factor and maximise it subject to the lifetime budget.",
+  "step": "Write the Lagrangian or the marginal rate of substitution condition, equate it to the price ratio, and solve for the consumption in each period."
+ },
+ "q_hsx41_assignment2023_a2c194_4_4": {
+  "nudge": "Use the optimal consumption rule, and check what the zero second-period income implies.",
+  "step": "With no second-period income, the budget is set entirely by period-one income. Compare consumption in each period before and after the change in r."
+ },
+ "q_hsx41_assignment2023_a2c194_4_5": {
+  "nudge": "Divide the first-order condition for one period by the other to get the growth rate of consumption.",
+  "step": "Write the Euler condition, solve for the ratio of consumption in period two to period one, then find when that ratio exceeds one."
+ },
+ "q_hsx41_assignment2023_c8b7ed_1": {
+  "nudge": "Write the demand functions from the optimum condition, then substitute the prices and income.",
+  "step": "Use the tangency condition for the Cobb-Douglas utility and the budget to write demand for each good. Then substitute the initial and new prices and compare the quantities."
+ },
+ "q_hsx41_assignment2023_c8b7ed_2_1": {
+  "nudge": "Recall that the long run gives the firm more inputs to adjust.",
+  "step": "Compare the costs when the firm can choose all inputs with the costs when one input is fixed. Decide which cost can be no larger."
+ },
+ "q_hsx41_assignment2023_c8b7ed_2_2": {
+  "nudge": "Think about which returns to scale apply when a factor is fixed in the short run.",
+  "step": "Consider how a fixed input affects the scale of production in the short run, and whether the long run can display the same returns."
+ },
+ "q_hsx41_assignment2023_c8b7ed_2_3": {
+  "nudge": "Think about the market price in a competitive market, and what firms take as given.",
+  "step": "Identify who sets the price in a competitive market and what the firm chooses. Then compare the price-marginal cost rule with the statement."
+ },
+ "q_hsx41_assignment2023_c8b7ed_2_4": {
+  "nudge": "Test the statement against a production function with constant returns and constant marginal product.",
+  "step": "Pick a simple production function with constant returns to scale and check the marginal product of each input as its quantity grows."
+ },
+ "q_hsx41_assignment2023_c8b7ed_2_5": {
+  "nudge": "Connect the returns to scale of the production function with how cost changes with output.",
+  "step": "Write the cost change for a given rise in output under increasing returns, then relate that to the marginal cost and judge the statement."
+ },
+ "q_hsx41_assignment2023_c8b7ed_3_1": {
+  "nudge": "Multiply all inputs by a common factor and compare the output change with that factor.",
+  "step": "Write the production with both inputs scaled by a, collect powers of a, and compare the exponent of a with one. The sum of the exponents decides the returns."
+ },
+ "q_hsx41_assignment2023_c8b7ed_3_2": {
+  "nudge": "Differentiate the production function with respect to each input, then take the ratio.",
+  "step": "Compute each partial derivative, then the marginal rate of technical substitution as the negative ratio of the two marginal products."
+ },
+ "q_hsx41_assignment2023_c8b7ed_3_3": {
+  "nudge": "Use the cost-minimising input choice to get the cost in terms of output.",
+  "step": "Set the input ratio equal to the wage-rental ratio, substitute into the production function to get the input levels, then write the total cost and divide for average cost."
+ },
+ "q_hsx41_assignment2023_c8b7ed_3_4": {
+  "nudge": "Compare the change in output with the change in inputs, and recall the three cases.",
+  "step": "Explain what it means when output grows more than, less than, or exactly in proportion to inputs, using the exponent sum from the first part."
+ },
+ "q_hsx41_assignment2023_c8b7ed_4_1": {
+  "nudge": "Differentiate the production function with respect to each input, then take the ratio for the MRTS.",
+  "step": "Compute each marginal product using the exponents, then the MRTS as the negative ratio. Simplify the expressions with the given exponents."
+ },
+ "q_hsx41_assignment2023_c8b7ed_4_2": {
+  "nudge": "Think about what each curve shows: combinations of inputs that give the same output.",
+  "step": "Describe what each curve means as an isoquant, then sketch the level sets for the three output levels in the same axes."
+ },
+ "q_hsx41_assignment2023_c8b7ed_4_3": {
+  "nudge": "With capital fixed, labour alone must make the output, so invert the production function.",
+  "step": "Set capital to its fixed value, solve the production function for labour in terms of output, then write total cost as fixed cost plus wage times labour."
+ },
+ "q_hsx41_assignment2023_c8b7ed_4_4": {
+  "nudge": "Differentiate the short-run cost with respect to output, then divide the variable part by output.",
+  "step": "Compute marginal cost from the short-run cost, and average variable cost from the variable part divided by quantity."
+ },
+ "q_hsx41_assignment2023_c8b7ed_4_5": {
+  "nudge": "The firm supplies where price equals marginal cost, and only above the shutdown price.",
+  "step": "Write the supply condition from marginal cost, then compare price with average variable cost to find when the firm produces."
+ },
+ "q_hsx41_assignment2023_c8b7ed_4_6": {
+  "nudge": "Use the long-run cost formula with the given exponents, then compare it with the short-run cost.",
+  "step": "Substitute the exponents into the long-run total cost formula, simplify, and compare the two curves at the same output."
+ },
+ "q_hsx41_assignment2023_c8b7ed_5_1": {
+  "nudge": "Include the technology parameter A in the production function and differentiate as before.",
+  "step": "Compute the two marginal products with A as a multiplier, then the MRTS, and check whether A cancels in the ratio."
+ },
+ "q_hsx41_assignment2023_c8b7ed_5_2": {
+  "nudge": "Compare the isoquant for output thirty under each level of technology.",
+  "step": "Write the isoquant equation for each value of A, then describe how the level set moves when A rises."
+ },
+ "q_hsx41_assignment2023_c8b7ed_5_3": {
+  "nudge": "Include A in the labour term, and differentiate with respect to each input.",
+  "step": "Write the production with the shifted labour term, then compute each marginal product and the MRTS, and compare with the earlier result."
+ },
+ "q_hsx41_assignment2023_c8b7ed_5_4": {
+  "nudge": "Describe the change in the isoquant from the new technology as a shift in one direction.",
+  "step": "Consider which input the isoquant moves along when A doubles, and what that means for the input needed to make the same output."
+ },
+ "q_hsx41_assignment2023_c8b7ed_5_5": {
+  "nudge": "Ask whether the new input adds to labour or substitutes for it, in each production function.",
+  "step": "Compare the two production functions by how labour and the new input interact. Decide which one fits a robot that replaces workers."
+ },
+ "q_hsx42_assignment2023_1d41f0_2_1": {
+  "nudge": "Set output equal to demand and solve for output in terms of the interest rate.",
+  "step": "Write the demand as consumption plus investment plus government spending, substitute each piece, and collect the terms that include Y. Solve for Y, then express the interest rate as a function of Y."
+ },
+ "q_hsx42_assignment2023_1d41f0_2_2": {
+  "nudge": "Describe the goods market and the financial market, and where the two curves meet.",
+  "step": "Explain what each curve traces out, then say what the point where they cross means for output and the interest rate."
+ },
+ "q_hsx42_assignment2023_1d41f0_2_3": {
+  "nudge": "Take the expression for the interest rate on the IS curve and find its slope.",
+  "step": "Differentiate the interest rate with respect to Y, then simplify. Compare the sign with the standard downward slope of the IS curve."
+ },
+ "q_hsx42_assignment2023_1d41f0_2_4": {
+  "nudge": "Differentiate the output expression with respect to the investment parameter.",
+  "step": "Compute the derivative of Y with respect to b1 using the solved output, then simplify and interpret its sign."
+ },
+ "q_hsx42_assignment2023_1d41f0_2_5": {
+  "nudge": "Totally differentiate the IS equation, then set the change in output to zero.",
+  "step": "Write the change in output as the sum of the partial effects of b1 and i. Set it to zero and solve for the change in i."
+ },
+ "q_hsx42_assignment2023_1d41f0_2_6": {
+  "nudge": "Totally differentiate the output equation with respect to b1 and G, then set the output change to zero.",
+  "step": "Write the output change in terms of db1 and dG, set it to zero, and solve for dG."
+ },
+ "q_hsx42_assignment2023_1d41f0_3_2": {
+  "nudge": "Write the IS equation with the real interest rate and expected inflation as in the Fisher relation.",
+  "step": "Replace the nominal rate with the real rate and expected inflation, substitute into the investment term, and solve for Y."
+ },
+ "q_hsx42_assignment2023_1d41f0_3_3": {
+  "nudge": "Use the equilibrium equation to see how the nominal rate must respond to expected inflation.",
+  "step": "Find how Y changes with i and with pi-e in the equation. Set the total change to zero and solve for the change in i."
+ },
+ "q_hsx42_assignment2023_1d41f0_3_4": {
+  "nudge": "Differentiate output with respect to expected inflation, then trace the effect on the real rate.",
+  "step": "Compute dY over d pi-e from the output expression, multiply by the change, and see how the real rate moves when nominal rate is fixed."
+ },
+ "q_hsx42_assignment2023_5e2382_1_3": {
+  "nudge": "Compare the expected exchange rate with the level implied by parity.",
+  "step": "Find the threshold exchange rate from uncovered interest parity, then see whether the expected rate is below or above it. Decide which bond gives the higher expected return."
+ },
+ "q_hsx42_assignment2023_5e2382_1_5": {
+  "nudge": "Recall that uncovered interest parity holds in expectation, not for realised outcomes.",
+  "step": "Compare the realised exchange rate with the expected one, and consider whether a gap between realised returns can coexist with parity."
+ },
+ "q_hsx42_assignment2023_5e2382_2_1": {
+  "nudge": "Compare the slopes of domestic demand and demand for domestic goods with respect to income.",
+  "step": "Write the marginal propensity to consume out of domestic goods and the import leakage. Decide which curve has the smaller slope, and mark the trade balance point."
+ },
+ "q_hsx42_assignment2023_5e2382_2_2": {
+  "nudge": "Set output equal to demand for domestic goods and solve for Y.",
+  "step": "Substitute consumption, investment, government spending, exports and imports into the demand. Collect Y terms on one side and solve for output."
+ },
+ "q_hsx42_assignment2023_5e2382_2_3": {
+  "nudge": "Differentiate the output and net exports expressions with respect to each exogenous variable.",
+  "step": "Use the solved output to get the partial derivatives with respect to G and the exchange rate, then get the net exports derivatives from the trade balance formula."
+ },
+ "q_hsx42_assignment2023_5e2382_2_4": {
+  "nudge": "Set the change in net exports to zero for the combined shock, and solve for the weight.",
+  "step": "Write the change in net exports from the foreign output shock and the government spending change, set the sum to zero, and solve for the ratio."
+ },
+ "q_hsx42_assignment2023_5e2382_2_5": {
+  "nudge": "Compare the output effect of a fiscal policy with that of an exchange rate policy.",
+  "step": "Write the exchange rate change needed to offset the trade effect, and compute the total output change under that policy. Compare the two outcomes."
+ },
+ "q_hsx42_assignment2023_5e2382_3_1": {
+  "nudge": "Use symmetry: the imports of one country are the exports of the other, so write both in terms of Y.",
+  "step": "Set imports equal to the other country's exports, express the real exchange rate in terms of relative prices, and simplify to the stated form."
+ },
+ "q_hsx42_assignment2023_5e2382_3_2": {
+  "nudge": "Substitute the export and import expressions into output and net exports, then solve for Y.",
+  "step": "Use the consumption function and the symmetry result, write output as demand, collect the Y terms, and compute net exports as exports minus imports over the exchange rate."
+ }
+}

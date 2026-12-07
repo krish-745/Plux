@@ -1,0 +1,202 @@
+{
+  "q_eex02_quiz2025_350efa_b5": {
+    "nudge": "Analyse the non-inverting and inverting input nodes in turn.",
+    "step": "Use the voltage divider at the non-inverting input. With ideal negative feedback, equate input voltages and apply current balance at the inverting node."
+  },
+  "q_eex02_quiz2025_350efa_b6": {
+    "nudge": "Find the base voltage and current before using Ohm law.",
+    "step": "Use the emitter voltage plus the base-emitter drop to obtain $V_B$. Relate the divider current through $R_1$ to the current through $R_2$ and base current."
+  },
+  "q_eex02_quiz2025_350efa_b7": {
+    "nudge": "Use the voltage and current across the lower bias resistor.",
+    "step": "Find the base voltage from emitter voltage and the base-emitter drop, then apply $R_2=V_B/I_{R_2}$."
+  },
+  "q_eex02_quiz2025_350efa_b8": {
+    "nudge": "Use the emitter voltage and current.",
+    "step": "With very large current gain, the emitter and collector currents are approximately equal. Apply $R_E=V_E/I_E$."
+  },
+  "q_eex02_quiz2025_350efa_b9": {
+    "nudge": "The collector resistor drops the difference between supply and collector voltage.",
+    "step": "Calculate $V_{RC}=V_{CC}-V_C$ and use $R_C=V_{RC}/I_C$."
+  },
+  "q_eex02_quiz_857198_1": {
+    "nudge": "The full potentiometer belongs to a series voltage-divider string.",
+    "step": "Find the series current using the total fixed and potentiometer resistances. Evaluate the output at each extreme of the wiper."
+  },
+  "q_eex02_quiz_857198_3": {
+    "nudge": "Use the stated output voltage to identify the node voltage.",
+    "step": "Trace the dependent-source relation and apply Ohm law to the connected resistors. Then use current balance at the source node."
+  },
+  "q_eex02_quiz_857198_5": {
+    "nudge": "Solve the steady circuit before switching, then the transient after switching.",
+    "step": "At long-time DC the capacitor or inductor is in its steady-state limit. Preserve its continuous state at $t=0$ and find the new time constant and final value."
+  },
+  "q_eex02_quiz_857198_6": {
+    "nudge": "Replace the network seen at the terminals with its Thevenin equivalent.",
+    "step": "Find the open-circuit voltage and equivalent resistance, keeping dependent sources active. The load for maximum power follows from the resistance seen at the terminals."
+  },
+  "q_hsx01_mse2013_036857_2": {
+    "nudge": "Identify the passage main ideas and group supporting details.",
+    "step": "Use short headings for the structure, location, construction, and purpose, then put the relevant details under each."
+  },
+  "q_hsx01_mse2013_036857_3": {
+    "nudge": "Use the familiar format of an informal invitation letter.",
+    "step": "Begin with address and date, greet your friend, and explain the proposed visit, timing, and activities in a warm personal tone."
+  },
+  "q_hsx01_mse2013_036857_5": {
+    "nudge": "Use context and word parts to distinguish the meanings.",
+    "step": "Start by grouping familiar terms by sense, then give a short definition or example for each word."
+  },
+  "q_hsx01_mse_8d7652_i_1": {
+    "nudge": "The transactional model treats communication as simultaneous and reciprocal.",
+    "step": "Draw two participants connected by messages in both directions. Add context, feedback, and possible noise, then describe an exchange."
+  },
+  "q_hsx01_mse_8d7652_i_10": {
+    "nudge": "Check the scope of any percentage before generalising.",
+    "step": "The often-cited classroom figure combines tone and facial-expression proportions from a limited study. Identify the requested figure while recognising that it is not universal."
+  },
+  "q_hsx01_mse_8d7652_i_11": {
+    "nudge": "Think of a discussion between parties with different interests.",
+    "step": "Identify the parties, their disagreement, and the process of seeking an agreement."
+  },
+  "q_hsx01_mse_8d7652_i_12": {
+    "nudge": "Classify the interaction by whether the parties meet again.",
+    "step": "Compare a single transaction with negotiations that recur over an ongoing relationship."
+  },
+  "q_hsx01_mse_8d7652_i_13": {
+    "nudge": "Consider the outcomes for both parties.",
+    "step": "The investor expects a benefit. Examine the remaining details for the other party and any wider costs before classifying the outcome."
+  },
+  "q_hsx01_mse_8d7652_i_14": {
+    "nudge": "Not every issue has the same importance.",
+    "step": "List the points under discussion and rank them by their impact on the desired agreement."
+  },
+  "q_hsx01_mse_8d7652_i_15": {
+    "nudge": "An early offer can shape the reference point for discussion.",
+    "step": "Prepare a justified opening figure or proposal and consider how it might influence later counteroffers."
+  },
+  "q_hsx01_mse_8d7652_i_16": {
+    "nudge": "Think of negotiation as stages from planning through agreement.",
+    "step": "Start with preparation, then place opening discussion, exchange of proposals, and closure in a cycle with feedback."
+  },
+  "q_hsx01_mse_8d7652_i_17": {
+    "nudge": "This concept concerns physical space in interaction.",
+    "step": "Consider how distance between speakers can affect comfort and meaning in different contexts."
+  },
+  "q_hsx01_mse_8d7652_i_19": {
+    "nudge": "Compare purpose, scope, and typical length.",
+    "step": "One document commonly provides a comprehensive academic record; the other is often tailored to a particular position. Conventions vary by country."
+  },
+  "q_hsx01_mse_8d7652_i_2": {
+    "nudge": "Identify the size and nature of the audience.",
+    "step": "A single public address reaches a large audience through broadcast channels. Consider the communication category defined by that reach."
+  },
+  "q_hsx01_mse_8d7652_i_20": {
+    "nudge": "Consider the order of dates in a work or education history.",
+    "step": "Start with the most recent entry and determine where earlier entries would go."
+  },
+  "q_hsx01_mse_8d7652_i_3": {
+    "nudge": "How many people are involved in the communication?",
+    "step": "The speaker and listener are the same person. Compare that with communication between two different people."
+  },
+  "q_hsx01_mse_8d7652_i_4": {
+    "nudge": "Identify who provides the feedback and who receives it.",
+    "step": "Trace the direction of the information from students to teacher rather than focusing only on who requested it."
+  },
+  "q_hsx01_mse_8d7652_i_5": {
+    "nudge": "Separate environmental obstacles from difficulty decoding speech.",
+    "step": "Examine the crowd and physical conditions independently of the unfamiliar pronunciation or diction."
+  },
+  "q_hsx01_mse_8d7652_i_6": {
+    "nudge": "Focus on how something is spoken rather than the words.",
+    "step": "Tone, pitch, pace, and volume are vocal features. Identify the non-verbal category that studies them."
+  },
+  "q_hsx01_mse_8d7652_i_7": {
+    "nudge": "Consider what a listener may infer from gaze.",
+    "step": "Explain how appropriate eye contact can signal attention and support interaction, while recognising that norms vary."
+  },
+  "q_hsx01_mse_8d7652_i_8": {
+    "nudge": "Think about unofficial information flow.",
+    "step": "Compare a formal reporting chain with informal conversations through which news and rumours spread."
+  },
+  "q_hsx01_mse_8d7652_i_9": {
+    "nudge": "Consider a respectful greeting appropriate to the recipient.",
+    "step": "A formal letter begins with a salutation. Choose a title and name when known, or an appropriate general greeting."
+  },
+  "q_hsx01_mse_8d7652_ii_1": {
+    "nudge": "Identify the word that contrasts with bitterness or hostility.",
+    "step": "The target describes an angry, sharp tone. Compare that meaning with each option and look for an opposite."
+  },
+  "q_hsx01_mse_8d7652_ii_2": {
+    "nudge": "The target describes something beyond ordinary limits.",
+    "step": "Look for the option meaning ordinary or commonplace, rather than an exceptional quality."
+  },
+  "q_hsx01_mse_8d7652_ii_3": {
+    "nudge": "Consider the opposite of dull or lacking spirit.",
+    "step": "The target describes something uninteresting. Compare each option with that sense."
+  },
+  "q_hsx01_mse_8d7652_ii_4": {
+    "nudge": "The target describes a readiness to believe.",
+    "step": "Look for an option that expresses doubt or mistrust rather than easy acceptance."
+  },
+  "q_hsx01_mse_8d7652_ii_5": {
+    "nudge": "The target is an accepted belief or principle.",
+    "step": "Compare the options for one expressing uncertainty rather than a guiding belief."
+  },
+  "q_hsx01_mse_8d7652_iii_1": {
+    "nudge": "The target can mean a model or typical example.",
+    "step": "Compare each option with the idea of a pattern used as an example."
+  },
+  "q_hsx01_mse_8d7652_iii_2": {
+    "nudge": "The target describes something that holds attention.",
+    "step": "Look for a word with a similar sense of strong interest or fascination."
+  },
+  "q_hsx01_mse_8d7652_iii_3": {
+    "nudge": "The target describes careful thought.",
+    "step": "Compare the options for a word suggesting consideration rather than haste."
+  },
+  "q_hsx01_mse_8d7652_iii_4": {
+    "nudge": "The target relates to everyday occurrence.",
+    "step": "Look for the option closest to ordinary or habitual."
+  },
+  "q_hsx01_mse_8d7652_iii_5": {
+    "nudge": "The target can mean an accepted rule or standard.",
+    "step": "Compare that sense with the options, keeping the question context in mind."
+  },
+  "q_hsx01_mse_8d7652_iv": {
+    "nudge": "Channels can be classified by direction or medium.",
+    "step": "Organise the answer into relevant categories such as upward, downward, horizontal, and informal flow, with one concrete example each."
+  },
+  "q_hsx01_mse_8d7652_vii_1": {
+    "nudge": "Look for the breadth of factors discussed in the passage.",
+    "step": "Compare the options with both environmental impacts and effects on people and host communities."
+  },
+  "q_hsx01_mse_8d7652_vii_2": {
+    "nudge": "Read the word in its sentence rather than in isolation.",
+    "step": "The passage contrasts an exchange with a consumer interaction. Consider the ordinary commercial meaning of the term."
+  },
+  "q_hsx01_mse_8d7652_vii_3": {
+    "nudge": "Evaluate the assertion and reason independently against the passage.",
+    "step": "Look for whether the passage mentions social or economic factors alongside environmental ones before judging the relationship."
+  },
+  "q_hsx01_mse_8d7652_vii_4": {
+    "nudge": "Compare the environmental conditions of the two locations.",
+    "step": "Consider how a scarce resource in one place might be less scarce in another and what that implies for priorities."
+  },
+  "q_hsx01_mse_8d7652_vii_5": {
+    "nudge": "Contrast the attention given to benefits and harms.",
+    "step": "Find the surrounding passage about positive publicity and ask who may have incentives to emphasise one side."
+  },
+  "q_max01_ese2022_d6a862_1_a": {
+    "nudge": "The projection lies along $a$ and leaves a perpendicular error.",
+    "step": "Use $p=(a^Tb/a^Ta)a$, then form $e=b-p$ and check $a^Te$."
+  },
+  "q_max01_ese2022_d6a862_1_b": {
+    "nudge": "Distinguish perpendicular planes from orthogonal subspaces.",
+    "step": "Two adjacent wall planes intersect in a line. Consider whether every vector in one plane is perpendicular to every vector in the other."
+  },
+  "q_max01_ese2022_d6a862_1_c": {
+    "nudge": "The theorem connects the four fundamental subspaces.",
+    "step": "Identify the orthogonal complements of the row space and column space, then sketch the two ambient spaces and their decompositions."
+  }
+}

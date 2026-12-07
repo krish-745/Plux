@@ -1,0 +1,1051 @@
+{
+ "course": {
+  "id": "fnd_x_govuk_service_manual",
+  "name": "GOV.UK Service Manual",
+  "url": null,
+  "licence": null,
+  "item": "govuk:service-manual"
+ },
+ "resources": [
+  {
+   "id": "fnd_r_43079825f7be",
+   "title": "Developing a roadmap",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://www.gov.uk/service-manual/agile-delivery/developing-a-roadmap",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_43079825f7be",
+   "covers": [
+    {
+     "skill": "fnd_prioritising_roadmaps",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_eac31820e0a5",
+   "title": "How the alpha phase works",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://www.gov.uk/service-manual/agile-delivery/how-the-alpha-phase-works",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_eac31820e0a5",
+   "covers": [
+    {
+     "skill": "fnd_riskiest_assumption",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_46031e4224c0",
+   "title": "How the beta phase works",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://www.gov.uk/service-manual/agile-delivery/how-the-beta-phase-works",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_46031e4224c0",
+   "covers": [
+    {
+     "skill": "fnd_collecting_feedback",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_a_first_version_iterating",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_b15e527e435f",
+   "title": "Designing good questions",
+   "role": "teach",
+   "ord": 55,
+   "url": "https://www.gov.uk/service-manual/design/designing-good-questions",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_b15e527e435f",
+   "covers": [
+    {
+     "skill": "fnd_open_ended_questions",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_avoiding_leading_questions",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_b6db8f7a510b",
+   "title": "Making prototypes",
+   "role": "teach",
+   "ord": 61,
+   "url": "https://www.gov.uk/service-manual/design/making-prototypes",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_b6db8f7a510b",
+   "covers": [
+    {
+     "skill": "fnd_paper_prototypes",
+     "w": 0.4
+    },
+    {
+     "skill": "fnd_clickable_mockups_figma",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_f68bd5058f2b",
+   "title": "Getting the scope of your transaction right",
+   "role": "teach",
+   "ord": 66,
+   "url": "https://www.gov.uk/service-manual/design/scoping-your-service",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_f68bd5058f2b",
+   "covers": [
+    {
+     "skill": "fnd_scoping_an_mvp",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_8fd41bdd75eb",
+   "title": "How to set performance metrics for your service",
+   "role": "teach",
+   "ord": 86,
+   "url": "https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_8fd41bdd75eb",
+   "covers": [
+    {
+     "skill": "fnd_vanity_vs_actionable_metrics",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_d2feb9dc369f",
+   "title": "Measuring completion rate",
+   "role": "teach",
+   "ord": 87,
+   "url": "https://www.gov.uk/service-manual/measuring-success/measuring-completion-rate",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_d2feb9dc369f",
+   "covers": [
+    {
+     "skill": "fnd_aarrr_funnel",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_b81ae7956f05",
+   "title": "Measuring the success of your service",
+   "role": "teach",
+   "ord": 91,
+   "url": "https://www.gov.uk/service-manual/measuring-success/measuring-the-success-of-your-service",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_b81ae7956f05",
+   "covers": [
+    {
+     "skill": "fnd_vanity_vs_actionable_metrics",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_b313a3da87b3",
+   "title": "Measuring user satisfaction",
+   "role": "teach",
+   "ord": 92,
+   "url": "https://www.gov.uk/service-manual/measuring-success/measuring-user-satisfaction",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_b313a3da87b3",
+   "covers": [
+    {
+     "skill": "fnd_collecting_feedback",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_98db64f9e6d8",
+   "title": "Using performance data to improve your service: an introduction",
+   "role": "teach",
+   "ord": 94,
+   "url": "https://www.gov.uk/service-manual/measuring-success/using-data-to-improve-your-service-an-introduction",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_98db64f9e6d8",
+   "covers": [
+    {
+     "skill": "fnd_vanity_vs_actionable_metrics",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_caa01fb43eca",
+   "title": "Get a GOV.UK feedback page",
+   "role": "teach",
+   "ord": 98,
+   "url": "https://www.gov.uk/service-manual/service-assessments/get-feedback-page",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_caa01fb43eca",
+   "covers": [
+    {
+     "skill": "fnd_collecting_feedback",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_11bff89a9a5a",
+   "title": "How to apply the Service Standard",
+   "role": "teach",
+   "ord": 101,
+   "url": "https://www.gov.uk/service-manual/service-assessments/how-to-apply-the-service-standard",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_11bff89a9a5a",
+   "covers": [
+    {
+     "skill": "fnd_scoping_an_mvp",
+     "w": 0.4
+    },
+    {
+     "skill": "fnd_a_first_version_iterating",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_8e6fc93e507b",
+   "title": "10. Define what success looks like and publish performance data",
+   "role": "teach",
+   "ord": 104,
+   "url": "https://www.gov.uk/service-manual/service-standard/point-10-define-success-publish-performance-data",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_8e6fc93e507b",
+   "covers": [
+    {
+     "skill": "fnd_north_star_metric",
+     "w": 0.4
+    },
+    {
+     "skill": "fnd_vanity_vs_actionable_metrics",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_ae219380825c",
+   "title": "3. Provide a joined up experience across all channels",
+   "role": "teach",
+   "ord": 110,
+   "url": "https://www.gov.uk/service-manual/service-standard/point-3-join-up-across-channels",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_ae219380825c",
+   "covers": [
+    {
+     "skill": "fnd_channel_selection",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_bd68da984f23",
+   "title": "8. Iterate and improve frequently",
+   "role": "teach",
+   "ord": 115,
+   "url": "https://www.gov.uk/service-manual/service-standard/point-8-iterate-and-improve-frequently",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_bd68da984f23",
+   "covers": [
+    {
+     "skill": "fnd_a_first_version_iterating",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_39a603447667",
+   "title": "Deploying software regularly",
+   "role": "teach",
+   "ord": 122,
+   "url": "https://www.gov.uk/service-manual/technology/deploying-software-regularly",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_39a603447667",
+   "covers": [
+    {
+     "skill": "fnd_shipping_fast",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_62e19cf2d530",
+   "title": "Analyse a research session",
+   "role": "teach",
+   "ord": 160,
+   "url": "https://www.gov.uk/service-manual/user-research/analyse-a-research-session",
+   "licence": "OGL v3.0",
+   "from_source": "xsrc_62e19cf2d530",
+   "covers": [
+    {
+     "skill": "fnd_synthesis_and_affinity_mapping",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": false,
+   "sha256": "683c08d9c08d235b8575f10b4aa74626eb3913118a7911f3941eec7b21c6eb18",
+   "as_of": "2025-07-23",
+   "source_key": "govuk_service_manual_research"
+  },
+  {
+   "id": "fnd_r_516ccbf4917f",
+   "title": "Finding participants for user research",
+   "role": "teach",
+   "ord": 167,
+   "url": "https://www.gov.uk/service-manual/user-research/find-user-research-participants",
+   "licence": "OGL v3.0",
+   "from_source": "xsrc_516ccbf4917f",
+   "covers": [
+    {
+     "skill": "fnd_recruiting_interviewees",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": false,
+   "sha256": "6130e0a9647e947f22c71bc819cdc5d371cafb69ab1fd79b191ae6f8988d3b5b",
+   "as_of": "2025-07-23",
+   "source_key": "govuk_service_manual_research"
+  },
+  {
+   "id": "fnd_r_266881115d4f",
+   "title": "Using in-depth interviews",
+   "role": "teach",
+   "ord": 187,
+   "url": "https://www.gov.uk/service-manual/user-research/using-in-depth-interviews",
+   "licence": "OGL v3.0",
+   "from_source": "xsrc_266881115d4f",
+   "covers": [
+    {
+     "skill": "fnd_open_ended_questions",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_avoiding_leading_questions",
+     "w": 0.25
+    },
+    {
+     "skill": "fnd_follow_ups",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": false,
+   "sha256": "2e31f1de094104fd77be1c8acd88f06f09b7b4ec766920f5d3d32d548d165534",
+   "as_of": "2025-07-23",
+   "source_key": "govuk_service_manual_research"
+  },
+  {
+   "id": "fnd_r_190edac416fd",
+   "title": "Write a recruitment brief",
+   "role": "teach",
+   "ord": 189,
+   "url": "https://www.gov.uk/service-manual/user-research/write-a-recruitment-brief",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_190edac416fd",
+   "covers": [
+    {
+     "skill": "fnd_recruiting_interviewees",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_f77dc8d56e1d",
+   "title": "User research in alpha",
+   "role": "teach",
+   "ord": 190,
+   "url": "https://www.gov.uk/service-manual/user-research/user-research-in-alpha",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "29b7f0a094eccfecf4dd6f166c578e6d88de9b28f0d240c7cdaa12d0679fc756",
+   "as_of": "2025-07-23",
+   "source_key": "govuk_service_manual_research",
+   "covers": [
+    {
+     "skill": "fnd_collecting_feedback",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_paper_prototypes",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "fnd_r_08498c0a9242",
+   "title": "Set up and manage user support",
+   "role": "teach",
+   "ord": 81,
+   "url": "https://www.gov.uk/service-manual/helping-people-to-use-your-service/set-up-and-manage-user-support",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_08498c0a9242",
+   "covers": [
+    {
+     "skill": "fnd_collecting_feedback",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_08e0e83a6b37",
+   "title": "User research community",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://www.gov.uk/service-manual/communities/user-research-community",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_08e0e83a6b37",
+   "covers": [
+    {
+     "skill": "fnd_recruiting_interviewees",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_collecting_feedback",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_3be3c575ba4b",
+   "title": "Working across organisational boundaries with service communities",
+   "role": "teach",
+   "ord": 72,
+   "url": "https://www.gov.uk/service-manual/design/working-across-organisational-boundaries",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_3be3c575ba4b",
+   "covers": [
+    {
+     "skill": "fnd_getting_users_communities",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_405082f17588",
+   "title": "Artificial intelligence (AI) for government knowledge and information management community",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://www.gov.uk/service-manual/communities/ai-for-government-knowledge-information-management-community",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_405082f17588",
+   "covers": [
+    {
+     "skill": "fnd_getting_users_communities",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_4154b60d650e",
+   "title": "Performance analysis community",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://www.gov.uk/service-manual/communities/performance-and-data-analysis-community",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_4154b60d650e",
+   "covers": [
+    {
+     "skill": "fnd_north_star_metric",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_vanity_vs_actionable_metrics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_4daee9e145ed",
+   "title": "Designing how GOV.UK content and transactions work together",
+   "role": "teach",
+   "ord": 59,
+   "url": "https://www.gov.uk/service-manual/design/govuk-content-transactions",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_4daee9e145ed",
+   "covers": [
+    {
+     "skill": "fnd_content_and_seo",
+     "w": 0.4
+    },
+    {
+     "skill": "fnd_problem_statements",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_5ace17f2ea85",
+   "title": "Content community",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://www.gov.uk/service-manual/communities/content-community",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_5ace17f2ea85",
+   "covers": [
+    {
+     "skill": "fnd_content_and_seo",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_5cad7433850f",
+   "title": "Find agile training, learning and support",
+   "role": "teach",
+   "ord": 153,
+   "url": "https://www.gov.uk/service-manual/the-team/agile-training-learning-and-support",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_5cad7433850f",
+   "covers": [
+    {
+     "skill": "fnd_shipping_fast",
+     "w": 0.2
+    },
+    {
+     "skill": "fnd_a_first_version_iterating",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_5cf7e590baf5",
+   "title": "How the discovery phase works",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://www.gov.uk/service-manual/agile-delivery/how-the-discovery-phase-works",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_5cf7e590baf5",
+   "covers": [
+    {
+     "skill": "fnd_problem_statements",
+     "w": 0.4
+    },
+    {
+     "skill": "fnd_recruiting_interviewees",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_assumption_mapping",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_5daa2331856f",
+   "title": "Making services in an emergency",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://www.gov.uk/service-manual/agile-delivery/making-services-in-an-emergency",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_5daa2331856f",
+   "covers": [
+    {
+     "skill": "fnd_shipping_fast",
+     "w": 0.2
+    },
+    {
+     "skill": "fnd_collecting_feedback",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_6c1b54061895",
+   "title": "Naming your service",
+   "role": "teach",
+   "ord": 65,
+   "url": "https://www.gov.uk/service-manual/design/naming-your-service",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_6c1b54061895",
+   "covers": [
+    {
+     "skill": "fnd_content_and_seo",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_problem_statements",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_7c8cf9f7bec5",
+   "title": "Data you must publish",
+   "role": "teach",
+   "ord": 85,
+   "url": "https://www.gov.uk/service-manual/measuring-success/data-you-must-publish",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_7c8cf9f7bec5",
+   "covers": [
+    {
+     "skill": "fnd_north_star_metric",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_vanity_vs_actionable_metrics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_8683f724d4ca",
+   "title": "Structuring forms",
+   "role": "teach",
+   "ord": 58,
+   "url": "https://www.gov.uk/service-manual/design/form-structure",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_8683f724d4ca",
+   "covers": [
+    {
+     "skill": "fnd_paper_prototypes",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_problem_statements",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_8f3df039d7ee",
+   "title": "Designing good government services: an introduction",
+   "role": "teach",
+   "ord": 60,
+   "url": "https://www.gov.uk/service-manual/design/introduction-designing-government-services",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_8f3df039d7ee",
+   "covers": [
+    {
+     "skill": "fnd_problem_statements",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_collecting_feedback",
+     "w": 0.2
+    },
+    {
+     "skill": "fnd_shipping_fast",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_9032b7bf34e4",
+   "title": "User-centred design: training and events",
+   "role": "teach",
+   "ord": 70,
+   "url": "https://www.gov.uk/service-manual/design/user-centred-design-training-and-events",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_9032b7bf34e4",
+   "covers": [
+    {
+     "skill": "fnd_getting_users_communities",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_99b85b0f4720",
+   "title": "Designing assisted digital support",
+   "role": "teach",
+   "ord": 76,
+   "url": "https://www.gov.uk/service-manual/helping-people-to-use-your-service/designing-assisted-digital",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_99b85b0f4720",
+   "covers": [
+    {
+     "skill": "fnd_recruiting_interviewees",
+     "w": 0.2
+    },
+    {
+     "skill": "fnd_problem_statements",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_9a6524015540",
+   "title": "Change the size of a service team",
+   "role": "teach",
+   "ord": 154,
+   "url": "https://www.gov.uk/service-manual/the-team/change-size-of-service-team",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_9a6524015540",
+   "covers": [
+    {
+     "skill": "fnd_prioritising_roadmaps",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_aa192062ccf6",
+   "title": "Measuring cost per transaction",
+   "role": "teach",
+   "ord": 88,
+   "url": "https://www.gov.uk/service-manual/measuring-success/measuring-cost-per-transaction",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_aa192062ccf6",
+   "covers": [
+    {
+     "skill": "fnd_unit_economics_cac",
+     "w": 0.4
+    },
+    {
+     "skill": "fnd_gross_margin",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_b166fa794a29",
+   "title": "Technical writing community",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://www.gov.uk/service-manual/communities/technical-writing-community",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_b166fa794a29",
+   "covers": [
+    {
+     "skill": "fnd_content_and_seo",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_b855b207c668",
+   "title": "Choosing digital analytics tools",
+   "role": "teach",
+   "ord": 84,
+   "url": "https://www.gov.uk/service-manual/measuring-success/choosing-digital-analytics-tools",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_b855b207c668",
+   "covers": [
+    {
+     "skill": "fnd_north_star_metric",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_vanity_vs_actionable_metrics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_bc54e421fb22",
+   "title": "Measuring digital take-up",
+   "role": "teach",
+   "ord": 89,
+   "url": "https://www.gov.uk/service-manual/measuring-success/measuring-digital-take-up",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_bc54e421fb22",
+   "covers": [
+    {
+     "skill": "fnd_metrics_activation",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_north_star_metric",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_c5781dca01d3",
+   "title": "What a service is",
+   "role": "teach",
+   "ord": 102,
+   "url": "https://www.gov.uk/service-manual/service-assessments/what-a-service-is",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_c5781dca01d3",
+   "covers": [
+    {
+     "skill": "fnd_problem_statements",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_jtbd_framework",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_d2f595ac03ca",
+   "title": "Product and service community",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://www.gov.uk/service-manual/communities/product-and-service-community",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_d2f595ac03ca",
+   "covers": [
+    {
+     "skill": "fnd_problem_solution_fit",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_prioritising_roadmaps",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_eb9edb923034",
+   "title": "Agile delivery community",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://www.gov.uk/service-manual/communities/agile-delivery-community",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_eb9edb923034",
+   "covers": [
+    {
+     "skill": "fnd_getting_users_communities",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_f412d95fb6ea",
+   "title": "Measuring the benefits of your service",
+   "role": "teach",
+   "ord": 90,
+   "url": "https://www.gov.uk/service-manual/measuring-success/measuring-service-benefits",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_f412d95fb6ea",
+   "covers": [
+    {
+     "skill": "fnd_problem_statements",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_riskiest_assumption",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_collecting_feedback",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_f80071f17470",
+   "title": "Services for government users",
+   "role": "teach",
+   "ord": 68,
+   "url": "https://www.gov.uk/service-manual/design/services-for-government-users",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_f80071f17470",
+   "covers": [
+    {
+     "skill": "fnd_collecting_feedback",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

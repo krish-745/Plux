@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "x_links_jwt",
+  "name": "jwt (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:jwt"
+ },
+ "resources": [
+  {
+   "id": "r_a083ae1bf534",
+   "title": "jwt.io: Introduction to JSON Web Tokens",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://jwt.io/introduction",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_auth_jwt",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

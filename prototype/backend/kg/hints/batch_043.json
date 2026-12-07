@@ -1,0 +1,202 @@
+{
+ "q_csx10_mse_08ea04_a16": {
+  "nudge": "Recall what a dual value means for a constraint that is binding.",
+  "step": "Think about the slack variable added to a less-than-or-equal constraint, and what its entry in the objective row shows. Rule out the surplus and the artificial variable entries, since they belong to other constraint types."
+ },
+ "q_csx10_mse_08ea04_a2": {
+  "nudge": "Recall the sign convention for row 0 in a maximisation tableau.",
+  "step": "Work out which non-basic column should enter to raise the objective most quickly. Rule out the rule that picks a positive coefficient, since in this row-0 form a positive value does not improve the objective."
+ },
+ "q_csx10_mse_08ea04_a3": {
+  "nudge": "Think about which variable must leave so the solution stays feasible.",
+  "step": "Compare each right-hand side with the entering column, using only the positive entries. Rule out the two row-0 based rules, since they choose the entering variable, not the leaving one."
+ },
+ "q_csx10_mse_08ea04_a4": {
+  "nudge": "Think about what a zero reduced cost means when the variable enters.",
+  "step": "Bring the variable into the basis in your head and see whether the objective value changes. Rule out unboundedness and infeasibility, since an optimal tableau already has a feasible solution with a finite value."
+ },
+ "q_csx10_mse_08ea04_a5": {
+  "nudge": "Think about what the tableau shows when the objective has no upper limit.",
+  "step": "Look at the entering column and the step that picks the leaving variable. If no row limits the entering variable, the objective grows without bound. Rule out the choices about no solution and an empty feasible region, since they describe infeasibility."
+ },
+ "q_csx10_mse_08ea04_a6": {
+  "nudge": "Think about why the artificial variables must be driven to zero.",
+  "step": "Consider the penalty that the big value places on each artificial variable in a maximisation objective. Rule out the choices that count constraints, count variables, or scale the objective, since the value is a number used as a penalty."
+ },
+ "q_csx10_mse_08ea04_a7": {
+  "nudge": "Separate what Phase I optimises from what Phase II optimises.",
+  "step": "Phase I works only on the artificial variables. Decide whether its goal is to make their total as large or as small as possible. Rule out the choices that describe Phase II, which works on the original objective."
+ },
+ "q_csx10_mse_08ea04_a8": {
+  "nudge": "Think about where the corner rule starts in the transportation table.",
+  "step": "Consider which corner cell the rule starts from, and the direction it moves after each allocation. Rule out any starting rule that uses the costs, since the corner rule ignores them."
+ },
+ "q_csx10_mse_08ea04_a9": {
+  "nudge": "Think about what the corner rule uses to choose each cell.",
+  "step": "Note whether the corner rule looks at any cost when it allocates. Rule out the choice that calls the method complicated, since it is the simplest starting method, and the choice that combines all the others."
+ },
+ "q_csx10_mse_08ea04_b1": {
+  "nudge": "Write the constraints in standard form with slack variables first.",
+  "step": "Build the basis matrix from the columns of the basic variables and invert it. Multiply it by the right-hand side to get the basic values. Then compute the row 0 and row 1 entries from the dual values and the original costs."
+ },
+ "q_csx10_mse_08ea04_b2": {
+  "nudge": "Use the dual rules for each constraint type of the minimisation primal.",
+  "step": "Each primal constraint gives one dual variable, with a sign set by its type. Each primal variable gives one dual constraint. Write the dual objective from the right-hand sides, then state the sign of each dual variable."
+ },
+ "q_csx10_mse_08ea04_b3": {
+  "nudge": "Find the optimal basis values and the dual values for that basis.",
+  "step": "Compute the dual values from the basic costs. Then find the range of the cost of x2 for which its reduced cost keeps the right sign, and express the bound as one inequality."
+ },
+ "q_csx10_mse_08ea04_b4": {
+  "nudge": "Use row reduction first, then column reduction, to create zeros.",
+  "step": "Subtract each row's minimum, then each column's minimum. Cover the zeros with the fewest lines, and adjust the matrix if the lines are fewer than five. Read the assignment from independent zeros, then add the times."
+ },
+ "q_csx10_mse_08ea04_b5": {
+  "nudge": "Solve the LP relaxation first, and find the fractional variable.",
+  "step": "Find the relaxation's optimum. Branch on the fractional variable by adding an upper bound in one child and a lower bound in the other. Solve each child, and note which one gives an integer point that is feasible."
+ },
+ "q_csx11_ese_0f4453_1_a": {
+  "nudge": "Think about what a new leading quantifier does to the truth of the formula.",
+  "step": "Add a new variable with an existential quantifier in front of the formula, and check whether that variable appears in the matrix. Decide whether the new formula has the same truth value as the old one."
+ },
+ "q_csx11_ese_0f4453_1_b": {
+  "nudge": "Use the quantifier structure to recurse, trying both values for each variable.",
+  "step": "Describe a procedure that takes the first quantifier, fixes its variable to each value, and recurses on the rest. Explain how the space used by one branch can be reused by the next."
+ },
+ "q_csx11_ese_0f4453_1_c": {
+  "nudge": "Think about how a polynomial-space computation can be written as a formula.",
+  "step": "Describe the configurations of the machine as bit strings. Then describe the formula that says one configuration leads to another, and use the halving idea so the formula stays polynomial in size."
+ },
+ "q_csx11_ese_0f4453_2": {
+  "nudge": "Use the standard conversion to CNF, then a table over substrings.",
+  "step": "Describe the grammar conversion steps first. Then fill a table where each cell holds the variables that derive a substring. Check whether the start variable covers the whole input."
+ },
+ "q_csx11_ese_0f4453_3": {
+  "nudge": "Build a graph whose nodes are the literals and whose edges come from the clauses.",
+  "step": "Describe how each clause gives two implication edges. Then explain the test: a variable and its negation must not lie on a common cycle, which you can check using reachability between literal nodes."
+ },
+ "q_csx11_ese_0f4453_4_a": {
+  "nudge": "Name the certificate first, then describe the check the verifier makes.",
+  "step": "Choose the certificate as the map f, and state its length in terms of the input. Then describe the verifier's checks on every ordered pair of vertices, and explain why the check takes polynomial time."
+ },
+ "q_csx11_ese_0f4453_4_b": {
+  "nudge": "Use the non-equivalence idea and a guessing procedure in polynomial space.",
+  "step": "Convert both expressions to automata of linear size. Describe a nondeterministic search for a string that one automaton accepts and the other rejects, keeping only the current set of states. Then argue that the search can be made deterministic in polynomial space."
+ },
+ "q_csx11_ese_0f4453_5_a": {
+  "nudge": "Look for variables that occur only once, and what resolution does with them.",
+  "step": "Explain the occurrence bound and why a variable that appears at most twice can be eliminated by resolution without the formula growing. Describe the loop that stops at an empty clause or when no variables remain."
+ },
+ "q_csx11_ese_0f4453_5_b": {
+  "nudge": "Use the certificate idea for membership, then a reduction from 3SAT for hardness.",
+  "step": "State what a certificate is and what the verifier checks. For hardness, take a 3CNF formula and replace each variable with copies that each occur a bounded number of times, linked by an equivalence chain."
+ },
+ "q_csx11_ese_c2d396_1_a": {
+  "nudge": "Use the pair-of-states construction for a union.",
+  "step": "Give the state set as pairs of states from the two machines. Define the transition on each symbol, the start pair, and the accepting pairs using the union condition."
+ },
+ "q_csx11_ese_c2d396_1_b": {
+  "nudge": "Use the product construction from part a, then count the reachable states.",
+  "step": "Trace the pairs reachable from the start pair of the two diagrams. Count the reachable states, and check whether a dead state is needed for a symbol that one machine lacks."
+ },
+ "q_csx11_ese_c2d396_2_b": {
+  "nudge": "Think about how many expressions can describe the same language.",
+  "step": "Use simple examples of two different expressions for one language. Explain why the answer should name an expression, not the language, and why that matters for the NDFA in part a."
+ },
+ "q_csx11_ese_c2d396_3": {
+  "nudge": "Find the counting relation between the exponents, then split the string into parts.",
+  "step": "Split the string into the outer a's and c's, and the middle a's and b's. Give one variable for each part, then write the rules and check that they produce the right counts."
+ },
+ "q_csx11_ese_c2d396_4": {
+  "nudge": "Work out the language of each machine separately, then intersect them.",
+  "step": "Read the diagram of D as a regular expression. Then trace the stack operations of P on a few strings to see which ones it accepts, and find the strings both machines accept."
+ },
+ "q_csx11_ese_c2d396_5": {
+  "nudge": "Put the PDA into a standard form first, then build variables from pairs of states.",
+  "step": "Follow the stack operations so that each move pushes or pops one symbol. Then add one variable for each pair of states and each stack symbol, and one rule for each move."
+ },
+ "q_csx11_ese_c2d396_6_a": {
+  "nudge": "Think about the closure as a union over all powers, starting with the zeroth power.",
+  "step": "Use the definition of the Kleene closure. Note what the zeroth power of the empty language contains, then check whether any higher power is nonempty."
+ },
+ "q_csx11_ese_c2d396_6_b": {
+  "nudge": "Think about what the machine does when several moves are possible.",
+  "step": "Explain when a string is accepted by a machine that has several moves. Give an example language where guessing the right path helps."
+ },
+ "q_csx11_ese_c2d396_6_c": {
+  "nudge": "Recall how an NFA can be changed to accept a star of a language.",
+  "step": "Add a new start state that is final, and link the old final states back to the old start by epsilon moves. Explain why the new machine accepts strings that split into accepted pieces."
+ },
+ "q_csx11_ese_c2d396_6_d": {
+  "nudge": "Count the memory a DFA holds at any moment.",
+  "step": "Explain that the current state holds all the information the machine has. Then give one language that needs unbounded counting, and one that a DFA can handle."
+ },
+ "q_csx11_ese_c2d396_7_a": {
+  "nudge": "Look for a language built from two parts that can share strings.",
+  "step": "Define inherent ambiguity: every grammar for the language has some ambiguous string. Give an example language made of two parts whose strings can be parsed in two ways."
+ },
+ "q_csx11_ese_c2d396_7_b": {
+  "nudge": "Recall the form of the pumping lemma for context-free languages.",
+  "step": "State the lemma with its split into five parts and the pumping condition. Show how a pumping argument uses it to show that a language is not context-free."
+ },
+ "q_csx11_ese_c2d396_7_c": {
+  "nudge": "Think about which machine can guess the middle of a string.",
+  "step": "Explain why a deterministic machine cannot tell where the middle is. Describe the nondeterministic machine that guesses the middle while it pushes symbols, and say what the deterministic one cannot do."
+ },
+ "q_csx11_ese_c2d396_7_d": {
+  "nudge": "Recall the form of the rules in a phrase structure grammar.",
+  "step": "State the rule form and what the left side may contain. Describe how the sample rules generate equal numbers of the three symbols."
+ },
+ "q_csx11_ese_c2d396_7_e": {
+  "nudge": "Compare how the two machines store and move information on the tape.",
+  "step": "Describe how a multitape machine can be simulated by a single tape, and the time cost of the simulation. Conclude what that says about the two models."
+ },
+ "q_csx11_ese_c2d396_7_f": {
+  "nudge": "Separate halting on every input from accepting an input.",
+  "step": "Define a decider as a machine that halts on every input. For a nondeterministic version, require that every branch halts. Explain which class of languages this still gives."
+ },
+ "q_csx11_mse2011_179c72_1": {
+  "nudge": "Use induction on the length of y.",
+  "step": "Fix x and q. Start with y empty and show that both sides agree. For the step, extend y by one symbol and use the definition of the extended transition function."
+ },
+ "q_csx11_mse2011_179c72_2_a": {
+  "nudge": "Build the set by starting from the shortest string in the language.",
+  "step": "Start with the single letter a as the base. Describe the rules that add letters: one adds any letter to a string, and the other adds b only when the string has no b yet."
+ },
+ "q_csx11_mse2011_179c72_2_b": {
+  "nudge": "Prove both inclusions by induction.",
+  "step": "Show that every string built by the rules begins with a and has at most one b. Then show that every string in the language can be built, by induction on its length."
+ },
+ "q_csx11_mse2011_179c72_3_a": {
+  "nudge": "Track what the machine must remember about the string seen so far.",
+  "step": "Think about the reverse language: it ends with a and has at most one b. Define states for the empty string, strings with no b, strings with one b, and a dead state, then add the transitions."
+ },
+ "q_csx11_mse2011_179c72_3_b": {
+  "nudge": "State the invariant the states must keep after each symbol.",
+  "step": "Define the invariant for each state in terms of the prefix read. Prove that it holds for the empty string, then for each step of reading one symbol."
+ },
+ "q_csx11_mse2011_179c72_4_a": {
+  "nudge": "Use the DFA as the starting point of the NDFA construction.",
+  "step": "Keep the same states, start state and accepting states. Give each state a single successor for each symbol, and explain why each string has exactly one computation path."
+ },
+ "q_csx11_mse2011_179c72_4_b": {
+  "nudge": "Count the branches at each step of the computation.",
+  "step": "Let X be the largest set of successors. Each node in the computation tree then has at most X children. Use induction on the length of x to bound the number of paths."
+ },
+ "q_csx11_mse2011_179c72_5_a": {
+  "nudge": "Compute the epsilon closure of each state first.",
+  "step": "Find the epsilon closure of the start state. For each symbol, collect the states reached and take their closure, then repeat until no new set appears. Mark a set as accepting if it contains a final state."
+ },
+ "q_csx11_mse2011_179c72_5_b": {
+  "nudge": "Use the DFA from part a, and trace what each kind of string leads to.",
+  "step": "Consider the start state, then what the first symbol does. Describe the strings that reach the accepting states, and the ones that end in a rejecting state."
+ },
+ "q_csx11_mse2011_179c72_5_c": {
+  "nudge": "Draw the tree with the state and the remaining input in each node.",
+  "step": "Start at the first state with the full input. Follow each epsilon move and each symbol move, and note which branches get stuck with input left over."
+ },
+ "q_csx11_mse2014_a1b62d_1": {
+  "nudge": "Simulate the nondeterministic machine deterministically by trying all branches.",
+  "step": "Give the bound on the number of choices per step, and the depth of the computation tree. Then describe a deterministic search that explores each branch within the time bound, and count the total time."
+ }
+}

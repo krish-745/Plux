@@ -1,0 +1,375 @@
+{
+ "course_id": "MEX31",
+ "course_name": "Applied Thermodynamics and Turbomachinery",
+ "course_type": "Core",
+ "semester": 6,
+ "ltpc": "3-1-2-5",
+ "credits": 5,
+ "topics": [
+  {
+   "id": "vapour_power_cycles",
+   "name": "Vapour power cycles",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "rankine_cycle_efficiency"
+    },
+    {
+     "id": "reheat_rankine_cycle",
+     "name": "Reheat Rankine cycle and its efficiency gain",
+     "source": "syllabus",
+     "requires": [
+      "rankine_cycle_efficiency"
+     ]
+    },
+    {
+     "id": "regenerative_feedwater_heating",
+     "name": "Regenerative cycle with feedwater heating",
+     "source": "syllabus",
+     "requires": [
+      "rankine_cycle_efficiency"
+     ]
+    },
+    {
+     "id": "cogeneration_fuel_utilisation",
+     "name": "Cogeneration and fuel utilisation factor",
+     "source": "syllabus",
+     "requires": [
+      "rankine_cycle_efficiency"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "steam_turbines",
+   "name": "Steam turbines",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "steam_nozzle_exit_velocity",
+     "name": "Steam nozzle exit velocity and mass flow",
+     "source": "syllabus",
+     "requires": [
+      "sssf_energy_equation"
+     ]
+    },
+    {
+     "id": "impulse_reaction_stages",
+     "name": "Impulse and reaction stages and the degree of reaction",
+     "source": "syllabus",
+     "requires": [
+      "steam_nozzle_exit_velocity"
+     ]
+    },
+    {
+     "id": "steam_velocity_triangles",
+     "name": "Velocity triangles for turbine blades",
+     "source": "syllabus",
+     "requires": [
+      "impulse_reaction_stages"
+     ]
+    },
+    {
+     "id": "velocity_pressure_compounding",
+     "name": "Velocity and pressure compounding of impulse stages",
+     "source": "syllabus",
+     "requires": [
+      "steam_velocity_triangles"
+     ]
+    },
+    {
+     "id": "steam_turbine_efficiency",
+     "name": "Stage and internal efficiency of steam turbines",
+     "source": "syllabus",
+     "requires": [
+      "steam_velocity_triangles"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "refrigeration_psychrometry",
+   "name": "Refrigeration cycles and psychrometry",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "refrigerant_properties",
+     "name": "Refrigerant properties and choice of refrigerant",
+     "source": "syllabus"
+    },
+    {
+     "id": "carnot_refrigeration_cop",
+     "name": "Reversed Carnot refrigeration cycle and its COP",
+     "source": "syllabus",
+     "requires": [
+      "carnot_cycle_efficiency"
+     ]
+    },
+    {
+     "ref": "vapour_compression_cop"
+    },
+    {
+     "ref": "psychrometric_processes"
+    }
+   ]
+  },
+  {
+   "id": "gas_power_cycles",
+   "name": "Gas power cycles",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "brayton_cycle_efficiency",
+     "name": "Gas turbine (Brayton) cycle: work ratio and efficiency",
+     "source": "syllabus",
+     "requires": [
+      "sssf_energy_equation"
+     ]
+    },
+    {
+     "id": "gas_turbine_intercooling_reheat",
+     "name": "Intercooling and reheating in gas turbine cycles",
+     "source": "syllabus",
+     "requires": [
+      "brayton_cycle_efficiency"
+     ]
+    },
+    {
+     "id": "gas_turbine_regeneration",
+     "name": "Regeneration in gas turbine cycles",
+     "source": "syllabus",
+     "requires": [
+      "brayton_cycle_efficiency"
+     ]
+    },
+    {
+     "id": "combined_gas_steam_cycle",
+     "name": "Combined gas and steam cycles with heat recovery",
+     "source": "syllabus",
+     "requires": [
+      "brayton_cycle_efficiency",
+      "rankine_cycle_efficiency"
+     ]
+    },
+    {
+     "id": "axial_turbine_blade_work",
+     "name": "Blade work and stage loading in an axial-flow gas turbine",
+     "source": "syllabus",
+     "requires": [
+      "steam_velocity_triangles"
+     ]
+    },
+    {
+     "id": "turbojet_turbofan_thrust",
+     "name": "Thrust and bypass ratio of turbojet and turbofan engines",
+     "source": "syllabus",
+     "requires": [
+      "integral_momentum_equation"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ic_engines",
+   "name": "I.C. engines",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "ic_engine_classification",
+     "name": "Classifying engines: SI and CI, two-stroke and four-stroke",
+     "source": "syllabus"
+    },
+    {
+     "id": "mep_torque_power",
+     "name": "Mean effective pressure, torque and power",
+     "source": "syllabus",
+     "requires": [
+      "ic_engine_classification"
+     ]
+    },
+    {
+     "id": "engine_efficiencies_sfc",
+     "name": "Engine efficiencies and specific fuel consumption",
+     "source": "syllabus",
+     "requires": [
+      "mep_torque_power"
+     ]
+    },
+    {
+     "id": "air_standard_cycles",
+     "name": "Otto, Diesel and dual air-standard cycles",
+     "source": "syllabus"
+    },
+    {
+     "id": "real_engine_cycles",
+     "name": "Real air-fuel engine cycles and their losses",
+     "source": "syllabus",
+     "requires": [
+      "air_standard_cycles"
+     ]
+    },
+    {
+     "id": "engine_combustion_injection",
+     "name": "Combustion and fuel-air injection in SI and CI engines",
+     "source": "syllabus"
+    },
+    {
+     "id": "engine_emissions",
+     "name": "Engine emissions: NOx, CO, unburnt hydrocarbons and soot",
+     "source": "syllabus",
+     "requires": [
+      "engine_combustion_injection"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "compressors",
+   "name": "Compressors",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "reciprocating_compressor_work",
+     "name": "Reciprocating compressor work and volumetric efficiency",
+     "source": "syllabus",
+     "requires": [
+      "sssf_energy_equation"
+     ]
+    },
+    {
+     "id": "centrifugal_compressor_work_slip",
+     "name": "Centrifugal compressor impeller work and slip factor",
+     "source": "syllabus",
+     "requires": [
+      "steam_velocity_triangles"
+     ]
+    },
+    {
+     "id": "axial_compressor_stage_loading",
+     "name": "Axial-flow compressor stage loading and degree of reaction",
+     "source": "syllabus",
+     "requires": [
+      "steam_velocity_triangles"
+     ]
+    },
+    {
+     "id": "compressor_surge_stall",
+     "name": "Surge and stall in centrifugal and axial compressors",
+     "source": "inferred",
+     "requires": [
+      "axial_compressor_stage_loading"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hydraulic_turbines",
+   "name": "Hydraulic turbines",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "pelton_wheel_work",
+     "name": "Pelton wheel: jet force, bucket work and efficiency",
+     "source": "syllabus",
+     "requires": [
+      "integral_momentum_equation"
+     ]
+    },
+    {
+     "id": "francis_turbine_design",
+     "name": "Francis turbine: runner, guide vanes and draft tube",
+     "source": "syllabus",
+     "requires": [
+      "bernoulli_streamline_energy"
+     ]
+    },
+    {
+     "id": "kaplan_turbine_design",
+     "name": "Kaplan turbine: adjustable blades for low head",
+     "source": "syllabus",
+     "requires": [
+      "francis_turbine_design"
+     ]
+    },
+    {
+     "id": "turbine_specific_speed",
+     "name": "Specific speed and turbine selection by head and flow",
+     "source": "inferred",
+     "requires": [
+      "similitude_geometric_kinematic_dynamic"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "centrifugal_reciprocating_pumps",
+   "name": "Centrifugal and reciprocating pumps",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "centrifugal_pump_head_power",
+     "name": "Head, power and efficiency of centrifugal pumps",
+     "source": "syllabus",
+     "requires": [
+      "bernoulli_streamline_energy"
+     ]
+    },
+    {
+     "id": "pump_characteristic_curves",
+     "name": "Pump characteristic curves and operating point",
+     "source": "inferred",
+     "requires": [
+      "centrifugal_pump_head_power"
+     ]
+    },
+    {
+     "id": "reciprocating_pump_slip_power",
+     "name": "Reciprocating pump discharge, slip and power",
+     "source": "syllabus",
+     "requires": [
+      "bernoulli_streamline_energy"
+     ]
+    },
+    {
+     "id": "npsh_cavitation_pumps",
+     "name": "Net positive suction head and cavitation in pumps",
+     "source": "inferred",
+     "requires": [
+      "centrifugal_pump_head_power"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "turbomachinery_lab_testing",
+   "name": "Laboratory performance testing",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "impact_of_jet_force",
+     "name": "Measuring the force of a jet on a vane",
+     "source": "syllabus",
+     "requires": [
+      "integral_momentum_equation"
+     ]
+    },
+    {
+     "id": "turbine_performance_test",
+     "name": "Turbine test: head, flow and brake power curves",
+     "source": "syllabus",
+     "requires": [
+      "pelton_wheel_work"
+     ]
+    },
+    {
+     "id": "pump_performance_test",
+     "name": "Pump test: head, discharge and efficiency curves",
+     "source": "syllabus",
+     "requires": [
+      "centrifugal_pump_head_power"
+     ]
+    }
+   ]
+  }
+ ]
+}

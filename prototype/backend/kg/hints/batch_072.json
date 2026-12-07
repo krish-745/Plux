@@ -1,0 +1,202 @@
+{
+  "q_csx02_mse_e20239_11": {
+    "nudge": "Check the type of each operand before division.",
+    "step": "One operand is a floating literal, so consider the arithmetic conversion and the format specifier."
+  },
+  "q_csx02_mse_e20239_12": {
+    "nudge": "Apply the C identifier rules to each name.",
+    "step": "The first character must be a letter or underscore; subsequent characters may also include digits. Check punctuation separately."
+  },
+  "q_csx02_mse_e20239_13": {
+    "nudge": "Check where a break statement is permitted.",
+    "step": "A block inside an if is not itself a loop or switch. Inspect the context of the break before tracing output."
+  },
+  "q_csx02_mse_e20239_14": {
+    "nudge": "Distinguish assignment from equality comparison.",
+    "step": "The expression assigns a value to $x$ and yields that value. Decide how C reads that value as a condition."
+  },
+  "q_csx02_mse_e20239_15": {
+    "nudge": "Consider the return value of printf.",
+    "step": "An empty format string writes no characters. Apply logical negation to the returned count before choosing the branch."
+  },
+  "q_csx02_mse_e20239_16": {
+    "nudge": "Check the required syntax of a C for statement.",
+    "step": "Its control has three clauses separated by two semicolons. Count the separators in the code."
+  },
+  "q_csx02_mse_e20239_17": {
+    "nudge": "Operator precedence determines the grouping.",
+    "step": "Equality comparison binds more tightly than assignment. Evaluate $y==z$ before assigning to $x$."
+  },
+  "q_csx02_mse_e20239_18": {
+    "nudge": "Examine the declaration grammar after the first comma.",
+    "step": "In a declaration each comma-separated item must be a declarator. Check whether the next token is a valid identifier."
+  },
+  "q_csx02_mse_e20239_19": {
+    "nudge": "Increment requires a modifiable lvalue.",
+    "step": "The operand is a literal constant. Check whether that expression can be assigned a new value."
+  },
+  "q_csx02_mse_e20239_2": {
+    "nudge": "The conditional operator takes expressions as operands.",
+    "step": "Check whether return statements can appear as the second and third operands of $?:$ in C."
+  },
+  "q_csx02_mse_e20239_20": {
+    "nudge": "Apply multiplication and division before addition.",
+    "step": "Evaluate $b*a$ and $10/2*a$ with left associativity, then add the remaining terms."
+  },
+  "q_csx02_mse_e20239_21": {
+    "nudge": "Check the rules for multidimensional array declarations.",
+    "step": "For an array parameter or object, later dimensions determine row size. Inspect which sizes and initializer are supplied."
+  },
+  "q_csx02_mse_e20239_22": {
+    "nudge": "Trace the recursion and the location of the print.",
+    "step": "Follow the argument changes until the base case, then unwind the calls in reverse order and record each print."
+  },
+  "q_csx02_mse_e20239_23": {
+    "nudge": "Expand the recursive calls until a base case.",
+    "step": "For each call note whether $n$ is odd or even and record the added contribution; combine them during unwinding."
+  },
+  "q_csx02_mse_e20239_24": {
+    "nudge": "Repeated division by two reveals binary digits.",
+    "step": "Divide 71 by 2, record each remainder, and repeat with the quotient. Read remainders in reverse order."
+  },
+  "q_csx02_mse_e20239_25": {
+    "nudge": "Use powers of sixteen as place values.",
+    "step": "Write $1\\cdot16^2+E\\cdot16+6$, replacing $E$ by its decimal digit value."
+  },
+  "q_csx02_mse_e20239_3": {
+    "nudge": "Evaluate the switch expression first.",
+    "step": "Compute $i+j$, locate the matching case, then follow execution until a break or the end of the switch."
+  },
+  "q_csx02_mse_e20239_4": {
+    "nudge": "The compiler needs the function signature before the call.",
+    "step": "Compare the argument types and return type with a compatible function declaration placed before the call."
+  },
+  "q_csx02_mse_e20239_5": {
+    "nudge": "An array expression normally converts to a pointer to its first element.",
+    "step": "Trace what $p=a$ stores, then consider the values printed by each pointer expression and the required format casts."
+  },
+  "q_csx02_mse_e20239_6": {
+    "nudge": "Function parameters are local copies.",
+    "step": "Reassigning the pointer parameter changes which object that local pointer addresses; distinguish it from modifying the array elements."
+  },
+  "q_csx02_mse_e20239_7": {
+    "nudge": "Negative pointer indexing moves backward.",
+    "step": "Use $p[-2]=*(p-2)$ and locate that address relative to the start of the array."
+  },
+  "q_csx02_mse_e20239_8": {
+    "nudge": "Post-decrement passes the old value.",
+    "step": "Trace the argument supplied to the recursive call and check whether it moves toward the base case."
+  },
+  "q_csx02_mse_e20239_9": {
+    "nudge": "The comma operator evaluates both operands in order.",
+    "step": "Compute both local values, then determine which operand supplies the value of the return expression."
+  },
+  "q_csx03_ese2014_024187_1a": {
+    "nudge": "Compare the heap and search-tree ordering rules.",
+    "step": "Construct a small tree and test each parent-child relationship against both sets of constraints."
+  },
+  "q_csx03_ese2014_024187_1b": {
+    "nudge": "Consider how each data structure orders discovered vertices.",
+    "step": "A queue removes the oldest entry; a stack removes the newest. Relate those behaviours to breadth-first and depth-first exploration."
+  },
+  "q_csx03_ese2014_024187_1c": {
+    "nudge": "A topological order must respect every directed edge.",
+    "step": "Follow the required ordering inequalities around a directed cycle and see whether they can all hold."
+  },
+  "q_csx03_ese2014_024187_1e": {
+    "nudge": "The BST ordering property has a useful traversal consequence.",
+    "step": "An inorder traversal should visit keys in sorted order. Track the previous key while traversing and account for the duplicate-key convention."
+  },
+  "q_csx03_ese2014_024187_1f": {
+    "nudge": "The scheduler repeatedly selects an extreme priority.",
+    "step": "Compare the cost of insertion and extracting the highest-priority item for a heap-based priority queue."
+  },
+  "q_csx03_ese2014_024187_1g": {
+    "nudge": "The first preorder key is the root.",
+    "step": "Insert the remaining keys in order using the BST comparison rule, placing smaller keys left and larger keys right."
+  },
+  "q_csx03_ese2014_024187_1h": {
+    "nudge": "Count recursive calls and the work outside them.",
+    "step": "Identify the base case, then write $T(n)$ as the sum of the recursive subproblem costs and loop work."
+  },
+  "q_csx03_ese2014_024187_1i": {
+    "nudge": "Apply B-tree deletion and restore minimum occupancy.",
+    "step": "After deleting the key, check whether its node falls below the minimum. Borrow from a sibling if permitted; otherwise merge and adjust the parent."
+  },
+  "q_csx03_ese2014_024187_2a": {
+    "nudge": "Partition around the selected pivot.",
+    "step": "Move the chosen item to a convenient position, scan the remaining elements into smaller and larger groups, then place the pivot between them."
+  },
+  "q_csx03_ese2014_024187_2b": {
+    "nudge": "Trace the partition method from part (a).",
+    "step": "Mark the pivot and the scan boundaries, then record each comparison and swap until the pivot reaches its final position."
+  },
+  "q_csx03_ese2014_024187_2c": {
+    "nudge": "Sorting enables a two-pointer search.",
+    "step": "Sort the array, compare the smallest-plus-largest pair with $x$, and move the pointer that can improve the sum."
+  },
+  "q_csx03_ese2014_024187_2d": {
+    "nudge": "Apply the two-pointer method to the given values.",
+    "step": "Sort the sequence, start at both ends, and compare the first sum with 21 before moving a pointer."
+  },
+  "q_csx03_ese2014_024187_3a": {
+    "nudge": "Insert keys in the given order and update heights.",
+    "step": "After each insertion find the lowest unbalanced ancestor and apply the appropriate single or double rotation."
+  },
+  "q_csx03_ese2014_024187_3b": {
+    "nudge": "The predecessor is the greatest smaller key.",
+    "step": "If a left subtree exists, inspect its rightmost node. Otherwise move upward until the path comes from a right child."
+  },
+  "q_csx03_ese2014_024187_3c": {
+    "nudge": "Splay the accessed node after each operation.",
+    "step": "Insert as in a BST, then apply zig, zig-zig, or zig-zag rotations. For deletion, splay the target and join the remaining subtrees."
+  },
+  "q_csx03_ese2014_024187_3d": {
+    "nudge": "Pass the remaining required sum down the tree.",
+    "step": "Subtract the current value and recurse into children. At a leaf, check whether its value completes the target."
+  },
+  "q_csx03_ese2014_024187_4a": {
+    "nudge": "Build a heap, then repeatedly extract its root.",
+    "step": "Implement heapify by comparing a parent with its children; build from the last internal node upward, then swap the root with the end repeatedly."
+  },
+  "q_csx03_ese2014_024187_4b": {
+    "nudge": "Heapify moves down at most one branch per level.",
+    "step": "Each level does constant comparisons in a binary heap. Relate the number of levels traversed to the heap height."
+  },
+  "q_csx03_ese2014_024187_4c": {
+    "nudge": "Store the heap in breadth-first array order.",
+    "step": "Number nodes consistently from zero or one, then derive the parent and child indices for $d$ children per node."
+  },
+  "q_csx03_ese2014_024187_4d": {
+    "nudge": "Count the maximum nodes through each level.",
+    "step": "At depth $k$ a full level can contain $d^k$ nodes. Sum the geometric series and solve for the height in terms of $n$."
+  },
+  "q_csx03_ese2014_024187_5a": {
+    "nudge": "Use a queue and a visited marker.",
+    "step": "Enqueue the start, then for each dequeued vertex scan its row of the adjacency matrix and enqueue newly discovered neighbours."
+  },
+  "q_csx03_ese2014_024187_5b": {
+    "nudge": "Count the work for each visited vertex.",
+    "step": "With an adjacency matrix, scanning neighbours requires examining a full row. Multiply row length by the number of vertices visited."
+  },
+  "q_csx03_ese2014_024187_5c": {
+    "nudge": "Track the current recursion path in DFS.",
+    "step": "Use unvisited, active, and finished states. An edge to an active vertex is a back edge and indicates a directed cycle."
+  },
+  "q_csx03_ese2014_024187_5d": {
+    "nudge": "Number the nodes level by level.",
+    "step": "For each node list its children in the seven-node complete tree, then represent those same edges in a matrix."
+  },
+  "q_csx03_mse2025_512892_1": {
+    "nudge": "Binary search halves the candidate range at each step.",
+    "step": "Estimate the comparisons for one unsuccessful search from $\\log_2 n$, then multiply by the number of searches."
+  },
+  "q_csx03_mse2025_512892_10": {
+    "nudge": "Keep two pointers a fixed distance apart.",
+    "step": "Advance the lead pointer as required, then move both until the lead reaches the end. Check null and boundary cases."
+  },
+  "q_csx03_mse2025_512892_11": {
+    "nudge": "Remove the head node and update the stack top.",
+    "step": "Save the old top, advance the top pointer to its successor, and release the saved node after retrieving its value."
+  }
+}

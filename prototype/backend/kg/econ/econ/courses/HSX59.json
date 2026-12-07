@@ -1,0 +1,346 @@
+{
+ "course_id": "HSX59",
+ "course_name": "Behavioural Economics and Finance",
+ "course_type": "DE",
+ "semester": 7,
+ "ltpc": "3-1-0-4",
+ "credits": 4,
+ "topics": [
+  {
+   "id": "behavioural_intro_rational_choice",
+   "name": "Introduction and Rational Choice Theory and Its Limitations",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "behavioural_economics_challenge",
+     "name": "Behavioural economics and finance as a challenge to standard theory",
+     "source": "syllabus"
+    },
+    {
+     "ref": "consumer_preferences_rationality"
+    },
+    {
+     "id": "rational_choice_limitations",
+     "name": "Limitations of rational choice theory",
+     "source": "syllabus",
+     "requires": [
+      "consumer_preferences_rationality"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "understanding_decision_science",
+   "name": "Understanding decision science",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "decision_problem_elements",
+     "name": "Acts, states and outcomes of a decision problem",
+     "source": "inferred"
+    },
+    {
+     "id": "decision_under_risk_vs_uncertainty",
+     "name": "Decisions under risk versus under uncertainty",
+     "source": "syllabus",
+     "requires": [
+      "decision_problem_elements"
+     ]
+    },
+    {
+     "id": "decision_rules_maximin_regret",
+     "name": "Decision rules: expected value, maximin and minimax regret",
+     "source": "inferred",
+     "requires": [
+      "decision_problem_elements"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "neuroeconomics_key_themes",
+   "name": "Key themes and issues in neuro-economics",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "neuroeconomics_scope",
+     "name": "What neuroeconomics adds to models of choice",
+     "source": "syllabus"
+    },
+    {
+     "id": "reward_prediction_error",
+     "name": "Reward prediction error and dopamine signalling",
+     "source": "inferred",
+     "requires": [
+      "neuroeconomics_scope"
+     ]
+    },
+    {
+     "id": "neural_valuation_gains_losses",
+     "name": "Neural valuation of gains, losses and delayed rewards",
+     "source": "syllabus",
+     "requires": [
+      "neuroeconomics_scope"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "behavioural_choice_under_uncertainty",
+   "name": "Choice under uncertainty",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "expected_utility_lotteries"
+    },
+    {
+     "ref": "risk_aversion_concave_utility"
+    },
+    {
+     "id": "allais_paradox",
+     "name": "Allais paradox and violations of expected utility",
+     "source": "inferred",
+     "requires": [
+      "expected_utility_lotteries"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "behavioural_biases_cognitive_emotional",
+   "name": "Behavioural biases of individuals: cognitive errors and emotional biases",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "overconfidence_bias",
+     "name": "Overconfidence in one's own judgement",
+     "source": "syllabus"
+    },
+    {
+     "id": "confirmation_bias",
+     "name": "Confirmation bias and selective evidence search",
+     "source": "syllabus"
+    },
+    {
+     "id": "regret_aversion",
+     "name": "Regret aversion in choice under uncertainty",
+     "source": "syllabus",
+     "requires": [
+      "expected_utility_lotteries"
+     ]
+    },
+    {
+     "id": "disposition_effect",
+     "name": "Disposition effect: selling winners early and holding losers",
+     "source": "syllabus",
+     "requires": [
+      "loss_aversion"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "psychological_biases_prospect_theory",
+   "name": "Psychological biases and Prospect Theory",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "reference_dependence",
+     "name": "Reference dependence: gains and losses measured from a reference point",
+     "source": "syllabus"
+    },
+    {
+     "id": "prospect_value_function",
+     "name": "Prospect theory value function: concave gains, convex losses",
+     "source": "syllabus",
+     "requires": []
+    },
+    {
+     "id": "loss_aversion",
+     "name": "Loss aversion",
+     "source": "syllabus",
+     "requires": [
+      "prospect_value_function"
+     ]
+    },
+    {
+     "id": "probability_weighting",
+     "name": "Probability weighting in prospect theory",
+     "source": "inferred",
+     "requires": [
+      "prospect_value_function"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "heuristics_and_biases",
+   "name": "Heuristics and Biases: Challenges for Rationality",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "representativeness_heuristic",
+     "name": "Representativeness heuristic",
+     "source": "syllabus"
+    },
+    {
+     "id": "availability_heuristic",
+     "name": "Availability heuristic",
+     "source": "syllabus"
+    },
+    {
+     "id": "anchoring_adjustment",
+     "name": "Anchoring and adjustment",
+     "source": "syllabus"
+    },
+    {
+     "id": "base_rate_neglect",
+     "name": "Base-rate neglect in Bayesian updating",
+     "source": "inferred",
+     "requires": [
+      "conditional_probability_bayes"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "behaviourally_modified_asset_allocation",
+   "name": "Behaviourally modified asset allocation",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "portfolio_analysis"
+    },
+    {
+     "ref": "mean_variance_utility"
+    },
+    {
+     "id": "behavioural_mean_variance_allocation",
+     "name": "Asset allocation with behavioural preferences over gains, losses and aspiration levels",
+     "source": "syllabus",
+     "requires": [
+      "portfolio_analysis",
+      "prospect_value_function"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "money_illusion_asset_price_animal_spirits",
+   "name": "Money Illusion, Asset Price, Animal Spirit and Market Anomalies in world of Finance",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "money_illusion",
+     "name": "Money illusion: confusing nominal and real values",
+     "source": "syllabus",
+     "requires": [
+      "inflation_definition"
+     ]
+    },
+    {
+     "id": "asset_price_bubbles",
+     "name": "Asset price bubbles and mispricing",
+     "source": "syllabus"
+    },
+    {
+     "id": "animal_spirits",
+     "name": "Animal spirits: confidence and waves of optimism in markets",
+     "source": "syllabus"
+    },
+    {
+     "id": "market_anomalies_calendar_size",
+     "name": "Calendar and size anomalies in stock returns",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "regulation_behavioural_factors",
+   "name": "Regulation of behavioural factors in analyst forecasting and portfolio construction",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "analyst_forecast_bias",
+     "name": "Behavioural bias in analyst forecasts",
+     "source": "syllabus"
+    },
+    {
+     "id": "forecast_over_underreaction",
+     "name": "Overreaction and underreaction in forecast revisions",
+     "source": "inferred",
+     "requires": [
+      "analyst_forecast_bias"
+     ]
+    },
+    {
+     "id": "behavioural_investor_protection",
+     "name": "Regulating behavioural factors: disclosure, suitability and investor protection",
+     "source": "syllabus",
+     "requires": [
+      "analyst_forecast_bias"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "consumption_savings_behaviour",
+   "name": "Consumption and Savings Behaviour",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "consumption_business_cycles"
+    },
+    {
+     "id": "hyperbolic_discounting",
+     "name": "Hyperbolic discounting and present bias",
+     "source": "syllabus"
+    },
+    {
+     "id": "self_control_savings",
+     "name": "Self-control and the savings shortfall",
+     "source": "syllabus",
+     "requires": [
+      "hyperbolic_discounting"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nudge_policy_implication",
+   "name": "Nudge and Policy Implication",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "nudge_concept",
+     "name": "Nudges: changing choices without restricting options",
+     "source": "syllabus"
+    },
+    {
+     "id": "defaults_framing_ordering",
+     "name": "Defaults, framing and ordering as choice architecture",
+     "source": "syllabus",
+     "requires": [
+      "nudge_concept"
+     ]
+    },
+    {
+     "id": "libertarian_paternalism",
+     "name": "Libertarian paternalism",
+     "source": "inferred",
+     "requires": [
+      "nudge_concept"
+     ]
+    },
+    {
+     "id": "behavioural_market_failure",
+     "name": "Behavioural market failure where policy is plausible",
+     "source": "syllabus",
+     "requires": [
+      "market_failure_causes"
+     ]
+    }
+   ]
+  }
+ ]
+}

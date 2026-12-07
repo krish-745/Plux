@@ -1,0 +1,240 @@
+{
+ "course_id": "MEX39",
+ "course_name": "Tribology and Surface Engineering",
+ "course_type": "DE",
+ "semester": 7,
+ "ltpc": "3-0-0-3",
+ "credits": 3,
+ "topics": [
+  {
+   "id": "tribology_introduction",
+   "name": "Introduction",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "tribology_history_significance",
+     "name": "History and significance of tribology",
+     "source": "syllabus"
+    },
+    {
+     "id": "tribology_economic_benefits",
+     "name": "Economic benefits of reducing friction and wear",
+     "source": "syllabus"
+    },
+    {
+     "id": "surface_engineering_need",
+     "name": "Need for surface engineering in moving components",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "surface_characteristics",
+   "name": "Surface characteristics",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "surface_topography_roughness_origin",
+     "name": "Surface topography, microstructure and the origin of roughness",
+     "source": "syllabus"
+    },
+    {
+     "ref": "surface_roughness_measurement"
+    },
+    {
+     "id": "real_contact_rough_surfaces",
+     "name": "Real contact area between rough surfaces",
+     "source": "syllabus",
+     "requires": [
+      "hertz_contact_stress"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "friction_mechanisms",
+   "name": "Friction",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "dry_friction"
+    },
+    {
+     "id": "adhesion_abrasion_friction_theories",
+     "name": "Adhesion and abrasion theories of friction",
+     "source": "syllabus",
+     "requires": [
+      "dry_friction"
+     ]
+    },
+    {
+     "id": "stick_slip_motion",
+     "name": "Stick-slip motion and its causes",
+     "source": "syllabus",
+     "requires": [
+      "dry_friction"
+     ]
+    },
+    {
+     "id": "rolling_friction_contact_deformation",
+     "name": "Rolling friction from contact deformation",
+     "source": "syllabus",
+     "requires": [
+      "rolling_resistance"
+     ]
+    },
+    {
+     "id": "friction_coefficient_test_interpretation",
+     "name": "Interpreting friction coefficients from tribological tests",
+     "source": "syllabus",
+     "requires": [
+      "tribology_friction_wear_test"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wear_modes",
+   "name": "Wear",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "adhesive_wear_archard",
+     "name": "Adhesive wear and Archard's wear law",
+     "source": "syllabus"
+    },
+    {
+     "id": "abrasive_wear_two_three_body",
+     "name": "Abrasive wear: two-body and three-body abrasion",
+     "source": "syllabus"
+    },
+    {
+     "id": "delamination_wear_subsurface_cracks",
+     "name": "Delamination wear from subsurface crack growth",
+     "source": "syllabus"
+    },
+    {
+     "id": "fretting_wear_oscillatory_slip",
+     "name": "Fretting wear from small oscillatory slip",
+     "source": "syllabus"
+    },
+    {
+     "id": "erosive_wear_particle_impact",
+     "name": "Erosive wear from particle impact",
+     "source": "syllabus"
+    },
+    {
+     "id": "chemical_wear_corrosive_oxidative",
+     "name": "Corrosive and oxidative wear: chemically assisted material loss",
+     "source": "syllabus"
+    },
+    {
+     "id": "wear_mechanism_maps",
+     "name": "Wear mechanism maps and transitions between wear regimes",
+     "source": "syllabus",
+     "requires": [
+      "adhesive_wear_archard"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lubrication_and_lubricants",
+   "name": "Lubrication and lubricants",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "boundary_mixed_lubrication",
+     "name": "Boundary and mixed lubrication with asperity contact",
+     "source": "syllabus",
+     "requires": [
+      "lubrication_regimes_stribeck"
+     ]
+    },
+    {
+     "id": "hydrodynamic_film_reynolds",
+     "name": "Hydrodynamic film pressure from the Reynolds equation",
+     "source": "syllabus",
+     "requires": [
+      "plane_poiseuille_flow",
+      "couette_flow"
+     ]
+    },
+    {
+     "id": "ehl_film_thickness",
+     "name": "Elastohydrodynamic film thickness",
+     "source": "syllabus",
+     "requires": [
+      "hydrodynamic_film_reynolds",
+      "hertz_contact_stress"
+     ]
+    },
+    {
+     "id": "viscosity_temperature_pressure",
+     "name": "Viscosity change with temperature and pressure",
+     "source": "inferred",
+     "requires": [
+      "newton_viscosity"
+     ]
+    },
+    {
+     "id": "lubricant_types_properties",
+     "name": "Types and key properties of lubricants",
+     "source": "syllabus"
+    },
+    {
+     "id": "lubricant_additives",
+     "name": "Anti-wear, extreme-pressure and friction-modifier additives",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "tribology_applications",
+   "name": "Applications and case studies",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "sliding_contact_low_wear_design",
+     "name": "Designing sliding contacts for low friction and wear",
+     "source": "syllabus"
+    },
+    {
+     "id": "rolling_contact_fatigue_pitting",
+     "name": "Rolling contact fatigue and surface pitting",
+     "source": "syllabus",
+     "requires": [
+      "hertz_contact_stress"
+     ]
+    },
+    {
+     "id": "journal_bearing_film_design",
+     "name": "Sizing a journal bearing from its film pressure",
+     "source": "syllabus",
+     "requires": [
+      "hydrodynamic_film_reynolds"
+     ]
+    },
+    {
+     "id": "hard_coatings_wear_resistance",
+     "name": "Hard coatings for wear resistance: hardness and adhesion",
+     "source": "syllabus"
+    },
+    {
+     "id": "soft_coatings_solid_lubricants",
+     "name": "Soft coatings and solid lubricant films",
+     "source": "syllabus"
+    },
+    {
+     "id": "surface_treatment_texture_selection",
+     "name": "Selecting surface treatment, coating or texture for a contact",
+     "source": "syllabus",
+     "requires": [
+      "hard_coatings_wear_resistance",
+      "soft_coatings_solid_lubricants"
+     ]
+    }
+   ]
+  }
+ ]
+}

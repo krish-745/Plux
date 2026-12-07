@@ -1,0 +1,221 @@
+{
+ "course": {
+  "id": "fnd_x_methods_18f_methods",
+  "name": "18F Methods",
+  "url": null,
+  "licence": null,
+  "item": "methods_18f:methods"
+ },
+ "resources": [
+  {
+   "id": "fnd_r_9bed5e013e09",
+   "title": "affinity mapping",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/18F/methods/blob/6628c6f090ff20ad32ae81e25f2743d33e82292d/_methods/affinity-mapping.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_9bed5e013e09",
+   "covers": [
+    {
+     "skill": "fnd_synthesis_and_affinity_mapping",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_161f2c19884d",
+   "title": "comparative analysis",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/18F/methods/blob/6628c6f090ff20ad32ae81e25f2743d33e82292d/_methods/comparative-analysis.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_161f2c19884d",
+   "covers": [
+    {
+     "skill": "fnd_competing_alternatives",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_507ef3b9752f",
+   "title": "compensation",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/18F/methods/blob/6628c6f090ff20ad32ae81e25f2743d33e82292d/_methods/compensation.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_507ef3b9752f",
+   "covers": [
+    {
+     "skill": "fnd_recruiting_interviewees",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_e84b91248453",
+   "title": "design hypothesis",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/18F/methods/blob/6628c6f090ff20ad32ae81e25f2743d33e82292d/_methods/design-hypothesis.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_e84b91248453",
+   "covers": [
+    {
+     "skill": "fnd_riskiest_assumption",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_assumption_mapping",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_71e1e9633b61",
+   "title": "kj method",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/18F/methods/blob/6628c6f090ff20ad32ae81e25f2743d33e82292d/_methods/kj-method.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_71e1e9633b61",
+   "covers": [
+    {
+     "skill": "fnd_synthesis_and_affinity_mapping",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_bf14a163be01",
+   "title": "personas",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/18F/methods/blob/6628c6f090ff20ad32ae81e25f2743d33e82292d/_methods/personas.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_bf14a163be01",
+   "covers": [
+    {
+     "skill": "fnd_picking_a_segment_personas",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_f906ec8ee3bf",
+   "title": "prototyping",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://github.com/18F/methods/blob/6628c6f090ff20ad32ae81e25f2743d33e82292d/_methods/prototyping.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_f906ec8ee3bf",
+   "covers": [
+    {
+     "skill": "fnd_paper_prototypes",
+     "w": 0.4
+    },
+    {
+     "skill": "fnd_clickable_mockups_figma",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_bed17a6fade9",
+   "title": "recruiting",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://github.com/18F/methods/blob/6628c6f090ff20ad32ae81e25f2743d33e82292d/_methods/recruiting.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_bed17a6fade9",
+   "covers": [
+    {
+     "skill": "fnd_recruiting_interviewees",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_04f8c0ea4bb6",
+   "title": "stakeholder and user interviews",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://github.com/18F/methods/blob/6628c6f090ff20ad32ae81e25f2743d33e82292d/_methods/stakeholder-and-user-interviews.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_04f8c0ea4bb6",
+   "covers": [
+    {
+     "skill": "fnd_open_ended_questions",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_the_mom_test",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_avoiding_leading_questions",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_d670e51b12dd",
+   "title": "wireframing",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://github.com/18F/methods/blob/6628c6f090ff20ad32ae81e25f2743d33e82292d/_methods/wireframing.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_d670e51b12dd",
+   "covers": [
+    {
+     "skill": "fnd_paper_prototypes",
+     "w": 0.4
+    },
+    {
+     "skill": "fnd_clickable_mockups_figma",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

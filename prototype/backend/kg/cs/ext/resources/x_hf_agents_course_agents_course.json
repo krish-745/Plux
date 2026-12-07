@@ -1,0 +1,1020 @@
+{
+ "course": {
+  "id": "x_hf_agents_course_agents_course",
+  "name": "Hugging Face Agents Course",
+  "url": null,
+  "licence": null,
+  "item": "hf_agents_course:agents-course"
+ },
+ "resources": [
+  {
+   "id": "r_72e275f22fd6",
+   "title": "conclusion",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/huggingface/agents-course/blob/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f/units/en/bonus-unit1/conclusion.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_72e275f22fd6",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.5
+    },
+    {
+     "skill": "llm_finetuning",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a5c6d1b698de",
+   "title": "fine tuning",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/huggingface/agents-course/blob/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f/units/en/bonus-unit1/fine-tuning.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a5c6d1b698de",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.4
+    },
+    {
+     "skill": "llm_finetuning",
+     "w": 0.3
+    },
+    {
+     "skill": "x_instruction_tuning",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3210c1eed981",
+   "title": "introduction",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/huggingface/agents-course/blob/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f/units/en/bonus-unit1/introduction.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3210c1eed981",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.5
+    },
+    {
+     "skill": "llm_finetuning",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ac663683ec8a",
+   "title": "what is function calling",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/huggingface/agents-course/blob/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f/units/en/bonus-unit1/what-is-function-calling.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ac663683ec8a",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3d3788f25e03",
+   "title": "introduction",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/huggingface/agents-course/blob/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f/units/en/bonus-unit2/introduction.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3d3788f25e03",
+   "covers": [
+    {
+     "skill": "x_observability_tracing",
+     "w": 0.4
+    },
+    {
+     "skill": "x_llm_evaluation_benchmarks",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_87c3a288adfc",
+   "title": "monitoring and evaluating agents notebook",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/huggingface/agents-course/blob/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f/units/en/bonus-unit2/monitoring-and-evaluating-agents-notebook.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_87c3a288adfc",
+   "covers": [
+    {
+     "skill": "x_observability_tracing",
+     "w": 0.5
+    },
+    {
+     "skill": "x_llm_evaluation_benchmarks",
+     "w": 0.3
+    },
+    {
+     "skill": "x_observability_logging",
+     "w": 0.1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d38ff18847bf",
+   "title": "quiz",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/huggingface/agents-course/blob/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f/units/en/bonus-unit2/quiz.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d38ff18847bf",
+   "covers": [
+    {
+     "skill": "x_observability_tracing",
+     "w": 0.4
+    },
+    {
+     "skill": "x_llm_evaluation_benchmarks",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_086d0b3e70dc",
+   "title": "what is agent observability and evaluation",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/huggingface/agents-course/blob/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f/units/en/bonus-unit2/what-is-agent-observability-and-evaluation.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_086d0b3e70dc",
+   "covers": [
+    {
+     "skill": "x_observability_tracing",
+     "w": 0.4
+    },
+    {
+     "skill": "x_llm_evaluation_guardrails",
+     "w": 0.3
+    },
+    {
+     "skill": "x_observability_logging",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_118144fc8d86",
+   "title": "actions",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/huggingface/agents-course/blob/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f/units/en/unit1/actions.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_118144fc8d86",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.7
+    },
+    {
+     "skill": "x_structured_outputs",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ef1c0e7aa6b5",
+   "title": "introduction",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://github.com/huggingface/agents-course/blob/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f/units/en/unit1/introduction.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ef1c0e7aa6b5",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.4
+    },
+    {
+     "skill": "x_chain_of_thought",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9ec04dda8951",
+   "title": "messages and special tokens",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://github.com/huggingface/agents-course/blob/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f/units/en/unit1/messages-and-special-tokens.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9ec04dda8951",
+   "covers": [
+    {
+     "skill": "x_system_prompts",
+     "w": 0.4
+    },
+    {
+     "skill": "x_context_windows",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6c75d1d353d6",
+   "title": "quiz2",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/huggingface/agents-course/blob/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f/units/en/unit1/quiz2.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6c75d1d353d6",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.5
+    },
+    {
+     "skill": "x_system_prompts",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_76e1da0595a3",
+   "title": "thoughts",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://github.com/huggingface/agents-course/blob/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f/units/en/unit1/thoughts.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_76e1da0595a3",
+   "covers": [
+    {
+     "skill": "x_chain_of_thought",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c281d2bc1f5a",
+   "title": "tools",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://github.com/huggingface/agents-course/blob/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f/units/en/unit1/tools.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c281d2bc1f5a",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b8193112f797",
+   "title": "tutorial",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://github.com/huggingface/agents-course/blob/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f/units/en/unit1/tutorial.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b8193112f797",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.5
+    },
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_062d77a902df",
+   "title": "what are llms",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://github.com/huggingface/agents-course/blob/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f/units/en/unit1/what-are-llms.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_062d77a902df",
+   "covers": [
+    {
+     "skill": "x_llm_fundamentals_pretraining",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dadb19bc0617",
+   "title": "introduction",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://github.com/huggingface/agents-course/blob/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f/units/en/unit2/introduction.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_dadb19bc0617",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cf8e76c9d3ba",
+   "title": "building blocks",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://github.com/huggingface/agents-course/blob/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f/units/en/unit2/langgraph/building_blocks.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_cf8e76c9d3ba",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a12ea8e7a32a",
+   "title": "document analysis agent",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://github.com/huggingface/agents-course/blob/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f/units/en/unit2/langgraph/document_analysis_agent.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a12ea8e7a32a",
+   "covers": [
+    {
+     "skill": "x_multimodal_ocr",
+     "w": 0.4
+    },
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_89998431105e",
+   "title": "first graph",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://github.com/huggingface/agents-course/blob/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f/units/en/unit2/langgraph/first_graph.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_89998431105e",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.5
+    },
+    {
+     "skill": "x_nlp_tasks_classification",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5d256707b01e",
+   "title": "quiz1",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://github.com/huggingface/agents-course/blob/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f/units/en/unit2/langgraph/quiz1.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5d256707b01e",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_545b4c1fdb37",
+   "title": "when to use langgraph",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://github.com/huggingface/agents-course/blob/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f/units/en/unit2/langgraph/when_to_use_langgraph.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_545b4c1fdb37",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a532c5fc1c9d",
+   "title": "components",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://github.com/huggingface/agents-course/blob/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f/units/en/unit2/llama-index/components.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a532c5fc1c9d",
+   "covers": [
+    {
+     "skill": "retrieval_augmented_generation",
+     "w": 0.5
+    },
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2d211d7ab745",
+   "title": "introduction",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://github.com/huggingface/agents-course/blob/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f/units/en/unit2/llama-index/introduction.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2d211d7ab745",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b52d62fe8a0f",
+   "title": "llama hub",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://github.com/huggingface/agents-course/blob/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f/units/en/unit2/llama-index/llama-hub.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b52d62fe8a0f",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c094a08132f1",
+   "title": "quiz1",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://github.com/huggingface/agents-course/blob/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f/units/en/unit2/llama-index/quiz1.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c094a08132f1",
+   "covers": [
+    {
+     "skill": "retrieval_augmented_generation",
+     "w": 0.4
+    },
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a5a7a7e929ca",
+   "title": "quiz2",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://github.com/huggingface/agents-course/blob/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f/units/en/unit2/llama-index/quiz2.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a5a7a7e929ca",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.5
+    },
+    {
+     "skill": "x_multi_agent_systems",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4d9290b48ef8",
+   "title": "tools",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://github.com/huggingface/agents-course/blob/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f/units/en/unit2/llama-index/tools.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4d9290b48ef8",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.5
+    },
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_422495b8568c",
+   "title": "workflows",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://github.com/huggingface/agents-course/blob/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f/units/en/unit2/llama-index/workflows.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_422495b8568c",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7a1980791d03",
+   "title": "code agents",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://github.com/huggingface/agents-course/blob/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f/units/en/unit2/smolagents/code_agents.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7a1980791d03",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.4
+    },
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f9cc3ac2be0e",
+   "title": "final quiz",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://github.com/huggingface/agents-course/blob/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f/units/en/unit2/smolagents/final_quiz.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f9cc3ac2be0e",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.5
+    },
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bd46c80b5cd8",
+   "title": "introduction",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://github.com/huggingface/agents-course/blob/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f/units/en/unit2/smolagents/introduction.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_bd46c80b5cd8",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.5
+    },
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5034c7a0df8a",
+   "title": "multi agent systems",
+   "role": "teach",
+   "ord": 55,
+   "url": "https://github.com/huggingface/agents-course/blob/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f/units/en/unit2/smolagents/multi_agent_systems.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5034c7a0df8a",
+   "covers": [
+    {
+     "skill": "x_multi_agent_systems",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9966d939c572",
+   "title": "quiz1",
+   "role": "teach",
+   "ord": 56,
+   "url": "https://github.com/huggingface/agents-course/blob/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f/units/en/unit2/smolagents/quiz1.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9966d939c572",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_156aadf8184a",
+   "title": "quiz2",
+   "role": "teach",
+   "ord": 57,
+   "url": "https://github.com/huggingface/agents-course/blob/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f/units/en/unit2/smolagents/quiz2.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_156aadf8184a",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6ebfda9b6cd9",
+   "title": "retrieval agents",
+   "role": "teach",
+   "ord": 58,
+   "url": "https://github.com/huggingface/agents-course/blob/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f/units/en/unit2/smolagents/retrieval_agents.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6ebfda9b6cd9",
+   "covers": [
+    {
+     "skill": "retrieval_augmented_generation",
+     "w": 0.6
+    },
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c9508a2d3903",
+   "title": "tool calling agents",
+   "role": "teach",
+   "ord": 59,
+   "url": "https://github.com/huggingface/agents-course/blob/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f/units/en/unit2/smolagents/tool_calling_agents.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c9508a2d3903",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5c1ca84e93f1",
+   "title": "tools",
+   "role": "teach",
+   "ord": 60,
+   "url": "https://github.com/huggingface/agents-course/blob/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f/units/en/unit2/smolagents/tools.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5c1ca84e93f1",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9d60a1bab865",
+   "title": "vision agents",
+   "role": "teach",
+   "ord": 61,
+   "url": "https://github.com/huggingface/agents-course/blob/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f/units/en/unit2/smolagents/vision_agents.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9d60a1bab865",
+   "covers": [
+    {
+     "skill": "multimodal_models",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_da22aaf470ea",
+   "title": "why use smolagents",
+   "role": "teach",
+   "ord": 62,
+   "url": "https://github.com/huggingface/agents-course/blob/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f/units/en/unit2/smolagents/why_use_smolagents.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_da22aaf470ea",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3408541c4778",
+   "title": "agent",
+   "role": "teach",
+   "ord": 63,
+   "url": "https://github.com/huggingface/agents-course/blob/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f/units/en/unit3/agentic-rag/agent.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3408541c4778",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.4
+    },
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_aec0d326637c",
+   "title": "agentic rag",
+   "role": "teach",
+   "ord": 64,
+   "url": "https://github.com/huggingface/agents-course/blob/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f/units/en/unit3/agentic-rag/agentic-rag.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_aec0d326637c",
+   "covers": [
+    {
+     "skill": "retrieval_augmented_generation",
+     "w": 0.5
+    },
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a68f38b36280",
+   "title": "introduction",
+   "role": "teach",
+   "ord": 66,
+   "url": "https://github.com/huggingface/agents-course/blob/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f/units/en/unit3/agentic-rag/introduction.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a68f38b36280",
+   "covers": [
+    {
+     "skill": "retrieval_augmented_generation",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_39e77c197d0a",
+   "title": "invitees",
+   "role": "teach",
+   "ord": 67,
+   "url": "https://github.com/huggingface/agents-course/blob/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f/units/en/unit3/agentic-rag/invitees.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_39e77c197d0a",
+   "covers": [
+    {
+     "skill": "retrieval_augmented_generation",
+     "w": 0.5
+    },
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_57dd8375e52f",
+   "title": "tools",
+   "role": "teach",
+   "ord": 68,
+   "url": "https://github.com/huggingface/agents-course/blob/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f/units/en/unit3/agentic-rag/tools.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_57dd8375e52f",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_96b859303e53",
+   "title": "additional readings",
+   "role": "teach",
+   "ord": 69,
+   "url": "https://github.com/huggingface/agents-course/blob/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f/units/en/unit4/additional-readings.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_96b859303e53",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.6
+    },
+    {
+     "skill": "x_multi_agent_systems",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_15ba56f3dbc3",
+   "title": "what is gaia",
+   "role": "teach",
+   "ord": 74,
+   "url": "https://github.com/huggingface/agents-course/blob/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f/units/en/unit4/what-is-gaia.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_15ba56f3dbc3",
+   "covers": [
+    {
+     "skill": "x_llm_evaluation_benchmarks",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

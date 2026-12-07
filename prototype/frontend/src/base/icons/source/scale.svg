@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-aliases="shield balancing balance" data-waive-radius="the pans are bowls, a half circle each">
+  <path d="M12 3V20.5"/>
+  <path d="M8 20.5H16"/>
+  <path d="M5 13L5 11C5 8.879 5 7.818 5.659 7.159C6.318 6.5 7.379 6.5 9.5 6.5L14.5 6.5C16.621 6.5 17.682 6.5 18.341 7.159C19 7.818 19 8.879 19 11L19 13"/>
+  <path d="M2.25 13H7.75A2.75 2.75 0 0 1 2.25 13Z"/>
+  <path d="M16.25 13H21.75A2.75 2.75 0 0 1 16.25 13Z"/>
+</svg>

@@ -1,0 +1,6 @@
+{
+ "model": "text-embedding-3-large@768",
+ "dimensions": 768,
+ "rows": 30330,
+ "made_by": "uv run --project kb python -m kb.vectors --export (kb/src/kb/vectors.py), EMBEDDING_MODEL and EMBEDDING_DIMENSIONS set, through LiteLLM"
+}

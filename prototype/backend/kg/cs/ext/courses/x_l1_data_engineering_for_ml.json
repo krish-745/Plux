@@ -1,0 +1,103 @@
+{
+ "course_id": "x_l1_data_engineering_for_ml",
+ "course_name": "Data Engineering for ML",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [],
+ "topics": [
+  {
+   "id": "x_l2_data_processing",
+   "name": "Data Processing",
+   "children": [
+    {
+     "id": "x_data_cleaning",
+     "name": "Data cleaning"
+    },
+    {
+     "id": "x_missing_values",
+     "name": "Missing values",
+     "requires": [
+      "data_cleaning_integration"
+     ]
+    },
+    {
+     "id": "x_data_processing_outliers",
+     "name": "Outliers"
+    },
+    {
+     "id": "x_data_imbalance_smote",
+     "name": "Data imbalance (SMOTE)"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_feature_engineering",
+   "name": "Feature Engineering",
+   "children": [
+    {
+     "id": "x_encoding_one_hot_target",
+     "name": "Encoding (one-hot, target)"
+    },
+    {
+     "id": "x_scaling_normalization",
+     "name": "Scaling/normalization"
+    },
+    {
+     "ref": "feature_selection_methods"
+    },
+    {
+     "id": "x_feature_crosses",
+     "name": "Feature crosses"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_big_data",
+   "name": "Big Data",
+   "children": [
+    {
+     "id": "x_big_data_sql",
+     "name": "SQL"
+    },
+    {
+     "id": "x_spark_pyspark",
+     "name": "Spark/PySpark"
+    },
+    {
+     "id": "x_data_pipelines_airflow",
+     "name": "Data pipelines (Airflow)"
+    },
+    {
+     "id": "x_data_lakes",
+     "name": "Data lakes"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_data_labeling",
+   "name": "Data Labeling",
+   "children": [
+    {
+     "id": "x_annotation_tools",
+     "name": "Annotation tools"
+    },
+    {
+     "id": "x_weak_supervision",
+     "name": "Weak supervision",
+     "requires": [
+      "loss_functions"
+     ]
+    },
+    {
+     "ref": "active_learning"
+    },
+    {
+     "id": "x_data_versioning_dvc",
+     "name": "Data versioning (DVC)"
+    }
+   ]
+  }
+ ]
+}

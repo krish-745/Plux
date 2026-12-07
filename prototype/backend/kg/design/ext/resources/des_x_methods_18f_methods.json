@@ -1,0 +1,248 @@
+{
+ "course": {
+  "id": "des_x_methods_18f_methods",
+  "name": "18F Methods",
+  "url": null,
+  "licence": null,
+  "item": "methods_18f:methods"
+ },
+ "resources": [
+  {
+   "id": "des_r_9bed5e013e09",
+   "title": "affinity mapping",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/18F/methods/blob/6628c6f090ff20ad32ae81e25f2743d33e82292d/_methods/affinity-mapping.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_9bed5e013e09",
+   "covers": [
+    {
+     "skill": "des_synthesis_and_affinity_mapping",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_fb2c4fcf0b9e",
+   "title": "card sorting",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/18F/methods/blob/6628c6f090ff20ad32ae81e25f2743d33e82292d/_methods/card-sorting.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_fb2c4fcf0b9e",
+   "covers": [
+    {
+     "skill": "des_information_architecture",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_c3ca8bc01b97",
+   "title": "content audit",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/18F/methods/blob/6628c6f090ff20ad32ae81e25f2743d33e82292d/_methods/content-audit.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_c3ca8bc01b97",
+   "covers": [
+    {
+     "skill": "des_content_first_design",
+     "w": 0.5
+    },
+    {
+     "skill": "des_information_architecture",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_ac74992bd4d3",
+   "title": "design pattern library",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/18F/methods/blob/6628c6f090ff20ad32ae81e25f2743d33e82292d/_methods/design-pattern-library.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_ac74992bd4d3",
+   "covers": [
+    {
+     "skill": "des_component_libraries",
+     "w": 0.5
+    },
+    {
+     "skill": "des_design_systems_documentation",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_c01f400db631",
+   "title": "interface audit",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/18F/methods/blob/6628c6f090ff20ad32ae81e25f2743d33e82292d/_methods/interface-audit.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_c01f400db631",
+   "covers": [
+    {
+     "skill": "des_design_systems_documentation",
+     "w": 0.5
+    },
+    {
+     "skill": "des_component_libraries",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_71e1e9633b61",
+   "title": "kj method",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/18F/methods/blob/6628c6f090ff20ad32ae81e25f2743d33e82292d/_methods/kj-method.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_71e1e9633b61",
+   "covers": [
+    {
+     "skill": "des_synthesis_and_affinity_mapping",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_f906ec8ee3bf",
+   "title": "prototyping",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://github.com/18F/methods/blob/6628c6f090ff20ad32ae81e25f2743d33e82292d/_methods/prototyping.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_f906ec8ee3bf",
+   "covers": [
+    {
+     "skill": "des_low_fidelity_sketches",
+     "w": 0.4
+    },
+    {
+     "skill": "des_interactive_prototypes",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_fb8301ae0cfb",
+   "title": "site mapping",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/18F/methods/blob/6628c6f090ff20ad32ae81e25f2743d33e82292d/_methods/site-mapping.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_fb8301ae0cfb",
+   "covers": [
+    {
+     "skill": "des_information_architecture",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_e0d20f5bc0bb",
+   "title": "task flow analysis",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://github.com/18F/methods/blob/6628c6f090ff20ad32ae81e25f2743d33e82292d/_methods/task-flow-analysis.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_e0d20f5bc0bb",
+   "covers": [
+    {
+     "skill": "des_user_flows",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_287a4311fde0",
+   "title": "usability testing",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://github.com/18F/methods/blob/6628c6f090ff20ad32ae81e25f2743d33e82292d/_methods/usability-testing.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_287a4311fde0",
+   "covers": [
+    {
+     "skill": "des_moderated_vs_unmoderated",
+     "w": 0.3
+    },
+    {
+     "skill": "des_test_scripts",
+     "w": 0.3
+    },
+    {
+     "skill": "des_think_aloud",
+     "w": 0.2
+    },
+    {
+     "skill": "des_task_success_rate",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_d670e51b12dd",
+   "title": "wireframing",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://github.com/18F/methods/blob/6628c6f090ff20ad32ae81e25f2743d33e82292d/_methods/wireframing.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_d670e51b12dd",
+   "covers": [
+    {
+     "skill": "des_low_fidelity_sketches",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

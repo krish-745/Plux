@@ -1,0 +1,965 @@
+{
+  "bank_sha": "d945d6c28e6ae3fe151104253b87c95f579af26b011789edfd42d10b16b006ba",
+  "bank_version": 58,
+  "cards": {
+    "linear_algebra": {
+      "declared_proof": "code",
+      "labelled_by": null,
+      "learn": {
+        "sources": [
+          "x_r_deep_goals_hefferon_linear_algebra_text"
+        ],
+        "status": "covered"
+      },
+      "link_refs": [],
+      "prove": {
+        "evidence": "checked_bank",
+        "sources": [
+          "bank:cs_numeric",
+          "bank:gre_algebra",
+          "bank:quant_numeric3",
+          "bank:quick_band3_c11",
+          "bank:quick_band3_c17",
+          "bank:quick_v42_c22",
+          "bank:quick_v42_c43"
+        ],
+        "status": "covered"
+      },
+      "units": {
+        "eigenvalues_eigenvectors": [
+          {
+            "count": 6,
+            "sample_items": [
+              "g_quant_numeric3_0043",
+              "g_quant_numeric3_0044",
+              "g_quant_numeric3_0045"
+            ],
+            "source": "bank:quant_numeric3"
+          }
+        ],
+        "linear_systems": [
+          {
+            "count": 25,
+            "sample_items": [
+              "g_gre_algebra_0001",
+              "g_gre_algebra_0002",
+              "g_gre_algebra_0003"
+            ],
+            "source": "bank:gre_algebra"
+          }
+        ],
+        "matrix_of_linear_map": [
+          {
+            "count": 3,
+            "sample_items": [
+              "g_quick_band3_c11_matrix_of_linear_map_medium_01",
+              "g_quick_band3_c11_matrix_of_linear_map_medium_02",
+              "g_quick_band3_c11_matrix_of_linear_map_medium_03"
+            ],
+            "source": "bank:quick_band3_c11"
+          },
+          {
+            "count": 3,
+            "sample_items": [
+              "g_quick_v42_c22_matrix_of_linear_map_01",
+              "g_quick_v42_c22_matrix_of_linear_map_02",
+              "g_quick_v42_c22_matrix_of_linear_map_03"
+            ],
+            "source": "bank:quick_v42_c22"
+          }
+        ],
+        "matrix_operations": [
+          {
+            "count": 9,
+            "sample_items": [
+              "g_cs_numeric_0001",
+              "g_cs_numeric_0002",
+              "g_cs_numeric_0003"
+            ],
+            "source": "bank:cs_numeric"
+          }
+        ],
+        "vector_space_axioms": [
+          {
+            "count": 3,
+            "sample_items": [
+              "g_quick_band3_c17_vector_space_axioms_01",
+              "g_quick_band3_c17_vector_space_axioms_02",
+              "g_quick_band3_c17_vector_space_axioms_03"
+            ],
+            "source": "bank:quick_band3_c17"
+          },
+          {
+            "count": 5,
+            "sample_items": [
+              "g_quick_v42_c43_vector_space_axioms_01",
+              "g_quick_v42_c43_vector_space_axioms_02",
+              "g_quick_v42_c43_vector_space_axioms_03"
+            ],
+            "source": "bank:quick_v42_c43"
+          }
+        ]
+      }
+    },
+    "probability": {
+      "declared_proof": "code",
+      "labelled_by": null,
+      "learn": {
+        "sources": [
+          "x_r_deep_goals_ocw_18_05_lec02"
+        ],
+        "status": "covered"
+      },
+      "link_refs": [],
+      "prove": {
+        "evidence": "checked_bank",
+        "sources": [
+          "bank:probability",
+          "bank:proof_problems",
+          "bank:quick_probdist_c01"
+        ],
+        "status": "covered"
+      },
+      "units": {
+        "binomial_distribution": [
+          {
+            "count": 15,
+            "sample_items": [
+              "g_probability_0016",
+              "g_probability_0017",
+              "g_probability_0018"
+            ],
+            "source": "bank:probability"
+          },
+          {
+            "count": 3,
+            "sample_items": [
+              "g_quick_probdist_c01_01",
+              "g_quick_probdist_c01_02",
+              "g_quick_probdist_c01_03"
+            ],
+            "source": "bank:quick_probdist_c01"
+          }
+        ],
+        "conditional_probability_bayes": [
+          {
+            "count": 30,
+            "sample_items": [
+              "g_probability_0046",
+              "g_probability_0047",
+              "g_probability_0048"
+            ],
+            "source": "bank:probability"
+          },
+          {
+            "count": 10,
+            "sample_items": [
+              "g_proof_problems_0009",
+              "g_proof_problems_0010",
+              "g_proof_problems_0011"
+            ],
+            "source": "bank:proof_problems"
+          }
+        ],
+        "probability_axioms": [
+          {
+            "count": 45,
+            "sample_items": [
+              "g_probability_0001",
+              "g_probability_0002",
+              "g_probability_0003"
+            ],
+            "source": "bank:probability"
+          }
+        ]
+      }
+    },
+    "q_combinatorics_ev": {
+      "declared_proof": "code",
+      "labelled_by": null,
+      "learn": {
+        "sources": [
+          "x_r_deep_goals_ocw_18_05_lec02",
+          "x_r_deep_goals_ocw_18_05_lec06a"
+        ],
+        "status": "covered"
+      },
+      "link_refs": [],
+      "prove": {
+        "evidence": "checked_bank",
+        "sources": [
+          "bank:probability",
+          "bank:proof_problems"
+        ],
+        "status": "covered"
+      },
+      "units": {
+        "discrete_expectation_linearity": [
+          {
+            "count": 15,
+            "sample_items": [
+              "g_probability_0091",
+              "g_probability_0092",
+              "g_probability_0093"
+            ],
+            "source": "bank:probability"
+          },
+          {
+            "count": 6,
+            "sample_items": [
+              "g_proof_problems_0001",
+              "g_proof_problems_0002",
+              "g_proof_problems_0003"
+            ],
+            "source": "bank:proof_problems"
+          }
+        ],
+        "inclusion_exclusion": [
+          {
+            "count": 15,
+            "sample_items": [
+              "g_probability_0121",
+              "g_probability_0122",
+              "g_probability_0123"
+            ],
+            "source": "bank:probability"
+          }
+        ],
+        "permutations_combinations": [
+          {
+            "count": 15,
+            "sample_items": [
+              "g_probability_0106",
+              "g_probability_0107",
+              "g_probability_0108"
+            ],
+            "source": "bank:probability"
+          },
+          {
+            "count": 14,
+            "sample_items": [
+              "g_proof_problems_0005",
+              "g_proof_problems_0006",
+              "g_proof_problems_0007"
+            ],
+            "source": "bank:proof_problems"
+          }
+        ]
+      }
+    },
+    "q_estimation": {
+      "declared_proof": "code",
+      "labelled_by": null,
+      "learn": {
+        "sources": [
+          "note_estimation_access_counts",
+          "note_estimation_births_from_population",
+          "note_estimation_gdp_per_person_over_time",
+          "note_estimation_subscriptions_per_adult",
+          "note_estimation_units_and_millions",
+          "note_estimation_urban_female_population"
+        ],
+        "status": "covered"
+      },
+      "link_refs": [],
+      "prove": {
+        "evidence": "checked_bank",
+        "sources": [
+          "bank:estimation"
+        ],
+        "status": "covered"
+      },
+      "units": {
+        "x_estimation_sanity_checks": [
+          {
+            "count": 20,
+            "sample_items": [
+              "g_estimation_0001",
+              "g_estimation_0003",
+              "g_estimation_0005"
+            ],
+            "source": "bank:estimation"
+          }
+        ],
+        "x_fermi_estimation": [
+          {
+            "count": 20,
+            "sample_items": [
+              "g_estimation_0002",
+              "g_estimation_0004",
+              "g_estimation_0006"
+            ],
+            "source": "bank:estimation"
+          }
+        ]
+      }
+    },
+    "q_market_making": {
+      "declared_proof": "code",
+      "labelled_by": null,
+      "learn": {
+        "sources": [
+          "note_market_making_inventory_skew",
+          "note_market_making_order_flow",
+          "note_market_making_pnl_and_risk",
+          "note_market_making_two_sided_quotes",
+          "note_market_making_updating_quotes"
+        ],
+        "status": "covered"
+      },
+      "link_refs": [],
+      "prove": {
+        "evidence": "code_or_known_answer",
+        "sources": [
+          "local:market_game"
+        ],
+        "status": "covered"
+      },
+      "units": {
+        "x_inventory_skew": [
+          {
+            "count": 9,
+            "sample_items": [
+              "g_quant_numeric_0145",
+              "g_quant_numeric_0146",
+              "g_quant_numeric_0147"
+            ],
+            "source": "bank:quant_numeric"
+          }
+        ],
+        "x_two_sided_quotes": [
+          {
+            "count": 12,
+            "sample_items": [
+              "g_quant_numeric_0136",
+              "g_quant_numeric_0137",
+              "g_quant_numeric_0138"
+            ],
+            "source": "bank:quant_numeric"
+          }
+        ],
+        "x_updating_quotes_on_order_flow": [
+          {
+            "count": 9,
+            "sample_items": [
+              "g_quant_numeric2_0181",
+              "g_quant_numeric2_0182",
+              "g_quant_numeric2_0183"
+            ],
+            "source": "bank:quant_numeric2"
+          }
+        ]
+      }
+    },
+    "q_mental_arithmetic": {
+      "declared_proof": "code",
+      "labelled_by": null,
+      "learn": {
+        "sources": [
+          "note_mental_arithmetic"
+        ],
+        "status": "covered"
+      },
+      "link_refs": [],
+      "prove": {
+        "evidence": "checked_bank",
+        "sources": [
+          "bank:gre_algebra",
+          "bank:mental_maths",
+          "bank:mental_maths_sprint",
+          "bank:sequences"
+        ],
+        "status": "covered"
+      },
+      "units": {
+        "x_fractions_and_percentages": [
+          {
+            "count": 22,
+            "sample_items": [
+              "g_gre_algebra_0016",
+              "g_gre_algebra_0017",
+              "g_gre_algebra_0018"
+            ],
+            "source": "bank:gre_algebra"
+          },
+          {
+            "count": 60,
+            "sample_items": [
+              "g_mental_maths_0061",
+              "g_mental_maths_0062",
+              "g_mental_maths_0063"
+            ],
+            "source": "bank:mental_maths"
+          },
+          {
+            "count": 100,
+            "sample_items": [
+              "g_mental_maths_sprint_0049",
+              "g_mental_maths_sprint_0050",
+              "g_mental_maths_sprint_0051"
+            ],
+            "source": "bank:mental_maths_sprint"
+          }
+        ],
+        "x_number_sequence_patterns": [
+          {
+            "count": 60,
+            "sample_items": [
+              "g_sequences_0001",
+              "g_sequences_0002",
+              "g_sequences_0003"
+            ],
+            "source": "bank:sequences"
+          }
+        ],
+        "x_speed_arithmetic": [
+          {
+            "count": 60,
+            "sample_items": [
+              "g_mental_maths_0001",
+              "g_mental_maths_0002",
+              "g_mental_maths_0003"
+            ],
+            "source": "bank:mental_maths"
+          },
+          {
+            "count": 140,
+            "sample_items": [
+              "g_mental_maths_sprint_0001",
+              "g_mental_maths_sprint_0002",
+              "g_mental_maths_sprint_0003"
+            ],
+            "source": "bank:mental_maths_sprint"
+          }
+        ]
+      }
+    },
+    "q_options_and_betting": {
+      "declared_proof": "code",
+      "labelled_by": null,
+      "learn": {
+        "sources": [
+          "bank:options_kelly"
+        ],
+        "status": "covered",
+        "use": "worked_solutions"
+      },
+      "link_refs": [],
+      "prove": {
+        "evidence": "checked_bank",
+        "sources": [
+          "bank:options_kelly"
+        ],
+        "status": "covered"
+      },
+      "units": {
+        "x_kelly_sizing": [
+          {
+            "count": 26,
+            "sample_items": [
+              "g_options_kelly_0003",
+              "g_options_kelly_0006",
+              "g_options_kelly_0009"
+            ],
+            "source": "bank:options_kelly"
+          }
+        ],
+        "x_option_payoffs_and_profit": [
+          {
+            "count": 53,
+            "sample_items": [
+              "g_options_kelly_0001",
+              "g_options_kelly_0004",
+              "g_options_kelly_0007"
+            ],
+            "source": "bank:options_kelly"
+          }
+        ],
+        "x_put_call_parity": [
+          {
+            "count": 25,
+            "sample_items": [
+              "g_options_kelly_0002",
+              "g_options_kelly_0005",
+              "g_options_kelly_0008"
+            ],
+            "source": "bank:options_kelly"
+          }
+        ]
+      }
+    },
+    "statistics": {
+      "declared_proof": "code",
+      "labelled_by": null,
+      "learn": {
+        "sources": [
+          "x_r_deep_goals_lane_online_stats_text",
+          "x_r_deep_goals_ocw_18_05_lec20"
+        ],
+        "status": "covered"
+      },
+      "link_refs": [
+        "openintro_stats",
+        "openstax_intro_stats_2e"
+      ],
+      "prove": {
+        "evidence": "checked_bank",
+        "sources": [
+          "bank:quant_numeric",
+          "bank:quant_numeric2",
+          "bank:statistics"
+        ],
+        "status": "covered"
+      },
+      "units": {
+        "confidence_intervals": [
+          {
+            "count": 9,
+            "sample_items": [
+              "g_statistics_0046",
+              "g_statistics_0047",
+              "g_statistics_0048"
+            ],
+            "source": "bank:statistics"
+          }
+        ],
+        "descriptive_statistics": [
+          {
+            "count": 45,
+            "sample_items": [
+              "g_statistics_0001",
+              "g_statistics_0002",
+              "g_statistics_0003"
+            ],
+            "source": "bank:statistics"
+          }
+        ],
+        "linear_regression_intro": [
+          {
+            "count": 9,
+            "sample_items": [
+              "g_quant_numeric2_0127",
+              "g_quant_numeric2_0128",
+              "g_quant_numeric2_0129"
+            ],
+            "source": "bank:quant_numeric2"
+          }
+        ],
+        "x_hypothesis_testing": [
+          {
+            "count": 12,
+            "sample_items": [
+              "g_quant_numeric_0028",
+              "g_quant_numeric_0029",
+              "g_quant_numeric_0030"
+            ],
+            "source": "bank:quant_numeric"
+          }
+        ]
+      }
+    }
+  },
+  "external_source_status": "existing_kg_metadata_only_t124_manifest_pending",
+  "goal": "quant",
+  "labels": {
+    "labelled_by": null,
+    "slots": {}
+  },
+  "links": {
+    "openintro_stats": {
+      "access_date": "2026-11-29",
+      "licence": "CC BY-SA 3.0 (openintro.org/license)",
+      "locator": null,
+      "mode": "link_only",
+      "path": "docs/sources/deep-goals/source-map.yaml",
+      "redistributed": false,
+      "url": "https://www.openintro.org/book/os/"
+    },
+    "openstax_intro_stats_2e": {
+      "access_date": "2026-11-29",
+      "licence": "CC BY-NC-SA 4.0",
+      "locator": null,
+      "mode": "link_only",
+      "path": "docs/sources/deep-goals/source-map.yaml",
+      "redistributed": false,
+      "url": "https://openstax.org/books/introductory-statistics-2e/pages/preface"
+    }
+  },
+  "mock": {
+    "blueprint": "mock:goal_quant",
+    "forms": [
+      {
+        "sections": [
+          {
+            "items": 80,
+            "name": "Mental Maths Sprint"
+          },
+          {
+            "items": 15,
+            "name": "Probability and Expected Value"
+          },
+          {
+            "items": 10,
+            "name": "Sequences"
+          },
+          {
+            "items": 0,
+            "name": "Market-Making Round"
+          }
+        ],
+        "seed": 0,
+        "short_slots": []
+      },
+      {
+        "sections": [
+          {
+            "items": 80,
+            "name": "Mental Maths Sprint"
+          },
+          {
+            "items": 15,
+            "name": "Probability and Expected Value"
+          },
+          {
+            "items": 10,
+            "name": "Sequences"
+          },
+          {
+            "items": 0,
+            "name": "Market-Making Round"
+          }
+        ],
+        "seed": 1,
+        "short_slots": []
+      },
+      {
+        "sections": [
+          {
+            "items": 80,
+            "name": "Mental Maths Sprint"
+          },
+          {
+            "items": 15,
+            "name": "Probability and Expected Value"
+          },
+          {
+            "items": 10,
+            "name": "Sequences"
+          },
+          {
+            "items": 0,
+            "name": "Market-Making Round"
+          }
+        ],
+        "seed": 2,
+        "short_slots": []
+      }
+    ],
+    "origin": "project_original",
+    "selection": "generated_v58_only",
+    "sources": [
+      "mock:goal_quant"
+    ],
+    "status": "covered"
+  },
+  "schema_version": 1,
+  "sources": {
+    "bank:cs_numeric": {
+      "access_date": "2026-12-04",
+      "bank_version": 58,
+      "family": "cs_numeric",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/cs_numeric.jsonl"
+    },
+    "bank:estimation": {
+      "access_date": "2026-12-04",
+      "bank_version": 58,
+      "family": "estimation",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/estimation.jsonl"
+    },
+    "bank:gre_algebra": {
+      "access_date": "2026-12-04",
+      "bank_version": 58,
+      "family": "gre_algebra",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/gre_algebra.jsonl"
+    },
+    "bank:mental_maths": {
+      "access_date": "2026-12-04",
+      "bank_version": 58,
+      "family": "mental_maths",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/mental_maths.jsonl"
+    },
+    "bank:mental_maths_sprint": {
+      "access_date": "2026-12-04",
+      "bank_version": 58,
+      "family": "mental_maths_sprint",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/mental_maths_sprint.jsonl"
+    },
+    "bank:options_kelly": {
+      "access_date": "2026-12-04",
+      "bank_version": 58,
+      "family": "options_kelly",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/options_kelly.jsonl"
+    },
+    "bank:probability": {
+      "access_date": "2026-12-04",
+      "bank_version": 58,
+      "family": "probability",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/probability.jsonl"
+    },
+    "bank:proof_problems": {
+      "access_date": "2026-12-04",
+      "bank_version": 58,
+      "family": "proof_problems",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/proof_problems.jsonl"
+    },
+    "bank:quant_numeric": {
+      "access_date": "2026-12-04",
+      "bank_version": 58,
+      "family": "quant_numeric",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/quant_numeric.jsonl"
+    },
+    "bank:quant_numeric2": {
+      "access_date": "2026-12-04",
+      "bank_version": 58,
+      "family": "quant_numeric2",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/quant_numeric2.jsonl"
+    },
+    "bank:quant_numeric3": {
+      "access_date": "2026-12-04",
+      "bank_version": 58,
+      "family": "quant_numeric3",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/quant_numeric3.jsonl"
+    },
+    "bank:quick_band3_c11": {
+      "access_date": "2026-12-04",
+      "bank_version": 58,
+      "family": "quick_band3_c11",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/quick_band3_c11.jsonl"
+    },
+    "bank:quick_band3_c17": {
+      "access_date": "2026-12-04",
+      "bank_version": 58,
+      "family": "quick_band3_c17",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/quick_band3_c17.jsonl"
+    },
+    "bank:quick_probdist_c01": {
+      "access_date": "2026-12-04",
+      "bank_version": 58,
+      "family": "quick_probdist_c01",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/quick_probdist_c01.jsonl"
+    },
+    "bank:quick_v42_c22": {
+      "access_date": "2026-12-04",
+      "bank_version": 58,
+      "family": "quick_v42_c22",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/quick_v42_c22.jsonl"
+    },
+    "bank:quick_v42_c43": {
+      "access_date": "2026-12-04",
+      "bank_version": 58,
+      "family": "quick_v42_c43",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/quick_v42_c43.jsonl"
+    },
+    "bank:sequences": {
+      "access_date": "2026-12-04",
+      "bank_version": 58,
+      "family": "sequences",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/sequences.jsonl"
+    },
+    "bank:statistics": {
+      "access_date": "2026-12-04",
+      "bank_version": 58,
+      "family": "statistics",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/statistics.jsonl"
+    },
+    "local:market_game": {
+      "access_date": "2026-12-04",
+      "count": 20,
+      "kind": "practice_asset",
+      "licence": "project-original",
+      "path": "bank/games/market_making/scenarios.json",
+      "verifier": "bank/games/market_making/engine.py"
+    },
+    "mock:goal_quant": {
+      "access_date": "2026-12-04",
+      "kind": "mock_blueprint",
+      "licence": "project-original",
+      "path": "bank/mocks/blueprints/goal_quant.json"
+    },
+    "note_estimation_access_counts": {
+      "access_date": "2026-12-04",
+      "kind": "note",
+      "licence": "project-original",
+      "path": "bank/notes/estimation/access_counts.md",
+      "title": "Comparing electricity access and internet use"
+    },
+    "note_estimation_births_from_population": {
+      "access_date": "2026-12-04",
+      "kind": "note",
+      "licence": "project-original",
+      "path": "bank/notes/estimation/births_from_population.md",
+      "title": "Estimating births from population and birth rate"
+    },
+    "note_estimation_gdp_per_person_over_time": {
+      "access_date": "2026-12-04",
+      "kind": "note",
+      "licence": "project-original",
+      "path": "bank/notes/estimation/gdp_per_person_over_time.md",
+      "title": "GDP per person across a hypothetical lifetime"
+    },
+    "note_estimation_subscriptions_per_adult": {
+      "access_date": "2026-12-04",
+      "kind": "note",
+      "licence": "project-original",
+      "path": "bank/notes/estimation/subscriptions_per_adult.md",
+      "title": "Mobile subscriptions per adult"
+    },
+    "note_estimation_units_and_millions": {
+      "access_date": "2026-12-04",
+      "kind": "note",
+      "licence": "project-original",
+      "path": "bank/notes/estimation/units_and_millions.md",
+      "title": "Unit checks and converting to millions"
+    },
+    "note_estimation_urban_female_population": {
+      "access_date": "2026-12-04",
+      "kind": "note",
+      "licence": "project-original",
+      "path": "bank/notes/estimation/urban_female_population.md",
+      "title": "Estimating an urban female population"
+    },
+    "note_market_making_inventory_skew": {
+      "access_date": "2026-12-04",
+      "kind": "note",
+      "licence": "project-original",
+      "path": "bank/notes/market_making/inventory_skew.md",
+      "title": "Inventory and skew"
+    },
+    "note_market_making_order_flow": {
+      "access_date": "2026-12-04",
+      "kind": "note",
+      "licence": "project-original",
+      "path": "bank/notes/market_making/order_flow.md",
+      "title": "Order flow and adverse selection"
+    },
+    "note_market_making_pnl_and_risk": {
+      "access_date": "2026-12-04",
+      "kind": "note",
+      "licence": "project-original",
+      "path": "bank/notes/market_making/pnl_and_risk.md",
+      "title": "P&L and risk in the game"
+    },
+    "note_market_making_two_sided_quotes": {
+      "access_date": "2026-12-04",
+      "kind": "note",
+      "licence": "project-original",
+      "path": "bank/notes/market_making/two_sided_quotes.md",
+      "title": "Two-sided quotes and the spread"
+    },
+    "note_market_making_updating_quotes": {
+      "access_date": "2026-12-04",
+      "kind": "note",
+      "licence": "project-original",
+      "path": "bank/notes/market_making/updating_quotes.md",
+      "title": "Updating quotes after a jump"
+    },
+    "note_mental_arithmetic": {
+      "access_date": "2026-12-03",
+      "kind": "note",
+      "licence": "CC BY 4.0",
+      "path": "kg/packs/notes/mental_arithmetic.md",
+      "title": "Timed fraction and percentage checks"
+    },
+    "x_r_deep_goals_hefferon_linear_algebra_text": {
+      "access_date": "2026-11-30",
+      "kind": "resource",
+      "licence": "GNU FDL or CC BY-SA 3.0 US (author's source page)",
+      "map_key": "hefferon_linear_algebra",
+      "noncommercial": false,
+      "path": "kg/cs/ext/resources/x_deep_goals_hefferon_linear_algebra.json",
+      "sha256": "6e1761061c136a984400198f62253cf208ca36ddee81415ae13de81319b5429d",
+      "title": "Linear Algebra worked answers",
+      "url": "https://hefferon.net/linearalgebra/"
+    },
+    "x_r_deep_goals_lane_online_stats_text": {
+      "access_date": "2026-11-30",
+      "kind": "resource",
+      "licence": "public domain (home-page statement)",
+      "map_key": "lane_online_stats",
+      "noncommercial": false,
+      "path": "kg/cs/ext/resources/x_deep_goals_lane_online_stats.json",
+      "sha256": "bb7f569da1981e8ee28d36e8d13cf5addfb58d991f82e9845374119421cef054",
+      "title": "Online Statistics Education",
+      "url": "https://onlinestatbook.com/"
+    },
+    "x_r_deep_goals_ocw_18_05_lec02": {
+      "access_date": "2026-11-30",
+      "kind": "resource",
+      "licence": "CC BY-NC-SA 4.0",
+      "map_key": "ocw_18_05",
+      "noncommercial": true,
+      "path": "kg/cs/ext/resources/x_deep_goals_ocw_18_05.json",
+      "sha256": "5f8e4b037c34e7157d49420d52a23063c6f58152cb8b8ee125154b7e622cc638",
+      "title": "Probability and counting",
+      "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_lec02_pdf/"
+    },
+    "x_r_deep_goals_ocw_18_05_lec06a": {
+      "access_date": "2026-11-30",
+      "kind": "resource",
+      "licence": "CC BY-NC-SA 4.0",
+      "map_key": "ocw_18_05",
+      "noncommercial": true,
+      "path": "kg/cs/ext/resources/x_deep_goals_ocw_18_05.json",
+      "sha256": "4e537b3c161a52fe7b5f09170c64725055571e2d239220eaf544e90d1b7e5349",
+      "title": "Continuous expectation and quantiles",
+      "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_lec06a_pdf/"
+    },
+    "x_r_deep_goals_ocw_18_05_lec20": {
+      "access_date": "2026-11-30",
+      "kind": "resource",
+      "licence": "CC BY-NC-SA 4.0",
+      "map_key": "ocw_18_05",
+      "noncommercial": true,
+      "path": "kg/cs/ext/resources/x_deep_goals_ocw_18_05.json",
+      "sha256": "427e2b46bc7f50812c8c6addae756dff77091087fe570a90205a682b37c8a648",
+      "title": "Multiple testing and stopping rules",
+      "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_lec20_pdf/"
+    }
+  }
+}

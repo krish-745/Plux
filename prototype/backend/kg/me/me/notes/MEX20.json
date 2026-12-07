@@ -1,0 +1,3607 @@
+[
+ {
+  "id": "n_mex20_013cfc_d50482c6",
+  "course_id": "MEX20",
+  "from_source": "src_013cfc658517",
+  "title": "Three-wire method for effective diameter",
+  "pages": [
+   47,
+   48,
+   49,
+   50,
+   51,
+   52
+  ],
+  "covers": [
+   {
+    "skill": "thread_three_wire_measurement",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_013cfc_47ba9f02",
+  "course_id": "MEX20",
+  "from_source": "src_013cfc658517",
+  "title": "Surface texture lay symbols",
+  "pages": [
+   53
+  ],
+  "covers": [
+   {
+    "skill": "surface_roughness_measurement",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_1a5a23_1b327296",
+  "course_id": "MEX20",
+  "from_source": "src_1a5a23b133b7",
+  "title": "Ramp input response and steady error",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "ramp_response_steady_error",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_1a5a23_0939b100",
+  "course_id": "MEX20",
+  "from_source": "src_1a5a23b133b7",
+  "title": "Sinusoidal input and amplitude-phase response",
+  "pages": [
+   2
+  ],
+  "covers": [
+   {
+    "skill": "magnification_amplitude_phase_plots",
+    "w": 0.6
+   },
+   {
+    "skill": "second_order_natural_damping",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_1a5a23_17eaf710",
+  "course_id": "MEX20",
+  "from_source": "src_1a5a23b133b7",
+  "title": "Frequency response and Bode plots",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "magnification_amplitude_phase_plots",
+    "w": 0.6
+   },
+   {
+    "skill": "second_order_natural_damping",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_1a5a23_0c822f81",
+  "course_id": "MEX20",
+  "from_source": "src_1a5a23b133b7",
+  "title": "Wheatstone bridge balance and output",
+  "pages": [
+   4,
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "strain_torque_gauge_bridge",
+    "w": 0.7
+   },
+   {
+    "skill": "measurement_system_elements",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_203d20_15cfd9d5",
+  "course_id": "MEX20",
+  "from_source": "src_203d20bc6ffb",
+  "title": "Displacement as the basis of transducers",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "measurement_system_elements",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_203d20_7224c1bd",
+  "course_id": "MEX20",
+  "from_source": "src_203d20bc6ffb",
+  "title": "SI units and definitions of the metre",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "measurement_standards_traceability",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_203d20_1807cd2d",
+  "course_id": "MEX20",
+  "from_source": "src_203d20bc6ffb",
+  "title": "Gauge blocks and the wringing mechanism",
+  "pages": [
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "measurement_standards_traceability",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_203d20_435d770f",
+  "course_id": "MEX20",
+  "from_source": "src_203d20bc6ffb",
+  "title": "Potentiometer loading and sensitivity",
+  "pages": [
+   6,
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "linear_displacement_sensing",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_203d20_b0c5d0ba",
+  "course_id": "MEX20",
+  "from_source": "src_203d20bc6ffb",
+  "title": "Potentiometer output with loading",
+  "pages": [
+   9,
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "linear_displacement_sensing",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_203d20_6e60c23d",
+  "course_id": "MEX20",
+  "from_source": "src_203d20bc6ffb",
+  "title": "Cantilever strain gauge and linear potentiometer",
+  "pages": [
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "linear_displacement_sensing",
+    "w": 0.5
+   },
+   {
+    "skill": "strain_torque_gauge_bridge",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_203d20_91fbdb14",
+  "course_id": "MEX20",
+  "from_source": "src_203d20bc6ffb",
+  "title": "Potentiometer output and resistivity problem",
+  "pages": [
+   14,
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "linear_displacement_sensing",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_203d20_d8d78497",
+  "course_id": "MEX20",
+  "from_source": "src_203d20bc6ffb",
+  "title": "Strain gauge types and gauge factor",
+  "pages": [
+   17,
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "strain_torque_gauge_bridge",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_203d20_12994cdd",
+  "course_id": "MEX20",
+  "from_source": "src_203d20bc6ffb",
+  "title": "Transverse sensitivity of strain gauges",
+  "pages": [
+   20,
+   21,
+   22,
+   23
+  ],
+  "covers": [
+   {
+    "skill": "strain_torque_gauge_bridge",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_203d20_752213f2",
+  "course_id": "MEX20",
+  "from_source": "src_203d20bc6ffb",
+  "title": "Strain measurement principle and gauge factor",
+  "pages": [
+   24,
+   25,
+   26
+  ],
+  "covers": [
+   {
+    "skill": "strain_torque_gauge_bridge",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_203d20_ee881024",
+  "course_id": "MEX20",
+  "from_source": "src_203d20bc6ffb",
+  "title": "Poisson strains and rosette selection",
+  "pages": [
+   27,
+   28,
+   29
+  ],
+  "covers": [
+   {
+    "skill": "strain_torque_gauge_bridge",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_203d20_8d7a67ac",
+  "course_id": "MEX20",
+  "from_source": "src_203d20bc6ffb",
+  "title": "Ballast circuit sensitivity of gauge",
+  "pages": [
+   30,
+   31
+  ],
+  "covers": [
+   {
+    "skill": "strain_torque_gauge_bridge",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_203d20_eaf94679",
+  "course_id": "MEX20",
+  "from_source": "src_203d20bc6ffb",
+  "title": "Bridge sensitivity: half and full bridge",
+  "pages": [
+   32,
+   33
+  ],
+  "covers": [
+   {
+    "skill": "strain_torque_gauge_bridge",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_203d20_02ca82b9",
+  "course_id": "MEX20",
+  "from_source": "src_203d20bc6ffb",
+  "title": "Strain gauge problems and rosette theory",
+  "pages": [
+   34,
+   35,
+   36,
+   37
+  ],
+  "covers": [
+   {
+    "skill": "strain_torque_gauge_bridge",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_203d20_1b62e335",
+  "course_id": "MEX20",
+  "from_source": "src_203d20bc6ffb",
+  "title": "Delta rosette principal strains",
+  "pages": [
+   38,
+   39,
+   40
+  ],
+  "covers": [
+   {
+    "skill": "strain_torque_gauge_bridge",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_203d20_5471730b",
+  "course_id": "MEX20",
+  "from_source": "src_203d20bc6ffb",
+  "title": "Gauge factor, potentiometer and uncertainty example",
+  "pages": [
+   41,
+   42,
+   43
+  ],
+  "covers": [
+   {
+    "skill": "strain_torque_gauge_bridge",
+    "w": 0.5
+   },
+   {
+    "skill": "uncertainty_propagation_expression",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_203d20_0d5412b5",
+  "course_id": "MEX20",
+  "from_source": "src_203d20bc6ffb",
+  "title": "Quarter bridge output and LVDT intro",
+  "pages": [
+   44,
+   45
+  ],
+  "covers": [
+   {
+    "skill": "strain_torque_gauge_bridge",
+    "w": 0.5
+   },
+   {
+    "skill": "linear_displacement_sensing",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_203d20_0dc7b1b7",
+  "course_id": "MEX20",
+  "from_source": "src_203d20bc6ffb",
+  "title": "LVDT principle and features",
+  "pages": [
+   46,
+   47,
+   48
+  ],
+  "covers": [
+   {
+    "skill": "linear_displacement_sensing",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_203d20_351eac55",
+  "course_id": "MEX20",
+  "from_source": "src_203d20bc6ffb",
+  "title": "LVDT transfer function derivation",
+  "pages": [
+   49,
+   50
+  ],
+  "covers": [
+   {
+    "skill": "instrument_transfer_function",
+    "w": 0.5
+   },
+   {
+    "skill": "linear_displacement_sensing",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_203d20_b1f3db4c",
+  "course_id": "MEX20",
+  "from_source": "src_203d20bc6ffb",
+  "title": "Inductosyn position scale",
+  "pages": [
+   51,
+   52
+  ],
+  "covers": [
+   {
+    "skill": "linear_displacement_sensing",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_203d20_4b73edb8",
+  "course_id": "MEX20",
+  "from_source": "src_203d20bc6ffb",
+  "title": "Capacitance pickup and RC response",
+  "pages": [
+   53,
+   54,
+   55
+  ],
+  "covers": [
+   {
+    "skill": "first_order_time_constant",
+    "w": 0.5
+   },
+   {
+    "skill": "instrument_transfer_function",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_203d20_d3e4e356",
+  "course_id": "MEX20",
+  "from_source": "src_203d20bc6ffb",
+  "title": "Seismic displacement transducer model",
+  "pages": [
+   57,
+   58,
+   59,
+   60
+  ],
+  "covers": [
+   {
+    "skill": "second_order_natural_damping",
+    "w": 0.5
+   },
+   {
+    "skill": "magnification_amplitude_phase_plots",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_203d20_971f1a82",
+  "course_id": "MEX20",
+  "from_source": "src_203d20bc6ffb",
+  "title": "Seismic pickup error numeric example",
+  "pages": [
+   61
+  ],
+  "covers": [
+   {
+    "skill": "second_order_natural_damping",
+    "w": 0.5
+   },
+   {
+    "skill": "magnification_amplitude_phase_plots",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_203d20_6af2c32f",
+  "course_id": "MEX20",
+  "from_source": "src_203d20bc6ffb",
+  "title": "Piezoelectric transducer RC output",
+  "pages": [
+   64,
+   65
+  ],
+  "covers": [
+   {
+    "skill": "instrument_transfer_function",
+    "w": 0.6
+   },
+   {
+    "skill": "first_order_time_constant",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_26eb20_d5b337b5",
+  "course_id": "MEX20",
+  "from_source": "src_26eb204c8f40",
+  "title": "Sensitivity, least count and resolution",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "static_sensitivity_linearity_hysteresis",
+    "w": 0.5
+   },
+   {
+    "skill": "static_resolution_range",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_26eb20_8c5c54db",
+  "course_id": "MEX20",
+  "from_source": "src_26eb204c8f40",
+  "title": "Error sources in piston-cylinder gauge",
+  "pages": [
+   3,
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "error_classification_systematic_random",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_26eb20_0a82807a",
+  "course_id": "MEX20",
+  "from_source": "src_26eb204c8f40",
+  "title": "Voltmeter loading and uncertainty examples",
+  "pages": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "uncertainty_propagation_expression",
+    "w": 0.5
+   },
+   {
+    "skill": "venturi_orifice_discharge",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_26eb20_cf960bd8",
+  "course_id": "MEX20",
+  "from_source": "src_26eb204c8f40",
+  "title": "First-order thermometer and second-order equation",
+  "pages": [
+   10,
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "first_order_time_constant",
+    "w": 0.35
+   },
+   {
+    "skill": "second_order_natural_damping",
+    "w": 0.3
+   },
+   {
+    "skill": "instrument_transfer_function",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_527b92_5c3a60a5",
+  "course_id": "MEX20",
+  "from_source": "src_527b92130eba",
+  "title": "Mean, median and dispersion of readings",
+  "pages": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "repeated_readings_statistics",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_108796_5fd7d82d",
+  "course_id": "MEX20",
+  "from_source": "src_108796fcb3bc",
+  "title": "Cutting force theory and Merchant circle",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "force_load_cell_measurement",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_108796_ff82532e",
+  "course_id": "MEX20",
+  "from_source": "src_108796fcb3bc",
+  "title": "Dynamometer sensors and charge amplifier",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "force_load_cell_measurement",
+    "w": 0.4
+   },
+   {
+    "skill": "measurement_system_elements",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_108796_d02eb96e",
+  "course_id": "MEX20",
+  "from_source": "src_108796fcb3bc",
+  "title": "Lathe dynamometer setup and readings",
+  "pages": [
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "force_load_cell_measurement",
+    "w": 0.4
+   },
+   {
+    "skill": "analog_to_digital_conversion",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_108796_c8f8c226",
+  "course_id": "MEX20",
+  "from_source": "src_108796fcb3bc",
+  "title": "Cutting force trends and precautions",
+  "pages": [
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "force_load_cell_measurement",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_2b124d_608f51bc",
+  "course_id": "MEX20",
+  "from_source": "src_2b124def79af",
+  "title": "Vernier caliper principle and least count",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "static_accuracy_precision",
+    "w": 0.4
+   },
+   {
+    "skill": "static_resolution_range",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_2b124d_b0b4900a",
+  "course_id": "MEX20",
+  "from_source": "src_2b124def79af",
+  "title": "Reading vernier caliper measurement examples",
+  "pages": [
+   2
+  ],
+  "covers": [
+   {
+    "skill": "static_resolution_range",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_2b124d_2662c0b9",
+  "course_id": "MEX20",
+  "from_source": "src_2b124def79af",
+  "title": "Micrometer construction and pitch",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "static_resolution_range",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_2b124d_6d279e12",
+  "course_id": "MEX20",
+  "from_source": "src_2b124def79af",
+  "title": "Micrometer reading and least count",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "static_resolution_range",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_2b124d_f2b70291",
+  "course_id": "MEX20",
+  "from_source": "src_2b124def79af",
+  "title": "Reading micrometer sleeve, thimble and vernier",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "static_resolution_range",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_2b124d_8a6e7930",
+  "course_id": "MEX20",
+  "from_source": "src_2b124def79af",
+  "title": "Vernier height gauge reading",
+  "pages": [
+   7
+  ],
+  "covers": [
+   {
+    "skill": "static_resolution_range",
+    "w": 0.4
+   },
+   {
+    "skill": "straightness_flatness_alignment",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_2b124d_5e152a4b",
+  "course_id": "MEX20",
+  "from_source": "src_2b124def79af",
+  "title": "Vernier and micrometer depth gauges",
+  "pages": [
+   8
+  ],
+  "covers": [
+   {
+    "skill": "static_resolution_range",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_2b124d_3e900f57",
+  "course_id": "MEX20",
+  "from_source": "src_2b124def79af",
+  "title": "Surface plate and V-block datum",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "straightness_flatness_alignment",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_2b124d_5e90a986",
+  "course_id": "MEX20",
+  "from_source": "src_2b124def79af",
+  "title": "Magnetic V-block and slip gauge intro",
+  "pages": [
+   10
+  ],
+  "covers": [
+   {
+    "skill": "straightness_flatness_alignment",
+    "w": 0.3
+   },
+   {
+    "skill": "measurement_standards_traceability",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_2b124d_5a0bdf61",
+  "course_id": "MEX20",
+  "from_source": "src_2b124def79af",
+  "title": "Slip gauge sets, stacking and wringing",
+  "pages": [
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "measurement_standards_traceability",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_2b124d_d739fdf4",
+  "course_id": "MEX20",
+  "from_source": "src_2b124def79af",
+  "title": "Radius gauge and thread pitch gauge",
+  "pages": [
+   14
+  ],
+  "covers": [
+   {
+    "skill": "thread_three_wire_measurement",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_2b124d_8a3bc3c4",
+  "course_id": "MEX20",
+  "from_source": "src_2b124def79af",
+  "title": "Combination set and squareness checks",
+  "pages": [
+   15
+  ],
+  "covers": [
+   {
+    "skill": "straightness_flatness_alignment",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_2b124d_615ad7ad",
+  "course_id": "MEX20",
+  "from_source": "src_2b124def79af",
+  "title": "Dial indicator and magnetic base",
+  "pages": [
+   16
+  ],
+  "covers": [
+   {
+    "skill": "straightness_flatness_alignment",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_2b124d_55d68b41",
+  "course_id": "MEX20",
+  "from_source": "src_2b124def79af",
+  "title": "Report format and review questions",
+  "pages": [
+   17
+  ],
+  "covers": [
+   {
+    "skill": "static_accuracy_precision",
+    "w": 0.3
+   },
+   {
+    "skill": "error_classification_systematic_random",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_711305_87f5f55e",
+  "course_id": "MEX20",
+  "from_source": "src_7113058f601c",
+  "title": "Vernier and micrometer aim and principle",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "static_resolution_range",
+    "w": 0.5
+   },
+   {
+    "skill": "static_accuracy_precision",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_711305_0bbf0418",
+  "course_id": "MEX20",
+  "from_source": "src_7113058f601c",
+  "title": "Slip gauge comparison procedure and readings",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "static_accuracy_precision",
+    "w": 0.4
+   },
+   {
+    "skill": "repeated_readings_statistics",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_711305_6013dbc7",
+  "course_id": "MEX20",
+  "from_source": "src_7113058f601c",
+  "title": "Micrometer precautions and error sources",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "error_classification_systematic_random",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_9a631a_b8b95256",
+  "course_id": "MEX20",
+  "from_source": "src_9a631a167460",
+  "title": "Gear tooth thickness and thread pitch",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "gear_tooth_thickness_profile",
+    "w": 0.6
+   },
+   {
+    "skill": "thread_three_wire_measurement",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_a38e27_9d0d7fc3",
+  "course_id": "MEX20",
+  "from_source": "src_a38e273052c5",
+  "title": "Thermocouple theory and Seebeck effect",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "temperature_thermocouple_rtd",
+    "w": 0.6
+   },
+   {
+    "skill": "calibrate_thermocouple_reference",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_a38e27_f6de2cad",
+  "course_id": "MEX20",
+  "from_source": "src_a38e273052c5",
+  "title": "Thermocouple versus thermometer graphs",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "calibrate_thermocouple_reference",
+    "w": 0.5
+   },
+   {
+    "skill": "temperature_thermocouple_rtd",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_afb067_073a3d98",
+  "course_id": "MEX20",
+  "from_source": "src_afb067581a39",
+  "title": "Why force measurement and equipment",
+  "pages": [
+   5,
+   6,
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "force_load_cell_measurement",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_afb067_70263093",
+  "course_id": "MEX20",
+  "from_source": "src_afb067581a39",
+  "title": "Merchant circle and cutting power theory",
+  "pages": [
+   9,
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "force_load_cell_measurement",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_afb067_1ebdd469",
+  "course_id": "MEX20",
+  "from_source": "src_afb067581a39",
+  "title": "Piezoelectric dynamometer and charge amplifier",
+  "pages": [
+   12,
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "force_load_cell_measurement",
+    "w": 0.4
+   },
+   {
+    "skill": "measurement_system_elements",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_afb067_9c8ab23f",
+  "course_id": "MEX20",
+  "from_source": "src_afb067581a39",
+  "title": "Measuring chain setup and observation table",
+  "pages": [
+   15,
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "measurement_system_elements",
+    "w": 0.4
+   },
+   {
+    "skill": "force_load_cell_measurement",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_b583b6_46396085",
+  "course_id": "MEX20",
+  "from_source": "src_b583b625f01d",
+  "title": "Sine bar principle for angle setting",
+  "pages": [
+   2
+  ],
+  "covers": [
+   {
+    "skill": "straightness_flatness_alignment",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_b583b6_7556d0e5",
+  "course_id": "MEX20",
+  "from_source": "src_b583b625f01d",
+  "title": "Checking unknown angles with sine bar",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "straightness_flatness_alignment",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_b583b6_d227d553",
+  "course_id": "MEX20",
+  "from_source": "src_b583b625f01d",
+  "title": "Sine bar procedure and angle table",
+  "pages": [
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "straightness_flatness_alignment",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_b583b6_ab3fa744",
+  "course_id": "MEX20",
+  "from_source": "src_b583b625f01d",
+  "title": "Sine bar precautions and questions",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "static_accuracy_precision",
+    "w": 0.3
+   },
+   {
+    "skill": "error_classification_systematic_random",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_bd0378_e1101793",
+  "course_id": "MEX20",
+  "from_source": "src_bd0378080b7e",
+  "title": "Strain gauge and potential divider observations",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "strain_torque_gauge_bridge",
+    "w": 0.6
+   },
+   {
+    "skill": "linear_displacement_sensing",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_bd0378_58669074",
+  "course_id": "MEX20",
+  "from_source": "src_bd0378080b7e",
+  "title": "Sensitivity calculations for bridge configurations",
+  "pages": [
+   3,
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "static_sensitivity_linearity_hysteresis",
+    "w": 0.5
+   },
+   {
+    "skill": "strain_torque_gauge_bridge",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_bd0378_857e7e69",
+  "course_id": "MEX20",
+  "from_source": "src_bd0378080b7e",
+  "title": "Reed switch sensitivity and error sources",
+  "pages": [
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "static_sensitivity_linearity_hysteresis",
+    "w": 0.4
+   },
+   {
+    "skill": "error_classification_systematic_random",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_bd0378_2b1a7931",
+  "course_id": "MEX20",
+  "from_source": "src_bd0378080b7e",
+  "title": "Results and wheatstone configuration discussion",
+  "pages": [
+   8,
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "strain_torque_gauge_bridge",
+    "w": 0.4
+   },
+   {
+    "skill": "angular_speed_sensing",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_c2c20e_7e977dd7",
+  "course_id": "MEX20",
+  "from_source": "src_c2c20ec6ba05",
+  "title": "Taper measurement with balls and rollers",
+  "pages": [
+   2,
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "straightness_flatness_alignment",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_c329a9_e93f2b51",
+  "course_id": "MEX20",
+  "from_source": "src_c329a9356549",
+  "title": "Thermocouple theory and setup for calibration",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "temperature_thermocouple_rtd",
+    "w": 0.6
+   },
+   {
+    "skill": "calibrate_thermocouple_reference",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_527b92_e9e29bef",
+  "course_id": "MEX20",
+  "from_source": "src_527b92130eba",
+  "title": "Deviations, standard deviation and precision index",
+  "pages": [
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "repeated_readings_statistics",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_527b92_a6c0371a",
+  "course_id": "MEX20",
+  "from_source": "src_527b92130eba",
+  "title": "Normal distribution areas and worked examples",
+  "pages": [
+   8,
+   9,
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "repeated_readings_statistics",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_613a5a_986774e1",
+  "course_id": "MEX20",
+  "from_source": "src_613a5af5e2dd",
+  "title": "Dial indicating gauges for runout",
+  "pages": [
+   20
+  ],
+  "covers": [
+   {
+    "skill": "straightness_flatness_alignment",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_840292_475a80b1",
+  "course_id": "MEX20",
+  "from_source": "src_8402920c233e",
+  "title": "Measurement, metrology and standards",
+  "pages": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "measurement_standards_traceability",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_840292_8b4d1a22",
+  "course_id": "MEX20",
+  "from_source": "src_8402920c233e",
+  "title": "Choosing an instrument by its characteristics",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "static_accuracy_precision",
+    "w": 0.3
+   },
+   {
+    "skill": "static_resolution_range",
+    "w": 0.2
+   },
+   {
+    "skill": "static_sensitivity_linearity_hysteresis",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_840292_0d825ea4",
+  "course_id": "MEX20",
+  "from_source": "src_8402920c233e",
+  "title": "Accuracy, precision, repeatability and linearity terms",
+  "pages": [
+   7,
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "static_accuracy_precision",
+    "w": 0.5
+   },
+   {
+    "skill": "static_resolution_range",
+    "w": 0.2
+   },
+   {
+    "skill": "static_sensitivity_linearity_hysteresis",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_840292_5f1fa125",
+  "course_id": "MEX20",
+  "from_source": "src_8402920c233e",
+  "title": "Sensitivity, threshold, resolution and drift",
+  "pages": [
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "static_sensitivity_linearity_hysteresis",
+    "w": 0.5
+   },
+   {
+    "skill": "static_resolution_range",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_840292_b330182e",
+  "course_id": "MEX20",
+  "from_source": "src_8402920c233e",
+  "title": "Hysteresis, zero stability and dead band",
+  "pages": [
+   12
+  ],
+  "covers": [
+   {
+    "skill": "static_sensitivity_linearity_hysteresis",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_840292_49f3a4fb",
+  "course_id": "MEX20",
+  "from_source": "src_8402920c233e",
+  "title": "Datum reference frames and axis straightness",
+  "pages": [
+   24,
+   25,
+   26
+  ],
+  "covers": [
+   {
+    "skill": "straightness_flatness_alignment",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_840292_77e75e82",
+  "course_id": "MEX20",
+  "from_source": "src_8402920c233e",
+  "title": "Virtual condition of holes and MMC",
+  "pages": [
+   27,
+   28
+  ],
+  "covers": [
+   {
+    "skill": "straightness_flatness_alignment",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_840292_c8cd9455",
+  "course_id": "MEX20",
+  "from_source": "src_8402920c233e",
+  "title": "Straightness, flatness, circularity and cylindricity",
+  "pages": [
+   29,
+   30
+  ],
+  "covers": [
+   {
+    "skill": "straightness_flatness_alignment",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_840292_46146c08",
+  "course_id": "MEX20",
+  "from_source": "src_8402920c233e",
+  "title": "Flatness and circularity inspection methods",
+  "pages": [
+   31
+  ],
+  "covers": [
+   {
+    "skill": "straightness_flatness_alignment",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_840292_0fd4e6f4",
+  "course_id": "MEX20",
+  "from_source": "src_8402920c233e",
+  "title": "Systematic, random and total measurement errors",
+  "pages": [
+   33,
+   34,
+   35,
+   36,
+   37,
+   38
+  ],
+  "covers": [
+   {
+    "skill": "error_classification_systematic_random",
+    "w": 0.6
+   },
+   {
+    "skill": "repeated_readings_statistics",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_840292_b6971230",
+  "course_id": "MEX20",
+  "from_source": "src_8402920c233e",
+  "title": "Statistics for random uncertainty estimate",
+  "pages": [
+   39,
+   40
+  ],
+  "covers": [
+   {
+    "skill": "repeated_readings_statistics",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_840292_e5fed759",
+  "course_id": "MEX20",
+  "from_source": "src_8402920c233e",
+  "title": "Calibration and need for calibration",
+  "pages": [
+   41,
+   42
+  ],
+  "covers": [
+   {
+    "skill": "static_accuracy_precision",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_840292_3e9870d0",
+  "course_id": "MEX20",
+  "from_source": "src_8402920c233e",
+  "title": "Interchangeability: concept, advantages and examples",
+  "pages": [
+   43,
+   44,
+   45,
+   46
+  ],
+  "covers": [
+   {
+    "skill": "repeated_readings_statistics",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_85cb75_ad86588b",
+  "course_id": "MEX20",
+  "from_source": "src_85cb75f57373",
+  "title": "Random error estimate and sample statistics",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "repeated_readings_statistics",
+    "w": 0.6
+   },
+   {
+    "skill": "error_classification_systematic_random",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_85cb75_306122d6",
+  "course_id": "MEX20",
+  "from_source": "src_85cb75f57373",
+  "title": "Histogram and cumulative frequency of marks",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "repeated_readings_statistics",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_85cb75_912e01c6",
+  "course_id": "MEX20",
+  "from_source": "src_85cb75f57373",
+  "title": "Gaussian density and z-score confidence",
+  "pages": [
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "repeated_readings_statistics",
+    "w": 0.5
+   },
+   {
+    "skill": "uncertainty_propagation_expression",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_85cb75_c269cc6b",
+  "course_id": "MEX20",
+  "from_source": "src_85cb75f57373",
+  "title": "Standard deviation of the mean with t-values",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "repeated_readings_statistics",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_85cb75_f348e9f2",
+  "course_id": "MEX20",
+  "from_source": "src_85cb75f57373",
+  "title": "Dynamic characteristics: input and output stages",
+  "pages": [
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "measurement_system_elements",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_85cb75_ecb27017",
+  "course_id": "MEX20",
+  "from_source": "src_85cb75f57373",
+  "title": "Compatibility of instrument with the measurand",
+  "pages": [
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "static_resolution_range",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_85cb75_b5e043f2",
+  "course_id": "MEX20",
+  "from_source": "src_85cb75f57373",
+  "title": "Time delay, rise time and settling time",
+  "pages": [
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "step_response_instrument",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_85cb75_f6ac2903",
+  "course_id": "MEX20",
+  "from_source": "src_85cb75f57373",
+  "title": "Harmonics and Fourier series of waveforms",
+  "pages": [
+   17,
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "fft_frequency_spectrum",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_85cb75_011be03e",
+  "course_id": "MEX20",
+  "from_source": "src_85cb75f57373",
+  "title": "Reading a frequency spectrum",
+  "pages": [
+   20
+  ],
+  "covers": [
+   {
+    "skill": "fft_frequency_spectrum",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_85cb75_6c481a72",
+  "course_id": "MEX20",
+  "from_source": "src_85cb75f57373",
+  "title": "Amplitude, phase and frequency response criteria",
+  "pages": [
+   21,
+   22
+  ],
+  "covers": [
+   {
+    "skill": "magnification_amplitude_phase_plots",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_85cb75_ce256438",
+  "course_id": "MEX20",
+  "from_source": "src_85cb75f57373",
+  "title": "Filters and the operator form of transfer function",
+  "pages": [
+   23,
+   24,
+   25
+  ],
+  "covers": [
+   {
+    "skill": "instrument_transfer_function",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_85cb75_802684c9",
+  "course_id": "MEX20",
+  "from_source": "src_85cb75f57373",
+  "title": "Standard test input signals",
+  "pages": [
+   28
+  ],
+  "covers": [
+   {
+    "skill": "step_response_instrument",
+    "w": 0.3
+   },
+   {
+    "skill": "ramp_response_steady_error",
+    "w": 0.3
+   },
+   {
+    "skill": "impulse_response_instrument",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_85cb75_671f9d14",
+  "course_id": "MEX20",
+  "from_source": "src_85cb75f57373",
+  "title": "Zero-order instrument response",
+  "pages": [
+   29
+  ],
+  "covers": [
+   {
+    "skill": "zero_order_static_gain",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_85cb75_9b2bfc0b",
+  "course_id": "MEX20",
+  "from_source": "src_85cb75f57373",
+  "title": "First-order instrument model and thermocouple",
+  "pages": [
+   30,
+   31,
+   32,
+   33
+  ],
+  "covers": [
+   {
+    "skill": "first_order_time_constant",
+    "w": 0.6
+   },
+   {
+    "skill": "instrument_transfer_function",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_85cb75_3b0fde6e",
+  "course_id": "MEX20",
+  "from_source": "src_85cb75f57373",
+  "title": "Mercury thermometer time constant trade-off",
+  "pages": [
+   34,
+   35,
+   36
+  ],
+  "covers": [
+   {
+    "skill": "first_order_time_constant",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_85cb75_3fac2e2b",
+  "course_id": "MEX20",
+  "from_source": "src_85cb75f57373",
+  "title": "First-order ramp response and lag error",
+  "pages": [
+   37,
+   38
+  ],
+  "covers": [
+   {
+    "skill": "ramp_response_steady_error",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_85cb75_f3920b11",
+  "course_id": "MEX20",
+  "from_source": "src_85cb75f57373",
+  "title": "First-order response to sinusoidal input",
+  "pages": [
+   39,
+   40,
+   41
+  ],
+  "covers": [
+   {
+    "skill": "magnification_amplitude_phase_plots",
+    "w": 0.6
+   },
+   {
+    "skill": "first_order_time_constant",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_85cb75_82526900",
+  "course_id": "MEX20",
+  "from_source": "src_85cb75f57373",
+  "title": "Impulse as a curtailed step",
+  "pages": [
+   42
+  ],
+  "covers": [
+   {
+    "skill": "impulse_response_instrument",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_85cb75_4cc62a42",
+  "course_id": "MEX20",
+  "from_source": "src_85cb75f57373",
+  "title": "Impulse response of a first-order instrument",
+  "pages": [
+   43,
+   44,
+   45,
+   46
+  ],
+  "covers": [
+   {
+    "skill": "impulse_response_instrument",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_85cb75_d86b42e7",
+  "course_id": "MEX20",
+  "from_source": "src_85cb75f57373",
+  "title": "Problem: balloon thermometer time lag",
+  "pages": [
+   47,
+   48,
+   49
+  ],
+  "covers": [
+   {
+    "skill": "ramp_response_steady_error",
+    "w": 0.7
+   },
+   {
+    "skill": "first_order_time_constant",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_85cb75_f8d4d294",
+  "course_id": "MEX20",
+  "from_source": "src_85cb75f57373",
+  "title": "Problem: probe moved between media",
+  "pages": [
+   50,
+   51
+  ],
+  "covers": [
+   {
+    "skill": "first_order_time_constant",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_85cb75_fea4ac65",
+  "course_id": "MEX20",
+  "from_source": "src_85cb75f57373",
+  "title": "Problem: thermocouple step and sinusoid",
+  "pages": [
+   52,
+   53,
+   54
+  ],
+  "covers": [
+   {
+    "skill": "first_order_time_constant",
+    "w": 0.5
+   },
+   {
+    "skill": "magnification_amplitude_phase_plots",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_85cb75_1202a5aa",
+  "course_id": "MEX20",
+  "from_source": "src_85cb75f57373",
+  "title": "Problems: sinusoidal medium and pulse input",
+  "pages": [
+   55,
+   56,
+   57
+  ],
+  "covers": [
+   {
+    "skill": "magnification_amplitude_phase_plots",
+    "w": 0.5
+   },
+   {
+    "skill": "first_order_time_constant",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_85cb75_497feb16",
+  "course_id": "MEX20",
+  "from_source": "src_85cb75f57373",
+  "title": "Half-sine pulse response of a thermocouple",
+  "pages": [
+   58,
+   59
+  ],
+  "covers": [
+   {
+    "skill": "first_order_time_constant",
+    "w": 0.6
+   },
+   {
+    "skill": "magnification_amplitude_phase_plots",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_85cb75_7b89d246",
+  "course_id": "MEX20",
+  "from_source": "src_85cb75f57373",
+  "title": "Problem: two-stage instrument Bode magnitude",
+  "pages": [
+   60,
+   61,
+   62
+  ],
+  "covers": [
+   {
+    "skill": "second_order_natural_damping",
+    "w": 0.5
+   },
+   {
+    "skill": "magnification_amplitude_phase_plots",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_85cb75_639f9734",
+  "course_id": "MEX20",
+  "from_source": "src_85cb75f57373",
+  "title": "Bode magnitudes and Fourier approximation problem",
+  "pages": [
+   63,
+   64,
+   65
+  ],
+  "covers": [
+   {
+    "skill": "magnification_amplitude_phase_plots",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_85cb75_efa2b0f3",
+  "course_id": "MEX20",
+  "from_source": "src_85cb75f57373",
+  "title": "Forced second-order response problem",
+  "pages": [
+   66,
+   67,
+   68
+  ],
+  "covers": [
+   {
+    "skill": "second_order_natural_damping",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_85cb75_86c36dcd",
+  "course_id": "MEX20",
+  "from_source": "src_85cb75f57373",
+  "title": "Second-order model and ODE solution method",
+  "pages": [
+   69,
+   70,
+   71
+  ],
+  "covers": [
+   {
+    "skill": "second_order_natural_damping",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_85cb75_3a7b5659",
+  "course_id": "MEX20",
+  "from_source": "src_85cb75f57373",
+  "title": "Spring-mass-damper and damping classes",
+  "pages": [
+   73,
+   74
+  ],
+  "covers": [
+   {
+    "skill": "second_order_natural_damping",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_85cb75_c2d5877a",
+  "course_id": "MEX20",
+  "from_source": "src_85cb75f57373",
+  "title": "Second-order step response",
+  "pages": [
+   75
+  ],
+  "covers": [
+   {
+    "skill": "step_response_instrument",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_85cb75_be514a79",
+  "course_id": "MEX20",
+  "from_source": "src_85cb75f57373",
+  "title": "Step and ramp response versus damping ratio",
+  "pages": [
+   76,
+   77
+  ],
+  "covers": [
+   {
+    "skill": "step_response_instrument",
+    "w": 0.5
+   },
+   {
+    "skill": "ramp_response_steady_error",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_85cb75_7e26e821",
+  "course_id": "MEX20",
+  "from_source": "src_85cb75f57373",
+  "title": "Sinusoidal response and resonance of second-order instrument",
+  "pages": [
+   78
+  ],
+  "covers": [
+   {
+    "skill": "magnification_amplitude_phase_plots",
+    "w": 0.6
+   },
+   {
+    "skill": "second_order_natural_damping",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_85cb75_953b518f",
+  "course_id": "MEX20",
+  "from_source": "src_85cb75f57373",
+  "title": "Bode plots of a second-order instrument",
+  "pages": [
+   79
+  ],
+  "covers": [
+   {
+    "skill": "magnification_amplitude_phase_plots",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_8ef581_dcadb542",
+  "course_id": "MEX20",
+  "from_source": "src_8ef5811632a6",
+  "title": "Strain gauge rosettes and principal strains",
+  "pages": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "strain_torque_gauge_bridge",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_8ef581_2a002ce4",
+  "course_id": "MEX20",
+  "from_source": "src_8ef5811632a6",
+  "title": "Delta rosette strain relations",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "strain_torque_gauge_bridge",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_bba965_825537b2",
+  "course_id": "MEX20",
+  "from_source": "src_bba965b59080",
+  "title": "Generalised measurement system and characteristics",
+  "pages": [
+   2
+  ],
+  "covers": [
+   {
+    "skill": "measurement_system_elements",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_bba965_e30bd8e0",
+  "course_id": "MEX20",
+  "from_source": "src_bba965b59080",
+  "title": "General measurement scheme and laser velocimetry",
+  "pages": [
+   3,
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "measurement_system_elements",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_bba965_9519da27",
+  "course_id": "MEX20",
+  "from_source": "src_bba965b59080",
+  "title": "Analog and digital input signals",
+  "pages": [
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "signal_types_analog_digital",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_bba965_380a292c",
+  "course_id": "MEX20",
+  "from_source": "src_bba965b59080",
+  "title": "Sensitivity and sensitivity of digital instruments",
+  "pages": [
+   12,
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "static_sensitivity_linearity_hysteresis",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_bba965_2e4f1613",
+  "course_id": "MEX20",
+  "from_source": "src_bba965b59080",
+  "title": "Static sensitivity as calibration slope",
+  "pages": [
+   15
+  ],
+  "covers": [
+   {
+    "skill": "static_sensitivity_linearity_hysteresis",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_bba965_bb02fc1f",
+  "course_id": "MEX20",
+  "from_source": "src_bba965b59080",
+  "title": "Resolution, threshold and range",
+  "pages": [
+   16,
+   17,
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "static_resolution_range",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_bba965_859e89eb",
+  "course_id": "MEX20",
+  "from_source": "src_bba965b59080",
+  "title": "Zero drift and zero error",
+  "pages": [
+   20,
+   21,
+   22
+  ],
+  "covers": [
+   {
+    "skill": "static_accuracy_precision",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_bba965_2157b06a",
+  "course_id": "MEX20",
+  "from_source": "src_bba965b59080",
+  "title": "Drift and hysteresis",
+  "pages": [
+   23,
+   24
+  ],
+  "covers": [
+   {
+    "skill": "static_sensitivity_linearity_hysteresis",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_bba965_1c4f3119",
+  "course_id": "MEX20",
+  "from_source": "src_bba965b59080",
+  "title": "Precision and accuracy definitions",
+  "pages": [
+   25,
+   26
+  ],
+  "covers": [
+   {
+    "skill": "static_accuracy_precision",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_bba965_9ed3fa9e",
+  "course_id": "MEX20",
+  "from_source": "src_bba965b59080",
+  "title": "Inaccuracy as percent of full scale",
+  "pages": [
+   27
+  ],
+  "covers": [
+   {
+    "skill": "static_accuracy_precision",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_bba965_088dd006",
+  "course_id": "MEX20",
+  "from_source": "src_bba965b59080",
+  "title": "Calibration with known inputs",
+  "pages": [
+   28
+  ],
+  "covers": [
+   {
+    "skill": "temperature_thermocouple_rtd",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_bba965_e6560bcf",
+  "course_id": "MEX20",
+  "from_source": "src_bba965b59080",
+  "title": "Linearity and nonlinearity exercise",
+  "pages": [
+   29,
+   30
+  ],
+  "covers": [
+   {
+    "skill": "static_sensitivity_linearity_hysteresis",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_bba965_7c0ad2d8",
+  "course_id": "MEX20",
+  "from_source": "src_bba965b59080",
+  "title": "Linearity, dead time and repeatability",
+  "pages": [
+   31,
+   32,
+   33
+  ],
+  "covers": [
+   {
+    "skill": "static_sensitivity_linearity_hysteresis",
+    "w": 0.5
+   },
+   {
+    "skill": "static_accuracy_precision",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_bba965_6469344a",
+  "course_id": "MEX20",
+  "from_source": "src_bba965b59080",
+  "title": "Least count and its link to sensitivity",
+  "pages": [
+   34,
+   35
+  ],
+  "covers": [
+   {
+    "skill": "static_resolution_range",
+    "w": 0.6
+   },
+   {
+    "skill": "static_accuracy_precision",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_bba965_ca5ad51a",
+  "course_id": "MEX20",
+  "from_source": "src_bba965b59080",
+  "title": "Resolution and sensitivity exercise",
+  "pages": [
+   36,
+   37
+  ],
+  "covers": [
+   {
+    "skill": "static_resolution_range",
+    "w": 0.5
+   },
+   {
+    "skill": "static_sensitivity_linearity_hysteresis",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_bba965_28213532",
+  "course_id": "MEX20",
+  "from_source": "src_bba965b59080",
+  "title": "Measurement error in flow and pendulum chains",
+  "pages": [
+   38,
+   39
+  ],
+  "covers": [
+   {
+    "skill": "uncertainty_propagation_expression",
+    "w": 0.4
+   },
+   {
+    "skill": "venturi_orifice_discharge",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_bba965_bad034f8",
+  "course_id": "MEX20",
+  "from_source": "src_bba965b59080",
+  "title": "Types of measurement error",
+  "pages": [
+   40
+  ],
+  "covers": [
+   {
+    "skill": "error_classification_systematic_random",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_bba965_1799bc99",
+  "course_id": "MEX20",
+  "from_source": "src_bba965b59080",
+  "title": "Sources of error in mechanical instruments",
+  "pages": [
+   41,
+   42
+  ],
+  "covers": [
+   {
+    "skill": "error_classification_systematic_random",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_bba965_dbfe42ec",
+  "course_id": "MEX20",
+  "from_source": "src_bba965b59080",
+  "title": "Secondary error sources and loading expression",
+  "pages": [
+   43,
+   44,
+   45,
+   46,
+   47
+  ],
+  "covers": [
+   {
+    "skill": "error_classification_systematic_random",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_bba965_dc3e1971",
+  "course_id": "MEX20",
+  "from_source": "src_bba965b59080",
+  "title": "Potentiometer transducer and loading effects",
+  "pages": [
+   55,
+   56,
+   57,
+   58
+  ],
+  "covers": [
+   {
+    "skill": "linear_displacement_sensing",
+    "w": 0.4
+   },
+   {
+    "skill": "pressure_sensing_transducers",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_bba965_2db0224d",
+  "course_id": "MEX20",
+  "from_source": "src_bba965b59080",
+  "title": "Pressure gauge error from friction and backlash",
+  "pages": [
+   59,
+   60,
+   61
+  ],
+  "covers": [
+   {
+    "skill": "pressure_sensing_transducers",
+    "w": 0.4
+   },
+   {
+    "skill": "static_accuracy_precision",
+    "w": 0.3
+   },
+   {
+    "skill": "static_sensitivity_linearity_hysteresis",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_bba965_b94abcc6",
+  "course_id": "MEX20",
+  "from_source": "src_bba965b59080",
+  "title": "Systematic versus random errors",
+  "pages": [
+   62,
+   63
+  ],
+  "covers": [
+   {
+    "skill": "error_classification_systematic_random",
+    "w": 0.7
+   },
+   {
+    "skill": "static_accuracy_precision",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_bba965_a92594a7",
+  "course_id": "MEX20",
+  "from_source": "src_bba965b59080",
+  "title": "Static calibration of a pressure gauge",
+  "pages": [
+   64,
+   65,
+   66
+  ],
+  "covers": [
+   {
+    "skill": "static_sensitivity_linearity_hysteresis",
+    "w": 0.4
+   },
+   {
+    "skill": "repeated_readings_statistics",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_bba965_59500a76",
+  "course_id": "MEX20",
+  "from_source": "src_bba965b59080",
+  "title": "Propagating error into computed results",
+  "pages": [
+   67,
+   68,
+   69
+  ],
+  "covers": [
+   {
+    "skill": "uncertainty_propagation_expression",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_bba965_04bdcdba",
+  "course_id": "MEX20",
+  "from_source": "src_bba965b59080",
+  "title": "Shaft horsepower uncertainty worked problem",
+  "pages": [
+   70,
+   71,
+   72
+  ],
+  "covers": [
+   {
+    "skill": "uncertainty_propagation_expression",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_bba965_dfba4238",
+  "course_id": "MEX20",
+  "from_source": "src_bba965b59080",
+  "title": "Taylor-series and RSS uncertainty propagation",
+  "pages": [
+   73,
+   74,
+   75
+  ],
+  "covers": [
+   {
+    "skill": "uncertainty_propagation_expression",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_bba965_c105d86c",
+  "course_id": "MEX20",
+  "from_source": "src_bba965b59080",
+  "title": "Uncertainty worked example and assignment",
+  "pages": [
+   76,
+   77,
+   78
+  ],
+  "covers": [
+   {
+    "skill": "uncertainty_propagation_expression",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_bba965_df2337a8",
+  "course_id": "MEX20",
+  "from_source": "src_bba965b59080",
+  "title": "Error terms: trueness, precision and accuracy",
+  "pages": [
+   79
+  ],
+  "covers": [
+   {
+    "skill": "error_classification_systematic_random",
+    "w": 0.6
+   },
+   {
+    "skill": "static_accuracy_precision",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_bba965_3638e6ae",
+  "course_id": "MEX20",
+  "from_source": "src_bba965b59080",
+  "title": "Random error, full-scale accuracy and total error",
+  "pages": [
+   80,
+   81,
+   82
+  ],
+  "covers": [
+   {
+    "skill": "static_accuracy_precision",
+    "w": 0.5
+   },
+   {
+    "skill": "error_classification_systematic_random",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_f80542_d67efee7",
+  "course_id": "MEX20",
+  "from_source": "src_f805420a329c",
+  "title": "Cycloidal and involute gear tooth forms",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "gear_tooth_thickness_profile",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_f80542_ca5e6d3f",
+  "course_id": "MEX20",
+  "from_source": "src_f805420a329c",
+  "title": "Gear tooth measurement methods and lead",
+  "pages": [
+   11,
+   12,
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "gear_tooth_thickness_profile",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_f80542_274e3c61",
+  "course_id": "MEX20",
+  "from_source": "src_f805420a329c",
+  "title": "Chordal height of gear tooth vernier",
+  "pages": [
+   15
+  ],
+  "covers": [
+   {
+    "skill": "gear_tooth_thickness_profile",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex20_f80542_bd45ce63",
+  "course_id": "MEX20",
+  "from_source": "src_f805420a329c",
+  "title": "Gear span measurement with flange micrometer",
+  "pages": [
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "gear_tooth_thickness_profile",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ }
+]

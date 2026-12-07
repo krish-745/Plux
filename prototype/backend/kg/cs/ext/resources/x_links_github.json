@@ -1,0 +1,123 @@
+{
+ "course": {
+  "id": "x_links_github",
+  "name": "github (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:github"
+ },
+ "resources": [
+  {
+   "id": "r_94c49e722fbd",
+   "title": "Machine Learning Systems Design notes (Chip Huyen)",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://github.com/chiphuyen/machine-learning-systems-design",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_model_choice",
+     "w": 0.4
+    },
+    {
+     "skill": "x_latency_vs_accuracy",
+     "w": 0.3
+    },
+    {
+     "skill": "x_online_offline_evaluation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b676a65e18f9",
+   "title": "awesome-low-level-design (GitHub)",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://github.com/ashishps1/awesome-low-level-design",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_lld_problems_splitwise",
+     "w": 0.3
+    },
+    {
+     "skill": "x_lld_problems_elevator",
+     "w": 0.3
+    },
+    {
+     "skill": "x_parking_lot",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eabef9be6df6",
+   "title": "DataTalksClub MLOps Zoomcamp",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://github.com/DataTalksClub/mlops-zoomcamp",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.3
+    },
+    {
+     "skill": "x_ml_pipelines",
+     "w": 0.3
+    },
+    {
+     "skill": "x_model_registry",
+     "w": 0.2
+    },
+    {
+     "skill": "x_model_performance_monitoring",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f060650e2d94",
+   "title": "DataTalksClub Data Engineering Zoomcamp",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_data_pipelines_airflow",
+     "w": 0.3
+    },
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.2
+    },
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

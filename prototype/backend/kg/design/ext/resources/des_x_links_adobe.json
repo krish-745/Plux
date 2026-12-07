@@ -1,0 +1,34 @@
+{
+ "course": {
+  "id": "des_x_links_adobe",
+  "name": "adobe (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:adobe"
+ },
+ "resources": [
+  {
+   "id": "des_r_ca757ced5468",
+   "title": "Adobe Color",
+   "role": "platform",
+   "ord": 0,
+   "url": "https://color.adobe.com/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "des_building_palettes",
+     "w": 0.6
+    },
+    {
+     "skill": "des_wcag_contrast_ratios",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

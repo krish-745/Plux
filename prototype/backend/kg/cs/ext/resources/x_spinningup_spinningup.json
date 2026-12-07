@@ -1,0 +1,419 @@
+{
+ "course": {
+  "id": "x_spinningup_spinningup",
+  "name": "OpenAI Spinning Up in Deep RL",
+  "url": null,
+  "licence": null,
+  "item": "spinningup:spinningup"
+ },
+ "resources": [
+  {
+   "id": "r_68981364181a",
+   "title": "ddpg",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/openai/spinningup/blob/038665d62d569055401d91856abb287263096178/docs/algorithms/ddpg.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_68981364181a",
+   "covers": [
+    {
+     "skill": "q_learning",
+     "w": 0.4
+    },
+    {
+     "skill": "x_policy_gradients",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f4d4fd9579f2",
+   "title": "ppo",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/openai/spinningup/blob/038665d62d569055401d91856abb287263096178/docs/algorithms/ppo.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_f4d4fd9579f2",
+   "covers": [
+    {
+     "skill": "x_reinforcement_learning_ppo",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b23531de65a7",
+   "title": "sac",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/openai/spinningup/blob/038665d62d569055401d91856abb287263096178/docs/algorithms/sac.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_b23531de65a7",
+   "covers": [
+    {
+     "skill": "x_policy_gradients",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8f9fa44cf693",
+   "title": "td3",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/openai/spinningup/blob/038665d62d569055401d91856abb287263096178/docs/algorithms/td3.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_8f9fa44cf693",
+   "covers": [
+    {
+     "skill": "x_policy_gradients",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_06300f94cca7",
+   "title": "trpo",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/openai/spinningup/blob/038665d62d569055401d91856abb287263096178/docs/algorithms/trpo.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_06300f94cca7",
+   "covers": [
+    {
+     "skill": "x_policy_gradients",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c034ed88243e",
+   "title": "vpg",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/openai/spinningup/blob/038665d62d569055401d91856abb287263096178/docs/algorithms/vpg.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_c034ed88243e",
+   "covers": [
+    {
+     "skill": "x_policy_gradients",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_af1744067379",
+   "title": "exercise2 1 soln",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/openai/spinningup/blob/038665d62d569055401d91856abb287263096178/docs/spinningup/exercise2_1_soln.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_af1744067379",
+   "covers": [
+    {
+     "skill": "x_policy_gradients",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_572fa8e41efe",
+   "title": "exercise2 2 soln",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/openai/spinningup/blob/038665d62d569055401d91856abb287263096178/docs/spinningup/exercise2_2_soln.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_572fa8e41efe",
+   "covers": [
+    {
+     "skill": "q_learning",
+     "w": 0.4
+    },
+    {
+     "skill": "x_policy_gradients",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5b7624d805b4",
+   "title": "exercises",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/openai/spinningup/blob/038665d62d569055401d91856abb287263096178/docs/spinningup/exercises.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_5b7624d805b4",
+   "covers": [
+    {
+     "skill": "x_policy_gradients",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ba342a60b46d",
+   "title": "extra pg proof1",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/openai/spinningup/blob/038665d62d569055401d91856abb287263096178/docs/spinningup/extra_pg_proof1.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_ba342a60b46d",
+   "covers": [
+    {
+     "skill": "x_policy_gradients",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_289dd8b25548",
+   "title": "extra pg proof2",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://github.com/openai/spinningup/blob/038665d62d569055401d91856abb287263096178/docs/spinningup/extra_pg_proof2.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_289dd8b25548",
+   "covers": [
+    {
+     "skill": "x_policy_gradients",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_37621b678f71",
+   "title": "extra tf pg implementation",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/openai/spinningup/blob/038665d62d569055401d91856abb287263096178/docs/spinningup/extra_tf_pg_implementation.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_37621b678f71",
+   "covers": [
+    {
+     "skill": "x_policy_gradients",
+     "w": 0.7
+    },
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eeb43dae9f93",
+   "title": "rl intro",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/openai/spinningup/blob/038665d62d569055401d91856abb287263096178/docs/spinningup/rl_intro.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_eeb43dae9f93",
+   "covers": [
+    {
+     "skill": "x_reinforcement_learning_mdps",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8d7fcf6d2ee0",
+   "title": "rl intro2",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://github.com/openai/spinningup/blob/038665d62d569055401d91856abb287263096178/docs/spinningup/rl_intro2.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_8d7fcf6d2ee0",
+   "covers": [
+    {
+     "skill": "x_reinforcement_learning_mdps",
+     "w": 0.4
+    },
+    {
+     "skill": "x_policy_gradients",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_02bc7f478915",
+   "title": "rl intro3",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://github.com/openai/spinningup/blob/038665d62d569055401d91856abb287263096178/docs/spinningup/rl_intro3.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_02bc7f478915",
+   "covers": [
+    {
+     "skill": "x_policy_gradients",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9c1f243915bd",
+   "title": "algorithms",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/openai/spinningup/blob/038665d62d569055401d91856abb287263096178/docs/user/algorithms.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_9c1f243915bd",
+   "covers": [
+    {
+     "skill": "x_policy_gradients",
+     "w": 0.4
+    },
+    {
+     "skill": "x_reinforcement_learning_ppo",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d25ef30e3be5",
+   "title": "introduction",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://github.com/openai/spinningup/blob/038665d62d569055401d91856abb287263096178/docs/user/introduction.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_d25ef30e3be5",
+   "covers": [
+    {
+     "skill": "x_reinforcement_learning_mdps",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5ef88cb18dd8",
+   "title": "plotting",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://github.com/openai/spinningup/blob/038665d62d569055401d91856abb287263096178/docs/user/plotting.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_5ef88cb18dd8",
+   "covers": [
+    {
+     "skill": "x_visualization_matplotlib",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_00027e6911fb",
+   "title": "mpi",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://github.com/openai/spinningup/blob/038665d62d569055401d91856abb287263096178/docs/utils/mpi.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_00027e6911fb",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.7
+    },
+    {
+     "skill": "x_dl_frameworks_pytorch",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fcd3e06edefb",
+   "title": "run utils",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://github.com/openai/spinningup/blob/038665d62d569055401d91856abb287263096178/docs/utils/run_utils.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_fcd3e06edefb",
+   "covers": [
+    {
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
+     "w": 0.6
+    },
+    {
+     "skill": "x_ablation_studies",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

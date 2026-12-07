@@ -1,0 +1,34 @@
+{
+ "course": {
+  "id": "des_x_links_carbon",
+  "name": "carbon (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:carbon"
+ },
+ "resources": [
+  {
+   "id": "des_r_5aa456cba191",
+   "title": "Carbon Design System (IBM)",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://carbondesignsystem.com/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "des_design_systems_documentation",
+     "w": 0.4
+    },
+    {
+     "skill": "des_layout_and_spacing_grids",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

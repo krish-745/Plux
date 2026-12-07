@@ -1,0 +1,14 @@
+{
+ "g_quant_numeric_0151": {
+  "nudge": "Track the bid paid on the first trade, then the ask received after the re-quote.",
+  "step": "Compute the first bid from fair value, the skew times the starting inventory, and half the spread. Compute the second ask from the new fair value and the new inventory, then multiply the units by the difference."
+ },
+ "g_quant_numeric_0152": {
+  "nudge": "Set the skewed ask equal to fair value and solve for the inventory.",
+  "step": "The skewed ask equals fair value when the skew term cancels half the spread. Solve the resulting equation for inventory."
+ },
+ "g_quant_numeric_0153": {
+  "nudge": "Track the three trades in order, re-quoting after each, and then mark the ending inventory at fair value.",
+  "step": "Compute each trade price from fair value, the skew times the inventory before the trade, and half the spread. Sum the cash flows of the trades, then add the ending inventory valued at fair value."
+ }
+}

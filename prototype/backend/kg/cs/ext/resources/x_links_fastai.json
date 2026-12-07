@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "x_links_fastai",
+  "name": "fastai (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:fastai"
+ },
+ "resources": [
+  {
+   "id": "r_2692fb62beae",
+   "title": "fast.ai Practical Deep Learning for Coders",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://course.fast.ai/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "backpropagation",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

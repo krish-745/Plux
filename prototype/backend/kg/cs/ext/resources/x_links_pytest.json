@@ -1,0 +1,34 @@
+{
+ "course": {
+  "id": "x_links_pytest",
+  "name": "pytest (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:pytest"
+ },
+ "resources": [
+  {
+   "id": "r_70ed1f950dd9",
+   "title": "pytest documentation",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://docs.pytest.org/en/stable/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_testing_unit",
+     "w": 0.4
+    },
+    {
+     "skill": "x_testing_mocking",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

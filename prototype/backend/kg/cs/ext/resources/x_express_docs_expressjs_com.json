@@ -1,0 +1,429 @@
+{
+ "course": {
+  "id": "x_express_docs_expressjs_com",
+  "name": "Express documentation",
+  "url": null,
+  "licence": null,
+  "item": "express_docs:expressjs.com"
+ },
+ "resources": [
+  {
+   "id": "r_3d31b3adf168",
+   "title": "developing template engines",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/expressjs/expressjs.com/blob/2cbcce8fdc5b31b7e5ecdbf0c80fd52e9efaa3a2/src/content/docs/en/4x/advanced/developing-template-engines.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_3d31b3adf168",
+   "covers": [
+    {
+     "skill": "x_node_js_express",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cbcea1cc9482",
+   "title": "behind proxies",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/expressjs/expressjs.com/blob/2cbcce8fdc5b31b7e5ecdbf0c80fd52e9efaa3a2/src/content/docs/en/4x/guide/behind-proxies.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_cbcea1cc9482",
+   "covers": [
+    {
+     "skill": "x_node_js_express",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_69bca33e5929",
+   "title": "debugging",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/expressjs/expressjs.com/blob/2cbcce8fdc5b31b7e5ecdbf0c80fd52e9efaa3a2/src/content/docs/en/4x/guide/debugging.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_69bca33e5929",
+   "covers": [
+    {
+     "skill": "x_node_js_express",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0183f2322678",
+   "title": "error handling",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/expressjs/expressjs.com/blob/2cbcce8fdc5b31b7e5ecdbf0c80fd52e9efaa3a2/src/content/docs/en/4x/guide/error-handling.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_0183f2322678",
+   "covers": [
+    {
+     "skill": "x_node_js_express",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4caf0ec7b0d7",
+   "title": "overriding express api",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/expressjs/expressjs.com/blob/2cbcce8fdc5b31b7e5ecdbf0c80fd52e9efaa3a2/src/content/docs/en/4x/guide/overriding-express-api.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_4caf0ec7b0d7",
+   "covers": [
+    {
+     "skill": "x_node_js_express",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7c470360c833",
+   "title": "routing",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/expressjs/expressjs.com/blob/2cbcce8fdc5b31b7e5ecdbf0c80fd52e9efaa3a2/src/content/docs/en/4x/guide/routing.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_7c470360c833",
+   "covers": [
+    {
+     "skill": "x_node_js_express",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0ef5c02d409d",
+   "title": "using middleware",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/expressjs/expressjs.com/blob/2cbcce8fdc5b31b7e5ecdbf0c80fd52e9efaa3a2/src/content/docs/en/4x/guide/using-middleware.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_0ef5c02d409d",
+   "covers": [
+    {
+     "skill": "x_node_js_express",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_523852cbc1eb",
+   "title": "using template engines",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/expressjs/expressjs.com/blob/2cbcce8fdc5b31b7e5ecdbf0c80fd52e9efaa3a2/src/content/docs/en/4x/guide/using-template-engines.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_523852cbc1eb",
+   "covers": [
+    {
+     "skill": "x_node_js_express",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_847cc2657d84",
+   "title": "writing middleware",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/expressjs/expressjs.com/blob/2cbcce8fdc5b31b7e5ecdbf0c80fd52e9efaa3a2/src/content/docs/en/4x/guide/writing-middleware.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_847cc2657d84",
+   "covers": [
+    {
+     "skill": "x_node_js_express",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6ac984548b0e",
+   "title": "basic routing",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/expressjs/expressjs.com/blob/2cbcce8fdc5b31b7e5ecdbf0c80fd52e9efaa3a2/src/content/docs/en/4x/starter/basic-routing.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_6ac984548b0e",
+   "covers": [
+    {
+     "skill": "x_node_js_express",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0e38e8e93dfd",
+   "title": "faq",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/expressjs/expressjs.com/blob/2cbcce8fdc5b31b7e5ecdbf0c80fd52e9efaa3a2/src/content/docs/en/4x/starter/faq.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_0e38e8e93dfd",
+   "covers": [
+    {
+     "skill": "x_node_js_express",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_af04e5e33d75",
+   "title": "generator",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/expressjs/expressjs.com/blob/2cbcce8fdc5b31b7e5ecdbf0c80fd52e9efaa3a2/src/content/docs/en/4x/starter/generator.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_af04e5e33d75",
+   "covers": [
+    {
+     "skill": "x_node_js_express",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_63914b420b22",
+   "title": "hello world",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/expressjs/expressjs.com/blob/2cbcce8fdc5b31b7e5ecdbf0c80fd52e9efaa3a2/src/content/docs/en/4x/starter/hello-world.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_63914b420b22",
+   "covers": [
+    {
+     "skill": "x_node_js_express",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4ca8463974fb",
+   "title": "installing",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/expressjs/expressjs.com/blob/2cbcce8fdc5b31b7e5ecdbf0c80fd52e9efaa3a2/src/content/docs/en/4x/starter/installing.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_4ca8463974fb",
+   "covers": [
+    {
+     "skill": "x_node_js_express",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b19a89e731f9",
+   "title": "static files",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/expressjs/expressjs.com/blob/2cbcce8fdc5b31b7e5ecdbf0c80fd52e9efaa3a2/src/content/docs/en/4x/starter/static-files.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_b19a89e731f9",
+   "covers": [
+    {
+     "skill": "x_node_js_express",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_03f94132e9ec",
+   "title": "debugging",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/expressjs/expressjs.com/blob/2cbcce8fdc5b31b7e5ecdbf0c80fd52e9efaa3a2/src/content/docs/en/5x/guide/debugging.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_03f94132e9ec",
+   "covers": [
+    {
+     "skill": "x_node_js_express",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d7fa3ab23d2c",
+   "title": "error handling",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://github.com/expressjs/expressjs.com/blob/2cbcce8fdc5b31b7e5ecdbf0c80fd52e9efaa3a2/src/content/docs/en/5x/guide/error-handling.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_d7fa3ab23d2c",
+   "covers": [
+    {
+     "skill": "x_node_js_express",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ad3e0d21cde3",
+   "title": "routing",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/expressjs/expressjs.com/blob/2cbcce8fdc5b31b7e5ecdbf0c80fd52e9efaa3a2/src/content/docs/en/5x/guide/routing.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ad3e0d21cde3",
+   "covers": [
+    {
+     "skill": "x_node_js_express",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6e030a475f84",
+   "title": "using middleware",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/expressjs/expressjs.com/blob/2cbcce8fdc5b31b7e5ecdbf0c80fd52e9efaa3a2/src/content/docs/en/5x/guide/using-middleware.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_6e030a475f84",
+   "covers": [
+    {
+     "skill": "x_node_js_express",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4923b8931f09",
+   "title": "writing middleware",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://github.com/expressjs/expressjs.com/blob/2cbcce8fdc5b31b7e5ecdbf0c80fd52e9efaa3a2/src/content/docs/en/5x/guide/writing-middleware.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_4923b8931f09",
+   "covers": [
+    {
+     "skill": "x_node_js_express",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a82db2a4a537",
+   "title": "faq",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/expressjs/expressjs.com/blob/2cbcce8fdc5b31b7e5ecdbf0c80fd52e9efaa3a2/src/content/docs/en/5x/starter/faq.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_a82db2a4a537",
+   "covers": [
+    {
+     "skill": "x_node_js_express",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_662fda0b90b7",
+   "title": "installing",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://github.com/expressjs/expressjs.com/blob/2cbcce8fdc5b31b7e5ecdbf0c80fd52e9efaa3a2/src/content/docs/en/5x/starter/installing.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_662fda0b90b7",
+   "covers": [
+    {
+     "skill": "x_node_js_express",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

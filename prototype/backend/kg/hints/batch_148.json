@@ -1,0 +1,162 @@
+{
+ "g_ai_numeric2_0041": {
+  "nudge": "Nested CV runs an inner grid search inside each outer fold plus one outer-fold refit.",
+  "step": "Compute inner_folds * configs + 1 for a single outer fold, then multiply by outer_folds."
+ },
+ "g_ai_numeric2_0042": {
+  "nudge": "Nested CV runs an inner grid search inside each outer fold plus one outer-fold refit.",
+  "step": "Compute inner_folds * configs + 1 for a single outer fold, then multiply by outer_folds."
+ },
+ "g_ai_numeric2_0043": {
+  "nudge": "Matrix factorization predicts ratings as the dot product of user and item latent vectors.",
+  "step": "Multiply corresponding entries of u and v and sum the products."
+ },
+ "g_ai_numeric2_0044": {
+  "nudge": "Matrix factorization predicts ratings as the dot product of user and item latent vectors.",
+  "step": "Multiply corresponding entries of u and v and sum the products."
+ },
+ "g_ai_numeric2_0045": {
+  "nudge": "Cosine similarity normalizes the dot product of two vectors by the product of their Euclidean norms.",
+  "step": "Compute u.v, ||u||, and ||v||, then divide u.v by ||u|| * ||v||."
+ },
+ "g_ai_numeric2_0046": {
+  "nudge": "Cosine similarity normalizes the dot product of two vectors by the product of their Euclidean norms.",
+  "step": "Compute u.v, ||u||, and ||v||, then divide u.v by ||u|| * ||v||."
+ },
+ "g_ai_numeric2_0047": {
+  "nudge": "Mean-centered user-based CF adds a similarity-weighted average of neighbor deviations to the target user's mean.",
+  "step": "Compute (s_1*d_1 + s_2*d_2) / (|s_1| + |s_2|) first, then add user u's baseline mean rating."
+ },
+ "g_ai_numeric2_0048": {
+  "nudge": "Mean-centered user-based CF adds a similarity-weighted average of neighbor deviations to the target user's mean.",
+  "step": "Compute (s_1*d_1 + s_2*d_2) / (|s_1| + |s_2|) first, then add user u's baseline mean rating."
+ },
+ "g_ai_numeric2_0049": {
+  "nudge": "A 1D valid convolution with stride 1 and no padding produces N - K + 1 outputs.",
+  "step": "Subtract the kernel width K from input length N and add 1."
+ },
+ "g_ai_numeric2_0050": {
+  "nudge": "A 1D valid convolution with stride 1 and no padding produces N - K + 1 outputs.",
+  "step": "Subtract the kernel width K from input length N and add 1."
+ },
+ "g_ai_numeric2_0051": {
+  "nudge": "For 2D convolution, output spatial size is floor((H + 2p - k) / s) + 1.",
+  "step": "Compute H + 2p - k, integer-divide by stride s, and add 1."
+ },
+ "g_ai_numeric2_0052": {
+  "nudge": "For 2D convolution, output spatial size is floor((H + 2p - k) / s) + 1.",
+  "step": "Compute H + 2p - k, integer-divide by stride s, and add 1."
+ },
+ "g_ai_numeric2_0053": {
+  "nudge": "A 2D convolution output at one position is the elementwise dot product of the patch and kernel plus bias.",
+  "step": "Multiply each entry of the 2x2 patch by the corresponding kernel entry, sum all four, and add the bias."
+ },
+ "g_ai_numeric2_0054": {
+  "nudge": "A 2D convolution output at one position is the elementwise dot product of the patch and kernel plus bias.",
+  "step": "Multiply each entry of the 2x2 patch by the corresponding kernel entry, sum all four, and add the bias."
+ },
+ "g_ai_numeric2_0055": {
+  "nudge": "Demographic Parity difference is the absolute difference in positive selection rates between two groups.",
+  "step": "Subtract group B's selection rate from group A's selection rate and take the absolute value."
+ },
+ "g_ai_numeric2_0056": {
+  "nudge": "Demographic Parity difference is the absolute difference in positive selection rates between two groups.",
+  "step": "Subtract group B's selection rate from group A's selection rate and take the absolute value."
+ },
+ "g_ai_numeric2_0057": {
+  "nudge": "Disparate Impact is the ratio of the unprivileged group's selection rate to the privileged group's rate.",
+  "step": "Divide the unprivileged approval rate by the privileged approval rate."
+ },
+ "g_ai_numeric2_0058": {
+  "nudge": "Disparate Impact is the ratio of the unprivileged group's selection rate to the privileged group's rate.",
+  "step": "Divide the unprivileged approval rate by the privileged approval rate."
+ },
+ "g_ai_numeric2_0059": {
+  "nudge": "Equal Opportunity gap is the absolute difference in True Positive Rates between two groups.",
+  "step": "Compute TPR = TP / (TP + FN) for each group separately, then take the absolute difference."
+ },
+ "g_ai_numeric2_0060": {
+  "nudge": "Equal Opportunity gap is the absolute difference in True Positive Rates between two groups.",
+  "step": "Compute TPR = TP / (TP + FN) for each group separately, then take the absolute difference."
+ },
+ "g_ai_numeric2_0061": {
+  "nudge": "An embedding lookup table has one d-dimensional vector for each token in the vocabulary.",
+  "step": "Multiply vocabulary size |V| by embedding dimension d."
+ },
+ "g_ai_numeric2_0062": {
+  "nudge": "An embedding lookup table has one d-dimensional vector for each token in the vocabulary.",
+  "step": "Multiply vocabulary size |V| by embedding dimension d."
+ },
+ "g_ai_numeric2_0063": {
+  "nudge": "Cosine similarity divides the dot product of two embeddings by the product of their L2 norms.",
+  "step": "Compute u.v, ||u||, and ||v||, then evaluate u.v / (||u|| * ||v||)."
+ },
+ "g_ai_numeric2_0064": {
+  "nudge": "Cosine similarity divides the dot product of two embeddings by the product of their L2 norms.",
+  "step": "Compute u.v, ||u||, and ||v||, then evaluate u.v / (||u|| * ||v||)."
+ },
+ "g_ai_numeric2_0065": {
+  "nudge": "Word analogy arithmetic forms q = b - a + c and compares it to candidate embeddings.",
+  "step": "Compute the vector q = b - a + c entrywise, subtract candidate d, and take the Euclidean norm."
+ },
+ "g_ai_numeric2_0066": {
+  "nudge": "Word analogy arithmetic forms q = b - a + c and compares it to candidate embeddings.",
+  "step": "Compute the vector q = b - a + c entrywise, subtract candidate d, and take the Euclidean norm."
+ },
+ "g_ai_numeric2_0067": {
+  "nudge": "The L1 norm sums absolute values of entries, while the L-infinity norm takes the largest absolute entry.",
+  "step": "Take the absolute value of every entry in w, then either sum them (L1) or take the maximum (L-infinity)."
+ },
+ "g_ai_numeric2_0068": {
+  "nudge": "The L1 norm sums absolute values of entries, while the L-infinity norm takes the largest absolute entry.",
+  "step": "Take the absolute value of every entry in w, then either sum them (L1) or take the maximum (L-infinity)."
+ },
+ "g_ai_numeric2_0069": {
+  "nudge": "L2-regularized loss adds (lambda / 2) * sum(w_i^2) to the data loss.",
+  "step": "Square and sum the entries of w, multiply by lambda / 2, and add to L_data."
+ },
+ "g_ai_numeric2_0070": {
+  "nudge": "L2-regularized loss adds (lambda / 2) * sum(w_i^2) to the data loss.",
+  "step": "Square and sum the entries of w, multiply by lambda / 2, and add to L_data."
+ },
+ "g_ai_numeric2_0071": {
+  "nudge": "An L2 penalty adds lambda * w_0 to the data gradient before the gradient descent step.",
+  "step": "Compute the total gradient g_data + lambda * w_0, multiply by eta, and subtract from w_0."
+ },
+ "g_ai_numeric2_0072": {
+  "nudge": "An L2 penalty adds lambda * w_0 to the data gradient before the gradient descent step.",
+  "step": "Compute the total gradient g_data + lambda * w_0, multiply by eta, and subtract from w_0."
+ },
+ "g_ai_numeric2_0073": {
+  "nudge": "Xavier/Glorot uniform initialization uses bound sqrt(6 / (n_in + n_out)).",
+  "step": "Sum n_in and n_out, divide 6 by that sum, and take the square root."
+ },
+ "g_ai_numeric2_0074": {
+  "nudge": "Xavier/Glorot uniform initialization uses bound sqrt(6 / (n_in + n_out)).",
+  "step": "Sum n_in and n_out, divide 6 by that sum, and take the square root."
+ },
+ "g_ai_numeric2_0075": {
+  "nudge": "He (Kaiming) normal initialization sets standard deviation to sqrt(2 / n_in) for ReLU layers.",
+  "step": "Divide 2 by n_in and take the square root."
+ },
+ "g_ai_numeric2_0076": {
+  "nudge": "He (Kaiming) normal initialization sets standard deviation to sqrt(2 / n_in) for ReLU layers.",
+  "step": "Divide 2 by n_in and take the square root."
+ },
+ "g_ai_numeric2_0077": {
+  "nudge": "Backpropagating through L layers with scalar factor r multiplies the gradient by r^L.",
+  "step": "Raise the per-layer factor r to the power of the number of layers, then multiply by the output gradient."
+ },
+ "g_ai_numeric2_0078": {
+  "nudge": "Backpropagating through L layers with scalar factor r multiplies the gradient by r^L.",
+  "step": "Raise the per-layer factor r to the power of the number of layers, then multiply by the output gradient."
+ },
+ "g_ai_numeric2_0079": {
+  "nudge": "With stride 1, a series of length T yields T - W - H + 1 windows of width W and horizon H.",
+  "step": "Subtract window width W and horizon H from series length T, then add 1."
+ },
+ "g_ai_numeric2_0080": {
+  "nudge": "With stride 1, a series of length T yields T - W - H + 1 windows of width W and horizon H.",
+  "step": "Subtract window width W and horizon H from series length T, then add 1."
+ }
+}

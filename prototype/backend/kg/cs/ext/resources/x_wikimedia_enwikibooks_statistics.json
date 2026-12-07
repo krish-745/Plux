@@ -1,0 +1,1393 @@
+{
+ "course": {
+  "id": "x_wikimedia_enwikibooks_statistics",
+  "name": "Wikibooks: Statistics",
+  "url": null,
+  "licence": null,
+  "item": "wikimedia:enwikibooks/Statistics"
+ },
+ "resources": [
+  {
+   "id": "r_8b373063b57f",
+   "title": "Statistics/Different Types of Data/PS",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Different_Types_of_Data/PS",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_8b373063b57f",
+   "covers": [
+    {
+     "skill": "da_data_types_repositories",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8c650915a286",
+   "title": "Statistics/Different Types of Data/Quantitative and Qualitative Data",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Different_Types_of_Data/Quantitative_and_Qualitative_Data",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_8c650915a286",
+   "covers": [
+    {
+     "skill": "da_data_types_repositories",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f1b748b59ab4",
+   "title": "Statistics/Displaying Data",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Displaying_Data",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_f1b748b59ab4",
+   "covers": [
+    {
+     "skill": "da_chart_selection",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5802cdc9c02d",
+   "title": "Statistics/Displaying Data/Bar Charts",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Displaying_Data/Bar_Charts",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_5802cdc9c02d",
+   "covers": [
+    {
+     "skill": "da_chart_selection",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_861307c51694",
+   "title": "Statistics/Summary/Averages",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Summary/Averages",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_861307c51694",
+   "covers": [
+    {
+     "skill": "central_tendency_variability",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0561984404ad",
+   "title": "Statistics/Summary/Averages/mean",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Summary/Averages/mean",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_0561984404ad",
+   "covers": [
+    {
+     "skill": "central_tendency_variability",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_deec3fdf6b92",
+   "title": "Statistics/Summary/Averages/Geometric Mean",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Summary/Averages/Geometric_Mean",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_deec3fdf6b92",
+   "covers": [
+    {
+     "skill": "central_tendency_variability",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0be3985b06f4",
+   "title": "Statistics/Summary/Variance",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Summary/Variance",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_0be3985b06f4",
+   "covers": [
+    {
+     "skill": "expectation_variance",
+     "w": 0.4
+    },
+    {
+     "skill": "central_tendency_variability",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e638e950a1c8",
+   "title": "Statistics/Displaying Data/Histograms",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Displaying_Data/Histograms",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_e638e950a1c8",
+   "covers": [
+    {
+     "skill": "exploratory_data_analysis",
+     "w": 0.4
+    },
+    {
+     "skill": "da_chart_selection",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_330115f40e79",
+   "title": "Statistics/Introduction/What is Statistics",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Introduction/What_is_Statistics",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_330115f40e79",
+   "covers": [
+    {
+     "skill": "population_vs_sample",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5f49c0ef9add",
+   "title": "Statistics/Testing Data/t-tests",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Testing_Data/t-tests",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_5f49c0ef9add",
+   "covers": [
+    {
+     "skill": "test_normal_mean",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2578b20a588d",
+   "title": "Statistics/Summary/Quartiles",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Summary/Quartiles",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_2578b20a588d",
+   "covers": [
+    {
+     "skill": "central_tendency_variability",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_346da766f904",
+   "title": "Statistics/Testing Statistical Hypothesis",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Testing_Statistical_Hypothesis",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_346da766f904",
+   "covers": [
+    {
+     "skill": "hypotheses_errors",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a3401ba10378",
+   "title": "Statistics/Summary/Range",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Summary/Range",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_a3401ba10378",
+   "covers": [
+    {
+     "skill": "central_tendency_variability",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_72ed5b304cfd",
+   "title": "Statistics/Summary",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Summary",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_72ed5b304cfd",
+   "covers": [
+    {
+     "skill": "central_tendency_variability",
+     "w": 0.6
+    },
+    {
+     "skill": "population_vs_sample",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_61a30054369c",
+   "title": "Statistics/Distributions/Binomial",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Distributions/Binomial",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_61a30054369c",
+   "covers": [
+    {
+     "skill": "binomial_distribution",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_82a51e888ddc",
+   "title": "Statistics/Distributions/Poisson",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Distributions/Poisson",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_82a51e888ddc",
+   "covers": [
+    {
+     "skill": "poisson_distribution",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_53406a06227d",
+   "title": "Statistics/Testing Data/Purpose",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Testing_Data/Purpose",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_53406a06227d",
+   "covers": [
+    {
+     "skill": "hypotheses_errors",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_91ca94ac894b",
+   "title": "Statistics/Testing Data/compare-prop2",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Testing_Data/compare-prop2",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_91ca94ac894b",
+   "covers": [
+    {
+     "skill": "x_hypothesis_testing",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e9920f072ac8",
+   "title": "Statistics/Probability",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Probability",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_e9920f072ac8",
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a23f85cd12b6",
+   "title": "Statistics/Testing Data/z-tests2",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Testing_Data/z-tests2",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_a23f85cd12b6",
+   "covers": [
+    {
+     "skill": "x_hypothesis_testing",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c92e815c60af",
+   "title": "Statistics/Testing Data/z-tests",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Testing_Data/z-tests",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_c92e815c60af",
+   "covers": [
+    {
+     "skill": "test_normal_mean",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e7624dad0044",
+   "title": "Statistics/Distributions/Geometric",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Distributions/Geometric",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_e7624dad0044",
+   "covers": [
+    {
+     "skill": "geometric_negative_binomial",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_40b6b46b4c26",
+   "title": "Statistics/Probability/Bayesian",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Probability/Bayesian",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_40b6b46b4c26",
+   "covers": [
+    {
+     "skill": "bayesian_vs_frequentist",
+     "w": 0.5
+    },
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_127765623409",
+   "title": "Statistics/Curve fitting",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Curve_fitting",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_127765623409",
+   "covers": [
+    {
+     "skill": "least_squares",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_daa5d0ab20f6",
+   "title": "Statistics/Summary/Averages/Harmonic Mean",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Summary/Averages/Harmonic_Mean",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_daa5d0ab20f6",
+   "covers": [
+    {
+     "skill": "central_tendency_variability",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3bf5f9bb00a8",
+   "title": "Statistics/Methods of Data Collection",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Methods_of_Data_Collection",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_3bf5f9bb00a8",
+   "covers": [
+    {
+     "skill": "exploration_vs_presentation",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_16aa89d22ff7",
+   "title": "Statistics/Different Types of Data",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Different_Types_of_Data",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_16aa89d22ff7",
+   "covers": [
+    {
+     "skill": "da_data_types_repositories",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_41fddc159dfd",
+   "title": "Statistics/Summary/Averages/Moving Average",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Summary/Averages/Moving_Average",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_41fddc159dfd",
+   "covers": [
+    {
+     "skill": "ts_components_stationarity",
+     "w": 0.5
+    },
+    {
+     "skill": "ts_feature_windows",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_13e6b54aa331",
+   "title": "Statistics/Displaying Data/Scatter Graphs",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Displaying_Data/Scatter_Graphs",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_13e6b54aa331",
+   "covers": [
+    {
+     "skill": "da_chart_selection",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3162c3bfbf15",
+   "title": "Statistics/Displaying Data/Box Plots",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Displaying_Data/Box_Plots",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_3162c3bfbf15",
+   "covers": [
+    {
+     "skill": "exploratory_data_analysis",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1bba4b441628",
+   "title": "Statistics/Testing Data/Types of Tests",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Testing_Data/Types_of_Tests",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_1bba4b441628",
+   "covers": [
+    {
+     "skill": "hypotheses_errors",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_03e9a2333d3c",
+   "title": "Statistics/Distributions/NegativeBinomial",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Distributions/NegativeBinomial",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_03e9a2333d3c",
+   "covers": [
+    {
+     "skill": "geometric_negative_binomial",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f5c54289d039",
+   "title": "Statistics/Probability/Bernoulli Trials",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Probability/Bernoulli_Trials",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_f5c54289d039",
+   "covers": [
+    {
+     "skill": "binomial_distribution",
+     "w": 0.4
+    },
+    {
+     "skill": "geometric_negative_binomial",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bae7a76893bb",
+   "title": "Statistics/Testing Data/Chi-SquaredTest",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Testing_Data/Chi-SquaredTest",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_bae7a76893bb",
+   "covers": [
+    {
+     "skill": "chi_square_tests",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_93ec46ee161d",
+   "title": "Statistics/Numerical Methods/Basic Linear Algebra and Gram-Schmidt Orthogonalization",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Numerical_Methods/Basic_Linear_Algebra_and_Gram-Schmidt_Orthogonalization",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_93ec46ee161d",
+   "covers": [
+    {
+     "skill": "gram_schmidt_qr",
+     "w": 0.5
+    },
+    {
+     "skill": "vector_space_axioms",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_df52530aaf2b",
+   "title": "Statistics/Numerical Methods/Optimization",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Numerical_Methods/Optimization",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_df52530aaf2b",
+   "covers": [
+    {
+     "skill": "x_gradient_descent",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6917b7a68cc3",
+   "title": "Statistics/Methods of Data Collection/Sample Surveys",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Methods_of_Data_Collection/Sample_Surveys",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_6917b7a68cc3",
+   "covers": [
+    {
+     "skill": "population_vs_sample",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_615e30598aae",
+   "title": "Statistics/Displaying Data/Line Graphs",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Displaying_Data/Line_Graphs",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_615e30598aae",
+   "covers": [
+    {
+     "skill": "da_chart_selection",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2f1f76abf228",
+   "title": "Statistics/Displaying Data/Pictograms",
+   "role": "teach",
+   "ord": 55,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Displaying_Data/Pictograms",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_2f1f76abf228",
+   "covers": [
+    {
+     "skill": "da_chart_selection",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bb45d903b849",
+   "title": "Statistics/Displaying Data/Frequency Polygon",
+   "role": "teach",
+   "ord": 56,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Displaying_Data/Frequency_Polygon",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_bb45d903b849",
+   "covers": [
+    {
+     "skill": "da_chart_selection",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ad6904a4bc59",
+   "title": "Statistics/Displaying Data/Comparative Pie Charts",
+   "role": "teach",
+   "ord": 57,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Displaying_Data/Comparative_Pie_Charts",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_ad6904a4bc59",
+   "covers": [
+    {
+     "skill": "da_chart_selection",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ea07b900117a",
+   "title": "Statistics/Testing Data/FtestANOVA",
+   "role": "teach",
+   "ord": 58,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Testing_Data/FtestANOVA",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_ea07b900117a",
+   "covers": [
+    {
+     "skill": "anova",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fdeae9526e08",
+   "title": "Statistics/Distributions/Normal",
+   "role": "teach",
+   "ord": 59,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Distributions/Normal",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_fdeae9526e08",
+   "covers": [
+    {
+     "skill": "normal_distribution",
+     "w": 0.7
+    },
+    {
+     "skill": "sampling_distributions",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3b17c2eb3d89",
+   "title": "Statistics/Data Analysis/Data Cleaning",
+   "role": "teach",
+   "ord": 60,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Data_Analysis/Data_Cleaning",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_3b17c2eb3d89",
+   "covers": [
+    {
+     "skill": "data_cleaning_integration",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d3f70ea73bfc",
+   "title": "Statistics/Distributions/Discrete",
+   "role": "teach",
+   "ord": 61,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Distributions/Discrete",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_d3f70ea73bfc",
+   "covers": [
+    {
+     "skill": "pmf_pdf",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_482175059f13",
+   "title": "Statistics/Distributions/Continuous",
+   "role": "teach",
+   "ord": 62,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Distributions/Continuous",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_482175059f13",
+   "covers": [
+    {
+     "skill": "pmf_pdf",
+     "w": 0.5
+    },
+    {
+     "skill": "cdf",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4eb5a10299e0",
+   "title": "Statistics/Testing Data/t-tests2",
+   "role": "teach",
+   "ord": 63,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Testing_Data/t-tests2",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_4eb5a10299e0",
+   "covers": [
+    {
+     "skill": "x_hypothesis_testing",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2a45bf445891",
+   "title": "Statistics/Distributions/F",
+   "role": "teach",
+   "ord": 64,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Distributions/F",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_2a45bf445891",
+   "covers": [
+    {
+     "skill": "x_hypothesis_testing",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e131430c7295",
+   "title": "Statistics/Distributions/Uniform",
+   "role": "teach",
+   "ord": 65,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Distributions/Uniform",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_e131430c7295",
+   "covers": [
+    {
+     "skill": "uniform_exponential",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7793ce4b555d",
+   "title": "Statistics/Data Analysis",
+   "role": "teach",
+   "ord": 66,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Data_Analysis",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_7793ce4b555d",
+   "covers": [
+    {
+     "skill": "exploratory_data_analysis",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8591d356e219",
+   "title": "Statistics/Summary/Quantiles",
+   "role": "teach",
+   "ord": 70,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Summary/Quantiles",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_8591d356e219",
+   "covers": [
+    {
+     "skill": "central_tendency_variability",
+     "w": 0.5
+    },
+    {
+     "skill": "exploratory_data_analysis",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_efbc6cf499e1",
+   "title": "Statistics/Distributions/Exponential",
+   "role": "teach",
+   "ord": 71,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Distributions/Exponential",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_efbc6cf499e1",
+   "covers": [
+    {
+     "skill": "uniform_exponential",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8182a0ff16c3",
+   "title": "Statistics/Distributions/Gamma",
+   "role": "teach",
+   "ord": 72,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Distributions/Gamma",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_8182a0ff16c3",
+   "covers": [
+    {
+     "skill": "beta_gamma",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5c7b42a916a7",
+   "title": "Statistics/Distributions/Normal (Gaussian)",
+   "role": "teach",
+   "ord": 73,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Distributions/Normal_(Gaussian)",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_5c7b42a916a7",
+   "covers": [
+    {
+     "skill": "normal_distribution",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a5822155235e",
+   "title": "Statistics/Distributions/Chi-square",
+   "role": "teach",
+   "ord": 74,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Distributions/Chi-square",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_a5822155235e",
+   "covers": [
+    {
+     "skill": "chi_square_tests",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fdbf3c89ed62",
+   "title": "Statistics/Distributions/Student-t",
+   "role": "teach",
+   "ord": 75,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Distributions/Student-t",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_fdbf3c89ed62",
+   "covers": [
+    {
+     "skill": "x_hypothesis_testing",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_79323561581d",
+   "title": "Statistics/Point Estimation",
+   "role": "teach",
+   "ord": 76,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Point_Estimation",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_79323561581d",
+   "covers": [
+    {
+     "skill": "point_estimation_unbiased",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a2c9d0b4911a",
+   "title": "Statistics/Summary/Averages/Relationships among Arithmetic, Geometric and Harmonic Mean",
+   "role": "teach",
+   "ord": 78,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Summary/Averages/Relationships_among_Arithmetic,_Geometric_and_Harmonic_Mean",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_a2c9d0b4911a",
+   "covers": [
+    {
+     "skill": "central_tendency_variability",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_84b215266c0d",
+   "title": "Statistics/Testing Data/z-testsprop",
+   "role": "teach",
+   "ord": 82,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Testing_Data/z-testsprop",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_84b215266c0d",
+   "covers": [
+    {
+     "skill": "x_hypothesis_testing",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4b6f9adc6e31",
+   "title": "Statistics/Distributions/Discrete Uniform",
+   "role": "teach",
+   "ord": 84,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Distributions/Discrete_Uniform",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_4b6f9adc6e31",
+   "covers": [
+    {
+     "skill": "uniform_exponential",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c945da3dc025",
+   "title": "Statistics/Distributions/Hypergeometric",
+   "role": "teach",
+   "ord": 85,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Distributions/Hypergeometric",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_c945da3dc025",
+   "covers": [
+    {
+     "skill": "x_distributions_normal_bernoulli_poisson",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_43312c520384",
+   "title": "Statistics/Testing Data/Spearmans",
+   "role": "teach",
+   "ord": 86,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Testing_Data/Spearmans",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_43312c520384",
+   "covers": [
+    {
+     "skill": "simple_partial_multiple_correlation",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_db2f93fe1897",
+   "title": "Statistics/Testing Data/Pearsons",
+   "role": "teach",
+   "ord": 87,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Testing_Data/Pearsons",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_db2f93fe1897",
+   "covers": [
+    {
+     "skill": "simple_partial_multiple_correlation",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b35e03f05dd0",
+   "title": "Statistics/Distributions/Probability",
+   "role": "teach",
+   "ord": 89,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Distributions/Probability",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_b35e03f05dd0",
+   "covers": [
+    {
+     "skill": "pmf_pdf",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1b2522f27354",
+   "title": "Statistics/Summary, Study Guide and Formulas",
+   "role": "teach",
+   "ord": 90,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Summary,_Study_Guide_and_Formulas",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_1b2522f27354",
+   "covers": [
+    {
+     "skill": "point_estimation_unbiased",
+     "w": 0.4
+    },
+    {
+     "skill": "confidence_intervals",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5a4c92b34fba",
+   "title": "Statistics/Preliminaries",
+   "role": "teach",
+   "ord": 92,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Preliminaries",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_5a4c92b34fba",
+   "covers": [
+    {
+     "skill": "sampling_distributions",
+     "w": 0.5
+    },
+    {
+     "skill": "bootstrap_subsampling",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c9d2743418f6",
+   "title": "Statistics/Interval Estimation",
+   "role": "teach",
+   "ord": 93,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Interval_Estimation",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_c9d2743418f6",
+   "covers": [
+    {
+     "skill": "confidence_intervals",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2b51b57da919",
+   "title": "Statistics/Hypothesis Testing",
+   "role": "teach",
+   "ord": 94,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Hypothesis_Testing",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_2b51b57da919",
+   "covers": [
+    {
+     "skill": "hypotheses_errors",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f572ed498057",
+   "title": "Statistics/Multivariate Data Analysis",
+   "role": "teach",
+   "ord": 95,
+   "url": "https://en.wikibooks.org/wiki/Statistics/Multivariate_Data_Analysis",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_f572ed498057",
+   "covers": [
+    {
+     "skill": "mvn_linear_functions",
+     "w": 0.6
+    },
+    {
+     "skill": "random_vectors_covariance",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

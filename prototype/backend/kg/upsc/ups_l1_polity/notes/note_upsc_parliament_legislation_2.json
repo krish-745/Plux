@@ -1,0 +1,21 @@
+[
+  {
+    "id": "note_upsc_parliament_legislation_2",
+    "course_id": "ups_l1_polity",
+    "from_source": "xsrc_0c6c9e6fb7e2",
+    "title": "Parliamentary committees and legislative accountability",
+    "pages": [],
+    "covers": [
+      {
+        "skill": "ups_parliament_legislation",
+        "w": 1
+      }
+    ],
+    "review": {
+      "status": "proposed",
+      "tagged_by": "Y2b-upsc-notes",
+      "tagged_from": "authored_note"
+    },
+    "text_path": "kg/packs/notes/note_upsc_parliament_legislation_2.md"
+  }
+]

@@ -1,0 +1,201 @@
+{
+ "course": {
+  "id": "x_mit_ocw_2_086_numerical_computation_for_mechanical_engineers_fall_2014",
+  "name": "Numerical Computation for Mechanical Engineers",
+  "url": null,
+  "licence": null,
+  "item": "mit_ocw:2-086-numerical-computation-for-mechanical-engineers-fall-2014"
+ },
+ "resources": [
+  {
+   "id": "r_8216318dec30",
+   "title": "In a Nutshell. . .Fitting a Model to Data: Least Squares Formulation",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://ocw.mit.edu/courses/2-086-numerical-computation-for-mechanical-engineers-fall-2014/resources/mit2_086f14_fitting_data/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8216318dec30",
+   "covers": [
+    {
+     "skill": "least_squares",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_298c191e57d0",
+   "title": "In a Nutshell. . .Introduction to Probability and Statistics: A Frequentist Perspective",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://ocw.mit.edu/courses/2-086-numerical-computation-for-mechanical-engineers-fall-2014/resources/mit2_086f14_probability/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_298c191e57d0",
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ea822ff29124",
+   "title": "Integration",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://ocw.mit.edu/courses/2-086-numerical-computation-for-mechanical-engineers-fall-2014/resources/mit2_086f14_integration/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ea822ff29124",
+   "covers": [
+    {
+     "skill": "riemann_integral",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_23441cfb117e",
+   "title": "Linear Systems of Equations. . . in a Nutshell",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://ocw.mit.edu/courses/2-086-numerical-computation-for-mechanical-engineers-fall-2014/resources/mit2_086f14_linear_sys_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_23441cfb117e",
+   "covers": [
+    {
+     "skill": "linear_systems",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4a032ebde7da",
+   "title": "Matrices and Vectors. . . in a Nutshell",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://ocw.mit.edu/courses/2-086-numerical-computation-for-mechanical-engineers-fall-2014/resources/mit2_086f14_matrices/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4a032ebde7da",
+   "covers": [
+    {
+     "skill": "matrix_operations",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_502fc2c7a5da",
+   "title": "Regression: Least Squares and Statistical Inference. . .in a Nutshell",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://ocw.mit.edu/courses/2-086-numerical-computation-for-mechanical-engineers-fall-2014/resources/mit2_086f14_regression/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_502fc2c7a5da",
+   "covers": [
+    {
+     "skill": "least_squares",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_42821366cf2a",
+   "title": "2.086 Numerical Computation for Mechanical Engineers, Mini Quiz 2: Nutshell on Introduction to Probability and Statistics",
+   "role": "practice",
+   "ord": 25,
+   "url": "https://ocw.mit.edu/courses/2-086-numerical-computation-for-mechanical-engineers-fall-2014/resources/mit2_086f14_miniquiz2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_42821366cf2a",
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3cf2f0a5a666",
+   "title": "2.086 Numerical Computation for Mechanical Engineers, Mini Quiz 4: Nutshell on Matrices and Vectors",
+   "role": "practice",
+   "ord": 27,
+   "url": "https://ocw.mit.edu/courses/2-086-numerical-computation-for-mechanical-engineers-fall-2014/resources/mit2_086f14_miniquiz4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3cf2f0a5a666",
+   "covers": [
+    {
+     "skill": "matrix_operations",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_91bda9f9245e",
+   "title": "2.086 Numerical Computation for Mechanical Engineers, Mini Quiz 5: Nutshell on Fitting a Model to Data: Least-Squares Formulation",
+   "role": "practice",
+   "ord": 28,
+   "url": "https://ocw.mit.edu/courses/2-086-numerical-computation-for-mechanical-engineers-fall-2014/resources/mit2_086f14_miniquiz5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_91bda9f9245e",
+   "covers": [
+    {
+     "skill": "least_squares",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_15014025bb00",
+   "title": "2.086 Numerical Computation for Mechanical Engineers, Mini Quiz 7: Nutshell on Linear Systems of Equations...in a Nutshell",
+   "role": "practice",
+   "ord": 30,
+   "url": "https://ocw.mit.edu/courses/2-086-numerical-computation-for-mechanical-engineers-fall-2014/resources/mit2_086f14_miniquiz7/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_15014025bb00",
+   "covers": [
+    {
+     "skill": "linear_systems",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

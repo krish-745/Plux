@@ -1,0 +1,202 @@
+{
+ "g_statistics_0060": {
+  "nudge": "Work out the z statistic first, then compare it with the bounds.",
+  "step": "Find the sample mean of all nine values, subtract the hypothesised mean, then divide by the known standard deviation over the square root of nine."
+ },
+ "g_statistics_0061": {
+  "nudge": "Build the confidence interval first, then check whether the hypothesised value sits inside it.",
+  "step": "Find the sample mean. The margin is the critical value times the known standard deviation over the square root of n. Check whether 4 lies inside the interval."
+ },
+ "g_statistics_0062": {
+  "nudge": "Build the confidence interval first, then check whether the hypothesised value sits inside it.",
+  "step": "Find the sample mean. The margin is the critical value times the known standard deviation over the square root of n. Check whether 5 lies inside the interval."
+ },
+ "g_statistics_0063": {
+  "nudge": "Build the confidence interval first, then check whether the hypothesised value sits inside it.",
+  "step": "Find the sample mean. The margin is the critical value times the known standard deviation over the square root of n. Check whether 6 lies inside the interval."
+ },
+ "g_statistics_0064": {
+  "nudge": "Work with deviations from each mean, then compare how the two variables move together.",
+  "step": "Subtract each variable's mean from its values. Multiply the paired deviations and add them up. Divide by the square root of the product of the two sums of squared deviations."
+ },
+ "g_statistics_0065": {
+  "nudge": "Work with deviations from each mean, then compare how the two variables move together. Option D is above 1, which a correlation cannot be.",
+  "step": "Subtract each variable's mean from its values. Multiply the paired deviations and add them up. Divide by the square root of the product of the two sums of squared deviations."
+ },
+ "g_statistics_0066": {
+  "nudge": "Work with deviations from each mean, then compare how the two variables move together.",
+  "step": "Subtract each variable's mean from its values. Multiply the paired deviations and add them up. Divide by the square root of the product of the two sums of squared deviations."
+ },
+ "g_statistics_0067": {
+  "nudge": "Work with deviations from each mean, then compare how the two variables move together. Option A is above 1, which a correlation cannot be.",
+  "step": "Subtract each variable's mean from its values. Multiply the paired deviations and add them up. Divide by the square root of the product of the two sums of squared deviations."
+ },
+ "g_statistics_0068": {
+  "nudge": "Work with deviations from each mean, then compare how the two variables move together.",
+  "step": "Subtract each variable's mean from its values. Multiply the paired deviations and add them up. Divide by the square root of the product of the two sums of squared deviations."
+ },
+ "g_statistics_0069": {
+  "nudge": "Work with deviations from each mean, then compare how the two variables move together. Option C is above 1, which a correlation cannot be.",
+  "step": "Subtract each variable's mean from its values. Multiply the paired deviations and add them up. Divide by the square root of the product of the two sums of squared deviations."
+ },
+ "g_statistics_0070": {
+  "nudge": "A positive scaling keeps a correlation the same, but a negative scaling flips its sign.",
+  "step": "Work out the correlation of x and y as usual. Then decide the sign for u and v from the scaling factors: 3 is positive and minus 2 is negative."
+ },
+ "g_statistics_0071": {
+  "nudge": "A positive scaling keeps a correlation the same, but a negative scaling flips its sign. Option D has the sign the wrong way round.",
+  "step": "Work out the correlation of x and y as usual. Then decide the sign for u and v from the scaling factors: 3 is positive and minus 2 is negative."
+ },
+ "g_statistics_0072": {
+  "nudge": "A positive scaling keeps a correlation the same, but a negative scaling flips its sign.",
+  "step": "Work out the correlation of x and y as usual. Then decide the sign for u and v from the scaling factors: 3 is positive and minus 2 is negative."
+ },
+ "g_statistics_0073": {
+  "nudge": "The slope is the cross-product of deviations divided by the squared deviations of x. Option D is far steeper than the data suggest.",
+  "step": "Center both variables by subtracting their means. Divide the sum of cross-products by the sum of squared x deviations."
+ },
+ "g_statistics_0074": {
+  "nudge": "The slope is the cross-product of deviations divided by the squared deviations of x.",
+  "step": "Center both variables by subtracting their means. Divide the sum of cross-products by the sum of squared x deviations."
+ },
+ "g_statistics_0075": {
+  "nudge": "The slope is the cross-product of deviations divided by the squared deviations of x.",
+  "step": "Center both variables by subtracting their means. Divide the sum of cross-products by the sum of squared x deviations."
+ },
+ "g_statistics_0076": {
+  "nudge": "The slope is the cross-product of deviations divided by the squared deviations of x.",
+  "step": "Center both variables by subtracting their means. Divide the sum of cross-products by the sum of squared x deviations."
+ },
+ "g_statistics_0077": {
+  "nudge": "The slope is the cross-product of deviations divided by the squared deviations of x.",
+  "step": "Center both variables by subtracting their means. Divide the sum of cross-products by the sum of squared x deviations."
+ },
+ "g_statistics_0078": {
+  "nudge": "The slope is the cross-product of deviations divided by the squared deviations of x.",
+  "step": "Center both variables by subtracting their means. Divide the sum of cross-products by the sum of squared x deviations."
+ },
+ "g_statistics_0079": {
+  "nudge": "The residual is the observed value minus the predicted value. Fit the line first.",
+  "step": "Find the slope from the deviations, then the intercept from the means. Use the line to predict the first observation. Option D is the prediction itself, not the residual."
+ },
+ "g_statistics_0080": {
+  "nudge": "The residual is the observed value minus the predicted value. Fit the line first.",
+  "step": "Find the slope from the deviations, then the intercept from the means. Use the line to predict the first observation, then subtract that prediction from the observed value."
+ },
+ "g_statistics_0081": {
+  "nudge": "The residual is the observed value minus the predicted value. Fit the line first. Option A is the prediction, not the residual.",
+  "step": "Find the slope from the deviations, then the intercept from the means. Use the line to predict the first observation, then subtract that prediction from the observed value."
+ },
+ "g_statistics_0082": {
+  "nudge": "For Bernoulli data the maximum-likelihood estimate is the proportion of successes.",
+  "step": "Count the successes and divide by the number of observations."
+ },
+ "g_statistics_0083": {
+  "nudge": "For Bernoulli data the maximum-likelihood estimate is the proportion of successes.",
+  "step": "Count the successes in the list, which is none here, and divide by the number of observations."
+ },
+ "g_statistics_0084": {
+  "nudge": "For Bernoulli data the maximum-likelihood estimate is the proportion of successes.",
+  "step": "Count the successes and divide by the number of observations."
+ },
+ "g_statistics_0085": {
+  "nudge": "For Bernoulli data the maximum-likelihood estimate is the proportion of successes. Option A would need only three successes.",
+  "step": "Count the ones in the list, then divide by the total number of observations."
+ },
+ "g_statistics_0086": {
+  "nudge": "For Bernoulli data the maximum-likelihood estimate is the proportion of successes.",
+  "step": "Count the ones in the list, then divide by the total number of observations."
+ },
+ "g_statistics_0087": {
+  "nudge": "For Bernoulli data the maximum-likelihood estimate is the proportion of successes. Option B would need eight observations, but there are nine.",
+  "step": "Count the ones in the list, then divide by the total number of observations."
+ },
+ "g_statistics_0088": {
+  "nudge": "For a uniform on $[0,\\theta]$, the best estimate of $\\theta$ is the largest value you saw.",
+  "step": "Take the largest observation as the estimate of $\\theta$. Then the uniform distribution function at 1 is 1 divided by that estimate."
+ },
+ "g_statistics_0089": {
+  "nudge": "For a uniform on $[0,\\theta]$, the best estimate of $\\theta$ is the largest value you saw. Option A is an estimate of $\\theta$, not a probability.",
+  "step": "Take the largest observation as the estimate of $\\theta$. Then the uniform distribution function at 1 is 1 divided by that estimate."
+ },
+ "g_statistics_0090": {
+  "nudge": "For a uniform on $[0,\\theta]$, the best estimate of $\\theta$ is the largest value you saw.",
+  "step": "Take the largest observation as the estimate of $\\theta$. Then the uniform distribution function at 1 is 1 divided by that estimate."
+ },
+ "n_csx06_06cb0d_16b82821_d1": {
+  "nudge": "Think about what \"correct\" must guarantee for every valid input, not just typical ones.",
+  "step": "A correct algorithm must stop and give the right output for each valid input. Speed and the form it is written in do not decide correctness. An algorithm that loops forever on some inputs fails the stopping requirement."
+ },
+ "n_csx06_06cb0d_4f938e7b_d1": {
+  "nudge": "Ask which operation looks for one particular item among many.",
+  "step": "Checking whether a particular record exists means looking through the collection for a match. Visiting every record without looking for one is a different operation."
+ },
+ "n_csx06_06cb0d_61446fc6_d1": {
+  "nudge": "The clue is that the same subproblems come up again and again, and their answers are stored.",
+  "step": "A method that stores answers to overlapping subproblems, so each one is computed once, fits this description. A greedy algorithm never goes back to revisit a choice."
+ },
+ "n_csx06_06cb0d_6ef26c17_d1": {
+  "nudge": "Compare what the main module does with what the sub modules do.",
+  "step": "The main module lays out the overall plan, and the detailed steps live in the sub modules. The main module does not hold the detailed code."
+ },
+ "n_csx06_06cb0d_88765402_d1": {
+  "nudge": "Ask whether the procedure repeats, runs in order, or chooses between alternatives by a condition.",
+  "step": "Choosing between two blocks of steps by a condition is one of the three control types. Iteration repeats a block, but this procedure runs one block once."
+ },
+ "n_csx06_06cb0d_9e97d1c9_d1": {
+  "nudge": "Two numbers are congruent when their difference is a multiple of the modulus.",
+  "step": "For each pair, subtract one number from the other and ask whether 5 divides the difference. Work through all four pairs."
+ },
+ "n_csx06_06cb0d_a39c6c78_d1": {
+  "nudge": "Use the discriminant to count the real roots.",
+  "step": "Compute $b^2 - 4ac$ for the coefficients 1, 2 and 5. Then decide what its sign means for the number of real roots. Infinitely many solutions would need the equation to be an identity."
+ },
+ "n_csx06_06cb0d_c33de61e_d1": {
+  "nudge": "Be careful with negative numbers: the floor goes down and the ceiling goes up.",
+  "step": "Find the integer just below $-8.5$ for the floor, and the integer just above it for the ceiling. Then add the two integers."
+ },
+ "n_csx06_06cb0d_e38f20a1_d1": {
+  "nudge": "Think about what a single-alternative IF does when its condition is false.",
+  "step": "With no else branch, Module A runs only when the condition holds. Nothing in a single IF causes an error or a stop on its own."
+ },
+ "n_csx06_3030cc_1b0ce604_d1": {
+  "nudge": "Two matrices have only one product, so the cost depends on the three dimensions involved.",
+  "step": "Multiply the rows of $A_1$, the shared inner dimension, and the columns of $A_2$ together."
+ },
+ "n_csx06_3030cc_2a553fb4_d1": {
+  "nudge": "Each internal node of the tree becomes one pair of parentheses around its two children.",
+  "step": "Read the tree from the root. The left branch gives $A_1$ with $(A_2 A_3)$, and the right branch gives $(A_4 A_5)$ with $A_6$. Option B groups the right side differently from the tree."
+ },
+ "n_csx06_3030cc_2c04c631_d1": {
+  "nudge": "Think about what the last loop step prints and what is left after it.",
+  "step": "When $j$ reaches 2, the loop prints station 1, the first station on the line. No earlier station is left to trace back to. The stations are printed from $n$ down to 1, not upward from 2."
+ },
+ "n_csx06_3030cc_4230d276_d1": {
+  "nudge": "When the last elements match, the shared element belongs to the answer. Remove it and look at the shorter prefixes.",
+  "step": "Take the LCS of both sequences without their last elements, then add the shared element back. Option B is the rule for the case where the last elements differ."
+ },
+ "n_csx06_3030cc_56f20e5f_d1": {
+  "nudge": "Each table cell depends on the cell above it and the cell to its left.",
+  "step": "Pick an order that finishes those neighbours before the cell that needs them. A random order can compute a cell before the cells it depends on."
+ },
+ "n_csx06_3030cc_6b4608e5_d1": {
+  "nudge": "Compare the last elements first. If they match, the entry comes from the shorter prefixes plus one.",
+  "step": "Since $x_3 = C$ matches $y_2 = C$, look at $c(2,1)$. Then work out $c(2,1)$ from the table entries before it."
+ },
+ "n_csx06_3030cc_9349d8ad_d1": {
+  "nudge": "Compute the cost of the first product, then the cost of multiplying its result by the last matrix.",
+  "step": "Multiply the outer dimensions of $A_1$ and $A_2$ to find the first cost. That gives a result with the outer dimensions of $A_1$ and the columns of $A_2$. Then find the cost of multiplying that result by $A_3$."
+ },
+ "n_csx06_3030cc_a22e4bf4_d1": {
+  "nudge": "Compare the two ways to group the three matrices. Each has a cost you can add up.",
+  "step": "Work out the cost of grouping $A_2$ with $A_3$ first, then multiplying $A_1$ by that result. Then compare it with the other grouping and keep the smaller."
+ },
+ "n_csx06_3030cc_aac4fc45_d1": {
+  "nudge": "Use the usual table rule: on a match add one to the diagonal entry; otherwise take the larger neighbour.",
+  "step": "Fill in the first few rows and columns of the table, carrying the larger neighbour whenever the bits differ. Read the length from the bottom-right entry."
+ },
+ "n_csx06_3030cc_b5938948_d1": {
+  "nudge": "Look for letters that appear in both strings, in the same order.",
+  "step": "Check the letters in order and see which occur in both strings in the same sequence. Option D is the length of the first string, not of a common subsequence."
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "x_links_helm",
+  "name": "helm (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:helm"
+ },
+ "resources": [
+  {
+   "id": "r_4faa9a0689c8",
+   "title": "Helm documentation",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://helm.sh/docs/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_orchestration_helm",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

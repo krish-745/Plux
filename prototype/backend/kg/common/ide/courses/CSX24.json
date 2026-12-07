@@ -1,0 +1,50 @@
+{
+  "course_id": "CSX24",
+  "course_name": "Computer Graphics",
+  "course_type": "IDE",
+  "semester": 5,
+  "ltpc": "3-0-0-3",
+  "credits": 3,
+  "topics": [
+    {"id": "graphics_pipeline_displays", "name": "Graphics pipeline and display devices", "source": "syllabus", "children": [
+      {"id": "rendering_pipeline", "name": "The graphics imaging and rendering pipeline", "source": "syllabus"},
+      {"id": "display_devices", "name": "CRT, random-scan and raster-scan displays", "source": "syllabus"},
+      {"id": "raster_scan_basics", "name": "Raster scan basics: frame buffer, resolution, refresh", "source": "syllabus", "requires": ["display_devices", "c_2d_arrays"]}
+    ]},
+    {"id": "geometric_transformations", "name": "Transformations and viewing", "source": "syllabus", "children": [
+      {"id": "homogeneous_coordinates", "name": "Homogeneous coordinates", "requires": ["matrix_operations"]},
+      {"id": "transforms_2d", "name": "2D translation, rotation, scaling and composition", "source": "syllabus", "requires": ["homogeneous_coordinates"]},
+      {"id": "transforms_3d", "name": "3D transformations", "source": "syllabus", "requires": ["transforms_2d"]},
+      {"id": "projections_vanishing_points", "name": "Parallel and perspective projection, vanishing points", "source": "syllabus", "requires": []},
+      {"id": "viewing_transformation", "name": "Viewing transformation and camera models", "source": "syllabus", "requires": ["projections_vanishing_points"]}
+    ]},
+    {"id": "rasterization", "name": "Rasterisation algorithms", "source": "syllabus", "children": [
+      {"id": "dda_line", "name": "DDA line drawing", "source": "syllabus", "requires": ["raster_scan_basics"]},
+      {"id": "bresenham", "name": "Bresenham's line and circle algorithms", "source": "syllabus", "requires": ["dda_line"]},
+      {"id": "polygon_filling", "name": "Polygon filling: scan-line and flood fill", "source": "syllabus", "requires": ["raster_scan_basics"]},
+      {"id": "windowing_clipping", "name": "Windowing and clipping: Cohen-Sutherland, Sutherland-Hodgman", "source": "syllabus", "requires": ["transforms_2d"]},
+      {"id": "aliasing_antialiasing", "name": "Aliasing and anti-aliasing", "source": "syllabus", "requires": ["bresenham"]}
+    ]},
+    {"id": "solid_modelling", "name": "Solid and hierarchical models", "source": "syllabus", "children": [
+      {"id": "graph_based_models", "name": "Graph-based scene models", "source": "syllabus", "requires": ["graph_terminology"]},
+      {"id": "b_rep", "name": "Boundary representation (B-rep)", "source": "syllabus", "requires": ["graph_based_models"]},
+      {"id": "csg_solids", "name": "Constructive solid geometry", "source": "syllabus", "requires": ["tree_terminology"]},
+      {"id": "quadtree_octree", "name": "Quadtree and octree representations", "source": "syllabus", "requires": ["tree_terminology", "recursion_base_and_recursive_case"]}
+    ]},
+    {"id": "curves_surfaces", "name": "Curves and surfaces", "source": "syllabus", "children": [
+      {"id": "parametric_curves", "name": "Parametric representation and cubic curves", "source": "syllabus", "requires": ["partial_derivatives"]},
+      {"id": "bezier_curves", "name": "Bézier curves", "source": "syllabus", "requires": ["parametric_curves"]},
+      {"id": "curve_continuity", "name": "Parametric and geometric continuity", "source": "syllabus", "requires": ["bezier_curves"]},
+      {"id": "surface_modelling", "name": "Modelling surfaces with patches", "source": "syllabus", "requires": ["curve_continuity"]},
+      {"id": "fractals", "name": "Fractals: Koch curve and midpoint-displacement terrain"}
+    ]},
+    {"id": "hidden_surface_removal", "name": "Hidden surface removal and illumination", "source": "inferred", "children": [
+      {"id": "back_face_culling", "name": "Back-face removal", "source": "syllabus", "requires": ["viewing_transformation"]},
+      {"id": "z_buffer", "name": "Z-buffer algorithm", "source": "syllabus", "requires": ["back_face_culling"]},
+      {"id": "scanline_vsd", "name": "Scan-line visible-surface detection", "source": "syllabus", "requires": ["polygon_filling", "back_face_culling"]},
+      {"id": "painters_algorithm", "name": "Painter's (depth-sort) algorithm", "source": "syllabus", "requires": ["back_face_culling"]},
+      {"id": "bsp_trees", "name": "BSP trees", "source": "syllabus", "requires": ["painters_algorithm", "binary_tree_representation"]},
+      {"id": "illumination_models", "name": "Illumination models: ambient, diffuse, specular and Phong"}
+    ]}
+  ]
+}

@@ -1,0 +1,186 @@
+{
+ "course": {
+  "id": "x_distill_post_momentum",
+  "name": "Distill: momentum",
+  "url": null,
+  "licence": null,
+  "item": "distill:post--momentum"
+ },
+ "resources": [
+  {
+   "id": "r_0051b97991f8",
+   "title": "force layout",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/distillpub/post--momentum/blob/691048b9d00b4b49b830c602b970755781df332c/public/examples/force-layout.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_0051b97991f8",
+   "covers": [
+    {
+     "skill": "momentum_nag",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_be7234c28899",
+   "title": "milestones widget",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/distillpub/post--momentum/blob/691048b9d00b4b49b830c602b970755781df332c/public/examples/milestones_widget.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_be7234c28899",
+   "covers": [
+    {
+     "skill": "momentum_nag",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a238f260a9a3",
+   "title": "milestones widget momentum",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/distillpub/post--momentum/blob/691048b9d00b4b49b830c602b970755781df332c/public/examples/milestones_widget_momentum.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_a238f260a9a3",
+   "covers": [
+    {
+     "skill": "momentum_nag",
+     "w": 0.6
+    },
+    {
+     "skill": "stochastic_gradient_descent",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cc97c966d3b1",
+   "title": "momentum widget",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/distillpub/post--momentum/blob/691048b9d00b4b49b830c602b970755781df332c/public/examples/momentum_widget.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_cc97c966d3b1",
+   "covers": [
+    {
+     "skill": "momentum_nag",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4c7fca6fbc58",
+   "title": "offline equation",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/distillpub/post--momentum/blob/691048b9d00b4b49b830c602b970755781df332c/public/examples/offline_equation.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_4c7fca6fbc58",
+   "covers": [
+    {
+     "skill": "momentum_nag",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_235bf666563f",
+   "title": "rosen widget",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://github.com/distillpub/post--momentum/blob/691048b9d00b4b49b830c602b970755781df332c/public/examples/rosen_widget.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_235bf666563f",
+   "covers": [
+    {
+     "skill": "momentum_nag",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c1f32e9416a2",
+   "title": "sketch",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://github.com/distillpub/post--momentum/blob/691048b9d00b4b49b830c602b970755781df332c/public/examples/sketch.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c1f32e9416a2",
+   "covers": [
+    {
+     "skill": "momentum_nag",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_39765efa62d3",
+   "title": "index",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://github.com/distillpub/post--momentum/blob/691048b9d00b4b49b830c602b970755781df332c/public/index.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_39765efa62d3",
+   "covers": [
+    {
+     "skill": "momentum_nag",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dbfbef524610",
+   "title": "banana widget",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/distillpub/post--momentum/blob/691048b9d00b4b49b830c602b970755781df332c/public/examples/banana_widget.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_dbfbef524610",
+   "covers": [
+    {
+     "skill": "momentum_nag",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

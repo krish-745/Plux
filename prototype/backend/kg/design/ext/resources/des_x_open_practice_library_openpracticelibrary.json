@@ -1,0 +1,286 @@
+{
+ "course": {
+  "id": "des_x_open_practice_library_openpracticelibrary",
+  "name": "Open Practice Library",
+  "url": null,
+  "licence": null,
+  "item": "open_practice_library:openpracticelibrary"
+ },
+ "resources": [
+  {
+   "id": "des_r_38bdb8c183de",
+   "title": "abstraction ladder",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/openpracticelibrary/openpracticelibrary/blob/ebf9ea6e84432787098c47a91fc3bb3e41817840/src/pages/practice/abstraction-ladder.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_38bdb8c183de",
+   "covers": [
+    {
+     "skill": "des_problem_statements",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_93a035efc540",
+   "title": "affinity mapping",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://github.com/openpracticelibrary/openpracticelibrary/blob/ebf9ea6e84432787098c47a91fc3bb3e41817840/src/pages/practice/affinity-mapping.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_93a035efc540",
+   "covers": [
+    {
+     "skill": "des_synthesis_and_affinity_mapping",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_fe00cd616694",
+   "title": "crazy 8s",
+   "role": "teach",
+   "ord": 63,
+   "url": "https://github.com/openpracticelibrary/openpracticelibrary/blob/ebf9ea6e84432787098c47a91fc3bb3e41817840/src/pages/practice/crazy-8s.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_fe00cd616694",
+   "covers": [
+    {
+     "skill": "des_low_fidelity_sketches",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_d03b1c69f054",
+   "title": "design actions",
+   "role": "teach",
+   "ord": 72,
+   "url": "https://github.com/openpracticelibrary/openpracticelibrary/blob/ebf9ea6e84432787098c47a91fc3bb3e41817840/src/pages/practice/design-actions.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_d03b1c69f054",
+   "covers": [
+    {
+     "skill": "des_design_critique_round_iterating",
+     "w": 0.5
+    },
+    {
+     "skill": "des_giving_and_receiving_feedback",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_c97ad5391a79",
+   "title": "design sprint",
+   "role": "teach",
+   "ord": 74,
+   "url": "https://github.com/openpracticelibrary/openpracticelibrary/blob/ebf9ea6e84432787098c47a91fc3bb3e41817840/src/pages/practice/design-sprint.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c97ad5391a79",
+   "covers": [
+    {
+     "skill": "des_testing_with_prototypes",
+     "w": 0.4
+    },
+    {
+     "skill": "des_low_fidelity_sketches",
+     "w": 0.3
+    },
+    {
+     "skill": "des_design_thinking",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_468f5c748736",
+   "title": "double diamond",
+   "role": "teach",
+   "ord": 83,
+   "url": "https://github.com/openpracticelibrary/openpracticelibrary/blob/ebf9ea6e84432787098c47a91fc3bb3e41817840/src/pages/practice/double-diamond.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_468f5c748736",
+   "covers": [
+    {
+     "skill": "des_design_thinking",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_24499cbc287c",
+   "title": "hmw",
+   "role": "teach",
+   "ord": 118,
+   "url": "https://github.com/openpracticelibrary/openpracticelibrary/blob/ebf9ea6e84432787098c47a91fc3bb3e41817840/src/pages/practice/hmw.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_24499cbc287c",
+   "covers": [
+    {
+     "skill": "des_how_might_we_questions",
+     "w": 0.8
+    },
+    {
+     "skill": "des_problem_statements",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_2f33cc64e6cd",
+   "title": "is is not does does not",
+   "role": "teach",
+   "ord": 130,
+   "url": "https://github.com/openpracticelibrary/openpracticelibrary/blob/ebf9ea6e84432787098c47a91fc3bb3e41817840/src/pages/practice/is-is-not-does-does-not.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_2f33cc64e6cd",
+   "covers": [
+    {
+     "skill": "des_problem_statements",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_ce6013521966",
+   "title": "news headlines aka cover story",
+   "role": "teach",
+   "ord": 170,
+   "url": "https://github.com/openpracticelibrary/openpracticelibrary/blob/ebf9ea6e84432787098c47a91fc3bb3e41817840/src/pages/practice/news-headlines-aka-cover-story.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ce6013521966",
+   "covers": [
+    {
+     "skill": "des_design_thinking",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_8218c9ffcb15",
+   "title": "start at the end",
+   "role": "teach",
+   "ord": 228,
+   "url": "https://github.com/openpracticelibrary/openpracticelibrary/blob/ebf9ea6e84432787098c47a91fc3bb3e41817840/src/pages/practice/start-at-the-end.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_8218c9ffcb15",
+   "covers": [
+    {
+     "skill": "des_assumption_mapping",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_26b35a0d228b",
+   "title": "storytelling framework",
+   "role": "teach",
+   "ord": 233,
+   "url": "https://github.com/openpracticelibrary/openpracticelibrary/blob/ebf9ea6e84432787098c47a91fc3bb3e41817840/src/pages/practice/storytelling-framework.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_26b35a0d228b",
+   "covers": [
+    {
+     "skill": "des_a_case_study_storytelling",
+     "w": 0.5
+    },
+    {
+     "skill": "des_presenting_work",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_0f4c681c87fb",
+   "title": "ui design workshop",
+   "role": "teach",
+   "ord": 261,
+   "url": "https://github.com/openpracticelibrary/openpracticelibrary/blob/ebf9ea6e84432787098c47a91fc3bb3e41817840/src/pages/practice/ui-design-workshop.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_0f4c681c87fb",
+   "covers": [
+    {
+     "skill": "des_low_fidelity_sketches",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_163a7416d728",
+   "title": "usability testing",
+   "role": "teach",
+   "ord": 262,
+   "url": "https://github.com/openpracticelibrary/openpracticelibrary/blob/ebf9ea6e84432787098c47a91fc3bb3e41817840/src/pages/practice/usability-testing.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_163a7416d728",
+   "covers": [
+    {
+     "skill": "des_testing_with_prototypes",
+     "w": 0.4
+    },
+    {
+     "skill": "des_moderated_vs_unmoderated",
+     "w": 0.3
+    },
+    {
+     "skill": "des_think_aloud",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

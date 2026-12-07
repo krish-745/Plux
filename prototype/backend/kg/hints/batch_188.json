@@ -1,0 +1,162 @@
+{
+  "q_hsx40_ese_579e8f_5_a": {
+    "nudge": "The dual-sector surplus-labor model explains development as the transfer of underemployed agricultural workers into higher-productivity capitalist industry.",
+    "step": "Explain unlimited labor supply at a fixed institutional wage, profit reinvestment driving capital accumulation, and critically assess informal-sector absorption and labor-saving technology."
+  },
+  "q_hsx40_ese_579e8f_5_b": {
+    "nudge": "Unbalanced productivity growth splits the economy into progressive (manufacturing) and stagnant (personal services) sectors, causing cost disease as service wages track manufacturing wages.",
+    "step": "Show how uniform wage growth across sectors with unequal productivity growth raises unit labor costs and spending shares in services, slowing aggregate productivity growth."
+  },
+  "q_hsx40_ese_579e8f_5_c": {
+    "nudge": "These three empirical growth laws treat manufacturing as the engine of growth via dynamic increasing returns and productivity spillovers.",
+    "step": "State all three laws—manufacturing growth drives GDP growth, manufacturing output growth drives manufacturing productivity (Verdoorn's law), and it raises economy-wide productivity by absorbing surplus labor—and critique service-led growth."
+  },
+  "q_hsx40_ese_579e8f_5_d": {
+    "nudge": "Structural transformation reshapes where workers are employed, how fast aggregate productivity rises, and how income splits between skilled/formal and informal labor.",
+    "step": "Synthesize how slow manufacturing job creation strands workers in low-productivity informal services, widening productivity and wage gaps unless education and labor-absorbing sectors expand."
+  },
+  "q_hsx40_mse_215ffa_1_a": {
+    "nudge": "Along the 45-degree diagonal, every cumulative share x% of the population earns exactly x% of total income.",
+    "step": "Identify the 45-degree line as the line of perfect income equality, where all individuals receive identical incomes."
+  },
+  "q_hsx40_mse_215ffa_1_b": {
+    "nudge": "Greater vertical distance below the 45-degree diagonal means the bottom population shares receive a smaller fraction of total income.",
+    "step": "State that a Lorenz curve bowed farther away from the line of equality indicates higher income inequality."
+  },
+  "q_hsx40_mse_215ffa_1_c": {
+    "nudge": "When one country's Lorenz curve lies everywhere below (more bowed than) another's, it Lorenz-dominates it in inequality.",
+    "step": "Compare the two curves: the country with the more bowed Lorenz curve exhibits greater income inequality and a larger Gini coefficient."
+  },
+  "q_hsx40_mse_215ffa_1_d": {
+    "nudge": "The Gini coefficient measures the ratio of the area between the 45-degree line and the Lorenz curve to the total area under the 45-degree line.",
+    "step": "Write G = A / (A + B) = 2A (since A + B = 1/2 in unit-square coordinates), noting that G = 0 means perfect equality and G = 1 means complete inequality."
+  },
+  "q_hsx40_mse_215ffa_1_e": {
+    "nudge": "Moving inward toward the 45-degree diagonal shrinks the area A between the curve and the line of equality.",
+    "step": "Conclude that an inward shift of the Lorenz curve over time signals declining income inequality (a more equal distribution of income)."
+  },
+  "q_hsx40_mse_215ffa_2_a": {
+    "nudge": "Hunger can strike even when aggregate food supply is adequate if households lose the legal and economic means ('entitlements') to acquire food.",
+    "step": "Distinguish food availability from exchange/production/labor entitlements (falling wages, rising food prices, crop failure, or lost transfers) to show how entitlement collapse triggers famine."
+  },
+  "q_hsx40_mse_215ffa_2_b": {
+    "nudge": "The vicious circle of poverty describes self-reinforcing supply-side and demand-side traps that keep low-income economies stagnant.",
+    "step": "Trace both loops: low income -> low saving -> low capital -> low productivity -> low income (supply), and low income -> small market -> weak investment incentive -> low productivity (demand)."
+  },
+  "q_hsx40_mse_215ffa_2_c": {
+    "nudge": "The Basic Needs Approach targets minimum material goods and services (food, water, shelter, schooling), whereas Human Development expands freedoms and capabilities.",
+    "step": "Contrast basic-needs commodity/service provisioning (a floor for survival) with human development's broader focus on agency, choices, and capabilities across health, education, and living standards."
+  },
+  "q_hsx40_mse_215ffa_3_a": {
+    "nudge": "Consider the word 'only' and recall whether the MPI tracks monetary income or non-monetary deprivations.",
+    "step": "Compare the MPI's ten non-income deprivation indicators across health, education, and living standards against a purely income-based poverty line."
+  },
+  "q_hsx40_mse_215ffa_3_b": {
+    "nudge": "Check the three core dimensions of the global Multidimensional Poverty Index.",
+    "step": "Verify whether nutrition/child mortality (health), schooling/attendance (education), and water/sanitation/electricity/assets (living standards) form the MPI."
+  },
+  "q_hsx40_mse_215ffa_3_c": {
+    "nudge": "Recall why the Basic Needs Approach emerged in the 1970s as an alternative to growth-only development strategies.",
+    "step": "Test whether basic needs targets direct provision of essentials (nutrition, water, shelter, basic health/education) rather than aggregate GDP growth alone."
+  },
+  "q_hsx40_mse_215ffa_3_d": {
+    "nudge": "Check the standard basket of core public services and minimums defined under the Basic Needs framework.",
+    "step": "Verify whether safe drinking water, sanitation, primary education, basic healthcare, and shelter are core elements of basic needs."
+  },
+  "q_hsx40_mse_215ffa_3_e": {
+    "nudge": "Recall the capability-centered definition of human development used in UNDP Human Development Reports.",
+    "step": "Check whether enlarging people's substantive freedoms, capabilities, and choices defines the human development paradigm."
+  },
+  "q_hsx40_mse_215ffa_3_f": {
+    "nudge": "Test the word 'necessarily' by recalling cases where rapid GDP growth coexists with widening inequality.",
+    "step": "Consider whether growth without progressive redistribution or broad job creation can leave income distribution unchanged or more unequal."
+  },
+  "q_hsx40_mse_215ffa_3_g": {
+    "nudge": "Check the standard national-accounts definition of per-capita GDP.",
+    "step": "Verify the ratio GDP / Population as the definition of GDP per capita."
+  },
+  "q_hsx40_mse_215ffa_3_h": {
+    "nudge": "Test the word 'always': average income can rise even if gains go entirely to upper-income groups.",
+    "step": "Check whether a mean (GDP per capita) can increase while the incomes of households below the poverty line stay flat or fall."
+  },
+  "q_hsx40_mse_215ffa_3_i": {
+    "nudge": "Recall the three dimensions and four indicators that make up the UNDP Human Development Index.",
+    "step": "Verify whether life expectancy at birth represents the health/longevity dimension of HDI alongside education and GNI per capita."
+  },
+  "q_hsx40_mse_215ffa_3_j": {
+    "nudge": "High aggregate output growth does not automatically guarantee universal access to nutrition, schooling, sanitation, or clean cooking fuel.",
+    "step": "Check whether an economy can grow rapidly in GDP while segments of its population still suffer deprivations in health, education, or living standards."
+  },
+  "q_hsx40_mse_215ffa_4_a": {
+    "nudge": "Real GDP per capita corrects nominal output for price changes and normalizes by population size.",
+    "step": "Look in Column B for the description mentioning inflation adjustment and division by population."
+  },
+  "q_hsx40_mse_215ffa_4_b": {
+    "nudge": "Economic development is broader than GDP growth, encompassing structural shifts and institutional modernization.",
+    "step": "Look in Column B for the phrase describing structural transformation paired with institutional change (or broad-based progress)."
+  },
+  "q_hsx40_mse_215ffa_4_c": {
+    "nudge": "Note that the visible Column B rows in this excerpt are a partial table; match MPI to the definition of overlapping non-income deprivations if full options are shown.",
+    "step": "Identify the Column B entry that corresponds to multidimensional deprivations (or check the omitted options (v)-(vi) if using the full exam sheet)."
+  },
+  "q_hsx40_mse_215ffa_4_d": {
+    "nudge": "The classic growth-inequality hypothesis traces inequality rising first and then falling as an economy develops.",
+    "step": "Pair this hypothesis with the Column B entry mentioning the inverted-U relationship between growth and inequality."
+  },
+  "q_hsx40_mse_215ffa_4_g": {
+    "nudge": "HDI combines longevity, schooling, and standard of living into a single summary index.",
+    "step": "Match HDI with the Column B description of a composite index of health, education, and income."
+  },
+  "q_hsx40_mse_215ffa_4_h": {
+    "nudge": "Check the visible Column B entries carefully: (viii) describes Purchasing Power Parity (PPP), while absolute poverty typically refers to a fixed minimum threshold.",
+    "step": "Verify whether item (viii) in the excerpt is PPP and look for the absolute-poverty threshold definition in the full Column B list."
+  },
+  "q_hsx40_other_188b9f_1_a": {
+    "nudge": "Test the universal claim 'always': economic growth measures output expansion, whereas development includes distribution, health, and institutions.",
+    "step": "Ask whether a country can experience 'growth without development' when GDP rises without broad improvements in living standards."
+  },
+  "q_hsx40_other_188b9f_1_b": {
+    "nudge": "Check whether human capabilities such as health and education are core components of economic development.",
+    "step": "Compare narrow income growth with the broader definition of development encompassing health, education, and well-being."
+  },
+  "q_hsx40_other_188b9f_1_c": {
+    "nudge": "Recall the three dimensions combined in the Human Development Index.",
+    "step": "Verify whether GNI per capita (income), years of schooling (education), and life expectancy (health) are the three pillars of HDI."
+  },
+  "q_hsx40_other_188b9f_1_d": {
+    "nudge": "Recall the 'Big Push' theory of industrialization and coordination failures across complementary sectors.",
+    "step": "Check whether the Big Push argument advocates synchronized investment across multiple industries to overcome small domestic markets."
+  },
+  "q_hsx40_other_188b9f_1_e": {
+    "nudge": "Recall the demand side of the vicious circle of poverty: low incomes limit market size and deter private investment.",
+    "step": "Check whether balanced growth theory identifies inadequate domestic purchasing power and market size as a key barrier to capital formation."
+  },
+  "q_hsx40_other_188b9f_1_f": {
+    "nudge": "Distinguish between the balanced growth strategy (simultaneous investment across sectors) and the unbalanced growth strategy (deliberate bottlenecks).",
+    "step": "Verify whether the named theorist championed balanced growth rather than unbalanced growth."
+  },
+  "q_hsx40_other_188b9f_22": {
+    "nudge": "Pair each concept in List I with its standard definition in List II (noting '3.' appears twice in List II for C and D).",
+    "step": "Match Per capita income to average income per person, MPI to multidimensional poverty, Classical economists to stationary state, and HDI to the composite index."
+  },
+  "q_hsx41_assignment_0aadd1_1": {
+    "nudge": "Apply the one-shot deviation principle to grim trigger: compare the discounted value of colluding forever at q = 1/4 against a single-period best-response deviation followed by static Cournot q = 1/3.",
+    "step": "Compute collusive profit pi_C = 1/8, static Cournot profit pi_N = 1/9, and optimal deviation output q_d = (1 - 1/4)/2 = 3/8 giving pi_D = 9/64, then solve pi_C / (1 - delta) >= pi_D + delta * pi_N / (1 - delta) for delta."
+  },
+  "q_hsx41_assignment_0aadd1_2_a": {
+    "nudge": "Feasible payoffs are convex combinations of stage-game profit pairs (q_1(1 - q_1 - q_2), q_2(1 - q_1 - q_2)), while the minimax payoff in Cournot is 0 because a rival can produce q_{-i} >= 1.",
+    "step": "Find the Pareto frontier (where q_1 + q_2 = 1/2 gives v_1 + v_2 <= 1/4) and compute min_{q_{-i}} max_{q_i} pi_i = 0, so strictly individually rational feasible payoffs satisfy v_1, v_2 > 0 and v_1 + v_2 <= 1/4."
+  },
+  "q_hsx41_assignment_0aadd1_2_b": {
+    "nudge": "Check one-period deviations in both the normal phase (q = 3/8) and the one-period punishment phase (q = 1/2), noting that a deviation in either phase triggers the 1-period (1/2, 1/2) punishment.",
+    "step": "Compute profits at (3/8, 3/8), (1/2, 1/2) (which gives 0), and best responses to 3/8 and 1/2, verify both incentive constraints hold for delta >= 2/3, and compare the 3/8 payoff against Cournot 1/9."
+  },
+  "q_hsx41_assignment_0aadd1_3": {
+    "nudge": "Player 1's best response e_1(c_1) depends on her private cost c_1 and player 2's effort e_2, while player 2 maximizes expected payoff using E[e_1].",
+    "step": "Differentiate u_1 with respect to e_1 to get e_1*(c_1) = e_2 / (4 c_1) (capped at 1), differentiate E[u_2] to get e_2* = (1 + E[e_1*]) / 4, and integrate e_1*(c_1) against f(x) = 2x/5 on [2, 3] to solve for e_2*."
+  },
+  "q_hsx41_assignment_0aadd1_4": {
+    "nudge": "Write each type's expected payoff from Attack versus Not Attack (0) as a function of the rival's type-contingent attack probabilities, and test the four pure-strategy combinations per general.",
+    "step": "Notice that a weak army has higher fighting cost (w > s) and wins only if the opponent does not attack, whereas a strong army wins unless the opponent is strong and attacks; check when 'Attack if strong, Not if weak' or other profiles form a BNE."
+  }
+}

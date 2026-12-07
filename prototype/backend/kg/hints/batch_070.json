@@ -1,0 +1,202 @@
+{
+  "q_csx02_ese2024_cf66a9_1": {
+    "nudge": "Account for member alignment and padding.",
+    "step": "Lay out the members in declaration order, aligning each according to the stated ABI. Round the final size to the structure alignment; word length alone may not determine alignment."
+  },
+  "q_csx02_ese2024_cf66a9_10": {
+    "nudge": "Check which arithmetic operations C permits on pointers.",
+    "step": "Pointer addition and subtraction have specific rules tied to array elements. Compare those with multiplication."
+  },
+  "q_csx02_ese2024_cf66a9_11": {
+    "nudge": "The arrow operator dereferences a structure pointer.",
+    "step": "Parenthesise the dereference before applying the member-access dot operator."
+  },
+  "q_csx02_ese2024_cf66a9_12": {
+    "nudge": "Trace both inputs through the code independently.",
+    "step": "Record each printed value, assignment, and branch in order. Remember that compound division on an integer truncates."
+  },
+  "q_csx02_ese2024_cf66a9_13": {
+    "nudge": "The pointer points to an entire row.",
+    "step": "For $int (*ptr)[3]$, advancing $ptr$ by one moves by an array of three integers. Compare the dereference and indexing operations."
+  },
+  "q_csx02_ese2024_cf66a9_14": {
+    "nudge": "Count the scan needed for each insertion.",
+    "step": "The kth insertion may traverse the existing sorted prefix. Sum the worst-case traversal costs over all insertions."
+  },
+  "q_csx02_ese2024_cf66a9_15": {
+    "nudge": "Check the type returned by strlen.",
+    "step": "Both lengths have unsigned type $size_t$. Consider how the subtraction and comparison are converted before deciding the branch."
+  },
+  "q_csx02_ese2024_cf66a9_16": {
+    "nudge": "Compare a balanced tree with a chain.",
+    "step": "Count levels in a full tree and edges in a completely skewed tree. Check whether the question measures height in edges or nodes."
+  },
+  "q_csx02_ese2024_cf66a9_17": {
+    "nudge": "Trace the two indices and null terminator.",
+    "step": "The first assignment reads from the last position of the array. Track the resulting string before evaluating the print."
+  },
+  "q_csx02_ese2024_cf66a9_18": {
+    "nudge": "Follow the recursive call and print order.",
+    "step": "Each call prints before and after recursing two links forward. Trace calls to the base case, then unwind."
+  },
+  "q_csx02_ese2024_cf66a9_19": {
+    "nudge": "Consider access to a node predecessor.",
+    "step": "If the node is already known, a previous pointer can avoid a traversal needed by a singly linked list."
+  },
+  "q_csx02_ese2024_cf66a9_2": {
+    "nudge": "Check which operators C defines for structures.",
+    "step": "Structure assignment is supported for compatible types, but compare the available operators for comparing entire structure values."
+  },
+  "q_csx02_ese2024_cf66a9_20": {
+    "nudge": "A linked list does not provide direct indexed search.",
+    "step": "In the worst case follow next pointers until the target or end, counting nodes examined."
+  },
+  "q_csx02_ese2024_cf66a9_21": {
+    "nudge": "A linear structure arranges elements sequentially.",
+    "step": "Compare each option for a single sequence of elements rather than a branching or network structure."
+  },
+  "q_csx02_ese2024_cf66a9_22": {
+    "nudge": "Preorder visits root, left subtree, then right subtree.",
+    "step": "The first key is the root. Split subsequent values into smaller and larger groups and check whether each subtree obeys the same rule."
+  },
+  "q_csx02_ese2024_cf66a9_23": {
+    "nudge": "Count the inner loop as a function of the outer index.",
+    "step": "If the inner loop takes about $n/i$ steps, sum over $i=1$ to $n$ and use the harmonic-series bound."
+  },
+  "q_csx02_ese2024_cf66a9_24": {
+    "nudge": "Each node has links that must be reversed.",
+    "step": "Traverse the list once, swapping next and previous pointers for each node, then update the head."
+  },
+  "q_csx02_ese2024_cf66a9_25": {
+    "nudge": "Compare access and update properties of the listed structures.",
+    "step": "Binary search benefits from random access; linked-list operations depend on whether the relevant node or predecessor is already known."
+  },
+  "q_csx02_ese2024_cf66a9_26": {
+    "nudge": "Check the documented failure return of fopen.",
+    "step": "The return type is a pointer. Consider what sentinel value indicates failure before using the stream."
+  },
+  "q_csx02_ese2024_cf66a9_27": {
+    "nudge": "Track the last two nodes after the traversal.",
+    "step": "Detach the last node from its predecessor, connect it to the former head, and update the head pointer."
+  },
+  "q_csx02_ese2024_cf66a9_28": {
+    "nudge": "Trace switch fall-through and loop updates.",
+    "step": "For each iteration record changes to $i$ inside every executed case, then apply the for-loop increment."
+  },
+  "q_csx02_ese2024_cf66a9_29": {
+    "nudge": "printf both writes output and returns a count.",
+    "step": "Evaluate the first call and its return value before testing the condition; then follow the selected branch."
+  },
+  "q_csx02_ese2024_cf66a9_3": {
+    "nudge": "Each step retains about one third of the search space.",
+    "step": "Write a recurrence of the form $T(n)=T(n/3)+O(1)$ and determine its depth."
+  },
+  "q_csx02_ese2024_cf66a9_30": {
+    "nudge": "Evaluate the array index before accessing the member.",
+    "step": "Simplify the arithmetic in the subscript, then look up the selected structure and character array."
+  },
+  "q_csx02_ese2024_cf66a9_31": {
+    "nudge": "A static local variable persists across calls.",
+    "step": "Trace the counter through the recursive calls and later calls without resetting it at each invocation."
+  },
+  "q_csx02_ese2024_cf66a9_32": {
+    "nudge": "Distinguish the stream type from a pointer to it.",
+    "step": "The standard header defines a stream type; a variable storing an open stream uses a pointer to that type."
+  },
+  "q_csx02_ese2024_cf66a9_33": {
+    "nudge": "Build the BST from its preorder sequence.",
+    "step": "The first key is the root. Insert each later key by comparison, then inspect the parent of the target node."
+  },
+  "q_csx02_ese2024_cf66a9_34": {
+    "nudge": "An inorder traversal of a BST is ordered.",
+    "step": "Use the BST property to arrange the distinct keys in ascending order, or reconstruct the tree from postorder to verify."
+  },
+  "q_csx02_ese2024_cf66a9_35": {
+    "nudge": "Convert the most deeply nested subexpressions first.",
+    "step": "Apply the specified operator precedence and associativity. In postfix, place each operator after its operands."
+  },
+  "q_csx02_ese2024_cf66a9_36": {
+    "nudge": "Trace array rows and null terminators.",
+    "step": "Each row is a fixed-size character array. Inspect which initialisers fill which rows and follow the indexing or pointer expressions in each print."
+  },
+  "q_csx02_ese2024_cf66a9_37": {
+    "nudge": "Structure members use a separate member namespace.",
+    "step": "Compare the scope of a member accessed through a structure with that of an ordinary variable in the enclosing scope."
+  },
+  "q_csx02_ese2024_cf66a9_38": {
+    "nudge": "Pointer arithmetic is relative to the pointed-to element.",
+    "step": "Locate $p=x+3$ first, then translate each expression into an array index before dereferencing."
+  },
+  "q_csx02_ese2024_cf66a9_39": {
+    "nudge": "Expand the macro as text before evaluating.",
+    "step": "Substitute the argument into $x*x$ exactly as written, then apply C operator precedence; missing parentheses may matter."
+  },
+  "q_csx02_ese2024_cf66a9_4": {
+    "nudge": "A full pass with no swaps conveys information about order.",
+    "step": "In bubble sort, compare what a no-swap pass says about adjacent elements. Check whether the stated algorithm includes an early-exit flag."
+  },
+  "q_csx02_ese2024_cf66a9_40": {
+    "nudge": "Character arithmetic uses integer character codes.",
+    "step": "Substitute the values of the character variables and evaluate each expression left to right. Check the output conversion specifiers."
+  },
+  "q_csx02_ese2024_cf66a9_41": {
+    "nudge": "The allocated object survives the function call.",
+    "step": "Trace the pointer returned by malloc, the value stored through it, and the caller dereference. Check allocation failure separately."
+  },
+  "q_csx02_ese2024_cf66a9_42": {
+    "nudge": "Trace the recursion for small arguments.",
+    "step": "Write the function as a recurrence using the loop and base case, then calculate intermediate values up to 6."
+  },
+  "q_csx02_ese2024_cf66a9_43": {
+    "nudge": "A scanset reads only matching leading characters.",
+    "step": "Inspect the characters allowed by $%[tea]$ and stop at the first input character outside that set."
+  },
+  "q_csx02_ese2024_cf66a9_44": {
+    "nudge": "Trace sscanf conversions from left to right.",
+    "step": "For each format specifier identify the consumed input and resulting stored value, including where whitespace matters."
+  },
+  "q_csx02_ese2024_cf66a9_45": {
+    "nudge": "sizeof on an array includes the terminator.",
+    "step": "Count all characters in each array initializer plus the terminating null character; distinguish array size from strlen."
+  },
+  "q_csx02_ese2024_cf66a9_5": {
+    "nudge": "Count comparisons separately for each sorting algorithm.",
+    "step": "Selection sort scans the remaining suffix each pass. In insertion sort, count comparisons or shifts for the specified input order."
+  },
+  "q_csx02_ese2024_cf66a9_6": {
+    "nudge": "Distinguish a structure object from a pointer.",
+    "step": "Use the dot operator for a structure variable and the arrow operator for a pointer to one."
+  },
+  "q_csx02_ese2024_cf66a9_7": {
+    "nudge": "strcmp reports equality with zero.",
+    "step": "Compare the characters in both strings, including the terminator, before evaluating the branch."
+  },
+  "q_csx02_ese2024_cf66a9_8": {
+    "nudge": "Array expressions decay to pointers to their first elements.",
+    "step": "For a one-dimensional array the element is an integer; for a two-dimensional array the first element is itself an array row."
+  },
+  "q_csx02_ese2024_cf66a9_9": {
+    "nudge": "The address-of operator requires an addressable object.",
+    "step": "Check each expression for a valid lvalue and distinguish a pointer to a constant object from the address of a literal."
+  },
+  "q_csx02_ese_311ef0_11": {
+    "nudge": "Trace the loop and the variable update.",
+    "step": "Record the state after each iteration, then consider whether the printed code actually contains a blank requiring completion."
+  },
+  "q_csx02_ese_311ef0_1_a": {
+    "nudge": "The loop scans until the null character.",
+    "step": "Count the characters in the literal, including spaces but excluding its terminating null, and compare this with the loop counter."
+  },
+  "q_csx02_ese_311ef0_1_b": {
+    "nudge": "The recursive routine swaps endpoints.",
+    "step": "Trace the first and last characters exchanged, then repeat for the inner substring until the base case."
+  },
+  "q_csx02_ese_311ef0_1_c": {
+    "nudge": "A stack removes the most recently pushed value.",
+    "step": "Write the stack after each operation and record the value returned at every pop."
+  },
+  "q_csx02_ese_311ef0_1_d": {
+    "nudge": "Track the argument length through recursive calls.",
+    "step": "Count the current call and determine how much shorter the string becomes in the recursive argument, stopping at the base case."
+  }
+}

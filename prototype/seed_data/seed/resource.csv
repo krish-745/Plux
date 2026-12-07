@@ -1,0 +1,10 @@
+# SAMPLE DATA
+id,title,format,source,description
+R1,Recursion visualised,video,open,Short videos tracing recursive calls
+R2,Graph problems practice set,practice,institute,Twenty graph problems with solutions
+R3,DP patterns notes,text,institute,Common dynamic programming patterns
+R4,SQL drills,practice,open,Interactive SQL exercises
+R5,Concurrency bugs explained,text,open,Classic races and how to fix them
+R6,System design primer,text,open,Overview of scalable system design
+R7,Mock interview kit,project,goal-prep,Timed mock interviews with rubrics
+R8,Product metrics casebook,text,goal-prep,Worked metric cases

@@ -1,0 +1,1643 @@
+{
+ "course": {
+  "id": "x_azure_architecture_architecture_center",
+  "name": "Azure Architecture Center (patterns, microservices)",
+  "url": null,
+  "licence": null,
+  "item": "azure_architecture:architecture-center"
+ },
+ "resources": [
+  {
+   "id": "r_0feae3e95241",
+   "title": "index",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/antipatterns/busy-database/index.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_0feae3e95241",
+   "covers": [
+    {
+     "skill": "x_query_optimization",
+     "w": 0.5
+    },
+    {
+     "skill": "sql_functions_procedures",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2925853a38b7",
+   "title": "index",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/antipatterns/busy-front-end/index.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_2925853a38b7",
+   "covers": [
+    {
+     "skill": "x_concurrency_multithreading",
+     "w": 0.6
+    },
+    {
+     "skill": "x_processes_and_threads",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d56b72717c39",
+   "title": "index",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/antipatterns/chatty-io/index.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_d56b72717c39",
+   "covers": [
+    {
+     "skill": "rpc",
+     "w": 0.5
+    },
+    {
+     "skill": "x_tcp_ip",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_065a666b7bbd",
+   "title": "index",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/antipatterns/extraneous-fetching/index.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_065a666b7bbd",
+   "covers": [
+    {
+     "skill": "sql_select_where",
+     "w": 0.5
+    },
+    {
+     "skill": "x_apis_pagination",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7be87ba0943d",
+   "title": "index",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/antipatterns/improper-instantiation/index.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_7be87ba0943d",
+   "covers": [
+    {
+     "skill": "singleton_pattern",
+     "w": 0.6
+    },
+    {
+     "skill": "x_memory_management",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7009f81bc26e",
+   "title": "index",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/antipatterns/index.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_7009f81bc26e",
+   "covers": [
+    {
+     "skill": "dc_performance_measurement",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5fc66847dbd1",
+   "title": "index",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/antipatterns/monolithic-persistence/index.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_5fc66847dbd1",
+   "covers": [
+    {
+     "skill": "database_models",
+     "w": 0.6
+    },
+    {
+     "skill": "nosql_data_models",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8840618498ee",
+   "title": "index",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/antipatterns/no-caching/index.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_8840618498ee",
+   "covers": [
+    {
+     "skill": "x_cache_aside",
+     "w": 0.5
+    },
+    {
+     "skill": "distributed_caching",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3525f37b6732",
+   "title": "noisy neighbor content",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/antipatterns/noisy-neighbor/noisy-neighbor-content.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_3525f37b6732",
+   "covers": [
+    {
+     "skill": "hypervisors_vm_management",
+     "w": 0.4
+    },
+    {
+     "skill": "cloud_principles",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_98feecb59e6f",
+   "title": "index",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/antipatterns/retry-storm/index.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_98feecb59e6f",
+   "covers": [
+    {
+     "skill": "x_circuit_breaker",
+     "w": 0.6
+    },
+    {
+     "skill": "x_rate_limiter",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_95da79849352",
+   "title": "index",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/antipatterns/synchronous-io/index.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_95da79849352",
+   "covers": [
+    {
+     "skill": "x_event_loop",
+     "w": 0.5
+    },
+    {
+     "skill": "x_promises_async_await",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8c92763134a9",
+   "title": "api design",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/best-practices/api-design.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_8c92763134a9",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.6
+    },
+    {
+     "skill": "x_api_versioning",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f24166836c86",
+   "title": "api implementation",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/best-practices/api-implementation.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f24166836c86",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.4
+    },
+    {
+     "skill": "x_api_versioning",
+     "w": 0.2
+    },
+    {
+     "skill": "x_observability_logging",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a81e7329f47c",
+   "title": "auto scaling",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/best-practices/auto-scaling.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_a81e7329f47c",
+   "covers": [
+    {
+     "skill": "x_horizontal_vs_vertical_scaling",
+     "w": 0.7
+    },
+    {
+     "skill": "x_stateless_services",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0846511664ef",
+   "title": "background jobs",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/best-practices/background-jobs.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_0846511664ef",
+   "covers": [
+    {
+     "skill": "x_message_queues_rabbitmq",
+     "w": 0.4
+    },
+    {
+     "skill": "x_processes_and_threads",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4be8dc346216",
+   "title": "caching",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/best-practices/caching.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_4be8dc346216",
+   "covers": [
+    {
+     "skill": "distributed_caching",
+     "w": 0.6
+    },
+    {
+     "skill": "x_ttl_and_eviction_lru",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_96c65342db62",
+   "title": "cdn content",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/best-practices/cdn-content.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_96c65342db62",
+   "covers": [
+    {
+     "skill": "x_cdn_edge_caching",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3acc4d3b5e0f",
+   "title": "host name preservation",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/best-practices/host-name-preservation.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_3acc4d3b5e0f",
+   "covers": [
+    {
+     "skill": "x_http_https",
+     "w": 0.5
+    },
+    {
+     "skill": "x_api_gateway",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1e7dfe3b0952",
+   "title": "message encode",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/best-practices/message-encode.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1e7dfe3b0952",
+   "covers": [
+    {
+     "skill": "message_passing_dc",
+     "w": 0.6
+    },
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7cf2e4d7be7a",
+   "title": "monitoring",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/best-practices/monitoring.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_7cf2e4d7be7a",
+   "covers": [
+    {
+     "skill": "x_observability_logging",
+     "w": 0.3
+    },
+    {
+     "skill": "x_observability_tracing",
+     "w": 0.3
+    },
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_31775d0a75ee",
+   "title": "transient faults",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/best-practices/transient-faults.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_31775d0a75ee",
+   "covers": [
+    {
+     "skill": "failure_detection_recovery",
+     "w": 0.5
+    },
+    {
+     "skill": "x_circuit_breaker",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d7e42a0d5613",
+   "title": "build for business",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/guide/design-principles/build-for-business.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_d7e42a0d5613",
+   "covers": [
+    {
+     "skill": "cloud_principles",
+     "w": 0.4
+    },
+    {
+     "skill": "cloud_economics_tco",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_47171ac5eb60",
+   "title": "design for evolution",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/guide/design-principles/design-for-evolution.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_47171ac5eb60",
+   "covers": [
+    {
+     "skill": "modular_design",
+     "w": 0.5
+    },
+    {
+     "skill": "coupling_cohesion",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1894a5a93f5f",
+   "title": "design for operations",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/guide/design-principles/design-for-operations.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1894a5a93f5f",
+   "covers": [
+    {
+     "skill": "x_observability_logging",
+     "w": 0.3
+    },
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.3
+    },
+    {
+     "skill": "x_log_analysis",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_496f057b0bdc",
+   "title": "identity",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/guide/design-principles/identity.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_496f057b0bdc",
+   "covers": [
+    {
+     "skill": "x_oauth_2_0",
+     "w": 0.4
+    },
+    {
+     "skill": "x_auth_sso",
+     "w": 0.4
+    },
+    {
+     "skill": "x_auth_jwt",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1f6dda8a76dc",
+   "title": "managed services",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/guide/design-principles/managed-services.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1f6dda8a76dc",
+   "covers": [
+    {
+     "skill": "cloud_deployment_models",
+     "w": 0.5
+    },
+    {
+     "skill": "public_cloud_services",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b7284fb20f61",
+   "title": "minimize coordination content",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/guide/design-principles/minimize-coordination-content.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_b7284fb20f61",
+   "covers": [
+    {
+     "skill": "x_consistency_models",
+     "w": 0.4
+    },
+    {
+     "skill": "distributed_system_characteristics",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cd83a71a33d7",
+   "title": "partition",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/guide/design-principles/partition.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_cd83a71a33d7",
+   "covers": [
+    {
+     "skill": "x_data_distribution_partitioning",
+     "w": 0.6
+    },
+    {
+     "skill": "x_data_distribution_sharding",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ee8341e9b02e",
+   "title": "redundancy",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/guide/design-principles/redundancy.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ee8341e9b02e",
+   "covers": [
+    {
+     "skill": "x_data_distribution_replication",
+     "w": 0.5
+    },
+    {
+     "skill": "replication_redundancy",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9ce648e420fe",
+   "title": "scale out",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/guide/design-principles/scale-out.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_9ce648e420fe",
+   "covers": [
+    {
+     "skill": "x_horizontal_vs_vertical_scaling",
+     "w": 0.6
+    },
+    {
+     "skill": "x_stateless_services",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_104e7d255975",
+   "title": "self healing",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/guide/design-principles/self-healing.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_104e7d255975",
+   "covers": [
+    {
+     "skill": "failure_detection_recovery",
+     "w": 0.5
+    },
+    {
+     "skill": "x_circuit_breaker",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_136e710599dd",
+   "title": "ci cd kubernetes",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/microservices/ci-cd-kubernetes.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_136e710599dd",
+   "covers": [
+    {
+     "skill": "x_orchestration_helm",
+     "w": 0.4
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b5008291da2a",
+   "title": "ci cd",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/microservices/ci-cd.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_b5008291da2a",
+   "covers": [
+    {
+     "skill": "x_ci_cd_jenkins",
+     "w": 0.4
+    },
+    {
+     "skill": "x_blue_green_deploys",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4eb2498959fd",
+   "title": "api design",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/microservices/design/api-design.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_4eb2498959fd",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.4
+    },
+    {
+     "skill": "x_api_versioning",
+     "w": 0.3
+    },
+    {
+     "skill": "rpc",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eb2dbbe0ab66",
+   "title": "compute options",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/microservices/design/compute-options.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_eb2dbbe0ab66",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    },
+    {
+     "skill": "kubernetes_orchestration",
+     "w": 0.3
+    },
+    {
+     "skill": "serverless",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_74a606ed4f51",
+   "title": "data considerations",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/microservices/design/data-considerations.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_74a606ed4f51",
+   "covers": [
+    {
+     "skill": "database_models",
+     "w": 0.4
+    },
+    {
+     "skill": "x_consistency_models",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_997eece91ca6",
+   "title": "gateway content",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/microservices/design/gateway-content.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_997eece91ca6",
+   "covers": [
+    {
+     "skill": "x_api_gateway",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b9bb832a96d8",
+   "title": "interservice communication content",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/microservices/design/interservice-communication-content.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_b9bb832a96d8",
+   "covers": [
+    {
+     "skill": "rpc",
+     "w": 0.4
+    },
+    {
+     "skill": "x_event_driven_design",
+     "w": 0.3
+    },
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3fe534a8996e",
+   "title": "orchestration content",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/microservices/design/orchestration-content.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_3fe534a8996e",
+   "covers": [
+    {
+     "skill": "kubernetes_orchestration",
+     "w": 0.7
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8a836ca10e54",
+   "title": "anti corruption layer",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/patterns/anti-corruption-layer.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_8a836ca10e54",
+   "covers": [
+    {
+     "skill": "x_design_patterns_adapter",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8c665e3e8cdd",
+   "title": "asynchronous request reply",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/patterns/asynchronous-request-reply.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_8c665e3e8cdd",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.4
+    },
+    {
+     "skill": "x_event_driven_design",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_28fecff098fc",
+   "title": "backends for frontends",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/patterns/backends-for-frontends.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_28fecff098fc",
+   "covers": [
+    {
+     "skill": "x_api_gateway",
+     "w": 0.5
+    },
+    {
+     "skill": "x_apis_graphql",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eb19852e710d",
+   "title": "cache aside content",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/patterns/cache-aside-content.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_eb19852e710d",
+   "covers": [
+    {
+     "skill": "x_cache_aside",
+     "w": 0.8
+    },
+    {
+     "skill": "x_write_through",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6f220430bea1",
+   "title": "choreography",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/patterns/choreography.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_6f220430bea1",
+   "covers": [
+    {
+     "skill": "x_event_driven_design",
+     "w": 0.5
+    },
+    {
+     "skill": "x_pub_sub",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d3e2e625c874",
+   "title": "circuit breaker",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/patterns/circuit-breaker.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_d3e2e625c874",
+   "covers": [
+    {
+     "skill": "x_circuit_breaker",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1d032e97b116",
+   "title": "compensating transaction",
+   "role": "teach",
+   "ord": 56,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/patterns/compensating-transaction.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1d032e97b116",
+   "covers": [
+    {
+     "skill": "x_saga_pattern",
+     "w": 0.7
+    },
+    {
+     "skill": "distributed_transactions_2pc",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fb88e5dd48d9",
+   "title": "competing consumers",
+   "role": "teach",
+   "ord": 57,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/patterns/competing-consumers.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_fb88e5dd48d9",
+   "covers": [
+    {
+     "skill": "x_message_queues_rabbitmq",
+     "w": 0.5
+    },
+    {
+     "skill": "x_round_robin",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0be221eb97bb",
+   "title": "compute resource consolidation",
+   "role": "teach",
+   "ord": 58,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/patterns/compute-resource-consolidation.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_0be221eb97bb",
+   "covers": [
+    {
+     "skill": "hypervisors_vm_management",
+     "w": 0.6
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3b43bdcdf4b1",
+   "title": "event sourcing",
+   "role": "teach",
+   "ord": 61,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/patterns/event-sourcing.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_3b43bdcdf4b1",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.5
+    },
+    {
+     "skill": "x_event_driven_design",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7116fa28f88f",
+   "title": "federated identity",
+   "role": "teach",
+   "ord": 63,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/patterns/federated-identity.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_7116fa28f88f",
+   "covers": [
+    {
+     "skill": "x_oauth_2_0",
+     "w": 0.5
+    },
+    {
+     "skill": "x_auth_sso",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_be4f444b2393",
+   "title": "gatekeeper",
+   "role": "teach",
+   "ord": 64,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/patterns/gatekeeper.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_be4f444b2393",
+   "covers": [
+    {
+     "skill": "x_api_gateway",
+     "w": 0.5
+    },
+    {
+     "skill": "x_owasp_top_10",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_20dcfa9f8e4c",
+   "title": "gateway aggregation",
+   "role": "teach",
+   "ord": 65,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/patterns/gateway-aggregation.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_20dcfa9f8e4c",
+   "covers": [
+    {
+     "skill": "x_api_gateway",
+     "w": 0.6
+    },
+    {
+     "skill": "x_apis_graphql",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_31e521cde80c",
+   "title": "gateway offloading",
+   "role": "teach",
+   "ord": 66,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/patterns/gateway-offloading.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_31e521cde80c",
+   "covers": [
+    {
+     "skill": "x_api_gateway",
+     "w": 0.5
+    },
+    {
+     "skill": "x_cryptography_tls",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e3cd793328cd",
+   "title": "gateway routing content",
+   "role": "teach",
+   "ord": 67,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/patterns/gateway-routing-content.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e3cd793328cd",
+   "covers": [
+    {
+     "skill": "x_api_gateway",
+     "w": 0.5
+    },
+    {
+     "skill": "x_l4_vs_l7",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_617d4db92021",
+   "title": "geodes",
+   "role": "teach",
+   "ord": 68,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/patterns/geodes.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_617d4db92021",
+   "covers": [
+    {
+     "skill": "x_cdn_edge_caching",
+     "w": 0.4
+    },
+    {
+     "skill": "x_data_distribution_replication",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_35ac592c9c8d",
+   "title": "health endpoint monitoring",
+   "role": "teach",
+   "ord": 69,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/patterns/health-endpoint-monitoring.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_35ac592c9c8d",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.6
+    },
+    {
+     "skill": "load_balancing",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0ed63fbfdc75",
+   "title": "index table",
+   "role": "teach",
+   "ord": 71,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/patterns/index-table.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_0ed63fbfdc75",
+   "covers": [
+    {
+     "skill": "x_b_tree_indexes",
+     "w": 0.6
+    },
+    {
+     "skill": "x_schema_design_denormalization",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f1bb3b85c541",
+   "title": "leader election",
+   "role": "teach",
+   "ord": 73,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/patterns/leader-election.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f1bb3b85c541",
+   "covers": [
+    {
+     "skill": "leader_election",
+     "w": 0.7
+    },
+    {
+     "skill": "zookeeper",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_54fc75954499",
+   "title": "materialized view",
+   "role": "teach",
+   "ord": 74,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/patterns/materialized-view.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_54fc75954499",
+   "covers": [
+    {
+     "skill": "x_schema_design_denormalization",
+     "w": 0.5
+    },
+    {
+     "skill": "x_query_optimization",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6fbae9e2bb65",
+   "title": "messaging bridge content",
+   "role": "teach",
+   "ord": 75,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/patterns/messaging-bridge-content.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_6fbae9e2bb65",
+   "covers": [
+    {
+     "skill": "middleware_distributed_objects",
+     "w": 0.4
+    },
+    {
+     "skill": "x_message_queues_rabbitmq",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5de308dcb133",
+   "title": "priority queue",
+   "role": "teach",
+   "ord": 77,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/patterns/priority-queue.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_5de308dcb133",
+   "covers": [
+    {
+     "skill": "x_message_queues_rabbitmq",
+     "w": 0.5
+    },
+    {
+     "skill": "x_data_structures",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9befd52fa6a5",
+   "title": "publisher subscriber",
+   "role": "teach",
+   "ord": 78,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/patterns/publisher-subscriber.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_9befd52fa6a5",
+   "covers": [
+    {
+     "skill": "x_pub_sub",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9ce566aa87c5",
+   "title": "queue based load leveling",
+   "role": "teach",
+   "ord": 80,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/patterns/queue-based-load-leveling.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_9ce566aa87c5",
+   "covers": [
+    {
+     "skill": "x_message_queues_rabbitmq",
+     "w": 0.6
+    },
+    {
+     "skill": "x_event_driven_design",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5b251a8cbbd9",
+   "title": "rate limiting pattern",
+   "role": "teach",
+   "ord": 81,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/patterns/rate-limiting-pattern.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_5b251a8cbbd9",
+   "covers": [
+    {
+     "skill": "x_rate_limiter",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_12127b87ee98",
+   "title": "saga",
+   "role": "teach",
+   "ord": 83,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/patterns/saga.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_12127b87ee98",
+   "covers": [
+    {
+     "skill": "x_saga_pattern",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d1cae7036cbc",
+   "title": "scheduler agent supervisor",
+   "role": "teach",
+   "ord": 84,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/patterns/scheduler-agent-supervisor.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_d1cae7036cbc",
+   "covers": [
+    {
+     "skill": "x_saga_pattern",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3d16aa6af26e",
+   "title": "sharding",
+   "role": "teach",
+   "ord": 86,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/patterns/sharding.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_3d16aa6af26e",
+   "covers": [
+    {
+     "skill": "x_data_distribution_sharding",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_69866258fdbb",
+   "title": "static content hosting",
+   "role": "teach",
+   "ord": 88,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/patterns/static-content-hosting.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_69866258fdbb",
+   "covers": [
+    {
+     "skill": "x_cloud_s3",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_38a0a8fcfbdb",
+   "title": "throttling",
+   "role": "teach",
+   "ord": 90,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/patterns/throttling.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_38a0a8fcfbdb",
+   "covers": [
+    {
+     "skill": "x_rate_limiter",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_55f8888665d9",
+   "title": "valet key content",
+   "role": "teach",
+   "ord": 91,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/patterns/valet-key-content.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_55f8888665d9",
+   "covers": [
+    {
+     "skill": "x_token_security",
+     "w": 0.5
+    },
+    {
+     "skill": "x_cloud_s3",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5d2c1d8f11ff",
+   "title": "patterns",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/microservices/design/patterns.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_5d2c1d8f11ff",
+   "covers": [
+    {
+     "skill": "software_architecture_styles",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bd12067be8dc",
+   "title": "index",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/microservices/design/index.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_bd12067be8dc",
+   "covers": [
+    {
+     "skill": "software_architecture_styles",
+     "w": 0.7
+    },
+    {
+     "skill": "public_cloud_services",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

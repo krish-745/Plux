@@ -1,0 +1,183 @@
+{
+ "course_id": "MEX50",
+ "course_name": "Micro-manufacturing",
+ "course_type": "DE",
+ "semester": 8,
+ "ltpc": "3-0-0-3",
+ "credits": 3,
+ "topics": [
+  {
+   "id": "introduction_micro_manufacturing",
+   "name": "Introduction to micro-manufacturing",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "micro_manufacturing_definition_need",
+     "name": "Definition and need for micro-manufacturing",
+     "source": "syllabus"
+    },
+    {
+     "id": "micro_component_applications",
+     "name": "Applications of micro-manufactured components",
+     "source": "syllabus"
+    },
+    {
+     "id": "size_effect_micro_scale",
+     "name": "Size effect: how material behaviour changes at micro scale",
+     "source": "syllabus"
+    },
+    {
+     "id": "micro_process_classification",
+     "name": "Classifying micro-manufacturing processes",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "micro_machining_mechanical_abrasive",
+   "name": "Micro-machining processes: mechanical and abrasive",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "micro_milling_tools_technique",
+     "name": "Micro-milling tools and technique",
+     "source": "syllabus",
+     "requires": [
+      "taylor_tool_life_economics"
+     ]
+    },
+    {
+     "id": "micro_drilling_technique",
+     "name": "Micro-drilling compared with macro-drilling",
+     "source": "syllabus"
+    },
+    {
+     "id": "diamond_micro_machining",
+     "name": "Diamond micro-machining of micro-features",
+     "source": "syllabus"
+    },
+    {
+     "id": "micro_diamond_grinding",
+     "name": "Micro-grinding with diamond wheels",
+     "source": "syllabus"
+    },
+    {
+     "id": "ultrasonic_micro_machining",
+     "name": "Ultrasonic micro-machining with an abrasive slurry",
+     "source": "syllabus"
+    },
+    {
+     "id": "abrasive_micro_finishing",
+     "name": "Abrasive micro-finishing of micro-features",
+     "source": "syllabus",
+     "requires": [
+      "honing_lapping_finish"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "micro_machining_thermal_electrochemical_beam",
+   "name": "Micro-machining processes: thermal, electrochemical and beam",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "micro_edm_spark_erosion",
+     "name": "Micro-EDM: material removal by spark erosion",
+     "source": "syllabus"
+    },
+    {
+     "id": "laser_beam_micro_machining",
+     "name": "Laser beam micro-machining: ablation and thermal effects",
+     "source": "syllabus"
+    },
+    {
+     "id": "micro_ecm_anodic_dissolution",
+     "name": "Micro-ECM: material removal by anodic dissolution",
+     "source": "syllabus",
+     "requires": [
+      "basic_electrochemistry"
+     ]
+    },
+    {
+     "id": "electron_beam_micro_machining",
+     "name": "Electron beam micro-machining in vacuum",
+     "source": "syllabus"
+    },
+    {
+     "id": "focused_ion_beam_milling",
+     "name": "Focused ion-beam milling of micro-features",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "micro_fabrication_deposition",
+   "name": "Micro-fabrication using deposition techniques",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "epitaxial_growth_thin_layers",
+     "name": "Epitaxial growth of thin crystalline layers",
+     "source": "syllabus"
+    },
+    {
+     "id": "sputter_deposition_thin_films",
+     "name": "Sputter deposition of thin films",
+     "source": "syllabus"
+    },
+    {
+     "id": "cvd_thin_films",
+     "name": "Chemical vapour deposition (CVD) of thin films",
+     "source": "syllabus"
+    },
+    {
+     "id": "liga_lithography_microfabrication",
+     "name": "LIGA lithography-based micro-fabrication",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "sensors_actuators_metrology_micro",
+   "name": "Sensors, actuators and metrology for micro-manufacturing",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "micro_sensors_process_monitoring",
+     "name": "Micro-sensors for monitoring micro-manufacturing processes",
+     "source": "syllabus"
+    },
+    {
+     "id": "micro_actuators_electromechanical",
+     "name": "Micro-actuators that convert electrical energy into motion",
+     "source": "syllabus",
+     "requires": [
+      "electromechanical_conversion"
+     ]
+    },
+    {
+     "id": "micro_dimensional_metrology",
+     "name": "Dimensional metrology of micro-features",
+     "source": "syllabus",
+     "requires": [
+      "static_accuracy_precision"
+     ]
+    },
+    {
+     "id": "micro_surface_quality_assessment",
+     "name": "Assessing surface roughness and quality of micro-scale products",
+     "source": "syllabus"
+    },
+    {
+     "id": "micro_measurement_uncertainty",
+     "name": "Measurement uncertainty at micro scale",
+     "source": "inferred",
+     "requires": [
+      "uncertainty_propagation_expression"
+     ]
+    }
+   ]
+  }
+ ]
+}

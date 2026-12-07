@@ -1,0 +1,305 @@
+{
+  "label": {
+    "value": "UPSC prelims mock",
+    "source": "docs/prd_v2/03g-studio-and-deep-goals.md (SCO-16)",
+    "chosen_because": "The prelims is the first gate of the civil services goal."
+  },
+  "time_limit_s": {
+    "value": 14400,
+    "source": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+    "chosen_because": "Two papers of two hours each, as in the 2026 notice."
+  },
+  "level_bearing": {
+    "value": true,
+    "source": "docs/prd_v2/03g-studio-and-deep-goals.md (SCO-16)",
+    "chosen_because": "Both papers are keyed MCQs that the server scores; supply gaps show as short slots."
+  },
+  "sections": {
+    "value": [
+      {
+        "name": {
+          "value": "General Studies Paper I",
+          "source": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+          "chosen_because": "Paper I of the prelims."
+        },
+        "modality": {
+          "value": "objective",
+          "source": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+          "chosen_because": "Objective MCQs with four options, server-scored."
+        },
+        "time_limit_s": {
+          "value": 7200,
+          "source": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+          "chosen_because": "Two hours."
+        },
+        "slots": {
+          "value": [
+            {
+              "item_count": 100,
+              "marks": 2,
+              "formats": [
+                "mcq"
+              ],
+              "negative_fraction_by_format": {
+                "mcq": "1/3"
+              }
+            }
+          ],
+          "source": "https://www.upsc.gov.in/uploads/2026/07/QP_CSP_2026_GENERAL_STUDIES_PAPER-I_25052026.pdf",
+          "chosen_because": "100 items for 200 marks (test booklet); one-third of a question's marks off per wrong answer (notice)."
+        },
+        "topic_quotas": {
+          "value": {
+            "group_by": "named",
+            "groups": {
+              "ups_l1_history_culture": [
+                "ups_ancient_india",
+                "ups_medieval_india",
+                "ups_colonial_rule",
+                "ups_freedom_struggle",
+                "ups_post_independence",
+                "ups_architecture_sculpture",
+                "ups_performing_arts_literature",
+                "ups_world_history_revolutions",
+                "ups_migration_diaspora"
+              ],
+              "ups_l1_geography": [
+                "ups_geomorphology",
+                "ups_climatology",
+                "ups_oceanography",
+                "ups_indian_physiography",
+                "ups_resources_distribution",
+                "ups_mapping_locations"
+              ],
+              "ups_l1_polity": [
+                "ups_constitution_making",
+                "ups_fundamental_rights_dpsp",
+                "ups_basic_structure",
+                "ups_parliament_legislation",
+                "ups_executive_judiciary",
+                "ups_federalism",
+                "ups_constitutional_bodies",
+                "ups_rti_accountability",
+                "ups_civil_services_role",
+                "ups_comparative_politics"
+              ],
+              "ups_l1_economy": [
+                "ups_national_income",
+                "ups_inflation_money",
+                "ups_is_lm_policy",
+                "ups_budget_deficits",
+                "ups_taxation",
+                "ups_fiscal_federalism",
+                "ups_public_goods_externalities",
+                "ups_development_measurement",
+                "ups_agriculture_food",
+                "ups_infrastructure_investment",
+                "ups_external_sector"
+              ],
+              "ups_l1_environment": [
+                "ups_ecosystems",
+                "ups_biodiversity_conservation",
+                "ups_climate_science",
+                "ups_climate_agreements",
+                "ups_carbon_pricing",
+                "ups_land_water_food",
+                "ups_disaster_management"
+              ],
+              "ups_l1_science_tech": [
+                "ups_space_technology",
+                "ups_biotech_health",
+                "ups_it_cyber",
+                "ups_energy_technology"
+              ],
+              "ups_l1_society": [
+                "ups_demography",
+                "ups_caste_secularism",
+                "ups_urbanisation",
+                "ups_welfare_schemes",
+                "ups_poverty_targeting",
+                "ups_vulnerable_sections"
+              ],
+              "ups_l1_ir_security": [
+                "ups_ir_theory",
+                "ups_india_foreign_policy",
+                "ups_groupings_institutions",
+                "ups_security_challenges",
+                "ups_money_laundering_cyber"
+              ],
+              "ups_l1_ethics": [
+                "ups_normative_ethics",
+                "ups_moral_thinkers",
+                "ups_integrity_probity",
+                "ups_whistleblowing",
+                "ups_emotional_intelligence",
+                "ups_ethics_case_studies"
+              ],
+              "ups_l1_strategy": [
+                "ups_official_sources",
+                "ups_exam_pattern_strategy",
+                "ups_mcq_technique"
+              ]
+            },
+            "units": [
+              "ups_ancient_india",
+              "ups_medieval_india",
+              "ups_colonial_rule",
+              "ups_freedom_struggle",
+              "ups_post_independence",
+              "ups_architecture_sculpture",
+              "ups_performing_arts_literature",
+              "ups_world_history_revolutions",
+              "ups_migration_diaspora",
+              "ups_geomorphology",
+              "ups_climatology",
+              "ups_oceanography",
+              "ups_indian_physiography",
+              "ups_resources_distribution",
+              "ups_mapping_locations",
+              "ups_constitution_making",
+              "ups_fundamental_rights_dpsp",
+              "ups_basic_structure",
+              "ups_parliament_legislation",
+              "ups_executive_judiciary",
+              "ups_federalism",
+              "ups_constitutional_bodies",
+              "ups_rti_accountability",
+              "ups_civil_services_role",
+              "ups_comparative_politics",
+              "ups_national_income",
+              "ups_inflation_money",
+              "ups_is_lm_policy",
+              "ups_budget_deficits",
+              "ups_taxation",
+              "ups_fiscal_federalism",
+              "ups_public_goods_externalities",
+              "ups_development_measurement",
+              "ups_agriculture_food",
+              "ups_infrastructure_investment",
+              "ups_external_sector",
+              "ups_ecosystems",
+              "ups_biodiversity_conservation",
+              "ups_climate_science",
+              "ups_climate_agreements",
+              "ups_carbon_pricing",
+              "ups_land_water_food",
+              "ups_disaster_management",
+              "ups_space_technology",
+              "ups_biotech_health",
+              "ups_it_cyber",
+              "ups_energy_technology",
+              "ups_demography",
+              "ups_caste_secularism",
+              "ups_urbanisation",
+              "ups_welfare_schemes",
+              "ups_poverty_targeting",
+              "ups_vulnerable_sections",
+              "ups_ir_theory",
+              "ups_india_foreign_policy",
+              "ups_groupings_institutions",
+              "ups_security_challenges",
+              "ups_money_laundering_cyber",
+              "ups_normative_ethics",
+              "ups_moral_thinkers",
+              "ups_integrity_probity",
+              "ups_whistleblowing",
+              "ups_emotional_intelligence",
+              "ups_ethics_case_studies",
+              "ups_official_sources",
+              "ups_exam_pattern_strategy",
+              "ups_mcq_technique"
+            ],
+            "option_count": 4
+          },
+          "source": "kg/upsc/goals.json",
+          "chosen_because": "Seats follow the goal's skill weights, grouped by GS area."
+        },
+        "band_mix": {
+          "value": null,
+          "source": "https://www.upsc.gov.in/uploads/2026/07/QP_CSP_2026_GENERAL_STUDIES_PAPER-I_25052026.pdf",
+          "chosen_because": "The real paper mixes difficulty without fixed bands."
+        },
+        "navigation": {
+          "value": "free",
+          "source": "https://www.upsc.gov.in/uploads/2026/07/QP_CSP_2026_GENERAL_STUDIES_PAPER-I_25052026.pdf",
+          "chosen_because": "Candidates may answer in any order."
+        }
+      },
+      {
+        "name": {
+          "value": "CSAT Paper II (qualifying)",
+          "source": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+          "chosen_because": "Paper II of the prelims; qualifying at 33%."
+        },
+        "modality": {
+          "value": "objective",
+          "source": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+          "chosen_because": "Objective MCQs with four options, server-scored."
+        },
+        "time_limit_s": {
+          "value": 7200,
+          "source": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+          "chosen_because": "Two hours."
+        },
+        "slots": {
+          "value": [
+            {
+              "item_count": 80,
+              "marks": 2.5,
+              "formats": [
+                "mcq"
+              ],
+              "negative_fraction_by_format": {
+                "mcq": "1/3"
+              }
+            }
+          ],
+          "source": "https://www.upsc.gov.in/uploads/2026/07/QP_CSP_2026_GENERAL_STUDIES_PAPER-II_25052026.pdf",
+          "chosen_because": "80 items for 200 marks (test booklet); one-third of a question's marks off per wrong answer (notice)."
+        },
+        "topic_quotas": {
+          "value": {
+            "group_by": "unit",
+            "units": [
+              "ups_percentages_ratios",
+              "ups_rates_work_time",
+              "ups_counting",
+              "ups_data_interpretation",
+              "ups_reading_inference",
+              "ups_argument_assumptions",
+              "ups_logical_puzzles"
+            ],
+            "option_count": 4
+          },
+          "source": "kg/upsc/goals.json",
+          "chosen_because": "Comprehension, reasoning and numeracy units of the CSAT area."
+        },
+        "band_mix": {
+          "value": null,
+          "source": "https://www.upsc.gov.in/uploads/2026/07/QP_CSP_2026_GENERAL_STUDIES_PAPER-II_25052026.pdf",
+          "chosen_because": "The real paper mixes difficulty without fixed bands."
+        },
+        "navigation": {
+          "value": "free",
+          "source": "https://www.upsc.gov.in/uploads/2026/07/QP_CSP_2026_GENERAL_STUDIES_PAPER-II_25052026.pdf",
+          "chosen_because": "Candidates may answer in any order."
+        },
+        "qualifying_percent": {
+          "value": 33,
+          "source": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+          "chosen_because": "Paper II only qualifies; it is not added to the merit score."
+        }
+      }
+    ],
+    "source": "kg/upsc/ext/areas.json",
+    "chosen_because": "Prelims Paper I and Paper II."
+  },
+  "practice": {
+    "value": [
+      "Mains answer writing (M23)",
+      "Essay"
+    ],
+    "source": "docs/prd_v2/03g-studio-and-deep-goals.md (SCO-16)",
+    "chosen_because": "Written answers stay Practised until people mark them (T196)."
+  }
+}

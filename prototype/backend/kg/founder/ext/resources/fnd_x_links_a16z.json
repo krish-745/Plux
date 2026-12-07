@@ -1,0 +1,38 @@
+{
+ "course": {
+  "id": "fnd_x_links_a16z",
+  "name": "a16z (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:a16z"
+ },
+ "resources": [
+  {
+   "id": "fnd_r_cd9dded42e54",
+   "title": "a16z: 16 Startup Metrics",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://a16z.com/16-startup-metrics/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fnd_unit_economics_cac",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_unit_economics_ltv",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_burn_rate_and_runway",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

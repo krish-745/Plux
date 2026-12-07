@@ -1,0 +1,1140 @@
+{
+ "course": {
+  "id": "x_go_docs_website",
+  "name": "Go documentation (go.dev/doc)",
+  "url": null,
+  "licence": null,
+  "item": "go_docs:website"
+ },
+ "resources": [
+  {
+   "id": "r_8f5ff5a04485",
+   "title": "race detector",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/articles/race_detector.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_8f5ff5a04485",
+   "covers": [
+    {
+     "skill": "x_race_conditions",
+     "w": 0.7
+    },
+    {
+     "skill": "x_concurrency_multithreading",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9912534a3137",
+   "title": "index",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/articles/wiki/index.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_9912534a3137",
+   "covers": [
+    {
+     "skill": "x_http_https",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7923d284dd6d",
+   "title": "build cover",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/build-cover.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_7923d284dd6d",
+   "covers": [
+    {
+     "skill": "x_testing_integration",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c6785a747499",
+   "title": "comment",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/comment.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c6785a747499",
+   "covers": [
+    {
+     "skill": "x_process_documentation",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c71ef831003d",
+   "title": "cancel operations",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/database/cancel-operations.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c71ef831003d",
+   "covers": [
+    {
+     "skill": "x_go_goroutines",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7d33ffb19044",
+   "title": "change data",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/database/change-data.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_7d33ffb19044",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3e8e4ee10717",
+   "title": "execute transactions",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/database/execute-transactions.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_3e8e4ee10717",
+   "covers": [
+    {
+     "skill": "acid_properties",
+     "w": 0.6
+    },
+    {
+     "skill": "x_indexing_and_transactions_locking",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8335626ef100",
+   "title": "index",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/database/index.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_8335626ef100",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    },
+    {
+     "skill": "x_relational_dbs_postgresql",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_37854cb2a8e7",
+   "title": "prepared statements",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/database/prepared-statements.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_37854cb2a8e7",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_02e399c4e8b9",
+   "title": "querying",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/database/querying.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_02e399c4e8b9",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b8dac8aa9f02",
+   "title": "sql injection",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/database/sql-injection.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_b8dac8aa9f02",
+   "covers": [
+    {
+     "skill": "x_sql_injection",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a1ea48119406",
+   "title": "diagnostics",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/diagnostics.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_a1ea48119406",
+   "covers": [
+    {
+     "skill": "x_debugging_profilers",
+     "w": 0.6
+    },
+    {
+     "skill": "x_observability_tracing",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9c6259ceaec3",
+   "title": "effective go",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/effective_go.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_9c6259ceaec3",
+   "covers": [
+    {
+     "skill": "x_go_interfaces",
+     "w": 0.3
+    },
+    {
+     "skill": "x_go_channels",
+     "w": 0.2
+    },
+    {
+     "skill": "x_go_goroutines",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8ae1b5b7e534",
+   "title": "gc guide",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/gc-guide.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_8ae1b5b7e534",
+   "covers": [
+    {
+     "skill": "x_memory_management",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c4f4e2be929b",
+   "title": "gdb",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/gdb.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c4f4e2be929b",
+   "covers": [
+    {
+     "skill": "x_debugging_debuggers",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_63a0b61595f6",
+   "title": "go1.18",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/go1.18.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_63a0b61595f6",
+   "covers": [
+    {
+     "skill": "x_type_system",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d5ea155f2573",
+   "title": "add a test",
+   "role": "teach",
+   "ord": 113,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/tutorial/add-a-test.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_d5ea155f2573",
+   "covers": [
+    {
+     "skill": "x_testing_unit",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3342ff17a8b0",
+   "title": "web service gin",
+   "role": "teach",
+   "ord": 129,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/tutorial/web-service-gin.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_3342ff17a8b0",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_006b82bedadb",
+   "title": "database access",
+   "role": "teach",
+   "ord": 117,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/tutorial/database-access.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_006b82bedadb",
+   "covers": [
+    {
+     "skill": "x_go_interfaces",
+     "w": 0.35
+    },
+    {
+     "skill": "modular_design",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0d0ba363e021",
+   "title": "managing dependencies",
+   "role": "teach",
+   "ord": 84,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/modules/managing-dependencies.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_0d0ba363e021",
+   "covers": [
+    {
+     "skill": "x_go_interfaces",
+     "w": 0.2
+    },
+    {
+     "skill": "modular_design",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_10e61d7f5009",
+   "title": "handle errors",
+   "role": "teach",
+   "ord": 124,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/tutorial/handle-errors.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_10e61d7f5009",
+   "covers": [
+    {
+     "skill": "exceptions",
+     "w": 0.6
+    },
+    {
+     "skill": "x_go_interfaces",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_207de8898cef",
+   "title": "compile install",
+   "role": "teach",
+   "ord": 115,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/tutorial/compile-install.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_207de8898cef",
+   "covers": [
+    {
+     "skill": "x_go_interfaces",
+     "w": 0.4
+    },
+    {
+     "skill": "modular_design",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2c0ef735c9c7",
+   "title": "code",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/code.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_2c0ef735c9c7",
+   "covers": [
+    {
+     "skill": "modular_design",
+     "w": 0.4
+    },
+    {
+     "skill": "programming_paradigms_overview",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_36017dd3a399",
+   "title": "policy",
+   "role": "teach",
+   "ord": 99,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/security/policy.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_36017dd3a399",
+   "covers": [
+    {
+     "skill": "risk_management",
+     "w": 0.45
+    },
+    {
+     "skill": "software_reliability",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3cf064a34e84",
+   "title": "layout",
+   "role": "teach",
+   "ord": 82,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/modules/layout.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_3cf064a34e84",
+   "covers": [
+    {
+     "skill": "x_go_interfaces",
+     "w": 0.25
+    },
+    {
+     "skill": "modular_design",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4991323de780",
+   "title": "workspaces",
+   "role": "teach",
+   "ord": 130,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/tutorial/workspaces.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_4991323de780",
+   "covers": [
+    {
+     "skill": "x_go_interfaces",
+     "w": 0.3
+    },
+    {
+     "skill": "modular_design",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_544c86d91896",
+   "title": "open handle",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/database/open-handle.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_544c86d91896",
+   "covers": [
+    {
+     "skill": "x_go_goroutines",
+     "w": 0.3
+    },
+    {
+     "skill": "x_go_channels",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_57d52ce73fb1",
+   "title": "database",
+   "role": "teach",
+   "ord": 102,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/security/vuln/database.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_57d52ce73fb1",
+   "covers": [
+    {
+     "skill": "x_go_interfaces",
+     "w": 0.4
+    },
+    {
+     "skill": "modular_design",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5f419cbb7776",
+   "title": "toolchain",
+   "role": "teach",
+   "ord": 111,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/toolchain.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_5f419cbb7776",
+   "covers": [
+    {
+     "skill": "x_go_interfaces",
+     "w": 0.25
+    },
+    {
+     "skill": "modular_design",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6517f5eb2bc7",
+   "title": "govulncheck",
+   "role": "teach",
+   "ord": 122,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/tutorial/govulncheck.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_6517f5eb2bc7",
+   "covers": [
+    {
+     "skill": "risk_management",
+     "w": 0.4
+    },
+    {
+     "skill": "software_reliability",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8119036dcc03",
+   "title": "greetings multiple people",
+   "role": "teach",
+   "ord": 123,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/tutorial/greetings-multiple-people.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_8119036dcc03",
+   "covers": [
+    {
+     "skill": "x_go_interfaces",
+     "w": 0.5
+    },
+    {
+     "skill": "modular_design",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_91f902e95484",
+   "title": "fuzz",
+   "role": "teach",
+   "ord": 118,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/tutorial/fuzz.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_91f902e95484",
+   "covers": [
+    {
+     "skill": "tdd",
+     "w": 0.45
+    },
+    {
+     "skill": "testing_levels",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_925a2b840ebf",
+   "title": "pgo",
+   "role": "teach",
+   "ord": 91,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/pgo.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_925a2b840ebf",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.35
+    },
+    {
+     "skill": "software_reliability",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9951ede23629",
+   "title": "random greeting",
+   "role": "teach",
+   "ord": 128,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/tutorial/random-greeting.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_9951ede23629",
+   "covers": [
+    {
+     "skill": "x_go_interfaces",
+     "w": 0.5
+    },
+    {
+     "skill": "modular_design",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9bb5bed860a7",
+   "title": "json",
+   "role": "teach",
+   "ord": 126,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/tutorial/json.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_9bb5bed860a7",
+   "covers": [
+    {
+     "skill": "x_go_interfaces",
+     "w": 0.65
+    },
+    {
+     "skill": "x_type_system",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9edc5cfdd586",
+   "title": "managing source",
+   "role": "teach",
+   "ord": 85,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/modules/managing-source.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_9edc5cfdd586",
+   "covers": [
+    {
+     "skill": "x_go_interfaces",
+     "w": 0.2
+    },
+    {
+     "skill": "modular_design",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9f1184cde643",
+   "title": "best practices",
+   "role": "teach",
+   "ord": 93,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/security/best-practices.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_9f1184cde643",
+   "covers": [
+    {
+     "skill": "modular_design",
+     "w": 0.25
+    },
+    {
+     "skill": "software_architecture_styles",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_af1f86126664",
+   "title": "go command",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/articles/go_command.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_af1f86126664",
+   "covers": [
+    {
+     "skill": "modular_design",
+     "w": 0.4
+    },
+    {
+     "skill": "programming_paradigms_overview",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b0173a57e407",
+   "title": "govulncheck ide",
+   "role": "teach",
+   "ord": 121,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/tutorial/govulncheck-ide.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_b0173a57e407",
+   "covers": [
+    {
+     "skill": "risk_management",
+     "w": 0.3
+    },
+    {
+     "skill": "version_control_git",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b01eeb7a552c",
+   "title": "publishing",
+   "role": "teach",
+   "ord": 87,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/modules/publishing.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_b01eeb7a552c",
+   "covers": [
+    {
+     "skill": "x_go_interfaces",
+     "w": 0.2
+    },
+    {
+     "skill": "modular_design",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b536e0961890",
+   "title": "developing",
+   "role": "teach",
+   "ord": 80,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/modules/developing.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_b536e0961890",
+   "covers": [
+    {
+     "skill": "x_go_goroutines",
+     "w": 0.2
+    },
+    {
+     "skill": "x_go_channels",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_be1149342ca7",
+   "title": "cmd",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/cmd.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_be1149342ca7",
+   "covers": [
+    {
+     "skill": "modular_design",
+     "w": 0.4
+    },
+    {
+     "skill": "programming_paradigms_overview",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c0af88c4644c",
+   "title": "manage connections",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/database/manage-connections.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c0af88c4644c",
+   "covers": [
+    {
+     "skill": "x_go_goroutines",
+     "w": 0.35
+    },
+    {
+     "skill": "x_go_channels",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c15398a80cb6",
+   "title": "generics",
+   "role": "teach",
+   "ord": 119,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/tutorial/generics.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c15398a80cb6",
+   "covers": [
+    {
+     "skill": "generics_templates",
+     "w": 0.65
+    },
+    {
+     "skill": "x_type_system",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c58e1f16eb68",
+   "title": "threat model",
+   "role": "teach",
+   "ord": 100,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/security/threat-model.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c58e1f16eb68",
+   "covers": [
+    {
+     "skill": "risk_management",
+     "w": 0.571429
+    },
+    {
+     "skill": "software_reliability",
+     "w": 0.190476
+    },
+    {
+     "skill": "hardware_security",
+     "w": 0.238095
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_df2ca902ebe7",
+   "title": "faq",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/faq.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_df2ca902ebe7",
+   "covers": [
+    {
+     "skill": "x_go_interfaces",
+     "w": 0.3
+    },
+    {
+     "skill": "x_type_system",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e15097929f14",
+   "title": "call module code",
+   "role": "teach",
+   "ord": 114,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/tutorial/call-module-code.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e15097929f14",
+   "covers": [
+    {
+     "skill": "x_go_interfaces",
+     "w": 0.4
+    },
+    {
+     "skill": "x_go_goroutines",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e6480b5ffa9e",
+   "title": "telemetry",
+   "role": "teach",
+   "ord": 110,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/telemetry.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e6480b5ffa9e",
+   "covers": [
+    {
+     "skill": "risk_management",
+     "w": 0.3
+    },
+    {
+     "skill": "software_reliability",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e86bbbcbb07d",
+   "title": "create module",
+   "role": "teach",
+   "ord": 116,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/tutorial/create-module.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e86bbbcbb07d",
+   "covers": [
+    {
+     "skill": "x_go_interfaces",
+     "w": 0.4
+    },
+    {
+     "skill": "modular_design",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ea40d05dca4a",
+   "title": "jsonv2 migration",
+   "role": "teach",
+   "ord": 78,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/jsonv2-migration.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ea40d05dca4a",
+   "covers": [
+    {
+     "skill": "x_go_interfaces",
+     "w": 0.4
+    },
+    {
+     "skill": "x_type_system",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f2d3e578640d",
+   "title": "gomod ref",
+   "role": "teach",
+   "ord": 81,
+   "url": "https://github.com/golang/website/blob/9d2e951dbfa18c495ec14086916e413e3554dea8/_content/doc/modules/gomod-ref.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f2d3e578640d",
+   "covers": [
+    {
+     "skill": "x_go_interfaces",
+     "w": 0.3
+    },
+    {
+     "skill": "x_go_goroutines",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

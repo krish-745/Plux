@@ -1,0 +1,113 @@
+/* Today (the wires' Trail, Today): the trail down the left with each card's note beside it, tonight held at the right. */
+.pl-today { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 48px; align-items: start; margin-top: 36px; }
+.pl-today-trail { min-width: 0; }
+
+/* the trail draws itself when you arrive: walked first, then the stretch ahead */
+.pl-line path.draw { stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: pl-draw 520ms var(--m-out) forwards; animation-delay: calc(200ms + var(--pl-i) * 120ms); }
+@keyframes pl-draw { to { stroke-dashoffset: 0; } }
+/* the line, one grammar: walked is solid, ahead is dashed and dims with each card, the last stretch is dots.
+   Hover a card ahead and the dashes from you to it light up: how far it is, in steps. */
+.pl-today-trail { --pl-to: 0; }
+.pl-today-trail:has(.pl-at[data-k="3"]:hover) { --pl-to: 3; }
+.pl-today-trail:has(.pl-at[data-k="4"]:hover) { --pl-to: 4; }
+.pl-today-trail:has(.pl-at[data-k="5"]:hover) { --pl-to: 5; }
+.pl-today-trail .pl-line .walked { stroke: rgb(var(--paper-rgb) / 0.72); stroke-width: 4; stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+.pl-today-trail .pl-line .ahead { --pl-lit: clamp(0, var(--pl-to) - var(--pl-k), 1); stroke: rgb(var(--paper-rgb) / calc(0.26 - var(--pl-d) * 0.06 + var(--pl-lit) * 0.46)); stroke-width: 4; stroke-dasharray: 7 10;
+  animation: pl-ahead 420ms var(--m-out) both; animation-delay: calc(1000ms + var(--pl-d) * 90ms); transition: stroke var(--m-hover) var(--m-out); }
+.pl-today-trail .pl-line .far { stroke: rgb(var(--paper-rgb) / calc(0.16 + clamp(0, var(--pl-to) - 4, 1) * 0.4)); stroke-width: 4; stroke-dasharray: 0 12; animation: pl-ahead 420ms var(--m-out) 1200ms both; transition: stroke var(--m-hover) var(--m-out); }
+@keyframes pl-ahead { from { opacity: 0; } }
+.pl-pen { fill: var(--paper); opacity: 0; }
+
+/* a card's note: a word or two beside the card, centred on it; the longer why waits in a hover tip */
+.pl-tnote { position: absolute; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; max-width: 300px; translate: 0 -50%;
+  animation: pl-note-in 420ms var(--m-out) both; animation-delay: calc(260ms + var(--pl-i) * 90ms); }
+@keyframes pl-note-in { from { opacity: 0; translate: -6px -50%; } }
+.pl-tnote-name { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; cursor: default; }
+.pl-tnote-name[data-tip]::after { left: 0; translate: 0 0; }
+.pl-tnote-name b { font-size: var(--t-body); font-weight: 650; letter-spacing: -0.01em; }
+.pl-tnote .pl-proof { font-size: var(--t-caption); }
+.pl-tnote-k { font-size: var(--t-caption); color: var(--faint); font-variant-numeric: tabular-nums; }
+.pl-tnote-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px; }
+.pl-tnote .pl-tally { font-size: var(--t-caption); }
+
+/* behind you: quiet; ahead: fainter the further it is */
+.pl-at.past .pl-card { filter: saturate(0.7) brightness(0.85); }
+.pl-at.past .pl-tnote-name b { font-size: var(--t-small); font-weight: 600; color: var(--soft); }
+.pl-at.ahead:not(.far) .pl-tnote { opacity: 0.75; }
+/* a faded card stays solid (no opacity), so the path never shows through it */
+.pl-at.far .pl-card { filter: saturate(0.4) brightness(0.5); }
+.pl-at.far .pl-tnote { opacity: 0.45; }
+.pl-at.ahead:not(.far) .pl-card { filter: saturate(0.85) brightness(0.9); }
+
+/* where you are: the one that's loud */
+.pl-tnote.here { gap: 8px; }
+.pl-tnote.here .pl-tnote-name b { font-size: var(--t-h2); font-weight: 700; letter-spacing: -0.025em; }
+.pl-tnote.here .pl-proof { font-size: var(--t-small); font-weight: 600; }
+.pl-here { padding: 2px 9px; border-radius: var(--r-pill); font-size: var(--t-caption); font-weight: 650; color: var(--brand-amber); background: color-mix(in oklab, var(--brand-amber) 14%, transparent); }
+.pl-tnote.here .pl-tnote-acts { margin-top: 6px; }
+
+/* the facts drawn on the cards: a tick when it's proven, the days left before a shaky one fades */
+.pl-mark { position: absolute; z-index: 3; display: inline-flex; align-items: center; justify-content: center; gap: 3px; height: 22px; min-width: 22px; padding: 0 6px; border-radius: var(--r-pill);
+  font-size: var(--t-micro); font-weight: 700; font-variant-numeric: tabular-nums; box-shadow: 0 0 0 3px var(--ground); animation: pl-mark 360ms var(--m-pop, var(--m-out)) both; animation-delay: calc(520ms + var(--pl-i) * 90ms); }
+@keyframes pl-mark { from { opacity: 0; scale: 0.6; } }
+.pl-mark.ok { padding: 0; color: var(--c-pis-ink); background: var(--c-pis); }
+.pl-mark.fade { color: var(--ground); background: var(--brand-amber); cursor: default; }
+
+/* an exam, planted on the path beside its card */
+.pl-pin { position: absolute; z-index: 3; display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 9px; translate: -100% 0; border: 0; border-radius: var(--r-sm); font: inherit; font-size: var(--t-caption); font-weight: 650; white-space: nowrap; cursor: pointer;
+  color: var(--c-lav); background: color-mix(in oklab, var(--c-lav) 16%, var(--ground)); transition: background-color var(--m-hover) var(--m-out);
+  animation: pl-mark 360ms var(--m-out) 760ms both; }
+.pl-pin:hover { background: color-mix(in oklab, var(--c-lav) 28%, var(--ground)); }
+
+/* evidence you read: n dots of m, then the words (never a pill, so it never looks pressable) */
+.pl-tally { display: inline-flex; align-items: center; gap: 9px; font-size: var(--t-small); color: var(--soft); font-variant-numeric: tabular-nums; }
+.pl-tally-dots { display: inline-flex; gap: 4px; }
+.pl-tally-dots i { width: 7px; height: 7px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgb(var(--paper-rgb) / 0.28); }
+.pl-tally-dots i.on { background: var(--c-pis); box-shadow: none; }
+
+.pl-tag-btn { border: 0; font: inherit; font-size: var(--t-caption); font-weight: 600; cursor: pointer; transition: background-color var(--m-hover) var(--m-out); }
+.pl-tag-btn.exam:hover { background: color-mix(in oklab, var(--c-lav) 24%, var(--ground)); }
+.pl-added { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+
+/* tonight: one surface; the evening as a short strip, then the step, then minutes and Start */
+.pl-tonight { position: sticky; top: 96px; display: flex; flex-direction: column; gap: 20px; padding: 24px; border-radius: var(--r-card); background: var(--face); box-shadow: var(--lit-rest), 0 24px 48px -28px rgb(0 0 0 / 0.6); }
+.pl-tonight-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.pl-tonight-n { font-size: var(--t-small); color: var(--soft); }
+.pl-tonight-n b { margin-right: 4px; font-size: var(--t-h2); font-weight: 700; letter-spacing: -0.025em; color: var(--text); font-variant-numeric: tabular-nums; }
+.pl-tonight-at { font-size: var(--t-caption); font-weight: 600; color: var(--brand-amber); font-variant-numeric: tabular-nums; }
+
+/* the evening as one bar: gone, free (a warm well), the step filling it, and what spills past it in amber */
+.pl-eve { padding-top: 20px; }
+.pl-eve-track { position: relative; height: 26px; border-radius: var(--r-sm); background: rgb(var(--paper-rgb) / 0.05); }
+.pl-eve-past { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 8px 0 0 8px; background: rgb(var(--paper-rgb) / 0.09); }
+.pl-eve-free { position: absolute; top: 0; bottom: 0; border-radius: var(--r-xs); background: color-mix(in oklab, var(--brand-amber) 16%, transparent); box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--brand-amber) 45%, transparent); }
+.pl-eve-step, .pl-eve-spill { position: absolute; top: 4px; bottom: 4px; transition: width var(--m-enter) var(--m-out); }
+.pl-eve-step { margin-left: 3px; border-radius: 4px; background: var(--paper); }
+.pl-eve-spill { border-radius: 0 4px 4px 0; background: var(--brand-amber); }
+.pl-eve-now { position: absolute; top: -4px; bottom: -4px; width: 2px; translate: -1px 0; border-radius: 2px; background: var(--text); }
+.pl-eve-now b { position: absolute; bottom: calc(100% + 4px); left: 50%; translate: -50% 0; font-size: var(--t-micro); font-weight: 650; color: var(--text); }
+.pl-eve-ticks { position: relative; height: 16px; margin-top: 8px; font-size: var(--t-micro); color: var(--faint); font-variant-numeric: tabular-nums; }
+.pl-eve-ticks span { position: absolute; top: 0; translate: -50% 0; white-space: nowrap; }
+.pl-eve-ticks span:first-child { translate: 0 0; }
+.pl-eve-ticks span:nth-child(4) { translate: -100% 0; }
+
+/* the step: its card, its name in a fixed two-line slot, and whether it fits, always one line */
+.pl-step { display: flex; align-items: center; gap: 14px; height: 68px; }
+.pl-step-card { position: relative; flex: none; }
+.pl-step-t { display: flex; flex-direction: column; justify-content: center; gap: 6px; min-width: 0; }
+.pl-step-t h3 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 0; font-size: var(--t-lead); line-height: 1.25; font-weight: 700; letter-spacing: -0.015em; text-wrap: balance; }
+.pl-fit { display: inline-flex; align-items: center; gap: 6px; height: 18px; font-size: var(--t-caption); color: var(--c-pis); font-variant-numeric: tabular-nums; }
+.pl-fit.over { color: var(--brand-amber); }
+.pl-step-acts { display: flex; align-items: center; gap: 8px; }
+/* the same minutes and Start as Today v2's step: the sunk picker, then Start with its minutes, a fixed width so it never jumps */
+.pl-mins .ui-seg-item { padding-inline: 12px; }
+.pl-start { flex: 1; min-width: 0; font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pl-line path.draw { animation: none; stroke-dashoffset: 0; }
+  .pl-today-trail .pl-line .walked { stroke-dashoffset: 0; }
+  .pl-today-trail .pl-line :is(.ahead, .far) { animation: none; }
+  .pl-tnote, .pl-mark, .pl-pin { animation: none; }
+  .pl-eve-step, .pl-eve-spill { transition: none; }
+}
+

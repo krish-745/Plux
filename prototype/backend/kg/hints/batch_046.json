@@ -1,0 +1,202 @@
+{
+  "q_csx12_ese_5ad988_1_b": {
+    "nudge": "Consider what transactions guarantee during failure and concurrent execution.",
+    "step": "Start with all-or-nothing execution, then discuss consistency, isolation and persistence of committed results using a transfer example."
+  },
+  "q_csx12_ese_5ad988_1_c": {
+    "nudge": "Trace both serial orders before exploring an interleaving.",
+    "step": "Starting from the stated initial values, execute all of T13 then T14. Repeat in reverse and compare with the proposed concurrent schedule."
+  },
+  "q_csx12_ese_5ad988_1_d": {
+    "nudge": "A transaction can finish successfully or fail before committing.",
+    "step": "Start in the active state and trace the successful path through its last statement. Separately trace failure, rollback and possible restart."
+  },
+  "q_csx12_ese_5ad988_2_a": {
+    "nudge": "Immediate updates may put uncommitted changes on disk.",
+    "step": "Scan the log to identify committed and uncommitted transactions. Redo committed updates as needed and undo incomplete ones using the logged values."
+  },
+  "q_csx12_ese_5ad988_2_b": {
+    "nudge": "A wait-for cycle prevents the participants from progressing.",
+    "step": "Illustrate two transactions each holding a lock the other needs. Compare prevention, avoidance, detection and recovery strategies."
+  },
+  "q_csx12_ese_5ad988_2_c": {
+    "nudge": "Track lock compatibility and release points in schedule order.",
+    "step": "Record the shared and exclusive locks held on each item. At each request check compatibility and whether the transaction has begun releasing locks."
+  },
+  "q_csx12_ese_5ad988_2_d": {
+    "nudge": "A transaction may wait indefinitely even if other transactions continue.",
+    "step": "Consider repeated denial of a needed lock or repeated rollback. Distinguish indefinite postponement from a deadlock cycle."
+  },
+  "q_csx12_ese_5ad988_3_a": {
+    "nudge": "Construct a precedence graph from conflicting operations.",
+    "step": "Add one node per transaction. For operations on the same item by different transactions, draw an edge in schedule order if at least one is a write."
+  },
+  "q_csx12_ese_5ad988_3_b": {
+    "nudge": "Each stripe reserves one block for parity.",
+    "step": "Subtract one parity block from the six blocks in a stripe. Multiply the data blocks per stripe by the stated number of stripes."
+  },
+  "q_csx12_ese_5ad988_4_a": {
+    "nudge": "Insert keys in order, splitting nodes when their capacity is exceeded.",
+    "step": "Place the first keys in a sorted leaf. When the leaf overflows, split it and propagate the separator according to the given B+ tree convention."
+  },
+  "q_csx12_ese_5ad988_4_b": {
+    "nudge": "Hash each key first, then use the stated directory bits.",
+    "step": "Compute x modulo 7 for each key. Insert in sequence, splitting an overflowing bucket and extending the directory when local depth requires it."
+  },
+  "q_csx12_ese_5ad988_4_c": {
+    "nudge": "Compare how many search-key entries are stored and what each points to.",
+    "step": "A dense index represents each key value or record, while a sparse index represents selected positions. Consider the ordering requirement for the latter."
+  },
+  "q_csx12_ese_5ad988_4_d": {
+    "nudge": "Combine seek time, average rotational delay and transfer time.",
+    "step": "Convert RPM to milliseconds per revolution. Use half a revolution for average latency and determine the fraction of a track that must be transferred."
+  },
+  "q_csx12_ese_5ad988_5_a": {
+    "nudge": "Follow a query from SQL text to an executable plan.",
+    "step": "Start with parsing and translation, then optimization and execution. For cost distinguish disk transfers, seeks, CPU and any network communication."
+  },
+  "q_csx12_ese_5ad988_5_b": {
+    "nudge": "Compare each outer tuple against tuples of the inner relation.",
+    "step": "Write a loop over r containing a loop over s and test the join condition. Count how often each relation is read and include seek assumptions."
+  },
+  "q_csx12_ese_5ad988_5_c": {
+    "nudge": "Evaluate each claim against the specific concurrency-control protocol.",
+    "step": "For timestamp ordering consider whether conflicting transactions wait or abort. Then examine the other statements independently rather than assuming all protocols behave alike."
+  },
+  "q_csx12_ese_5ad988_5_d": {
+    "nudge": "Assign timestamps from start order and maintain read and write timestamps per item.",
+    "step": "For each operation compare the transaction timestamp with the item's current read and write timestamps. Apply the reject, abort or update rule before moving on."
+  },
+  "q_csx12_mse_05491c_1": {
+    "nudge": "Look for a read whose source is overwritten while the reader remains active.",
+    "step": "Trace the scheduler rule operation by operation, recording each active transaction's read set. Compare accepted schedules with serializability using a conflict graph."
+  },
+  "q_csx12_mse_05491c_2": {
+    "nudge": "Prove both set inclusions using the definitions of the conflict relations.",
+    "step": "Assume a modified serial witness and compare its conflict ordering with the original schedule. Then test whether every conflict-serializable schedule has such a witness."
+  },
+  "q_csx12_mse_05491c_3": {
+    "nudge": "Conflict serializability uses a graph; view serializability uses read sources and final writes.",
+    "step": "Draw edges for conflicting operation pairs. Separately record which transaction supplies every read and which writes each item last, then seek a compatible serial order."
+  },
+  "q_csx12_mse_05491c_4": {
+    "nudge": "Simulate each protocol using its own bookkeeping.",
+    "step": "For timestamp ordering initialise item read and write timestamps and process the first operation. For SGT add dependency edges and check for cycles as operations arrive."
+  },
+  "q_csx12_mse_05491c_6": {
+    "nudge": "Test whether deleting a completed node can hide a dependency needed later.",
+    "step": "Track the serialization graph and the stated removal condition after every operation. Construct or analyse a schedule where a later edge closes a cycle through a removed node."
+  },
+  "q_csx12_mse_05491c_8": {
+    "nudge": "Without blind writes, every writer also records a read dependency on the same item.",
+    "step": "Take a view-equivalent serial schedule and consider conflicting pairs on one item. Use their reads and final-write constraints to relate view order to conflict order."
+  },
+  "q_csx12_mse2023_c32fb4_2_a": {
+    "nudge": "Filter bookings by the passenger nationalities while preserving booking columns.",
+    "step": "Join or select passengers with the two specified nationalities, then retain only matching booking tuples and project the booking attributes."
+  },
+  "q_csx12_mse2023_c32fb4_3_a": {
+    "nudge": "Join document records to occurrences and aggregate per document.",
+    "step": "Group by document identity and title after the join. Count distinct word values rather than occurrence rows."
+  },
+  "q_csx12_mse2023_c32fb4_3_b": {
+    "nudge": "The two keywords must share both document and section.",
+    "step": "Join two copies of the occurrence table on document and section identifiers. Restrict one copy to each keyword, then remove duplicate document results."
+  },
+  "q_csx12_mse2023_c32fb4_3_c": {
+    "nudge": "This is a relational division problem: no requested keyword may be missing.",
+    "step": "For each document test whether there exists a keyword for which no matching occurrence exists. Negate that condition, including the empty-keyword case."
+  },
+  "q_csx12_mse2023_c32fb4_4": {
+    "nudge": "Identify entity keys, dependent entities and relationship cardinalities.",
+    "step": "Represent Document with its identifier first. Add sections, authors and readers with their stated attributes, then mark identifying relationships and participation constraints."
+  },
+  "q_csx12_mse2023_c32fb4_5_a": {
+    "nudge": "Start with B and repeatedly add attributes implied by dependencies.",
+    "step": "Apply B -> D to the initial set. Check which dependencies can now fire, and stop when another pass adds nothing."
+  },
+  "q_csx12_mse2023_c32fb4_5_b": {
+    "nudge": "A superkey determines every attribute of the relation.",
+    "step": "Use reflexivity to obtain A from AG. Apply the dependencies beginning with A and augment or compose as needed to derive the remaining attributes."
+  },
+  "q_csx12_mse2023_c32fb4_5_c": {
+    "nudge": "Split right-hand sides, then remove extraneous attributes and redundant dependencies.",
+    "step": "For each dependency with multiple right-side attributes, make separate dependencies. Test each left-side attribute using closure before testing whole dependency redundancy."
+  },
+  "q_csx12_mse2023_c32fb4_5_d": {
+    "nudge": "The synthesis algorithm creates a relation for each determinant in a minimal cover.",
+    "step": "For each dependency X -> Y in the cover, form a relation containing X and Y. Remove contained relations and ensure one relation includes a key."
+  },
+  "q_csx12_mse2023_c32fb4_5_e": {
+    "nudge": "Find a dependency whose determinant is not a superkey of the current relation.",
+    "step": "Test the original dependencies on the full schema. Decompose a violating relation into X union Y and the remaining attributes plus X, then repeat."
+  },
+  "q_csx12_mse_eb3623_1_a": {
+    "nudge": "List entities and keys before adding relationships and constraints.",
+    "step": "Start with branches, customers, accounts and loans. Add the relationships described in the requirements and annotate participation and cardinality."
+  },
+  "q_csx12_mse_eb3623_1_b": {
+    "nudge": "Map entities first, then map relationships according to their cardinalities.",
+    "step": "Create a table for each strong entity with its key. For many-to-many relationships create a separate table containing the participating keys."
+  },
+  "q_csx12_mse_eb3623_1_c": {
+    "nudge": "Translate each requirement into a minimum and maximum participation count.",
+    "step": "For customer-account participation, identify the minimum required number. Then annotate the stated loan and branch limits on the appropriate relationships."
+  },
+  "q_csx12_mse_eb3623_1_d": {
+    "nudge": "Count distinct customers per account, or demonstrate three distinct linked customers.",
+    "step": "For the aggregate version group by account and filter the count. For the other version rename the relationship three times and require pairwise distinct customers."
+  },
+  "q_csx12_mse_eb3623_2_i": {
+    "nudge": "A candidate key is a minimal attribute set whose closure is the whole relation.",
+    "step": "Start with attributes that never appear on the right side of any dependency. Compute their closure and test whether each member is necessary."
+  },
+  "q_csx12_mse_eb3623_2_ii": {
+    "nudge": "Check dependencies on proper subsets of the key and transitive dependencies.",
+    "step": "Identify the candidate key, then see whether a non-key attribute depends on only part of it. Use that result to assess the normal form."
+  },
+  "q_csx12_mse_eb3623_2_iii": {
+    "nudge": "Remove partial dependencies first, then transitive dependencies, and finally BCNF violations.",
+    "step": "Find the composite key and any dependency from a proper subset to a non-key attribute. Decompose on that dependency, then examine each resulting relation."
+  },
+  "q_csx12_mse_eb3623_2_iv": {
+    "nudge": "Test losslessness and dependency preservation separately.",
+    "step": "For a binary decomposition, check whether the common attributes determine one component. For preservation, project dependencies onto the components and compare their combined closure."
+  },
+  "q_csx13_mse2023_f5735f_1_a": {
+    "nudge": "Compare the frontier ordering of BFS and uniform-cost search.",
+    "step": "BFS expands shallowest nodes; UCS expands least path cost. Consider when equal positive edge costs make those orderings coincide."
+  },
+  "q_csx13_mse2023_f5735f_1_b": {
+    "nudge": "State the goal configuration before computing heuristic values.",
+    "step": "For each candidate move count misplaced tiles and sum distances to their goal positions as requested. Choose the next state using the specified search rule."
+  },
+  "q_csx13_mse2023_f5735f_1_c_i": {
+    "nudge": "Adding heuristics can double-count the same remaining work.",
+    "step": "Calculate both component estimates for the start and its neighbours, then add them. Separately test whether the sum remains an admissible lower bound."
+  },
+  "q_csx13_mse2023_f5735f_1_c_ii": {
+    "nudge": "Moving one tile also moves the blank, so the same action may be counted twice.",
+    "step": "For a state one move from the goal, count the displaced numbered tile and the blank. Compare that estimate with the true remaining cost."
+  },
+  "q_csx13_mse2023_f5735f_2_a": {
+    "nudge": "Compare parent entropy with the weighted average entropy after a split.",
+    "step": "Write entropy from class proportions in the parent and children. Use concavity of entropy to relate the weighted child average to the parent value."
+  },
+  "q_csx13_mse2023_f5735f_2_b": {
+    "nudge": "Calculate the class proportions before and after splitting on each attribute.",
+    "step": "Find the parent entropy from the target counts. For each attribute calculate the weighted child entropies and subtract from the parent to obtain information gain."
+  },
+  "q_csx13_mse2023_f5735f_3_a": {
+    "nudge": "Least squares can fit a line even when points are not perfectly collinear.",
+    "step": "Plot or inspect the four pairs and consider whether a linear approximation is suitable. State its limitations rather than assuming exact predictions."
+  },
+  "q_csx13_mse2023_f5735f_3_b": {
+    "nudge": "Build a design matrix with a column of ones and a column of x values.",
+    "step": "Compute X transpose X and X transpose Y from the four data points. Solve the resulting two equations for intercept and slope."
+  },
+  "q_csx13_mse2023_f5735f_4": {
+    "nudge": "Rows correspond to samples; columns correspond to fitted coefficients.",
+    "step": "Start X with n rows and one column per feature. State whether an intercept is included, then determine compatible dimensions for theta and Y."
+  }
+}

@@ -1,0 +1,38 @@
+{
+ "course": {
+  "id": "des_x_links_nngroup",
+  "name": "nngroup (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:nngroup"
+ },
+ "resources": [
+  {
+   "id": "des_r_0f6e312d0025",
+   "title": "Nielsen Norman Group articles",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://www.nngroup.com/articles/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "des_information_architecture",
+     "w": 0.3
+    },
+    {
+     "skill": "des_design_critique_round_iterating",
+     "w": 0.3
+    },
+    {
+     "skill": "des_avoiding_leading_questions",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

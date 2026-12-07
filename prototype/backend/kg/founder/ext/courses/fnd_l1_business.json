@@ -1,0 +1,144 @@
+{
+ "course_id": "fnd_l1_business",
+ "course_name": "Business",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [],
+ "topics": [
+  {
+   "id": "fnd_l2_unit_economics",
+   "name": "Unit economics",
+   "children": [
+    {
+     "id": "fnd_unit_economics_cac",
+     "name": "CAC"
+    },
+    {
+     "id": "fnd_unit_economics_ltv",
+     "name": "LTV"
+    },
+    {
+     "id": "fnd_ltv_cac_ratio",
+     "name": "LTV:CAC ratio"
+    },
+    {
+     "id": "fnd_gross_margin",
+     "name": "Gross margin"
+    },
+    {
+     "id": "fnd_payback_period",
+     "name": "Payback period"
+    },
+    {
+     "id": "fnd_burn_rate_and_runway",
+     "name": "Burn rate & runway"
+    }
+   ]
+  },
+  {
+   "id": "fnd_l2_getting_users",
+   "name": "Getting users",
+   "children": [
+    {
+     "id": "fnd_channel_selection",
+     "name": "Channel selection"
+    },
+    {
+     "id": "fnd_cold_outreach",
+     "name": "Cold outreach"
+    },
+    {
+     "id": "fnd_content_and_seo",
+     "name": "Content & SEO"
+    },
+    {
+     "id": "fnd_getting_users_communities",
+     "name": "Communities"
+    },
+    {
+     "id": "fnd_referral_loops",
+     "name": "Referral loops"
+    },
+    {
+     "id": "fnd_doing_things_that_don_t_scale",
+     "name": "Doing things that don't scale"
+    }
+   ]
+  },
+  {
+   "id": "fnd_l2_pitching",
+   "name": "Pitching",
+   "children": [
+    {
+     "id": "fnd_pitch_deck_structure",
+     "name": "Pitch deck structure"
+    },
+    {
+     "id": "fnd_pitching_storytelling",
+     "name": "Storytelling"
+    },
+    {
+     "id": "fnd_problem_solution_traction_slides",
+     "name": "Problem/solution/traction slides"
+    },
+    {
+     "id": "fnd_handling_q_and_a",
+     "name": "Handling Q&A"
+    }
+   ]
+  },
+  {
+   "id": "fnd_l2_term_sheets",
+   "name": "Term sheets",
+   "children": [
+    {
+     "id": "fnd_pre_post_money_valuation",
+     "name": "Pre/post-money valuation"
+    },
+    {
+     "id": "fnd_term_sheets_dilution",
+     "name": "Dilution"
+    },
+    {
+     "id": "fnd_term_sheets_safes",
+     "name": "SAFEs"
+    },
+    {
+     "id": "fnd_convertible_notes",
+     "name": "Convertible notes"
+    },
+    {
+     "id": "fnd_cap_tables",
+     "name": "Cap tables"
+    },
+    {
+     "id": "fnd_term_sheets_vesting",
+     "name": "Vesting"
+    }
+   ]
+  },
+  {
+   "id": "fnd_l2_market_sizing",
+   "name": "Market sizing",
+   "children": [
+    {
+     "id": "fnd_top_down_sizing",
+     "name": "Top-down sizing"
+    },
+    {
+     "id": "fnd_bottom_up_sizing",
+     "name": "Bottom-up sizing"
+    },
+    {
+     "id": "fnd_sanity_checking_an_estimate",
+     "name": "Sanity-checking an estimate"
+    },
+    {
+     "ref": "fnd_tam_sam_som"
+    }
+   ]
+  }
+ ]
+}

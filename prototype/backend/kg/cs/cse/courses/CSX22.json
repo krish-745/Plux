@@ -1,0 +1,58 @@
+{
+  "course_id": "CSX22",
+  "course_name": "Compiler",
+  "course_type": "Core",
+  "semester": 5,
+  "ltpc": "3-0-3-4.5",
+  "credits": 4.5,
+  "topics": [
+    {"id": "lexical_analysis", "name": "Lexical analysis", "source": "syllabus", "children": [
+      {"id": "compiler_vs_interpreter", "name": "Interpreters vs. compilers and the role of translation", "source": "syllabus", "requires": ["programming_paradigms_overview"]},
+      {"id": "compiler_phases", "name": "Phases of a compiler, front end and back end", "source": "syllabus", "requires": ["compiler_vs_interpreter"]},
+      {"id": "tokens_lexemes_patterns", "name": "Tokens, lexemes and patterns", "requires": ["compiler_phases", "regular_expressions"]},
+      {"id": "lexer_from_automata", "name": "Building a lexer from regular expressions via automata", "source": "syllabus", "requires": ["tokens_lexemes_patterns", "regex_automata_equivalence"]},
+      {"id": "lexer_conflict_resolution", "name": "Longest match and rule priority", "source": "syllabus", "requires": ["lexer_from_automata"]},
+      {"id": "lex_flex", "name": "Using Lex/Flex", "source": "syllabus", "requires": ["lexer_from_automata"]}
+    ]},
+    {"id": "top_down_parsing", "name": "Top-down parsing", "source": "syllabus", "children": [
+      {"id": "grammar_transformations", "name": "Removing ambiguity and left recursion, left factoring", "source": "syllabus", "requires": ["parse_trees_ambiguity"]},
+      {"id": "recursive_descent", "name": "Recursive-descent parsing", "requires": ["grammar_transformations", "recursion_base_and_recursive_case"]},
+      {"id": "first_follow_sets", "name": "FIRST and FOLLOW sets", "requires": ["grammar_transformations"]},
+      {"id": "ll1_parsing", "name": "LL(1) parsing tables", "requires": ["first_follow_sets"]}
+    ]},
+    {"id": "bottom_up_parsing", "name": "Bottom-up parsing", "source": "syllabus", "children": [
+      {"id": "shift_reduce", "name": "Shift-reduce parsing and handles", "requires": ["cfg_design", "stack_operations"]},
+      {"id": "lr0_slr", "name": "LR(0) items and SLR parsing", "requires": ["shift_reduce", "first_follow_sets", "nfa_to_dfa"]},
+      {"id": "clr_lalr", "name": "Canonical LR(1) and LALR parsing", "requires": ["lr0_slr"]},
+      {"id": "parser_conflicts", "name": "Shift-reduce and reduce-reduce conflicts and their resolution", "source": "syllabus", "requires": ["lr0_slr"]},
+      {"id": "cyk_parsing", "name": "CYK parsing", "source": "syllabus", "requires": ["cnf_gnf", "memoization_vs_tabulation"]},
+      {"id": "yacc_bison", "name": "Using Yacc/Bison and ANTLR", "source": "syllabus", "requires": ["clr_lalr"]}
+    ]},
+    {"id": "semantic_analysis", "name": "Semantic analysis", "source": "syllabus", "children": [
+      {"id": "attribute_grammars_sdd", "name": "Attribute grammars and syntax-directed definitions", "source": "syllabus", "requires": ["parse_trees_ambiguity"]},
+      {"id": "symbol_tables", "name": "Symbol tables and scope", "source": "syllabus", "requires": ["hash_functions", "c_scope_lifetime"]},
+      {"id": "type_checking", "name": "Type checking and type conversion", "source": "syllabus", "requires": ["symbol_tables", "attribute_grammars_sdd"]}
+    ]},
+    {"id": "intermediate_code", "name": "Intermediate code generation", "source": "syllabus", "children": [
+      {"id": "ast_construction", "name": "Abstract syntax trees", "source": "syllabus", "requires": ["attribute_grammars_sdd", "binary_tree_representation"]},
+      {"id": "three_address_code", "name": "Three-address code: quadruples and triples", "source": "syllabus", "requires": ["ast_construction"]},
+      {"id": "ssa_form", "name": "Static single assignment form", "source": "syllabus", "requires": ["three_address_code"]},
+      {"id": "translation_schemes", "name": "Translating expressions, control flow and backpatching", "source": "syllabus", "requires": ["three_address_code"]}
+    ]},
+    {"id": "code_optimization", "name": "Optimisation techniques", "source": "syllabus", "children": [
+      {"id": "basic_blocks_cfg", "name": "Basic blocks and control-flow graphs", "requires": ["three_address_code", "graph_terminology"]},
+      {"id": "local_optimizations", "name": "Constant folding, constant propagation, common subexpressions, dead code", "source": "syllabus", "requires": ["basic_blocks_cfg"]},
+      {"id": "loop_invariant_code_motion", "name": "Loop-invariant code motion", "source": "syllabus", "requires": ["basic_blocks_cfg"]},
+      {"id": "reaching_definitions", "name": "Reaching definitions", "source": "syllabus", "requires": ["basic_blocks_cfg"]},
+      {"id": "liveness_analysis", "name": "Liveness analysis", "source": "syllabus", "requires": ["basic_blocks_cfg"]},
+      {"id": "available_expressions", "name": "Available expressions", "source": "syllabus", "requires": ["basic_blocks_cfg"]},
+      {"id": "very_busy_expressions", "name": "Very busy expressions", "source": "syllabus", "requires": ["available_expressions"]}
+    ]},
+    {"id": "code_generation", "name": "Code generation", "source": "syllabus", "children": [
+      {"id": "runtime_environment", "name": "Run-time environments: activation records and the stack", "requires": ["recursion_call_stack", "mips_branches_procedures"]},
+      {"id": "instruction_selection", "name": "Instruction selection", "source": "syllabus", "requires": ["three_address_code", "mips_arithmetic_memory"]},
+      {"id": "register_allocation", "name": "Register allocation by graph colouring", "requires": ["liveness_analysis", "graph_colouring"]},
+      {"id": "retargetable_codegen", "name": "Code generation for different architectures and code-generator tools", "source": "syllabus", "requires": ["instruction_selection"]}
+    ]}
+  ]
+}

@@ -1,0 +1,175 @@
+{
+ "course_id": "des_l1_people",
+ "course_name": "People",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [],
+ "topics": [
+  {
+   "id": "des_l2_customer_interviews",
+   "name": "Customer interviews",
+   "children": [
+    {
+     "id": "des_the_mom_test",
+     "name": "The Mom Test"
+    },
+    {
+     "id": "des_open_ended_questions",
+     "name": "Open-ended questions"
+    },
+    {
+     "id": "des_avoiding_leading_questions",
+     "name": "Avoiding leading questions"
+    },
+    {
+     "id": "des_synthesis_and_affinity_mapping",
+     "name": "Synthesis & affinity mapping"
+    }
+   ]
+  },
+  {
+   "id": "des_l2_framing_a_problem",
+   "name": "Framing a problem",
+   "children": [
+    {
+     "id": "des_problem_statements",
+     "name": "Problem statements"
+    },
+    {
+     "id": "des_how_might_we_questions",
+     "name": "How Might We questions"
+    },
+    {
+     "id": "des_design_thinking",
+     "name": "Design thinking"
+    },
+    {
+     "id": "des_assumption_mapping",
+     "name": "Assumption mapping"
+    }
+   ]
+  },
+  {
+   "id": "des_l2_laws_of_ux",
+   "name": "Laws of UX",
+   "children": [
+    {
+     "id": "des_fitts_s_law",
+     "name": "Fitts's law"
+    },
+    {
+     "id": "des_hick_s_law",
+     "name": "Hick's law"
+    },
+    {
+     "id": "des_jakob_s_law",
+     "name": "Jakob's law"
+    },
+    {
+     "id": "des_miller_s_law",
+     "name": "Miller's law"
+    },
+    {
+     "id": "des_doherty_threshold",
+     "name": "Doherty threshold"
+    },
+    {
+     "id": "des_aesthetic_usability_effect",
+     "name": "Aesthetic-usability effect"
+    }
+   ]
+  },
+  {
+   "id": "des_l2_usability_testing",
+   "name": "Usability testing",
+   "children": [
+    {
+     "id": "des_test_scripts",
+     "name": "Test scripts"
+    },
+    {
+     "id": "des_think_aloud",
+     "name": "Think-aloud"
+    },
+    {
+     "id": "des_task_success_rate",
+     "name": "Task success rate"
+    },
+    {
+     "id": "des_sus_score",
+     "name": "SUS score"
+    },
+    {
+     "id": "des_moderated_vs_unmoderated",
+     "name": "Moderated vs unmoderated"
+    },
+    {
+     "id": "des_synthesising_findings",
+     "name": "Synthesising findings"
+    }
+   ]
+  },
+  {
+   "id": "des_l2_accessibility",
+   "name": "Accessibility",
+   "children": [
+    {
+     "id": "des_wcag_guidelines",
+     "name": "WCAG guidelines"
+    },
+    {
+     "id": "des_screen_readers",
+     "name": "Screen readers"
+    },
+    {
+     "id": "des_keyboard_navigation",
+     "name": "Keyboard navigation"
+    },
+    {
+     "id": "des_alt_text",
+     "name": "Alt text"
+    },
+    {
+     "id": "des_inclusive_design",
+     "name": "Inclusive design"
+    },
+    {
+     "id": "des_target_size",
+     "name": "Target size"
+    },
+    {
+     "id": "des_focus_order",
+     "name": "Focus order"
+    },
+    {
+     "id": "des_error_identification",
+     "name": "Error identification"
+    }
+   ]
+  },
+  {
+   "id": "des_l2_ux_research",
+   "name": "UX research",
+   "children": [
+    {
+     "id": "des_research_planning",
+     "name": "Research planning"
+    },
+    {
+     "id": "des_recruiting_and_sampling",
+     "name": "Recruiting and sampling"
+    },
+    {
+     "id": "des_synthesis_across_methods",
+     "name": "Synthesis across methods"
+    },
+    {
+     "id": "des_research_ops",
+     "name": "Research ops"
+    }
+   ]
+  }
+ ]
+}

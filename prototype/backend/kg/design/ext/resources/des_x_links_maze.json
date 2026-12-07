@@ -1,0 +1,38 @@
+{
+ "course": {
+  "id": "des_x_links_maze",
+  "name": "maze (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:maze"
+ },
+ "resources": [
+  {
+   "id": "des_r_8208620dcfb6",
+   "title": "Maze guide to usability testing",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://maze.co/guides/usability-testing/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "des_moderated_vs_unmoderated",
+     "w": 0.4
+    },
+    {
+     "skill": "des_test_scripts",
+     "w": 0.3
+    },
+    {
+     "skill": "des_task_success_rate",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

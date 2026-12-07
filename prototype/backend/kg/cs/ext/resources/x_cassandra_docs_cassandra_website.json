@@ -1,0 +1,1426 @@
+{
+ "course": {
+  "id": "x_cassandra_docs_cassandra_website",
+  "name": "Apache Cassandra documentation site",
+  "url": null,
+  "licence": null,
+  "item": "cassandra_docs:cassandra-website"
+ },
+ "resources": [
+  {
+   "id": "r_901da7fd5933",
+   "title": "Apache Cassandra 5.0 Moving Toward an AI Driven Future",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/pages/Apache-Cassandra-5.0-Moving-Toward-an-AI-Driven-Future.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_901da7fd5933",
+   "covers": [
+    {
+     "skill": "x_nosql_cassandra",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6582f2445978",
+   "title": "Apache Cassandra 4.0 Overview",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/pages/blog/Apache-Cassandra-4.0-Overview.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6582f2445978",
+   "covers": [
+    {
+     "skill": "x_nosql_cassandra",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_51d7834f5153",
+   "title": "Apache Cassandra 4.1 Configuration Standardization",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/pages/blog/Apache-Cassandra-4.1-Configuration-Standardization.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_51d7834f5153",
+   "covers": [
+    {
+     "skill": "x_nosql_cassandra",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_37dd5be8866b",
+   "title": "Apache Cassandra 4.1 Denylisting Partitions",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/pages/blog/Apache-Cassandra-4.1-Denylisting-Partitions.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_37dd5be8866b",
+   "covers": [
+    {
+     "skill": "x_nosql_cassandra",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b1b1408a6a16",
+   "title": "Apache Cassandra 4.1 Features Authentication Plugin Support for CQLSH",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/pages/blog/Apache-Cassandra-4.1-Features-Authentication-Plugin-Support-for-CQLSH.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b1b1408a6a16",
+   "covers": [
+    {
+     "skill": "x_nosql_cassandra",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cffca7b435ab",
+   "title": "Apache Cassandra 4.1 Features Client side Password Hashing",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/pages/blog/Apache-Cassandra-4.1-Features-Client-side-Password-Hashing.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_cffca7b435ab",
+   "covers": [
+    {
+     "skill": "x_password_hashing",
+     "w": 0.7
+    },
+    {
+     "skill": "x_nosql_cassandra",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_de4b2505aaec",
+   "title": "Apache Cassandra 4.1 Features Guardrails Framework",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/pages/blog/Apache-Cassandra-4.1-Features-Guardrails-Framework.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_de4b2505aaec",
+   "covers": [
+    {
+     "skill": "x_nosql_cassandra",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9431900d3995",
+   "title": "Apache Cassandra 4.1 Features Pluggable Memtable Implementations",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/pages/blog/Apache-Cassandra-4.1-Features-Pluggable-Memtable-Implementations.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9431900d3995",
+   "covers": [
+    {
+     "skill": "x_nosql_cassandra",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ce7a0b6d8201",
+   "title": "Apache Cassandra 4.1 New SSTable Identifiers",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/pages/blog/Apache-Cassandra-4.1-New-SSTable-Identifiers.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ce7a0b6d8201",
+   "covers": [
+    {
+     "skill": "x_nosql_cassandra",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2536287bb9f1",
+   "title": "Apache Cassandra 5.0 Announcement",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/pages/blog/Apache-Cassandra-5.0-Announcement.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2536287bb9f1",
+   "covers": [
+    {
+     "skill": "x_nosql_cassandra",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4b3c2320f82b",
+   "title": "Apache Cassandra 5.0 Features Dynamic Data Masking",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/pages/blog/Apache-Cassandra-5.0-Features-Dynamic-Data-Masking.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4b3c2320f82b",
+   "covers": [
+    {
+     "skill": "x_nosql_cassandra",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ba160893f4ab",
+   "title": "Apache Cassandra 5.0 Features Mathematical CQL Functions",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/pages/blog/Apache-Cassandra-5.0-Features-Mathematical-CQL-Functions.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ba160893f4ab",
+   "covers": [
+    {
+     "skill": "x_nosql_cassandra",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8abaab9c0cf5",
+   "title": "Apache Cassandra 5.0 Features Storage Attached Indexes",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/pages/blog/Apache-Cassandra-5.0-Features-Storage-Attached-Indexes.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8abaab9c0cf5",
+   "covers": [
+    {
+     "skill": "x_nosql_cassandra",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_40e7cfeee419",
+   "title": "Apache Cassandra 5.0 Features Trie Memtables and Trie Indexed SSTables",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/pages/blog/Apache-Cassandra-5.0-Features-Trie-Memtables-and-Trie-Indexed-SSTables.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_40e7cfeee419",
+   "covers": [
+    {
+     "skill": "x_nosql_cassandra",
+     "w": 0.6
+    },
+    {
+     "skill": "x_advanced_trie",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a235dd6cc0d3",
+   "title": "Apache Cassandra 5.0 Features Unified Compaction Strategy",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/pages/blog/Apache-Cassandra-5.0-Features-Unified-Compaction-Strategy.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a235dd6cc0d3",
+   "covers": [
+    {
+     "skill": "x_nosql_cassandra",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d21f983c0b14",
+   "title": "Apache Cassandra 5.0 Features Vector Search",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/pages/blog/Apache-Cassandra-5.0-Features-Vector-Search.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d21f983c0b14",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.5
+    },
+    {
+     "skill": "x_nosql_cassandra",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_77aab6934589",
+   "title": "Apache Cassandra and Java SE 11 support",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/pages/blog/Apache-Cassandra-and-Java-SE-11-support.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_77aab6934589",
+   "covers": [
+    {
+     "skill": "x_jvm_and_gc",
+     "w": 0.6
+    },
+    {
+     "skill": "x_nosql_cassandra",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_079612757ee8",
+   "title": "Audit Logging in Apache Cassandra 4",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/pages/blog/Audit-Logging-in-Apache-Cassandra-4.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_079612757ee8",
+   "covers": [
+    {
+     "skill": "x_nosql_cassandra",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_106c775317de",
+   "title": "Can Apache Cassandra take my PEM keys",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/pages/blog/Can-Apache-Cassandra-take-my-PEM-keys.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_106c775317de",
+   "covers": [
+    {
+     "skill": "x_cryptography_tls",
+     "w": 0.6
+    },
+    {
+     "skill": "x_symmetric_asymmetric_encryption",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a8d2a15c7f0c",
+   "title": "Cassandra 4.1 is here",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/pages/blog/Cassandra-4.1-is-here.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a8d2a15c7f0c",
+   "covers": [
+    {
+     "skill": "x_nosql_cassandra",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4df6f02647ff",
+   "title": "Cassandra and Kubernetes SIG Update 2",
+   "role": "teach",
+   "ord": 62,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/pages/blog/Cassandra-and-Kubernetes-SIG-Update-2.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4df6f02647ff",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eece268e998f",
+   "title": "Cassandra and Kubernetes SIG Update and Survey",
+   "role": "teach",
+   "ord": 63,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/pages/blog/Cassandra-and-Kubernetes-SIG-Update-and-Survey.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_eece268e998f",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e75a1581c7f6",
+   "title": "Cassandra on Kubernetes A Beginners Guide",
+   "role": "teach",
+   "ord": 64,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/pages/blog/Cassandra-on-Kubernetes-A-Beginners-Guide.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e75a1581c7f6",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.5
+    },
+    {
+     "skill": "x_nosql_cassandra",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_792e1d36154a",
+   "title": "Configurable Storage Ports and Why We Need Them",
+   "role": "teach",
+   "ord": 65,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/pages/blog/Configurable-Storage-Ports-and-Why-We-Need-Them.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_792e1d36154a",
+   "covers": [
+    {
+     "skill": "x_tcp_ip",
+     "w": 0.6
+    },
+    {
+     "skill": "x_nosql_cassandra",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_efd9de7e356b",
+   "title": "Even Higher Availability with 5x Faster Streaming in Cassandra 4",
+   "role": "teach",
+   "ord": 66,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/pages/blog/Even-Higher-Availability-with-5x-Faster-Streaming-in-Cassandra-4.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_efd9de7e356b",
+   "covers": [
+    {
+     "skill": "x_data_distribution_replication",
+     "w": 0.4
+    },
+    {
+     "skill": "x_nosql_cassandra",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d7cb6487cbf0",
+   "title": "Hardware bound Zero Copy Streaming in Apache Cassandra 4",
+   "role": "teach",
+   "ord": 69,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/pages/blog/Hardware-bound-Zero-Copy-Streaming-in-Apache-Cassandra-4.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d7cb6487cbf0",
+   "covers": [
+    {
+     "skill": "x_nosql_cassandra",
+     "w": 0.5
+    },
+    {
+     "skill": "x_data_distribution_replication",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_78da0116da92",
+   "title": "Introducing Apache Cassandra 4 Beta Battle Tested From Day One",
+   "role": "teach",
+   "ord": 75,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/pages/blog/Introducing-Apache-Cassandra-4-Beta-Battle-Tested-From-Day-One.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_78da0116da92",
+   "covers": [
+    {
+     "skill": "x_nosql_cassandra",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d3c88c12892b",
+   "title": "Introducing Transient Replication",
+   "role": "teach",
+   "ord": 76,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/pages/blog/Introducing-Transient-Replication.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d3c88c12892b",
+   "covers": [
+    {
+     "skill": "x_data_distribution_replication",
+     "w": 0.6
+    },
+    {
+     "skill": "x_consistency_models",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5a464da10dcf",
+   "title": "Learn How CommitLog Works in Apache Cassandra",
+   "role": "teach",
+   "ord": 83,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/pages/blog/Learn-How-CommitLog-Works-in-Apache-Cassandra.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5a464da10dcf",
+   "covers": [
+    {
+     "skill": "x_nosql_cassandra",
+     "w": 0.5
+    },
+    {
+     "skill": "acid_properties",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_24e859535fef",
+   "title": "Reaper Anti entropy Repair Made Easy",
+   "role": "teach",
+   "ord": 85,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/pages/blog/Reaper-Anti-entropy-Repair-Made-Easy.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_24e859535fef",
+   "covers": [
+    {
+     "skill": "x_nosql_cassandra",
+     "w": 0.5
+    },
+    {
+     "skill": "x_data_distribution_replication",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2a227e028880",
+   "title": "Tightening Security for Apache Cassandra Part 1",
+   "role": "teach",
+   "ord": 92,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/pages/blog/Tightening-Security-for-Apache-Cassandra-Part-1.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2a227e028880",
+   "covers": [
+    {
+     "skill": "x_cryptography_tls",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3ec124e35638",
+   "title": "Tightening Security for Apache Cassandra Part 2",
+   "role": "teach",
+   "ord": 93,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/pages/blog/Tightening-Security-for-Apache-Cassandra-Part-2.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3ec124e35638",
+   "covers": [
+    {
+     "skill": "x_cryptography_tls",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_29aa19d48200",
+   "title": "Tightening Security for Apache Cassandra Part 3",
+   "role": "teach",
+   "ord": 94,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/pages/blog/Tightening-Security-for-Apache-Cassandra-Part-3.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_29aa19d48200",
+   "covers": [
+    {
+     "skill": "x_cryptography_tls",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9cd062c4d8ae",
+   "title": "Town Hall Replay Bad Partition Handling and Large Language Models",
+   "role": "teach",
+   "ord": 95,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/pages/blog/Town-Hall-Replay-Bad-Partition-Handling-and-Large-Language-Models.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9cd062c4d8ae",
+   "covers": [
+    {
+     "skill": "x_data_distribution_partitioning",
+     "w": 0.4
+    },
+    {
+     "skill": "x_nosql_cassandra",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5480050b6f10",
+   "title": "Town Hall Replay Cassandra 5.0 Features We Are Excited About",
+   "role": "teach",
+   "ord": 96,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/pages/blog/Town-Hall-Replay-Cassandra-5.0-Features-We-Are-Excited-About.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5480050b6f10",
+   "covers": [
+    {
+     "skill": "x_nosql_cassandra",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bafb3037d962",
+   "title": "Town Hall Replay Cassandra Performance Tuning Like Youve Been Doing it For Ten Years",
+   "role": "teach",
+   "ord": 97,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/pages/blog/Town-Hall-Replay-Cassandra-Performance-Tuning-Like-Youve-Been-Doing-it-For-Ten-Years.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_bafb3037d962",
+   "covers": [
+    {
+     "skill": "x_nosql_cassandra",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_04367421a766",
+   "title": "Town Hall Replay Cassandra at Walmart",
+   "role": "teach",
+   "ord": 98,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/pages/blog/Town-Hall-Replay-Cassandra-at-Walmart.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_04367421a766",
+   "covers": [
+    {
+     "skill": "x_nosql_cassandra",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9b83a3a2266f",
+   "title": "Town Hall Replay Monitoring Apache Cassandra Without Implementation",
+   "role": "teach",
+   "ord": 99,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/pages/blog/Town-Hall-Replay-Monitoring-Apache-Cassandra-Without-Implementation.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9b83a3a2266f",
+   "covers": [
+    {
+     "skill": "x_observability_tracing",
+     "w": 0.6
+    },
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eefe5d7f5520",
+   "title": "Town Hall Replay Time Series Data Modeling for Massive Scale",
+   "role": "teach",
+   "ord": 101,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/pages/blog/Town-Hall-Replay-Time-Series-Data-Modeling-for-Massive-Scale.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_eefe5d7f5520",
+   "covers": [
+    {
+     "skill": "x_nosql_cassandra",
+     "w": 0.6
+    },
+    {
+     "skill": "x_schema_design_denormalization",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b6512680411b",
+   "title": "Using Arithmetic Operators in Cassandra 4.0",
+   "role": "teach",
+   "ord": 105,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/pages/blog/Using-Arithmetic-Operators-in-Cassandra-4.0.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b6512680411b",
+   "covers": [
+    {
+     "skill": "x_nosql_cassandra",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3b88648776e7",
+   "title": "Instana",
+   "role": "teach",
+   "ord": 112,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/pages/case-studies/Instana.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3b88648776e7",
+   "covers": [
+    {
+     "skill": "x_ttl_and_eviction_lru",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1b89284d3be1",
+   "title": "cassandra basics",
+   "role": "teach",
+   "ord": 116,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/pages/cassandra-basics.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1b89284d3be1",
+   "covers": [
+    {
+     "skill": "x_nosql_cassandra",
+     "w": 0.6
+    },
+    {
+     "skill": "x_horizontal_vs_vertical_scaling",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_198c748442da",
+   "title": "documentation",
+   "role": "teach",
+   "ord": 123,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/pages/development/documentation.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_198c748442da",
+   "covers": [
+    {
+     "skill": "x_process_documentation",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_11786be6d185",
+   "title": "how to commit",
+   "role": "teach",
+   "ord": 125,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/pages/development/how_to_commit.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_11786be6d185",
+   "covers": [
+    {
+     "skill": "x_git_branching",
+     "w": 0.5
+    },
+    {
+     "skill": "x_rebase_vs_merge",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4d6909f85e9a",
+   "title": "how to review",
+   "role": "teach",
+   "ord": 126,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/pages/development/how_to_review.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4d6909f85e9a",
+   "covers": [
+    {
+     "skill": "coding_standards_reviews",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9d9fa8a6023b",
+   "title": "patches",
+   "role": "teach",
+   "ord": 129,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/pages/development/patches.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9d9fa8a6023b",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.6
+    },
+    {
+     "skill": "x_git_branching",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b5ec48113855",
+   "title": "testing",
+   "role": "teach",
+   "ord": 131,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/pages/development/testing.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b5ec48113855",
+   "covers": [
+    {
+     "skill": "x_testing_unit",
+     "w": 0.4
+    },
+    {
+     "skill": "x_testing_integration",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fb852199312f",
+   "title": "quickstart",
+   "role": "teach",
+   "ord": 142,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/pages/quickstart.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_fb852199312f",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.7
+    },
+    {
+     "skill": "x_nosql_cassandra",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_22ef88d2b0af",
+   "title": "cardinality",
+   "role": "teach",
+   "ord": 153,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/partials/cardinality.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_22ef88d2b0af",
+   "covers": [
+    {
+     "skill": "x_b_tree_indexes",
+     "w": 0.6
+    },
+    {
+     "skill": "x_nosql_cassandra",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eb0f98046e67",
+   "title": "clustering column",
+   "role": "teach",
+   "ord": 156,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/partials/clustering-column.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_eb0f98046e67",
+   "covers": [
+    {
+     "skill": "x_data_distribution_partitioning",
+     "w": 0.5
+    },
+    {
+     "skill": "x_nosql_cassandra",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_edd2cf257791",
+   "title": "embeddings",
+   "role": "teach",
+   "ord": 175,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/partials/embeddings.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_edd2cf257791",
+   "covers": [
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a0739c7ba327",
+   "title": "eventual consistency",
+   "role": "teach",
+   "ord": 177,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/partials/eventual-consistency.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a0739c7ba327",
+   "covers": [
+    {
+     "skill": "x_consistency_models",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5007fde92fda",
+   "title": "lcs",
+   "role": "teach",
+   "ord": 189,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/partials/lcs.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5007fde92fda",
+   "covers": [
+    {
+     "skill": "x_nosql_cassandra",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ac42d71125db",
+   "title": "linearizable consistency",
+   "role": "teach",
+   "ord": 190,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/partials/linearizable-consistency.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ac42d71125db",
+   "covers": [
+    {
+     "skill": "x_consistency_models",
+     "w": 0.6
+    },
+    {
+     "skill": "x_consensus_raft_paxos",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0793af1dfb8b",
+   "title": "machine learning",
+   "role": "teach",
+   "ord": 192,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/partials/machine-learning.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0793af1dfb8b",
+   "covers": [
+    {
+     "skill": "x_ml_fundamentals",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_322283fdd362",
+   "title": "normalization",
+   "role": "teach",
+   "ord": 200,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/partials/normalization.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_322283fdd362",
+   "covers": [
+    {
+     "skill": "x_normalization_1nf_bcnf",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_569c09e26883",
+   "title": "partition key",
+   "role": "teach",
+   "ord": 203,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/partials/partition-key.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_569c09e26883",
+   "covers": [
+    {
+     "skill": "x_data_distribution_partitioning",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5195c948f347",
+   "title": "replication factor",
+   "role": "teach",
+   "ord": 213,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/partials/replication-factor.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5195c948f347",
+   "covers": [
+    {
+     "skill": "x_data_distribution_replication",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_084db8d90eea",
+   "title": "row cache",
+   "role": "teach",
+   "ord": 217,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/partials/row-cache.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_084db8d90eea",
+   "covers": [
+    {
+     "skill": "x_ttl_and_eviction_lru",
+     "w": 0.6
+    },
+    {
+     "skill": "x_cache_aside",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9c30436ee232",
+   "title": "stcs",
+   "role": "teach",
+   "ord": 226,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/partials/stcs.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9c30436ee232",
+   "covers": [
+    {
+     "skill": "x_nosql_cassandra",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b4236668a05c",
+   "title": "streaming",
+   "role": "teach",
+   "ord": 227,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/partials/streaming.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b4236668a05c",
+   "covers": [
+    {
+     "skill": "x_nosql_cassandra",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_26ce6e33964c",
+   "title": "superuser",
+   "role": "teach",
+   "ord": 229,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/partials/superuser.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_26ce6e33964c",
+   "covers": [
+    {
+     "skill": "x_auth_security_rbac",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f9724bd6573b",
+   "title": "table",
+   "role": "teach",
+   "ord": 230,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/partials/table.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f9724bd6573b",
+   "covers": [
+    {
+     "skill": "x_er_modelling",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a3ef57a63271",
+   "title": "token",
+   "role": "teach",
+   "ord": 231,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/partials/token.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a3ef57a63271",
+   "covers": [
+    {
+     "skill": "x_consistent_hashing",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b5d0b1457541",
+   "title": "tunable consistency",
+   "role": "teach",
+   "ord": 234,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/partials/tunable-consistency.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b5d0b1457541",
+   "covers": [
+    {
+     "skill": "x_consistency_models",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e68fb01e228d",
+   "title": "twcs",
+   "role": "teach",
+   "ord": 235,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/partials/twcs.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e68fb01e228d",
+   "covers": [
+    {
+     "skill": "x_nosql_cassandra",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c431599e255c",
+   "title": "ucs",
+   "role": "teach",
+   "ord": 236,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/partials/ucs.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c431599e255c",
+   "covers": [
+    {
+     "skill": "x_nosql_cassandra",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8daa058b5aa3",
+   "title": "vnode",
+   "role": "teach",
+   "ord": 240,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/partials/vnode.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8daa058b5aa3",
+   "covers": [
+    {
+     "skill": "x_consistent_hashing",
+     "w": 0.6
+    },
+    {
+     "skill": "x_data_distribution_partitioning",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8890a02e28eb",
+   "title": "zombie",
+   "role": "teach",
+   "ord": 243,
+   "url": "https://github.com/apache/cassandra-website/blob/72e8fc9883f5910ddfdbe3869316c9b81c0f136b/site-content/source/modules/ROOT/partials/zombie.adoc",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8890a02e28eb",
+   "covers": [
+    {
+     "skill": "x_data_distribution_replication",
+     "w": 0.6
+    },
+    {
+     "skill": "x_consistency_models",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

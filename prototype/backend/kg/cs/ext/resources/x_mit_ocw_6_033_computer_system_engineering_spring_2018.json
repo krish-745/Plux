@@ -1,0 +1,1572 @@
+{
+ "course": {
+  "id": "x_mit_ocw_6_033_computer_system_engineering_spring_2018",
+  "name": "Computer System Engineering",
+  "url": null,
+  "licence": null,
+  "item": "mit_ocw:6-033-computer-system-engineering-spring-2018"
+ },
+ "resources": [
+  {
+   "id": "r_93194ce99440",
+   "title": "Lecture 1 Outline",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-1/lecture-1-outline/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_93194ce99440",
+   "covers": [
+    {
+     "skill": "client_server_p2p",
+     "w": 0.4
+    },
+    {
+     "skill": "modular_design",
+     "w": 0.3
+    },
+    {
+     "skill": "rpc",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9cc9131716a5",
+   "title": "Computer System Engineering, Lecture 1 Coping with Complexity: Enforced Modularity via Client/Server Organization",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/resources/mit6_033s18lec1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9cc9131716a5",
+   "covers": [
+    {
+     "skill": "client_server_p2p",
+     "w": 0.4
+    },
+    {
+     "skill": "modular_design",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_444564aaf974",
+   "title": "Lecture 2 Outline",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-2/lecture-2-outline/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_444564aaf974",
+   "covers": [
+    {
+     "skill": "dns",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f70e170a8a4b",
+   "title": "Computer System Engineering, Lecture 2 Naming in Systems",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/resources/mit6_033s18lec2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f70e170a8a4b",
+   "covers": [
+    {
+     "skill": "dns",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8504ae70fe7f",
+   "title": "Lecture 3 Outline",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-2/lecture-3-outline/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8504ae70fe7f",
+   "covers": [
+    {
+     "skill": "paging",
+     "w": 0.4
+    },
+    {
+     "skill": "logical_physical_addresses",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fe717919ae9d",
+   "title": "Computer System Engineering, Lecture 3 Domain Name System (DNS)",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/resources/mit6_033s18lec3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_fe717919ae9d",
+   "covers": [
+    {
+     "skill": "paging",
+     "w": 0.3
+    },
+    {
+     "skill": "logical_physical_addresses",
+     "w": 0.2
+    },
+    {
+     "skill": "process_concept",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d56e238e5039",
+   "title": "Lecture 4 Outline",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-3/lecture-4-outline/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d56e238e5039",
+   "covers": [
+    {
+     "skill": "classic_sync_problems",
+     "w": 0.4
+    },
+    {
+     "skill": "mutex_semaphores",
+     "w": 0.3
+    },
+    {
+     "skill": "critical_section_problem",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ec548ca78746",
+   "title": "Computer System Engineering, Lecture 4 Bounded Buffers and Locks",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/resources/mit6_033s18lec4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ec548ca78746",
+   "covers": [
+    {
+     "skill": "classic_sync_problems",
+     "w": 0.4
+    },
+    {
+     "skill": "mutex_semaphores",
+     "w": 0.3
+    },
+    {
+     "skill": "critical_section_problem",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cfc3e1c3d86a",
+   "title": "Lecture 5 Outline",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-3/lecture-5-outline/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_cfc3e1c3d86a",
+   "covers": [
+    {
+     "skill": "context_switching",
+     "w": 0.4
+    },
+    {
+     "skill": "threads_vs_processes",
+     "w": 0.3
+    },
+    {
+     "skill": "thread_synchronization",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4d74d297d466",
+   "title": "Computer System Engineering, Lecture 5 Threads",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/resources/mit6_033s18lec5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4d74d297d466",
+   "covers": [
+    {
+     "skill": "monitors_condition_variables",
+     "w": 0.4
+    },
+    {
+     "skill": "thread_synchronization",
+     "w": 0.3
+    },
+    {
+     "skill": "threads_vs_processes",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f808d9dc859e",
+   "title": "Lecture 6 Outline",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-4/lecture-6-outline/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f808d9dc859e",
+   "covers": [
+    {
+     "skill": "hypervisors_vm_management",
+     "w": 0.6
+    },
+    {
+     "skill": "system_calls_dual_mode",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9c761d1a4a23",
+   "title": "Computer System Engineering, Lecture 6 Operating Systems Structure and Virtual Machines",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/resources/mit6_033s18lec6/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9c761d1a4a23",
+   "covers": [
+    {
+     "skill": "hypervisors_vm_management",
+     "w": 0.5
+    },
+    {
+     "skill": "system_calls_dual_mode",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f6eb1a2b11ed",
+   "title": "Computer System Engineering, Lecture 7 Performance",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/resources/mit6_033s18lec7/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f6eb1a2b11ed",
+   "covers": [
+    {
+     "skill": "x_debugging_profilers",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_70228d85c570",
+   "title": "Lecture 8 Outline",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-5/lecture-8-outline/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_70228d85c570",
+   "covers": [
+    {
+     "skill": "network_topologies",
+     "w": 0.4
+    },
+    {
+     "skill": "network_edge_core",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3560f658785d",
+   "title": "Computer System Engineering, Lecture 8 Introduction to Networking",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/resources/mit6_033s18lec8/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3560f658785d",
+   "covers": [
+    {
+     "skill": "network_topologies",
+     "w": 0.4
+    },
+    {
+     "skill": "network_edge_core",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_82e6be333a90",
+   "title": "Lecture 9 Outline",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-5/lecture-9-outline/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_82e6be333a90",
+   "covers": [
+    {
+     "skill": "link_state_routing",
+     "w": 0.4
+    },
+    {
+     "skill": "distance_vector_routing",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_84fbef5d8075",
+   "title": "Computer System Engineering, Lecture 9 Routing",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/resources/mit6_033s18lec9/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_84fbef5d8075",
+   "covers": [
+    {
+     "skill": "link_state_routing",
+     "w": 0.4
+    },
+    {
+     "skill": "distance_vector_routing",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8e511272fa1f",
+   "title": "Lecture 10 Outline",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-6/lecture-10-outline/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8e511272fa1f",
+   "covers": [
+    {
+     "skill": "bgp",
+     "w": 0.6
+    },
+    {
+     "skill": "link_state_routing",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b18f65ee6ea3",
+   "title": "Computer System Engineering, Lecture 10 Routing (BGP)",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/resources/mit6_033s18lec10/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b18f65ee6ea3",
+   "covers": [
+    {
+     "skill": "bgp",
+     "w": 0.5
+    },
+    {
+     "skill": "distance_vector_routing",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5bab1f2f2bea",
+   "title": "Lecture 11 Outline",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-6/lecture-11-outline/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5bab1f2f2bea",
+   "covers": [
+    {
+     "skill": "tcp_congestion_control",
+     "w": 0.5
+    },
+    {
+     "skill": "reliable_data_transfer",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_81eb97f542be",
+   "title": "Computer System Engineering, Lecture 11 Transport layer",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/resources/mit6_033s18lec11/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_81eb97f542be",
+   "covers": [
+    {
+     "skill": "reliable_data_transfer",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e76d0fe67fba",
+   "title": "Lecture 13 Outline",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-7/lecture-13-outline/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e76d0fe67fba",
+   "covers": [
+    {
+     "skill": "p2p_applications",
+     "w": 0.5
+    },
+    {
+     "skill": "client_server_p2p",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_659ed65087a5",
+   "title": "Computer System Engineering, Lecture 13 Networking: P2P Networks + Content Distribution Network (CDN)",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/resources/mit6_033s18lec13/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_659ed65087a5",
+   "covers": [
+    {
+     "skill": "p2p_applications",
+     "w": 0.5
+    },
+    {
+     "skill": "client_server_p2p",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_03641f6b4819",
+   "title": "Lecture 14 Outline",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-8/lecture-14-outline/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_03641f6b4819",
+   "covers": [
+    {
+     "skill": "failure_detection_recovery",
+     "w": 0.4
+    },
+    {
+     "skill": "failure_timing_models",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4f66a2623ddf",
+   "title": "Computer System Engineering, Lecture 14 Fault Tolerance: Reliability via Replication",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/resources/mit6_033s18lec14/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4f66a2623ddf",
+   "covers": [
+    {
+     "skill": "replication_redundancy",
+     "w": 0.4
+    },
+    {
+     "skill": "raid",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_52ef7f4899e9",
+   "title": "Lecture 15 Outline",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-8/lecture-15-outline/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_52ef7f4899e9",
+   "covers": [
+    {
+     "skill": "acid_properties",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ed2c7d8332ac",
+   "title": "Computer System Engineering, Lecture 15 Fault Tolerance: Introduction to Transactions",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/resources/mit6_033s18lec15/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ed2c7d8332ac",
+   "covers": [
+    {
+     "skill": "acid_properties",
+     "w": 0.5
+    },
+    {
+     "skill": "backup_recovery",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ddea99805cbf",
+   "title": "Lecture 16 Outline",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-9/lecture-16-outline/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ddea99805cbf",
+   "covers": [
+    {
+     "skill": "backup_recovery",
+     "w": 0.5
+    },
+    {
+     "skill": "acid_properties",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d6eb6b14678a",
+   "title": "Computer System Engineering, Lecture 16 Atomicity via Logging",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/resources/mit6_033s18lec16/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d6eb6b14678a",
+   "covers": [
+    {
+     "skill": "backup_recovery",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_31bdc30018ab",
+   "title": "Lecture 17 Outline",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-9/lecture-17-outline/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_31bdc30018ab",
+   "covers": [
+    {
+     "skill": "serializability",
+     "w": 0.5
+    },
+    {
+     "skill": "concurrency_control_locking",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ae877c2d5bfe",
+   "title": "Computer System Engineering, Lecture 17 Fault Tolerance: Isolation",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/resources/mit6_033s18lec17/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ae877c2d5bfe",
+   "covers": [
+    {
+     "skill": "serializability",
+     "w": 0.4
+    },
+    {
+     "skill": "concurrency_control_locking",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_32b4d47c8111",
+   "title": "Lecture 18 Outline",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-10/lecture-18-outline/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_32b4d47c8111",
+   "covers": [
+    {
+     "skill": "distributed_transactions_2pc",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_857ff7abf6fb",
+   "title": "Computer System Engineering, Lecture 18 Distributed Transactions",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/resources/mit6_033s18lec18/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_857ff7abf6fb",
+   "covers": [
+    {
+     "skill": "distributed_transactions_2pc",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f321e9b3bda7",
+   "title": "Lecture 19 Outline",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-11/lecture-19-outline/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f321e9b3bda7",
+   "covers": [
+    {
+     "skill": "replication_consistency_models",
+     "w": 0.5
+    },
+    {
+     "skill": "consensus_paxos_raft",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e34dfc8f9bac",
+   "title": "Computer System Engineering, Lecture 19 Availability via Replication",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/resources/mit6_033s18lec19/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e34dfc8f9bac",
+   "covers": [
+    {
+     "skill": "replication_redundancy",
+     "w": 0.4
+    },
+    {
+     "skill": "replication_consistency_models",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4f6f2eeaa289",
+   "title": "Computer System Engineering, Lecture 20: Introduction to Security",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/resources/mit6_033s18lec20/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4f6f2eeaa289",
+   "covers": [
+    {
+     "skill": "x_owasp_top_10",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_15acbe88af1c",
+   "title": "Computer System Engineering, Lecture 21 Authentication and Passwords",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/resources/mit6_033s18lec21/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_15acbe88af1c",
+   "covers": [
+    {
+     "skill": "x_password_hashing",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2de56e2d7f78",
+   "title": "Lecture 22 Outline",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-12/lecture-22-outline/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2de56e2d7f78",
+   "covers": [
+    {
+     "skill": "public_key_basics",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b9f2fb13756f",
+   "title": "Computer System Engineering, Lecture 22 Secure Channels",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/resources/mit6_033s18lec22/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b9f2fb13756f",
+   "covers": [
+    {
+     "skill": "public_key_basics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8feeb020d24f",
+   "title": "Lecture 25 Outline",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-14/lecture-25-outline/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8feeb020d24f",
+   "covers": [
+    {
+     "skill": "public_key_basics",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_377fc566c677",
+   "title": "Computer System Engineering, Lecture 25 Tor",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/resources/mit6_033s18lec25/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_377fc566c677",
+   "covers": [
+    {
+     "skill": "public_key_basics",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f2d57417e03e",
+   "title": "CDN Assignment",
+   "role": "teach",
+   "ord": 56,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-7/cdn-assignment/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f2d57417e03e",
+   "covers": [
+    {
+     "skill": "distributed_caching",
+     "w": 0.5
+    },
+    {
+     "skill": "load_balancing",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b0940c90a776",
+   "title": "Consistency Guarantees Assignment",
+   "role": "teach",
+   "ord": 57,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-10/consistency-guarantees-assignment/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b0940c90a776",
+   "covers": [
+    {
+     "skill": "replication_consistency_models",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_579a462273e8",
+   "title": "Databases Assignment",
+   "role": "teach",
+   "ord": 61,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-9/databases-assignment/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_579a462273e8",
+   "covers": [
+    {
+     "skill": "concurrency_control_locking",
+     "w": 0.4
+    },
+    {
+     "skill": "backup_recovery",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_32c126d054a2",
+   "title": "DCTCP Assignment",
+   "role": "teach",
+   "ord": 62,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-7/dctcp-assignment/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_32c126d054a2",
+   "covers": [
+    {
+     "skill": "tcp_congestion_control",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_58e597e78b53",
+   "title": "Distributed Storage Assignment",
+   "role": "teach",
+   "ord": 64,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-8/distributed-storage-assignment/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_58e597e78b53",
+   "covers": [
+    {
+     "skill": "distributed_file_systems",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fbf987b5a487",
+   "title": "DNSSEC Assignment",
+   "role": "teach",
+   "ord": 65,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-12/dnssec-assignment/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_fbf987b5a487",
+   "covers": [
+    {
+     "skill": "dns",
+     "w": 0.5
+    },
+    {
+     "skill": "public_key_basics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4f3eaae571af",
+   "title": "Domain Name System (DNS) Assignment",
+   "role": "teach",
+   "ord": 66,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-2/domain-name-system-dns-assignment/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4f3eaae571af",
+   "covers": [
+    {
+     "skill": "dns",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bf672720d864",
+   "title": "Eraser Assignment",
+   "role": "teach",
+   "ord": 67,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-4/eraser-assignment/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_bf672720d864",
+   "covers": [
+    {
+     "skill": "critical_section_problem",
+     "w": 0.4
+    },
+    {
+     "skill": "mutex_semaphores",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_835c70369fe0",
+   "title": "MapReduce Assignment",
+   "role": "teach",
+   "ord": 71,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-4/mapreduce-assignment/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_835c70369fe0",
+   "covers": [
+    {
+     "skill": "mapreduce",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dcec9c74d5e8",
+   "title": "Raft Assignment",
+   "role": "teach",
+   "ord": 74,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-11/raft-assignment/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_dcec9c74d5e8",
+   "covers": [
+    {
+     "skill": "consensus_paxos_raft",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_47f3dc8e1875",
+   "title": "UNIX Assignment Part 1",
+   "role": "teach",
+   "ord": 78,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-2/unix-assignment-part-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_47f3dc8e1875",
+   "covers": [
+    {
+     "skill": "file_operations_access",
+     "w": 0.4
+    },
+    {
+     "skill": "file_allocation_methods",
+     "w": 0.3
+    },
+    {
+     "skill": "directory_structure",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8ade449a7ee0",
+   "title": "UNIX Assignment Part 2",
+   "role": "teach",
+   "ord": 79,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-3/unix-assignment-part-2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8ade449a7ee0",
+   "covers": [
+    {
+     "skill": "process_creation",
+     "w": 0.5
+    },
+    {
+     "skill": "ipc",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_200256a4c3fd",
+   "title": "We Did Nothing Wrong Assignment",
+   "role": "teach",
+   "ord": 80,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-1/we-did-nothing-wrong/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_200256a4c3fd",
+   "covers": [
+    {
+     "skill": "sqa",
+     "w": 0.6
+    },
+    {
+     "skill": "software_reliability",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f8c16dd622d8",
+   "title": "Week 10: Distributed Systems Part III",
+   "role": "teach",
+   "ord": 81,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-10/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f8c16dd622d8",
+   "covers": [
+    {
+     "skill": "distributed_transactions_2pc",
+     "w": 0.6
+    },
+    {
+     "skill": "replication_consistency_models",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3caa7e890164",
+   "title": "Week 11: Security Part I",
+   "role": "teach",
+   "ord": 82,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-11/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3caa7e890164",
+   "covers": [
+    {
+     "skill": "replication_redundancy",
+     "w": 0.4
+    },
+    {
+     "skill": "consensus_paxos_raft",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5dee80ff3d3d",
+   "title": "Week 12: Security Part II",
+   "role": "teach",
+   "ord": 83,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-12/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5dee80ff3d3d",
+   "covers": [
+    {
+     "skill": "public_key_basics",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_63f2664fd080",
+   "title": "Week 1: Operating Systems Part I",
+   "role": "teach",
+   "ord": 86,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_63f2664fd080",
+   "covers": [
+    {
+     "skill": "os_objectives",
+     "w": 0.4
+    },
+    {
+     "skill": "client_server_p2p",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_00f533503570",
+   "title": "Week 2: Operating Systems Part II",
+   "role": "teach",
+   "ord": 87,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_00f533503570",
+   "covers": [
+    {
+     "skill": "dns",
+     "w": 0.4
+    },
+    {
+     "skill": "page_table_structures",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7d2954be56f9",
+   "title": "Week 3: Operating Systems Part III",
+   "role": "teach",
+   "ord": 88,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7d2954be56f9",
+   "covers": [
+    {
+     "skill": "thread_synchronization",
+     "w": 0.4
+    },
+    {
+     "skill": "mutex_semaphores",
+     "w": 0.2
+    },
+    {
+     "skill": "critical_section_problem",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eec1a36f16f5",
+   "title": "Week 4: Operating Systems Part IV",
+   "role": "teach",
+   "ord": 89,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_eec1a36f16f5",
+   "covers": [
+    {
+     "skill": "hypervisors_vm_management",
+     "w": 0.4
+    },
+    {
+     "skill": "system_calls_dual_mode",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0d8d8981aba5",
+   "title": "Week 5: Networking Part I",
+   "role": "teach",
+   "ord": 90,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0d8d8981aba5",
+   "covers": [
+    {
+     "skill": "osi_tcpip_layers",
+     "w": 0.4
+    },
+    {
+     "skill": "network_edge_core",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0f2732be032c",
+   "title": "Week 6: Networking Part II",
+   "role": "teach",
+   "ord": 91,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-6/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0f2732be032c",
+   "covers": [
+    {
+     "skill": "bgp",
+     "w": 0.5
+    },
+    {
+     "skill": "tcp_congestion_control",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a5c19d1ee253",
+   "title": "Week 8: Distributed Systems Part I",
+   "role": "teach",
+   "ord": 93,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-8/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a5c19d1ee253",
+   "covers": [
+    {
+     "skill": "replication_redundancy",
+     "w": 0.4
+    },
+    {
+     "skill": "distributed_file_systems",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0881ccccfbf4",
+   "title": "Week 9: Distributed Systems Part II",
+   "role": "teach",
+   "ord": 94,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-9/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0881ccccfbf4",
+   "covers": [
+    {
+     "skill": "serializability",
+     "w": 0.3
+    },
+    {
+     "skill": "concurrency_control_locking",
+     "w": 0.3
+    },
+    {
+     "skill": "backup_recovery",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f08b0695eccd",
+   "title": "Computer System Engineering, BGP Routing",
+   "role": "teach",
+   "ord": 96,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/resources/mit6_033s18_bgp/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f08b0695eccd",
+   "covers": [
+    {
+     "skill": "bgp",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d87fc7f87f5f",
+   "title": "Computer System Engineering, Design Project",
+   "role": "teach",
+   "ord": 97,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/resources/mit6_033s18dp/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d87fc7f87f5f",
+   "covers": [
+    {
+     "skill": "x_trade_offs",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8b3c63994301",
+   "title": "Computer System Engineering, Design Project Presentation - Evaluation tips",
+   "role": "teach",
+   "ord": 103,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/resources/mit6_033s18dp_eval/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8b3c63994301",
+   "covers": [
+    {
+     "skill": "dc_performance_measurement",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6520539e5f36",
+   "title": "6.033 DNS Critique Worksheet 2017",
+   "role": "practice",
+   "ord": 104,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/resources/mit6_033s18_crit1worksheet-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6520539e5f36",
+   "covers": [
+    {
+     "skill": "dns",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3d6a7504aad5",
+   "title": "6.033S18 MapReduce Critique Worksheet 2017",
+   "role": "practice",
+   "ord": 106,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/resources/mit6_033s18_crit2worksheet-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3d6a7504aad5",
+   "covers": [
+    {
+     "skill": "mapreduce",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0b5adfa363d3",
+   "title": "Computer System Engineering, Networking Guide",
+   "role": "practice",
+   "ord": 108,
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/resources/mit6_033s18networking_guide/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0b5adfa363d3",
+   "covers": [
+    {
+     "skill": "network_topologies",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

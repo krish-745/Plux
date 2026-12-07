@@ -1,0 +1,256 @@
+{
+ "course": {
+  "id": "x_dcai_dcai_course",
+  "name": "MIT Introduction to Data-Centric AI",
+  "url": null,
+  "licence": null,
+  "item": "dcai:dcai-course"
+ },
+ "resources": [
+  {
+   "id": "r_a746e4c9678d",
+   "title": "data privacy security",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/dcai-course/dcai-course/blob/f9703eafa93b5845e9f14aba028d64fe29bc3386/_2023/data-privacy-security.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a746e4c9678d",
+   "covers": [
+    {
+     "skill": "x_data_privacy",
+     "w": 0.6
+    },
+    {
+     "skill": "x_model_security",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6dd14cba3bd3",
+   "title": "dataset creation curation",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/dcai-course/dcai-course/blob/f9703eafa93b5845e9f14aba028d64fe29bc3386/_2023/dataset-creation-curation.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6dd14cba3bd3",
+   "covers": [
+    {
+     "skill": "x_data_collection",
+     "w": 0.6
+    },
+    {
+     "skill": "x_annotation_tools",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_68a10159bbf9",
+   "title": "growing compressing datasets",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/dcai-course/dcai-course/blob/f9703eafa93b5845e9f14aba028d64fe29bc3386/_2023/growing-compressing-datasets.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_68a10159bbf9",
+   "covers": [
+    {
+     "skill": "active_learning",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6a2bde31f0b8",
+   "title": "human priors",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/dcai-course/dcai-course/blob/f9703eafa93b5845e9f14aba028d64fe29bc3386/_2023/human-priors.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6a2bde31f0b8",
+   "covers": [
+    {
+     "skill": "x_image_processing_augmentation",
+     "w": 0.5
+    },
+    {
+     "skill": "x_system_prompts",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eac9aef9b299",
+   "title": "imbalance outliers shift",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/dcai-course/dcai-course/blob/f9703eafa93b5845e9f14aba028d64fe29bc3386/_2023/imbalance-outliers-shift.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_eac9aef9b299",
+   "covers": [
+    {
+     "skill": "x_data_imbalance_smote",
+     "w": 0.4
+    },
+    {
+     "skill": "x_data_processing_outliers",
+     "w": 0.3
+    },
+    {
+     "skill": "x_data_drift",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_85d6b52f5121",
+   "title": "interpretable features",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/dcai-course/dcai-course/blob/f9703eafa93b5845e9f14aba028d64fe29bc3386/_2023/interpretable-features.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_85d6b52f5121",
+   "covers": [
+    {
+     "skill": "x_feature_importance",
+     "w": 0.6
+    },
+    {
+     "skill": "x_explainability_lime",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f52638bb4c81",
+   "title": "label errors",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/dcai-course/dcai-course/blob/f9703eafa93b5845e9f14aba028d64fe29bc3386/_2023/label-errors.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f52638bb4c81",
+   "covers": [
+    {
+     "skill": "x_data_cleaning",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1e60c461287e",
+   "title": "data centric evaluation",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/dcai-course/dcai-course/blob/f9703eafa93b5845e9f14aba028d64fe29bc3386/_2024/data-centric-evaluation.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1e60c461287e",
+   "covers": [
+    {
+     "skill": "x_model_evaluation_overfitting",
+     "w": 0.5
+    },
+    {
+     "skill": "x_data_cleaning",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_66e652fc8dcc",
+   "title": "dataset creation curation",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/dcai-course/dcai-course/blob/f9703eafa93b5845e9f14aba028d64fe29bc3386/_2024/dataset-creation-curation.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_66e652fc8dcc",
+   "covers": [
+    {
+     "skill": "x_data_collection",
+     "w": 0.5
+    },
+    {
+     "skill": "x_annotation_tools",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_64d79fc68eb9",
+   "title": "imbalance outliers shift",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/dcai-course/dcai-course/blob/f9703eafa93b5845e9f14aba028d64fe29bc3386/_2024/imbalance-outliers-shift.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_64d79fc68eb9",
+   "covers": [
+    {
+     "skill": "x_data_imbalance_smote",
+     "w": 0.4
+    },
+    {
+     "skill": "x_data_processing_outliers",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2ea81510ffc9",
+   "title": "label errors",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/dcai-course/dcai-course/blob/f9703eafa93b5845e9f14aba028d64fe29bc3386/_2024/label-errors.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2ea81510ffc9",
+   "covers": [
+    {
+     "skill": "x_data_cleaning",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

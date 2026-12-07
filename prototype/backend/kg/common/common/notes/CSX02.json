@@ -1,0 +1,5414 @@
+[
+ {
+  "id": "n_csx02_6b7373_91f6f22d",
+  "course_id": "CSX02",
+  "from_source": "src_6b73735c64ee",
+  "title": "Searching problem and two approaches",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "linear_search",
+    "w": 0.5
+   },
+   {
+    "skill": "binary_search",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-session-manual",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_6b7373_64b0c315",
+  "course_id": "CSX02",
+  "from_source": "src_6b73735c64ee",
+  "title": "Linear search algorithm and its complexity",
+  "pages": [
+   3,
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "linear_search",
+    "w": 0.6
+   },
+   {
+    "skill": "case_analysis",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-session-manual",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_6b7373_b60fdee4",
+  "course_id": "CSX02",
+  "from_source": "src_6b73735c64ee",
+  "title": "Binary search idea and search window",
+  "pages": [
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "binary_search",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-session-manual",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_6b7373_7bc7f22d",
+  "course_id": "CSX02",
+  "from_source": "src_6b73735c64ee",
+  "title": "Binary search code and first trace",
+  "pages": [
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "c_while_do_while",
+    "w": 0.3
+   },
+   {
+    "skill": "c_1d_arrays",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_6b7373_0e69ce2f",
+  "course_id": "CSX02",
+  "from_source": "src_6b73735c64ee",
+  "title": "Binary search trace for a present key",
+  "pages": [
+   15,
+   16,
+   17,
+   18
+  ],
+  "covers": [
+   {
+    "skill": "binary_search",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-session-manual",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_6b7373_4f4902cb",
+  "course_id": "CSX02",
+  "from_source": "src_6b73735c64ee",
+  "title": "Binary search: alternative and recursive versions",
+  "pages": [
+   21,
+   22
+  ],
+  "covers": [
+   {
+    "skill": "recursion_base_and_recursive_case",
+    "w": 0.5
+   },
+   {
+    "skill": "recursion_vs_iteration",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_6b7373_3a61629d",
+  "course_id": "CSX02",
+  "from_source": "src_6b73735c64ee",
+  "title": "Comparing linear and binary search cost",
+  "pages": [
+   23
+  ],
+  "covers": [
+   {
+    "skill": "binary_search",
+    "w": 0.6
+   },
+   {
+    "skill": "case_analysis",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-session-manual",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_9d3a8f_00aeaba6",
+  "course_id": "CSX02",
+  "from_source": "src_9d3a8f90e57c",
+  "title": "2-D array declaration and indexing",
+  "pages": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "c_2d_arrays",
+    "w": 0.6
+   },
+   {
+    "skill": "c_2d_array_pointer_indexing",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_9d3a8f_8b5a0ecb",
+  "course_id": "CSX02",
+  "from_source": "src_9d3a8f90e57c",
+  "title": "Element access and row-major addresses",
+  "pages": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "c_2d_array_pointer_indexing",
+    "w": 0.6
+   },
+   {
+    "skill": "c_2d_arrays",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_9d3a8f_d71a2c91",
+  "course_id": "CSX02",
+  "from_source": "src_9d3a8f90e57c",
+  "title": "Printing and adding matrices",
+  "pages": [
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "c_2d_arrays",
+    "w": 0.5
+   },
+   {
+    "skill": "c_nested_loops",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_9d3a8f_c40264f2",
+  "course_id": "CSX02",
+  "from_source": "src_9d3a8f90e57c",
+  "title": "sizeof and addresses of a 2-D array",
+  "pages": [
+   12,
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "c_pointer_array_relation",
+    "w": 0.5
+   },
+   {
+    "skill": "c_2d_array_pointer_indexing",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_9d3a8f_dd60ab3a",
+  "course_id": "CSX02",
+  "from_source": "src_9d3a8f90e57c",
+  "title": "Passing 2-D arrays to functions",
+  "pages": [
+   15,
+   16,
+   17,
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "c_arrays_in_functions",
+    "w": 0.6
+   },
+   {
+    "skill": "c_2d_array_pointer_indexing",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_9d3a8f_d3d43c87",
+  "course_id": "CSX02",
+  "from_source": "src_9d3a8f90e57c",
+  "title": "Matrix transpose and its bug fix",
+  "pages": [
+   20,
+   21,
+   22
+  ],
+  "covers": [
+   {
+    "skill": "c_2d_arrays",
+    "w": 0.5
+   },
+   {
+    "skill": "c_nested_loops",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_9d3a8f_2c10637b",
+  "course_id": "CSX02",
+  "from_source": "src_9d3a8f90e57c",
+  "title": "Dynamic rows with an array of pointers",
+  "pages": [
+   23,
+   24
+  ],
+  "covers": [
+   {
+    "skill": "c_malloc_calloc",
+    "w": 0.5
+   },
+   {
+    "skill": "c_array_of_pointers",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_9d3a8f_cdd7da4c",
+  "course_id": "CSX02",
+  "from_source": "src_9d3a8f90e57c",
+  "title": "Pointer forms and dynamic 2-D allocation",
+  "pages": [
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32
+  ],
+  "covers": [
+   {
+    "skill": "c_malloc_calloc",
+    "w": 0.4
+   },
+   {
+    "skill": "c_array_of_pointers",
+    "w": 0.4
+   },
+   {
+    "skill": "c_free_and_leaks",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_9d3a8f_2e96306a",
+  "course_id": "CSX02",
+  "from_source": "src_9d3a8f90e57c",
+  "title": "Practice problems on matrices",
+  "pages": [
+   33
+  ],
+  "covers": [
+   {
+    "skill": "c_2d_arrays",
+    "w": 0.5
+   },
+   {
+    "skill": "c_arrays_in_functions",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_e3d848_43f8d7e5",
+  "course_id": "CSX02",
+  "from_source": "src_e3d848baf713",
+  "title": "Why arrays: finding a minimum",
+  "pages": [
+   2,
+   3,
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "c_1d_arrays",
+    "w": 0.7
+   },
+   {
+    "skill": "c_if_else",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_e3d848_6a226bc6",
+  "course_id": "CSX02",
+  "from_source": "src_e3d848baf713",
+  "title": "Array declaration syntax and first example",
+  "pages": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "c_1d_arrays",
+    "w": 0.8
+   },
+   {
+    "skill": "c_data_types",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_b4f3da_395b9242",
+  "course_id": "CSX02",
+  "from_source": "src_b4f3da2b620b",
+  "title": "Static variables and the factorial counting example",
+  "pages": [
+   2,
+   3,
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "c_scope_lifetime",
+    "w": 0.8
+   },
+   {
+    "skill": "recursion_call_stack",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_b4f3da_be953976",
+  "course_id": "CSX02",
+  "from_source": "src_b4f3da2b620b",
+  "title": "Auto, register and external variables",
+  "pages": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "c_scope_lifetime",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_b4f3da_1c0510da",
+  "course_id": "CSX02",
+  "from_source": "src_b4f3da2b620b",
+  "title": "Recursive GCD computation example",
+  "pages": [
+   10,
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "recursion_base_and_recursive_case",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_b4f3da_8d4fab9d",
+  "course_id": "CSX02",
+  "from_source": "src_b4f3da2b620b",
+  "title": "Recursive power computation example",
+  "pages": [
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "recursion_base_and_recursive_case",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_b4f3da_348019d6",
+  "course_id": "CSX02",
+  "from_source": "src_b4f3da2b620b",
+  "title": "Recursive sum of digits example",
+  "pages": [
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "recursion_base_and_recursive_case",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_b4f3da_dd41e5a1",
+  "course_id": "CSX02",
+  "from_source": "src_b4f3da2b620b",
+  "title": "Recursive decimal to binary conversion",
+  "pages": [
+   17,
+   18
+  ],
+  "covers": [
+   {
+    "skill": "recursion_base_and_recursive_case",
+    "w": 0.5
+   },
+   {
+    "skill": "recursion_call_stack",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_b4f3da_cad6c400",
+  "course_id": "CSX02",
+  "from_source": "src_b4f3da2b620b",
+  "title": "Built-in C library functions and headers",
+  "pages": [
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "c_program_structure",
+    "w": 0.2
+   },
+   {
+    "skill": "c_formatted_io",
+    "w": 0.3
+   },
+   {
+    "skill": "c_string_library",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_b4f3da_fa671c4a",
+  "course_id": "CSX02",
+  "from_source": "src_b4f3da2b620b",
+  "title": "User-defined functions and nested calls",
+  "pages": [
+   21,
+   22,
+   23,
+   24,
+   25,
+   26
+  ],
+  "covers": [
+   {
+    "skill": "c_function_definition_call",
+    "w": 0.8
+   },
+   {
+    "skill": "recursion_call_stack",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_e3d848_6cfc6913",
+  "course_id": "CSX02",
+  "from_source": "src_e3d848baf713",
+  "title": "Array memory layout and element access",
+  "pages": [
+   10,
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "c_1d_arrays",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_e3d848_738d70dd",
+  "course_id": "CSX02",
+  "from_source": "src_e3d848baf713",
+  "title": "Initialising arrays with values and sizes",
+  "pages": [
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "c_1d_arrays",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_e3d848_e63f11c7",
+  "course_id": "CSX02",
+  "from_source": "src_e3d848baf713",
+  "title": "Minimum of ten numbers worked example",
+  "pages": [
+   15,
+   16,
+   17,
+   18
+  ],
+  "covers": [
+   {
+    "skill": "c_1d_arrays",
+    "w": 0.7
+   },
+   {
+    "skill": "c_for_loop",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_e3d848_308cc64d",
+  "course_id": "CSX02",
+  "from_source": "src_e3d848baf713",
+  "title": "GPA worked example with two arrays",
+  "pages": [
+   19
+  ],
+  "covers": [
+   {
+    "skill": "c_1d_arrays",
+    "w": 0.7
+   },
+   {
+    "skill": "c_type_conversion",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_e3d848_575c90ac",
+  "course_id": "CSX02",
+  "from_source": "src_e3d848baf713",
+  "title": "Array limits and basic operations",
+  "pages": [
+   20,
+   21
+  ],
+  "covers": [
+   {
+    "skill": "c_1d_arrays",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_e3d848_db5000c6",
+  "course_id": "CSX02",
+  "from_source": "src_e3d848baf713",
+  "title": "Passing arrays to functions by reference",
+  "pages": [
+   22,
+   23,
+   24,
+   25
+  ],
+  "covers": [
+   {
+    "skill": "c_arrays_in_functions",
+    "w": 0.6
+   },
+   {
+    "skill": "c_pass_by_reference",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_e3d848_835938ba",
+  "course_id": "CSX02",
+  "from_source": "src_e3d848baf713",
+  "title": "Pass-by-value swap example",
+  "pages": [
+   26
+  ],
+  "covers": [
+   {
+    "skill": "c_pass_by_value",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_e3d848_7fc583c3",
+  "course_id": "CSX02",
+  "from_source": "src_e3d848baf713",
+  "title": "Minimum and squaring array examples",
+  "pages": [
+   27,
+   28
+  ],
+  "covers": [
+   {
+    "skill": "c_arrays_in_functions",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_099e05_14593280",
+  "course_id": "CSX02",
+  "from_source": "src_099e0509e78c",
+  "title": "C data types and qualifiers",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "c_data_types",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_099e05_1b080fc0",
+  "course_id": "CSX02",
+  "from_source": "src_099e0509e78c",
+  "title": "Constants and character codes",
+  "pages": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "c_data_types",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_099e05_cdb940a5",
+  "course_id": "CSX02",
+  "from_source": "src_099e0509e78c",
+  "title": "Variables, assignment and l-values",
+  "pages": [
+   10,
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "c_data_types",
+    "w": 0.5
+   },
+   {
+    "skill": "c_type_conversion",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_099e05_4dd8c5b2",
+  "course_id": "CSX02",
+  "from_source": "src_099e0509e78c",
+  "title": "Operator classes and arithmetic operators",
+  "pages": [
+   13,
+   14,
+   15
+  ],
+  "covers": [
+   {
+    "skill": "c_arithmetic_operators",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_099e05_b21ab4a2",
+  "course_id": "CSX02",
+  "from_source": "src_099e0509e78c",
+  "title": "Arithmetic operator precedence with worked examples",
+  "pages": [
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24
+  ],
+  "covers": [
+   {
+    "skill": "c_operator_precedence",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_099e05_444d9b4b",
+  "course_id": "CSX02",
+  "from_source": "src_099e0509e78c",
+  "title": "Precedence examples and unary minus",
+  "pages": [
+   25,
+   26
+  ],
+  "covers": [
+   {
+    "skill": "c_operator_precedence",
+    "w": 0.6
+   },
+   {
+    "skill": "c_arithmetic_operators",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_099e05_c1ebb530",
+  "course_id": "CSX02",
+  "from_source": "src_099e0509e78c",
+  "title": "Mixed-mode arithmetic and implicit conversion",
+  "pages": [
+   27,
+   28,
+   29,
+   30
+  ],
+  "covers": [
+   {
+    "skill": "c_type_conversion",
+    "w": 0.7
+   },
+   {
+    "skill": "c_arithmetic_operators",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_099e05_1d708ce6",
+  "course_id": "CSX02",
+  "from_source": "src_099e0509e78c",
+  "title": "Explicit typecasting and its restrictions",
+  "pages": [
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37
+  ],
+  "covers": [
+   {
+    "skill": "c_type_conversion",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_099e05_907efae5",
+  "course_id": "CSX02",
+  "from_source": "src_099e0509e78c",
+  "title": "Compound assignment operators",
+  "pages": [
+   38
+  ],
+  "covers": [
+   {
+    "skill": "c_arithmetic_operators",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_099e05_7f507d6b",
+  "course_id": "CSX02",
+  "from_source": "src_099e0509e78c",
+  "title": "Increment and decrement operators",
+  "pages": [
+   39,
+   40,
+   41,
+   42,
+   43,
+   44
+  ],
+  "covers": [
+   {
+    "skill": "c_arithmetic_operators",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_099e05_fb2d11eb",
+  "course_id": "CSX02",
+  "from_source": "src_099e0509e78c",
+  "title": "Side effects of increment and decrement",
+  "pages": [
+   45,
+   46
+  ],
+  "covers": [
+   {
+    "skill": "c_arithmetic_operators",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_099e05_62feb7a3",
+  "course_id": "CSX02",
+  "from_source": "src_099e0509e78c",
+  "title": "Relational operators and their values",
+  "pages": [
+   47,
+   48,
+   49
+  ],
+  "covers": [
+   {
+    "skill": "c_relational_logical_operators",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_099e05_355c9fe7",
+  "course_id": "CSX02",
+  "from_source": "src_099e0509e78c",
+  "title": "Logical operators with truth tables",
+  "pages": [
+   50,
+   51,
+   52,
+   53,
+   54,
+   55
+  ],
+  "covers": [
+   {
+    "skill": "c_relational_logical_operators",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_099e05_0c22c629",
+  "course_id": "CSX02",
+  "from_source": "src_099e0509e78c",
+  "title": "Operator precedence and associativity table",
+  "pages": [
+   56
+  ],
+  "covers": [
+   {
+    "skill": "c_operator_precedence",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_099e05_f3b6e406",
+  "course_id": "CSX02",
+  "from_source": "src_099e0509e78c",
+  "title": "Assignment expression value and statements",
+  "pages": [
+   57,
+   58,
+   59,
+   60
+  ],
+  "covers": [
+   {
+    "skill": "c_program_structure",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_099e05_89d091c9",
+  "course_id": "CSX02",
+  "from_source": "src_099e0509e78c",
+  "title": "Math library functions in C",
+  "pages": [
+   61,
+   62,
+   63,
+   64
+  ],
+  "covers": [
+   {
+    "skill": "c_formatted_io",
+    "w": 0.3
+   },
+   {
+    "skill": "c_program_structure",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_099e05_d9f0d8e7",
+  "course_id": "CSX02",
+  "from_source": "src_099e0509e78c",
+  "title": "Practice problems on operators",
+  "pages": [
+   65
+  ],
+  "covers": [
+   {
+    "skill": "c_formatted_io",
+    "w": 0.4
+   },
+   {
+    "skill": "c_arithmetic_operators",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_0d7b86_7868436d",
+  "course_id": "CSX02",
+  "from_source": "src_0d7b8627ecd6",
+  "title": "Loop motivation and loop control types",
+  "pages": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "c_while_do_while",
+    "w": 0.3
+   },
+   {
+    "skill": "c_for_loop",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_0d7b86_122bcb58",
+  "course_id": "CSX02",
+  "from_source": "src_0d7b8627ecd6",
+  "title": "Condition- and input-controlled loop examples",
+  "pages": [
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "c_while_do_while",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_0d7b86_a7d8dad3",
+  "course_id": "CSX02",
+  "from_source": "src_0d7b8627ecd6",
+  "title": "while loop syntax and examples",
+  "pages": [
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "c_while_do_while",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_0d7b86_28a2aada",
+  "course_id": "CSX02",
+  "from_source": "src_0d7b8627ecd6",
+  "title": "while examples: GCD, maximum, digit sum",
+  "pages": [
+   13,
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "covers": [
+   {
+    "skill": "c_while_do_while",
+    "w": 0.6
+   },
+   {
+    "skill": "c_arithmetic_operators",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_0d7b86_aed729fb",
+  "course_id": "CSX02",
+  "from_source": "src_0d7b8627ecd6",
+  "title": "for loop syntax and sum examples",
+  "pages": [
+   19,
+   20,
+   21,
+   22,
+   23
+  ],
+  "covers": [
+   {
+    "skill": "c_for_loop",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_0d7b86_aa9a1b91",
+  "course_id": "CSX02",
+  "from_source": "src_0d7b8627ecd6",
+  "title": "Computing e^x series with loops",
+  "pages": [
+   24,
+   25,
+   26,
+   27
+  ],
+  "covers": [
+   {
+    "skill": "c_for_loop",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_0d7b86_3959ef14",
+  "course_id": "CSX02",
+  "from_source": "src_0d7b8627ecd6",
+  "title": "for loop variations and edge cases",
+  "pages": [
+   28
+  ],
+  "covers": [
+   {
+    "skill": "c_for_loop",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_0d7b86_ced3e0ca",
+  "course_id": "CSX02",
+  "from_source": "src_0d7b8627ecd6",
+  "title": "do-while loop syntax and examples",
+  "pages": [
+   29,
+   30,
+   31
+  ],
+  "covers": [
+   {
+    "skill": "c_while_do_while",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_0d7b86_6fc7c01a",
+  "course_id": "CSX02",
+  "from_source": "src_0d7b8627ecd6",
+  "title": "Infinite loops, echo input and break",
+  "pages": [
+   32,
+   33,
+   34,
+   35,
+   36
+  ],
+  "covers": [
+   {
+    "skill": "c_break_continue",
+    "w": 0.5
+   },
+   {
+    "skill": "c_while_do_while",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_0d7b86_9db8201a",
+  "course_id": "CSX02",
+  "from_source": "src_0d7b8627ecd6",
+  "title": "break examples: primes and smallest n",
+  "pages": [
+   37,
+   38,
+   39
+  ],
+  "covers": [
+   {
+    "skill": "c_break_continue",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_0d7b86_3bb6f143",
+  "course_id": "CSX02",
+  "from_source": "src_0d7b8627ecd6",
+  "title": "continue statement and break example",
+  "pages": [
+   40,
+   41
+  ],
+  "covers": [
+   {
+    "skill": "c_break_continue",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_0d7b86_b8adab99",
+  "course_id": "CSX02",
+  "from_source": "src_0d7b8627ecd6",
+  "title": "Loop pitfalls and nested loop figures",
+  "pages": [
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48
+  ],
+  "covers": [
+   {
+    "skill": "c_nested_loops",
+    "w": 0.6
+   },
+   {
+    "skill": "c_for_loop",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_0d7b86_b6dd98f6",
+  "course_id": "CSX02",
+  "from_source": "src_0d7b8627ecd6",
+  "title": "break in nested loops and comma operator",
+  "pages": [
+   49,
+   50,
+   51,
+   52
+  ],
+  "covers": [
+   {
+    "skill": "c_break_continue",
+    "w": 0.4
+   },
+   {
+    "skill": "c_nested_loops",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_0d7b86_f764a3cc",
+  "course_id": "CSX02",
+  "from_source": "src_0d7b8627ecd6",
+  "title": "Loop practice problems list",
+  "pages": [
+   53,
+   54
+  ],
+  "covers": [
+   {
+    "skill": "c_for_loop",
+    "w": 0.3
+   },
+   {
+    "skill": "c_while_do_while",
+    "w": 0.3
+   },
+   {
+    "skill": "c_nested_loops",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_3c26d1_9d04e4d9",
+  "course_id": "CSX02",
+  "from_source": "src_3c26d11949b5",
+  "title": "One-dimensional array recap",
+  "pages": [
+   2
+  ],
+  "covers": [
+   {
+    "skill": "c_1d_arrays",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_3c26d1_9299d9c0",
+  "course_id": "CSX02",
+  "from_source": "src_3c26d11949b5",
+  "title": "2-D arrays: declaration, access and layout",
+  "pages": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "c_2d_arrays",
+    "w": 0.5
+   },
+   {
+    "skill": "c_2d_array_pointer_indexing",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_3c26d1_8f43b4bf",
+  "course_id": "CSX02",
+  "from_source": "src_3c26d11949b5",
+  "title": "Reading 2-D array elements with scanf",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "c_2d_arrays",
+    "w": 0.6
+   },
+   {
+    "skill": "c_formatted_io",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_3c26d1_b4336370",
+  "course_id": "CSX02",
+  "from_source": "src_3c26d11949b5",
+  "title": "Printing the elements of a 2-D array",
+  "pages": [
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "c_2d_arrays",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_3c26d1_abe0f4f4",
+  "course_id": "CSX02",
+  "from_source": "src_3c26d11949b5",
+  "title": "Intro: printing two matrices side by side",
+  "pages": [
+   12
+  ],
+  "covers": [
+   {
+    "skill": "c_2d_arrays",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_3c26d1_d9410126",
+  "course_id": "CSX02",
+  "from_source": "src_3c26d11949b5",
+  "title": "Side-by-side matrix printing in C",
+  "pages": [
+   13
+  ],
+  "covers": [
+   {
+    "skill": "c_2d_arrays",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_3c26d1_7534fc41",
+  "course_id": "CSX02",
+  "from_source": "src_3c26d11949b5",
+  "title": "Example: matrix addition in C",
+  "pages": [
+   14
+  ],
+  "covers": [
+   {
+    "skill": "c_2d_arrays",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_3c26d1_331e5873",
+  "course_id": "CSX02",
+  "from_source": "src_3c26d11949b5",
+  "title": "Passing 2-D arrays and row-major layout",
+  "pages": [
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "c_arrays_in_functions",
+    "w": 0.5
+   },
+   {
+    "skill": "c_2d_array_pointer_indexing",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_3c26d1_381c41b7",
+  "course_id": "CSX02",
+  "from_source": "src_3c26d11949b5",
+  "title": "Matrix transpose and its correction",
+  "pages": [
+   17,
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "c_2d_arrays",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_3c26d1_d61d84ab",
+  "course_id": "CSX02",
+  "from_source": "src_3c26d11949b5",
+  "title": "Exercise problems on 2-D matrices",
+  "pages": [
+   20,
+   21,
+   22,
+   23,
+   24,
+   25
+  ],
+  "covers": [
+   {
+    "skill": "c_2d_arrays",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_3f8fc5_2ea11a75",
+  "course_id": "CSX02",
+  "from_source": "src_3f8fc554b3d2",
+  "title": "Recursion definition and stopping condition",
+  "pages": [
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "recursion_base_and_recursive_case",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_3f8fc5_185eb18d",
+  "course_id": "CSX02",
+  "from_source": "src_3f8fc554b3d2",
+  "title": "Recursive factorial, GCD and Fibonacci code",
+  "pages": [
+   4,
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "recursion_base_and_recursive_case",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_3f8fc5_8d1be0c2",
+  "course_id": "CSX02",
+  "from_source": "src_3f8fc554b3d2",
+  "title": "How recursive calls wait on a stack",
+  "pages": [
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "recursion_call_stack",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_3f8fc5_32175343",
+  "course_id": "CSX02",
+  "from_source": "src_3f8fc554b3d2",
+  "title": "Fibonacci recursion cost and iterative version",
+  "pages": [
+   9,
+   10,
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "recursion_vs_iteration",
+    "w": 0.6
+   },
+   {
+    "skill": "recursion_base_and_recursive_case",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_3f8fc5_39315337",
+  "course_id": "CSX02",
+  "from_source": "src_3f8fc554b3d2",
+  "title": "Towers of Hanoi recursive solution",
+  "pages": [
+   13,
+   14,
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "recursion_base_and_recursive_case",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_3f8fc5_a39e264f",
+  "course_id": "CSX02",
+  "from_source": "src_3f8fc554b3d2",
+  "title": "Hanoi move sequences for four and five disks",
+  "pages": [
+   17
+  ],
+  "covers": [
+   {
+    "skill": "recursion_base_and_recursive_case",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_3f8fc5_2bfbd9e6",
+  "course_id": "CSX02",
+  "from_source": "src_3f8fc554b3d2",
+  "title": "Recursion versus iteration trade-offs",
+  "pages": [
+   18
+  ],
+  "covers": [
+   {
+    "skill": "recursion_vs_iteration",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_3f8fc5_74347019",
+  "course_id": "CSX02",
+  "from_source": "src_3f8fc554b3d2",
+  "title": "How function calls are implemented: stack",
+  "pages": [
+   19,
+   20,
+   21
+  ],
+  "covers": [
+   {
+    "skill": "recursion_call_stack",
+    "w": 0.7
+   },
+   {
+    "skill": "c_function_definition_call",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_3f8fc5_03474eec",
+  "course_id": "CSX02",
+  "from_source": "src_3f8fc554b3d2",
+  "title": "Tracing the stack for recursive fact(3)",
+  "pages": [
+   22,
+   23,
+   24,
+   25
+  ],
+  "covers": [
+   {
+    "skill": "recursion_call_stack",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_3f8fc5_2739fabe",
+  "course_id": "CSX02",
+  "from_source": "src_3f8fc554b3d2",
+  "title": "Exercise: trace Fibonacci activation records",
+  "pages": [
+   26,
+   27
+  ],
+  "covers": [
+   {
+    "skill": "recursion_call_stack",
+    "w": 0.7
+   },
+   {
+    "skill": "recursion_base_and_recursive_case",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_5b05e9_db86e57f",
+  "course_id": "CSX02",
+  "from_source": "src_5b05e9b522e7",
+  "title": "What a function is; C program structure",
+  "pages": [
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "c_program_structure",
+    "w": 0.6
+   },
+   {
+    "skill": "c_function_definition_call",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_5b05e9_f1f17c4b",
+  "course_id": "CSX02",
+  "from_source": "src_5b05e9b522e7",
+  "title": "Anatomy of a function definition",
+  "pages": [
+   4,
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "c_function_definition_call",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_5b05e9_0eef2a4b",
+  "course_id": "CSX02",
+  "from_source": "src_5b05e9b522e7",
+  "title": "Scope of variables inside a function",
+  "pages": [
+   7
+  ],
+  "covers": [
+   {
+    "skill": "c_scope_lifetime",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_5b05e9_43262ae0",
+  "course_id": "CSX02",
+  "from_source": "src_5b05e9b522e7",
+  "title": "Factorial example and integer overflow",
+  "pages": [
+   8,
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "c_function_definition_call",
+    "w": 0.5
+   },
+   {
+    "skill": "c_data_types",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_5b05e9_6082d6bd",
+  "course_id": "CSX02",
+  "from_source": "src_5b05e9b522e7",
+  "title": "Why functions: modularity and reuse",
+  "pages": [
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "c_program_structure",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_5b05e9_76bd490a",
+  "course_id": "CSX02",
+  "from_source": "src_5b05e9b522e7",
+  "title": "Formal parameters and void functions",
+  "pages": [
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "c_pass_by_value",
+    "w": 0.5
+   },
+   {
+    "skill": "c_function_definition_call",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_5b05e9_7d751609",
+  "course_id": "CSX02",
+  "from_source": "src_5b05e9b522e7",
+  "title": "Nested function calls: main, ncr and fact",
+  "pages": [
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "c_function_definition_call",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_5b05e9_f361cdae",
+  "course_id": "CSX02",
+  "from_source": "src_5b05e9b522e7",
+  "title": "Variable scope and shadowing example",
+  "pages": [
+   17
+  ],
+  "covers": [
+   {
+    "skill": "c_scope_lifetime",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_5b05e9_8d105f6a",
+  "course_id": "CSX02",
+  "from_source": "src_5b05e9b522e7",
+  "title": "Math library functions and linking",
+  "pages": [
+   18,
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "c_function_definition_call",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_5b05e9_f09ec906",
+  "course_id": "CSX02",
+  "from_source": "src_5b05e9b522e7",
+  "title": "Function prototypes and their placement",
+  "pages": [
+   21,
+   22,
+   23
+  ],
+  "covers": [
+   {
+    "skill": "c_function_definition_call",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_5b05e9_c932430c",
+  "course_id": "CSX02",
+  "from_source": "src_5b05e9b522e7",
+  "title": "Header files and standard libraries",
+  "pages": [
+   24,
+   25
+  ],
+  "covers": [
+   {
+    "skill": "c_program_structure",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_5b05e9_10a8ade0",
+  "course_id": "CSX02",
+  "from_source": "src_5b05e9b522e7",
+  "title": "Call by value and call by reference",
+  "pages": [
+   26
+  ],
+  "covers": [
+   {
+    "skill": "c_pass_by_value",
+    "w": 0.5
+   },
+   {
+    "skill": "c_pass_by_reference",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_72a99f_9dc9470b",
+  "course_id": "CSX02",
+  "from_source": "src_72a99f12cacb",
+  "title": "Conditions and the if statement",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "c_relational_logical_operators",
+    "w": 0.5
+   },
+   {
+    "skill": "c_if_else",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_72a99f_6bfd1673",
+  "course_id": "CSX02",
+  "from_source": "src_72a99f12cacb",
+  "title": "if and if-else statement syntax",
+  "pages": [
+   4,
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "c_if_else",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_72a99f_db808977",
+  "course_id": "CSX02",
+  "from_source": "src_72a99f12cacb",
+  "title": "Grade computation flowchart with if-else chain",
+  "pages": [
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "c_if_else",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_72a99f_cb5f3894",
+  "course_id": "CSX02",
+  "from_source": "src_72a99f12cacb",
+  "title": "Grade computation flowchart with letters",
+  "pages": [
+   13,
+   14,
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "c_if_else",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_72a99f_d849f3e4",
+  "course_id": "CSX02",
+  "from_source": "src_72a99f12cacb",
+  "title": "Grade computation with failure branch",
+  "pages": [
+   17,
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "c_if_else",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_72a99f_057d0861",
+  "course_id": "CSX02",
+  "from_source": "src_72a99f12cacb",
+  "title": "Maximum of two numbers program",
+  "pages": [
+   20
+  ],
+  "covers": [
+   {
+    "skill": "c_if_else",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_72a99f_64f9b93e",
+  "course_id": "CSX02",
+  "from_source": "src_72a99f12cacb",
+  "title": "Minimum of three numbers flowchart",
+  "pages": [
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27
+  ],
+  "covers": [
+   {
+    "skill": "c_if_else",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_72a99f_0f4df073",
+  "course_id": "CSX02",
+  "from_source": "src_72a99f12cacb",
+  "title": "Minimum and maximum of three numbers",
+  "pages": [
+   28,
+   29,
+   30,
+   31,
+   32
+  ],
+  "covers": [
+   {
+    "skill": "c_if_else",
+    "w": 0.8
+   },
+   {
+    "skill": "c_relational_logical_operators",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_72a99f_818b86c7",
+  "course_id": "CSX02",
+  "from_source": "src_72a99f12cacb",
+  "title": "Nested if-else and dangling else",
+  "pages": [
+   33,
+   34,
+   35
+  ],
+  "covers": [
+   {
+    "skill": "c_if_else",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_72a99f_33fafe93",
+  "course_id": "CSX02",
+  "from_source": "src_72a99f12cacb",
+  "title": "Nested if-else pairing and PASSED/FAILED",
+  "pages": [
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44
+  ],
+  "covers": [
+   {
+    "skill": "c_if_else",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_72a99f_df5e86b9",
+  "course_id": "CSX02",
+  "from_source": "src_72a99f12cacb",
+  "title": "Conditional operator ?: as if-else",
+  "pages": [
+   45
+  ],
+  "covers": [
+   {
+    "skill": "c_if_else",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_72a99f_6f307c70",
+  "course_id": "CSX02",
+  "from_source": "src_72a99f12cacb",
+  "title": "Assignment vs equality in conditions",
+  "pages": [
+   46
+  ],
+  "covers": [
+   {
+    "skill": "c_relational_logical_operators",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_72a99f_62d909b1",
+  "course_id": "CSX02",
+  "from_source": "src_72a99f12cacb",
+  "title": "switch statement and fall-through",
+  "pages": [
+   47,
+   48,
+   49,
+   50
+  ],
+  "covers": [
+   {
+    "skill": "c_switch",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_72a99f_f3d67b73",
+  "course_id": "CSX02",
+  "from_source": "src_72a99f12cacb",
+  "title": "Switch fall-through and break",
+  "pages": [
+   51,
+   52,
+   53,
+   54
+  ],
+  "covers": [
+   {
+    "skill": "c_switch",
+    "w": 0.8
+   },
+   {
+    "skill": "c_break_continue",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_72a99f_40cea50a",
+  "course_id": "CSX02",
+  "from_source": "src_72a99f12cacb",
+  "title": "Conditionals: second max and practice",
+  "pages": [
+   55,
+   56,
+   57
+  ],
+  "covers": [
+   {
+    "skill": "c_if_else",
+    "w": 0.8
+   },
+   {
+    "skill": "c_relational_logical_operators",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_74031a_8be6c3c5",
+  "course_id": "CSX02",
+  "from_source": "src_74031a44ce7b",
+  "title": "Function basics: calls, parameters, return",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "c_function_definition_call",
+    "w": 0.8
+   },
+   {
+    "skill": "c_pass_by_value",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_74031a_155e8b4a",
+  "course_id": "CSX02",
+  "from_source": "src_74031a44ce7b",
+  "title": "Defining and calling functions with examples",
+  "pages": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "c_function_definition_call",
+    "w": 0.7
+   },
+   {
+    "skill": "c_pass_by_value",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_74031a_5324087e",
+  "course_id": "CSX02",
+  "from_source": "src_74031a44ce7b",
+  "title": "Function prototypes and their placement",
+  "pages": [
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "c_function_definition_call",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_74031a_9ff8c5b6",
+  "course_id": "CSX02",
+  "from_source": "src_74031a44ce7b",
+  "title": "Return values and void functions",
+  "pages": [
+   13,
+   14,
+   15,
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "c_function_definition_call",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_74031a_d3765fa6",
+  "course_id": "CSX02",
+  "from_source": "src_74031a44ce7b",
+  "title": "Nested calls and recursion",
+  "pages": [
+   18,
+   19,
+   20,
+   21
+  ],
+  "covers": [
+   {
+    "skill": "c_function_definition_call",
+    "w": 0.4
+   },
+   {
+    "skill": "recursion_base_and_recursive_case",
+    "w": 0.3
+   },
+   {
+    "skill": "recursion_call_stack",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_74031a_ecd18a88",
+  "course_id": "CSX02",
+  "from_source": "src_74031a44ce7b",
+  "title": "Local and global variable scope",
+  "pages": [
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29
+  ],
+  "covers": [
+   {
+    "skill": "c_scope_lifetime",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_74031a_d32b059c",
+  "course_id": "CSX02",
+  "from_source": "src_74031a44ce7b",
+  "title": "Pass by value with examples",
+  "pages": [
+   30,
+   31,
+   32,
+   33,
+   34,
+   35
+  ],
+  "covers": [
+   {
+    "skill": "c_pass_by_value",
+    "w": 0.7
+   },
+   {
+    "skill": "c_pass_by_reference",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_74031a_ebeedc93",
+  "course_id": "CSX02",
+  "from_source": "src_74031a44ce7b",
+  "title": "Passing arrays to functions",
+  "pages": [
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42
+  ],
+  "covers": [
+   {
+    "skill": "c_arrays_in_functions",
+    "w": 0.7
+   },
+   {
+    "skill": "c_pointer_array_relation",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_74031a_c0d526fc",
+  "course_id": "CSX02",
+  "from_source": "src_74031a44ce7b",
+  "title": "Header files and preprocessor macros",
+  "pages": [
+   43,
+   44,
+   45,
+   46
+  ],
+  "covers": [
+   {
+    "skill": "c_program_structure",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_74031a_df3fdd69",
+  "course_id": "CSX02",
+  "from_source": "src_74031a44ce7b",
+  "title": "Menu-driven function practice problems",
+  "pages": [
+   47
+  ],
+  "covers": [
+   {
+    "skill": "c_1d_arrays",
+    "w": 0.5
+   },
+   {
+    "skill": "c_function_definition_call",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_7f626f_f1215a89",
+  "course_id": "CSX02",
+  "from_source": "src_7f626fe6eab1",
+  "title": "Opening files: types and fopen modes",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "c_file_open_close",
+    "w": 0.7
+   },
+   {
+    "skill": "c_file_binary_io",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_7f626f_fc41f90f",
+  "course_id": "CSX02",
+  "from_source": "src_7f626fe6eab1",
+  "title": "exit() and writing with fprintf",
+  "pages": [
+   6,
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "c_error_handling",
+    "w": 0.5
+   },
+   {
+    "skill": "c_file_text_io",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_7f626f_122a4b28",
+  "course_id": "CSX02",
+  "from_source": "src_7f626fe6eab1",
+  "title": "Reading with fscanf and EOF",
+  "pages": [
+   9,
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "c_file_text_io",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_7f626f_02067e58",
+  "course_id": "CSX02",
+  "from_source": "src_7f626fe6eab1",
+  "title": "Checking end-of-file with feof",
+  "pages": [
+   12,
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "c_file_text_io",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_7f626f_f9f7b338",
+  "course_id": "CSX02",
+  "from_source": "src_7f626fe6eab1",
+  "title": "Reading lines with fgets and closing",
+  "pages": [
+   15,
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "c_file_text_io",
+    "w": 0.7
+   },
+   {
+    "skill": "c_file_open_close",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_7f626f_1f9bdb86",
+  "course_id": "CSX02",
+  "from_source": "src_7f626fe6eab1",
+  "title": "Standard streams: stdin, stdout, stderr",
+  "pages": [
+   18,
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "c_file_text_io",
+    "w": 0.6
+   },
+   {
+    "skill": "c_formatted_io",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_7f626f_2784170d",
+  "course_id": "CSX02",
+  "from_source": "src_7f626fe6eab1",
+  "title": "Random access with fseek and ftell",
+  "pages": [
+   21,
+   22,
+   23,
+   24
+  ],
+  "covers": [
+   {
+    "skill": "c_file_text_io",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_7f626f_ef9e54c8",
+  "course_id": "CSX02",
+  "from_source": "src_7f626fe6eab1",
+  "title": "Copying a file character by character",
+  "pages": [
+   25
+  ],
+  "covers": [
+   {
+    "skill": "c_file_text_io",
+    "w": 0.5
+   },
+   {
+    "skill": "c_file_open_close",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_7f626f_0913034e",
+  "course_id": "CSX02",
+  "from_source": "src_7f626fe6eab1",
+  "title": "Binary versus text storage of Fibonacci",
+  "pages": [
+   26,
+   27,
+   28,
+   29
+  ],
+  "covers": [
+   {
+    "skill": "c_file_binary_io",
+    "w": 0.6
+   },
+   {
+    "skill": "c_file_text_io",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_7f626f_09377943",
+  "course_id": "CSX02",
+  "from_source": "src_7f626fe6eab1",
+  "title": "Shell input and output redirection",
+  "pages": [
+   30
+  ],
+  "covers": [
+   {
+    "skill": "c_file_text_io",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_7f626f_ce69d9dc",
+  "course_id": "CSX02",
+  "from_source": "src_7f626fe6eab1",
+  "title": "Command-line arguments with argc and argv",
+  "pages": [
+   31,
+   32,
+   33,
+   34
+  ],
+  "covers": [
+   {
+    "skill": "c_program_structure",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_7f626f_61d37c37",
+  "course_id": "CSX02",
+  "from_source": "src_7f626fe6eab1",
+  "title": "File handling practice problems",
+  "pages": [
+   35
+  ],
+  "covers": [
+   {
+    "skill": "c_file_text_io",
+    "w": 0.4
+   },
+   {
+    "skill": "c_file_binary_io",
+    "w": 0.3
+   },
+   {
+    "skill": "c_struct_basics",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_82ce74_1a4f5436",
+  "course_id": "CSX02",
+  "from_source": "src_82ce74d5daaf",
+  "title": "scanf conversions and input patterns",
+  "pages": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "c_formatted_io",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_82ce74_6490d6ff",
+  "course_id": "CSX02",
+  "from_source": "src_82ce74d5daaf",
+  "title": "printf conversions and formatting",
+  "pages": [
+   15,
+   16,
+   17,
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "c_formatted_io",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_82ce74_e3ed8b9d",
+  "course_id": "CSX02",
+  "from_source": "src_82ce74d5daaf",
+  "title": "Storage classes and static variables",
+  "pages": [
+   20,
+   21,
+   22,
+   23
+  ],
+  "covers": [
+   {
+    "skill": "c_scope_lifetime",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_82ce74_799c837e",
+  "course_id": "CSX02",
+  "from_source": "src_82ce74d5daaf",
+  "title": "Enumeration constants",
+  "pages": [
+   24
+  ],
+  "covers": [
+   {
+    "skill": "c_enums",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_82ce74_21778276",
+  "course_id": "CSX02",
+  "from_source": "src_82ce74d5daaf",
+  "title": "Bitwise operators with worked examples",
+  "pages": [
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36
+  ],
+  "covers": [
+   {
+    "skill": "c_bitwise_operators",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_ac9ae0_7cb2b3ef",
+  "course_id": "CSX02",
+  "from_source": "src_ac9ae0be0487",
+  "title": "Character arrays and string literals",
+  "pages": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "c_string_char_arrays",
+    "w": 0.8
+   },
+   {
+    "skill": "c_1d_arrays",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_ac9ae0_5e04a423",
+  "course_id": "CSX02",
+  "from_source": "src_ac9ae0be0487",
+  "title": "Reading strings and counting characters",
+  "pages": [
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "c_string_io",
+    "w": 0.6
+   },
+   {
+    "skill": "c_string_char_arrays",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_ac9ae0_0e0fff50",
+  "course_id": "CSX02",
+  "from_source": "src_ac9ae0be0487",
+  "title": "Palindrome check on strings",
+  "pages": [
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "c_string_char_arrays",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_ac9ae0_da9d71ca",
+  "course_id": "CSX02",
+  "from_source": "src_ac9ae0be0487",
+  "title": "Counting vowels in a string",
+  "pages": [
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "c_string_char_arrays",
+    "w": 0.5
+   },
+   {
+    "skill": "c_nested_loops",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_ac9ae0_1d9f87d9",
+  "course_id": "CSX02",
+  "from_source": "src_ac9ae0be0487",
+  "title": "Reading a whole line with getchar",
+  "pages": [
+   12
+  ],
+  "covers": [
+   {
+    "skill": "c_string_io",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_ac9ae0_bf8563d6",
+  "course_id": "CSX02",
+  "from_source": "src_ac9ae0be0487",
+  "title": "Removing duplicate characters from a string",
+  "pages": [
+   13,
+   14,
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "c_string_char_arrays",
+    "w": 0.7
+   },
+   {
+    "skill": "c_nested_loops",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_ac9ae0_94204791",
+  "course_id": "CSX02",
+  "from_source": "src_ac9ae0be0487",
+  "title": "Copying a string recursively",
+  "pages": [
+   17,
+   18
+  ],
+  "covers": [
+   {
+    "skill": "recursion_base_and_recursive_case",
+    "w": 0.6
+   },
+   {
+    "skill": "c_string_char_arrays",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_ac9ae0_e3d94d62",
+  "course_id": "CSX02",
+  "from_source": "src_ac9ae0be0487",
+  "title": "String library functions: strlen and strcmp",
+  "pages": [
+   19,
+   20,
+   21,
+   22
+  ],
+  "covers": [
+   {
+    "skill": "c_string_library",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_ac9ae0_eeea356b",
+  "course_id": "CSX02",
+  "from_source": "src_ac9ae0be0487",
+  "title": "strcat and strcpy with buffer size",
+  "pages": [
+   23,
+   24,
+   25,
+   26,
+   27,
+   28
+  ],
+  "covers": [
+   {
+    "skill": "c_string_library",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_b655b4_ea501558",
+  "course_id": "CSX02",
+  "from_source": "src_b655b4fd9b25",
+  "title": "Arrays: motivation and declaration",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "c_1d_arrays",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_b655b4_91df2811",
+  "course_id": "CSX02",
+  "from_source": "src_b655b4fd9b25",
+  "title": "Accessing array elements and memory layout",
+  "pages": [
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "c_1d_arrays",
+    "w": 0.6
+   },
+   {
+    "skill": "c_pointer_array_relation",
+    "w": 0.2
+   },
+   {
+    "skill": "c_pointer_basics",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_b655b4_5952b802",
+  "course_id": "CSX02",
+  "from_source": "src_b655b4fd9b25",
+  "title": "Reading, printing and initializing arrays",
+  "pages": [
+   13,
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "covers": [
+   {
+    "skill": "c_1d_arrays",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_b655b4_584f560c",
+  "course_id": "CSX02",
+  "from_source": "src_b655b4fd9b25",
+  "title": "Copying array elements one by one",
+  "pages": [
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "c_1d_arrays",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_b655b4_4e53cb5e",
+  "course_id": "CSX02",
+  "from_source": "src_b655b4fd9b25",
+  "title": "Finding the minimum of an array",
+  "pages": [
+   21,
+   22,
+   23,
+   24,
+   25,
+   26
+  ],
+  "covers": [
+   {
+    "skill": "c_1d_arrays",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_b655b4_98dfcaea",
+  "course_id": "CSX02",
+  "from_source": "src_b655b4fd9b25",
+  "title": "Computing CPI from grades and credits",
+  "pages": [
+   27
+  ],
+  "covers": [
+   {
+    "skill": "c_1d_arrays",
+    "w": 0.5
+   },
+   {
+    "skill": "c_type_conversion",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_b655b4_52a48334",
+  "course_id": "CSX02",
+  "from_source": "src_b655b4fd9b25",
+  "title": "Array practice problems",
+  "pages": [
+   28
+  ],
+  "covers": [
+   {
+    "skill": "c_1d_arrays",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_de7718_8a314c51",
+  "course_id": "CSX02",
+  "from_source": "src_de7718b7b746",
+  "title": "Defining structures and declaring variables",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "c_struct_basics",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_de7718_9ebb26da",
+  "course_id": "CSX02",
+  "from_source": "src_de7718b7b746",
+  "title": "Using typedef with structures and arrays",
+  "pages": [
+   7,
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "c_struct_basics",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_de7718_d90e7fa9",
+  "course_id": "CSX02",
+  "from_source": "src_de7718b7b746",
+  "title": "Accessing, initializing and copying structures",
+  "pages": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "c_struct_basics",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_de7718_6801735a",
+  "course_id": "CSX02",
+  "from_source": "src_de7718b7b746",
+  "title": "Arrays of structures with names and CPI",
+  "pages": [
+   17,
+   18
+  ],
+  "covers": [
+   {
+    "skill": "c_struct_arrays_nesting",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_de7718_15f266f1",
+  "course_id": "CSX02",
+  "from_source": "src_de7718b7b746",
+  "title": "Nested structures and self-referencing pointers",
+  "pages": [
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "c_struct_arrays_nesting",
+    "w": 0.5
+   },
+   {
+    "skill": "c_struct_pointers",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_de7718_7ad1b25c",
+  "course_id": "CSX02",
+  "from_source": "src_de7718b7b746",
+  "title": "Passing and returning structures from functions",
+  "pages": [
+   21,
+   22,
+   23
+  ],
+  "covers": [
+   {
+    "skill": "c_function_definition_call",
+    "w": 0.5
+   },
+   {
+    "skill": "c_pass_by_value",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_de7718_68549786",
+  "course_id": "CSX02",
+  "from_source": "src_de7718b7b746",
+  "title": "Structure pointers and union example",
+  "pages": [
+   24,
+   25,
+   26,
+   27,
+   28
+  ],
+  "covers": [
+   {
+    "skill": "c_struct_pointers",
+    "w": 0.5
+   },
+   {
+    "skill": "c_unions",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_de7718_d6ab41bd",
+  "course_id": "CSX02",
+  "from_source": "src_de7718b7b746",
+  "title": "Structure practice problems",
+  "pages": [
+   29
+  ],
+  "covers": [
+   {
+    "skill": "c_struct_basics",
+    "w": 0.5
+   },
+   {
+    "skill": "c_struct_arrays_nesting",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_e61c36_a6188c06",
+  "course_id": "CSX02",
+  "from_source": "src_e61c36be6dac",
+  "title": "Recursion: base case and worked examples",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "recursion_base_and_recursive_case",
+    "w": 0.6
+   },
+   {
+    "skill": "recursion_call_stack",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_e61c36_46767c87",
+  "course_id": "CSX02",
+  "from_source": "src_e61c36be6dac",
+  "title": "Factorial recursion call trace",
+  "pages": [
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23
+  ],
+  "covers": [
+   {
+    "skill": "recursion_call_stack",
+    "w": 0.7
+   },
+   {
+    "skill": "recursion_base_and_recursive_case",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_e61c36_a54b9591",
+  "course_id": "CSX02",
+  "from_source": "src_e61c36be6dac",
+  "title": "Fibonacci definition and recursive code",
+  "pages": [
+   24,
+   25
+  ],
+  "covers": [
+   {
+    "skill": "recursion_base_and_recursive_case",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_e61c36_5deeb4b1",
+  "course_id": "CSX02",
+  "from_source": "src_e61c36be6dac",
+  "title": "Fibonacci call tree building up",
+  "pages": [
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32
+  ],
+  "covers": [
+   {
+    "skill": "recursion_call_stack",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_e61c36_3e8ffb14",
+  "course_id": "CSX02",
+  "from_source": "src_e61c36be6dac",
+  "title": "Fibonacci call tree with return values",
+  "pages": [
+   33,
+   34,
+   35,
+   36,
+   37,
+   38
+  ],
+  "covers": [
+   {
+    "skill": "recursion_call_stack",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_e61c36_a64c321f",
+  "course_id": "CSX02",
+  "from_source": "src_e61c36be6dac",
+  "title": "Fibonacci call count and recursion costs",
+  "pages": [
+   39,
+   40,
+   41,
+   42,
+   43
+  ],
+  "covers": [
+   {
+    "skill": "recursion_call_stack",
+    "w": 0.5
+   },
+   {
+    "skill": "recursion_vs_iteration",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_e61c36_80c54c59",
+  "course_id": "CSX02",
+  "from_source": "src_e61c36be6dac",
+  "title": "Steps for writing a recursive function",
+  "pages": [
+   44
+  ],
+  "covers": [
+   {
+    "skill": "recursion_base_and_recursive_case",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_e61c36_e54a57d3",
+  "course_id": "CSX02",
+  "from_source": "src_e61c36be6dac",
+  "title": "Printing digits and input in reverse",
+  "pages": [
+   45,
+   46,
+   47,
+   48,
+   49
+  ],
+  "covers": [
+   {
+    "skill": "recursion_base_and_recursive_case",
+    "w": 0.5
+   },
+   {
+    "skill": "recursion_call_stack",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_e61c36_03793809",
+  "course_id": "CSX02",
+  "from_source": "src_e61c36be6dac",
+  "title": "Tower of Hanoi problem setup",
+  "pages": [
+   50,
+   51,
+   52
+  ],
+  "covers": [
+   {
+    "skill": "recursion_base_and_recursive_case",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_e61c36_4957fc12",
+  "course_id": "CSX02",
+  "from_source": "src_e61c36be6dac",
+  "title": "Tower of Hanoi two-disk moves",
+  "pages": [
+   53,
+   54,
+   55,
+   56
+  ],
+  "covers": [
+   {
+    "skill": "recursion_base_and_recursive_case",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_e61c36_753de248",
+  "course_id": "CSX02",
+  "from_source": "src_e61c36be6dac",
+  "title": "Tower of Hanoi strategy for n disks",
+  "pages": [
+   57,
+   58,
+   59
+  ],
+  "covers": [
+   {
+    "skill": "recursion_base_and_recursive_case",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_e61c36_24d04ed3",
+  "course_id": "CSX02",
+  "from_source": "src_e61c36be6dac",
+  "title": "Tower of Hanoi three-disk setup",
+  "pages": [
+   60,
+   61,
+   62
+  ],
+  "covers": [
+   {
+    "skill": "recursion_base_and_recursive_case",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_e61c36_6a1f152f",
+  "course_id": "CSX02",
+  "from_source": "src_e61c36be6dac",
+  "title": "Tower of Hanoi three-disk first moves",
+  "pages": [
+   63,
+   64,
+   65
+  ],
+  "covers": [
+   {
+    "skill": "recursion_base_and_recursive_case",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_e61c36_d9a847ca",
+  "course_id": "CSX02",
+  "from_source": "src_e61c36be6dac",
+  "title": "Tower of Hanoi full three-disk sequence",
+  "pages": [
+   66,
+   67,
+   68,
+   69
+  ],
+  "covers": [
+   {
+    "skill": "recursion_base_and_recursive_case",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_e61c36_6995b09e",
+  "course_id": "CSX02",
+  "from_source": "src_e61c36be6dac",
+  "title": "Common recursion mistakes and iteration trade-offs",
+  "pages": [
+   70,
+   71,
+   72,
+   73,
+   74,
+   75
+  ],
+  "covers": [
+   {
+    "skill": "recursion_base_and_recursive_case",
+    "w": 0.5
+   },
+   {
+    "skill": "recursion_vs_iteration",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_e61c36_ebeeb25d",
+  "course_id": "CSX02",
+  "from_source": "src_e61c36be6dac",
+  "title": "Per-call storage and output order",
+  "pages": [
+   76,
+   77,
+   78,
+   79,
+   80,
+   81,
+   82,
+   83,
+   84,
+   85,
+   86
+  ],
+  "covers": [
+   {
+    "skill": "recursion_call_stack",
+    "w": 0.6
+   },
+   {
+    "skill": "recursion_base_and_recursive_case",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_e61c36_e709977c",
+  "course_id": "CSX02",
+  "from_source": "src_e61c36be6dac",
+  "title": "Largest array element by recursion",
+  "pages": [
+   87,
+   88,
+   89,
+   90
+  ],
+  "covers": [
+   {
+    "skill": "recursion_base_and_recursive_case",
+    "w": 0.6
+   },
+   {
+    "skill": "c_arrays_in_functions",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_e61c36_dcc510cb",
+  "course_id": "CSX02",
+  "from_source": "src_e61c36be6dac",
+  "title": "Stack memory during nested function calls",
+  "pages": [
+   91,
+   92
+  ],
+  "covers": [
+   {
+    "skill": "recursion_call_stack",
+    "w": 0.7
+   },
+   {
+    "skill": "c_scope_lifetime",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_e61c36_b3f4c18d",
+  "course_id": "CSX02",
+  "from_source": "src_e61c36be6dac",
+  "title": "Recursion practice problems list",
+  "pages": [
+   93
+  ],
+  "covers": [
+   {
+    "skill": "recursion_base_and_recursive_case",
+    "w": 0.6
+   },
+   {
+    "skill": "c_arrays_in_functions",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_efe291_650d96dc",
+  "course_id": "CSX02",
+  "from_source": "src_efe291da55e4",
+  "title": "Sorting problem definition and examples",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "c_1d_arrays",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_efe291_2b710772",
+  "course_id": "CSX02",
+  "from_source": "src_efe291da55e4",
+  "title": "Selection sort steps and code",
+  "pages": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "c_arrays_in_functions",
+    "w": 0.4
+   },
+   {
+    "skill": "c_for_loop",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_efe291_04844b68",
+  "course_id": "CSX02",
+  "from_source": "src_efe291da55e4",
+  "title": "Selection sort array trace part one",
+  "pages": [
+   11,
+   12,
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "c_1d_arrays",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_efe291_f2667fa1",
+  "course_id": "CSX02",
+  "from_source": "src_efe291da55e4",
+  "title": "Selection sort array trace part two",
+  "pages": [
+   15,
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "c_1d_arrays",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_efe291_4df1c87e",
+  "course_id": "CSX02",
+  "from_source": "src_efe291da55e4",
+  "title": "Bubble sort idea and code",
+  "pages": [
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38
+  ],
+  "covers": [
+   {
+    "skill": "c_nested_loops",
+    "w": 0.4
+   },
+   {
+    "skill": "c_arrays_in_functions",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_efe291_e9394b3d",
+  "course_id": "CSX02",
+  "from_source": "src_efe291da55e4",
+  "title": "Bubble sort array trace part one",
+  "pages": [
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50
+  ],
+  "covers": [
+   {
+    "skill": "c_1d_arrays",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_efe291_54ba2c2c",
+  "course_id": "CSX02",
+  "from_source": "src_efe291da55e4",
+  "title": "Bubble sort array trace part two",
+  "pages": [
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   58,
+   59
+  ],
+  "covers": [
+   {
+    "skill": "c_1d_arrays",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_efe291_c584b4b7",
+  "course_id": "CSX02",
+  "from_source": "src_efe291da55e4",
+  "title": "Bubble sort array trace part three",
+  "pages": [
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "covers": [
+   {
+    "skill": "c_1d_arrays",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_efe291_87b96670",
+  "course_id": "CSX02",
+  "from_source": "src_efe291da55e4",
+  "title": "Bubble sort array trace part four",
+  "pages": [
+   68,
+   69,
+   70,
+   71,
+   72,
+   73
+  ],
+  "covers": [
+   {
+    "skill": "c_1d_arrays",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_efe291_9865df1d",
+  "course_id": "CSX02",
+  "from_source": "src_efe291da55e4",
+  "title": "Bubble sort array trace part five",
+  "pages": [
+   74,
+   75,
+   76,
+   77,
+   78
+  ],
+  "covers": [
+   {
+    "skill": "c_1d_arrays",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_efe291_24b99d93",
+  "course_id": "CSX02",
+  "from_source": "src_efe291da55e4",
+  "title": "Bubble sort array trace part six",
+  "pages": [
+   79,
+   80,
+   81,
+   82,
+   83
+  ],
+  "covers": [
+   {
+    "skill": "c_1d_arrays",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_fb1728_32dfdee6",
+  "course_id": "CSX02",
+  "from_source": "src_fb1728d26ca5",
+  "title": "Memory addresses and pointer declaration",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "c_pointer_basics",
+    "w": 0.7
+   },
+   {
+    "skill": "c_data_types",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_fb1728_b21653ab",
+  "course_id": "CSX02",
+  "from_source": "src_fb1728d26ca5",
+  "title": "Pointer assignment and dereference example",
+  "pages": [
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "c_pointer_basics",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_fb1728_4b6062b2",
+  "course_id": "CSX02",
+  "from_source": "src_fb1728d26ca5",
+  "title": "Pointer assignments and pointer types",
+  "pages": [
+   12,
+   13,
+   14,
+   15
+  ],
+  "covers": [
+   {
+    "skill": "c_pointer_basics",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_fb1728_a2cbd3a4",
+  "course_id": "CSX02",
+  "from_source": "src_fb1728d26ca5",
+  "title": "Arrays and pointers: addresses and indexing",
+  "pages": [
+   16,
+   17,
+   18,
+   19,
+   20,
+   21
+  ],
+  "covers": [
+   {
+    "skill": "c_pointer_array_relation",
+    "w": 0.8
+   },
+   {
+    "skill": "c_formatted_io",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_fb1728_76225db8",
+  "course_id": "CSX02",
+  "from_source": "src_fb1728d26ca5",
+  "title": "Pointer expressions, arithmetic and scale factor",
+  "pages": [
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29
+  ],
+  "covers": [
+   {
+    "skill": "c_pointer_arithmetic",
+    "w": 0.7
+   },
+   {
+    "skill": "c_pointer_basics",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_fb1728_b8f4685a",
+  "course_id": "CSX02",
+  "from_source": "src_fb1728d26ca5",
+  "title": "Passing and returning pointers in functions",
+  "pages": [
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38
+  ],
+  "covers": [
+   {
+    "skill": "c_pass_by_reference",
+    "w": 0.5
+   },
+   {
+    "skill": "c_arrays_in_functions",
+    "w": 0.25
+   },
+   {
+    "skill": "c_function_definition_call",
+    "w": 0.25
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_fb1728_e446b50a",
+  "course_id": "CSX02",
+  "from_source": "src_fb1728d26ca5",
+  "title": "Dynamic allocation with malloc",
+  "pages": [
+   39,
+   40,
+   41,
+   42,
+   43
+  ],
+  "covers": [
+   {
+    "skill": "c_malloc_calloc",
+    "w": 0.8
+   },
+   {
+    "skill": "c_pointer_basics",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_fb1728_597c2c6a",
+  "course_id": "CSX02",
+  "from_source": "src_fb1728d26ca5",
+  "title": "Releasing and resizing memory: free and realloc",
+  "pages": [
+   44,
+   45,
+   46,
+   47
+  ],
+  "covers": [
+   {
+    "skill": "c_free_and_leaks",
+    "w": 0.5
+   },
+   {
+    "skill": "c_realloc",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_0174e1_e41de310",
+  "course_id": "CSX02",
+  "from_source": "src_0174e13d126d",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "c_scope_lifetime",
+    "w": 0.5
+   },
+   {
+    "skill": "c_formatted_io",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_120998_5adaf406",
+  "course_id": "CSX02",
+  "from_source": "src_1209985ec8ad",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "c_formatted_io",
+    "w": 0.5
+   },
+   {
+    "skill": "c_data_types",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_224732_9502ad95",
+  "course_id": "CSX02",
+  "from_source": "src_224732d0810e",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "c_data_types",
+    "w": 0.5
+   },
+   {
+    "skill": "c_operator_precedence",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_2317f3_2cb96920",
+  "course_id": "CSX02",
+  "from_source": "src_2317f396a3a5",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "c_program_structure",
+    "w": 0.5
+   },
+   {
+    "skill": "c_formatted_io",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_23be42_2347979b",
+  "course_id": "CSX02",
+  "from_source": "src_23be42598e2b",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "c_formatted_io",
+    "w": 0.5
+   },
+   {
+    "skill": "c_unions",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_382e81_c3850749",
+  "course_id": "CSX02",
+  "from_source": "src_382e8139dea5",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "c_arrays_in_functions",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_42700b_77ff31b7",
+  "course_id": "CSX02",
+  "from_source": "src_42700ba31297",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "c_program_structure",
+    "w": 0.5
+   },
+   {
+    "skill": "c_formatted_io",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_496130_98321df1",
+  "course_id": "CSX02",
+  "from_source": "src_4961301700d7",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "c_file_text_io",
+    "w": 0.5
+   },
+   {
+    "skill": "c_file_open_close",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_4c0d41_2168cec9",
+  "course_id": "CSX02",
+  "from_source": "src_4c0d418cf9bb",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "recursion_base_and_recursive_case",
+    "w": 0.5
+   },
+   {
+    "skill": "c_string_library",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_6e95dc_1a6d94b2",
+  "course_id": "CSX02",
+  "from_source": "src_6e95dcc7c528",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "recursion_vs_iteration",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_6f85ea_bd471827",
+  "course_id": "CSX02",
+  "from_source": "src_6f85ea83c093",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "recursion_base_and_recursive_case",
+    "w": 0.5
+   },
+   {
+    "skill": "c_function_definition_call",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_96bc95_695fe100",
+  "course_id": "CSX02",
+  "from_source": "src_96bc95c71d7c",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "c_formatted_io",
+    "w": 0.5
+   },
+   {
+    "skill": "recursion_vs_iteration",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_a56ee3_6fc53d98",
+  "course_id": "CSX02",
+  "from_source": "src_a56ee3e13e50",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "recursion_base_and_recursive_case",
+    "w": 0.5
+   },
+   {
+    "skill": "c_struct_pointers",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_b1b626_3bfb1e52",
+  "course_id": "CSX02",
+  "from_source": "src_b1b626ccf0fe",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "c_if_else",
+    "w": 0.5
+   },
+   {
+    "skill": "c_formatted_io",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_c5b5fb_755405e6",
+  "course_id": "CSX02",
+  "from_source": "src_c5b5fb9dc6f1",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "c_realloc",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_dca8e2_80da8029",
+  "course_id": "CSX02",
+  "from_source": "src_dca8e2be29ae",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "c_string_library",
+    "w": 0.5
+   },
+   {
+    "skill": "c_string_char_arrays",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_e31fe0_a211d0cb",
+  "course_id": "CSX02",
+  "from_source": "src_e31fe0dda9c4",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "c_unions",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_f565d1_84b0995c",
+  "course_id": "CSX02",
+  "from_source": "src_f565d16a0e2a",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "c_if_else",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx02_fc506c_5f1e3ce4",
+  "course_id": "CSX02",
+  "from_source": "src_fc506c96b8ca",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "recursion_vs_iteration",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ }
+]

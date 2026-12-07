@@ -1,0 +1,1388 @@
+[
+ {
+  "id": "n_hsx37_73d738_abd122c4",
+  "course_id": "HSX37",
+  "from_source": "src_73d738b56e35",
+  "title": "Normal distribution properties and 68-95 rule",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_73d738_b67f02fb",
+  "course_id": "HSX37",
+  "from_source": "src_73d738b56e35",
+  "title": "Why the normal model and z-scores",
+  "pages": [
+   2
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_73d738_4a6db767",
+  "course_id": "HSX37",
+  "from_source": "src_73d738b56e35",
+  "title": "Reading the standard normal table",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_73d738_1ec3dbc8",
+  "course_id": "HSX37",
+  "from_source": "src_73d738b56e35",
+  "title": "Interval probabilities under standard normal",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_73d738_099c9573",
+  "course_id": "HSX37",
+  "from_source": "src_73d738b56e35",
+  "title": "Applied normal word problems: GRE and income",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_73d738_86503c14",
+  "course_id": "HSX37",
+  "from_source": "src_73d738b56e35",
+  "title": "Tax-law interval and binomial approximation intro",
+  "pages": [
+   7
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_8a3615_cfd30a75",
+  "course_id": "HSX37",
+  "from_source": "src_8a3615db82a3",
+  "title": "Vector notation for multivariate data",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "mvn_sample_mean_covariance",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_8a3615_09886ea9",
+  "course_id": "HSX37",
+  "from_source": "src_8a3615db82a3",
+  "title": "MVN density, deviations and covariance formulas",
+  "pages": [
+   2
+  ],
+  "covers": [
+   {
+    "skill": "mvn_density_contours",
+    "w": 0.4
+   },
+   {
+    "skill": "mvn_sample_mean_covariance",
+    "w": 0.3
+   },
+   {
+    "skill": "mvn_marginals_conditionals",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_8a3615_14533820",
+  "course_id": "HSX37",
+  "from_source": "src_8a3615db82a3",
+  "title": "Multiple linear regression in matrix form",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "multiple_regression_matrix_fit",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_8a3615_484b3565",
+  "course_id": "HSX37",
+  "from_source": "src_8a3615db82a3",
+  "title": "Least-squares estimator and its unbiasedness",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "multiple_regression_matrix_fit",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_8a3615_1eea964c",
+  "course_id": "HSX37",
+  "from_source": "src_8a3615db82a3",
+  "title": "Error assumptions behind the OLS covariance",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "multiple_regression_matrix_fit",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_8a3615_c98a8a1a",
+  "course_id": "HSX37",
+  "from_source": "src_8a3615db82a3",
+  "title": "R-squared and adjusted R-squared",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "multiple_r2_multicollinearity",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_8a3615_93bcdb34",
+  "course_id": "HSX37",
+  "from_source": "src_8a3615db82a3",
+  "title": "Gauss-Markov BLUE proof and beta tests",
+  "pages": [
+   7
+  ],
+  "covers": [
+   {
+    "skill": "multiple_regression_matrix_fit",
+    "w": 0.5
+   },
+   {
+    "skill": "multiple_regression_partial_f",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_8a3615_23cd5a4f",
+  "course_id": "HSX37",
+  "from_source": "src_8a3615db82a3",
+  "title": "t tests and large-sample properties of estimators",
+  "pages": [
+   8
+  ],
+  "covers": [
+   {
+    "skill": "multiple_regression_partial_f",
+    "w": 0.5
+   },
+   {
+    "skill": "multivariate_regression_coefficients",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_8a3615_7e505076",
+  "course_id": "HSX37",
+  "from_source": "src_8a3615db82a3",
+  "title": "Multivariate regression with several responses",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "multivariate_regression_coefficients",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_8a3615_063d6d2f",
+  "course_id": "HSX37",
+  "from_source": "src_8a3615db82a3",
+  "title": "Estimating multivariate regression coefficients",
+  "pages": [
+   10
+  ],
+  "covers": [
+   {
+    "skill": "multivariate_regression_coefficients",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_8a3615_ed3cc365",
+  "course_id": "HSX37",
+  "from_source": "src_8a3615db82a3",
+  "title": "One-sample t test and T-squared start",
+  "pages": [
+   11
+  ],
+  "covers": [
+   {
+    "skill": "hotelling_t2_test",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_8a3615_0d6e5584",
+  "course_id": "HSX37",
+  "from_source": "src_8a3615db82a3",
+  "title": "T-squared calculation and pooled two-sample t",
+  "pages": [
+   12
+  ],
+  "covers": [
+   {
+    "skill": "hotelling_t2_test",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_8a3615_2a96e668",
+  "course_id": "HSX37",
+  "from_source": "src_8a3615db82a3",
+  "title": "Two-sample Hotelling T-squared comparison",
+  "pages": [
+   13
+  ],
+  "covers": [
+   {
+    "skill": "hotelling_t2_test",
+    "w": 0.6
+   },
+   {
+    "skill": "univariate_anova_one_way",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_8a3615_e5353567",
+  "course_id": "HSX37",
+  "from_source": "src_8a3615db82a3",
+  "title": "ANOVA treatment effects and decomposition",
+  "pages": [
+   14
+  ],
+  "covers": [
+   {
+    "skill": "univariate_anova_one_way",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_8a3615_d00470c7",
+  "course_id": "HSX37",
+  "from_source": "src_8a3615db82a3",
+  "title": "ANOVA table and group-mean intervals",
+  "pages": [
+   15
+  ],
+  "covers": [
+   {
+    "skill": "univariate_anova_one_way",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_8a3615_0807887f",
+  "course_id": "HSX37",
+  "from_source": "src_8a3615db82a3",
+  "title": "Two-way ANOVA table and probability sampling",
+  "pages": [
+   16
+  ],
+  "covers": [
+   {
+    "skill": "univariate_anova_one_way",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_8a3615_709cbfc5",
+  "course_id": "HSX37",
+  "from_source": "src_8a3615db82a3",
+  "title": "Adjusted R-squared when adding a variable",
+  "pages": [
+   18
+  ],
+  "covers": [
+   {
+    "skill": "multiple_r2_multicollinearity",
+    "w": 0.4
+   },
+   {
+    "skill": "multiple_regression_partial_f",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_8a3615_390e51ce",
+  "course_id": "HSX37",
+  "from_source": "src_8a3615db82a3",
+  "title": "Bivariate regression normal equations",
+  "pages": [
+   19
+  ],
+  "covers": [
+   {
+    "skill": "multiple_regression_matrix_fit",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_8a3615_b93d9deb",
+  "course_id": "HSX37",
+  "from_source": "src_8a3615db82a3",
+  "title": "Variance of two-regressor coefficients",
+  "pages": [
+   20
+  ],
+  "covers": [
+   {
+    "skill": "multiple_regression_matrix_fit",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_8a3615_0835ad61",
+  "course_id": "HSX37",
+  "from_source": "src_8a3615db82a3",
+  "title": "Estimator properties and percentiles",
+  "pages": [
+   21
+  ],
+  "covers": [
+   {
+    "skill": "multiple_r2_multicollinearity",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_8a3615_0d2d4483",
+  "course_id": "HSX37",
+  "from_source": "src_8a3615db82a3",
+  "title": "Tie-corrected rank formula and multiple correlation",
+  "pages": [
+   26
+  ],
+  "covers": [
+   {
+    "skill": "multiple_r2_multicollinearity",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_8a3615_3302b053",
+  "course_id": "HSX37",
+  "from_source": "src_8a3615db82a3",
+  "title": "Correlation matrix determinant and partial correlation",
+  "pages": [
+   27
+  ],
+  "covers": [
+   {
+    "skill": "multiple_r2_multicollinearity",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_8a3615_d3cc336e",
+  "course_id": "HSX37",
+  "from_source": "src_8a3615db82a3",
+  "title": "Residuals and the hat matrix",
+  "pages": [
+   29
+  ],
+  "covers": [
+   {
+    "skill": "multiple_regression_matrix_fit",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_8a3615_ae1e001e",
+  "course_id": "HSX37",
+  "from_source": "src_8a3615db82a3",
+  "title": "Coefficient, group and overall F tests",
+  "pages": [
+   30
+  ],
+  "covers": [
+   {
+    "skill": "multiple_regression_partial_f",
+    "w": 0.6
+   },
+   {
+    "skill": "simple_regression_inference",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_8a3615_f2e20e13",
+  "course_id": "HSX37",
+  "from_source": "src_8a3615db82a3",
+  "title": "Prediction interval and error variance estimate",
+  "pages": [
+   31
+  ],
+  "covers": [
+   {
+    "skill": "simple_regression_inference",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_8a3615_717aefab",
+  "course_id": "HSX37",
+  "from_source": "src_8a3615db82a3",
+  "title": "Univariate ANOVA model and sum-to-zero rule",
+  "pages": [
+   32
+  ],
+  "covers": [
+   {
+    "skill": "univariate_anova_one_way",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_8a3615_ba1ead4b",
+  "course_id": "HSX37",
+  "from_source": "src_8a3615db82a3",
+  "title": "ANOVA sum of squares decomposition worked",
+  "pages": [
+   33
+  ],
+  "covers": [
+   {
+    "skill": "univariate_anova_one_way",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_8a3615_cda1e8a9",
+  "course_id": "HSX37",
+  "from_source": "src_8a3615db82a3",
+  "title": "Matrix view of ANOVA and parametric tests",
+  "pages": [
+   34
+  ],
+  "covers": [
+   {
+    "skill": "univariate_anova_one_way",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_8a3615_7a36a3e4",
+  "course_id": "HSX37",
+  "from_source": "src_8a3615db82a3",
+  "title": "Two-group ANOVA equals pooled t test",
+  "pages": [
+   35
+  ],
+  "covers": [
+   {
+    "skill": "univariate_anova_one_way",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_8a3615_fcb9658b",
+  "course_id": "HSX37",
+  "from_source": "src_8a3615db82a3",
+  "title": "Post-hoc tests: Tukey and Bonferroni",
+  "pages": [
+   36
+  ],
+  "covers": [
+   {
+    "skill": "univariate_anova_one_way",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_8a3615_931e1d4b",
+  "course_id": "HSX37",
+  "from_source": "src_8a3615db82a3",
+  "title": "PCA as orthogonal rotation of axes",
+  "pages": [
+   37
+  ],
+  "covers": [
+   {
+    "skill": "pca_population_derivation",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_8a3615_e7940e40",
+  "course_id": "HSX37",
+  "from_source": "src_8a3615db82a3",
+  "title": "PC derivation with Lagrange multipliers",
+  "pages": [
+   38
+  ],
+  "covers": [
+   {
+    "skill": "pca_population_derivation",
+    "w": 0.6
+   },
+   {
+    "skill": "pca_sample_components",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_8a3615_1272187d",
+  "course_id": "HSX37",
+  "from_source": "src_8a3615db82a3",
+  "title": "Bartlett test, variance explained and Kaiser rule",
+  "pages": [
+   39
+  ],
+  "covers": [
+   {
+    "skill": "pca_variance_loadings",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_8a3615_46328ad8",
+  "course_id": "HSX37",
+  "from_source": "src_8a3615db82a3",
+  "title": "Dummy variables and interaction terms",
+  "pages": [
+   40
+  ],
+  "covers": [
+   {
+    "skill": "multiple_r2_multicollinearity",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_8a3615_e8299e0c",
+  "course_id": "HSX37",
+  "from_source": "src_8a3615db82a3",
+  "title": "Additive vs interaction and two-way ANOVA SS",
+  "pages": [
+   41
+  ],
+  "covers": [
+   {
+    "skill": "univariate_anova_one_way",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_8a3615_39ede848",
+  "course_id": "HSX37",
+  "from_source": "src_8a3615db82a3",
+  "title": "Factor model: latent factors and manifest variables",
+  "pages": [
+   42
+  ],
+  "covers": [
+   {
+    "skill": "fa_orthogonal_factor_model",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_8a3615_57ca6681",
+  "course_id": "HSX37",
+  "from_source": "src_8a3615db82a3",
+  "title": "Factor covariance decomposition into loadings and uniqueness",
+  "pages": [
+   43
+  ],
+  "covers": [
+   {
+    "skill": "fa_orthogonal_factor_model",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_8a3615_f52b9eaa",
+  "course_id": "HSX37",
+  "from_source": "src_8a3615db82a3",
+  "title": "Estimation methods for factor loadings",
+  "pages": [
+   44
+  ],
+  "covers": [
+   {
+    "skill": "fa_loading_estimation",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_8a3615_52cbe4ce",
+  "course_id": "HSX37",
+  "from_source": "src_8a3615db82a3",
+  "title": "Worked principal-component loadings example",
+  "pages": [
+   45
+  ],
+  "covers": [
+   {
+    "skill": "fa_loading_estimation",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_8a3615_c2bc5adc",
+  "course_id": "HSX37",
+  "from_source": "src_8a3615db82a3",
+  "title": "Principal factor and maximum likelihood estimation",
+  "pages": [
+   46
+  ],
+  "covers": [
+   {
+    "skill": "fa_loading_estimation",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_8a3615_d3340c7c",
+  "course_id": "HSX37",
+  "from_source": "src_8a3615db82a3",
+  "title": "Conditional normal and factor model adequacy tests",
+  "pages": [
+   47
+  ],
+  "covers": [
+   {
+    "skill": "mvn_marginals_conditionals",
+    "w": 0.5
+   },
+   {
+    "skill": "fa_orthogonal_factor_model",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_8a3615_6af35049",
+  "course_id": "HSX37",
+  "from_source": "src_8a3615db82a3",
+  "title": "Choosing number of factors and rotation intro",
+  "pages": [
+   48
+  ],
+  "covers": [
+   {
+    "skill": "fa_varimax_rotation",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_8a3615_d2e61f74",
+  "course_id": "HSX37",
+  "from_source": "src_8a3615db82a3",
+  "title": "Rotated loadings example: varimax",
+  "pages": [
+   48
+  ],
+  "covers": [
+   {
+    "skill": "fa_varimax_rotation",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_8a3615_6de1e38f",
+  "course_id": "HSX37",
+  "from_source": "src_8a3615db82a3",
+  "title": "Rotation types, factor scores, confirmatory FA",
+  "pages": [
+   49
+  ],
+  "covers": [
+   {
+    "skill": "fa_varimax_rotation",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_8a3615_f18108cb",
+  "course_id": "HSX37",
+  "from_source": "src_8a3615db82a3",
+  "title": "Communality interpolation, varimax purpose and KMO",
+  "pages": [
+   50
+  ],
+  "covers": [
+   {
+    "skill": "fa_varimax_rotation",
+    "w": 0.4
+   },
+   {
+    "skill": "fa_orthogonal_factor_model",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_8a3615_17c54d2c",
+  "course_id": "HSX37",
+  "from_source": "src_8a3615db82a3",
+  "title": "PCA versus factor analysis, covariance vs correlation",
+  "pages": [
+   51
+  ],
+  "covers": [
+   {
+    "skill": "fa_orthogonal_factor_model",
+    "w": 0.5
+   },
+   {
+    "skill": "pca_sample_components",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_8a3615_fff7888c",
+  "course_id": "HSX37",
+  "from_source": "src_8a3615db82a3",
+  "title": "Communality, uniqueness and factor count rules",
+  "pages": [
+   52
+  ],
+  "covers": [
+   {
+    "skill": "fa_orthogonal_factor_model",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_cc3e1a_502b1dc8",
+  "course_id": "HSX37",
+  "from_source": "src_cc3e1a77fc33",
+  "title": "Normal distribution properties and 68-95 rule",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_cc3e1a_fe73dc32",
+  "course_id": "HSX37",
+  "from_source": "src_cc3e1a77fc33",
+  "title": "Reading the standard normal table",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_cc3e1a_849a064b",
+  "course_id": "HSX37",
+  "from_source": "src_cc3e1a77fc33",
+  "title": "Interval probabilities and symmetry of the normal",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_cc3e1a_15b513aa",
+  "course_id": "HSX37",
+  "from_source": "src_cc3e1a77fc33",
+  "title": "Normal approximation to binomial and continuity",
+  "pages": [
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_cc3e1a_1a9e245a",
+  "course_id": "HSX37",
+  "from_source": "src_cc3e1a77fc33",
+  "title": "Binomial versus normal approximation worked example",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_cc3e1a_55b544ac",
+  "course_id": "HSX37",
+  "from_source": "src_cc3e1a77fc33",
+  "title": "Normal approximation to the binomial examples",
+  "pages": [
+   10
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_6f30b0_0890f6f3",
+  "course_id": "HSX37",
+  "from_source": "src_6f30b0acb8a8",
+  "title": "Least squares fit and residual sum calculation",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "simple_regression_ols",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_6f30b0_1ce67106",
+  "course_id": "HSX37",
+  "from_source": "src_6f30b0acb8a8",
+  "title": "Simple regression of Miles on Time residuals",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "simple_regression_ols",
+    "w": 0.5
+   },
+   {
+    "skill": "simple_regression_inference",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_6f30b0_a3222b9e",
+  "course_id": "HSX37",
+  "from_source": "src_6f30b0acb8a8",
+  "title": "Simple regression summary output for Time",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "simple_regression_ols",
+    "w": 0.5
+   },
+   {
+    "skill": "simple_regression_inference",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_6f30b0_f5fdc575",
+  "course_id": "HSX37",
+  "from_source": "src_6f30b0acb8a8",
+  "title": "Simple regression of Time on Miles residuals",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "simple_regression_ols",
+    "w": 0.5
+   },
+   {
+    "skill": "simple_regression_inference",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_a41763_7a94d9e2",
+  "course_id": "HSX37",
+  "from_source": "src_a4176368ded1",
+  "title": "One-way ANOVA across three methods",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "univariate_anova_one_way",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_cca1c3_1645c5b2",
+  "course_id": "HSX37",
+  "from_source": "src_cca1c30799dc",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "mvn_sample_mean_covariance",
+    "w": 0.5
+   },
+   {
+    "skill": "simple_regression_inference",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx37_fa055d_01409a21",
+  "course_id": "HSX37",
+  "from_source": "src_fa055dbf9ebb",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "simple_regression_ols",
+    "w": 0.5
+   },
+   {
+    "skill": "mvn_sample_mean_covariance",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ }
+]

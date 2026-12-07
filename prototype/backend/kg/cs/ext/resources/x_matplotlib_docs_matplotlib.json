@@ -1,0 +1,980 @@
+{
+ "course": {
+  "id": "x_matplotlib_docs_matplotlib",
+  "name": "Matplotlib user guide",
+  "url": null,
+  "licence": null,
+  "item": "matplotlib_docs:matplotlib"
+ },
+ "resources": [
+  {
+   "id": "r_add7c0834dba",
+   "title": "GALLERY HEADER",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/animations/GALLERY_HEADER.rst",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_add7c0834dba",
+   "covers": [
+    {
+     "skill": "x_visualization_matplotlib",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6e77fffeb9e4",
+   "title": "animations",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/animations/animations.py",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_6e77fffeb9e4",
+   "covers": [
+    {
+     "skill": "x_visualization_matplotlib",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6118cc30eeb6",
+   "title": "blitting",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/animations/blitting.py",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_6118cc30eeb6",
+   "covers": [
+    {
+     "skill": "x_visualization_matplotlib",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f5678c31e8be",
+   "title": "artist intro",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/artists/artist_intro.rst",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_f5678c31e8be",
+   "covers": [
+    {
+     "skill": "x_visualization_matplotlib",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_78a0b1d28c7b",
+   "title": "color cycle",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/artists/color_cycle.py",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_78a0b1d28c7b",
+   "covers": [
+    {
+     "skill": "x_visualization_matplotlib",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e1b8ffe490e9",
+   "title": "imshow extent",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/artists/imshow_extent.py",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_e1b8ffe490e9",
+   "covers": [
+    {
+     "skill": "x_visualization_matplotlib",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_952c3a936dda",
+   "title": "patheffects guide",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/artists/patheffects_guide.py",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_952c3a936dda",
+   "covers": [
+    {
+     "skill": "x_visualization_matplotlib",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eaf5c959d45f",
+   "title": "paths",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/artists/paths.py",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_eaf5c959d45f",
+   "covers": [
+    {
+     "skill": "x_visualization_matplotlib",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7e67f79a2239",
+   "title": "performance",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/artists/performance.rst",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_7e67f79a2239",
+   "covers": [
+    {
+     "skill": "x_visualization_matplotlib",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_50858f3ac0df",
+   "title": "transforms tutorial",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/artists/transforms_tutorial.py",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_50858f3ac0df",
+   "covers": [
+    {
+     "skill": "x_visualization_matplotlib",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4520d4f7037d",
+   "title": "arranging axes",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/axes/arranging_axes.py",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_4520d4f7037d",
+   "covers": [
+    {
+     "skill": "x_visualization_matplotlib",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e6845dfd5553",
+   "title": "autoscale",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/axes/autoscale.py",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_e6845dfd5553",
+   "covers": [
+    {
+     "skill": "x_visualization_matplotlib",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_67bb7c70c238",
+   "title": "axes intro",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/axes/axes_intro.rst",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_67bb7c70c238",
+   "covers": [
+    {
+     "skill": "x_visualization_matplotlib",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_43e34268ba3d",
+   "title": "axes scales",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/axes/axes_scales.py",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_43e34268ba3d",
+   "covers": [
+    {
+     "skill": "x_visualization_matplotlib",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_086de8321615",
+   "title": "axes ticks",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/axes/axes_ticks.py",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_086de8321615",
+   "covers": [
+    {
+     "skill": "x_visualization_matplotlib",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4398f4a829a9",
+   "title": "axes units",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/axes/axes_units.py",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_4398f4a829a9",
+   "covers": [
+    {
+     "skill": "x_visualization_matplotlib",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_22014ced6930",
+   "title": "colorbar placement",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/axes/colorbar_placement.py",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_22014ced6930",
+   "covers": [
+    {
+     "skill": "x_visualization_matplotlib",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_54a570604058",
+   "title": "constrainedlayout guide",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/axes/constrainedlayout_guide.py",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_54a570604058",
+   "covers": [
+    {
+     "skill": "x_visualization_matplotlib",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c6b2d32f0ee9",
+   "title": "legend guide",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/axes/legend_guide.py",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_c6b2d32f0ee9",
+   "covers": [
+    {
+     "skill": "x_visualization_matplotlib",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_61b01d74d599",
+   "title": "mosaic",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/axes/mosaic.py",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_61b01d74d599",
+   "covers": [
+    {
+     "skill": "x_visualization_matplotlib",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8cdd8d0f6b1b",
+   "title": "tight layout guide",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/axes/tight_layout_guide.py",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_8cdd8d0f6b1b",
+   "covers": [
+    {
+     "skill": "x_visualization_matplotlib",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_09b8e8d5ff3b",
+   "title": "GALLERY HEADER",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/colors/GALLERY_HEADER.rst",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_09b8e8d5ff3b",
+   "covers": [
+    {
+     "skill": "x_visualization_matplotlib",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_75b18c883067",
+   "title": "blend groups",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/colors/blend_groups.py",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_75b18c883067",
+   "covers": [
+    {
+     "skill": "x_visualization_matplotlib",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cfaa486366b1",
+   "title": "blend modes",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/colors/blend_modes.py",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_cfaa486366b1",
+   "covers": [
+    {
+     "skill": "x_visualization_matplotlib",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c96f81cff178",
+   "title": "colorbar only",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/colors/colorbar_only.py",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_c96f81cff178",
+   "covers": [
+    {
+     "skill": "x_visualization_matplotlib",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4784b7d6a2cb",
+   "title": "colormap manipulation",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/colors/colormap-manipulation.py",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_4784b7d6a2cb",
+   "covers": [
+    {
+     "skill": "x_visualization_matplotlib",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c9b57deefe33",
+   "title": "colormapnorms",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/colors/colormapnorms.py",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_c9b57deefe33",
+   "covers": [
+    {
+     "skill": "x_visualization_matplotlib",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_955b2fb43392",
+   "title": "colormaps",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/colors/colormaps.py",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_955b2fb43392",
+   "covers": [
+    {
+     "skill": "x_visualization_matplotlib",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_644229755d1c",
+   "title": "colors",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/colors/colors.py",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_644229755d1c",
+   "covers": [
+    {
+     "skill": "x_visualization_matplotlib",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3918e6b6107c",
+   "title": "customizing",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/customizing.py",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_3918e6b6107c",
+   "covers": [
+    {
+     "skill": "x_visualization_matplotlib",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f9c28d4a94ec",
+   "title": "api interfaces",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/figure/api_interfaces.rst",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_f9c28d4a94ec",
+   "covers": [
+    {
+     "skill": "x_visualization_matplotlib",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7f888eda2cd3",
+   "title": "backends",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/figure/backends.rst",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_7f888eda2cd3",
+   "covers": [
+    {
+     "skill": "x_visualization_matplotlib",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4704671d77f3",
+   "title": "event handling",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/figure/event_handling.rst",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_4704671d77f3",
+   "covers": [
+    {
+     "skill": "x_visualization_matplotlib",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_811db1f1aee6",
+   "title": "figure intro",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/figure/figure_intro.rst",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_811db1f1aee6",
+   "covers": [
+    {
+     "skill": "x_visualization_matplotlib",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9e68fa09b4db",
+   "title": "interactive",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/figure/interactive.rst",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_9e68fa09b4db",
+   "covers": [
+    {
+     "skill": "x_visualization_matplotlib",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_741d75d21119",
+   "title": "interactive guide",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/figure/interactive_guide.rst",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_741d75d21119",
+   "covers": [
+    {
+     "skill": "x_visualization_matplotlib",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fa328b6e8dc3",
+   "title": "writing a backend pyplot interface",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/figure/writing_a_backend_pyplot_interface.rst",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_fa328b6e8dc3",
+   "covers": [
+    {
+     "skill": "x_visualization_matplotlib",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bbaa16f38739",
+   "title": "quick start",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/quick_start.py",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_bbaa16f38739",
+   "covers": [
+    {
+     "skill": "x_visualization_matplotlib",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3cfc14ea1540",
+   "title": "GALLERY HEADER",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/text/GALLERY_HEADER.rst",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_3cfc14ea1540",
+   "covers": [
+    {
+     "skill": "x_visualization_matplotlib",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f00a3dd5a026",
+   "title": "annotations",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/text/annotations.py",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_f00a3dd5a026",
+   "covers": [
+    {
+     "skill": "x_visualization_matplotlib",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b312f5831d4b",
+   "title": "fonts",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/text/fonts.py",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_b312f5831d4b",
+   "covers": [
+    {
+     "skill": "x_visualization_matplotlib",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5b2348869e8c",
+   "title": "mathtext",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/text/mathtext.py",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_5b2348869e8c",
+   "covers": [
+    {
+     "skill": "x_visualization_matplotlib",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e8d4d15b236f",
+   "title": "pgf",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/text/pgf.py",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_e8d4d15b236f",
+   "covers": [
+    {
+     "skill": "x_visualization_matplotlib",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ae332f4d85a2",
+   "title": "text intro",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/text/text_intro.py",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_ae332f4d85a2",
+   "covers": [
+    {
+     "skill": "x_visualization_matplotlib",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1f4b1116eed1",
+   "title": "text props",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/text/text_props.py",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_1f4b1116eed1",
+   "covers": [
+    {
+     "skill": "x_visualization_matplotlib",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6bd6688b02bc",
+   "title": "usetex",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/text/usetex.py",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_6bd6688b02bc",
+   "covers": [
+    {
+     "skill": "x_visualization_matplotlib",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ec27e9e42822",
+   "title": "axes grid",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/toolkits/axes_grid.rst",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_ec27e9e42822",
+   "covers": [
+    {
+     "skill": "x_visualization_matplotlib",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_370c2cc86367",
+   "title": "axisartist",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/toolkits/axisartist.rst",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_370c2cc86367",
+   "covers": [
+    {
+     "skill": "x_visualization_matplotlib",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e95ef97ecdca",
+   "title": "mplot3d",
+   "role": "teach",
+   "ord": 55,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/toolkits/mplot3d.rst",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_e95ef97ecdca",
+   "covers": [
+    {
+     "skill": "x_visualization_matplotlib",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d0c9c02478d7",
+   "title": "index",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/axes/index.rst",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_d0c9c02478d7",
+   "covers": [
+    {
+     "skill": "da_matplotlib_seaborn",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e4340e8e78f9",
+   "title": "index",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://github.com/matplotlib/matplotlib/blob/b3ed44f62464428f84c238ea51a6ff544a5edd61/galleries/users_explain/figure/index.rst",
+   "licence": "Matplotlib",
+   "from_source": "xsrc_e4340e8e78f9",
+   "covers": [
+    {
+     "skill": "da_matplotlib_seaborn",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

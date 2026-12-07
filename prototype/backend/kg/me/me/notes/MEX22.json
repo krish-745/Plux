@@ -1,0 +1,5082 @@
+[
+ {
+  "id": "n_mex22_2ddaf2_70599b18",
+  "course_id": "MEX22",
+  "from_source": "src_2ddaf2e554a7",
+  "title": "Recap of earlier lecture topics",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "linear_regression_model",
+    "w": 0.4
+   },
+   {
+    "skill": "array_data_management",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_2ddaf2_b9b7c24f",
+  "course_id": "MEX22",
+  "from_source": "src_2ddaf2e554a7",
+  "title": "Optimisation in nature examples",
+  "pages": [
+   7,
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "optimisation_methods_local_global",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_2ddaf2_077557d3",
+  "course_id": "MEX22",
+  "from_source": "src_2ddaf2e554a7",
+  "title": "Foraging and swarm optimisation",
+  "pages": [
+   10
+  ],
+  "covers": [
+   {
+    "skill": "optimisation_methods_local_global",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_2ddaf2_0ef7151c",
+  "course_id": "MEX22",
+  "from_source": "src_2ddaf2e554a7",
+  "title": "Nature-inspired and engineering methods",
+  "pages": [
+   11
+  ],
+  "covers": [
+   {
+    "skill": "optimisation_methods_local_global",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_2ddaf2_5340af79",
+  "course_id": "MEX22",
+  "from_source": "src_2ddaf2e554a7",
+  "title": "What optimisation means: objective functions",
+  "pages": [
+   12,
+   13,
+   14,
+   15
+  ],
+  "covers": [
+   {
+    "skill": "optimisation_objective_constraints",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_2ddaf2_9d5783f4",
+  "course_id": "MEX22",
+  "from_source": "src_2ddaf2e554a7",
+  "title": "Unconstrained and constrained problem types",
+  "pages": [
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "optimisation_objective_constraints",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_2ddaf2_a1b89f56",
+  "course_id": "MEX22",
+  "from_source": "src_2ddaf2e554a7",
+  "title": "fminunc example and Hessian basics",
+  "pages": [
+   18,
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "optimisation_methods_local_global",
+    "w": 0.5
+   },
+   {
+    "skill": "critical_points_hessian_test",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_2ddaf2_eced28ad",
+  "course_id": "MEX22",
+  "from_source": "src_2ddaf2e554a7",
+  "title": "Gradient and Hessian in n dimensions",
+  "pages": [
+   21,
+   22,
+   23
+  ],
+  "covers": [
+   {
+    "skill": "critical_points_hessian_test",
+    "w": 0.5
+   },
+   {
+    "skill": "eigenvalues_eigenvectors",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_2ddaf2_2acf181c",
+  "course_id": "MEX22",
+  "from_source": "src_2ddaf2e554a7",
+  "title": "fminunc on discrete data",
+  "pages": [
+   24
+  ],
+  "covers": [
+   {
+    "skill": "optimisation_methods_local_global",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_2ddaf2_9fa7e255",
+  "course_id": "MEX22",
+  "from_source": "src_2ddaf2e554a7",
+  "title": "Local minima and starting guess",
+  "pages": [
+   25
+  ],
+  "covers": [
+   {
+    "skill": "optimisation_methods_local_global",
+    "w": 0.6
+   },
+   {
+    "skill": "optimisation_result_evaluation",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_2ddaf2_45dcdc89",
+  "course_id": "MEX22",
+  "from_source": "src_2ddaf2e554a7",
+  "title": "Local minima fixes with multi-start",
+  "pages": [
+   26,
+   27,
+   28,
+   29
+  ],
+  "covers": [
+   {
+    "skill": "optimisation_methods_local_global",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_2ddaf2_5f981686",
+  "course_id": "MEX22",
+  "from_source": "src_2ddaf2e554a7",
+  "title": "Synthetic bearing life linear regression",
+  "pages": [
+   30
+  ],
+  "covers": [
+   {
+    "skill": "linear_regression_model",
+    "w": 0.5
+   },
+   {
+    "skill": "uniform_normal_random_variates",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_2ddaf2_596b5df5",
+  "course_id": "MEX22",
+  "from_source": "src_2ddaf2e554a7",
+  "title": "Least squares with fminunc question",
+  "pages": [
+   31,
+   32
+  ],
+  "covers": [
+   {
+    "skill": "least_squares",
+    "w": 0.5
+   },
+   {
+    "skill": "optimisation_objective_constraints",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_2ddaf2_20cecf23",
+  "course_id": "MEX22",
+  "from_source": "src_2ddaf2e554a7",
+  "title": "fminunc versus built-in regression comparison",
+  "pages": [
+   33,
+   34
+  ],
+  "covers": [
+   {
+    "skill": "linear_fit_evaluation",
+    "w": 0.5
+   },
+   {
+    "skill": "least_squares",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_2ddaf2_07912030",
+  "course_id": "MEX22",
+  "from_source": "src_2ddaf2e554a7",
+  "title": "Constrained optimisation penalty idea",
+  "pages": [
+   35,
+   36
+  ],
+  "covers": [
+   {
+    "skill": "optimisation_objective_constraints",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_2ddaf2_d02b37fe",
+  "course_id": "MEX22",
+  "from_source": "src_2ddaf2e554a7",
+  "title": "Penalty method code and results",
+  "pages": [
+   37
+  ],
+  "covers": [
+   {
+    "skill": "optimisation_objective_constraints",
+    "w": 0.5
+   },
+   {
+    "skill": "optimisation_result_evaluation",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_2ddaf2_f4e2101f",
+  "course_id": "MEX22",
+  "from_source": "src_2ddaf2e554a7",
+  "title": "Log-barrier method for constraints",
+  "pages": [
+   38
+  ],
+  "covers": [
+   {
+    "skill": "optimisation_objective_constraints",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_2ddaf2_e10cc7c3",
+  "course_id": "MEX22",
+  "from_source": "src_2ddaf2e554a7",
+  "title": "Lecture 5 optimisation summary",
+  "pages": [
+   39,
+   40
+  ],
+  "covers": [
+   {
+    "skill": "optimisation_methods_local_global",
+    "w": 0.4
+   },
+   {
+    "skill": "least_squares",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_362cfb_e50984d6",
+  "course_id": "MEX22",
+  "from_source": "src_362cfb14993f",
+  "title": "Lecture 3 title and data distributions",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "distribution_fitting_to_data",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_362cfb_f0ba4248",
+  "course_id": "MEX22",
+  "from_source": "src_362cfb14993f",
+  "title": "Discrete and continuous distributions",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "pmf_pdf",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_362cfb_04510ac4",
+  "course_id": "MEX22",
+  "from_source": "src_362cfb14993f",
+  "title": "Uniform distribution and sampling bias",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "uniform_exponential",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_362cfb_083ef7a2",
+  "course_id": "MEX22",
+  "from_source": "src_362cfb14993f",
+  "title": "Normal distribution and measurement spread",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_362cfb_d78dee80",
+  "course_id": "MEX22",
+  "from_source": "src_362cfb14993f",
+  "title": "Poisson distribution for event counts",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "poisson_distribution",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_362cfb_e424aece",
+  "course_id": "MEX22",
+  "from_source": "src_362cfb14993f",
+  "title": "Exponential distribution for time between events",
+  "pages": [
+   7
+  ],
+  "covers": [
+   {
+    "skill": "uniform_exponential",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_362cfb_e05e0a0a",
+  "course_id": "MEX22",
+  "from_source": "src_362cfb14993f",
+  "title": "Weibull distribution for failure times",
+  "pages": [
+   8
+  ],
+  "covers": [
+   {
+    "skill": "weibull_distribution",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_362cfb_091f12af",
+  "course_id": "MEX22",
+  "from_source": "src_362cfb14993f",
+  "title": "Chi-square test and hypothesis testing",
+  "pages": [
+   9,
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "chi_square_tests",
+    "w": 0.7
+   },
+   {
+    "skill": "hypotheses_errors",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_53753e_593bde05",
+  "course_id": "MEX22",
+  "from_source": "src_53753e94a65e",
+  "title": "Pseudorandom versus quantum random numbers",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "pseudorandom_number_generation",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_53753e_30c4db4e",
+  "course_id": "MEX22",
+  "from_source": "src_53753e94a65e",
+  "title": "Multiple regression with several inputs",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "linear_regression_model",
+    "w": 0.6
+   },
+   {
+    "skill": "least_squares",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_53753e_f1023280",
+  "course_id": "MEX22",
+  "from_source": "src_53753e94a65e",
+  "title": "Fitting a multiple regression model",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "linear_regression_model",
+    "w": 0.6
+   },
+   {
+    "skill": "linear_fit_evaluation",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_53753e_cfc82f8a",
+  "course_id": "MEX22",
+  "from_source": "src_53753e94a65e",
+  "title": "Solving for input and polynomial extension",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "linear_regression_model",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_53753e_304efea1",
+  "course_id": "MEX22",
+  "from_source": "src_53753e94a65e",
+  "title": "Regression software tools and summary",
+  "pages": [
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "least_squares",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_5fb6e2_327ae111",
+  "course_id": "MEX22",
+  "from_source": "src_5fb6e25d57d6",
+  "title": "Constraint types and linear constraints",
+  "pages": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "optimisation_objective_constraints",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_5fb6e2_f7ebd38b",
+  "course_id": "MEX22",
+  "from_source": "src_5fb6e25d57d6",
+  "title": "Nonlinear and mixed constraint examples",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "optimisation_objective_constraints",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_5fb6e2_d1d7b262",
+  "course_id": "MEX22",
+  "from_source": "src_5fb6e25d57d6",
+  "title": "Beam width minimisation without constraints",
+  "pages": [
+   7
+  ],
+  "covers": [
+   {
+    "skill": "optimisation_result_evaluation",
+    "w": 0.6
+   },
+   {
+    "skill": "optimisation_objective_constraints",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_5fb6e2_3189a03e",
+  "course_id": "MEX22",
+  "from_source": "src_5fb6e25d57d6",
+  "title": "Penalty method for width constraint",
+  "pages": [
+   8
+  ],
+  "covers": [
+   {
+    "skill": "optimisation_objective_constraints",
+    "w": 0.7
+   },
+   {
+    "skill": "optimisation_result_evaluation",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_5fb6e2_9d224d6b",
+  "course_id": "MEX22",
+  "from_source": "src_5fb6e25d57d6",
+  "title": "Adding a stress limit and infeasibility",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "optimisation_objective_constraints",
+    "w": 0.5
+   },
+   {
+    "skill": "optimisation_result_evaluation",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_5fb6e2_1b340aca",
+  "course_id": "MEX22",
+  "from_source": "src_5fb6e25d57d6",
+  "title": "How fmincon works internally",
+  "pages": [
+   10
+  ],
+  "covers": [
+   {
+    "skill": "optimisation_methods_local_global",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_5fb6e2_974059d2",
+  "course_id": "MEX22",
+  "from_source": "src_5fb6e25d57d6",
+  "title": "Writing constraints in fmincon form",
+  "pages": [
+   11,
+   12,
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "optimisation_objective_constraints",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_5fb6e2_7414b67f",
+  "course_id": "MEX22",
+  "from_source": "src_5fb6e25d57d6",
+  "title": "Projecting the optimum onto constraints",
+  "pages": [
+   15
+  ],
+  "covers": [
+   {
+    "skill": "optimisation_objective_constraints",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_5fb6e2_697cda54",
+  "course_id": "MEX22",
+  "from_source": "src_5fb6e25d57d6",
+  "title": "Step-by-step constraint activation plots",
+  "pages": [
+   16
+  ],
+  "covers": [
+   {
+    "skill": "optimisation_objective_constraints",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_5fb6e2_94732763",
+  "course_id": "MEX22",
+  "from_source": "src_5fb6e25d57d6",
+  "title": "Tasks: equality as inequality pairs",
+  "pages": [
+   17,
+   18
+  ],
+  "covers": [
+   {
+    "skill": "optimisation_objective_constraints",
+    "w": 0.6
+   },
+   {
+    "skill": "optimisation_result_evaluation",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_5fb6e2_33f673d5",
+  "course_id": "MEX22",
+  "from_source": "src_5fb6e25d57d6",
+  "title": "Recap: fminbnd and solver comparison",
+  "pages": [
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "optimisation_methods_local_global",
+    "w": 0.6
+   },
+   {
+    "skill": "optimisation_result_evaluation",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_5fb6e2_0757da7a",
+  "course_id": "MEX22",
+  "from_source": "src_5fb6e25d57d6",
+  "title": "Multiobjective optimisation and Pareto fronts",
+  "pages": [
+   21,
+   22,
+   23
+  ],
+  "covers": [
+   {
+    "skill": "optimisation_objective_constraints",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_5fb6e2_7f78c81c",
+  "course_id": "MEX22",
+  "from_source": "src_5fb6e25d57d6",
+  "title": "Weighted-sum example in objective space",
+  "pages": [
+   24,
+   25
+  ],
+  "covers": [
+   {
+    "skill": "optimisation_objective_constraints",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_5fb6e2_9984a75a",
+  "course_id": "MEX22",
+  "from_source": "src_5fb6e25d57d6",
+  "title": "Weighted-sum Pareto solutions in decision space",
+  "pages": [
+   26
+  ],
+  "covers": [
+   {
+    "skill": "optimisation_result_evaluation",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_5fb6e2_ff3db04d",
+  "course_id": "MEX22",
+  "from_source": "src_5fb6e25d57d6",
+  "title": "Comparing weighted-sum decision-space solutions",
+  "pages": [
+   27
+  ],
+  "covers": [
+   {
+    "skill": "optimisation_result_evaluation",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_5fb6e2_cefed1a6",
+  "course_id": "MEX22",
+  "from_source": "src_5fb6e25d57d6",
+  "title": "Epsilon-constraint method in fmincon",
+  "pages": [
+   28,
+   29
+  ],
+  "covers": [
+   {
+    "skill": "optimisation_objective_constraints",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_5fb6e2_9474af41",
+  "course_id": "MEX22",
+  "from_source": "src_5fb6e25d57d6",
+  "title": "Weighted-sum versus epsilon-constraint fronts",
+  "pages": [
+   30
+  ],
+  "covers": [
+   {
+    "skill": "optimisation_result_evaluation",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_5fb6e2_55bc9a9d",
+  "course_id": "MEX22",
+  "from_source": "src_5fb6e25d57d6",
+  "title": "Pareto solutions in decision space compared",
+  "pages": [
+   31
+  ],
+  "covers": [
+   {
+    "skill": "optimisation_result_evaluation",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_5fb6e2_1683154c",
+  "course_id": "MEX22",
+  "from_source": "src_5fb6e25d57d6",
+  "title": "Weighted-sum limits on nonconvex fronts",
+  "pages": [
+   32,
+   33
+  ],
+  "covers": [
+   {
+    "skill": "optimisation_methods_local_global",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_5fb6e2_8012d9b8",
+  "course_id": "MEX22",
+  "from_source": "src_5fb6e25d57d6",
+  "title": "Module 1 recap and global methods",
+  "pages": [
+   34,
+   35
+  ],
+  "covers": [
+   {
+    "skill": "optimisation_methods_local_global",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_624f27_ae4796ab",
+  "course_id": "MEX22",
+  "from_source": "src_624f27f73aa7",
+  "title": "MATLAB data type categories and bits",
+  "pages": [
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "array_data_management",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_624f27_9572b6b8",
+  "course_id": "MEX22",
+  "from_source": "src_624f27f73aa7",
+  "title": "Numeric types and choosing a type",
+  "pages": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "array_data_management",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_624f27_86fbf233",
+  "course_id": "MEX22",
+  "from_source": "src_624f27f73aa7",
+  "title": "Vectors, arrays and solving linear systems",
+  "pages": [
+   10,
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "array_data_management",
+    "w": 0.3
+   },
+   {
+    "skill": "linear_systems",
+    "w": 0.4
+   },
+   {
+    "skill": "matrix_rank",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_624f27_fb078aec",
+  "course_id": "MEX22",
+  "from_source": "src_624f27f73aa7",
+  "title": "Loop versus vectorised sum of squares",
+  "pages": [
+   13
+  ],
+  "covers": [
+   {
+    "skill": "array_data_management",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_624f27_85867597",
+  "course_id": "MEX22",
+  "from_source": "src_624f27f73aa7",
+  "title": "Loop versus vectorised 2D function evaluation",
+  "pages": [
+   16,
+   17,
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "array_data_management",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_624f27_b85df234",
+  "course_id": "MEX22",
+  "from_source": "src_624f27f73aa7",
+  "title": "Image data lab problem statement",
+  "pages": [
+   20
+  ],
+  "covers": [
+   {
+    "skill": "array_data_management",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_624f27_09471086",
+  "course_id": "MEX22",
+  "from_source": "src_624f27f73aa7",
+  "title": "Reading and showing RGB channels",
+  "pages": [
+   21,
+   22
+  ],
+  "covers": [
+   {
+    "skill": "array_data_management",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_624f27_14240b22",
+  "course_id": "MEX22",
+  "from_source": "src_624f27f73aa7",
+  "title": "Grayscale conversion and colour-isolated channels",
+  "pages": [
+   23
+  ],
+  "covers": [
+   {
+    "skill": "array_data_management",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_624f27_05e8935b",
+  "course_id": "MEX22",
+  "from_source": "src_624f27f73aa7",
+  "title": "Recording and reading audio files",
+  "pages": [
+   32,
+   33,
+   34
+  ],
+  "covers": [
+   {
+    "skill": "array_data_management",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_624f27_6fed985d",
+  "course_id": "MEX22",
+  "from_source": "src_624f27f73aa7",
+  "title": "Logical masks and brightness check",
+  "pages": [
+   39,
+   40
+  ],
+  "covers": [
+   {
+    "skill": "array_data_management",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_624f27_cc52278e",
+  "course_id": "MEX22",
+  "from_source": "src_624f27f73aa7",
+  "title": "Table data from Excel problem",
+  "pages": [
+   42
+  ],
+  "covers": [
+   {
+    "skill": "array_data_management",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_624f27_e7cd4ff7",
+  "course_id": "MEX22",
+  "from_source": "src_624f27f73aa7",
+  "title": "Writing, reading and plotting tables",
+  "pages": [
+   43,
+   44
+  ],
+  "covers": [
+   {
+    "skill": "array_data_management",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_624f27_78e54e81",
+  "course_id": "MEX22",
+  "from_source": "src_624f27f73aa7",
+  "title": "Cell arrays for mixed types",
+  "pages": [
+   45,
+   46,
+   47
+  ],
+  "covers": [
+   {
+    "skill": "array_data_management",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_624f27_9bd3fd6e",
+  "course_id": "MEX22",
+  "from_source": "src_624f27f73aa7",
+  "title": "Structures and cell versus struct",
+  "pages": [
+   48,
+   49
+  ],
+  "covers": [
+   {
+    "skill": "array_data_management",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_6494f3_29a0cebb",
+  "course_id": "MEX22",
+  "from_source": "src_6494f3c767ee",
+  "title": "Global optimisation and the GA motivation",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "optimisation_methods_local_global",
+    "w": 0.6
+   },
+   {
+    "skill": "optimisation_objective_constraints",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_6494f3_bc40eadd",
+  "course_id": "MEX22",
+  "from_source": "src_6494f3c767ee",
+  "title": "Genetic algorithm operators explained",
+  "pages": [
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "optimisation_methods_local_global",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_6494f3_43ec1832",
+  "course_id": "MEX22",
+  "from_source": "src_6494f3c767ee",
+  "title": "GA string evolution worked example",
+  "pages": [
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "optimisation_methods_local_global",
+    "w": 0.7
+   },
+   {
+    "skill": "optimisation_result_evaluation",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_6494f3_3c4eac1b",
+  "course_id": "MEX22",
+  "from_source": "src_6494f3c767ee",
+  "title": "GA cantilever beam results",
+  "pages": [
+   8
+  ],
+  "covers": [
+   {
+    "skill": "optimisation_result_evaluation",
+    "w": 0.4
+   },
+   {
+    "skill": "optimisation_objective_constraints",
+    "w": 0.2
+   },
+   {
+    "skill": "optimisation_methods_local_global",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_6494f3_2dead6ae",
+  "course_id": "MEX22",
+  "from_source": "src_6494f3c767ee",
+  "title": "Simulated annealing idea",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "optimisation_methods_local_global",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_6494f3_b95ae104",
+  "course_id": "MEX22",
+  "from_source": "src_6494f3c767ee",
+  "title": "Simulated annealing steps table",
+  "pages": [
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "optimisation_methods_local_global",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_6494f3_0e0377d1",
+  "course_id": "MEX22",
+  "from_source": "src_6494f3c767ee",
+  "title": "Acceptance probability and cooling schedules",
+  "pages": [
+   12
+  ],
+  "covers": [
+   {
+    "skill": "optimisation_methods_local_global",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_6494f3_6821ff85",
+  "course_id": "MEX22",
+  "from_source": "src_6494f3c767ee",
+  "title": "Annealing example: travelling salesman",
+  "pages": [
+   13
+  ],
+  "covers": [
+   {
+    "skill": "optimisation_methods_local_global",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_6494f3_8022f663",
+  "course_id": "MEX22",
+  "from_source": "src_6494f3c767ee",
+  "title": "SA string evolution worked example",
+  "pages": [
+   14
+  ],
+  "covers": [
+   {
+    "skill": "optimisation_methods_local_global",
+    "w": 0.5
+   },
+   {
+    "skill": "optimisation_result_evaluation",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_6494f3_1eeaa098",
+  "course_id": "MEX22",
+  "from_source": "src_6494f3c767ee",
+  "title": "Error propagation in optimal beam design",
+  "pages": [
+   15
+  ],
+  "covers": [
+   {
+    "skill": "uncertainty_propagation_expression",
+    "w": 0.5
+   },
+   {
+    "skill": "optimisation_result_evaluation",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_6494f3_35dbae30",
+  "course_id": "MEX22",
+  "from_source": "src_6494f3c767ee",
+  "title": "Global optimization methods summary",
+  "pages": [
+   16
+  ],
+  "covers": [
+   {
+    "skill": "optimisation_methods_local_global",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_8e1c2d_a1587ed2",
+  "course_id": "MEX22",
+  "from_source": "src_8e1c2d99d70c",
+  "title": "Google Colab environment setup",
+  "pages": [
+   20,
+   21
+  ],
+  "covers": [
+   {
+    "skill": "array_data_management",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_9835d0_78a84d6e",
+  "course_id": "MEX22",
+  "from_source": "src_9835d0ebe3da",
+  "title": "FFT: frequency content of a signal",
+  "pages": [
+   2
+  ],
+  "covers": [
+   {
+    "skill": "fft_frequency_spectrum",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_9835d0_ae777c06",
+  "course_id": "MEX22",
+  "from_source": "src_9835d0ebe3da",
+  "title": "Spectrograms and short-time Fourier transform",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "spectral_leakage_windowing",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_989e27_0dcad1b8",
+  "course_id": "MEX22",
+  "from_source": "src_989e27a192b2",
+  "title": "Unsupervised learning and clustering overview",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "kmeans_clustering",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_989e27_1565e1d7",
+  "course_id": "MEX22",
+  "from_source": "src_989e27a192b2",
+  "title": "PCA steps and interpretation",
+  "pages": [
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "eigenvalues_eigenvectors",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_989e27_f4bbdb16",
+  "course_id": "MEX22",
+  "from_source": "src_989e27a192b2",
+  "title": "K-means objective and algorithm steps",
+  "pages": [
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "kmeans_clustering",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_989e27_b05cfebf",
+  "course_id": "MEX22",
+  "from_source": "src_989e27a192b2",
+  "title": "Choosing K with the elbow method",
+  "pages": [
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "kmeans_clustering",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_989e27_2efcb7da",
+  "course_id": "MEX22",
+  "from_source": "src_989e27a192b2",
+  "title": "Silhouette score for choosing K",
+  "pages": [
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "kmeans_clustering",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_989e27_af959358",
+  "course_id": "MEX22",
+  "from_source": "src_989e27a192b2",
+  "title": "Automatic labelling from CNN features and clustering",
+  "pages": [
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "kmeans_clustering",
+    "w": 0.5
+   },
+   {
+    "skill": "cnn_deep_learning",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_989e27_eda8bbd9",
+  "course_id": "MEX22",
+  "from_source": "src_989e27a192b2",
+  "title": "PCA visualisation of cluster structure",
+  "pages": [
+   21
+  ],
+  "covers": [
+   {
+    "skill": "kmeans_clustering",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_989e27_f306246d",
+  "course_id": "MEX22",
+  "from_source": "src_989e27a192b2",
+  "title": "Training and evaluating a CNN on pseudo-labels",
+  "pages": [
+   22,
+   23
+  ],
+  "covers": [
+   {
+    "skill": "cnn_deep_learning",
+    "w": 0.6
+   },
+   {
+    "skill": "mlp_training_backpropagation",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_bb62d1_ca6c96e1",
+  "course_id": "MEX22",
+  "from_source": "src_bb62d1230064",
+  "title": "Random variates and regression overview",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "linear_regression_model",
+    "w": 0.3
+   },
+   {
+    "skill": "distribution_fitting_to_data",
+    "w": 0.3
+   },
+   {
+    "skill": "pmf_pdf",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_bb62d1_ce8eba68",
+  "course_id": "MEX22",
+  "from_source": "src_bb62d1230064",
+  "title": "Uniform, integer and normal random number functions",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "uniform_normal_random_variates",
+    "w": 0.5
+   },
+   {
+    "skill": "pseudorandom_number_generation",
+    "w": 0.3
+   },
+   {
+    "skill": "normal_distribution",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_bb62d1_7c6a659b",
+  "course_id": "MEX22",
+  "from_source": "src_bb62d1230064",
+  "title": "Weibull and other random generators",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "weibull_distribution",
+    "w": 0.7
+   },
+   {
+    "skill": "uniform_normal_random_variates",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_bb62d1_be1f1275",
+  "course_id": "MEX22",
+  "from_source": "src_bb62d1230064",
+  "title": "Seeds and linear congruential generators",
+  "pages": [
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "pseudorandom_number_generation",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_bb62d1_62f45e28",
+  "course_id": "MEX22",
+  "from_source": "src_bb62d1230064",
+  "title": "Linear regression: fitting speed from voltage",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "linear_regression_model",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_bb62d1_97abd89e",
+  "course_id": "MEX22",
+  "from_source": "src_bb62d1230064",
+  "title": "Noisy data and fitting a regression line",
+  "pages": [
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "linear_regression_model",
+    "w": 0.6
+   },
+   {
+    "skill": "linear_fit_evaluation",
+    "w": 0.2
+   },
+   {
+    "skill": "least_squares",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_bb62d1_a47d9079",
+  "course_id": "MEX22",
+  "from_source": "src_bb62d1230064",
+  "title": "Least squares residuals and fitlm example",
+  "pages": [
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "least_squares",
+    "w": 0.5
+   },
+   {
+    "skill": "linear_regression_model",
+    "w": 0.3
+   },
+   {
+    "skill": "linear_fit_evaluation",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_bb62d1_698e7c4e",
+  "course_id": "MEX22",
+  "from_source": "src_bb62d1230064",
+  "title": "Correlation coefficient and lecture summary",
+  "pages": [
+   14,
+   15
+  ],
+  "covers": [
+   {
+    "skill": "linear_fit_evaluation",
+    "w": 0.5
+   },
+   {
+    "skill": "linear_regression_model",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_bb62d1_b67b4aca",
+  "course_id": "MEX22",
+  "from_source": "src_bb62d1230064",
+  "title": "Least squares as minimising summed deviation",
+  "pages": [
+   16,
+   17,
+   18
+  ],
+  "covers": [
+   {
+    "skill": "least_squares",
+    "w": 0.6
+   },
+   {
+    "skill": "linear_regression_model",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_bb62d1_962f8e7e",
+  "course_id": "MEX22",
+  "from_source": "src_bb62d1230064",
+  "title": "Solving for beta0 and beta1 with example",
+  "pages": [
+   19,
+   20,
+   21
+  ],
+  "covers": [
+   {
+    "skill": "least_squares",
+    "w": 0.5
+   },
+   {
+    "skill": "linear_regression_model",
+    "w": 0.3
+   },
+   {
+    "skill": "partial_derivatives",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_bb62d1_973a9807",
+  "course_id": "MEX22",
+  "from_source": "src_bb62d1230064",
+  "title": "Polynomial curve fitting by least squares",
+  "pages": [
+   22,
+   23
+  ],
+  "covers": [
+   {
+    "skill": "least_squares",
+    "w": 0.4
+   },
+   {
+    "skill": "linear_regression_model",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_c11359_cb597a52",
+  "course_id": "MEX22",
+  "from_source": "src_c1135938b1f7",
+  "title": "Supervised learning: training and inference",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "supervised_learning_tasks",
+    "w": 0.6
+   },
+   {
+    "skill": "mlp_training_backpropagation",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_c11359_33d7d0c2",
+  "course_id": "MEX22",
+  "from_source": "src_c1135938b1f7",
+  "title": "Practical supervised learning examples",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "ml_case_studies_mechanical",
+    "w": 0.4
+   },
+   {
+    "skill": "supervised_learning_tasks",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_c11359_9bc77c95",
+  "course_id": "MEX22",
+  "from_source": "src_c1135938b1f7",
+  "title": "Training workflow and regression to classification",
+  "pages": [
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "mlp_training_backpropagation",
+    "w": 0.4
+   },
+   {
+    "skill": "supervised_learning_tasks",
+    "w": 0.4
+   },
+   {
+    "skill": "linear_regression_model",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_c11359_82ead8e3",
+  "course_id": "MEX22",
+  "from_source": "src_c1135938b1f7",
+  "title": "Single artificial neuron model",
+  "pages": [
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "artificial_neuron_network",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_c11359_1b7882b9",
+  "course_id": "MEX22",
+  "from_source": "src_c1135938b1f7",
+  "title": "Forward and backward pass of one neuron",
+  "pages": [
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "mlp_training_backpropagation",
+    "w": 0.6
+   },
+   {
+    "skill": "artificial_neuron_network",
+    "w": 0.2
+   },
+   {
+    "skill": "multivariable_chain_rule",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_c11359_8f33551d",
+  "course_id": "MEX22",
+  "from_source": "src_c1135938b1f7",
+  "title": "Single neuron classifying two classes",
+  "pages": [
+   12
+  ],
+  "covers": [
+   {
+    "skill": "artificial_neuron_network",
+    "w": 0.6
+   },
+   {
+    "skill": "supervised_learning_tasks",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_c11359_80a8ea3f",
+  "course_id": "MEX22",
+  "from_source": "src_c1135938b1f7",
+  "title": "Confusion matrix and classification metrics",
+  "pages": [
+   13,
+   14,
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "supervised_learning_tasks",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_c11359_a98c5963",
+  "course_id": "MEX22",
+  "from_source": "src_c1135938b1f7",
+  "title": "Choosing precision, recall or F1 by cost",
+  "pages": [
+   17
+  ],
+  "covers": [
+   {
+    "skill": "supervised_learning_tasks",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_c11359_8efcd0b2",
+  "course_id": "MEX22",
+  "from_source": "src_c1135938b1f7",
+  "title": "Single neuron limits and two hidden neurons",
+  "pages": [
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "artificial_neuron_network",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_c11359_c342e1d5",
+  "course_id": "MEX22",
+  "from_source": "src_c1135938b1f7",
+  "title": "Two-neuron network training and boundaries by epoch",
+  "pages": [
+   20
+  ],
+  "covers": [
+   {
+    "skill": "mlp_training_backpropagation",
+    "w": 0.6
+   },
+   {
+    "skill": "artificial_neuron_network",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_c11359_31a40609",
+  "course_id": "MEX22",
+  "from_source": "src_c1135938b1f7",
+  "title": "Nonlinear combination of hidden neurons",
+  "pages": [
+   21,
+   22
+  ],
+  "covers": [
+   {
+    "skill": "artificial_neuron_network",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_c11359_43f6b923",
+  "course_id": "MEX22",
+  "from_source": "src_c1135938b1f7",
+  "title": "Overfitting: causes, detection and prevention",
+  "pages": [
+   23,
+   24,
+   25,
+   26,
+   27
+  ],
+  "covers": [
+   {
+    "skill": "overfitting_confronting",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_c11359_e72aae7d",
+  "course_id": "MEX22",
+  "from_source": "src_c1135938b1f7",
+  "title": "Activation functions and the sigmoid",
+  "pages": [
+   28,
+   29
+  ],
+  "covers": [
+   {
+    "skill": "artificial_neuron_network",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_c11359_94229b4a",
+  "course_id": "MEX22",
+  "from_source": "src_c1135938b1f7",
+  "title": "Tanh activation function",
+  "pages": [
+   30
+  ],
+  "covers": [
+   {
+    "skill": "artificial_neuron_network",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_c11359_6a5ccc88",
+  "course_id": "MEX22",
+  "from_source": "src_c1135938b1f7",
+  "title": "ReLU activation and dying neurons",
+  "pages": [
+   31
+  ],
+  "covers": [
+   {
+    "skill": "artificial_neuron_network",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_c11359_0e71906f",
+  "course_id": "MEX22",
+  "from_source": "src_c1135938b1f7",
+  "title": "Leaky ReLU variant",
+  "pages": [
+   32
+  ],
+  "covers": [
+   {
+    "skill": "artificial_neuron_network",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_c11359_bff1711c",
+  "course_id": "MEX22",
+  "from_source": "src_c1135938b1f7",
+  "title": "Softmax output and activation comparison table",
+  "pages": [
+   33,
+   34
+  ],
+  "covers": [
+   {
+    "skill": "artificial_neuron_network",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_c11359_27f0c17e",
+  "course_id": "MEX22",
+  "from_source": "src_c1135938b1f7",
+  "title": "Loss functions and choosing one",
+  "pages": [
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42
+  ],
+  "covers": [
+   {
+    "skill": "mlp_training_backpropagation",
+    "w": 0.5
+   },
+   {
+    "skill": "supervised_learning_tasks",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_c11359_25b1c041",
+  "course_id": "MEX22",
+  "from_source": "src_c1135938b1f7",
+  "title": "Gradient descent and adaptive optimizers",
+  "pages": [
+   43,
+   44,
+   45,
+   46,
+   47,
+   48
+  ],
+  "covers": [
+   {
+    "skill": "mlp_training_backpropagation",
+    "w": 0.5
+   },
+   {
+    "skill": "optimisation_methods_local_global",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_db8eb6_8b39082d",
+  "course_id": "MEX22",
+  "from_source": "src_db8eb65dc953",
+  "title": "Data, features and labels with a table",
+  "pages": [
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "supervised_learning_tasks",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_db8eb6_472e436b",
+  "course_id": "MEX22",
+  "from_source": "src_db8eb65dc953",
+  "title": "Types of ML and supervised tasks",
+  "pages": [
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "supervised_learning_tasks",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_db8eb6_afc8ae9c",
+  "course_id": "MEX22",
+  "from_source": "src_db8eb65dc953",
+  "title": "Fuel consumption regression with engineered features",
+  "pages": [
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "linear_regression_model",
+    "w": 0.6
+   },
+   {
+    "skill": "linear_fit_evaluation",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_db8eb6_36e7d384",
+  "course_id": "MEX22",
+  "from_source": "src_db8eb65dc953",
+  "title": "Tool life regression dataset",
+  "pages": [
+   12
+  ],
+  "covers": [
+   {
+    "skill": "supervised_learning_tasks",
+    "w": 0.5
+   },
+   {
+    "skill": "linear_regression_model",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_db8eb6_09939203",
+  "course_id": "MEX22",
+  "from_source": "src_db8eb65dc953",
+  "title": "Bearing fault classification from features",
+  "pages": [
+   13
+  ],
+  "covers": [
+   {
+    "skill": "supervised_learning_tasks",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_db8eb6_9990ecca",
+  "course_id": "MEX22",
+  "from_source": "src_db8eb65dc953",
+  "title": "Unsupervised clustering of vibration data",
+  "pages": [
+   14,
+   15
+  ],
+  "covers": [
+   {
+    "skill": "kmeans_clustering",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_db8eb6_77572d6a",
+  "course_id": "MEX22",
+  "from_source": "src_db8eb65dc953",
+  "title": "Learning types compared and bias-variance tradeoff",
+  "pages": [
+   18,
+   19,
+   20,
+   21
+  ],
+  "covers": [
+   {
+    "skill": "overfitting_confronting",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_db8eb6_09dfffcf",
+  "course_id": "MEX22",
+  "from_source": "src_db8eb65dc953",
+  "title": "Bias-variance curve and how to fix it",
+  "pages": [
+   22,
+   23,
+   24
+  ],
+  "covers": [
+   {
+    "skill": "overfitting_confronting",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_de2ea6_1f4d0ff4",
+  "course_id": "MEX22",
+  "from_source": "src_de2ea66aa1aa",
+  "title": "Marks distribution charts for one class",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "statistical_visualisation",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_de2ea6_a6ba4def",
+  "course_id": "MEX22",
+  "from_source": "src_de2ea66aa1aa",
+  "title": "Mean, median and mode definitions",
+  "pages": [
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "summary_statistics_central_dispersion",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_de2ea6_1fccbf4c",
+  "course_id": "MEX22",
+  "from_source": "src_de2ea66aa1aa",
+  "title": "Normal distribution shape and density",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_de2ea6_8a645b44",
+  "course_id": "MEX22",
+  "from_source": "src_de2ea66aa1aa",
+  "title": "Empirical 68-95-99.7 rule for normal data",
+  "pages": [
+   7
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_de2ea6_d932ffea",
+  "course_id": "MEX22",
+  "from_source": "src_de2ea66aa1aa",
+  "title": "Empirical rule check with std deviation bands",
+  "pages": [
+   8
+  ],
+  "covers": [
+   {
+    "skill": "summary_statistics_central_dispersion",
+    "w": 0.5
+   },
+   {
+    "skill": "normal_distribution",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_de2ea6_0e036fac",
+  "course_id": "MEX22",
+  "from_source": "src_de2ea66aa1aa",
+  "title": "Histogram of marks with bin size ten",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "statistical_visualisation",
+    "w": 0.6
+   },
+   {
+    "skill": "summary_statistics_central_dispersion",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_de2ea6_9d551ac2",
+  "course_id": "MEX22",
+  "from_source": "src_de2ea66aa1aa",
+  "title": "Normally distributed random numbers defined",
+  "pages": [
+   10
+  ],
+  "covers": [
+   {
+    "skill": "uniform_normal_random_variates",
+    "w": 0.5
+   },
+   {
+    "skill": "normal_distribution",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_de2ea6_fe1835e2",
+  "course_id": "MEX22",
+  "from_source": "src_de2ea66aa1aa",
+  "title": "Generating and plotting normal random samples",
+  "pages": [
+   11
+  ],
+  "covers": [
+   {
+    "skill": "uniform_normal_random_variates",
+    "w": 0.7
+   },
+   {
+    "skill": "statistical_visualisation",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_de2ea6_13258594",
+  "course_id": "MEX22",
+  "from_source": "src_de2ea66aa1aa",
+  "title": "Confidence intervals of a standard normal",
+  "pages": [
+   12
+  ],
+  "covers": [
+   {
+    "skill": "confidence_intervals",
+    "w": 0.6
+   },
+   {
+    "skill": "normal_distribution",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_de2ea6_4a04ccc7",
+  "course_id": "MEX22",
+  "from_source": "src_de2ea66aa1aa",
+  "title": "Try-it exercise on sample size",
+  "pages": [
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "uniform_normal_random_variates",
+    "w": 0.4
+   },
+   {
+    "skill": "summary_statistics_central_dispersion",
+    "w": 0.3
+   },
+   {
+    "skill": "normal_distribution",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_de2ea6_bb9a3f1f",
+  "course_id": "MEX22",
+  "from_source": "src_de2ea66aa1aa",
+  "title": "Generating a 50 Hz sine signal",
+  "pages": [
+   15
+  ],
+  "covers": [
+   {
+    "skill": "sampling_rate_nyquist",
+    "w": 0.4
+   },
+   {
+    "skill": "fft_frequency_spectrum",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_de2ea6_c764f1b1",
+  "course_id": "MEX22",
+  "from_source": "src_de2ea66aa1aa",
+  "title": "FFT peaks of the 50 Hz sine",
+  "pages": [
+   16
+  ],
+  "covers": [
+   {
+    "skill": "fft_frequency_spectrum",
+    "w": 0.8
+   },
+   {
+    "skill": "dft_sampled_signal",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_de2ea6_d2f91d70",
+  "course_id": "MEX22",
+  "from_source": "src_de2ea66aa1aa",
+  "title": "FFT of a noisy sine signal",
+  "pages": [
+   17
+  ],
+  "covers": [
+   {
+    "skill": "fft_frequency_spectrum",
+    "w": 0.6
+   },
+   {
+    "skill": "dft_sampled_signal",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_de2ea6_b0992c85",
+  "course_id": "MEX22",
+  "from_source": "src_de2ea66aa1aa",
+  "title": "Chirp signal with time-varying frequency",
+  "pages": [
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "fft_frequency_spectrum",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_de2ea6_57e08625",
+  "course_id": "MEX22",
+  "from_source": "src_de2ea66aa1aa",
+  "title": "FFTs over segmented time windows",
+  "pages": [
+   20
+  ],
+  "covers": [
+   {
+    "skill": "fft_frequency_spectrum",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_de2ea6_724adcb1",
+  "course_id": "MEX22",
+  "from_source": "src_de2ea66aa1aa",
+  "title": "Boiling heat flux and frequency shift",
+  "pages": [
+   22
+  ],
+  "covers": [
+   {
+    "skill": "fft_frequency_spectrum",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_de2ea6_ed7558b1",
+  "course_id": "MEX22",
+  "from_source": "src_de2ea66aa1aa",
+  "title": "Spectrograms of boiling sound and heat",
+  "pages": [
+   23
+  ],
+  "covers": [
+   {
+    "skill": "fft_frequency_spectrum",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_e4f9f7_08b4a202",
+  "course_id": "MEX22",
+  "from_source": "src_e4f9f70fa892",
+  "title": "Forward and backward pass through time",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "mlp_training_backpropagation",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_e4f9f7_61d7ab05",
+  "course_id": "MEX22",
+  "from_source": "src_e4f9f70fa892",
+  "title": "Worked RNN example with gradient calculation",
+  "pages": [
+   7,
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "mlp_training_backpropagation",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_f24006_e0d02458",
+  "course_id": "MEX22",
+  "from_source": "src_f24006c994a6",
+  "title": "FFT, Nyquist theorem and aliasing setup",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "sampling_rate_nyquist",
+    "w": 0.4
+   },
+   {
+    "skill": "aliasing_anti_aliasing",
+    "w": 0.3
+   },
+   {
+    "skill": "fft_frequency_spectrum",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_f24006_0cd888c9",
+  "course_id": "MEX22",
+  "from_source": "src_f24006c994a6",
+  "title": "FFT spectra of clean and noisy signal",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "fft_frequency_spectrum",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_f24006_ca080278",
+  "course_id": "MEX22",
+  "from_source": "src_f24006c994a6",
+  "title": "Sampling at 500 and 100 Hz",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "sampling_rate_nyquist",
+    "w": 0.5
+   },
+   {
+    "skill": "aliasing_anti_aliasing",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_f24006_8bc0f2ff",
+  "course_id": "MEX22",
+  "from_source": "src_f24006c994a6",
+  "title": "Aliasing at 80 Hz below Nyquist",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "aliasing_anti_aliasing",
+    "w": 0.7
+   },
+   {
+    "skill": "sampling_rate_nyquist",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_00f8b9_82d634c4",
+  "course_id": "MEX22",
+  "from_source": "src_00f8b9bb0662",
+  "title": "Silhouette method for optimal K-means clustering",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "kmeans_clustering",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_017bfd_9b68c36e",
+  "course_id": "MEX22",
+  "from_source": "src_017bfdedd786",
+  "title": "Beam stress minimization using MATLAB fmincon",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "optimisation_objective_constraints",
+    "w": 0.6
+   },
+   {
+    "skill": "optimisation_methods_local_global",
+    "w": 0.25
+   },
+   {
+    "skill": "optimisation_result_evaluation",
+    "w": 0.15
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_2369fc_261735af",
+  "course_id": "MEX22",
+  "from_source": "src_2369fc8ae80f",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "statistical_visualisation",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_37dbd1_67ed31f6",
+  "course_id": "MEX22",
+  "from_source": "src_37dbd1ddce92",
+  "title": "Fitting Poisson distribution to engine misfire data",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "poisson_distribution",
+    "w": 0.6
+   },
+   {
+    "skill": "distribution_fitting_to_data",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_3f3dfc_e03ba6b3",
+  "course_id": "MEX22",
+  "from_source": "src_3f3dfce53307",
+  "title": "Unconstrained optimization, least squares and penalty methods",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "optimisation_methods_local_global",
+    "w": 0.5
+   },
+   {
+    "skill": "optimisation_objective_constraints",
+    "w": 0.3
+   },
+   {
+    "skill": "least_squares",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_4742ee_2dfcd01b",
+  "course_id": "MEX22",
+  "from_source": "src_4742ee89f591",
+  "title": "Trained LSTM test-set forecasting and RMSE evaluation",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "supervised_learning_tasks",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_483b16_e7233582",
+  "course_id": "MEX22",
+  "from_source": "src_483b162d52af",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "optimisation_result_evaluation",
+    "w": 0.5
+   },
+   {
+    "skill": "optimisation_objective_constraints",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_4a7a88_9421f543",
+  "course_id": "MEX22",
+  "from_source": "src_4a7a881c93cf",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "statistical_visualisation",
+    "w": 0.5
+   },
+   {
+    "skill": "linear_fit_evaluation",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_4ab7aa_55329421",
+  "course_id": "MEX22",
+  "from_source": "src_4ab7aa78f34c",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "linear_regression_model",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_5055e7_0a6121d9",
+  "course_id": "MEX22",
+  "from_source": "src_5055e78765c5",
+  "title": "--- Metrics table ---",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "weibull_distribution",
+    "w": 0.5
+   },
+   {
+    "skill": "static_accuracy_precision",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_5055e7_91cd25d4",
+  "course_id": "MEX22",
+  "from_source": "src_5055e78765c5",
+  "title": "Flatten and pass through network",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "mlp_training_backpropagation",
+    "w": 0.5
+   },
+   {
+    "skill": "linear_regression_model",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_5055e7_a5f9bf70",
+  "course_id": "MEX22",
+  "from_source": "src_5055e78765c5",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "weibull_distribution",
+    "w": 0.5
+   },
+   {
+    "skill": "static_accuracy_precision",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_5055e7_b9fe3a51",
+  "course_id": "MEX22",
+  "from_source": "src_5055e78765c5",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "static_accuracy_precision",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_5076f1_073f8018",
+  "course_id": "MEX22",
+  "from_source": "src_5076f15df448",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "statistical_visualisation",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_51fa11_386eccbd",
+  "course_id": "MEX22",
+  "from_source": "src_51fa11cf8c38",
+  "title": "Random variates, distributions and bearing life regression",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "uniform_normal_random_variates",
+    "w": 0.4
+   },
+   {
+    "skill": "weibull_distribution",
+    "w": 0.3
+   },
+   {
+    "skill": "linear_regression_model",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_5340fe_6a6f1b24",
+  "course_id": "MEX22",
+  "from_source": "src_5340fe8fde3c",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "supervised_learning_tasks",
+    "w": 0.5
+   },
+   {
+    "skill": "linear_regression_model",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_540926_f3e05c39",
+  "course_id": "MEX22",
+  "from_source": "src_54092665a88a",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "optimisation_result_evaluation",
+    "w": 0.5
+   },
+   {
+    "skill": "mlp_training_backpropagation",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_55639e_6f8dc73c",
+  "course_id": "MEX22",
+  "from_source": "src_55639e5b2f65",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "optimisation_objective_constraints",
+    "w": 0.5
+   },
+   {
+    "skill": "ml_case_studies_mechanical",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_5802dd_08542e1d",
+  "course_id": "MEX22",
+  "from_source": "src_5802dd026c78",
+  "title": "MATLAB arrays, vectorization, tables, cells and structs",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "array_data_management",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_5d1863_c268171e",
+  "course_id": "MEX22",
+  "from_source": "src_5d186397957a",
+  "title": "Weibull distribution and chi-square goodness-of-fit test",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "weibull_distribution",
+    "w": 0.45
+   },
+   {
+    "skill": "chi_square_tests",
+    "w": 0.55
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_5d3420_cb601a17",
+  "course_id": "MEX22",
+  "from_source": "src_5d3420087509",
+  "title": "MLP patternnet classification on bearing vibration data",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "mlp_training_backpropagation",
+    "w": 0.5
+   },
+   {
+    "skill": "overfitting_confronting",
+    "w": 0.25
+   },
+   {
+    "skill": "supervised_learning_tasks",
+    "w": 0.25
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_65dc8b_21983d5a",
+  "course_id": "MEX22",
+  "from_source": "src_65dc8b555853",
+  "title": "Single neuron training with MSE loss visualization",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "artificial_neuron_network",
+    "w": 0.5
+   },
+   {
+    "skill": "mlp_training_backpropagation",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_662bd9_69c645ef",
+  "course_id": "MEX22",
+  "from_source": "src_662bd928cd07",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "supervised_learning_tasks",
+    "w": 0.5
+   },
+   {
+    "skill": "linear_regression_model",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_662bd9_9c390f99",
+  "course_id": "MEX22",
+  "from_source": "src_662bd928cd07",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "weibull_distribution",
+    "w": 0.5
+   },
+   {
+    "skill": "statistical_visualisation",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_662bd9_e28526a9",
+  "course_id": "MEX22",
+  "from_source": "src_662bd928cd07",
+  "title": "--- Accuracy ---",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "ml_case_studies_mechanical",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_6c65a7_bb655d0b",
+  "course_id": "MEX22",
+  "from_source": "src_6c65a724b4dd",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 0.4
+   },
+   {
+    "skill": "poisson_distribution",
+    "w": 0.4
+   },
+   {
+    "skill": "halton_quasi_random_sequence",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_6ce31a_29dfcd93",
+  "course_id": "MEX22",
+  "from_source": "src_6ce31ab74eb7",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "statistical_visualisation",
+    "w": 0.5
+   },
+   {
+    "skill": "optimisation_objective_constraints",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_743c72_f89fdc60",
+  "course_id": "MEX22",
+  "from_source": "src_743c72b8ed70",
+  "title": "Genetic algorithm, simulated annealing and error propagation",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "optimisation_methods_local_global",
+    "w": 0.6
+   },
+   {
+    "skill": "optimisation_objective_constraints",
+    "w": 0.2
+   },
+   {
+    "skill": "uncertainty_propagation_expression",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_77adba_90766c2d",
+  "course_id": "MEX22",
+  "from_source": "src_77adbadf3ff4",
+  "title": "Recurrent neural networks, BPTT and vanishing gradients",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "artificial_neuron_network",
+    "w": 0.15
+   },
+   {
+    "skill": "mlp_training_backpropagation",
+    "w": 0.15
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_7fbb1d_65ce7af1",
+  "course_id": "MEX22",
+  "from_source": "src_7fbb1dfd1352",
+  "title": "Normal distribution empirical rule for height measurements",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_81fb62_5a3ac099",
+  "course_id": "MEX22",
+  "from_source": "src_81fb627e42bf",
+  "title": "Constrained fmincon and multiobjective Pareto optimization",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "optimisation_objective_constraints",
+    "w": 0.35
+   },
+   {
+    "skill": "optimisation_methods_local_global",
+    "w": 0.25
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_82c8ee_8c1e95dc",
+  "course_id": "MEX22",
+  "from_source": "src_82c8eedd75e8",
+  "title": "Descriptive statistics, histograms and confidence intervals",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "summary_statistics_central_dispersion",
+    "w": 0.225
+   },
+   {
+    "skill": "confidence_intervals",
+    "w": 0.175
+   },
+   {
+    "skill": "statistical_visualisation",
+    "w": 0.1
+   },
+   {
+    "skill": "descriptive_statistics",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_83b86e_70ecbc34",
+  "course_id": "MEX22",
+  "from_source": "src_83b86ed96a15",
+  "title": "Linear vs nonlinear regression and beam optimization",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "optimisation_objective_constraints",
+    "w": 0.45
+   },
+   {
+    "skill": "linear_regression_model",
+    "w": 0.3
+   },
+   {
+    "skill": "optimisation_methods_local_global",
+    "w": 0.15
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_88e7c6_7bb7f434",
+  "course_id": "MEX22",
+  "from_source": "src_88e7c65148de",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "supervised_learning_tasks",
+    "w": 0.5
+   },
+   {
+    "skill": "mlp_training_backpropagation",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_8fbc23_9cbe80ef",
+  "course_id": "MEX22",
+  "from_source": "src_8fbc23fef430",
+  "title": "Comparing measurement distributions across two teams",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "static_accuracy_precision",
+    "w": 0.6
+   },
+   {
+    "skill": "normal_distribution",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_966e82_d696e289",
+  "course_id": "MEX22",
+  "from_source": "src_966e8272db92",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "mlp_training_backpropagation",
+    "w": 0.5
+   },
+   {
+    "skill": "artificial_neuron_network",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_9a84f9_41c2f861",
+  "course_id": "MEX22",
+  "from_source": "src_9a84f9e89842",
+  "title": "Two-layer MLP backpropagation and classification metrics",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "mlp_training_backpropagation",
+    "w": 0.6
+   },
+   {
+    "skill": "artificial_neuron_network",
+    "w": 0.2
+   },
+   {
+    "skill": "supervised_learning_tasks",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_9b9a45_3330ef03",
+  "course_id": "MEX22",
+  "from_source": "src_9b9a45602f47",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "least_squares",
+    "w": 0.5
+   },
+   {
+    "skill": "linear_regression_model",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_9bbb83_29fdb7e0",
+  "course_id": "MEX22",
+  "from_source": "src_9bbb835776f2",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "static_accuracy_precision",
+    "w": 0.5
+   },
+   {
+    "skill": "mlp_training_backpropagation",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_9bbb83_8e98311e",
+  "course_id": "MEX22",
+  "from_source": "src_9bbb835776f2",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "mlp_training_backpropagation",
+    "w": 0.5
+   },
+   {
+    "skill": "artificial_neuron_network",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_9bbb83_ca2d1fe5",
+  "course_id": "MEX22",
+  "from_source": "src_9bbb835776f2",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "static_accuracy_precision",
+    "w": 0.5
+   },
+   {
+    "skill": "mlp_training_backpropagation",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_9bbb83_e735bed3",
+  "course_id": "MEX22",
+  "from_source": "src_9bbb835776f2",
+  "title": "Step 1: Imports",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "weibull_distribution",
+    "w": 0.5
+   },
+   {
+    "skill": "mlp_training_backpropagation",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_9bbb83_f126182a",
+  "course_id": "MEX22",
+  "from_source": "src_9bbb835776f2",
+  "title": "---------- Backward Pass ----------",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "mlp_training_backpropagation",
+    "w": 0.5
+   },
+   {
+    "skill": "artificial_neuron_network",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_9c404a_7af5579b",
+  "course_id": "MEX22",
+  "from_source": "src_9c404a8fc225",
+  "title": "K-means clustering on rotating machinery operating data",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "kmeans_clustering",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_ab391a_d4615b5b",
+  "course_id": "MEX22",
+  "from_source": "src_ab391a840ccf",
+  "title": "K-means clustering from first principles with SSE",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "kmeans_clustering",
+    "w": 0.5
+   },
+   {
+    "skill": "dav_kmeans",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_ad27b2_795f0c41",
+  "course_id": "MEX22",
+  "from_source": "src_ad27b2aff4cc",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "array_data_management",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_b3251e_49332d98",
+  "course_id": "MEX22",
+  "from_source": "src_b3251eafed27",
+  "title": "MATLAB arrays, images, audio, and tables",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "array_data_management",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_b51a4b_223c1d9d",
+  "course_id": "MEX22",
+  "from_source": "src_b51a4b5444c0",
+  "title": "Elbow method for optimal K-means clusters",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "kmeans_clustering",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_b86323_35d57e83",
+  "course_id": "MEX22",
+  "from_source": "src_b86323ba9940",
+  "title": "Cluster validation methods and CNN pseudo-labeling",
+  "pages": [
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "kmeans_clustering",
+    "w": 0.6
+   },
+   {
+    "skill": "cnn_deep_learning",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_b86323_8f6c9f47",
+  "course_id": "MEX22",
+  "from_source": "src_b86323ba9940",
+  "title": "PCA visualization and pseudo-labeled CNN training",
+  "pages": [
+   21,
+   22,
+   23
+  ],
+  "covers": [
+   {
+    "skill": "cnn_deep_learning",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_b86323_c8bb57d1",
+  "course_id": "MEX22",
+  "from_source": "src_b86323ba9940",
+  "title": "Unsupervised learning, PCA, and K-means clustering",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "kmeans_clustering",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_bed5a9_599f2ff7",
+  "course_id": "MEX22",
+  "from_source": "src_bed5a97b4003",
+  "title": "Exponential distribution PDF and CDF for misfires",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "uniform_exponential",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_c1b071_2022473d",
+  "course_id": "MEX22",
+  "from_source": "src_c1b071949d01",
+  "title": "Multiple linear regression on DC motor data",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "linear_regression_model",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_c296b7_6b8698b5",
+  "course_id": "MEX22",
+  "from_source": "src_c296b746afe0",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "ml_case_studies_mechanical",
+    "w": 0.5
+   },
+   {
+    "skill": "supervised_learning_tasks",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_c4c43c_4e66f687",
+  "course_id": "MEX22",
+  "from_source": "src_c4c43c2bf42b",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "supervised_learning_tasks",
+    "w": 0.5
+   },
+   {
+    "skill": "ml_case_studies_mechanical",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_c4c43c_727d0723",
+  "course_id": "MEX22",
+  "from_source": "src_c4c43c2bf42b",
+  "title": "plot centers (projected)",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "weibull_distribution",
+    "w": 0.5
+   },
+   {
+    "skill": "kmeans_clustering",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_c4c43c_8a9f7dd1",
+  "course_id": "MEX22",
+  "from_source": "src_c4c43c2bf42b",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "weibull_distribution",
+    "w": 0.5
+   },
+   {
+    "skill": "array_data_management",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_ceb9e5_91349ad6",
+  "course_id": "MEX22",
+  "from_source": "src_ceb9e53dbc04",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "mlp_training_backpropagation",
+    "w": 0.5
+   },
+   {
+    "skill": "artificial_neuron_network",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_d794f2_5926a1a7",
+  "course_id": "MEX22",
+  "from_source": "src_d794f2ba8118",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "linear_regression_model",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_d9998e_3c72d272",
+  "course_id": "MEX22",
+  "from_source": "src_d9998e1a1a13",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 0.5
+   },
+   {
+    "skill": "weibull_distribution",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_e80e70_6ea14cb8",
+  "course_id": "MEX22",
+  "from_source": "src_e80e70192a63",
+  "title": "LSTM network training and time-series forecasting",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "supervised_learning_tasks",
+    "w": 0.3
+   },
+   {
+    "skill": "cnn_deep_learning",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_e8caf0_9379a4d5",
+  "course_id": "MEX22",
+  "from_source": "src_e8caf0d8dff6",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "mlp_training_backpropagation",
+    "w": 0.5
+   },
+   {
+    "skill": "cnn_deep_learning",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_e8d9b8_beb79609",
+  "course_id": "MEX22",
+  "from_source": "src_e8d9b8289350",
+  "title": "Interactive Poisson distribution parameter slider visualization",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "poisson_distribution",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_edf4ce_6a5f959a",
+  "course_id": "MEX22",
+  "from_source": "src_edf4ceea1a4f",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "weibull_distribution",
+    "w": 0.5
+   },
+   {
+    "skill": "statistical_visualisation",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_ee3cf4_669c6df4",
+  "course_id": "MEX22",
+  "from_source": "src_ee3cf48c1fd7",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 0.5
+   },
+   {
+    "skill": "poisson_distribution",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_f2e47a_c065f08f",
+  "course_id": "MEX22",
+  "from_source": "src_f2e47a9c80bb",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "artificial_neuron_network",
+    "w": 0.5
+   },
+   {
+    "skill": "mlp_training_backpropagation",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_f50290_46f740c3",
+  "course_id": "MEX22",
+  "from_source": "src_f50290f63868",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "statistical_visualisation",
+    "w": 0.5
+   },
+   {
+    "skill": "array_data_management",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_f87166_7767f225",
+  "course_id": "MEX22",
+  "from_source": "src_f8716634e6f1",
+  "title": "Synthetic thermal fault image dataset generator",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "array_data_management",
+    "w": 0.4
+   },
+   {
+    "skill": "uniform_normal_random_variates",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_f8ee8b_48ea1e60",
+  "course_id": "MEX22",
+  "from_source": "src_f8ee8b4df119",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "mlp_training_backpropagation",
+    "w": 0.5
+   },
+   {
+    "skill": "artificial_neuron_network",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_fc12e7_fa1f3ce9",
+  "course_id": "MEX22",
+  "from_source": "src_fc12e7086a9a",
+  "title": "Q-learning reinforcement learning for robot arm control",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "ml_case_studies_mechanical",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_fc7431_4b63719a",
+  "course_id": "MEX22",
+  "from_source": "src_fc7431867fda",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "linear_fit_evaluation",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex22_fc8974_1d741f12",
+  "course_id": "MEX22",
+  "from_source": "src_fc8974d09265",
+  "title": "CNN feature extraction and K-means pseudo-labeling",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "cnn_deep_learning",
+    "w": 0.45
+   },
+   {
+    "skill": "kmeans_clustering",
+    "w": 0.35
+   },
+   {
+    "skill": "ml_case_studies_mechanical",
+    "w": 0.1
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ }
+]

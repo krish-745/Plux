@@ -1,0 +1,202 @@
+{
+  "n_cex01_c43db4_6ce59078_d1": {
+    "nudge": "Follow the stated two-stage construction order.",
+    "step": "Begin with the plane parallel to HP, then tilt it about the appropriate edge. Identify which of the given angles belongs to that tilt."
+  },
+  "n_cex01_c43db4_891bed29_d1": {
+    "nudge": "A trace is named after the plane that the extended line meets.",
+    "step": "Identify the reference plane named in the question and match it to the corresponding trace."
+  },
+  "n_cex01_c43db4_8be1b345_d1": {
+    "nudge": "A plane perpendicular to a projection plane appears edge-on there.",
+    "step": "The top projection collapses the circle to a line. Its extent is the circle's diameter; use the plane's VP inclination for the orientation."
+  },
+  "n_cex01_c43db4_a82e211d_d1": {
+    "nudge": "Find the construction line connecting the fixed corner with the centre.",
+    "step": "The first stage keeps the line through A and O parallel to VP. Compare that description with the labelled choices."
+  },
+  "n_cex01_c43db4_a9a8ca98_d1": {
+    "nudge": "A plane perpendicular to HP projects edge-on in plan.",
+    "step": "All points have equal distance from VP, so the plan is a line at that depth. Determine its orientation relative to xy."
+  },
+  "n_cex01_c43db4_b1f414c9_d1": {
+    "nudge": "A point on HP has zero height.",
+    "step": "The elevation records height relative to xy. Apply zero height to locate the projection of A."
+  },
+  "n_cex01_c43db4_c14e9e10_d1": {
+    "nudge": "All points on a plane parallel to HP have the same height.",
+    "step": "Project the square onto VP: equal heights place its projected points along one line. Determine the line's relation to xy."
+  },
+  "n_cex01_c43db4_ccc7688c_d1": {
+    "nudge": "The trace is the intersection of the plane with HP.",
+    "step": "A plane parallel to VP is perpendicular to HP. Its intersection with HP maintains the given distance from VP; sketch that line in plan."
+  },
+  "n_cex01_c43db4_da510ce5_d1": {
+    "nudge": "A flat circle on HP has zero height at every point.",
+    "step": "Project its points onto VP. Their heights coincide on xy, while the horizontal extent comes from the circle's diameter."
+  },
+  "n_cex01_c43db4_db799adb_d1": {
+    "nudge": "The first stage places the surface parallel to a reference plane.",
+    "step": "A surface parallel to HP shows its true shape on that plane. Identify the corresponding view."
+  },
+  "n_cex01_c43db4_ec58aeda_d1": {
+    "nudge": "Start by placing the surface parallel to the plane on which its true shape is drawn.",
+    "step": "For inclination to VP, begin with the surface parallel to VP and project its outline onto that plane before tilting."
+  },
+  "n_cex01_e018cb_07bee0a0_d1": {
+    "nudge": "A projection is full length only when the line is parallel to its receiving plane.",
+    "step": "The line has nonzero inclination to each reference plane. Consider whether either projection is shortened."
+  },
+  "n_cex01_e018cb_07fa6582_d1": {
+    "nudge": "Track what happens when HP is unfolded in first angle projection.",
+    "step": "The front projection remains on VP, and the top projection moves with HP. Compare their positions across xy and their alignment."
+  },
+  "n_cex01_e018cb_11ad22b5_d1": {
+    "nudge": "Height locates the elevation; depth locates the plan.",
+    "step": "Transfer the above-HP distance to the front projection. Then unfold HP and transfer the in-front-of-VP distance to the top projection."
+  },
+  "n_cex01_e018cb_13968fd0_d1": {
+    "nudge": "The construction transfers depth between views.",
+    "step": "Follow the top-view projector to the 45-degree guide and turn it toward the profile plane. Identify the coordinate being carried across."
+  },
+  "n_cex01_e018cb_20aaeeca_d1": {
+    "nudge": "A line parallel to a projection plane appears at its true length there.",
+    "step": "Apply the rule to both HP and VP. Constant height and constant depth also determine each view's orientation relative to XY."
+  },
+  "n_cex01_e018cb_31af857a_d1": {
+    "nudge": "First-angle projection places a side view opposite the side from which it is observed.",
+    "step": "Imagine unfolding the right profile plane onto the sheet. Track its position relative to the elevation."
+  },
+  "n_cex01_e018cb_3d544f3e_d1": {
+    "nudge": "Identify the quadrant defined by being above HP and in front of VP.",
+    "step": "The first quadrant combines a positive height with a position in front of the vertical reference plane. Compare the arrangements."
+  },
+  "n_cex01_e018cb_4d76127e_d1": {
+    "nudge": "First angle uses the first quadrant for the object.",
+    "step": "Place the object above HP and in front of VP. Compare that arrangement with the descriptions of the viewing direction and planes."
+  },
+  "n_cex01_e018cb_54e54398_d1": {
+    "nudge": "A line parallel to a projection plane shows its true length in that plane.",
+    "step": "The line is parallel to VP, while its height changes along its length. Use these facts to determine the length and orientation of its elevation."
+  },
+  "n_cex01_e018cb_640bcf7d_d1": {
+    "nudge": "Unfold HP about xy while keeping VP fixed.",
+    "step": "In first angle, the elevation corresponds to the height above HP. Compare its resulting position with the plan."
+  },
+  "n_cex01_e018cb_6d1def52_d1": {
+    "nudge": "Track the part of HP behind VP as the plane is unfolded.",
+    "step": "The point is behind VP, so its plan moves with the rear portion of HP. Determine which side of xy that portion reaches."
+  },
+  "n_cex01_e018cb_705e3b84_d1": {
+    "nudge": "Imagine an object enclosed in a box with one projection per face.",
+    "step": "Count the three opposing direction pairs: vertical, front-back, and left-right. Compare the resulting list with the options."
+  },
+  "n_cex01_e018cb_71922da2_d1": {
+    "nudge": "A point on both planes has zero height and zero depth.",
+    "step": "Locate the point at the intersection of HP and VP in the supplied six-point diagram. Both projections then have zero distance from xy."
+  },
+  "n_cex01_e018cb_7a4fa5ba_d1": {
+    "nudge": "The top-view distance from XY represents depth relative to VP.",
+    "step": "Use the stated in-front-of-VP measurement, rather than the height above HP, to locate the plan."
+  },
+  "n_cex01_e018cb_822bd75d_d1": {
+    "nudge": "The three standard point-view labels differ in the number of primes.",
+    "step": "Top view uses none and front view uses one. Apply the next convention to the profile view."
+  },
+  "n_cex01_e018cb_849a7b7d_d1": {
+    "nudge": "Track the front portion of HP as it rotates into the drawing plane.",
+    "step": "In first angle the object is in front of VP. The plan moves with HP during the downward rotation about xy."
+  },
+  "n_cex01_e018cb_961d6784_d1": {
+    "nudge": "Match the viewing direction to the projection plane.",
+    "step": "Looking down records the object's footprint on HP. Compare the names used for the plane and the resulting view."
+  },
+  "n_cex01_e018cb_9941a263_d1": {
+    "nudge": "A line parallel to a plane appears at full length in its projection on that plane.",
+    "step": "The line is parallel to VP but perpendicular to HP. Determine which plane receives the full segment and which collapses it."
+  },
+  "n_cex01_e018cb_9c21be61_d1": {
+    "nudge": "Orthographic projectors use a common direction normal to the projection plane.",
+    "step": "Compare the projectors with one another, then compare their direction with the receiving plane."
+  },
+  "n_cex01_e018cb_b322a5f7_d1": {
+    "nudge": "The question identifies the direction from which the L-shaped outline is seen.",
+    "step": "Match that observation direction to the corresponding orthographic view, rather than the rectangular front outline."
+  },
+  "n_cex01_e018cb_b530245a_d1": {
+    "nudge": "Compare the third-angle arrangement with the reference planes around xy.",
+    "step": "Third angle reverses the first-angle plane arrangement. Identify which reference plane lies in the upper position."
+  },
+  "n_cex01_e018cb_d24ac5ad_d1": {
+    "nudge": "The geometric construction is complete once the projectors intersect.",
+    "step": "After locating the point, inspect which construction lines are surplus and which need to remain visible."
+  },
+  "n_cex01_e018cb_d4eb0b33_d1": {
+    "nudge": "A building plan is the view used to see its layout from above.",
+    "step": "Match the direction of observation with the standard name for that orthographic view."
+  },
+  "n_cex01_e018cb_e9a2d112_d1": {
+    "nudge": "The front-view distance from XY is determined by height above HP.",
+    "step": "Select the height coordinate from the given measurements; the depth sets the other main view."
+  },
+  "n_cex01_e018cb_e9af6eff_d1": {
+    "nudge": "Use the cosine of the line's inclination to the receiving plane.",
+    "step": "The front-view length is the true length multiplied by cos(40 degrees). Substitute 70 mm and round to one decimal place."
+  },
+  "n_cex01_e018cb_ec7e1064_d1": {
+    "nudge": "The glass box is a construction aid for visualising the reference planes.",
+    "step": "Once its faces are unfolded, the views themselves carry the object information. Consider whether the box edges are part of the object."
+  },
+  "n_cex01_e018cb_f5ea2e5f_d1": {
+    "nudge": "A face is undistorted when it is parallel to the receiving plane.",
+    "step": "Compare that orientation with an inclined face, which appears foreshortened, and evaluate the choices."
+  },
+  "n_cex01_e018cb_fd29de4b_d1": {
+    "nudge": "A line parallel to HP has the same height at both endpoints.",
+    "step": "The elevation places both endpoints at equal distances from XY. Determine the resulting direction of the joining line."
+  },
+  "n_cex01_e29502_0155b85a_d1": {
+    "nudge": "Form a right triangle from the plan length and the height difference.",
+    "step": "The true length is the hypotenuse. Apply Pythagoras to the perpendicular components of 40 mm and 30 mm."
+  },
+  "n_cex01_e29502_05954bae_d1": {
+    "nudge": "Top-view distance from XY represents depth from VP.",
+    "step": "Select the 30 mm depth rather than the height or distance from the profile plane, and consider the unfolding direction."
+  },
+  "n_cex01_e29502_0fdc305a_d1": {
+    "nudge": "A line parallel to HP has a true-length plan.",
+    "step": "Its perpendicularity to VP determines how that plan is oriented relative to XY. Combine these two facts."
+  },
+  "n_cex01_e29502_1336cb0c_d1": {
+    "nudge": "The top view represents the depth in front of VP.",
+    "step": "Use the given depth as the distance from XY, and track the front part of HP as it unfolds in first angle."
+  },
+  "n_cex01_e29502_1ce52409_d1": {
+    "nudge": "The guide transfers the depth coordinate from plan to profile.",
+    "step": "The top-view projector meets the guide, which redirects it at a right angle. Identify which point dimension is preserved by this construction."
+  },
+  "n_cex01_e29502_243e76f7_d1": {
+    "nudge": "Picture HP unfolding relative to the fixed elevation.",
+    "step": "In first angle, the front portion of HP rotates downward around XY. Track the plan with that plane."
+  },
+  "n_cex01_e29502_26f635cf_d1": {
+    "nudge": "A side projection combines height and depth.",
+    "step": "Follow the front-view projector for height and the redirected top-view projector for depth. The profile point lies where they meet."
+  },
+  "n_cex01_e29502_45b36410_d1": {
+    "nudge": "Use above/below HP and front/behind VP together.",
+    "step": "Below HP narrows the choices to two quadrants; in front of VP narrows them to another pair. Find their common member."
+  },
+  "n_cex01_e29502_4ef56d86_d1": {
+    "nudge": "A line parallel to the receiving plane projects at full length.",
+    "step": "The elevation is projected onto VP, to which the line is parallel. Compare its projected length with the supplied true length."
+  },
+  "n_cex01_e29502_595b0d98_d1": {
+    "nudge": "In third angle, picture HP unfolding upward relative to the elevation.",
+    "step": "Track the plan with the horizontal plane as it opens about XY, and compare its final position with the front view."
+  },
+  "n_cex01_e29502_68fb3fc7_d1": {
+    "nudge": "A plane's inclination to HP is seen in an edge-on view perpendicular to HP.",
+    "step": "Project the inclined plane onto VP so that its edge reveals the angle against the horizontal reference. Compare the view names."
+  }
+}

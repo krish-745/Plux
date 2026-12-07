@@ -1,0 +1,34 @@
+{
+ "course": {
+  "id": "fnd_x_links_svpg",
+  "name": "svpg (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:svpg"
+ },
+ "resources": [
+  {
+   "id": "fnd_r_e99b4713c833",
+   "title": "SVPG articles (Marty Cagan)",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://www.svpg.com/articles/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fnd_problem_solution_fit",
+     "w": 0.4
+    },
+    {
+     "skill": "fnd_riskiest_assumption",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

@@ -1,0 +1,146 @@
+{
+ "g_swe_ai_numeric2_0001": {
+  "nudge": "Each instance of a class holds its own independent attributes unless shared via a class attribute.",
+  "step": "Track each object's attribute value separately as methods mutate self.x, then evaluate the final expression."
+ },
+ "g_swe_ai_numeric2_0002": {
+  "nudge": "Each instance of a class holds its own independent attributes unless shared via a class attribute.",
+  "step": "Track each object's attribute value separately as methods mutate self.x, then evaluate the final expression."
+ },
+ "g_swe_ai_numeric2_0003": {
+  "nudge": "Each instance of a class holds its own independent attributes unless shared via a class attribute.",
+  "step": "Track each object's attribute value separately as methods mutate self.x, then evaluate the final expression."
+ },
+ "g_swe_ai_numeric2_0004": {
+  "nudge": "Each instance of a class holds its own independent attributes unless shared via a class attribute.",
+  "step": "Track each object's attribute value separately as methods mutate self.x, then evaluate the final expression."
+ },
+ "g_swe_ai_numeric2_0005": {
+  "nudge": "Each instance of a class holds its own independent attributes unless shared via a class attribute.",
+  "step": "Track each object's attribute value separately as methods mutate self.x, then evaluate the final expression."
+ },
+ "g_swe_ai_numeric2_0006": {
+  "nudge": "Each instance of a class holds its own independent attributes unless shared via a class attribute.",
+  "step": "Track each object's attribute value separately as methods mutate self.x, then evaluate the final expression."
+ },
+ "g_swe_ai_numeric2_0007": {
+  "nudge": "Calling super().f(x) invokes the parent class implementation of f on self with argument x.",
+  "step": "Evaluate the base class method first, then apply the child class's transformation to its return value."
+ },
+ "g_swe_ai_numeric2_0008": {
+  "nudge": "Calling super().f(x) invokes the parent class implementation of f on self with argument x.",
+  "step": "Evaluate the base class method first, then apply the child class's transformation to its return value."
+ },
+ "g_swe_ai_numeric2_0009": {
+  "nudge": "Calling super().f(x) invokes the parent class implementation of f on self with argument x.",
+  "step": "Evaluate the base class method first, then apply the child class's transformation to its return value."
+ },
+ "g_swe_ai_numeric2_0010": {
+  "nudge": "Calling super().f(x) invokes the parent class implementation of f on self with argument x.",
+  "step": "Evaluate the base class method first, then apply the child class's transformation to its return value."
+ },
+ "g_swe_ai_numeric2_0011": {
+  "nudge": "Calling super().f(x) invokes the parent class implementation of f on self with argument x.",
+  "step": "Evaluate the base class method first, then apply the child class's transformation to its return value."
+ },
+ "g_swe_ai_numeric2_0012": {
+  "nudge": "Calling super().f(x) invokes the parent class implementation of f on self with argument x.",
+  "step": "Evaluate the base class method first, then apply the child class's transformation to its return value."
+ },
+ "g_swe_ai_numeric2_0013": {
+  "nudge": "Trace loop variables in the exact order statements execute on each iteration.",
+  "step": "On each iteration i, update x first, then add the new x to total."
+ },
+ "g_swe_ai_numeric2_0014": {
+  "nudge": "Trace loop variables in the exact order statements execute on each iteration.",
+  "step": "On each iteration i, update x first, then add the new x to total."
+ },
+ "g_swe_ai_numeric2_0015": {
+  "nudge": "Trace loop variables in the exact order statements execute on each iteration.",
+  "step": "On each iteration i, update x first, then add the new x to total."
+ },
+ "g_swe_ai_numeric2_0016": {
+  "nudge": "Trace loop variables in the exact order statements execute on each iteration.",
+  "step": "On each iteration i, update x first, then add the new x to total."
+ },
+ "g_swe_ai_numeric2_0017": {
+  "nudge": "Trace loop variables in the exact order statements execute on each iteration.",
+  "step": "On each iteration i, update x first, then add the new x to total."
+ },
+ "g_swe_ai_numeric2_0018": {
+  "nudge": "Trace loop variables in the exact order statements execute on each iteration.",
+  "step": "On each iteration i, update x first, then add the new x to total."
+ },
+ "g_swe_ai_numeric2_0019": {
+  "nudge": "A dense layer's parameter count depends only on input and output dimensions, whereas forward compute scales with batch size.",
+  "step": "Compute weights plus biases per neuron, and separate per-sample vs batch-scaled quantities as asked."
+ },
+ "g_swe_ai_numeric2_0020": {
+  "nudge": "A dense layer's parameter count depends only on input and output dimensions, whereas forward compute scales with batch size.",
+  "step": "Compute weights plus biases per neuron, and separate per-sample vs batch-scaled quantities as asked."
+ },
+ "g_swe_ai_numeric2_0021": {
+  "nudge": "A dense layer's parameter count depends only on input and output dimensions, whereas forward compute scales with batch size.",
+  "step": "Compute weights plus biases per neuron, and separate per-sample vs batch-scaled quantities as asked."
+ },
+ "g_swe_ai_numeric2_0022": {
+  "nudge": "A dense layer's parameter count depends only on input and output dimensions, whereas forward compute scales with batch size.",
+  "step": "Compute weights plus biases per neuron, and separate per-sample vs batch-scaled quantities as asked."
+ },
+ "g_swe_ai_numeric2_0023": {
+  "nudge": "A dense layer's parameter count depends only on input and output dimensions, whereas forward compute scales with batch size.",
+  "step": "Compute weights plus biases per neuron, and separate per-sample vs batch-scaled quantities as asked."
+ },
+ "g_swe_ai_numeric2_0024": {
+  "nudge": "A dense layer's parameter count depends only on input and output dimensions, whereas forward compute scales with batch size.",
+  "step": "Compute weights plus biases per neuron, and separate per-sample vs batch-scaled quantities as asked."
+ },
+ "g_swe_ai_numeric2_0025": {
+  "nudge": "Every successful wait operation decrements the shared counting semaphore by 1.",
+  "step": "Multiply the number of threads by waits per thread and subtract from the initial semaphore count."
+ },
+ "g_swe_ai_numeric2_0026": {
+  "nudge": "Every successful wait operation decrements the shared counting semaphore by 1.",
+  "step": "Multiply the number of threads by waits per thread and subtract from the initial semaphore count."
+ },
+ "g_swe_ai_numeric2_0027": {
+  "nudge": "Every successful wait operation decrements the shared counting semaphore by 1.",
+  "step": "Multiply the number of threads by waits per thread and subtract from the initial semaphore count."
+ },
+ "g_swe_ai_numeric2_0028": {
+  "nudge": "Every successful wait operation decrements the shared counting semaphore by 1.",
+  "step": "Multiply the number of threads by waits per thread and subtract from the initial semaphore count."
+ },
+ "g_swe_ai_numeric2_0029": {
+  "nudge": "Every successful wait operation decrements the shared counting semaphore by 1.",
+  "step": "Multiply the number of threads by waits per thread and subtract from the initial semaphore count."
+ },
+ "g_swe_ai_numeric2_0030": {
+  "nudge": "Every successful wait operation decrements the shared counting semaphore by 1.",
+  "step": "Multiply the number of threads by waits per thread and subtract from the initial semaphore count."
+ },
+ "g_swe_ai_numeric2_0031": {
+  "nudge": "A causal attention mask lets token i attend only to positions 0 through i (inclusive).",
+  "step": "Sum (1 + 2 + ... + L) = L*(L + 1)/2 for a sequence of length L."
+ },
+ "g_swe_ai_numeric2_0032": {
+  "nudge": "A causal attention mask lets token i attend only to positions 0 through i (inclusive).",
+  "step": "Sum (1 + 2 + ... + L) = L*(L + 1)/2 for a sequence of length L."
+ },
+ "g_swe_ai_numeric2_0033": {
+  "nudge": "A causal attention mask lets token i attend only to positions 0 through i (inclusive).",
+  "step": "Sum (1 + 2 + ... + L) = L*(L + 1)/2 for a sequence of length L."
+ },
+ "g_swe_ai_numeric2_0034": {
+  "nudge": "A causal attention mask lets token i attend only to positions 0 through i (inclusive).",
+  "step": "Sum (1 + 2 + ... + L) = L*(L + 1)/2 for a sequence of length L."
+ },
+ "g_swe_ai_numeric2_0035": {
+  "nudge": "A causal attention mask lets token i attend only to positions 0 through i (inclusive).",
+  "step": "Sum (1 + 2 + ... + L) = L*(L + 1)/2 for a sequence of length L."
+ },
+ "g_swe_ai_numeric2_0036": {
+  "nudge": "A causal attention mask lets token i attend only to positions 0 through i (inclusive).",
+  "step": "Sum (1 + 2 + ... + L) = L*(L + 1)/2 for a sequence of length L."
+ }
+}

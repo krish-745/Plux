@@ -1,0 +1,382 @@
+{
+ "course_id": "MEX23",
+ "course_name": "Design of Machine Elements",
+ "course_type": "Core",
+ "semester": 5,
+ "ltpc": "3-0-3-4.5",
+ "credits": 4.5,
+ "topics": [
+  {
+   "id": "limits_fits_tolerances",
+   "name": "Limits, fits and tolerances",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "limits_tolerance_grades",
+     "name": "Basic size, deviations and tolerance grades",
+     "source": "syllabus"
+    },
+    {
+     "id": "fit_clearance_interference",
+     "name": "Clearance, interference and transition fits",
+     "source": "syllabus"
+    },
+    {
+     "id": "hole_shaft_basis_systems",
+     "name": "Hole-basis and shaft-basis fit systems",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "principles_mechanical_design",
+   "name": "Principles of mechanical design",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "factor_of_safety_design",
+     "name": "Choosing a factor of safety for ductile and brittle materials",
+     "source": "syllabus",
+     "requires": [
+      "tresca_max_shear_theory",
+      "von_mises_distortion_energy"
+     ]
+    },
+    {
+     "id": "strength_rigidity_design",
+     "name": "Designing for strength versus rigidity",
+     "source": "syllabus",
+     "requires": [
+      "flexure_composite_pure_bending"
+     ]
+    },
+    {
+     "id": "fracture_wear_failure_design",
+     "name": "Fracture and wear as design limits",
+     "source": "syllabus",
+     "requires": [
+      "ductile_brittle_fracture_modes"
+     ]
+    },
+    {
+     "id": "material_selection_design",
+     "name": "Material considerations in machine element design",
+     "source": "syllabus",
+     "requires": [
+      "tensile_yield_uts_elongation"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stress_concentration_design_fatigue",
+   "name": "Stress concentrations and design for fatigue",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "stress_concentration_factor_kt",
+     "name": "Theoretical stress concentration factor Kt",
+     "source": "syllabus",
+     "requires": [
+      "hole_peak_stress_kt3"
+     ]
+    },
+    {
+     "id": "fatigue_stress_concentration_kf",
+     "name": "Notch sensitivity and fatigue stress concentration factor Kf",
+     "source": "syllabus",
+     "requires": [
+      "stress_concentration_factor_kt"
+     ]
+    },
+    {
+     "id": "sn_curve_endurance_limit",
+     "name": "S-N curve and endurance limit",
+     "source": "syllabus",
+     "requires": [
+      "fatigue_sn_curve_metals"
+     ]
+    },
+    {
+     "id": "endurance_limit_marin_factors",
+     "name": "Marin factors for surface, size, load and reliability",
+     "source": "inferred",
+     "requires": [
+      "sn_curve_endurance_limit"
+     ]
+    },
+    {
+     "id": "goodman_fluctuating_stress",
+     "name": "Goodman criterion for fluctuating stress",
+     "source": "inferred",
+     "requires": [
+      "sn_curve_endurance_limit"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bolted_welded_joints",
+   "name": "Design of bolted and welded joints",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "bolt_preload_joint_stiffness",
+     "name": "Bolt preload, tightening torque and joint stiffness",
+     "source": "inferred"
+    },
+    {
+     "id": "bolted_joint_external_load",
+     "name": "Bolted joint under external tensile load",
+     "source": "syllabus",
+     "requires": []
+    },
+    {
+     "id": "fillet_weld_stress",
+     "name": "Stress in fillet-welded joints",
+     "source": "syllabus"
+    },
+    {
+     "id": "welded_joint_bending_torsion",
+     "name": "Welded joints under bending and torsion",
+     "source": "syllabus",
+     "requires": [
+      "flexure_composite_pure_bending",
+      "torsion_circular_shafts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shafts",
+   "name": "Shafts",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "shaft_combined_bending_torsion",
+     "name": "Shaft design under combined bending and torsion",
+     "source": "syllabus",
+     "requires": [
+      "flexure_composite_pure_bending",
+      "torsion_circular_shafts",
+      "tresca_max_shear_theory",
+      "von_mises_distortion_energy"
+     ]
+    },
+    {
+     "ref": "torsion_circular_shafts"
+    },
+    {
+     "id": "shaft_fatigue_design",
+     "name": "Shaft design for fatigue loading",
+     "source": "syllabus",
+     "requires": [
+      "goodman_fluctuating_stress",
+      "shaft_combined_bending_torsion"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "keys",
+   "name": "Keys",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "key_shear_crushing_design",
+     "name": "Shear and crushing failure of sunk keys",
+     "source": "syllabus",
+     "requires": [
+      "normal_shear_stress"
+     ]
+    },
+    {
+     "id": "key_size_selection",
+     "name": "Selecting key size from shaft diameter",
+     "source": "syllabus"
+    },
+    {
+     "id": "keyway_stress_concentration",
+     "name": "Stress concentration at keyways",
+     "source": "inferred"
+    }
+   ]
+  },
+  {
+   "id": "clutches",
+   "name": "Clutches",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "friction_clutch_torque_capacity",
+     "name": "Torque capacity of single and multi-plate friction clutches",
+     "source": "syllabus",
+     "requires": [
+      "dry_friction"
+     ]
+    },
+    {
+     "id": "clutch_uniform_pressure_uniform_wear",
+     "name": "Uniform pressure and uniform wear theories",
+     "source": "syllabus"
+    },
+    {
+     "id": "cone_clutch_torque",
+     "name": "Cone clutch torque and axial force",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "brakes",
+   "name": "Brakes",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "band_brake_torque",
+     "name": "Band brake braking torque",
+     "source": "syllabus",
+     "requires": [
+      "belt_friction"
+     ]
+    },
+    {
+     "id": "internal_expanding_shoe_brake",
+     "name": "Internal expanding shoe brake torque",
+     "source": "syllabus"
+    },
+    {
+     "id": "brake_heat_generation",
+     "name": "Heat generation and temperature rise in brakes",
+     "source": "inferred"
+    }
+   ]
+  },
+  {
+   "id": "springs",
+   "name": "Springs",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "helical_spring_stress_wahl",
+     "name": "Stress in helical springs and the Wahl factor",
+     "source": "syllabus",
+     "requires": [
+      "torsion_circular_shafts"
+     ]
+    },
+    {
+     "id": "helical_spring_deflection_stiffness",
+     "name": "Deflection and stiffness of helical springs",
+     "source": "syllabus",
+     "requires": [
+      "strain_energy_axial_torsion"
+     ]
+    },
+    {
+     "id": "leaf_spring_bending_stress",
+     "name": "Bending stress in leaf springs",
+     "source": "syllabus",
+     "requires": [
+      "flexure_composite_pure_bending"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gears",
+   "name": "Gears",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "spur_gear_tooth_forces",
+     "name": "Tangential and radial forces on spur gear teeth",
+     "source": "syllabus"
+    },
+    {
+     "id": "gear_tooth_bending_lewis",
+     "name": "Gear tooth bending stress: Lewis equation",
+     "source": "syllabus",
+     "requires": [
+      "spur_gear_tooth_forces",
+      "flexure_composite_pure_bending"
+     ]
+    },
+    {
+     "id": "gear_dynamic_load_buckingham",
+     "name": "Dynamic load on gear teeth: Buckingham equation",
+     "source": "syllabus",
+     "requires": [
+      "gear_tooth_bending_lewis"
+     ]
+    },
+    {
+     "id": "gear_surface_wear_endurance",
+     "name": "Gear tooth surface wear and surface endurance strength",
+     "source": "inferred",
+     "requires": [
+      "spur_gear_tooth_forces",
+      "hertz_contact_stress"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bearing_lubrication",
+   "name": "Bearing and lubrication",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "rolling_bearing_life_rating",
+     "name": "Rolling bearing life and basic dynamic load rating",
+     "source": "syllabus"
+    },
+    {
+     "id": "rolling_bearing_selection",
+     "name": "Selecting rolling bearings for a given load and speed",
+     "source": "syllabus",
+     "requires": [
+      "rolling_bearing_life_rating"
+     ]
+    },
+    {
+     "id": "lubrication_regimes_stribeck",
+     "name": "Lubrication regimes and the Stribeck curve",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "laboratory_design_tribology",
+   "name": "Laboratory design and tribology experiments",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "gearbox_subassembly_design",
+     "name": "Designing gearbox shafts, bearings, bolts and housing",
+     "source": "syllabus",
+     "requires": [
+      "shaft_combined_bending_torsion",
+      "rolling_bearing_selection"
+     ]
+    },
+    {
+     "id": "screw_jack_design",
+     "name": "Designing a screw jack",
+     "source": "syllabus",
+     "requires": [
+      "wedge_screw_friction"
+     ]
+    },
+    {
+     "id": "tribology_friction_wear_test",
+     "name": "Friction and wear measurement on a tribology rig",
+     "source": "inferred",
+     "requires": [
+      "lubrication_regimes_stribeck"
+     ]
+    }
+   ]
+  }
+ ]
+}

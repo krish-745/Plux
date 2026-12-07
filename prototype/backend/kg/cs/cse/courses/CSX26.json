@@ -1,0 +1,65 @@
+{
+  "course_id": "CSX26",
+  "course_name": "Deep Learning",
+  "course_type": "Core",
+  "semester": 6,
+  "ltpc": "3-0-3-4.5",
+  "credits": 4.5,
+  "topics": [
+    {"id": "dl_ml_basics", "name": "Feature engineering and ML basics", "source": "syllabus", "children": [
+      {"id": "big_data_motivation", "name": "Why deep learning: data scale and representation learning", "source": "syllabus"},
+      {"id": "tensors_vectorization", "name": "Vectors, matrices and tensors in deep learning", "source": "syllabus", "requires": ["matrix_operations"]},
+      {"ref": "least_squares_normal_equation"},
+      {"ref": "linear_regression_gradient_descent"},
+      {"ref": "sigmoid_log_loss"},
+      {"ref": "softmax_multiclass"},
+      {"id": "feature_engineering", "name": "Hand-crafted features vs. learned representations", "source": "syllabus", "requires": ["feature_selection"]}
+    ]},
+    {"id": "feedforward_networks", "name": "Deep feed-forward networks", "source": "syllabus", "children": [
+      {"id": "mlp_architecture", "name": "Multilayer perceptron architecture", "source": "syllabus", "requires": ["neural_network_intro", "tensors_vectorization"]},
+      {"id": "activation_functions", "name": "Activation functions: sigmoid, tanh, ReLU and variants", "source": "syllabus", "requires": ["mlp_architecture"]},
+      {"id": "loss_functions", "name": "Cost functions: MSE and cross-entropy", "source": "syllabus", "requires": ["sigmoid_log_loss"]},
+      {"id": "universal_approximation", "name": "Universal approximation theorem", "source": "syllabus", "requires": ["activation_functions"]}
+    ]},
+    {"id": "gradient_learning", "name": "Gradient-based learning", "source": "syllabus", "children": [
+      {"id": "computational_graphs", "name": "Computational graphs", "requires": ["mlp_architecture"]},
+      {"id": "backpropagation", "name": "Backpropagation", "source": "syllabus", "requires": ["computational_graphs", "multivariable_chain_rule"]},
+      {"id": "vanishing_exploding_gradients", "name": "Vanishing and exploding gradients, weight initialisation", "requires": ["backpropagation", "activation_functions"]},
+      {"ref": "stochastic_gradient_descent"}
+    ]},
+    {"id": "dl_regularization", "name": "Regularisation", "source": "syllabus", "children": [
+      {"id": "weight_penalties", "name": "L2, L1 and L-infinity penalties", "source": "syllabus", "requires": ["regularization_l1_l2"]},
+      {"id": "dropout", "name": "Dropout", "source": "syllabus", "requires": ["mlp_architecture"]},
+      {"id": "early_stopping", "name": "Early stopping", "source": "syllabus", "requires": ["train_test_split_cv"]},
+      {"id": "data_augmentation", "name": "Data augmentation", "source": "syllabus", "requires": ["overfitting_underfitting"]},
+      {"id": "batch_normalization", "name": "Batch normalisation", "requires": ["mlp_architecture"]}
+    ]},
+    {"id": "dl_optimization", "name": "Optimisation", "source": "syllabus", "children": [
+      {"id": "second_order_taylor_view", "name": "Multivariable Taylor series view of optimisation", "source": "syllabus", "requires": ["taylor_two_var", "gradient_descent"]},
+      {"id": "momentum_nag", "name": "Momentum and Nesterov accelerated gradient", "source": "syllabus", "requires": ["stochastic_gradient_descent"]},
+      {"id": "adaptive_lr_methods", "name": "Adaptive learning rates: AdaGrad, RMSProp and Adam", "source": "syllabus", "requires": ["momentum_nag"]},
+      {"id": "lr_schedules", "name": "Learning-rate schedules", "requires": ["stochastic_gradient_descent"]}
+    ]},
+    {"id": "cnn", "name": "Convolutional neural networks", "source": "syllabus", "children": [
+      {"id": "convolution_operation", "name": "Convolution, stride, padding and receptive fields", "requires": ["cnn_intro"]},
+      {"id": "pooling", "name": "Pooling layers", "requires": ["convolution_operation"]},
+      {"id": "cnn_architectures", "name": "CNN architectures: LeNet, AlexNet, VGG, ResNet", "requires": ["pooling", "batch_normalization"]},
+      {"id": "transfer_learning_vision", "name": "Transfer learning and computer-vision applications", "source": "syllabus", "requires": ["cnn_architectures"]}
+    ]},
+    {"id": "rnn", "name": "Recurrent neural networks", "source": "syllabus", "children": [
+      {"id": "rnn_bptt", "name": "RNNs and backpropagation through time", "requires": ["rnn_intro", "backpropagation"]},
+      {"id": "lstm", "name": "Long short-term memory", "source": "syllabus", "requires": ["rnn_bptt", "vanishing_exploding_gradients"]},
+      {"id": "gru", "name": "Gated recurrent unit", "source": "syllabus", "requires": ["lstm"]},
+      {"id": "rnn_nlp_applications", "name": "Sequence applications in NLP: word embeddings, seq2seq", "source": "syllabus", "requires": ["lstm"]}
+    ]},
+    {"id": "dl_advanced", "name": "Advanced topics", "source": "syllabus", "children": [
+      {"id": "autoencoders", "name": "Autoencoders", "source": "syllabus", "requires": ["mlp_architecture", "loss_functions"]},
+      {"id": "self_attention", "name": "Scaled dot-product and multi-head self-attention", "requires": ["attention_intro", "softmax_multiclass", "tensors_vectorization"]},
+      {"id": "positional_encoding", "name": "Positional encoding", "requires": ["self_attention"]},
+      {"id": "transformer_blocks", "name": "Encoder and decoder blocks", "requires": ["positional_encoding", "batch_normalization"]},
+      {"id": "mdp_basics", "name": "MDPs, rewards, policies and value functions", "requires": ["conditional_probability_bayes"]},
+      {"id": "q_learning", "name": "Q-learning", "requires": ["mdp_basics"]},
+      {"id": "dqn", "name": "Deep Q-networks", "requires": ["q_learning", "mlp_architecture"]}
+    ]}
+  ]
+}

@@ -1,0 +1,1552 @@
+{
+ "course": {
+  "id": "x_feast_docs_feast",
+  "name": "Feast documentation (feature store)",
+  "url": null,
+  "licence": null,
+  "item": "feast_docs:feast"
+ },
+ "resources": [
+  {
+   "id": "r_0c6386bfa02c",
+   "title": "feature transformation",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/getting-started/architecture/feature-transformation.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0c6386bfa02c",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b9e4176ab389",
+   "title": "language",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/getting-started/architecture/language.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b9e4176ab389",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8ac55e57eaec",
+   "title": "model inference",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/getting-started/architecture/model-inference.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8ac55e57eaec",
+   "covers": [
+    {
+     "skill": "x_batch_vs_real_time_inference",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_89b4ca9972d3",
+   "title": "overview",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/getting-started/architecture/overview.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_89b4ca9972d3",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5a4c04e9c1d8",
+   "title": "push vs pull model",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/getting-started/architecture/push-vs-pull-model.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5a4c04e9c1d8",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8391dae05982",
+   "title": "rbac",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/getting-started/architecture/rbac.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8391dae05982",
+   "covers": [
+    {
+     "skill": "x_auth_security_rbac",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9ab3c8ef2a47",
+   "title": "write patterns",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/getting-started/architecture/write-patterns.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9ab3c8ef2a47",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d3dcaf793aa8",
+   "title": "authz manager",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/getting-started/components/authz_manager.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d3dcaf793aa8",
+   "covers": [
+    {
+     "skill": "x_auth_security_rbac",
+     "w": 0.5
+    },
+    {
+     "skill": "x_auth_jwt",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_adc03d330b15",
+   "title": "compute engine",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/getting-started/components/compute-engine.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_adc03d330b15",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e9264de599b4",
+   "title": "feature server",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/getting-started/components/feature-server.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e9264de599b4",
+   "covers": [
+    {
+     "skill": "x_model_serving_fastapi",
+     "w": 0.6
+    },
+    {
+     "skill": "x_apis_rest",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f04a96732fa0",
+   "title": "offline store",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/getting-started/components/offline-store.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f04a96732fa0",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e27eef7abe3e",
+   "title": "online store",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/getting-started/components/online-store.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e27eef7abe3e",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d44b80f6e5ad",
+   "title": "open telemetry",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/getting-started/components/open-telemetry.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d44b80f6e5ad",
+   "covers": [
+    {
+     "skill": "x_observability_tracing",
+     "w": 0.4
+    },
+    {
+     "skill": "x_observability_logging",
+     "w": 0.3
+    },
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_038be5bf7f19",
+   "title": "overview",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/getting-started/components/overview.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_038be5bf7f19",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7919042b2068",
+   "title": "provider",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/getting-started/components/provider.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7919042b2068",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8493dd353b67",
+   "title": "registry",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/getting-started/components/registry.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8493dd353b67",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9a54ac1e1f4f",
+   "title": "stream processor",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/getting-started/components/stream-processor.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9a54ac1e1f4f",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1f28530670a6",
+   "title": "batch feature view",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/getting-started/concepts/batch-feature-view.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1f28530670a6",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fce35960cb3d",
+   "title": "data ingestion",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/getting-started/concepts/data-ingestion.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_fce35960cb3d",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1a391b31a6e9",
+   "title": "dataset",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/getting-started/concepts/dataset.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1a391b31a6e9",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d6a67c37fe8b",
+   "title": "entity",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/getting-started/concepts/entity.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d6a67c37fe8b",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d88f31bdc03a",
+   "title": "feast types",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/getting-started/concepts/feast-types.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d88f31bdc03a",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7945b86febe7",
+   "title": "feature repo",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/getting-started/concepts/feature-repo.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7945b86febe7",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f98fc2535df4",
+   "title": "feature retrieval",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/getting-started/concepts/feature-retrieval.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f98fc2535df4",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_708ff8479571",
+   "title": "feature view",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/getting-started/concepts/feature-view.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_708ff8479571",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_020bc35035bb",
+   "title": "label view",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/getting-started/concepts/label-view.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_020bc35035bb",
+   "covers": [
+    {
+     "skill": "x_annotation_tools",
+     "w": 0.5
+    },
+    {
+     "skill": "x_llm_as_judge",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1042452e873d",
+   "title": "overview",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/getting-started/concepts/overview.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1042452e873d",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_209e819c980a",
+   "title": "permission",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/getting-started/concepts/permission.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_209e819c980a",
+   "covers": [
+    {
+     "skill": "x_auth_security_rbac",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ce3d3a520235",
+   "title": "point in time joins",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/getting-started/concepts/point-in-time-joins.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ce3d3a520235",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0658a50a72b8",
+   "title": "project",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/getting-started/concepts/project.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0658a50a72b8",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3ae8ba5467d3",
+   "title": "stream feature view",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/getting-started/concepts/stream-feature-view.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3ae8ba5467d3",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_798f678de3cc",
+   "title": "tags",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/getting-started/concepts/tags.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_798f678de3cc",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dd6d9bde35d2",
+   "title": "tiling",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/getting-started/concepts/tiling.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_dd6d9bde35d2",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9bfe9bd2ea98",
+   "title": "genai",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/getting-started/genai.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9bfe9bd2ea98",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.5
+    },
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cc4ee4fe4123",
+   "title": "quickstart",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/getting-started/quickstart.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_cc4ee4fe4123",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b0b60870ca53",
+   "title": "use cases",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/getting-started/use-cases.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b0b60870ca53",
+   "covers": [
+    {
+     "skill": "x_recommendation_feed",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bb7adb59291b",
+   "title": "adding or reusing tests",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/how-to-guides/adding-or-reusing-tests.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_bb7adb59291b",
+   "covers": [
+    {
+     "skill": "x_testing_integration",
+     "w": 0.6
+    },
+    {
+     "skill": "x_testing_unit",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5417125ae106",
+   "title": "adding a new offline store",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/how-to-guides/customizing-feast/adding-a-new-offline-store.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5417125ae106",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a3319d905e6d",
+   "title": "adding support for a new online store",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/how-to-guides/customizing-feast/adding-support-for-a-new-online-store.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a3319d905e6d",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_df2b4c51ea6e",
+   "title": "creating a custom compute engine",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/how-to-guides/customizing-feast/creating-a-custom-compute-engine.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_df2b4c51ea6e",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c54a90e615f7",
+   "title": "creating a custom provider",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/how-to-guides/customizing-feast/creating-a-custom-provider.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c54a90e615f7",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_616896c67ef0",
+   "title": "dbt integration",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/how-to-guides/dbt-integration.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_616896c67ef0",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3dc9e2c6c72d",
+   "title": "entity reserialization of from v2 to v3",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/how-to-guides/entity-reserialization-of-from-v2-to-v3.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3dc9e2c6c72d",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_60c118f2f27b",
+   "title": "feast on kubernetes",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/how-to-guides/feast-on-kubernetes.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_60c118f2f27b",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    },
+    {
+     "skill": "x_orchestration_deployments",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d326c2cb0bff",
+   "title": "01 project provisioning",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/how-to-guides/feast-operator/01-project-provisioning.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d326c2cb0bff",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a9a46ff1b1eb",
+   "title": "02 persistence",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/how-to-guides/feast-operator/02-persistence.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a9a46ff1b1eb",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3ab9ed7b91a5",
+   "title": "03 serving and observability",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/how-to-guides/feast-operator/03-serving-and-observability.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3ab9ed7b91a5",
+   "covers": [
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.5
+    },
+    {
+     "skill": "x_observability_logging",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1caaa2096b5e",
+   "title": "04 registry topology",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/how-to-guides/feast-operator/04-registry-topology.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1caaa2096b5e",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7b7759b095f0",
+   "title": "05 security",
+   "role": "teach",
+   "ord": 55,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/how-to-guides/feast-operator/05-security.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7b7759b095f0",
+   "covers": [
+    {
+     "skill": "x_auth_security_rbac",
+     "w": 0.5
+    },
+    {
+     "skill": "x_cryptography_tls",
+     "w": 0.2
+    },
+    {
+     "skill": "x_token_security",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bd888bd3614e",
+   "title": "06 batch and jobs",
+   "role": "teach",
+   "ord": 56,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/how-to-guides/feast-operator/06-batch-and-jobs.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_bd888bd3614e",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.5
+    },
+    {
+     "skill": "x_spark_pyspark",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4bab8c6a1d41",
+   "title": "07 openlineage and materialization",
+   "role": "teach",
+   "ord": 57,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/how-to-guides/feast-operator/07-openlineage-and-materialization.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4bab8c6a1d41",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6728fb3386c4",
+   "title": "08 mlflow integration",
+   "role": "teach",
+   "ord": 58,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/how-to-guides/feast-operator/08-mlflow-integration.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6728fb3386c4",
+   "covers": [
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8e748771022d",
+   "title": "build a training dataset",
+   "role": "teach",
+   "ord": 61,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/how-to-guides/feast-snowflake-gcp-aws/build-a-training-dataset.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8e748771022d",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_53f6d396c41d",
+   "title": "create a feature repository",
+   "role": "teach",
+   "ord": 62,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/how-to-guides/feast-snowflake-gcp-aws/create-a-feature-repository.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_53f6d396c41d",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5f29603b0689",
+   "title": "deploy a feature store",
+   "role": "teach",
+   "ord": 63,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/how-to-guides/feast-snowflake-gcp-aws/deploy-a-feature-store.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5f29603b0689",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fc20357ac1da",
+   "title": "load data into the online store",
+   "role": "teach",
+   "ord": 65,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/how-to-guides/feast-snowflake-gcp-aws/load-data-into-the-online-store.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_fc20357ac1da",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9f64abb2225e",
+   "title": "read features from the online store",
+   "role": "teach",
+   "ord": 66,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/how-to-guides/feast-snowflake-gcp-aws/read-features-from-the-online-store.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9f64abb2225e",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a0fcf6f17a07",
+   "title": "feature monitoring",
+   "role": "teach",
+   "ord": 67,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/how-to-guides/feature-monitoring.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a0fcf6f17a07",
+   "covers": [
+    {
+     "skill": "x_model_performance_monitoring",
+     "w": 0.4
+    },
+    {
+     "skill": "x_data_drift",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d8d97aa1f0ed",
+   "title": "federated feature store",
+   "role": "teach",
+   "ord": 68,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/how-to-guides/federated-feature-store.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d8d97aa1f0ed",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3e25a81c96f8",
+   "title": "mlflow datasource",
+   "role": "teach",
+   "ord": 69,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/how-to-guides/mlflow-datasource.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3e25a81c96f8",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.5
+    },
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_351baac08a68",
+   "title": "online server performance tuning",
+   "role": "teach",
+   "ord": 70,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/how-to-guides/online-server-performance-tuning.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_351baac08a68",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.7
+    },
+    {
+     "skill": "x_horizontal_vs_vertical_scaling",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_06d517e74a85",
+   "title": "production deployment topologies",
+   "role": "teach",
+   "ord": 71,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/how-to-guides/production-deployment-topologies.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_06d517e74a85",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.6
+    },
+    {
+     "skill": "x_auth_security_rbac",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7c6acc1b387a",
+   "title": "running feast in production",
+   "role": "teach",
+   "ord": 72,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/how-to-guides/running-feast-in-production.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7c6acc1b387a",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.5
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e9d81c94fa1f",
+   "title": "scaling feast",
+   "role": "teach",
+   "ord": 73,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/how-to-guides/scaling-feast.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e9d81c94fa1f",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.6
+    },
+    {
+     "skill": "x_horizontal_vs_vertical_scaling",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c9428b15c6ef",
+   "title": "starting feast servers tls mode",
+   "role": "teach",
+   "ord": 74,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/how-to-guides/starting-feast-servers-tls-mode.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c9428b15c6ef",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.5
+    },
+    {
+     "skill": "x_cryptography_tls",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ad8b434eb0a7",
+   "title": "structuring repos",
+   "role": "teach",
+   "ord": 75,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/how-to-guides/structuring-repos.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ad8b434eb0a7",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a5175c32d394",
+   "title": "README",
+   "role": "teach",
+   "ord": 76,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/tutorials/azure/README.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a5175c32d394",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.5
+    },
+    {
+     "skill": "x_azure_ml",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_df8d538d47ac",
+   "title": "building streaming features",
+   "role": "teach",
+   "ord": 77,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/tutorials/building-streaming-features.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_df8d538d47ac",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.5
+    },
+    {
+     "skill": "kafka",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_03bdeab0e72c",
+   "title": "demo notebooks",
+   "role": "teach",
+   "ord": 78,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/tutorials/demo-notebooks.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_03bdeab0e72c",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.6
+    },
+    {
+     "skill": "x_python_for_ml_jupyter",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e386166b3ebf",
+   "title": "rag with docling",
+   "role": "teach",
+   "ord": 79,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/tutorials/rag-with-docling.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e386166b3ebf",
+   "covers": [
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.5
+    },
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.3
+    },
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9d9c21de647e",
+   "title": "driver ranking with feast",
+   "role": "teach",
+   "ord": 81,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/tutorials/tutorials-overview/driver-ranking-with-feast.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9d9c21de647e",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.5
+    },
+    {
+     "skill": "x_scikit_learn",
+     "w": 0.3
+    },
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e14328cc3f4f",
+   "title": "driver stats on snowflake",
+   "role": "teach",
+   "ord": 82,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/tutorials/tutorials-overview/driver-stats-on-snowflake.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e14328cc3f4f",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.6
+    },
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8cc2661adff3",
+   "title": "fraud detection",
+   "role": "teach",
+   "ord": 83,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/tutorials/tutorials-overview/fraud-detection.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8cc2661adff3",
+   "covers": [
+    {
+     "skill": "x_fraud_detection",
+     "w": 0.4
+    },
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5a464535e804",
+   "title": "real time credit scoring on aws",
+   "role": "teach",
+   "ord": 84,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/tutorials/tutorials-overview/real-time-credit-scoring-on-aws.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5a464535e804",
+   "covers": [
+    {
+     "skill": "da_logistic_classification",
+     "w": 0.4
+    },
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5a338ef53eb8",
+   "title": "faq",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://github.com/feast-dev/feast/blob/108c96704daa72015d8f447a5d503de964c45b3f/docs/getting-started/faq.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5a338ef53eb8",
+   "covers": [
+    {
+     "skill": "x_feature_stores_feast",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

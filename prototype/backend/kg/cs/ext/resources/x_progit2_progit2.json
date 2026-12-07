@@ -1,0 +1,1284 @@
+{
+ "course": {
+  "id": "x_progit2_progit2",
+  "name": "Pro Git 2e",
+  "url": null,
+  "licence": null,
+  "item": "progit2:progit2"
+ },
+ "resources": [
+  {
+   "id": "r_5c6b3c592671",
+   "title": "C git commands",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/C-git-commands.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_5c6b3c592671",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5f1807888f6c",
+   "title": "about version control",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/01-introduction/sections/about-version-control.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_5f1807888f6c",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_84bb03930298",
+   "title": "command line",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/01-introduction/sections/command-line.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_84bb03930298",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3bb2feeddff3",
+   "title": "first time setup",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/01-introduction/sections/first-time-setup.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_3bb2feeddff3",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ee197e5b99a3",
+   "title": "help",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/01-introduction/sections/help.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_ee197e5b99a3",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_22951e4e84e2",
+   "title": "history",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/01-introduction/sections/history.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_22951e4e84e2",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7efe251db997",
+   "title": "installing",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/01-introduction/sections/installing.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_7efe251db997",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a839cd52f703",
+   "title": "what is git",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/01-introduction/sections/what-is-git.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_a839cd52f703",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0f7064600d06",
+   "title": "aliases",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/02-git-basics/sections/aliases.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_0f7064600d06",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4b0958f4c342",
+   "title": "getting a repository",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/02-git-basics/sections/getting-a-repository.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_4b0958f4c342",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0a3ee3c17077",
+   "title": "recording changes",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/02-git-basics/sections/recording-changes.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_0a3ee3c17077",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c4d3c59e73a6",
+   "title": "remotes",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/02-git-basics/sections/remotes.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_c4d3c59e73a6",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d0874b7bb78c",
+   "title": "tagging",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/02-git-basics/sections/tagging.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_d0874b7bb78c",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_56266f22ee1b",
+   "title": "undoing",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/02-git-basics/sections/undoing.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_56266f22ee1b",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9dc79095c3c9",
+   "title": "viewing history",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/02-git-basics/sections/viewing-history.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_9dc79095c3c9",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6bfb795e2f8a",
+   "title": "basic branching and merging",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/03-git-branching/sections/basic-branching-and-merging.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_6bfb795e2f8a",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ca4f7bf28c3e",
+   "title": "branch management",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/03-git-branching/sections/branch-management.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_ca4f7bf28c3e",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_69c07e660d57",
+   "title": "nutshell",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/03-git-branching/sections/nutshell.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_69c07e660d57",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ceb253bc3241",
+   "title": "rebasing",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/03-git-branching/sections/rebasing.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_ceb253bc3241",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ab6e02bd089b",
+   "title": "remote branches",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/03-git-branching/sections/remote-branches.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_ab6e02bd089b",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9ef7565b0cba",
+   "title": "workflows",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/03-git-branching/sections/workflows.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_9ef7565b0cba",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_df9429b3c6c1",
+   "title": "distributed workflows",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/05-distributed-git/sections/distributed-workflows.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_df9429b3c6c1",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1fbd54de7f6b",
+   "title": "maintaining",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/05-distributed-git/sections/maintaining.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_1fbd54de7f6b",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_157aa386cc5b",
+   "title": "2 contributing",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/06-github/sections/2-contributing.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_157aa386cc5b",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7c14a965a5e9",
+   "title": "3 maintaining",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/06-github/sections/3-maintaining.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_7c14a965a5e9",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f47c927b2186",
+   "title": "5 scripting",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/06-github/sections/5-scripting.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_f47c927b2186",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5d133f47660a",
+   "title": "advanced merging",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/07-git-tools/sections/advanced-merging.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_5d133f47660a",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a5ec25fb48f4",
+   "title": "bundling",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/07-git-tools/sections/bundling.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_a5ec25fb48f4",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_80d7d033fb28",
+   "title": "credentials",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/07-git-tools/sections/credentials.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_80d7d033fb28",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_799b1b918cce",
+   "title": "debugging",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/07-git-tools/sections/debugging.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_799b1b918cce",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_48cac11c7ee7",
+   "title": "interactive staging",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/07-git-tools/sections/interactive-staging.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_48cac11c7ee7",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_15414d987c2c",
+   "title": "replace",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/07-git-tools/sections/replace.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_15414d987c2c",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fe93d5ac7cf2",
+   "title": "rerere",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/07-git-tools/sections/rerere.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_fe93d5ac7cf2",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_88eb311f77bc",
+   "title": "reset",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/07-git-tools/sections/reset.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_88eb311f77bc",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7b6a9174bbdf",
+   "title": "revision selection",
+   "role": "teach",
+   "ord": 55,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/07-git-tools/sections/revision-selection.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_7b6a9174bbdf",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4d890c868aff",
+   "title": "rewriting history",
+   "role": "teach",
+   "ord": 56,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/07-git-tools/sections/rewriting-history.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_4d890c868aff",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_07a543b54345",
+   "title": "searching",
+   "role": "teach",
+   "ord": 57,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/07-git-tools/sections/searching.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_07a543b54345",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b60505c20df7",
+   "title": "stashing cleaning",
+   "role": "teach",
+   "ord": 59,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/07-git-tools/sections/stashing-cleaning.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_b60505c20df7",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a6a7fda3593e",
+   "title": "submodules",
+   "role": "teach",
+   "ord": 60,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/07-git-tools/sections/submodules.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_a6a7fda3593e",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e6a6686f938e",
+   "title": "subtree merges",
+   "role": "teach",
+   "ord": 61,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/07-git-tools/sections/subtree-merges.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_e6a6686f938e",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_96f6b708d2bb",
+   "title": "attributes",
+   "role": "teach",
+   "ord": 62,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/08-customizing-git/sections/attributes.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_96f6b708d2bb",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c35dcdc02f09",
+   "title": "config",
+   "role": "teach",
+   "ord": 63,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/08-customizing-git/sections/config.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_c35dcdc02f09",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1a41f9b41c5b",
+   "title": "environment",
+   "role": "teach",
+   "ord": 73,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/10-git-internals/sections/environment.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_1a41f9b41c5b",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1baba7ccabfb",
+   "title": "maintenance",
+   "role": "teach",
+   "ord": 74,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/10-git-internals/sections/maintenance.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_1baba7ccabfb",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b3581be94d5f",
+   "title": "objects",
+   "role": "teach",
+   "ord": 75,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/10-git-internals/sections/objects.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_b3581be94d5f",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_11fa869c75e8",
+   "title": "packfiles",
+   "role": "teach",
+   "ord": 76,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/10-git-internals/sections/packfiles.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_11fa869c75e8",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7f7651fab2c5",
+   "title": "plumbing porcelain",
+   "role": "teach",
+   "ord": 77,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/10-git-internals/sections/plumbing-porcelain.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_7f7651fab2c5",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e5711fadf9dc",
+   "title": "refs",
+   "role": "teach",
+   "ord": 78,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/10-git-internals/sections/refs.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_e5711fadf9dc",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3fe67cf8f04c",
+   "title": "refspec",
+   "role": "teach",
+   "ord": 79,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/10-git-internals/sections/refspec.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_3fe67cf8f04c",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_12832f1b6926",
+   "title": "bash",
+   "role": "teach",
+   "ord": 81,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/A-git-in-other-environments/sections/bash.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_12832f1b6926",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cc60f5f1bfd6",
+   "title": "guis",
+   "role": "teach",
+   "ord": 82,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/A-git-in-other-environments/sections/guis.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_cc60f5f1bfd6",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_890623b091e2",
+   "title": "jetbrainsides",
+   "role": "teach",
+   "ord": 83,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/A-git-in-other-environments/sections/jetbrainsides.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_890623b091e2",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5cd756848e63",
+   "title": "powershell",
+   "role": "teach",
+   "ord": 84,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/A-git-in-other-environments/sections/powershell.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_5cd756848e63",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_75abef12b031",
+   "title": "sublimetext",
+   "role": "teach",
+   "ord": 85,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/A-git-in-other-environments/sections/sublimetext.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_75abef12b031",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1d5a7f78f3bc",
+   "title": "visualstudio",
+   "role": "teach",
+   "ord": 86,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/A-git-in-other-environments/sections/visualstudio.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_1d5a7f78f3bc",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6e49147b45cf",
+   "title": "visualstudiocode",
+   "role": "teach",
+   "ord": 87,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/A-git-in-other-environments/sections/visualstudiocode.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_6e49147b45cf",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_727dabd7c1bf",
+   "title": "zsh",
+   "role": "teach",
+   "ord": 88,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/book/A-git-in-other-environments/sections/zsh.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_727dabd7c1bf",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_06d21b2765c9",
+   "title": "ch01 getting started",
+   "role": "teach",
+   "ord": 101,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/ch01-getting-started.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_06d21b2765c9",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c07bfea497ba",
+   "title": "ch02 git basics chapter",
+   "role": "teach",
+   "ord": 102,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/ch02-git-basics-chapter.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_c07bfea497ba",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dedf9b4620c5",
+   "title": "ch03 git branching",
+   "role": "teach",
+   "ord": 103,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/ch03-git-branching.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_dedf9b4620c5",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_521498aa76c7",
+   "title": "ch04 git on the server",
+   "role": "teach",
+   "ord": 104,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/ch04-git-on-the-server.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_521498aa76c7",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5215a46fd09f",
+   "title": "ch05 distributed git",
+   "role": "teach",
+   "ord": 105,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/ch05-distributed-git.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_5215a46fd09f",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5ebadb1d678d",
+   "title": "ch06 github",
+   "role": "teach",
+   "ord": 106,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/ch06-github.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_5ebadb1d678d",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2551ad2f8048",
+   "title": "ch07 git tools",
+   "role": "teach",
+   "ord": 107,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/ch07-git-tools.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_2551ad2f8048",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5d92dd1249a2",
+   "title": "ch08 customizing git",
+   "role": "teach",
+   "ord": 108,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/ch08-customizing-git.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_5d92dd1249a2",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ba5b5eae1265",
+   "title": "ch09 git and other systems",
+   "role": "teach",
+   "ord": 109,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/ch09-git-and-other-systems.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_ba5b5eae1265",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_596e6297af4c",
+   "title": "ch10 git internals",
+   "role": "teach",
+   "ord": 110,
+   "url": "https://github.com/progit/progit2/blob/a013e3230a1207cfa5ae94d28ba7d2021063c337/ch10-git-internals.asc",
+   "licence": "CC-BY-NC-SA-3.0",
+   "from_source": "xsrc_596e6297af4c",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

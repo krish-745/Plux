@@ -1,0 +1,185 @@
+{
+ "course_id": "x_l1_math_foundations",
+ "course_name": "Math Foundations",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [],
+ "topics": [
+  {
+   "id": "x_l2_linear_algebra",
+   "name": "Linear Algebra",
+   "children": [
+    {
+     "id": "x_vectors_and_matrices",
+     "name": "Vectors & matrices",
+     "requires": [
+      "basis_dimension",
+      "linear_map_definition",
+      "matrix_of_linear_map",
+      "x_linear_algebra_svd"
+     ]
+    },
+    {
+     "id": "x_matrix_multiplication",
+     "name": "Matrix multiplication",
+     "requires": [
+      "matrix_operations",
+      "x_eigenvalues_eigenvectors"
+     ]
+    },
+    {
+     "id": "x_eigenvalues_eigenvectors",
+     "name": "Eigenvalues/eigenvectors",
+     "requires": [
+      "diagonalization",
+      "eigenvalues_eigenvectors",
+      "x_vectors_and_matrices"
+     ]
+    },
+    {
+     "id": "x_linear_algebra_svd",
+     "name": "SVD",
+     "requires": [
+      "diagonalization",
+      "gram_schmidt_qr",
+      "least_squares",
+      "matrix_rank",
+      "special_matrices"
+     ]
+    },
+    {
+     "ref": "pca"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_calculus",
+   "name": "Calculus",
+   "children": [
+    {
+     "id": "x_calculus_derivatives",
+     "name": "Derivatives"
+    },
+    {
+     "id": "x_partial_derivatives",
+     "name": "Partial derivatives"
+    },
+    {
+     "ref": "multivariable_chain_rule"
+    },
+    {
+     "id": "x_calculus_gradients",
+     "name": "Gradients"
+    },
+    {
+     "id": "x_jacobian_hessian",
+     "name": "Jacobian/Hessian",
+     "requires": [
+      "critical_points_hessian_test",
+      "matrix_inverse",
+      "partial_derivatives",
+      "x_linear_algebra_svd"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_l2_probability",
+   "name": "Probability",
+   "children": [
+    {
+     "ref": "prior_likelihood_posterior"
+    },
+    {
+     "id": "x_random_variables",
+     "name": "Random variables",
+     "requires": [
+      "cdf",
+      "conditional_probability_bayes",
+      "jacobians",
+      "pmf_pdf"
+     ]
+    },
+    {
+     "id": "x_distributions_normal_bernoulli_poisson",
+     "name": "Distributions (Normal, Bernoulli, Poisson)",
+     "requires": [
+      "binomial_distribution",
+      "cdf"
+     ]
+    },
+    {
+     "ref": "expectation_variance"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_statistics",
+   "name": "Statistics",
+   "children": [
+    {
+     "id": "x_hypothesis_testing",
+     "name": "Hypothesis testing",
+     "requires": [
+      "normal_distribution",
+      "prior_likelihood_posterior",
+      "test_normal_mean"
+     ]
+    },
+    {
+     "id": "x_p_values",
+     "name": "p-values"
+    },
+    {
+     "id": "x_confidence_intervals",
+     "name": "Confidence intervals"
+    },
+    {
+     "id": "x_a_b_testing",
+     "name": "A/B testing"
+    },
+    {
+     "id": "x_mle_map",
+     "name": "MLE/MAP",
+     "requires": [
+      "maximum_likelihood",
+      "prior_likelihood_posterior"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_l2_optimization",
+   "name": "Optimization",
+   "children": [
+    {
+     "id": "x_gradient_descent",
+     "name": "Gradient descent",
+     "requires": [
+      "x_jacobian_hessian",
+      "x_vectors_and_matrices"
+     ]
+    },
+    {
+     "ref": "stochastic_gradient_descent"
+    },
+    {
+     "id": "x_optimization_momentum",
+     "name": "Momentum"
+    },
+    {
+     "id": "x_optimization_adam",
+     "name": "Adam"
+    },
+    {
+     "ref": "convex_functions"
+    },
+    {
+     "ref": "constrained_optimization_kkt"
+    }
+   ]
+  }
+ ]
+}

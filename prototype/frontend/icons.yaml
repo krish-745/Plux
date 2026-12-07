@@ -1,0 +1,18 @@
+product: Plux, a learning buddy for engineering students that plans each day and teaches on a board
+personality: [warm, friendly, sure]
+sizes: [12, 14, 16, 18, 20, 22, 26]
+dir: src/base/icons
+avoid: [letters or numbers inside icons, brains, robots]
+dna:
+  style: outline
+  stroke: 2.5         # Allo label voice (wght 640): stem 0.134em, about 2.5 units at icon size
+  grid: 24
+  padding: 1
+  keylines: { circle: 20, square: 18, portrait: [16, 20], landscape: [20, 16] }
+  corners: { family: squircle, radius: { large: 4.5, small: 2 }, largeThreshold: 8 }  # echoes the pill buttons and 24px card corners
+  caps: round
+  joins: round
+  angles: [0, 45, 90]
+  detail: low
+  minGap: 1.5
+  badge: { position: bottom-right, size: 8, gap: 2 }

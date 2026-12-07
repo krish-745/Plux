@@ -1,0 +1,289 @@
+{
+ "course_id": "HSX71",
+ "course_name": "Mechanism Design",
+ "course_type": "DE",
+ "semester": 8,
+ "ltpc": "3-1-0-4",
+ "credits": 4,
+ "topics": [
+  {
+   "id": "mech_intro_social_choice",
+   "name": "Introduction to mechanism design and social choice",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "mech_design_problem",
+     "name": "Mechanism design problem: strategic agents with private information",
+     "source": "syllabus"
+    },
+    {
+     "id": "dominant_strategy_ic",
+     "name": "Dominant-strategy incentive compatibility",
+     "source": "inferred",
+     "requires": [
+      "mech_design_problem"
+     ]
+    },
+    {
+     "id": "revelation_principle",
+     "name": "Revelation principle",
+     "source": "syllabus",
+     "requires": [
+      "dominant_strategy_ic"
+     ]
+    },
+    {
+     "ref": "consumer_preferences_rationality"
+    },
+    {
+     "id": "social_choice_setup",
+     "name": "Social choice setup: preference profiles and social choice functions",
+     "source": "syllabus",
+     "requires": [
+      "consumer_preferences_rationality"
+     ]
+    },
+    {
+     "id": "arrow_theorem_statement",
+     "name": "Arrow's impossibility theorem: statement and conditions",
+     "source": "syllabus",
+     "requires": [
+      "social_choice_setup"
+     ]
+    },
+    {
+     "id": "arrow_theorem_proof",
+     "name": "Proof of Arrow's impossibility theorem",
+     "source": "syllabus",
+     "requires": [
+      "arrow_theorem_statement"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mech_gibbard_satterthwaite",
+   "name": "Gibbard-Satterthwaite theorem and domain restriction",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "strategy_proofness",
+     "name": "Strategy-proof social choice functions",
+     "source": "inferred"
+    },
+    {
+     "id": "gibbard_satterthwaite_statement",
+     "name": "Gibbard-Satterthwaite theorem: statement",
+     "source": "syllabus",
+     "requires": [
+      "strategy_proofness"
+     ]
+    },
+    {
+     "id": "gibbard_satterthwaite_proof",
+     "name": "Proof of the Gibbard-Satterthwaite theorem",
+     "source": "syllabus",
+     "requires": [
+      "gibbard_satterthwaite_statement"
+     ]
+    },
+    {
+     "id": "domain_restriction",
+     "name": "Domain restriction and its effect on manipulation",
+     "source": "syllabus"
+    },
+    {
+     "id": "single_peaked_preferences",
+     "name": "Single-peaked preferences",
+     "source": "inferred",
+     "requires": [
+      "domain_restriction"
+     ]
+    },
+    {
+     "id": "median_voter_theorem",
+     "name": "Median voter theorem",
+     "source": "syllabus",
+     "requires": [
+      "single_peaked_preferences"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mech_transfers_task_sharing",
+   "name": "Task sharing, uniform rule and mechanisms with transfers",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "task_sharing_domain",
+     "name": "Task sharing domain: agents share a divisible task at private costs",
+     "source": "syllabus"
+    },
+    {
+     "id": "uniform_rule",
+     "name": "Uniform rule for task sharing",
+     "source": "syllabus",
+     "requires": [
+      "task_sharing_domain"
+     ]
+    },
+    {
+     "id": "mech_with_transfers",
+     "name": "Mechanism design with monetary transfers",
+     "source": "syllabus",
+     "requires": [
+      "revelation_principle"
+     ]
+    },
+    {
+     "ref": "quasilinear_utility"
+    },
+    {
+     "ref": "pareto_efficiency"
+    },
+    {
+     "id": "groves_payments",
+     "name": "Groves payments",
+     "source": "syllabus",
+     "requires": [
+      "mech_with_transfers"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mech_vcg",
+   "name": "VCG mechanism and its applications",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "vcg_mechanism",
+     "name": "Vickrey-Clarke-Groves (VCG) mechanism",
+     "source": "syllabus",
+     "requires": [
+      "groves_payments"
+     ]
+    },
+    {
+     "id": "vcg_combinatorial",
+     "name": "VCG in combinatorial allocations",
+     "source": "syllabus",
+     "requires": [
+      "vcg_mechanism"
+     ]
+    },
+    {
+     "id": "position_auction_slots",
+     "name": "Slot allocation and payments in position auctions",
+     "source": "syllabus",
+     "requires": [
+      "vcg_mechanism"
+     ]
+    },
+    {
+     "id": "vcg_internet_advertising",
+     "name": "VCG applied to internet advertising",
+     "source": "syllabus",
+     "requires": [
+      "position_auction_slots"
+     ]
+    },
+    {
+     "id": "vcg_strengths_limits",
+     "name": "Strengths and limitations of the VCG mechanism",
+     "source": "syllabus",
+     "requires": [
+      "vcg_mechanism"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mech_optimal_single_object",
+   "name": "Affine maximizers and optimal single-object mechanisms",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "affine_maximizers",
+     "name": "Affine maximizer allocation rules",
+     "source": "syllabus",
+     "requires": [
+      "vcg_mechanism"
+     ]
+    },
+    {
+     "id": "single_object_allocation",
+     "name": "Single-object allocation",
+     "source": "syllabus",
+     "requires": [
+      "affine_maximizers"
+     ]
+    },
+    {
+     "id": "myerson_lemma",
+     "name": "Myerson's lemma: payments in incentive-compatible mechanisms",
+     "source": "syllabus",
+     "requires": [
+      "single_object_allocation"
+     ]
+    },
+    {
+     "id": "virtual_values",
+     "name": "Virtual values",
+     "source": "inferred",
+     "requires": [
+      "myerson_lemma"
+     ]
+    },
+    {
+     "id": "optimal_mechanism_design",
+     "name": "Revenue-optimal mechanism design",
+     "source": "syllabus",
+     "requires": [
+      "virtual_values"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mech_optimal_multi_agent",
+   "name": "Optimal mechanisms with one and many agents",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "single_agent_optimal_mechanism",
+     "name": "Single-agent optimal mechanism design",
+     "source": "syllabus",
+     "requires": [
+      "optimal_mechanism_design"
+     ]
+    },
+    {
+     "id": "optimal_mechanism_examples",
+     "name": "Worked examples of optimal mechanisms",
+     "source": "syllabus",
+     "requires": [
+      "single_agent_optimal_mechanism"
+     ]
+    },
+    {
+     "id": "optimal_reserve_price",
+     "name": "Optimal reserve prices",
+     "source": "inferred",
+     "requires": [
+      "optimal_mechanism_examples"
+     ]
+    },
+    {
+     "id": "multi_agent_optimal_mechanism",
+     "name": "Multi-agent optimal mechanism design",
+     "source": "syllabus",
+     "requires": [
+      "single_agent_optimal_mechanism"
+     ]
+    }
+   ]
+  }
+ ]
+}

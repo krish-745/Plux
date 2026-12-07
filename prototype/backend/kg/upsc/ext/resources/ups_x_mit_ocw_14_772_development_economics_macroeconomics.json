@@ -1,0 +1,625 @@
+{
+ "course": {
+  "id": "ups_x_mit_ocw_14_772_development_economics_macroeconomics",
+  "name": "MIT OCW 14.772 Development Economics - Macroeconomics",
+  "url": "https://ocw.mit.edu/courses/14-772-development-economics-macroeconomics-spring-2013/",
+  "licence": "CC-BY-NC-SA-4.0",
+  "item": null
+ },
+ "resources": [
+  {
+   "id": "ups_r_457855f3b22b",
+   "title": "Lecture 10: Dynamic Financial Constraints (transcript)",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://ocw.mit.edu/courses/14-772-development-economics-macroeconomics-spring-2013/resources/brvmzf2jaso-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_457855f3b22b",
+   "covers": [
+    {
+     "skill": "ups_external_sector",
+     "w": 0.45
+    },
+    {
+     "skill": "ups_national_income",
+     "w": 0.35
+    },
+    {
+     "skill": "ups_development_measurement",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_1b3771a6a16f",
+   "title": "Lecture 11: Evaluation of a Large Scale Microfinance Experiment (transcript)",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://ocw.mit.edu/courses/14-772-development-economics-macroeconomics-spring-2013/resources/ono1anwunok-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1b3771a6a16f",
+   "covers": [
+    {
+     "skill": "ups_development_measurement",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_infrastructure_investment",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_40aa846380b2",
+   "title": "Lecture 12: From Reduced Form to Structural Evaluation (transcript)",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://ocw.mit.edu/courses/14-772-development-economics-macroeconomics-spring-2013/resources/m7zttkabrn4-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_40aa846380b2",
+   "covers": [
+    {
+     "skill": "ups_development_measurement",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_national_income",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_25a3408dd732",
+   "title": "Lecture 1: Finance, Growth, and Volatility (transcript)",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://ocw.mit.edu/courses/14-772-development-economics-macroeconomics-spring-2013/resources/0ha7nbrzoy0-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_25a3408dd732",
+   "covers": [
+    {
+     "skill": "ups_national_income",
+     "w": 0.55
+    },
+    {
+     "skill": "ups_external_sector",
+     "w": 0.25
+    },
+    {
+     "skill": "ups_development_measurement",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_ea1703b64d77",
+   "title": "Lecture 2: Micro-Founded Macro Models (transcript)",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://ocw.mit.edu/courses/14-772-development-economics-macroeconomics-spring-2013/resources/mr_dwrf9yii-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ea1703b64d77",
+   "covers": [
+    {
+     "skill": "ups_national_income",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_development_measurement",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_7a30aac7f787",
+   "title": "Lecture 3: Growth, TFP, and Inequality (transcript)",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://ocw.mit.edu/courses/14-772-development-economics-macroeconomics-spring-2013/resources/q0ponv0dbxu-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7a30aac7f787",
+   "covers": [
+    {
+     "skill": "ups_national_income",
+     "w": 0.55
+    },
+    {
+     "skill": "ups_development_measurement",
+     "w": 0.45
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_40d6bab2474d",
+   "title": "Lecture 4: Growth, TFP, Domestic and International Capital Flows (transcript)",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://ocw.mit.edu/courses/14-772-development-economics-macroeconomics-spring-2013/resources/ekwxanqrsz4-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_40d6bab2474d",
+   "covers": [
+    {
+     "skill": "ups_national_income",
+     "w": 0.4
+    },
+    {
+     "skill": "ups_external_sector",
+     "w": 0.4
+    },
+    {
+     "skill": "ups_infrastructure_investment",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_1ceb0cd96458",
+   "title": "Lecture 5: Measurement in Development (transcript)",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://ocw.mit.edu/courses/14-772-development-economics-macroeconomics-spring-2013/resources/aw3a2ecnfle-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1ceb0cd96458",
+   "covers": [
+    {
+     "skill": "ups_development_measurement",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_a8dd2a3317cf",
+   "title": "Lecture 6: Insurance (transcript)",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://ocw.mit.edu/courses/14-772-development-economics-macroeconomics-spring-2013/resources/ivm21jgcwfo-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a8dd2a3317cf",
+   "covers": [
+    {
+     "skill": "ups_development_measurement",
+     "w": 0.65
+    },
+    {
+     "skill": "ups_budget_deficits",
+     "w": 0.35
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_bf51264dc04b",
+   "title": "Lecture 7: Capital Asset Pricing (transcript)",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://ocw.mit.edu/courses/14-772-development-economics-macroeconomics-spring-2013/resources/h6ok8cnvoae-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_bf51264dc04b",
+   "covers": [
+    {
+     "skill": "ups_external_sector",
+     "w": 0.55
+    },
+    {
+     "skill": "ups_national_income",
+     "w": 0.45
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_e15042dac000",
+   "title": "Lecture 8: Macro Approaches to Consumption Smoothing and Risk Sharing (transcript)",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://ocw.mit.edu/courses/14-772-development-economics-macroeconomics-spring-2013/resources/-casb3vezrg-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e15042dac000",
+   "covers": [
+    {
+     "skill": "ups_development_measurement",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_national_income",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_21687ee4dabb",
+   "title": "Lecture 9: Labor and Development (transcript)",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://ocw.mit.edu/courses/14-772-development-economics-macroeconomics-spring-2013/resources/w7aou0zajp0-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_21687ee4dabb",
+   "covers": [
+    {
+     "skill": "ups_development_measurement",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_national_income",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_0326f0268a37",
+   "title": "Lecture slides 1",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://ocw.mit.edu/courses/14-772-development-economics-macroeconomics-spring-2013/resources/mit14_772s13_lecture1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0326f0268a37",
+   "covers": [
+    {
+     "skill": "ups_national_income",
+     "w": 0.55
+    },
+    {
+     "skill": "ups_external_sector",
+     "w": 0.25
+    },
+    {
+     "skill": "ups_development_measurement",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_5174bc62cfbe",
+   "title": "Lecture slides 10",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://ocw.mit.edu/courses/14-772-development-economics-macroeconomics-spring-2013/resources/mit14_722s13_lecture10/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5174bc62cfbe",
+   "covers": [
+    {
+     "skill": "ups_external_sector",
+     "w": 0.45
+    },
+    {
+     "skill": "ups_national_income",
+     "w": 0.35
+    },
+    {
+     "skill": "ups_development_measurement",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_3e60049b5c69",
+   "title": "Lecture slides 11",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://ocw.mit.edu/courses/14-772-development-economics-macroeconomics-spring-2013/resources/mit14_772s13_lecture11/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3e60049b5c69",
+   "covers": [
+    {
+     "skill": "ups_development_measurement",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_infrastructure_investment",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_03f75defcab1",
+   "title": "Lecture slides 12",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://ocw.mit.edu/courses/14-772-development-economics-macroeconomics-spring-2013/resources/mit14_772s13_lecture12/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_03f75defcab1",
+   "covers": [
+    {
+     "skill": "ups_development_measurement",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_national_income",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_f5220e3609f0",
+   "title": "Lecture slides 2",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://ocw.mit.edu/courses/14-772-development-economics-macroeconomics-spring-2013/resources/mit14_722s13_lecture2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f5220e3609f0",
+   "covers": [
+    {
+     "skill": "ups_national_income",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_development_measurement",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_fc68958e10d1",
+   "title": "Lecture slides 3",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://ocw.mit.edu/courses/14-772-development-economics-macroeconomics-spring-2013/resources/mit14_772s13_lecture3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_fc68958e10d1",
+   "covers": [
+    {
+     "skill": "ups_national_income",
+     "w": 0.55
+    },
+    {
+     "skill": "ups_development_measurement",
+     "w": 0.45
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_ae88cb152f27",
+   "title": "Lecture slides 4",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://ocw.mit.edu/courses/14-772-development-economics-macroeconomics-spring-2013/resources/mit14_772s13_lecture4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ae88cb152f27",
+   "covers": [
+    {
+     "skill": "ups_national_income",
+     "w": 0.4
+    },
+    {
+     "skill": "ups_external_sector",
+     "w": 0.4
+    },
+    {
+     "skill": "ups_infrastructure_investment",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_5e0b8cf5a9ce",
+   "title": "Lecture slides 5",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://ocw.mit.edu/courses/14-772-development-economics-macroeconomics-spring-2013/resources/mit14_772s13_lecture5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5e0b8cf5a9ce",
+   "covers": [
+    {
+     "skill": "ups_development_measurement",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_9b229eb6ee1b",
+   "title": "Lecture slides 6",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://ocw.mit.edu/courses/14-772-development-economics-macroeconomics-spring-2013/resources/mit14_772s13_lecture6/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9b229eb6ee1b",
+   "covers": [
+    {
+     "skill": "ups_development_measurement",
+     "w": 0.65
+    },
+    {
+     "skill": "ups_budget_deficits",
+     "w": 0.35
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_8e1dba062815",
+   "title": "Lecture slides 7",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://ocw.mit.edu/courses/14-772-development-economics-macroeconomics-spring-2013/resources/mit14_772s13_lecture7/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8e1dba062815",
+   "covers": [
+    {
+     "skill": "ups_external_sector",
+     "w": 0.55
+    },
+    {
+     "skill": "ups_national_income",
+     "w": 0.45
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_d65adc07f740",
+   "title": "Lecture slides 8",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://ocw.mit.edu/courses/14-772-development-economics-macroeconomics-spring-2013/resources/mit14_772s13_lecture8/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d65adc07f740",
+   "covers": [
+    {
+     "skill": "ups_development_measurement",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_national_income",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_0abd505ae4e7",
+   "title": "Lecture slides 9",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://ocw.mit.edu/courses/14-772-development-economics-macroeconomics-spring-2013/resources/mit14_772s13_lecture9/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0abd505ae4e7",
+   "covers": [
+    {
+     "skill": "ups_development_measurement",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_national_income",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_aa6c1c9e1525",
+   "title": "Problem set 2 solutions",
+   "role": "practice",
+   "ord": 25,
+   "url": "https://ocw.mit.edu/courses/14-772-development-economics-macroeconomics-spring-2013/resources/mit14_772s13_pset2_sol/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_aa6c1c9e1525",
+   "covers": [
+    {
+     "skill": "ups_development_measurement",
+     "w": 0.65
+    },
+    {
+     "skill": "ups_national_income",
+     "w": 0.35
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_25f615062974",
+   "title": "Problem set 3 solutions",
+   "role": "practice",
+   "ord": 26,
+   "url": "https://ocw.mit.edu/courses/14-772-development-economics-macroeconomics-spring-2013/resources/mit14_772s13_pset3_sol/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_25f615062974",
+   "covers": [
+    {
+     "skill": "ups_development_measurement",
+     "w": 0.65
+    },
+    {
+     "skill": "ups_national_income",
+     "w": 0.35
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  }
+ ]
+}

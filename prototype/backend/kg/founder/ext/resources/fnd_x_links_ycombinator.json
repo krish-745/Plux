@@ -1,0 +1,99 @@
+{
+ "course": {
+  "id": "fnd_x_links_ycombinator",
+  "name": "ycombinator (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:ycombinator"
+ },
+ "resources": [
+  {
+   "id": "fnd_r_50d682b570a4",
+   "title": "YC Startup School",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://www.startupschool.org/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fnd_scoping_an_mvp",
+     "w": 0.3
+    },
+    {
+     "skill": "fnd_the_mom_test",
+     "w": 0.2
+    },
+    {
+     "skill": "fnd_pitch_deck_structure",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_c6dae6a01503",
+   "title": "YC SAFE financing documents",
+   "role": "platform",
+   "ord": 0,
+   "url": "https://www.ycombinator.com/documents",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fnd_term_sheets_safes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_dbef9becefa5",
+   "title": "YC: How to pitch your company",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://www.ycombinator.com/library/4b-how-to-pitch-your-company",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fnd_pitch_deck_structure",
+     "w": 0.4
+    },
+    {
+     "skill": "fnd_pitching_storytelling",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_df357b94bacb",
+   "title": "YC: How to plan an MVP",
+   "role": "platform",
+   "ord": 0,
+   "url": "https://www.ycombinator.com/library/6f-how-to-plan-an-mvp",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fnd_scoping_an_mvp",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

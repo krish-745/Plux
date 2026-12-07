@@ -1,0 +1,202 @@
+{
+ "n_csx06_997c3d_362bbc2b_d1": {
+  "nudge": "Net flow across a cut subtracts the flow that goes back against it.",
+  "step": "Add the flows that go from S to T, subtract the flow that goes from T to S, and compare the result with the choices. Rule out D: adding the backward flow instead of subtracting it gives the wrong value."
+ },
+ "n_csx06_997c3d_37ac9a34_d1": {
+  "nudge": "Count the work done by each of the four loops.",
+  "step": "Add up the loops, one over the range of values and one over the input. Rule out C: nothing in this method compares every pair of elements."
+ },
+ "n_csx06_997c3d_3b4cdb13_d1": {
+  "nudge": "Think about what the order of the final loop does to equal values.",
+  "step": "Equal values get their positions from the back, so their input order is kept. Rule out A: the running time is the same in either direction."
+ },
+ "n_csx06_997c3d_3bf72db6_d1": {
+  "nudge": "Insert a helper vertex that carries the two directions separately.",
+  "step": "Check what the new vertex does to the flow on each new edge, and whether the maximum flow is unchanged. Rule out D: the definition forbids such pairs, so keeping both does not work."
+ },
+ "n_csx06_997c3d_4bbc2576_d1": {
+  "nudge": "The bucket index is the floor of the number of buckets times the value, not the rounded value.",
+  "step": "Multiply 0.68 by the number of buckets, then take the floor. Rule out C: rounding to the nearest integer is not the rule."
+ },
+ "n_csx06_997c3d_4fccd39d_d1": {
+  "nudge": "A polynomial bound is a fixed power of n.",
+  "step": "Check each option against a fixed power of n. Exponential bases grow faster than any fixed power, so they cannot be bounded by one."
+ },
+ "n_csx06_997c3d_57d8a5c1_d1": {
+  "nudge": "Every vertex other than the source must be reached, so think about the edges that enter each vertex.",
+  "step": "Count the entering edges needed to reach each vertex, then check which bound follows. Rule out C: a path can use only three edges for four vertices, so the edge count can be far below V squared."
+ },
+ "n_csx06_997c3d_6023574a_d1": {
+  "nudge": "Add one new source and one new sink, with arcs that never limit the flow.",
+  "step": "Link the new source to each original source and the new sink from each original sink, with arcs large enough not to limit the flow. Rule out D: it caps each source at one unit."
+ },
+ "n_csx06_997c3d_640e4b40_d1": {
+  "nudge": "The forward residual is the capacity minus the flow. The reverse residual is the flow on the arc.",
+  "step": "Compute the forward residual from the capacity and the flow on the arc from s to 4. The reverse residual equals that flow. Rule out A: it swaps the two values."
+ },
+ "n_csx06_997c3d_76c0d0cb_d1": {
+  "nudge": "Think about the cut between the nodes reachable from s and all the others.",
+  "step": "Arcs crossing from the reachable side to the other side cannot have spare capacity. Work out what that means for the arcs going back. Rule out D: the sink is unreachable in a maximum flow."
+ },
+ "n_csx06_997c3d_917f24d8_d1": {
+  "nudge": "Pushing flow back along a reverse arc undoes flow that was sent earlier.",
+  "step": "Think about what cancelling flow on an edge frees up for a better route. Rule out C: the original capacity never changes."
+ },
+ "n_csx06_997c3d_b704acf2_d1": {
+  "nudge": "The bottleneck of a path is its smallest residual capacity.",
+  "step": "Find the smallest of the three residual capacities, then subtract it from the first arc's residual."
+ },
+ "n_csx06_997c3d_b83f3b9c_d1": {
+  "nudge": "Sort by the last digit only, keeping numbers with equal digits in their original order.",
+  "step": "Write each number's last digit, then place the numbers in order of that digit, keeping the input order among ties. Rule out C: that is the unchanged input list."
+ },
+ "n_csx06_997c3d_bef765e7_d1": {
+  "nudge": "The flow value is the net flow out of the source.",
+  "step": "Add the flows on the edges leaving the source. Nothing enters the source here, so nothing is subtracted."
+ },
+ "n_csx06_997c3d_da97969f_d1": {
+  "nudge": "The running total at index 3 counts all values up to 3.",
+  "step": "Add the counts for the values 0 to 3. Rule out D: the total for all the elements is a different count."
+ },
+ "n_csx06_997c3d_dfb17599_d1": {
+  "nudge": "The number of augmentations depends on the sizes of the capacities, not only on the number of nodes.",
+  "step": "Think about how many augmentations large capacities might need, compared with the number of bits needed to write those capacities. Rule out D: capacities of one are the easy case."
+ },
+ "n_csx06_997c3d_e10a34bd_d1": {
+  "nudge": "The amount that can be sent along a path is set by its weakest arc.",
+  "step": "Find the smallest residual capacity on the path."
+ },
+ "n_csx06_997c3d_efbcad33_d1": {
+  "nudge": "The flow can be no more than the total capacity leaving the source.",
+  "step": "Add the capacities leaving the source, then check whether disjoint paths can carry that much. If each augmentation adds one unit, count how many augmentations that takes."
+ },
+ "n_csx06_997c3d_f2689d4f_d1": {
+  "nudge": "Each augmentation pushes at least one unit, and the total left out of the source is limited.",
+  "step": "Track the residual capacity out of the source across augmentations. Rule out C: integer capacities keep the residuals as integers."
+ },
+ "n_csx06_997c3d_f3383d8e_d1": {
+  "nudge": "Uniform inputs spread evenly across the buckets.",
+  "step": "With n buckets and uniform input, each bucket holds about one number on average. Rule out D: the worst case is quadratic, not linear."
+ },
+ "n_csx06_a379d0_1b10918e_d1": {
+  "nudge": "Work out where the new key sits, then which pair of rotations fits the shape it creates.",
+  "step": "The insertion makes a left-right shape at the root. Check which rotation pair fixes that shape, and which node becomes the new root. Rule out A: the mirror-image rotation does not fit this shape."
+ },
+ "n_csx06_a379d0_33a7f512_d1": {
+  "nudge": "Walk up from the new key and find the first node whose balance factor is out of range.",
+  "step": "Go up from the new key, checking each balance factor. Then identify the case and the matching single rotation. Rule out A: node 98 has balance factor plus one, which is still within range."
+ },
+ "n_csx06_a379d0_3c71aed6_d1": {
+  "nudge": "Check the balance factor of the child to decide between a single and a double rotation.",
+  "step": "The child has balance factor 0, so a single rotation is enough. Work out which node moves to the top. Rule out C: the root moves down after rotation, so it cannot become the new root."
+ },
+ "n_csx06_a379d0_4c08155d_d1": {
+  "nudge": "Think about which subtree must move when the middle node rises.",
+  "step": "The middle node becomes the new root, and its inner subtree must move under the old root. Rule out C: A_R stays with A as its right child."
+ },
+ "n_csx06_a379d0_61f20c38_d1": {
+  "nudge": "An AVL tree needs the two subtree heights at every node to differ by at most one.",
+  "step": "Compare the heights of the two subtrees at the root, with the height of an empty subtree counted as zero. Rule out C: the balance factor here is not zero."
+ },
+ "n_csx06_a379d0_700265f0_d1": {
+  "nudge": "The new key is on the right side of the right child. Find the first node above it that is out of balance.",
+  "step": "Check the balance at each node going up from the new key. Then choose the single rotation that matches the case. Rule out D: the new key is on the right side, so a left-right shape does not apply."
+ },
+ "n_csx06_a379d0_7ceb108a_d1": {
+  "nudge": "After deletion, check the balance factor at the root and at the child that leans, to choose the rotation.",
+  "step": "Compute the heights of the subtrees at each node. A child that leans the wrong way needs a double rotation. Rule out D: the middle node is balanced, not unbalanced."
+ },
+ "n_csx06_a379d0_8342c40e_d1": {
+  "nudge": "Insertion follows the search path until it reaches an empty pointer.",
+  "step": "Find where the search for the key ends, then place the key there in sorted order. Rule out C: the tree grows at the bottom, not above the root."
+ },
+ "n_csx06_a379d0_88e94b69_d1": {
+  "nudge": "Think about how many nodes an operation must visit on a path from the root to a leaf.",
+  "step": "The cost of each operation grows with the height, since each level costs one visit. Rule out A: nodes need not hold exactly m keys."
+ },
+ "n_csx06_a379d0_92018f93_d1": {
+  "nudge": "After deletion, find the first node out of balance, then check the child that leans.",
+  "step": "Compute the heights at the root and at its left child. Choose the single rotation that matches the child's lean. Rule out C: node 41 is a leaf, with balance factor 0."
+ },
+ "n_csx06_a379d0_a953a886_d1": {
+  "nudge": "After insertion, find the node whose subtree heights differ by two, then the side the new key is on.",
+  "step": "Compare the heights of the two subtrees at the root, then decide which rotation fits the insertion path. Rule out C: node 85 is only one level out of balance."
+ },
+ "n_csx06_a379d0_b3dcdf4d_d1": {
+  "nudge": "The left child leans left, so a single rotation is enough.",
+  "step": "Work out the new root and where its inner subtree must move. Check the new balance factors. Rule out A: there is no node C here, and that rotation type does not fit a left lean."
+ },
+ "n_csx06_a379d0_c2843b82_d1": {
+  "nudge": "The shape of the insertion decides which pair of rotations is needed.",
+  "step": "Work out what the first rotation does to the shape, and whether the second rotation then fits. Rule out D: RL is the mirror double rotation for the right side."
+ },
+ "n_csx06_a379d0_cadfb51c_d1": {
+  "nudge": "Work out the balance factors after the deletion, starting from the root.",
+  "step": "Compute the heights at the root and its left child. The left child's balance factor decides the rotation. Rule out D: the node 54 stays in the right subtree, so it cannot become the new root."
+ },
+ "n_csx06_a379d0_cb675306_d1": {
+  "nudge": "The child leans right, so a double rotation is needed.",
+  "step": "Work out the middle node that will become the new root. Check the new balance factors after both rotations. Rule out D: RR is a single rotation for a right-side imbalance."
+ },
+ "n_csx06_a379d0_d1babece_d1": {
+  "nudge": "Ask where rebalancing starts after an insertion.",
+  "step": "Walk up from the new leaf and find the first ancestor whose balance factor reaches plus or minus two. Rule out A: the root is rotated only if it is that nearest unbalanced ancestor."
+ },
+ "n_csx06_a379d0_d64fb038_d1": {
+  "nudge": "In an m-way search tree, relate the number of keys in a node to its number of subtree pointers.",
+  "step": "Add one to the number of keys to get the number of subtree pointers."
+ },
+ "n_csx06_a379d0_ee1ca1eb_d1": {
+  "nudge": "When the key has no left subtree, its replacement is the next key in sorted order.",
+  "step": "Look at the right subtree and find the key that comes next in sorted order. Rule out C: the left pointer is null, so there is no subtree there."
+ },
+ "n_csx06_ddd68d_337f28cb_d1": {
+  "nudge": "The code length is the number of edges from the root down to the leaf.",
+  "step": "Build the merges in order, then trace the path from S up to the root."
+ },
+ "n_csx06_ddd68d_36b9a9fd_d1": {
+  "nudge": "Think about which copy of an equal value gets which slot when the scan runs backwards.",
+  "step": "The last copy goes into the highest slot for its value, and each earlier copy goes one slot lower. Rule out D: the decrement is still needed to give each copy its own slot."
+ },
+ "n_csx06_ddd68d_3ffdc008_d1": {
+  "nudge": "Each merge reduces the number of trees by one.",
+  "step": "Subtract the number of merges from the starting number of trees."
+ },
+ "n_csx06_ddd68d_4741f7c5_d1": {
+  "nudge": "The cumulative count at index 3 includes all values up to 3.",
+  "step": "Add the counts for the values 0 to 3."
+ },
+ "n_csx06_ddd68d_54ecbefc_d1": {
+  "nudge": "Think about what each later pass must keep from the earlier one.",
+  "step": "Ask what happens to the order of numbers with equal current digits. Rule out C: every digit is still sorted."
+ },
+ "n_csx06_ddd68d_a7c9a3c9_d1": {
+  "nudge": "Selection sort scans the unsorted part on every pass, whatever the input order.",
+  "step": "Count the comparisons on each pass, which depend only on the list length. Rule out A: skipping swaps does not skip comparisons."
+ },
+ "n_csx06_ddd68d_b2b21e65_d1": {
+  "nudge": "The lower bound is for a specific model of sorting.",
+  "step": "Ask which model the bound covers, and whether counting sort falls inside that model. Rule out A: the bound covers all key types when only comparisons are used."
+ },
+ "n_csx06_ddd68d_c31815a8_d1": {
+  "nudge": "Each merge reduces the number of trees by one.",
+  "step": "Subtract the number of merges done from the starting number of trees."
+ },
+ "n_csx06_ddd68d_ce387e3d_d1": {
+  "nudge": "The bucket index is the floor of the number of buckets times the value.",
+  "step": "Multiply the value by the number of buckets, then take the floor."
+ },
+ "n_csx06_ddd68d_e0b5efb7_d1": {
+  "nudge": "Insertion sort is quadratic when one bucket holds almost everything.",
+  "step": "Ask which input puts all the values into one bucket. Rule out D: two values per bucket is still small."
+ },
+ "n_csx06_ddd68d_e6810916_d1": {
+  "nudge": "The root of the final tree holds the total weight, which equals the sum of the character counts.",
+  "step": "Add up the number of characters in the message, including spaces."
+ },
+ "n_csx06_ddd68d_e883d724_d1": {
+  "nudge": "The cumulative count at index 3 counts all input values up to 3.",
+  "step": "Count the input values that are 3 or less."
+ }
+}

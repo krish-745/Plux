@@ -1,0 +1,2397 @@
+{
+ "course": {
+  "id": "x_owasp_cheatsheets_cheatsheetseries",
+  "name": "OWASP Cheat Sheet Series",
+  "url": null,
+  "licence": null,
+  "item": "owasp_cheatsheets:cheatsheetseries"
+ },
+ "resources": [
+  {
+   "id": "r_400e988bf5c7",
+   "title": "AI Powered Advertising Systems Security Cheat Sheet",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/AI-Powered_Advertising_Systems_Security_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_400e988bf5c7",
+   "covers": [
+    {
+     "skill": "x_prompt_injection",
+     "w": 0.3
+    },
+    {
+     "skill": "x_model_security",
+     "w": 0.3
+    },
+    {
+     "skill": "x_llm_evaluation_guardrails",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_61fa0df50f25",
+   "title": "AI Agent Security Cheat Sheet",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/AI_Agent_Security_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_61fa0df50f25",
+   "covers": [
+    {
+     "skill": "x_prompt_injection",
+     "w": 0.4
+    },
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.3
+    },
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_92f7483b2854",
+   "title": "Authentication Cheat Sheet",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Authentication_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_92f7483b2854",
+   "covers": [
+    {
+     "skill": "password_authentication",
+     "w": 0.6
+    },
+    {
+     "skill": "x_auth_sso",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eea3010f68fc",
+   "title": "Authentication Patterns Cheat Sheet",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Authentication_Patterns_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_eea3010f68fc",
+   "covers": [
+    {
+     "skill": "x_auth_sso",
+     "w": 0.4
+    },
+    {
+     "skill": "x_oauth_2_0",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fb8b6e5c60ed",
+   "title": "Authorization Cheat Sheet",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Authorization_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_fb8b6e5c60ed",
+   "covers": [
+    {
+     "skill": "access_control_models",
+     "w": 0.6
+    },
+    {
+     "skill": "x_auth_security_rbac",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f24f68ec8d30",
+   "title": "Authorization Decisions And Output Handling Cheat Sheet",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Authorization_Decisions_And_Output_Handling_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f24f68ec8d30",
+   "covers": [
+    {
+     "skill": "access_control_models",
+     "w": 0.5
+    },
+    {
+     "skill": "x_auth_security_rbac",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_21c44f4373be",
+   "title": "Authorization Patterns Cheat Sheet",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Authorization_Patterns_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_21c44f4373be",
+   "covers": [
+    {
+     "skill": "access_control_models",
+     "w": 0.5
+    },
+    {
+     "skill": "x_auth_security_rbac",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3bef7efe2175",
+   "title": "Authorization Policy And Data Distribution Cheat Sheet",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Authorization_Policy_And_Data_Distribution_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_3bef7efe2175",
+   "covers": [
+    {
+     "skill": "access_control_models",
+     "w": 0.4
+    },
+    {
+     "skill": "x_auth_security_rbac",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8afd6b7227da",
+   "title": "Authorization Regression Testing Cheat Sheet",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Authorization_Regression_Testing_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_8afd6b7227da",
+   "covers": [
+    {
+     "skill": "x_testing_integration",
+     "w": 0.5
+    },
+    {
+     "skill": "access_control_models",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7a997a70aa9e",
+   "title": "Authorization Testing Automation Cheat Sheet",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Authorization_Testing_Automation_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_7a997a70aa9e",
+   "covers": [
+    {
+     "skill": "x_testing_unit",
+     "w": 0.3
+    },
+    {
+     "skill": "x_testing_integration",
+     "w": 0.3
+    },
+    {
+     "skill": "access_control_models",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8e2feed29bcd",
+   "title": "Bean Validation Cheat Sheet",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Bean_Validation_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_8e2feed29bcd",
+   "covers": [
+    {
+     "skill": "secure_programming",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f26ae8be5b1d",
+   "title": "C Based Toolchain Hardening Cheat Sheet",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/C-Based_Toolchain_Hardening_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f26ae8be5b1d",
+   "covers": [
+    {
+     "skill": "buffer_overflow",
+     "w": 0.5
+    },
+    {
+     "skill": "nonmalicious_program_errors",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_25b927dd92a7",
+   "title": "CI CD Security Cheat Sheet",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/CI_CD_Security_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_25b927dd92a7",
+   "covers": [
+    {
+     "skill": "x_ci_cd_jenkins",
+     "w": 0.4
+    },
+    {
+     "skill": "x_github_actions",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e191eadd3a0c",
+   "title": "Choosing and Using Security Questions Cheat Sheet",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Choosing_and_Using_Security_Questions_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_e191eadd3a0c",
+   "covers": [
+    {
+     "skill": "password_authentication",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_01d29bea9798",
+   "title": "Clickjacking Defense Cheat Sheet",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Clickjacking_Defense_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_01d29bea9798",
+   "covers": [
+    {
+     "skill": "web_vulnerabilities",
+     "w": 0.5
+    },
+    {
+     "skill": "x_web_security_csrf",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4d5e2f4d1c42",
+   "title": "Content Security Policy Cheat Sheet",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Content_Security_Policy_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_4d5e2f4d1c42",
+   "covers": [
+    {
+     "skill": "x_web_security_xss",
+     "w": 0.6
+    },
+    {
+     "skill": "web_vulnerabilities",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_159b9845f76d",
+   "title": "Cookie Theft Mitigation Cheat Sheet",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Cookie_Theft_Mitigation_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_159b9845f76d",
+   "covers": [
+    {
+     "skill": "x_sessions_and_cookies",
+     "w": 0.6
+    },
+    {
+     "skill": "x_token_security",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d3ad6e7fce8b",
+   "title": "Credential Stuffing Prevention Cheat Sheet",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Credential_Stuffing_Prevention_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_d3ad6e7fce8b",
+   "covers": [
+    {
+     "skill": "password_authentication",
+     "w": 0.6
+    },
+    {
+     "skill": "x_owasp_top_10",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dfa755756257",
+   "title": "Cross Site Request Forgery Prevention Cheat Sheet",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_dfa755756257",
+   "covers": [
+    {
+     "skill": "x_web_security_csrf",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e4bbeced6010",
+   "title": "Cross Site Scripting Prevention Cheat Sheet",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_e4bbeced6010",
+   "covers": [
+    {
+     "skill": "x_web_security_xss",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_de48a9c65d23",
+   "title": "Cryptographic Storage Cheat Sheet",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Cryptographic_Storage_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_de48a9c65d23",
+   "covers": [
+    {
+     "skill": "x_symmetric_asymmetric_encryption",
+     "w": 0.5
+    },
+    {
+     "skill": "x_password_hashing",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_118a4e2b9b93",
+   "title": "DOM Clobbering Prevention Cheat Sheet",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/DOM_Clobbering_Prevention_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_118a4e2b9b93",
+   "covers": [
+    {
+     "skill": "x_web_security_xss",
+     "w": 0.5
+    },
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_421639d8a75f",
+   "title": "DOM based XSS Prevention Cheat Sheet",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/DOM_based_XSS_Prevention_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_421639d8a75f",
+   "covers": [
+    {
+     "skill": "x_web_security_xss",
+     "w": 0.6
+    },
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b5ad6125f2f9",
+   "title": "Database Security Cheat Sheet",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Database_Security_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_b5ad6125f2f9",
+   "covers": [
+    {
+     "skill": "x_relational_dbs_postgresql",
+     "w": 0.3
+    },
+    {
+     "skill": "x_relational_dbs_mysql",
+     "w": 0.3
+    },
+    {
+     "skill": "x_sql_injection",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_667446e7c75a",
+   "title": "Denial of Service Cheat Sheet",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Denial_of_Service_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_667446e7c75a",
+   "covers": [
+    {
+     "skill": "network_attacks",
+     "w": 0.5
+    },
+    {
+     "skill": "x_rate_limiter",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f25441070ffc",
+   "title": "Deserialization Cheat Sheet",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Deserialization_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f25441070ffc",
+   "covers": [
+    {
+     "skill": "secure_programming",
+     "w": 0.5
+    },
+    {
+     "skill": "x_owasp_top_10",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1da387ad5249",
+   "title": "Django REST Framework Cheat Sheet",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Django_REST_Framework_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_1da387ad5249",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.6
+    },
+    {
+     "skill": "x_apis_rest",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_389ac1f39b21",
+   "title": "Django Security Cheat Sheet",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Django_Security_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_389ac1f39b21",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.6
+    },
+    {
+     "skill": "x_web_security_csrf",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_135c6f3fa121",
+   "title": "Docker Security Cheat Sheet",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Docker_Security_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_135c6f3fa121",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.7
+    },
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7af692ab5e0b",
+   "title": "DotNet Security Cheat Sheet",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/DotNet_Security_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_7af692ab5e0b",
+   "covers": [
+    {
+     "skill": "x_auth_security_rbac",
+     "w": 0.3
+    },
+    {
+     "skill": "x_password_hashing",
+     "w": 0.3
+    },
+    {
+     "skill": "x_owasp_top_10",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_14314923abd9",
+   "title": "Error Handling Cheat Sheet",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Error_Handling_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_14314923abd9",
+   "covers": [
+    {
+     "skill": "nonmalicious_program_errors",
+     "w": 0.4
+    },
+    {
+     "skill": "secure_programming",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b91e03747d25",
+   "title": "FastAPI Security Cheat Sheet",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/FastAPI_Security_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_b91e03747d25",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.5
+    },
+    {
+     "skill": "x_auth_jwt",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_65f9a85b72e0",
+   "title": "File Upload Cheat Sheet",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/File_Upload_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_65f9a85b72e0",
+   "covers": [
+    {
+     "skill": "secure_programming",
+     "w": 0.6
+    },
+    {
+     "skill": "web_vulnerabilities",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c3cc207d452c",
+   "title": "Forgot Password Cheat Sheet",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Forgot_Password_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_c3cc207d452c",
+   "covers": [
+    {
+     "skill": "password_authentication",
+     "w": 0.6
+    },
+    {
+     "skill": "x_token_security",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6394f44a8afd",
+   "title": "GitHub Actions Security Cheat Sheet",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/GitHub_Actions_Security_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_6394f44a8afd",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f38f2c25ecbb",
+   "title": "GraphQL Cheat Sheet",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/GraphQL_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f38f2c25ecbb",
+   "covers": [
+    {
+     "skill": "x_apis_graphql",
+     "w": 0.6
+    },
+    {
+     "skill": "x_owasp_top_10",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e60bd4a55f52",
+   "title": "HTML5 Security Cheat Sheet",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/HTML5_Security_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_e60bd4a55f52",
+   "covers": [
+    {
+     "skill": "x_web_security_xss",
+     "w": 0.4
+    },
+    {
+     "skill": "web_vulnerabilities",
+     "w": 0.3
+    },
+    {
+     "skill": "x_html_semantics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5c029d7ef322",
+   "title": "HTTP Headers Cheat Sheet",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/HTTP_Headers_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_5c029d7ef322",
+   "covers": [
+    {
+     "skill": "x_http_https",
+     "w": 0.5
+    },
+    {
+     "skill": "web_vulnerabilities",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5475d02d74e8",
+   "title": "HTTP Strict Transport Security Cheat Sheet",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/HTTP_Strict_Transport_Security_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_5475d02d74e8",
+   "covers": [
+    {
+     "skill": "tls_vpn",
+     "w": 0.4
+    },
+    {
+     "skill": "x_cryptography_tls",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8e1f1aeac4b2",
+   "title": "Identity Propagation Patterns Cheat Sheet",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Identity_Propagation_Patterns_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_8e1f1aeac4b2",
+   "covers": [
+    {
+     "skill": "x_auth_jwt",
+     "w": 0.3
+    },
+    {
+     "skill": "x_token_security",
+     "w": 0.3
+    },
+    {
+     "skill": "x_auth_sso",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d1b9bedd6c92",
+   "title": "Infrastructure as Code Security Cheat Sheet",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Infrastructure_as_Code_Security_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_d1b9bedd6c92",
+   "covers": [
+    {
+     "skill": "x_iac_terraform",
+     "w": 0.5
+    },
+    {
+     "skill": "x_iac_cloudformation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_323ac3d1dfa1",
+   "title": "Injection Prevention Cheat Sheet",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Injection_Prevention_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_323ac3d1dfa1",
+   "covers": [
+    {
+     "skill": "x_sql_injection",
+     "w": 0.5
+    },
+    {
+     "skill": "injection_attacks",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_163390e3dcf5",
+   "title": "Input Validation Cheat Sheet",
+   "role": "teach",
+   "ord": 55,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Input_Validation_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_163390e3dcf5",
+   "covers": [
+    {
+     "skill": "secure_programming",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3b0cef632300",
+   "title": "Insecure Direct Object Reference Prevention Cheat Sheet",
+   "role": "teach",
+   "ord": 56,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_3b0cef632300",
+   "covers": [
+    {
+     "skill": "access_control_models",
+     "w": 0.5
+    },
+    {
+     "skill": "x_owasp_top_10",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a604ef065640",
+   "title": "JSON Web Token Cheat Sheet",
+   "role": "teach",
+   "ord": 58,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/JSON_Web_Token_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_a604ef065640",
+   "covers": [
+    {
+     "skill": "x_auth_jwt",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_90fd109b5b16",
+   "title": "JavaScript and TypeScript Security Cheat Sheet",
+   "role": "teach",
+   "ord": 59,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/JavaScript_and_TypeScript_Security_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_90fd109b5b16",
+   "covers": [
+    {
+     "skill": "x_javascript_typescript_closures",
+     "w": 0.3
+    },
+    {
+     "skill": "x_web_security_xss",
+     "w": 0.3
+    },
+    {
+     "skill": "x_type_system",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3029bc380d1c",
+   "title": "Java Security Cheat Sheet",
+   "role": "teach",
+   "ord": 60,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Java_Security_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_3029bc380d1c",
+   "covers": [
+    {
+     "skill": "secure_programming",
+     "w": 0.4
+    },
+    {
+     "skill": "x_spring_boot",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f0bc89eb98a6",
+   "title": "Key Management Cheat Sheet",
+   "role": "teach",
+   "ord": 61,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Key_Management_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f0bc89eb98a6",
+   "covers": [
+    {
+     "skill": "x_symmetric_asymmetric_encryption",
+     "w": 0.4
+    },
+    {
+     "skill": "secret_key_distribution",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_281bf8f004b4",
+   "title": "Kubernetes Security Cheat Sheet",
+   "role": "teach",
+   "ord": 62,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Kubernetes_Security_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_281bf8f004b4",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bd7fce6f73ce",
+   "title": "LDAP Injection Prevention Cheat Sheet",
+   "role": "teach",
+   "ord": 63,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/LDAP_Injection_Prevention_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_bd7fce6f73ce",
+   "covers": [
+    {
+     "skill": "injection_attacks",
+     "w": 0.6
+    },
+    {
+     "skill": "x_sql_injection",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0665203bd28c",
+   "title": "LLM Prompt Injection Prevention Cheat Sheet",
+   "role": "teach",
+   "ord": 64,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_0665203bd28c",
+   "covers": [
+    {
+     "skill": "x_prompt_injection",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a63cdcff46b9",
+   "title": "Laravel Cheat Sheet",
+   "role": "teach",
+   "ord": 65,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Laravel_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_a63cdcff46b9",
+   "covers": [
+    {
+     "skill": "secure_programming",
+     "w": 0.4
+    },
+    {
+     "skill": "x_web_security_csrf",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_55ed0b4e9b2a",
+   "title": "Logging Cheat Sheet",
+   "role": "teach",
+   "ord": 67,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Logging_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_55ed0b4e9b2a",
+   "covers": [
+    {
+     "skill": "x_observability_logging",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3cf39e97ae23",
+   "title": "Logging Vocabulary Cheat Sheet",
+   "role": "teach",
+   "ord": 68,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Logging_Vocabulary_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_3cf39e97ae23",
+   "covers": [
+    {
+     "skill": "x_observability_logging",
+     "w": 0.7
+    },
+    {
+     "skill": "x_log_analysis",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a828ace86c4a",
+   "title": "MCP Security Cheat Sheet",
+   "role": "teach",
+   "ord": 69,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/MCP_Security_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_a828ace86c4a",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.6
+    },
+    {
+     "skill": "x_prompt_injection",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f325d48b32fd",
+   "title": "Mass Assignment Cheat Sheet",
+   "role": "teach",
+   "ord": 70,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Mass_Assignment_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f325d48b32fd",
+   "covers": [
+    {
+     "skill": "secure_programming",
+     "w": 0.6
+    },
+    {
+     "skill": "x_owasp_top_10",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8536aca65d33",
+   "title": "Microservices Security Cheat Sheet",
+   "role": "teach",
+   "ord": 72,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Microservices_Security_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_8536aca65d33",
+   "covers": [
+    {
+     "skill": "x_api_gateway",
+     "w": 0.4
+    },
+    {
+     "skill": "x_auth_jwt",
+     "w": 0.3
+    },
+    {
+     "skill": "access_control_models",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5b1c32dd2b10",
+   "title": "Microservices based Security Arch Doc Cheat Sheet",
+   "role": "teach",
+   "ord": 73,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Microservices_based_Security_Arch_Doc_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_5b1c32dd2b10",
+   "covers": [
+    {
+     "skill": "x_api_gateway",
+     "w": 0.3
+    },
+    {
+     "skill": "x_service_discovery",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9a7897fb9589",
+   "title": "Mobile Application Security Cheat Sheet",
+   "role": "teach",
+   "ord": 74,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Mobile_Application_Security_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_9a7897fb9589",
+   "covers": [
+    {
+     "skill": "mobile_security",
+     "w": 0.5
+    },
+    {
+     "skill": "x_android_kotlin",
+     "w": 0.2
+    },
+    {
+     "skill": "x_ios_swift",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b546aa45feef",
+   "title": "Multi Tenant Security Cheat Sheet",
+   "role": "teach",
+   "ord": 75,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_b546aa45feef",
+   "covers": [
+    {
+     "skill": "access_control_models",
+     "w": 0.4
+    },
+    {
+     "skill": "x_auth_security_rbac",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bbf2b294a9b9",
+   "title": "Multifactor Authentication Cheat Sheet",
+   "role": "teach",
+   "ord": 76,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Multifactor_Authentication_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_bbf2b294a9b9",
+   "covers": [
+    {
+     "skill": "password_authentication",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dcac7ea438e5",
+   "title": "Network Segmentation Cheat Sheet",
+   "role": "teach",
+   "ord": 78,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Network_Segmentation_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_dcac7ea438e5",
+   "covers": [
+    {
+     "skill": "firewalls_ids",
+     "w": 0.5
+    },
+    {
+     "skill": "network_attacks",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f69020ede466",
+   "title": "Nextjs Security Cheat Sheet",
+   "role": "teach",
+   "ord": 79,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Nextjs_Security_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f69020ede466",
+   "covers": [
+    {
+     "skill": "x_react_next_js_routing",
+     "w": 0.4
+    },
+    {
+     "skill": "x_ssr_ssg",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_01388cb77bda",
+   "title": "NoSQL Security Cheat Sheet",
+   "role": "teach",
+   "ord": 80,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/NoSQL_Security_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_01388cb77bda",
+   "covers": [
+    {
+     "skill": "x_nosql_mongodb",
+     "w": 0.4
+    },
+    {
+     "skill": "x_nosql_redis",
+     "w": 0.3
+    },
+    {
+     "skill": "injection_attacks",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0f6e11609574",
+   "title": "NodeJS Docker Cheat Sheet",
+   "role": "teach",
+   "ord": 81,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/NodeJS_Docker_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_0f6e11609574",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.6
+    },
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3c0685966f5e",
+   "title": "Nodejs Security Cheat Sheet",
+   "role": "teach",
+   "ord": 82,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Nodejs_Security_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_3c0685966f5e",
+   "covers": [
+    {
+     "skill": "x_node_js_express",
+     "w": 0.6
+    },
+    {
+     "skill": "x_owasp_top_10",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cd31d4f3adb8",
+   "title": "OAuth2 Cheat Sheet",
+   "role": "teach",
+   "ord": 83,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/OAuth2_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_cd31d4f3adb8",
+   "covers": [
+    {
+     "skill": "x_oauth_2_0",
+     "w": 0.7
+    },
+    {
+     "skill": "x_token_security",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b497005071ae",
+   "title": "OS Command Injection Defense Cheat Sheet",
+   "role": "teach",
+   "ord": 84,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_b497005071ae",
+   "covers": [
+    {
+     "skill": "injection_attacks",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e880e38449f2",
+   "title": "PHP Configuration Cheat Sheet",
+   "role": "teach",
+   "ord": 85,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/PHP_Configuration_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_e880e38449f2",
+   "covers": [
+    {
+     "skill": "x_sessions_and_cookies",
+     "w": 0.4
+    },
+    {
+     "skill": "x_owasp_top_10",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_09d7dd74c9e9",
+   "title": "Passkey Security Cheat Sheet",
+   "role": "teach",
+   "ord": 86,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Passkey_Security_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_09d7dd74c9e9",
+   "covers": [
+    {
+     "skill": "password_authentication",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5004d1ead2df",
+   "title": "Password Storage Cheat Sheet",
+   "role": "teach",
+   "ord": 87,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Password_Storage_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_5004d1ead2df",
+   "covers": [
+    {
+     "skill": "x_password_hashing",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b77199d0bc3c",
+   "title": "Pinning Cheat Sheet",
+   "role": "teach",
+   "ord": 88,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Pinning_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_b77199d0bc3c",
+   "covers": [
+    {
+     "skill": "pki_certificates",
+     "w": 0.5
+    },
+    {
+     "skill": "tls_vpn",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_32fe63596ec1",
+   "title": "Post Quantum Cryptography Cheat Sheet",
+   "role": "teach",
+   "ord": 89,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Post_Quantum_Cryptography_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_32fe63596ec1",
+   "covers": [
+    {
+     "skill": "public_key_basics",
+     "w": 0.6
+    },
+    {
+     "skill": "x_symmetric_asymmetric_encryption",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_468f9279555b",
+   "title": "Prototype Pollution Prevention Cheat Sheet",
+   "role": "teach",
+   "ord": 90,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Prototype_Pollution_Prevention_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_468f9279555b",
+   "covers": [
+    {
+     "skill": "secure_programming",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_273a906037e6",
+   "title": "Query Parameterization Cheat Sheet",
+   "role": "teach",
+   "ord": 91,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Query_Parameterization_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_273a906037e6",
+   "covers": [
+    {
+     "skill": "x_sql_injection",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_254b97ab31a7",
+   "title": "RAG Security Cheat Sheet",
+   "role": "teach",
+   "ord": 92,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/RAG_Security_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_254b97ab31a7",
+   "covers": [
+    {
+     "skill": "retrieval_augmented_generation",
+     "w": 0.4
+    },
+    {
+     "skill": "x_prompt_injection",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c6fee32563e2",
+   "title": "REST Assessment Cheat Sheet",
+   "role": "teach",
+   "ord": 93,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/REST_Assessment_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_c6fee32563e2",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3e2959541004",
+   "title": "REST Security Cheat Sheet",
+   "role": "teach",
+   "ord": 94,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/REST_Security_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_3e2959541004",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.7
+    },
+    {
+     "skill": "x_owasp_top_10",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6d34c17d19cd",
+   "title": "Ruby on Rails Cheat Sheet",
+   "role": "teach",
+   "ord": 95,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Ruby_on_Rails_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_6d34c17d19cd",
+   "covers": [
+    {
+     "skill": "injection_attacks",
+     "w": 0.4
+    },
+    {
+     "skill": "web_vulnerabilities",
+     "w": 0.3
+    },
+    {
+     "skill": "x_owasp_top_10",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3653eed28e7f",
+   "title": "SAML Security Cheat Sheet",
+   "role": "teach",
+   "ord": 96,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/SAML_Security_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_3653eed28e7f",
+   "covers": [
+    {
+     "skill": "x_auth_sso",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6c377eef9580",
+   "title": "SQL Injection Prevention Cheat Sheet",
+   "role": "teach",
+   "ord": 97,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_6c377eef9580",
+   "covers": [
+    {
+     "skill": "x_sql_injection",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4d12328a5c39",
+   "title": "Secure AI Model Ops Cheat Sheet",
+   "role": "teach",
+   "ord": 99,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Secure_AI_Model_Ops_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_4d12328a5c39",
+   "covers": [
+    {
+     "skill": "x_model_security",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_214194a8b9f2",
+   "title": "Secure Code Review Cheat Sheet",
+   "role": "teach",
+   "ord": 101,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Secure_Code_Review_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_214194a8b9f2",
+   "covers": [
+    {
+     "skill": "coding_standards_reviews",
+     "w": 0.6
+    },
+    {
+     "skill": "secure_programming",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cfd23149653b",
+   "title": "Server Side Request Forgery Prevention Cheat Sheet",
+   "role": "teach",
+   "ord": 105,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_cfd23149653b",
+   "covers": [
+    {
+     "skill": "x_owasp_top_10",
+     "w": 0.4
+    },
+    {
+     "skill": "web_vulnerabilities",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bc2f45482f97",
+   "title": "Server Side Template Injection Prevention Cheat Sheet",
+   "role": "teach",
+   "ord": 106,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Server_Side_Template_Injection_Prevention_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_bc2f45482f97",
+   "covers": [
+    {
+     "skill": "injection_attacks",
+     "w": 0.7
+    },
+    {
+     "skill": "web_vulnerabilities",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_81deb3d319d9",
+   "title": "Serverless FaaS Security Cheat Sheet",
+   "role": "teach",
+   "ord": 107,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Serverless_FaaS_Security_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_81deb3d319d9",
+   "covers": [
+    {
+     "skill": "x_cloud_lambda",
+     "w": 0.7
+    },
+    {
+     "skill": "x_cloud_iam",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f4350da6e292",
+   "title": "Session Management Cheat Sheet",
+   "role": "teach",
+   "ord": 108,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Session_Management_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f4350da6e292",
+   "covers": [
+    {
+     "skill": "x_sessions_and_cookies",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a5de3b44e984",
+   "title": "Subdomain Takeover Prevention Cheat Sheet",
+   "role": "teach",
+   "ord": 110,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Subdomain_Takeover_Prevention_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_a5de3b44e984",
+   "covers": [
+    {
+     "skill": "x_computer_networks_dns",
+     "w": 0.5
+    },
+    {
+     "skill": "web_vulnerabilities",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5ba4d5ea7620",
+   "title": "Symfony Cheat Sheet",
+   "role": "teach",
+   "ord": 111,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Symfony_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_5ba4d5ea7620",
+   "covers": [
+    {
+     "skill": "web_vulnerabilities",
+     "w": 0.5
+    },
+    {
+     "skill": "x_sessions_and_cookies",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2fe93a65dc1f",
+   "title": "Third Party Javascript Management Cheat Sheet",
+   "role": "teach",
+   "ord": 113,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Third_Party_Javascript_Management_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_2fe93a65dc1f",
+   "covers": [
+    {
+     "skill": "web_vulnerabilities",
+     "w": 0.5
+    },
+    {
+     "skill": "x_web_security_xss",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5102d1557d58",
+   "title": "Threat Modeling Cheat Sheet",
+   "role": "teach",
+   "ord": 115,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Threat_Modeling_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_5102d1557d58",
+   "covers": [
+    {
+     "skill": "risk_analysis",
+     "w": 0.6
+    },
+    {
+     "skill": "threat_attack_taxonomy",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_27d189554452",
+   "title": "Transaction Authorization Cheat Sheet",
+   "role": "teach",
+   "ord": 116,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Transaction_Authorization_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_27d189554452",
+   "covers": [
+    {
+     "skill": "password_authentication",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9ee01542698c",
+   "title": "Transport Layer Security Cheat Sheet",
+   "role": "teach",
+   "ord": 118,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Transport_Layer_Security_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_9ee01542698c",
+   "covers": [
+    {
+     "skill": "tls_vpn",
+     "w": 0.6
+    },
+    {
+     "skill": "tls_handshake_detail",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e9cc4acd0ed7",
+   "title": "Unvalidated Redirects and Forwards Cheat Sheet",
+   "role": "teach",
+   "ord": 119,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_e9cc4acd0ed7",
+   "covers": [
+    {
+     "skill": "web_vulnerabilities",
+     "w": 0.5
+    },
+    {
+     "skill": "x_owasp_top_10",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_95ff00890c3b",
+   "title": "User Privacy Protection Cheat Sheet",
+   "role": "teach",
+   "ord": 120,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/User_Privacy_Protection_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_95ff00890c3b",
+   "covers": [
+    {
+     "skill": "internet_app_privacy",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6f3d90952b5f",
+   "title": "Virtual Patching Cheat Sheet",
+   "role": "teach",
+   "ord": 122,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Virtual_Patching_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_6f3d90952b5f",
+   "covers": [
+    {
+     "skill": "firewalls_ids",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f4fb80c64c2e",
+   "title": "WebSocket Security Cheat Sheet",
+   "role": "teach",
+   "ord": 125,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/WebSocket_Security_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f4fb80c64c2e",
+   "covers": [
+    {
+     "skill": "x_http_https",
+     "w": 0.3
+    },
+    {
+     "skill": "web_vulnerabilities",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a88a240f071b",
+   "title": "Web Cache Security Cheat Sheet",
+   "role": "teach",
+   "ord": 126,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Web_Cache_Security_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_a88a240f071b",
+   "covers": [
+    {
+     "skill": "x_cdn_edge_caching",
+     "w": 0.5
+    },
+    {
+     "skill": "web_vulnerabilities",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ea2a622da639",
+   "title": "Web Frontend Security Cheat Sheet",
+   "role": "teach",
+   "ord": 127,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Web_Frontend_Security_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_ea2a622da639",
+   "covers": [
+    {
+     "skill": "web_vulnerabilities",
+     "w": 0.6
+    },
+    {
+     "skill": "x_web_security_xss",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0dff0e10cb80",
+   "title": "Web Service Security Cheat Sheet",
+   "role": "teach",
+   "ord": 128,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Web_Service_Security_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_0dff0e10cb80",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.4
+    },
+    {
+     "skill": "tls_vpn",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fc4ceeef8e5a",
+   "title": "Webhook Security Cheat Sheet",
+   "role": "teach",
+   "ord": 129,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Webhook_Security_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_fc4ceeef8e5a",
+   "covers": [
+    {
+     "skill": "hmac",
+     "w": 0.5
+    },
+    {
+     "skill": "x_apis_rest",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_db5d986c1efb",
+   "title": "Workload Identity Federation Cheat Sheet",
+   "role": "teach",
+   "ord": 130,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/Workload_Identity_Federation_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_db5d986c1efb",
+   "covers": [
+    {
+     "skill": "x_cloud_iam",
+     "w": 0.5
+    },
+    {
+     "skill": "x_github_actions",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9363b0048b47",
+   "title": "XML External Entity Prevention Cheat Sheet",
+   "role": "teach",
+   "ord": 131,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_9363b0048b47",
+   "covers": [
+    {
+     "skill": "injection_attacks",
+     "w": 0.4
+    },
+    {
+     "skill": "x_owasp_top_10",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8c559909d5d5",
+   "title": "XPath Injection Prevention Cheat Sheet",
+   "role": "teach",
+   "ord": 133,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/XPath_Injection_Prevention_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_8c559909d5d5",
+   "covers": [
+    {
+     "skill": "injection_attacks",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_191b32475670",
+   "title": "gRPC Security Cheat Sheet",
+   "role": "teach",
+   "ord": 137,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/gRPC_Security_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_191b32475670",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.8
+    },
+    {
+     "skill": "tls_vpn",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7e298e2905c7",
+   "title": "XSS Filter Evasion Cheat Sheet",
+   "role": "teach",
+   "ord": 134,
+   "url": "https://github.com/OWASP/CheatSheetSeries/blob/ca7f2af5e2f963ac97abc9d3f41b140c2f3f2f07/cheatsheets/XSS_Filter_Evasion_Cheat_Sheet.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_7e298e2905c7",
+   "covers": [
+    {
+     "skill": "x_web_security_xss",
+     "w": 0.8
+    },
+    {
+     "skill": "web_vulnerabilities",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

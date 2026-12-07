@@ -1,0 +1,277 @@
+{
+ "course_id": "HSX38",
+ "course_name": "History of Economic Thought",
+ "course_type": "Core",
+ "semester": 3,
+ "ltpc": "3-0-0-3",
+ "credits": 3,
+ "topics": [
+  {
+   "id": "medieval_mercantilist_thought",
+   "name": "Economic thought of the Middle Ages and Mercantilism",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "medieval_just_price",
+     "name": "The scholastic doctrine of the just price",
+     "source": "inferred"
+    },
+    {
+     "id": "mercantilist_bullionism_trade_balance",
+     "name": "Bullionism and the balance of trade",
+     "source": "syllabus"
+    },
+    {
+     "id": "mercantilist_state_regulation",
+     "name": "Mercantilist state regulation: protection and colonial trade",
+     "source": "inferred"
+    },
+    {
+     "id": "list_infant_industry",
+     "name": "List's national system and infant-industry protection",
+     "source": "inferred",
+     "requires": [
+      "mercantilist_state_regulation"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "money_petty_physiocrats",
+   "name": "Theories of money, Petty and the Physiocrats",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "quantity_theory_money",
+     "name": "The quantity theory of money and the price level",
+     "source": "syllabus"
+    },
+    {
+     "id": "petty_political_arithmetic",
+     "name": "Petty's political arithmetic and the origins of political economy",
+     "source": "syllabus"
+    },
+    {
+     "id": "quesnay_tableau_economique",
+     "name": "Quesnay's Tableau économique and the produit net",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "smith_value_growth_distribution",
+   "name": "Adam Smith I and II: value, growth and distribution",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "smith_labour_measure_value",
+     "name": "Labour as the measure of value",
+     "source": "syllabus"
+    },
+    {
+     "id": "smith_diamond_water",
+     "name": "The diamond-water paradox: value in use and value in exchange",
+     "source": "inferred",
+     "requires": [
+      "smith_labour_measure_value"
+     ]
+    },
+    {
+     "id": "smith_division_of_labour",
+     "name": "Division of labour and the growth of wealth",
+     "source": "syllabus"
+    },
+    {
+     "id": "smith_natural_incomes",
+     "name": "Wages, profits and rent as the natural incomes",
+     "source": "syllabus",
+     "requires": [
+      "smith_labour_measure_value"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "smith_ideology_state",
+   "name": "Adam Smith III: political economy and ideology",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "smith_invisible_hand",
+     "name": "The invisible hand and natural liberty",
+     "source": "inferred"
+    },
+    {
+     "id": "smith_role_of_state",
+     "name": "The state's role in a commercial society",
+     "source": "inferred",
+     "requires": [
+      "smith_invisible_hand"
+     ]
+    },
+    {
+     "id": "smith_moral_sentiments",
+     "name": "Sympathy and self-interest in Smith's moral philosophy",
+     "source": "inferred"
+    }
+   ]
+  },
+  {
+   "id": "malthus_ricardo_population_value_gluts",
+   "name": "Malthus and Ricardo: population, value and gluts",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "malthus_population_principle",
+     "name": "Malthus's population principle: geometric growth and arithmetic food",
+     "source": "syllabus"
+    },
+    {
+     "id": "ricardo_diminishing_returns_rent",
+     "name": "Diminishing returns and Ricardian differential rent",
+     "source": "syllabus"
+    },
+    {
+     "id": "ricardo_falling_profit",
+     "name": "Wages, profits and the falling rate of profit in Ricardo",
+     "source": "syllabus",
+     "requires": [
+      "ricardo_diminishing_returns_rent"
+     ]
+    },
+    {
+     "id": "say_law_gluts",
+     "name": "Say's law and the possibility of general gluts",
+     "source": "syllabus"
+    },
+    {
+     "id": "ricardo_comparative_advantage",
+     "name": "Ricardo's comparative advantage and the case for free trade",
+     "source": "inferred"
+    }
+   ]
+  },
+  {
+   "id": "marx_value_accumulation_crises",
+   "name": "Karl Marx: value, accumulation and crises",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "marx_surplus_value",
+     "name": "Surplus value and the rate of exploitation",
+     "source": "syllabus"
+    },
+    {
+     "id": "marx_organic_composition",
+     "name": "Organic composition of capital and the falling rate of profit",
+     "source": "inferred",
+     "requires": [
+      "marx_surplus_value"
+     ]
+    },
+    {
+     "id": "marx_reproduction_schemes",
+     "name": "Simple and expanded reproduction schemes",
+     "source": "syllabus"
+    },
+    {
+     "id": "marx_crises",
+     "name": "Crises from disproportion and underconsumption",
+     "source": "syllabus",
+     "requires": [
+      "marx_reproduction_schemes"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "marginal_revolution_equilibrium",
+   "name": "The marginal revolution and general equilibrium",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "marginal_utility_subjective_value",
+     "name": "Diminishing marginal utility and subjective value",
+     "source": "syllabus"
+    },
+    {
+     "id": "walras_general_equilibrium",
+     "name": "Walrasian general equilibrium across all markets",
+     "source": "syllabus",
+     "requires": [
+      "marginal_utility_subjective_value"
+     ]
+    },
+    {
+     "id": "pareto_efficiency",
+     "name": "Pareto efficiency and optimal allocation",
+     "source": "syllabus",
+     "requires": [
+      "walras_general_equilibrium"
+     ]
+    },
+    {
+     "id": "time_preference_interest",
+     "name": "Böhm-Bawerk and Fisher: the time-preference theory of interest",
+     "source": "inferred",
+     "requires": [
+      "marginal_utility_subjective_value"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "marshall_partial_equilibrium_institutionalism",
+   "name": "Partial equilibrium: Marshall and American institutionalism",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "marshall_supply_demand",
+     "name": "Partial equilibrium: supply and demand in one market",
+     "source": "syllabus"
+    },
+    {
+     "id": "marshall_time_periods",
+     "name": "Short-run and long-run equilibrium",
+     "source": "inferred",
+     "requires": [
+      "marshall_supply_demand"
+     ]
+    },
+    {
+     "id": "institutionalism_habits_institutions",
+     "name": "Institutional economics: behaviour shaped by habits and institutions",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "keynes_revolution_after_keynes",
+   "name": "John Maynard Keynes and economic theory after Keynes",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "keynes_effective_demand",
+     "name": "Effective demand and underemployment equilibrium",
+     "source": "syllabus"
+    },
+    {
+     "id": "keynes_liquidity_preference",
+     "name": "Liquidity preference and the rate of interest",
+     "source": "inferred",
+     "requires": [
+      "keynes_effective_demand"
+     ]
+    },
+    {
+     "id": "post_keynes_neoclassical_synthesis",
+     "name": "The neoclassical synthesis of Keynes and classical theory",
+     "source": "syllabus",
+     "requires": [
+      "keynes_effective_demand"
+     ]
+    }
+   ]
+  }
+ ]
+}

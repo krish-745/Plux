@@ -1,0 +1,946 @@
+{
+ "course": {
+  "id": "x_sentence_transformers_docs_sentence_transformers",
+  "name": "Sentence-Transformers documentation",
+  "url": null,
+  "licence": null,
+  "item": "sentence_transformers_docs:sentence-transformers"
+ },
+ "resources": [
+  {
+   "id": "r_ed557c58c54d",
+   "title": "loss overview",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/huggingface/sentence-transformers/blob/688fd663e7b242f41f3f62296d08c69937efeb00/docs/cross_encoder/loss_overview.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ed557c58c54d",
+   "covers": [
+    {
+     "skill": "x_loss_functions",
+     "w": 0.4
+    },
+    {
+     "skill": "x_sentence_embeddings",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a74af9384351",
+   "title": "pretrained models",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/huggingface/sentence-transformers/blob/688fd663e7b242f41f3f62296d08c69937efeb00/docs/cross_encoder/pretrained_models.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a74af9384351",
+   "covers": [
+    {
+     "skill": "x_sentence_embeddings",
+     "w": 0.5
+    },
+    {
+     "skill": "x_hugging_face_transformers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ff8adc689a51",
+   "title": "training overview",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/huggingface/sentence-transformers/blob/688fd663e7b242f41f3f62296d08c69937efeb00/docs/cross_encoder/training_overview.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ff8adc689a51",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.5
+    },
+    {
+     "skill": "x_sentence_embeddings",
+     "w": 0.3
+    },
+    {
+     "skill": "x_transfer_learning",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d008133bf57d",
+   "title": "custom models",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/huggingface/sentence-transformers/blob/688fd663e7b242f41f3f62296d08c69937efeb00/docs/cross_encoder/usage/custom_models.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d008133bf57d",
+   "covers": [
+    {
+     "skill": "x_hugging_face_transformers",
+     "w": 0.5
+    },
+    {
+     "skill": "x_sentence_embeddings",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_88c45cbb674e",
+   "title": "efficiency",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/huggingface/sentence-transformers/blob/688fd663e7b242f41f3f62296d08c69937efeb00/docs/cross_encoder/usage/efficiency.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_88c45cbb674e",
+   "covers": [
+    {
+     "skill": "x_model_serving_onnx",
+     "w": 0.5
+    },
+    {
+     "skill": "x_sentence_embeddings",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ac07136e4118",
+   "title": "usage",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/huggingface/sentence-transformers/blob/688fd663e7b242f41f3f62296d08c69937efeb00/docs/cross_encoder/usage/usage.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ac07136e4118",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.6
+    },
+    {
+     "skill": "x_sentence_embeddings",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4a03a46a0578",
+   "title": "input formats",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/huggingface/sentence-transformers/blob/688fd663e7b242f41f3f62296d08c69937efeb00/docs/input_formats.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4a03a46a0578",
+   "covers": [
+    {
+     "skill": "x_sentence_embeddings",
+     "w": 0.5
+    },
+    {
+     "skill": "x_hugging_face_transformers",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7aec42fc56a3",
+   "title": "loss overview",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/huggingface/sentence-transformers/blob/688fd663e7b242f41f3f62296d08c69937efeb00/docs/multi_vector_encoder/loss_overview.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7aec42fc56a3",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.4
+    },
+    {
+     "skill": "x_loss_functions",
+     "w": 0.3
+    },
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_66ac655fd8aa",
+   "title": "pretrained models",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/huggingface/sentence-transformers/blob/688fd663e7b242f41f3f62296d08c69937efeb00/docs/multi_vector_encoder/pretrained_models.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_66ac655fd8aa",
+   "covers": [
+    {
+     "skill": "x_sentence_embeddings",
+     "w": 0.4
+    },
+    {
+     "skill": "x_hugging_face_transformers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6270c0fe2aba",
+   "title": "training overview",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/huggingface/sentence-transformers/blob/688fd663e7b242f41f3f62296d08c69937efeb00/docs/multi_vector_encoder/training_overview.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6270c0fe2aba",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.5
+    },
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_36a7bcb28802",
+   "title": "custom models",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/huggingface/sentence-transformers/blob/688fd663e7b242f41f3f62296d08c69937efeb00/docs/multi_vector_encoder/usage/custom_models.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_36a7bcb28802",
+   "covers": [
+    {
+     "skill": "x_hugging_face_transformers",
+     "w": 0.4
+    },
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7dc74cdf3e8a",
+   "title": "efficiency",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/huggingface/sentence-transformers/blob/688fd663e7b242f41f3f62296d08c69937efeb00/docs/multi_vector_encoder/usage/efficiency.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7dc74cdf3e8a",
+   "covers": [
+    {
+     "skill": "x_model_serving_onnx",
+     "w": 0.5
+    },
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d6983e122c6f",
+   "title": "kernels",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/huggingface/sentence-transformers/blob/688fd663e7b242f41f3f62296d08c69937efeb00/docs/multi_vector_encoder/usage/kernels.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d6983e122c6f",
+   "covers": [
+    {
+     "skill": "x_gpu_utilization",
+     "w": 0.6
+    },
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dbe5148c78d9",
+   "title": "usage",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/huggingface/sentence-transformers/blob/688fd663e7b242f41f3f62296d08c69937efeb00/docs/multi_vector_encoder/usage/usage.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_dbe5148c78d9",
+   "covers": [
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.4
+    },
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.3
+    },
+    {
+     "skill": "x_sentence_embeddings",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6d31e096ed8e",
+   "title": "ce msmarco",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://github.com/huggingface/sentence-transformers/blob/688fd663e7b242f41f3f62296d08c69937efeb00/docs/pretrained-models/ce-msmarco.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6d31e096ed8e",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.5
+    },
+    {
+     "skill": "x_hugging_face_transformers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1b765c25c394",
+   "title": "dpr",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/huggingface/sentence-transformers/blob/688fd663e7b242f41f3f62296d08c69937efeb00/docs/pretrained-models/dpr.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1b765c25c394",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.4
+    },
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eeb25ea04d5f",
+   "title": "msmarco v1",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/huggingface/sentence-transformers/blob/688fd663e7b242f41f3f62296d08c69937efeb00/docs/pretrained-models/msmarco-v1.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_eeb25ea04d5f",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.4
+    },
+    {
+     "skill": "x_sentence_embeddings",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c68349a1cd85",
+   "title": "msmarco v2",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/huggingface/sentence-transformers/blob/688fd663e7b242f41f3f62296d08c69937efeb00/docs/pretrained-models/msmarco-v2.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c68349a1cd85",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.4
+    },
+    {
+     "skill": "x_sentence_embeddings",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1ebd248e36d0",
+   "title": "msmarco v3",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://github.com/huggingface/sentence-transformers/blob/688fd663e7b242f41f3f62296d08c69937efeb00/docs/pretrained-models/msmarco-v3.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1ebd248e36d0",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.4
+    },
+    {
+     "skill": "x_sentence_embeddings",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_def016ad0efa",
+   "title": "msmarco v5",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://github.com/huggingface/sentence-transformers/blob/688fd663e7b242f41f3f62296d08c69937efeb00/docs/pretrained-models/msmarco-v5.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_def016ad0efa",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.4
+    },
+    {
+     "skill": "x_sentence_embeddings",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e98d62e37636",
+   "title": "nli models",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://github.com/huggingface/sentence-transformers/blob/688fd663e7b242f41f3f62296d08c69937efeb00/docs/pretrained-models/nli-models.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e98d62e37636",
+   "covers": [
+    {
+     "skill": "x_sentence_embeddings",
+     "w": 0.5
+    },
+    {
+     "skill": "x_nlp_tasks_classification",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bc17af5fc9e2",
+   "title": "nq v1",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://github.com/huggingface/sentence-transformers/blob/688fd663e7b242f41f3f62296d08c69937efeb00/docs/pretrained-models/nq-v1.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_bc17af5fc9e2",
+   "covers": [
+    {
+     "skill": "question_answering",
+     "w": 0.4
+    },
+    {
+     "skill": "x_sentence_embeddings",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ece62fdbc6ea",
+   "title": "sts models",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/huggingface/sentence-transformers/blob/688fd663e7b242f41f3f62296d08c69937efeb00/docs/pretrained-models/sts-models.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ece62fdbc6ea",
+   "covers": [
+    {
+     "skill": "x_sentence_embeddings",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_34b71e39bea5",
+   "title": "wikipedia sections models",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://github.com/huggingface/sentence-transformers/blob/688fd663e7b242f41f3f62296d08c69937efeb00/docs/pretrained-models/wikipedia-sections-models.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_34b71e39bea5",
+   "covers": [
+    {
+     "skill": "x_sentence_embeddings",
+     "w": 0.4
+    },
+    {
+     "skill": "x_loss_functions",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4235ef5aab11",
+   "title": "quickstart",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://github.com/huggingface/sentence-transformers/blob/688fd663e7b242f41f3f62296d08c69937efeb00/docs/quickstart.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4235ef5aab11",
+   "covers": [
+    {
+     "skill": "x_sentence_embeddings",
+     "w": 0.5
+    },
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8836a167c90a",
+   "title": "dataset overview",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://github.com/huggingface/sentence-transformers/blob/688fd663e7b242f41f3f62296d08c69937efeb00/docs/sentence_transformer/dataset_overview.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8836a167c90a",
+   "covers": [
+    {
+     "skill": "x_sentence_embeddings",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fb25bfe0b686",
+   "title": "loss overview",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://github.com/huggingface/sentence-transformers/blob/688fd663e7b242f41f3f62296d08c69937efeb00/docs/sentence_transformer/loss_overview.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_fb25bfe0b686",
+   "covers": [
+    {
+     "skill": "x_loss_functions",
+     "w": 0.5
+    },
+    {
+     "skill": "x_sentence_embeddings",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e4524fbac3ff",
+   "title": "pretrained models",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://github.com/huggingface/sentence-transformers/blob/688fd663e7b242f41f3f62296d08c69937efeb00/docs/sentence_transformer/pretrained_models.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e4524fbac3ff",
+   "covers": [
+    {
+     "skill": "x_sentence_embeddings",
+     "w": 0.4
+    },
+    {
+     "skill": "x_hugging_face_transformers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a96f2adfe045",
+   "title": "distributed",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://github.com/huggingface/sentence-transformers/blob/688fd663e7b242f41f3f62296d08c69937efeb00/docs/sentence_transformer/training/distributed.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a96f2adfe045",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dc953935120d",
+   "title": "training overview",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://github.com/huggingface/sentence-transformers/blob/688fd663e7b242f41f3f62296d08c69937efeb00/docs/sentence_transformer/training_overview.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_dc953935120d",
+   "covers": [
+    {
+     "skill": "x_sentence_embeddings",
+     "w": 0.4
+    },
+    {
+     "skill": "x_transfer_learning",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c349c80310cd",
+   "title": "custom models",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://github.com/huggingface/sentence-transformers/blob/688fd663e7b242f41f3f62296d08c69937efeb00/docs/sentence_transformer/usage/custom_models.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c349c80310cd",
+   "covers": [
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.5
+    },
+    {
+     "skill": "x_sentence_embeddings",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a5f0753f86c2",
+   "title": "efficiency",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://github.com/huggingface/sentence-transformers/blob/688fd663e7b242f41f3f62296d08c69937efeb00/docs/sentence_transformer/usage/efficiency.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a5f0753f86c2",
+   "covers": [
+    {
+     "skill": "x_model_serving_onnx",
+     "w": 0.4
+    },
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.3
+    },
+    {
+     "skill": "x_sentence_embeddings",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dde04efbf244",
+   "title": "mteb evaluation",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://github.com/huggingface/sentence-transformers/blob/688fd663e7b242f41f3f62296d08c69937efeb00/docs/sentence_transformer/usage/mteb_evaluation.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_dde04efbf244",
+   "covers": [
+    {
+     "skill": "x_llm_evaluation_benchmarks",
+     "w": 0.6
+    },
+    {
+     "skill": "x_sentence_embeddings",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cb6c991ebf8c",
+   "title": "semantic textual similarity",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://github.com/huggingface/sentence-transformers/blob/688fd663e7b242f41f3f62296d08c69937efeb00/docs/sentence_transformer/usage/semantic_textual_similarity.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_cb6c991ebf8c",
+   "covers": [
+    {
+     "skill": "x_sentence_embeddings",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3ce03c2b48c8",
+   "title": "usage",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://github.com/huggingface/sentence-transformers/blob/688fd663e7b242f41f3f62296d08c69937efeb00/docs/sentence_transformer/usage/usage.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3ce03c2b48c8",
+   "covers": [
+    {
+     "skill": "x_sentence_embeddings",
+     "w": 0.5
+    },
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3bc9e8896994",
+   "title": "loss overview",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://github.com/huggingface/sentence-transformers/blob/688fd663e7b242f41f3f62296d08c69937efeb00/docs/sparse_encoder/loss_overview.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3bc9e8896994",
+   "covers": [
+    {
+     "skill": "x_loss_functions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_972760da3125",
+   "title": "pretrained models",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://github.com/huggingface/sentence-transformers/blob/688fd663e7b242f41f3f62296d08c69937efeb00/docs/sparse_encoder/pretrained_models.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_972760da3125",
+   "covers": [
+    {
+     "skill": "x_hugging_face_transformers",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_31faa37e2d21",
+   "title": "training overview",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://github.com/huggingface/sentence-transformers/blob/688fd663e7b242f41f3f62296d08c69937efeb00/docs/sparse_encoder/training_overview.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_31faa37e2d21",
+   "covers": [
+    {
+     "skill": "x_transfer_learning",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_39465690e8a0",
+   "title": "efficiency",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://github.com/huggingface/sentence-transformers/blob/688fd663e7b242f41f3f62296d08c69937efeb00/docs/sparse_encoder/usage/efficiency.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_39465690e8a0",
+   "covers": [
+    {
+     "skill": "x_model_serving_onnx",
+     "w": 0.4
+    },
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_efb69a70715a",
+   "title": "usage",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://github.com/huggingface/sentence-transformers/blob/688fd663e7b242f41f3f62296d08c69937efeb00/docs/sparse_encoder/usage/usage.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_efb69a70715a",
+   "covers": [
+    {
+     "skill": "x_sentence_embeddings",
+     "w": 0.6
+    },
+    {
+     "skill": "x_hybrid_search",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e74d88c7cd0c",
+   "title": "examples",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://github.com/huggingface/sentence-transformers/blob/688fd663e7b242f41f3f62296d08c69937efeb00/docs/sentence_transformer/training/examples.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e74d88c7cd0c",
+   "covers": [
+    {
+     "skill": "x_sentence_embeddings",
+     "w": 0.45
+    },
+    {
+     "skill": "x_hugging_face_transformers",
+     "w": 0.2
+    },
+    {
+     "skill": "x_nlp_tasks_classification",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

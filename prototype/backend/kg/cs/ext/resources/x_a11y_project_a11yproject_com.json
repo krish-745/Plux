@@ -1,0 +1,568 @@
+{
+ "course": {
+  "id": "x_a11y_project_a11yproject_com",
+  "name": "The A11Y Project",
+  "url": null,
+  "licence": null,
+  "item": "a11y_project:a11yproject.com"
+ },
+ "resources": [
+  {
+   "id": "r_93e22930fb05",
+   "title": "a guide to troublesome ui components",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/a-guide-to-troublesome-ui-components.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_93e22930fb05",
+   "covers": [
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 0.4
+    },
+    {
+     "skill": "x_html_semantics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_400834a9cf7f",
+   "title": "accessible data tables",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/accessible-data-tables.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_400834a9cf7f",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2094e9e2f481",
+   "title": "an indepth guide to aria roles",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/an-indepth-guide-to-aria-roles.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2094e9e2f481",
+   "covers": [
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 0.7
+    },
+    {
+     "skill": "x_html_semantics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e94bff527cdd",
+   "title": "aria has perfect support",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/aria-has-perfect-support.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e94bff527cdd",
+   "covers": [
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_42ecb17953b3",
+   "title": "aria landmark roles",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/aria-landmark-roles.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_42ecb17953b3",
+   "covers": [
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 0.5
+    },
+    {
+     "skill": "x_html_semantics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_88712ba55407",
+   "title": "aria properties",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/aria-properties.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_88712ba55407",
+   "covers": [
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6a492dde9bc3",
+   "title": "aria states",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/aria-states.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6a492dde9bc3",
+   "covers": [
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2606eeb7b8b8",
+   "title": "creating valid and accessible links",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/creating-valid-and-accessible-links.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2606eeb7b8b8",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9329082f7876",
+   "title": "future proof your accessibility",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/future-proof-your-accessibility.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9329082f7876",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cd84acda0f53",
+   "title": "getting started aria",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/getting-started-aria.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_cd84acda0f53",
+   "covers": [
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a47601b392c4",
+   "title": "how to accessible heading structure",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/how-to-accessible-heading-structure.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a47601b392c4",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_84cab79e73cd",
+   "title": "how to use application role",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/how-to-use-application-role.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_84cab79e73cd",
+   "covers": [
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9fc4cac5eed1",
+   "title": "how to use the tabindex attribute",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/how-to-use-the-tabindex-attribute.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9fc4cac5eed1",
+   "covers": [
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d3c65616b9ce",
+   "title": "never use maximum scale",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/never-use-maximum-scale.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d3c65616b9ce",
+   "covers": [
+    {
+     "skill": "x_responsive_design",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cea54bb48f99",
+   "title": "placeholder input elements",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/placeholder-input-elements.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_cea54bb48f99",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_213fef238268",
+   "title": "resize text",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/resize-text.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_213fef238268",
+   "covers": [
+    {
+     "skill": "x_responsive_design",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b40cae00a0cc",
+   "title": "skip nav links",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/skip-nav-links.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b40cae00a0cc",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.4
+    },
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_769c028bc4f9",
+   "title": "text resizing in ios and android",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/text-resizing-in-ios-and-android.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_769c028bc4f9",
+   "covers": [
+    {
+     "skill": "x_responsive_design",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_29410e564b83",
+   "title": "title attributes",
+   "role": "teach",
+   "ord": 56,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/title-attributes.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_29410e564b83",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_85f0b3281195",
+   "title": "what is semantic html",
+   "role": "teach",
+   "ord": 64,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/what-is-semantic-html.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_85f0b3281195",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1e18261fd3b1",
+   "title": "should i use an accessibility overlay",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/should-i-use-an-accessibility-overlay.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1e18261fd3b1",
+   "covers": [
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 0.65
+    },
+    {
+     "skill": "x_browser_rendering",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_22ebfe469c65",
+   "title": "check comprehension level",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/check-comprehension-level.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_22ebfe469c65",
+   "covers": [
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 0.4
+    },
+    {
+     "skill": "x_html_semantics",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_34b587acbda1",
+   "title": "accessibility seo",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/accessibility-seo.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_34b587acbda1",
+   "covers": [
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 0.4
+    },
+    {
+     "skill": "x_html_semantics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_41c79a6aabe1",
+   "title": "how to write accessible forms",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/how-to-write-accessible-forms.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_41c79a6aabe1",
+   "covers": [
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 0.6
+    },
+    {
+     "skill": "x_html_semantics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_488ef9e4759f",
+   "title": "never use auto play",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/never-use-auto-play.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_488ef9e4759f",
+   "covers": [
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 0.6
+    },
+    {
+     "skill": "x_browser_rendering",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b1654ed6adcb",
+   "title": "using firefox for accessibility testing",
+   "role": "teach",
+   "ord": 61,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/using-firefox-for-accessibility-testing.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b1654ed6adcb",
+   "covers": [
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 0.7
+    },
+    {
+     "skill": "x_browser_rendering",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c06010dc15db",
+   "title": "using caption services with html5 video",
+   "role": "teach",
+   "ord": 60,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/using-caption-services-with-html5-video.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c06010dc15db",
+   "covers": [
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 0.6
+    },
+    {
+     "skill": "x_html_semantics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

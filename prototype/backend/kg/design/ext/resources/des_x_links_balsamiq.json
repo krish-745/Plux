@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "des_x_links_balsamiq",
+  "name": "balsamiq (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:balsamiq"
+ },
+ "resources": [
+  {
+   "id": "des_r_b1e17b0cee35",
+   "title": "Balsamiq Wireframing Academy",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://balsamiq.com/learn/courses/rapid-wireframing/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "des_low_fidelity_sketches",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

@@ -1,0 +1,162 @@
+{
+  "q_hsx41_assignment_d2484e_2_f": {
+    "nudge": "Since p_2 fell from 100 to 80 while p_1 stayed at 100, WARP requires the compensated demand for Good 2 to rise (or at least not fall below the Slutsky boundary).",
+    "step": "Identify the range of q <= 100 (or below the Slutsky-compensated bundle where x^1 and x^2 cross) where Good 2 fails to rise with its own price drop, forcing a negative income effect (inferiority) under WARP."
+  },
+  "q_hsx41_assignment_e10562_1_a": {
+    "nudge": "Write expected utility E[u] = (1 - p) u(w - pi q) + p u(w - L + (1 - pi) q) and differentiate with respect to coverage q.",
+    "step": "Set dE[u]/dq = -(1 - p) pi u'(w - pi q) + p(1 - pi) u'(w - L + (1 - pi) q) = 0, and note concavity u'' < 0 guarantees a unique maximum (clamping at q = 0 if needed)."
+  },
+  "q_hsx41_assignment_e10562_1_b": {
+    "nudge": "When insurance is actuarially fair (pi = p), the FOC forces marginal utilities in both states to be equal; when pi > p, marginal utility in the loss state stays higher.",
+    "step": "Plug pi = p into your FOC from part (a) to get u'(w - p q) = u'(w - L + (1 - p) q) => q = L (full insurance), then show pi > p implies q < L (partial insurance)."
+  },
+  "q_hsx41_assignment_e10562_2_a": {
+    "nudge": "Define Delta = u(w_0 - m) - [(1 - p) u(w_0) + p u(w_0 - f)], then compute (p / Delta) dDelta/dp and (f / Delta) dDelta/df.",
+    "step": "Show e_p = p [u(w_0) - u(w_0 - f)] / Delta and e_f = p f u'(w_0 - f) / Delta, and use strict concavity of u (u'(w_0 - f) > [u(w_0) - u(w_0 - f)] / f) to compare e_f vs. e_p."
+  },
+  "q_hsx41_assignment_e10562_2_b": {
+    "nudge": "Agents feed the meter iff Delta(w_0) >= 0; if Delta is decreasing in w_0, a cutoff wealth w* separates meter-feeders (w_0 <= w*) from violators (w_0 > w*).",
+    "step": "Write the cutoff rule Delta(w*) = 0, then apply Jensen's inequality (concavity of u): u(w_0 - m) > u(w_0 - pf) > (1 - p)u(w_0) + p u(w_0 - f) whenever m <= pf, which would force everyone to feed the meter."
+  },
+  "q_hsx41_assignment_e10562_2_c": {
+    "nudge": "Differentiate Delta(w_0; f, m, p) = 0 implicitly with respect to f, m, and p using the fact that dDelta / dw_0 < 0.",
+    "step": "Determine the signs of dDelta/df > 0, dDelta/dm < 0, and dDelta/dp > 0, then apply the implicit function theorem dw*/d(param) = -(dDelta/d(param)) / (dDelta/dw_0) to see how the cutoff w* shifts."
+  },
+  "q_hsx41_assignment_e10562_4": {
+    "nudge": "Younger workers hold large illiquid human capital (akin to a bond-like stream of future labor income) and have a longer horizon to absorb equity risk.",
+    "step": "Discuss arguments supporting higher stock shares when young (human-capital diversification, time-horizon rebalancing) alongside counterarguments (constant relative risk aversion implies constant portfolio shares when returns are i.i.d. and labor income is risky)."
+  },
+  "q_hsx41_assignment_e61215_1": {
+    "nudge": "Construct the best-response correspondence BR(s) = BR_1(s_{-1}) x ... x BR_n(s_{-n}) on the compact convex product space S and apply Kakutani's Fixed Point Theorem.",
+    "step": "Show BR(s) is nonempty (continuity of u_i on compact S_i), convex-valued (quasiconcavity of u_i in s_i), and upper hemicontinuous (Berge's Maximum Theorem), so Kakutani guarantees a fixed point s* in BR(s*)."
+  },
+  "q_hsx41_assignment_e61215_2": {
+    "nudge": "If sigma and sigma' are two totally mixed NE in a 2-player game, every pure action in A_i yields the same expected payoff against both sigma_{-i} and sigma'_{-i}.",
+    "step": "Show by linearity of expected payoffs that any convex combination t sigma + (1 - t) sigma' (for t in [0, 1]) also keeps all pure actions indifferent and therefore forms a NE; then construct a 3x3 or coordination game with finitely many non-pure mixed NE."
+  },
+  "q_hsx41_assignment_e61215_3_a": {
+    "nudge": "An extensive-form specification lists the player set, game tree nodes (root, decision, terminal), player-assignment function, information-set partition, action sets, and terminal payoff vectors.",
+    "step": "Label every node from the root down, group the two nodes connected by the dashed curve into Player 2's (or Player 1's) shared information set, and write the action labels and terminal payoff pairs."
+  },
+  "q_hsx41_assignment_e61215_3_b": {
+    "nudge": "Count each player's contingent plans across every information set they control to build the normal-form payoff matrix, then mark mutual best responses.",
+    "step": "List Player 1's pure strategies (action at root paired with actions at each Player-1 information set) and Player 2's pure strategies, fill in the matrix payoffs, and find all pure-strategy Nash equilibria."
+  },
+  "q_hsx41_assignment_e61215_4_a": {
+    "nudge": "In this subway game, all decision nodes belong to Player 1's single information set, meaning earlier nodes are predecessors of later nodes in the same information set.",
+    "step": "Cite the first clause of the perfect-recall definition: pick two nodes in the same information set where one is a strict predecessor of the other (e.g., Central and Harvard), violating perfect recall."
+  },
+  "q_hsx41_assignment_e61215_4_b": {
+    "nudge": "Because Player 1 has only one information set with two available actions ('off' and 'on'), a pure strategy specifies one action for that single information set.",
+    "step": "Count the 2 pure strategies ('always get off' and 'always stay on') and write the behavior-strategy set as {p in [0, 1]}, where p is the probability of getting off at any stop."
+  },
+  "q_hsx41_assignment_e61215_4_c": {
+    "nudge": "Evaluating behavior strategy p across the subway stops gives a cubic polynomial in p because reaching stop k requires staying on (probability 1 - p) at all earlier stops.",
+    "step": "Compute payoffs at p = 1 (-1) and p = 0 (-1 or Alewife payoff), write E[u(p)] = p(-1) + (1-p)p(1) + (1-p)^2 p(-1) + ... over the tree, and maximize E[u(p)] over p in [0, 1]."
+  },
+  "q_hsx41_assignment_e61215_4_d": {
+    "nudge": "In games of perfect recall (Kuhn's theorem), behavior strategies are outcome-equivalent to mixed strategies, whereas with imperfect recall a behavior strategy multiplies the same p across sequential nodes.",
+    "step": "Explain why multiplying (1 - p)^k * p makes payoff nonlinear in behavior probability p (unlike mixing over the two pure strategies, which would be linear in mixing weight but cannot reach Harvard)."
+  },
+  "q_hsx41_ese2026_27888c_1_a": {
+    "nudge": "Build a 3x3 zero-sum payoff matrix where rows are the kicker's directions {Left, Centre, Right} and columns are the keeper's dives {Left, Centre, Right}.",
+    "step": "Assign (0, 0) on the three diagonal cells (where kicker and keeper match) and (+1, -1) on all six off-diagonal cells (where the kicker scores)."
+  },
+  "q_hsx41_ese2026_27888c_1_c": {
+    "nudge": "In any off-diagonal cell the keeper prefers to switch to the diagonal, and in any diagonal cell the kicker prefers to switch off-diagonal.",
+    "step": "Check best responses in each of the 9 cells of the 3x3 matrix from part (a) to confirm whether any mutual best response exists in pure strategies."
+  },
+  "q_hsx41_ese2026_27888c_1_d": {
+    "nudge": "A symmetric mixed profile (1/3, 1/3, 1/3) is a Nash equilibrium if every pure action for each player yields the exact same expected payoff against (1/3, 1/3, 1/3).",
+    "step": "Compute the kicker's expected payoff from Left, Centre, and Right (each gives 2/3) and the keeper's expected payoff from Left, Centre, and Right (each gives -2/3) against uniform mixing."
+  },
+  "q_hsx41_ese2026_27888c_2_a": {
+    "nudge": "The Dorfman-Steiner rule equates the optimal R&D-to-sales ratio (R / PQ) to the product of the R&D elasticity of demand and the price-cost margin (P - MC)/P.",
+    "step": "Differentiate profit (P - MC)Q(P, R) - R with respect to R, set to zero, and multiply both sides by R / (P Q) to express R / Revenue in terms of e_R and (P - MC)/P."
+  },
+  "q_hsx41_ese2026_27888c_2_d": {
+    "nudge": "Using the Dorfman-Steiner formula from part (a), optimal R&D equals (e_R) * (Gross Profit / Revenue) * Revenue = 0.2 * Gross Profit.",
+    "step": "Multiply the 0.2 R&D elasticity by each year's (Gross Profit / Revenue) * Revenue for 2010-2013 (noting whether the firm's actual income-statement figures are supplied separately)."
+  },
+  "q_hsx41_ese2026_27888c_3_d": {
+    "nudge": "Advertising makes consumers less price-sensitive (own-price elasticity shifts from -0.73 to -0.67), which raises the optimal Lerner markup (P - MC)/P = -1 / e_p.",
+    "step": "Plug both elasticities (-0.73 without consumer ads vs. -0.67 with consumer ads) into the Lerner index (P - MC)/P = -1/e_p to show why higher advertising justifies a higher profit-maximizing price."
+  },
+  "q_hsx41_ese2026_27888c_4_a": {
+    "nudge": "Invert Q = 300,000 - 25,000 P to P = 12 - Q / 25,000, then solve symmetric Cournot reaction functions with constant marginal cost MC = $2.",
+    "step": "Write firm 1's profit (12 - (q_1 + q_2)/25,000 - 2) q_1, take d(pi_1)/dq_1 = 0 for best response q_1 = (250,000 - q_2)/2, set q_1 = q_2 by symmetry, and find Q and P."
+  },
+  "q_hsx41_ese2026_27888c_4_b": {
+    "nudge": "Early entry turns the simultaneous Cournot game into a sequential Stackelberg game where the first mover captures a larger market share and higher profit.",
+    "step": "Substitute the follower's Cournot best response q_2(q_1) = (250,000 - q_1)/2 into the leader's profit function, maximize over q_1, and compare leader profit against Cournot profit."
+  },
+  "q_hsx41_mse2026_667663_1_a": {
+    "nudge": "Any strictly increasing transformation of a utility function represents the exact same preferences, so taking the natural logarithm simplifies the exponent.",
+    "step": "Apply the monotone transformation ln(u(x_1, x_2)) = 3(x_1 + ln x_2) (or check (1/3) vs. 3) to convert the utility into a simple quasi-linear form."
+  },
+  "q_hsx41_mse2026_667663_1_b": {
+    "nudge": "For the quasi-linear log-transformed utility 3 x_1 + 3 ln(x_2), equate MRS = x_2 to p_1 / p_2 for an interior optimum and check the boundary x_1 = 0 when m < p_1.",
+    "step": "Solve MRS = p_1 / p_2 with p_1 x_1 + p_2 x_2 = m for x_2*(p, m) and x_1*(p, m) (including the corner case when m <= p_1), then plug demands into u(x_1*, x_2*) for v(p, m)."
+  },
+  "q_hsx41_mse2026_667663_2_a": {
+    "nudge": "Apply Roy's identity: x_i(p, m) = -(dv / dp_i) / (dv / dm) to the indirect utility function v(p_1, p_2, m) = m / (p_1 + p_2).",
+    "step": "Differentiate v with respect to p_1, p_2, and m, and take the ratios -(dv/dp_1)/(dv/dm) and -(dv/dp_2)/(dv/dm) to recover both Marshallian demands."
+  },
+  "q_hsx41_mse2026_667663_2_b": {
+    "nudge": "Notice from part (a) that x_1 = x_2 = m / (p_1 + p_2) regardless of prices, which is the signature demand of Leontief perfect complements.",
+    "step": "Use x_1 = x_2 = v(p, m) (or minimize u over p_1 x_1 + p_2 x_2 <= m) to identify the direct utility function u(x_1, x_2) = min{x_1, x_2} (up to monotone transformation)."
+  },
+  "q_hsx41_mse2026_667663_3_a": {
+    "nudge": "Ready-to-assemble furniture shifts final assembly labor from the manufacturer to the consumer, making fully assembled furniture relatively more labor-intensive to produce.",
+    "step": "Explain why higher wages raise the manufacturing cost of fully assembled furniture more sharply than ready-to-assemble furniture."
+  },
+  "q_hsx41_mse2026_667663_3_b": {
+    "nudge": "Lower-wage foreign entry shifts the U.S. market supply curve rightward, with a larger proportional shift in the more labor-intensive fully assembled segment.",
+    "step": "Draw two side-by-side S-D diagrams—(i) fully assembled and (ii) ready-to-assemble—and shift the supply curve rightward in both, showing a larger rightward shift (and price drop) in (i)."
+  },
+  "q_hsx41_mse2026_667663_3_c": {
+    "nudge": "Plastic is a key raw material input; an increase in input prices raises marginal production cost and shifts the supply curve leftward.",
+    "step": "On your furniture S-D diagram from part (b), shift the supply curve upward/leftward to show higher equilibrium price and lower equilibrium quantity."
+  },
+  "q_hsx41_mse2026_667663_4_a": {
+    "nudge": "Aggregate demand sums N identical individual demand curves horizontally at each price p (for p <= 50).",
+    "step": "Multiply individual demand Q_D(p) = 1 - p/50 by population size N, noting Q_D = 0 for p >= 50."
+  },
+  "q_hsx41_mse2026_667663_4_b": {
+    "nudge": "In the short run, fixed cost 2 is sunk, so each firm sets P = MC(q) as long as P >= min AVC(q).",
+    "step": "Compute MC(q) = q and AVC(q) = (1/2)q from VC(q) = (1/2)q^2, equate p = q to get q_s(p) = p, and verify p >= min AVC = 0 so positive output occurs for all p > 0."
+  },
+  "q_hsx41_mse2026_667663_4_c": {
+    "nudge": "Aggregate short-run supply horizontally sums the J identical individual firm supply curves.",
+    "step": "Multiply each supplier's short-run supply q_s(p) = p from part (b) by the number of suppliers J to get Q_S(p) = J p."
+  },
+  "q_hsx41_mse2026_667663_4_d": {
+    "nudge": "Set aggregate demand N(1 - p/50) equal to aggregate supply J p to solve for p* and Q*, then take comparative statics with respect to N and J.",
+    "step": "Solve N - Np/50 = J p for p* = 50N / (N + 50J) and Q* = 50NJ / (N + 50J), and explain why more consumers (higher N) raise both p* and Q* whereas more firms (higher J) lower p* and raise Q*."
+  },
+  "q_hsx41_other_85e50f_1": {
+    "nudge": "A subgame begins at a singleton decision node and must contain all its successors without cutting through any information set.",
+    "step": "For each tree, check whether the indicated node is a singleton information set and whether every information set intersected by its descendants lies wholly inside the candidate subtree."
+  },
+  "q_hsx41_other_85e50f_2": {
+    "nudge": "Identify every proper subgame first, solve each minimal subgame backward via Nash equilibrium (using mixed strategies if no pure NE exists in a simultaneous subgame), and then step up to the root.",
+    "step": "Find the Nash equilibrium inside the bottom information-set subgame, replace that subgame by its equilibrium payoff vector, and apply backward induction to the earlier decision nodes."
+  },
+  "q_hsx41_other_85e50f_3_a": {
+    "nudge": "With marginal costs c (domestic) and c + t (foreign), solve the asymmetric Cournot best-response functions for q_A*(t) and q_J*(t).",
+    "step": "Maximize (1 - q_A - q_J - c) q_A for Firm A and (1 - q_A - q_J - c - t) q_J for Firm J, solve simultaneously, and set q_J*(t) = 0 to find the prohibitive tariff."
+  },
+  "q_hsx41_other_85e50f_3_b": {
+    "nudge": "Substitute the Cournot equilibrium quantities q_A*(t) and q_J*(t) from part (a) into domestic welfare W(t) = CS + pi_A + t q_J, then maximize over t.",
+    "step": "Write CS = (1/2) Q*(t)^2, pi_A = q_A*(t)^2, and tariff revenue = t q_J*(t) as quadratic functions of t, differentiate W(t) with respect to t, and solve for the optimal tariff."
+  },
+  "q_hsx41_other_85e50f_3_c": {
+    "nudge": "In a Nash equilibrium (unlike SPE), the firms can use non-credible threats off the equilibrium path—for example, threatening harsher output if the government picks its SPE tariff.",
+    "step": "Have the firms play Cournot equilibrium for some suboptimal tariff t' != t_SPE while threatening to flood the market (e.g., high q_A, q_J) if the government deviates to any t != t'."
+  },
+  "q_hsx41_other_85e50f_4": {
+    "nudge": "Solve backward: first maximize U_fed(pi; pi^e) over actual inflation pi taking pi^e as given, then impose rational expectations pi^e = pi.",
+    "step": "Set d/d(pi) [Y_0 + a log(1 + pi - pi^e) - c pi^2] = 0 to get a/(1 + pi - pi^e) = 2 c pi, impose pi^e = pi to find pi*, and check the signs of d(pi*)/da and d(pi*)/dc."
+  }
+}

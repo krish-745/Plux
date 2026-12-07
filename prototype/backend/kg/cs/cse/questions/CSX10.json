@@ -1,0 +1,484 @@
+{
+ "stems": [],
+ "questions": [
+  {
+   "id": "q_csx10_mse_08ea04_a1",
+   "course_id": "CSX10",
+   "source_kind": "pyq",
+   "from_source": "src_08ea0457d9ef",
+   "exam": "MSE",
+   "year": null,
+   "number": "A1",
+   "marks": 1,
+   "paper_marks": 50,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "simplex_algorithm",
+     "w": 0.6
+    },
+    {
+     "skill": "convex_sets_geometry",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_csx10_mse_08ea04_a2",
+   "course_id": "CSX10",
+   "source_kind": "pyq",
+   "from_source": "src_08ea0457d9ef",
+   "exam": "MSE",
+   "year": null,
+   "number": "A2",
+   "marks": 1,
+   "paper_marks": 50,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "simplex_algorithm",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx10_mse_08ea04_a3",
+   "course_id": "CSX10",
+   "source_kind": "pyq",
+   "from_source": "src_08ea0457d9ef",
+   "exam": "MSE",
+   "year": null,
+   "number": "A3",
+   "marks": 1,
+   "paper_marks": 50,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "simplex_algorithm",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx10_mse_08ea04_a4",
+   "course_id": "CSX10",
+   "source_kind": "pyq",
+   "from_source": "src_08ea0457d9ef",
+   "exam": "MSE",
+   "year": null,
+   "number": "A4",
+   "marks": 1,
+   "paper_marks": 50,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "lp_special_cases",
+     "w": 0.6
+    },
+    {
+     "skill": "simplex_algorithm",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_csx10_mse_08ea04_a5",
+   "course_id": "CSX10",
+   "source_kind": "pyq",
+   "from_source": "src_08ea0457d9ef",
+   "exam": "MSE",
+   "year": null,
+   "number": "A5",
+   "marks": 1,
+   "paper_marks": 50,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "lp_special_cases",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx10_mse_08ea04_a6",
+   "course_id": "CSX10",
+   "source_kind": "pyq",
+   "from_source": "src_08ea0457d9ef",
+   "exam": "MSE",
+   "year": null,
+   "number": "A6",
+   "marks": 1,
+   "paper_marks": 50,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "big_m_two_phase",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx10_mse_08ea04_a7",
+   "course_id": "CSX10",
+   "source_kind": "pyq",
+   "from_source": "src_08ea0457d9ef",
+   "exam": "MSE",
+   "year": null,
+   "number": "A7",
+   "marks": 1,
+   "paper_marks": 50,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "big_m_two_phase",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx10_mse_08ea04_a8",
+   "course_id": "CSX10",
+   "source_kind": "pyq",
+   "from_source": "src_08ea0457d9ef",
+   "exam": "MSE",
+   "year": null,
+   "number": "A8",
+   "marks": 1,
+   "paper_marks": 50,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "transportation_problem",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx10_mse_08ea04_a9",
+   "course_id": "CSX10",
+   "source_kind": "pyq",
+   "from_source": "src_08ea0457d9ef",
+   "exam": "MSE",
+   "year": null,
+   "number": "A9",
+   "marks": 1,
+   "paper_marks": 50,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "transportation_problem",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx10_mse_08ea04_a10",
+   "course_id": "CSX10",
+   "source_kind": "pyq",
+   "from_source": "src_08ea0457d9ef",
+   "exam": "MSE",
+   "year": null,
+   "number": "A10",
+   "marks": 1,
+   "paper_marks": 50,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "ip_branch_and_bound",
+     "w": 0.6
+    },
+    {
+     "skill": "assignment_problem",
+     "w": 0.2
+    },
+    {
+     "skill": "tsp_as_lp",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "q_csx10_mse_08ea04_a11",
+   "course_id": "CSX10",
+   "source_kind": "pyq",
+   "from_source": "src_08ea0457d9ef",
+   "exam": "MSE",
+   "year": null,
+   "number": "A11",
+   "marks": 1,
+   "paper_marks": 50,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "ip_branch_and_bound",
+     "w": 0.5
+    },
+    {
+     "skill": "gomory_cuts",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_csx10_mse_08ea04_a13",
+   "course_id": "CSX10",
+   "source_kind": "pyq",
+   "from_source": "src_08ea0457d9ef",
+   "exam": "MSE",
+   "year": null,
+   "number": "A13",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "transportation_problem",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx10_mse_08ea04_a14",
+   "course_id": "CSX10",
+   "source_kind": "pyq",
+   "from_source": "src_08ea0457d9ef",
+   "exam": "MSE",
+   "year": null,
+   "number": "A14",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gomory_cuts",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx10_mse_08ea04_a15",
+   "course_id": "CSX10",
+   "source_kind": "pyq",
+   "from_source": "src_08ea0457d9ef",
+   "exam": "MSE",
+   "year": null,
+   "number": "A15",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "primal_dual",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx10_mse_08ea04_a16",
+   "course_id": "CSX10",
+   "source_kind": "pyq",
+   "from_source": "src_08ea0457d9ef",
+   "exam": "MSE",
+   "year": null,
+   "number": "A16",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "primal_dual",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx10_mse_08ea04_b1",
+   "course_id": "CSX10",
+   "source_kind": "pyq",
+   "from_source": "src_08ea0457d9ef",
+   "exam": "MSE",
+   "year": null,
+   "number": "B1",
+   "marks": 6,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "revised_simplex",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx10_mse_08ea04_b2",
+   "course_id": "CSX10",
+   "source_kind": "pyq",
+   "from_source": "src_08ea0457d9ef",
+   "exam": "MSE",
+   "year": null,
+   "number": "B2",
+   "marks": 6,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "primal_dual",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx10_mse_08ea04_b3",
+   "course_id": "CSX10",
+   "source_kind": "pyq",
+   "from_source": "src_08ea0457d9ef",
+   "exam": "MSE",
+   "year": null,
+   "number": "B3",
+   "marks": 4,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "sensitivity_analysis",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx10_mse_08ea04_b4",
+   "course_id": "CSX10",
+   "source_kind": "pyq",
+   "from_source": "src_08ea0457d9ef",
+   "exam": "MSE",
+   "year": null,
+   "number": "B4",
+   "marks": 4,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "assignment_problem",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx10_mse_08ea04_b5",
+   "course_id": "CSX10",
+   "source_kind": "pyq",
+   "from_source": "src_08ea0457d9ef",
+   "exam": "MSE",
+   "year": null,
+   "number": "B5",
+   "marks": 10,
+   "paper_marks": 50,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "ip_branch_and_bound",
+     "w": 1
+    }
+   ]
+  }
+ ],
+ "unmatched": [
+  {
+   "id": "q_csx10_mse_08ea04_a12",
+   "course_id": "CSX10",
+   "source_kind": "pyq",
+   "from_source": "src_08ea0457d9ef",
+   "exam": "MSE",
+   "year": null,
+   "number": "A12",
+   "marks": 1,
+   "paper_marks": 50,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "CPM/PERT network diagrams, dummy activity"
+  }
+ ]
+}

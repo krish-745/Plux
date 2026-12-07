@@ -1,0 +1,2625 @@
+[
+ {
+  "id": "n_hsx40_1137eb_6cc550a3",
+  "course_id": "HSX40",
+  "from_source": "src_1137eb2e6626",
+  "title": "Big push and the low-level trap",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "big_push_theory",
+    "w": 0.5
+   },
+   {
+    "skill": "coordination_failure_poverty_trap",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_1137eb_2ceb2eb2",
+  "course_id": "HSX40",
+  "from_source": "src_1137eb2e6626",
+  "title": "Big push limits and meaning of development",
+  "pages": [
+   2
+  ],
+  "covers": [
+   {
+    "skill": "growth_vs_development",
+    "w": 0.4
+   },
+   {
+    "skill": "big_push_theory",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_1137eb_8a4f4faa",
+  "course_id": "HSX40",
+  "from_source": "src_1137eb2e6626",
+  "title": "Growth strategies and vicious circle",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "coordination_failure_poverty_trap",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_1137eb_e998dcec",
+  "course_id": "HSX40",
+  "from_source": "src_1137eb2e6626",
+  "title": "Measuring growth: GDP, PPC, Rule of 70",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "growth_definition_classical_to_sen",
+    "w": 0.3
+   },
+   {
+    "skill": "growth_vs_development",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_1137eb_b0226525",
+  "course_id": "HSX40",
+  "from_source": "src_1137eb2e6626",
+  "title": "Growth, scarcity and the classical view",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "growth_definition_classical_to_sen",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_1137eb_d7a325ee",
+  "course_id": "HSX40",
+  "from_source": "src_1137eb2e6626",
+  "title": "Limits of classical view: HDI and MPI",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "sen_capability_freedom",
+    "w": 0.4
+   },
+   {
+    "skill": "multidimensional_poverty_measure",
+    "w": 0.3
+   },
+   {
+    "skill": "hdi_gender_indices",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_1137eb_736335c3",
+  "course_id": "HSX40",
+  "from_source": "src_1137eb2e6626",
+  "title": "Poverty, income and capability approach",
+  "pages": [
+   7
+  ],
+  "covers": [
+   {
+    "skill": "headcount_poverty_ratio",
+    "w": 0.4
+   },
+   {
+    "skill": "sen_capability_freedom",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_1137eb_99d16fa2",
+  "course_id": "HSX40",
+  "from_source": "src_1137eb2e6626",
+  "title": "Welfare economics and basic needs",
+  "pages": [
+   8
+  ],
+  "covers": [
+   {
+    "skill": "sen_capability_freedom",
+    "w": 0.5
+   },
+   {
+    "skill": "basic_needs_poverty",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_1137eb_e4178ace",
+  "course_id": "HSX40",
+  "from_source": "src_1137eb2e6626",
+  "title": "National income accounting and GDP limits",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "growth_vs_development",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_1137eb_c0a0d644",
+  "course_id": "HSX40",
+  "from_source": "src_1137eb2e6626",
+  "title": "Environmental Kuznets curve and Gini",
+  "pages": [
+   10
+  ],
+  "covers": [
+   {
+    "skill": "gini_inequality_measure",
+    "w": 0.5
+   },
+   {
+    "skill": "growth_vs_development",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_1137eb_805835a8",
+  "course_id": "HSX40",
+  "from_source": "src_1137eb2e6626",
+  "title": "India reforms, outsourcing and inequality",
+  "pages": [
+   11
+  ],
+  "covers": [
+   {
+    "skill": "globalisation_trade_growth",
+    "w": 0.5
+   },
+   {
+    "skill": "income_divergence",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_1137eb_2b4c6ded",
+  "course_id": "HSX40",
+  "from_source": "src_1137eb2e6626",
+  "title": "Nurkse's vicious circle and market size",
+  "pages": [
+   12
+  ],
+  "covers": [
+   {
+    "skill": "coordination_failure_poverty_trap",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_1137eb_dc621b82",
+  "course_id": "HSX40",
+  "from_source": "src_1137eb2e6626",
+  "title": "Nurkse's balanced growth and criticisms",
+  "pages": [
+   13
+  ],
+  "covers": [
+   {
+    "skill": "balanced_unbalanced_growth",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_150ccc_dcf22656",
+  "course_id": "HSX40",
+  "from_source": "src_150ccc86f90c",
+  "title": "India's growth and reform debate",
+  "pages": [
+   2,
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "globalisation_trade_growth",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_150ccc_e9e4055d",
+  "course_id": "HSX40",
+  "from_source": "src_150ccc86f90c",
+  "title": "Labour supply shock from Asia",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "globalisation_trade_growth",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_150ccc_e63cc054",
+  "course_id": "HSX40",
+  "from_source": "src_150ccc86f90c",
+  "title": "Inequality and well-being beyond GDP",
+  "pages": [
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "income_divergence",
+    "w": 0.4
+   },
+   {
+    "skill": "growth_vs_development",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_3401e3_3d64f10a",
+  "course_id": "HSX40",
+  "from_source": "src_3401e3575919",
+  "title": "Changing definition of growth summary",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "growth_definition_classical_to_sen",
+    "w": 0.417
+   },
+   {
+    "skill": "sen_capability_freedom",
+    "w": 0.167
+   },
+   {
+    "skill": "multidimensional_poverty_measure",
+    "w": 0.167
+   },
+   {
+    "skill": "hdi_gender_indices",
+    "w": 0.25
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_427c87_89f964f4",
+  "course_id": "HSX40",
+  "from_source": "src_427c87854d25",
+  "title": "Education, health and Kuznets overview",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "education_human_capital",
+    "w": 0.4
+   },
+   {
+    "skill": "kuznets_curve",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_427c87_21b98070",
+  "course_id": "HSX40",
+  "from_source": "src_427c87854d25",
+  "title": "Poverty trap diagram",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "coordination_failure_poverty_trap",
+    "w": 0.5
+   },
+   {
+    "skill": "nutrition_poverty_trap",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_427c87_97890a34",
+  "course_id": "HSX40",
+  "from_source": "src_427c87854d25",
+  "title": "Global extreme poverty trends",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "headcount_poverty_ratio",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_427c87_4cbdd80d",
+  "course_id": "HSX40",
+  "from_source": "src_427c87854d25",
+  "title": "Nutrition and the nutrition-poverty cycle",
+  "pages": [
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "nutrition_poverty_trap",
+    "w": 0.6
+   },
+   {
+    "skill": "health_nutrition_productivity",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_427c87_fa7fc81b",
+  "course_id": "HSX40",
+  "from_source": "src_427c87854d25",
+  "title": "Cross-country HDI and inequality comparisons",
+  "pages": [
+   8,
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "gini_inequality_measure",
+    "w": 0.5
+   },
+   {
+    "skill": "hdi_gender_indices",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_427c87_586fdf55",
+  "course_id": "HSX40",
+  "from_source": "src_427c87854d25",
+  "title": "Lewis dual sector model and turning point",
+  "pages": [
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "lewis_dual_economy",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_427c87_4d65b62d",
+  "course_id": "HSX40",
+  "from_source": "src_427c87854d25",
+  "title": "Todaro expected-income migration model",
+  "pages": [
+   13
+  ],
+  "covers": [
+   {
+    "skill": "todaro_migration_model",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_427c87_6e32ac49",
+  "course_id": "HSX40",
+  "from_source": "src_427c87854d25",
+  "title": "Income-savings poverty trap curve",
+  "pages": [
+   14
+  ],
+  "covers": [
+   {
+    "skill": "coordination_failure_poverty_trap",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_427c87_19bff64d",
+  "course_id": "HSX40",
+  "from_source": "src_427c87854d25",
+  "title": "Baumol cost disease in services",
+  "pages": [
+   15
+  ],
+  "covers": [
+   {
+    "skill": "baumol_cost_disease",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_427c87_9d64ac10",
+  "course_id": "HSX40",
+  "from_source": "src_427c87854d25",
+  "title": "US consumer price changes 1998-2018",
+  "pages": [
+   16
+  ],
+  "covers": [
+   {
+    "skill": "baumol_cost_disease",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_427c87_26d3ef08",
+  "course_id": "HSX40",
+  "from_source": "src_427c87854d25",
+  "title": "Relative price changes 1980-2016",
+  "pages": [
+   17
+  ],
+  "covers": [
+   {
+    "skill": "baumol_cost_disease",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_427c87_7c447b65",
+  "course_id": "HSX40",
+  "from_source": "src_427c87854d25",
+  "title": "Kaldor manufacturing-led growth",
+  "pages": [
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "kaldor_growth_laws",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_427c87_f02f22ca",
+  "course_id": "HSX40",
+  "from_source": "src_427c87854d25",
+  "title": "Piketty r>g and wealth concentration",
+  "pages": [
+   20,
+   21
+  ],
+  "covers": [
+   {
+    "skill": "piketty_capital_inequality",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_427c87_00657acd",
+  "course_id": "HSX40",
+  "from_source": "src_427c87854d25",
+  "title": "Recap of theories and conclusion",
+  "pages": [
+   22,
+   23,
+   24
+  ],
+  "covers": [
+   {
+    "skill": "kuznets_curve",
+    "w": 0.4
+   },
+   {
+    "skill": "lewis_dual_economy",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_4f79c1_a815398a",
+  "course_id": "HSX40",
+  "from_source": "src_4f79c1829115",
+  "title": "Why big push: small markets",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "big_push_theory",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_4f79c1_ecd1e6a5",
+  "course_id": "HSX40",
+  "from_source": "src_4f79c1829115",
+  "title": "Low-level trap and external benefits",
+  "pages": [
+   4,
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "big_push_theory",
+    "w": 0.5
+   },
+   {
+    "skill": "coordination_failure_poverty_trap",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_4f79c1_4a6644a5",
+  "course_id": "HSX40",
+  "from_source": "src_4f79c1829115",
+  "title": "Coordination, profitability and multiple equilibria",
+  "pages": [
+   7,
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "coordination_failure_poverty_trap",
+    "w": 0.6
+   },
+   {
+    "skill": "big_push_theory",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_4f79c1_50419369",
+  "course_id": "HSX40",
+  "from_source": "src_4f79c1829115",
+  "title": "Big push limits: closed economy",
+  "pages": [
+   10
+  ],
+  "covers": [
+   {
+    "skill": "big_push_theory",
+    "w": 0.5
+   },
+   {
+    "skill": "globalisation_trade_growth",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_6a75c6_29567933",
+  "course_id": "HSX40",
+  "from_source": "src_6a75c6c7c85f",
+  "title": "Institutions: definition, theory and growth",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "institutional_quality_growth",
+    "w": 0.5
+   },
+   {
+    "skill": "role_of_institutions",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_6a75c6_f7b4fdb4",
+  "course_id": "HSX40",
+  "from_source": "src_6a75c6c7c85f",
+  "title": "Korea and India-China institutional cases",
+  "pages": [
+   8,
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "institutional_quality_growth",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_6a75c6_fb1b8cc7",
+  "course_id": "HSX40",
+  "from_source": "src_6a75c6c7c85f",
+  "title": "Institutions and policy conclusions",
+  "pages": [
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "role_of_institutions",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_6c43e0_79f3ad80",
+  "course_id": "HSX40",
+  "from_source": "src_6c43e069236c",
+  "title": "Globalization definition, drivers and dimensions",
+  "pages": [
+   2,
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "globalisation_trade_growth",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_6c43e0_01f4fe68",
+  "course_id": "HSX40",
+  "from_source": "src_6c43e069236c",
+  "title": "Modernization and dependency theories",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "sen_capability_freedom",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_6c43e0_ef645f6e",
+  "course_id": "HSX40",
+  "from_source": "src_6c43e069236c",
+  "title": "Benefits and challenges of globalization",
+  "pages": [
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "globalisation_trade_growth",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_6c43e0_cd02fc2e",
+  "course_id": "HSX40",
+  "from_source": "src_6c43e069236c",
+  "title": "World trade growth 1980 to 2020",
+  "pages": [
+   8
+  ],
+  "covers": [
+   {
+    "skill": "globalisation_trade_growth",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_6c43e0_df844ea5",
+  "course_id": "HSX40",
+  "from_source": "src_6c43e069236c",
+  "title": "Foreign direct investment trends",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "globalisation_trade_growth",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_6c43e0_8a92c852",
+  "course_id": "HSX40",
+  "from_source": "src_6c43e069236c",
+  "title": "Income-group development gap",
+  "pages": [
+   10
+  ],
+  "covers": [
+   {
+    "skill": "income_divergence",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_6c43e0_1f86bdc6",
+  "course_id": "HSX40",
+  "from_source": "src_6c43e069236c",
+  "title": "Globalization policy and conclusion",
+  "pages": [
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "globalisation_trade_growth",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_7bc464_ea640ac6",
+  "course_id": "HSX40",
+  "from_source": "src_7bc4648ac67d",
+  "title": "Property rights, investment and growth data",
+  "pages": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "property_rights_investment",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_7bc464_587b9ab6",
+  "course_id": "HSX40",
+  "from_source": "src_7bc4648ac67d",
+  "title": "Mechanisms from property rights to growth",
+  "pages": [
+   5,
+   6,
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "property_rights_investment",
+    "w": 0.5
+   },
+   {
+    "skill": "role_of_institutions",
+    "w": 0.3
+   },
+   {
+    "skill": "credit_market_imperfections",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_7bc464_32bf62ad",
+  "course_id": "HSX40",
+  "from_source": "src_7bc4648ac67d",
+  "title": "Types of intellectual property rights",
+  "pages": [
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "property_rights_investment",
+    "w": 0.6
+   },
+   {
+    "skill": "innovation_endogenous_growth",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_7bc464_e5f88071",
+  "course_id": "HSX40",
+  "from_source": "src_7bc4648ac67d",
+  "title": "Country IPR cases and conclusion",
+  "pages": [
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "covers": [
+   {
+    "skill": "property_rights_investment",
+    "w": 0.5
+   },
+   {
+    "skill": "role_of_institutions",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_7e05d7_573d7467",
+  "course_id": "HSX40",
+  "from_source": "src_7e05d7dbf416",
+  "title": "Solow model supply, demand and savings",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "neoclassical_convergence",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_7e05d7_969772f8",
+  "course_id": "HSX40",
+  "from_source": "src_7e05d7dbf416",
+  "title": "Steady state and convergence to it",
+  "pages": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "neoclassical_convergence",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_7e05d7_b278dead",
+  "course_id": "HSX40",
+  "from_source": "src_7e05d7dbf416",
+  "title": "Numerical Solow example with Cobb-Douglas",
+  "pages": [
+   10,
+   11,
+   12,
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "neoclassical_convergence",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_7e05d7_7f48c7c6",
+  "course_id": "HSX40",
+  "from_source": "src_7e05d7dbf416",
+  "title": "Savings rate and steady-state capital",
+  "pages": [
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "neoclassical_convergence",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_8f7034_5ec09c85",
+  "course_id": "HSX40",
+  "from_source": "src_8f70342edef7",
+  "title": "Defining the informal economy",
+  "pages": [
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "informal_economy_size_causes",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_8f7034_ed5147ba",
+  "course_id": "HSX40",
+  "from_source": "src_8f70342edef7",
+  "title": "Lorenz curve for income inequality",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "gini_inequality_measure",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_8f7034_0368d107",
+  "course_id": "HSX40",
+  "from_source": "src_8f70342edef7",
+  "title": "Informality rates and low productivity",
+  "pages": [
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "informal_economy_size_causes",
+    "w": 0.5
+   },
+   {
+    "skill": "informal_sector_barriers",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_8f7034_ab09b434",
+  "course_id": "HSX40",
+  "from_source": "src_8f70342edef7",
+  "title": "Barriers, labour transfer and migration models",
+  "pages": [
+   8,
+   9,
+   10,
+   11,
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "informal_sector_barriers",
+    "w": 0.3
+   },
+   {
+    "skill": "lewis_dual_economy",
+    "w": 0.3
+   },
+   {
+    "skill": "todaro_migration_model",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_8f7034_1ffb8c56",
+  "course_id": "HSX40",
+  "from_source": "src_8f70342edef7",
+  "title": "Country examples: India, Brazil, Nigeria",
+  "pages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "informal_economy_size_causes",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_8f7034_63676455",
+  "course_id": "HSX40",
+  "from_source": "src_8f70342edef7",
+  "title": "Policy solutions for formalization",
+  "pages": [
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "informal_sector_barriers",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_907787_87a1bbe5",
+  "course_id": "HSX40",
+  "from_source": "src_907787fd86ba",
+  "title": "GNP, throughput and what growth measures",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "growth_vs_development",
+    "w": 0.6
+   },
+   {
+    "skill": "growth_definition_classical_to_sen",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_907787_6f3df3b5",
+  "course_id": "HSX40",
+  "from_source": "src_907787fd86ba",
+  "title": "Welfare definitions and longevity",
+  "pages": [
+   17,
+   18,
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "growth_vs_development",
+    "w": 0.4
+   },
+   {
+    "skill": "sen_capability_freedom",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_907787_e2898ed7",
+  "course_id": "HSX40",
+  "from_source": "src_907787fd86ba",
+  "title": "Infant mortality and literacy vs GDP",
+  "pages": [
+   21,
+   22
+  ],
+  "covers": [
+   {
+    "skill": "growth_vs_development",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_907787_1d821821",
+  "course_id": "HSX40",
+  "from_source": "src_907787fd86ba",
+  "title": "Happiness and Kuznets curve idea",
+  "pages": [
+   23,
+   24,
+   25
+  ],
+  "covers": [
+   {
+    "skill": "kuznets_curve",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_907787_cedda1fd",
+  "course_id": "HSX40",
+  "from_source": "src_907787fd86ba",
+  "title": "Environmental Kuznets curve: model and evidence",
+  "pages": [
+   26,
+   27,
+   28,
+   29,
+   30
+  ],
+  "covers": [
+   {
+    "skill": "kuznets_curve",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_907787_aa0f261d",
+  "course_id": "HSX40",
+  "from_source": "src_907787fd86ba",
+  "title": "EKC turning points and implications",
+  "pages": [
+   31,
+   32
+  ],
+  "covers": [
+   {
+    "skill": "kuznets_curve",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_907787_310effde",
+  "course_id": "HSX40",
+  "from_source": "src_907787fd86ba",
+  "title": "Limits of GDP as a goal",
+  "pages": [
+   33,
+   34,
+   35
+  ],
+  "covers": [
+   {
+    "skill": "growth_vs_development",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_907787_48b728c7",
+  "course_id": "HSX40",
+  "from_source": "src_907787fd86ba",
+  "title": "Gini coefficient and Lorenz curve",
+  "pages": [
+   36
+  ],
+  "covers": [
+   {
+    "skill": "gini_inequality_measure",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_907787_4ab792f7",
+  "course_id": "HSX40",
+  "from_source": "src_907787fd86ba",
+  "title": "What GNP includes and leaves out",
+  "pages": [
+   37,
+   38,
+   39,
+   40,
+   41,
+   42
+  ],
+  "covers": [
+   {
+    "skill": "growth_vs_development",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_a9a651_6ebaae82",
+  "course_id": "HSX40",
+  "from_source": "src_a9a651f7e0af",
+  "title": "Regulation defined and its instruments",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "regulation_market_failure",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_a9a651_a7d11ed7",
+  "course_id": "HSX40",
+  "from_source": "src_a9a651f7e0af",
+  "title": "Theories of regulation: capture and institutions",
+  "pages": [
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "regulation_market_failure",
+    "w": 0.4
+   },
+   {
+    "skill": "role_of_institutions",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_a9a651_9db60347",
+  "course_id": "HSX40",
+  "from_source": "src_a9a651f7e0af",
+  "title": "Regulation quality and growth across countries",
+  "pages": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "institutional_quality_growth",
+    "w": 0.5
+   },
+   {
+    "skill": "regulation_market_failure",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_a9a651_fcd27e07",
+  "course_id": "HSX40",
+  "from_source": "src_a9a651f7e0af",
+  "title": "Regulation case studies and good versus bad regulation",
+  "pages": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "regulation_market_failure",
+    "w": 0.7
+   },
+   {
+    "skill": "institutional_quality_growth",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_b3a4e7_2f8f7b9c",
+  "course_id": "HSX40",
+  "from_source": "src_b3a4e7a478df",
+  "title": "Agriculture's share of GDP and employment",
+  "pages": [
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "agriculture_structural_transformation",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_b3a4e7_87d7044f",
+  "course_id": "HSX40",
+  "from_source": "src_b3a4e7a478df",
+  "title": "Lewis dual-sector disguised unemployment",
+  "pages": [
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "lewis_dual_economy",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_b3a4e7_7d427952",
+  "course_id": "HSX40",
+  "from_source": "src_b3a4e7a478df",
+  "title": "Land inequality and productivity",
+  "pages": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "covers": [
+   {
+    "skill": "land_inequality_productivity",
+    "w": 0.6
+   },
+   {
+    "skill": "gini_inequality_measure",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_b3a4e7_856c2208",
+  "course_id": "HSX40",
+  "from_source": "src_b3a4e7a478df",
+  "title": "Agriculture central to inclusive development",
+  "pages": [
+   16
+  ],
+  "covers": [
+   {
+    "skill": "agriculture_structural_transformation",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_cb5f97_090bb52f",
+  "course_id": "HSX40",
+  "from_source": "src_cb5f97fe9ced",
+  "title": "Classical growth theory and its limits",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "growth_definition_classical_to_sen",
+    "w": 0.6
+   },
+   {
+    "skill": "sen_capability_freedom",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_cb5f97_c13f02c5",
+  "course_id": "HSX40",
+  "from_source": "src_cb5f97fe9ced",
+  "title": "Capabilities, HDI and multidimensional poverty",
+  "pages": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "multidimensional_poverty_measure",
+    "w": 0.455
+   },
+   {
+    "skill": "sen_capability_freedom",
+    "w": 0.273
+   },
+   {
+    "skill": "hdi_gender_indices",
+    "w": 0.273
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_cd6085_7cf4c456",
+  "course_id": "HSX40",
+  "from_source": "src_cd6085347d1c",
+  "title": "Nurkse's vicious circle of poverty",
+  "pages": [
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "coordination_failure_poverty_trap",
+    "w": 0.5
+   },
+   {
+    "skill": "balanced_unbalanced_growth",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_cd6085_b2b53406",
+  "course_id": "HSX40",
+  "from_source": "src_cd6085347d1c",
+  "title": "Capital accumulation and breaking the circle",
+  "pages": [
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "coordination_failure_poverty_trap",
+    "w": 0.4
+   },
+   {
+    "skill": "balanced_unbalanced_growth",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_cd6085_2ef43b2d",
+  "course_id": "HSX40",
+  "from_source": "src_cd6085347d1c",
+  "title": "Market size and complementary industries",
+  "pages": [
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "big_push_theory",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_cd6085_3ea83472",
+  "course_id": "HSX40",
+  "from_source": "src_cd6085347d1c",
+  "title": "Balanced growth and Say's law",
+  "pages": [
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "balanced_unbalanced_growth",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_cd6085_fb681bec",
+  "course_id": "HSX40",
+  "from_source": "src_cd6085347d1c",
+  "title": "Critiques of balanced growth",
+  "pages": [
+   10
+  ],
+  "covers": [
+   {
+    "skill": "balanced_unbalanced_growth",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_cf287b_bf796105",
+  "course_id": "HSX40",
+  "from_source": "src_cf287bcc2f2c",
+  "title": "Definitions of development and Todaro's objectives",
+  "pages": [
+   2,
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "growth_vs_development",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_cf287b_8a1e32de",
+  "course_id": "HSX40",
+  "from_source": "src_cf287bcc2f2c",
+  "title": "Alternative views: modernization and justice",
+  "pages": [
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "growth_vs_development",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_cf287b_11ef8fd4",
+  "course_id": "HSX40",
+  "from_source": "src_cf287bcc2f2c",
+  "title": "Sustainable development",
+  "pages": [
+   10
+  ],
+  "covers": [
+   {
+    "skill": "basic_needs_poverty",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_cf287b_88fe2cc6",
+  "course_id": "HSX40",
+  "from_source": "src_cf287bcc2f2c",
+  "title": "Myrdal's vicious circles and aid remedy",
+  "pages": [
+   26,
+   27
+  ],
+  "covers": [
+   {
+    "skill": "coordination_failure_poverty_trap",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_dd1ed5_83a08f98",
+  "course_id": "HSX40",
+  "from_source": "src_dd1ed5dae6d0",
+  "title": "Growth indicators: GDP, GNI and competitiveness",
+  "pages": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "institutional_quality_growth",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_106b64_009424e4",
+  "course_id": "HSX40",
+  "from_source": "src_106b6459e5fa",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "headcount_poverty_ratio",
+    "w": 0.5
+   },
+   {
+    "skill": "globalisation_trade_growth",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_1baa3d_fcd1e215",
+  "course_id": "HSX40",
+  "from_source": "src_1baa3d428b1b",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "social_capital_definition",
+    "w": 0.5
+   },
+   {
+    "skill": "role_of_institutions",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_2b1e1d_76ea51b7",
+  "course_id": "HSX40",
+  "from_source": "src_2b1e1d3c65e7",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "basic_needs_poverty",
+    "w": 0.5
+   },
+   {
+    "skill": "role_of_institutions",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_389631_5b126ce6",
+  "course_id": "HSX40",
+  "from_source": "src_3896310d3bf1",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "education_human_capital",
+    "w": 0.5
+   },
+   {
+    "skill": "role_of_institutions",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_3ed893_1b2fa864",
+  "course_id": "HSX40",
+  "from_source": "src_3ed893c8ef95",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "growth_vs_development",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_3fba8e_031ec145",
+  "course_id": "HSX40",
+  "from_source": "src_3fba8e4560e6",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "globalisation_trade_growth",
+    "w": 0.8
+   },
+   {
+    "skill": "growth_terms_of_trade",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_546c81_9b04f1bc",
+  "course_id": "HSX40",
+  "from_source": "src_546c81890b52",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "institutional_quality_growth",
+    "w": 0.5
+   },
+   {
+    "skill": "growth_vs_development",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_58a1c4_810908b0",
+  "course_id": "HSX40",
+  "from_source": "src_58a1c410dce6",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "import_substitution_export_orientation",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_59e17b_ed55a30d",
+  "course_id": "HSX40",
+  "from_source": "src_59e17b570394",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "role_of_institutions",
+    "w": 0.8
+   },
+   {
+    "skill": "inst_nie_rules_of_game",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_5a6def_a060d0f3",
+  "course_id": "HSX40",
+  "from_source": "src_5a6defe65e25",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "kuznets_curve",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_640390_f06759aa",
+  "course_id": "HSX40",
+  "from_source": "src_64039022e5be",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "todaro_migration_model",
+    "w": 0.5
+   },
+   {
+    "skill": "lewis_dual_economy",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_787320_e53cd2f2",
+  "course_id": "HSX40",
+  "from_source": "src_787320633e8a",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "property_rights_investment",
+    "w": 0.5
+   },
+   {
+    "skill": "institutional_quality_growth",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_789c2b_41caf8a1",
+  "course_id": "HSX40",
+  "from_source": "src_789c2bf682d9",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "todaro_migration_model",
+    "w": 0.5
+   },
+   {
+    "skill": "lewis_dual_economy",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_7a3e8c_57555e28",
+  "course_id": "HSX40",
+  "from_source": "src_7a3e8cebea57",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "informal_sector_barriers",
+    "w": 0.5
+   },
+   {
+    "skill": "headcount_poverty_ratio",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_7d86db_0ee7c3f1",
+  "course_id": "HSX40",
+  "from_source": "src_7d86dbffc29e",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "lewis_dual_economy",
+    "w": 0.5
+   },
+   {
+    "skill": "land_inequality_productivity",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_92fe2e_a5414849",
+  "course_id": "HSX40",
+  "from_source": "src_92fe2e507d75",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "headcount_poverty_ratio",
+    "w": 0.5
+   },
+   {
+    "skill": "basic_needs_poverty",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_95680e_eb29bdd1",
+  "course_id": "HSX40",
+  "from_source": "src_95680e196e4a",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "big_push_theory",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_9966df_19bbad8a",
+  "course_id": "HSX40",
+  "from_source": "src_9966df79e221",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "innovation_endogenous_growth",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_ad51af_9f7f7988",
+  "course_id": "HSX40",
+  "from_source": "src_ad51af14607e",
+  "title": "South Asia HDI and mortality tutorial",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "hdi_gender_indices",
+    "w": 0.4
+   },
+   {
+    "skill": "growth_vs_development",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_ae5a30_6a730715",
+  "course_id": "HSX40",
+  "from_source": "src_ae5a30f1243c",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "social_capital_definition",
+    "w": 0.5
+   },
+   {
+    "skill": "role_of_institutions",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_ba8e93_419b85e8",
+  "course_id": "HSX40",
+  "from_source": "src_ba8e930cf70a",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "regulation_market_failure",
+    "w": 0.5
+   },
+   {
+    "skill": "institutional_quality_growth",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_e47161_176f21e6",
+  "course_id": "HSX40",
+  "from_source": "src_e4716197277a",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "social_capital_definition",
+    "w": 0.5
+   },
+   {
+    "skill": "role_of_institutions",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_eb5298_76ccf82b",
+  "course_id": "HSX40",
+  "from_source": "src_eb5298ab0c9a",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "todaro_migration_model",
+    "w": 0.5
+   },
+   {
+    "skill": "lewis_dual_economy",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx40_ef2230_467f50cb",
+  "course_id": "HSX40",
+  "from_source": "src_ef223056299e",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "growth_vs_development",
+    "w": 0.5
+   },
+   {
+    "skill": "big_push_theory",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ }
+]

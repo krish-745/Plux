@@ -1,0 +1,455 @@
+{
+ "course": {
+  "id": "x_interview_tech_interview_handbook",
+  "name": "Tech Interview Handbook",
+  "url": null,
+  "licence": null,
+  "item": "interview:tech-interview-handbook"
+ },
+ "resources": [
+  {
+   "id": "r_8dcee66b8a3a",
+   "title": "array",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/yangshun/tech-interview-handbook/blob/e1d28e8886c0b6ff3e50da991ce0e895134ddc59/apps/website/contents/algorithms/array.md",
+   "licence": "MIT",
+   "from_source": "xsrc_8dcee66b8a3a",
+   "covers": [
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.4
+    },
+    {
+     "skill": "array_vs_linked_list",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9aedf35ba310",
+   "title": "binary",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/yangshun/tech-interview-handbook/blob/e1d28e8886c0b6ff3e50da991ce0e895134ddc59/apps/website/contents/algorithms/binary.md",
+   "licence": "MIT",
+   "from_source": "xsrc_9aedf35ba310",
+   "covers": [
+    {
+     "skill": "base_conversion",
+     "w": 0.5
+    },
+    {
+     "skill": "c_bitwise_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4001aa38d5dc",
+   "title": "dynamic programming",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/yangshun/tech-interview-handbook/blob/e1d28e8886c0b6ff3e50da991ce0e895134ddc59/apps/website/contents/algorithms/dynamic-programming.md",
+   "licence": "MIT",
+   "from_source": "xsrc_4001aa38d5dc",
+   "covers": [
+    {
+     "skill": "dp_principles",
+     "w": 0.6
+    },
+    {
+     "skill": "memoization_vs_tabulation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_27fdaab56453",
+   "title": "graph",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/yangshun/tech-interview-handbook/blob/e1d28e8886c0b6ff3e50da991ce0e895134ddc59/apps/website/contents/algorithms/graph.md",
+   "licence": "MIT",
+   "from_source": "xsrc_27fdaab56453",
+   "covers": [
+    {
+     "skill": "graph_terminology",
+     "w": 0.5
+    },
+    {
+     "skill": "bfs",
+     "w": 0.2
+    },
+    {
+     "skill": "dfs",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d349840054b1",
+   "title": "hash table",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/yangshun/tech-interview-handbook/blob/e1d28e8886c0b6ff3e50da991ce0e895134ddc59/apps/website/contents/algorithms/hash-table.md",
+   "licence": "MIT",
+   "from_source": "xsrc_d349840054b1",
+   "covers": [
+    {
+     "skill": "hash_functions",
+     "w": 0.5
+    },
+    {
+     "skill": "separate_chaining",
+     "w": 0.2
+    },
+    {
+     "skill": "open_addressing",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b6db88bad2c9",
+   "title": "heap",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/yangshun/tech-interview-handbook/blob/e1d28e8886c0b6ff3e50da991ce0e895134ddc59/apps/website/contents/algorithms/heap.md",
+   "licence": "MIT",
+   "from_source": "xsrc_b6db88bad2c9",
+   "covers": [
+    {
+     "skill": "binary_heap",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e0d2286c09aa",
+   "title": "interval",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/yangshun/tech-interview-handbook/blob/e1d28e8886c0b6ff3e50da991ce0e895134ddc59/apps/website/contents/algorithms/interval.md",
+   "licence": "MIT",
+   "from_source": "xsrc_e0d2286c09aa",
+   "covers": [
+    {
+     "skill": "activity_selection",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8432e00754c7",
+   "title": "linked list",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/yangshun/tech-interview-handbook/blob/e1d28e8886c0b6ff3e50da991ce0e895134ddc59/apps/website/contents/algorithms/linked-list.md",
+   "licence": "MIT",
+   "from_source": "xsrc_8432e00754c7",
+   "covers": [
+    {
+     "skill": "singly_linked_list",
+     "w": 0.6
+    },
+    {
+     "skill": "doubly_linked_list",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7900d664d968",
+   "title": "matrix",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/yangshun/tech-interview-handbook/blob/e1d28e8886c0b6ff3e50da991ce0e895134ddc59/apps/website/contents/algorithms/matrix.md",
+   "licence": "MIT",
+   "from_source": "xsrc_7900d664d968",
+   "covers": [
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.6
+    },
+    {
+     "skill": "c_2d_array_pointer_indexing",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6223df7133c4",
+   "title": "queue",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/yangshun/tech-interview-handbook/blob/e1d28e8886c0b6ff3e50da991ce0e895134ddc59/apps/website/contents/algorithms/queue.md",
+   "licence": "MIT",
+   "from_source": "xsrc_6223df7133c4",
+   "covers": [
+    {
+     "skill": "queue_operations",
+     "w": 0.6
+    },
+    {
+     "skill": "circular_queue",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_52a42f2b8624",
+   "title": "recursion",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/yangshun/tech-interview-handbook/blob/e1d28e8886c0b6ff3e50da991ce0e895134ddc59/apps/website/contents/algorithms/recursion.md",
+   "licence": "MIT",
+   "from_source": "xsrc_52a42f2b8624",
+   "covers": [
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.6
+    },
+    {
+     "skill": "recursion_call_stack",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_aeebbbe50a37",
+   "title": "sorting searching",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/yangshun/tech-interview-handbook/blob/e1d28e8886c0b6ff3e50da991ce0e895134ddc59/apps/website/contents/algorithms/sorting-searching.md",
+   "licence": "MIT",
+   "from_source": "xsrc_aeebbbe50a37",
+   "covers": [
+    {
+     "skill": "sort_properties",
+     "w": 0.4
+    },
+    {
+     "skill": "binary_search",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ff7a81eb3080",
+   "title": "stack",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/yangshun/tech-interview-handbook/blob/e1d28e8886c0b6ff3e50da991ce0e895134ddc59/apps/website/contents/algorithms/stack.md",
+   "licence": "MIT",
+   "from_source": "xsrc_ff7a81eb3080",
+   "covers": [
+    {
+     "skill": "stack_operations",
+     "w": 0.6
+    },
+    {
+     "skill": "stack_applications",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5ae9c388da38",
+   "title": "string",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/yangshun/tech-interview-handbook/blob/e1d28e8886c0b6ff3e50da991ce0e895134ddc59/apps/website/contents/algorithms/string.md",
+   "licence": "MIT",
+   "from_source": "xsrc_5ae9c388da38",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.4
+    },
+    {
+     "skill": "rabin_karp",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_37058274f192",
+   "title": "tree",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/yangshun/tech-interview-handbook/blob/e1d28e8886c0b6ff3e50da991ce0e895134ddc59/apps/website/contents/algorithms/tree.md",
+   "licence": "MIT",
+   "from_source": "xsrc_37058274f192",
+   "covers": [
+    {
+     "skill": "tree_terminology",
+     "w": 0.4
+    },
+    {
+     "skill": "binary_tree_representation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a88b5b040606",
+   "title": "trie",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/yangshun/tech-interview-handbook/blob/e1d28e8886c0b6ff3e50da991ce0e895134ddc59/apps/website/contents/algorithms/trie.md",
+   "licence": "MIT",
+   "from_source": "xsrc_a88b5b040606",
+   "covers": [
+    {
+     "skill": "x_advanced_trie",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_923732ebdf37",
+   "title": "coding interview techniques",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://github.com/yangshun/tech-interview-handbook/blob/e1d28e8886c0b6ff3e50da991ce0e895134ddc59/apps/website/contents/coding-interview-techniques.md",
+   "licence": "MIT",
+   "from_source": "xsrc_923732ebdf37",
+   "covers": [
+    {
+     "skill": "x_pattern_recognition",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_926ee4a947f0",
+   "title": "system design",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://github.com/yangshun/tech-interview-handbook/blob/e1d28e8886c0b6ff3e50da991ce0e895134ddc59/apps/website/contents/system-design.md",
+   "licence": "MIT",
+   "from_source": "xsrc_926ee4a947f0",
+   "covers": [
+    {
+     "skill": "x_requirement_gathering",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8180326c635e",
+   "title": "best practice questions",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/yangshun/tech-interview-handbook/blob/e1d28e8886c0b6ff3e50da991ce0e895134ddc59/apps/website/contents/best-practice-questions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_8180326c635e",
+   "covers": [
+    {
+     "skill": "x_coding_round_dsa",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_913a0e9f610d",
+   "title": "oop",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/yangshun/tech-interview-handbook/blob/e1d28e8886c0b6ff3e50da991ce0e895134ddc59/apps/website/contents/algorithms/oop.md",
+   "licence": "MIT",
+   "from_source": "xsrc_913a0e9f610d",
+   "covers": [
+    {
+     "skill": "x_class_design",
+     "w": 0.7
+    },
+    {
+     "skill": "classes_objects_methods",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

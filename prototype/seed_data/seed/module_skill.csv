@@ -1,0 +1,12 @@
+# SAMPLE DATA
+module_id,skill_id,confidence,tag_source
+M-CS102-1,S-ARR,1.0,seed
+M-CS102-2,S-TREE,1.0,seed
+M-CS201-1,S-GRAPH,1.0,seed
+M-CS201-2,S-DP,1.0,seed
+M-CS202-1,S-SQL,1.0,seed
+M-CS203-1,S-CONC,1.0,seed
+M-CS301-1,S-TEST,1.0,seed
+M-CS303-1,S-EVAL,1.0,seed
+M-HS201-1,S-USER,1.0,seed
+M-OC101-1,S-SCALE,1.0,seed
