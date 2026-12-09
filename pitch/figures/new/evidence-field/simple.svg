@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" role="img" aria-label="Plux's proof rule cuts false proofs on 3 real datasets">
+<title>Plux's proof rule cuts false proofs on 3 real datasets</title>
+<!-- SOURCES (exact lines, not visible):
+wins_audit.md L22: | 2 | **The "proof halves false proofs" result holds on 3 real datasets, not 1.** "Completed the module" gives 7.1% / 14.1% / 37.0% likely-false proofs. Plux's rule gives 3.3% / 4.8% / 13.7% (DBE-KT22 1,261 students, KDD Cup 342, CodeBench 748) | ... | Caveat: Plux proves fewer skills (DBE coverage 34% vs 88%) ...
+facts.md L215: | Proofs failing the next 3 new questions, DBE-KT22 (1,261 st.) | B1PL 3.3% vs "completed" 7.1% vs old score rule 7.5% | ... | REPORT-ONLY
+facts.md L216: | Same, CodeBench (748 students) | 13.7% vs 37.0% | same | REPORT-ONLY
+-->
+<defs>
+<style>
+@font-face{font-family:'Allo';src:url('../../1_report_branch/docs/brand/fonts/Allo-Text-14-420-40.woff2') format('woff2');font-weight:400}
+@font-face{font-family:'Allo';src:url('../../1_report_branch/docs/brand/fonts/Allo-Label-14-640-60.woff2') format('woff2');font-weight:640}
+text{font-family:'Allo','Helvetica Neue',Arial,sans-serif;fill:#141414}
+.lab{font-weight:640;letter-spacing:.04em;text-transform:uppercase}
+.m{fill:#5e5b55}
+</style>
+<pattern id="g24" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d9d4ca" stroke-width="0.5" opacity=".5"/></pattern>
+<pattern id="g120" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M120 0H0V120" fill="none" stroke="#d9d4ca" stroke-width="1"/></pattern>
+</defs>
+<rect width="1920" height="1080" fill="#fbfaf7"/>
+<rect width="1920" height="1080" fill="url(#g24)"/>
+<rect width="1920" height="1080" fill="url(#g120)"/>
+<text x="120" y="156" font-size="24" text-anchor="start" class="lab" style="fill:#c2611a">MASTERY EVIDENCE</text>
+<text x="120" y="228" font-size="60" text-anchor="start" font-weight="640">Plux's proof rule cuts false proofs by half or more</text>
+<text x="120" y="288" font-size="28" text-anchor="start" class="m">Share of skills marked proven that the student then fails on the next 3 new questions</text>
+<line x1="240" y1="840" x2="1680" y2="840" stroke="#141414" stroke-width="2"/>
+<text x="216" y="848" font-size="22" text-anchor="end" class="m">0%</text>
+<line x1="240" y1="720" x2="1680" y2="720" stroke="#d9d4ca" stroke-width="1"/>
+<text x="216" y="728" font-size="22" text-anchor="end" class="m">10%</text>
+<line x1="240" y1="600" x2="1680" y2="600" stroke="#d9d4ca" stroke-width="1"/>
+<text x="216" y="608" font-size="22" text-anchor="end" class="m">20%</text>
+<line x1="240" y1="480" x2="1680" y2="480" stroke="#d9d4ca" stroke-width="1"/>
+<text x="216" y="488" font-size="22" text-anchor="end" class="m">30%</text>
+<line x1="240" y1="360" x2="1680" y2="360" stroke="#d9d4ca" stroke-width="1"/>
+<text x="216" y="368" font-size="22" text-anchor="end" class="m">40%</text>
+<rect x="312" y="754.8" width="144" height="85.2" fill="#3d6db5"/>
+<rect x="504" y="800.4" width="144" height="39.6" fill="#c2611a"/>
+<text x="384" y="738.8" font-size="34" text-anchor="middle" class="m" font-weight="640">7.1%</text>
+<text x="576" y="784.4" font-size="40" text-anchor="middle" style="fill:#c2611a" font-weight="640">3.3%</text>
+<text x="480" y="888" font-size="30" text-anchor="middle" font-weight="640">DBE-KT22</text>
+<text x="480" y="924" font-size="24" text-anchor="middle" class="m">1,261 students</text>
+<rect x="792" y="670.8" width="144" height="169.2" fill="#3d6db5"/>
+<rect x="984" y="782.4" width="144" height="57.6" fill="#c2611a"/>
+<text x="864" y="654.8" font-size="34" text-anchor="middle" class="m" font-weight="640">14.1%</text>
+<text x="1056" y="766.4" font-size="40" text-anchor="middle" style="fill:#c2611a" font-weight="640">4.8%</text>
+<text x="960" y="888" font-size="30" text-anchor="middle" font-weight="640">KDD Cup</text>
+<text x="960" y="924" font-size="24" text-anchor="middle" class="m">342 students</text>
+<rect x="1272" y="396.0" width="144" height="444.0" fill="#3d6db5"/>
+<rect x="1464" y="675.6" width="144" height="164.4" fill="#c2611a"/>
+<text x="1344" y="380.0" font-size="34" text-anchor="middle" class="m" font-weight="640">37.0%</text>
+<text x="1536" y="659.6" font-size="40" text-anchor="middle" style="fill:#c2611a" font-weight="640">13.7%</text>
+<text x="1440" y="888" font-size="30" text-anchor="middle" font-weight="640">CodeBench</text>
+<text x="1440" y="924" font-size="24" text-anchor="middle" class="m">748 students</text>
+<rect x="264" y="350.0" width="22" height="22.0" fill="#3d6db5"/>
+<text x="294" y="372" font-size="26" text-anchor="start" class="m">Completed the module</text>
+<rect x="616" y="350.0" width="22" height="22.0" fill="#c2611a"/>
+<text x="646" y="372" font-size="26" text-anchor="start">Plux proof rule</text>
+<text x="120" y="1008" font-size="22" text-anchor="start" class="m">Real student answer logs, replayed. The price: Plux proves fewer skills (34% vs 88% coverage on DBE-KT22).</text>
+</svg>

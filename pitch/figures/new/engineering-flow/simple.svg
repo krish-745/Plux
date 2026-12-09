@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+<defs>
+<style>
+@font-face{font-family:'Allo';src:url('../../1_report_branch/docs/brand/fonts/Allo-Text-14-420-40.woff2') format('woff2');font-weight:400}
+@font-face{font-family:'Allo';src:url('../../1_report_branch/docs/brand/fonts/Allo-Label-14-640-60.woff2') format('woff2');font-weight:640}
+text{font-family:'Allo','Helvetica Neue',Arial,sans-serif;fill:#141414}
+.t{font-size:48px;font-weight:640}.s{font-size:24px;fill:#5e5b55}
+.n{font-size:18px;font-weight:640;fill:#c2611a}.h{font-size:30px;font-weight:640}.b{font-size:20px;fill:#5e5b55}
+.l{font-size:18px;font-weight:640;fill:#5e5b55}
+.box{fill:#fbfaf7;stroke:#141414;stroke-width:2}
+.dk{fill:#1c1d16;stroke:#1c1d16}
+</style>
+<pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d9d4ca" stroke-width="0.5" opacity=".5"/></pattern>
+<pattern id="G" width="120" height="120" patternUnits="userSpaceOnUse"><rect width="120" height="120" fill="url(#g)"/><path d="M120 0H0V120" fill="none" stroke="#d9d4ca" stroke-width="1"/></pattern>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c2611a"/></marker>
+<marker id="i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5e5b55"/></marker>
+</defs>
+<rect width="1920" height="1080" fill="#fbfaf7"/><rect width="1920" height="1080" fill="url(#G)"/>
+<text class="t" x="120" y="144">How one message moves through Plux</text>
+<text class="s" x="120" y="192">Code decides the path, the model proposes, code checks before anything is saved.</text>
+
+<!-- taps bypass -->
+<path d="M528 384V312H1680V376" fill="none" stroke="#5e5b55" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#i)"/>
+<rect x="864" y="296" width="288" height="32" fill="#fbfaf7"/>
+<text class="l" x="1008" y="318" text-anchor="middle">Taps: handled in code, no AI</text>
+
+<g>
+<rect class="box" x="120" y="384" width="240" height="264"/>
+<text class="n" x="144" y="424">01</text><text class="h" x="144" y="472">Student app</text>
+<text class="b" x="144" y="512">types a message</text><text class="b" x="144" y="540">or taps a button</text>
+
+<rect class="box" x="408" y="384" width="240" height="264"/>
+<text class="n" x="432" y="424">02</text><text class="h" x="432" y="472">API and guard</text>
+<text class="b" x="432" y="512">attack rules first,</text><text class="b" x="432" y="540">then picks one</text><text class="b" x="432" y="568">of five paths</text>
+
+<rect class="box" x="696" y="384" width="240" height="264"/>
+<text class="n" x="720" y="424">03</text><text class="h" x="720" y="472">Build context</text>
+<text class="b" x="720" y="512">student brief,</text><text class="b" x="720" y="540">skill map, memory,</text><text class="b" x="720" y="568">notes, recent chat</text>
+
+<rect class="box dk" x="984" y="384" width="240" height="264"/>
+<text class="n" x="1008" y="424" style="fill:#eda461">04</text><text class="h" x="1008" y="472" style="fill:#fbfaf7">Model door</text>
+<text class="b" x="1008" y="512" style="fill:#ece7de">the only road</text><text class="b" x="1008" y="540" style="fill:#ece7de">to LiteLLM;</text><text class="b" x="1008" y="568" style="fill:#ece7de">details stripped</text>
+
+<rect class="box" x="1272" y="384" width="240" height="264"/>
+<text class="n" x="1296" y="424">05</text><text class="h" x="1296" y="472">Tools and plan</text>
+<text class="b" x="1296" y="512">change tried on</text><text class="b" x="1296" y="540">a copy, shown as</text><text class="b" x="1296" y="568">a card to accept</text>
+
+<rect class="box" x="1560" y="384" width="240" height="264"/>
+<text class="n" x="1584" y="424">06</text><text class="h" x="1584" y="472">Save and reply</text>
+<text class="b" x="1584" y="512">turn, memory, card</text><text class="b" x="1584" y="540">saved together;</text><text class="b" x="1584" y="568">each sentence</text><text class="b" x="1584" y="596">checked first</text>
+</g>
+
+<g stroke="#c2611a" stroke-width="3" fill="none" marker-end="url(#a)">
+<path d="M360 516H404"/><path d="M648 516H692"/><path d="M936 516H980"/><path d="M1224 516H1268"/><path d="M1512 516H1556"/>
+<path d="M1680 648V744H240V652"/>
+</g>
+<rect x="808" y="728" width="304" height="32" fill="#fbfaf7"/>
+<text class="l" x="960" y="750" text-anchor="middle" style="fill:#c2611a">Checked reply to the student</text>
+
+<text class="b" x="120" y="888">The model door is the only outbound call. If the model is slow or down, a code fallback answers</text>
+<text class="b" x="120" y="918">(a template, word-only search or a rule), so no error text reaches the student.</text>
+</svg>

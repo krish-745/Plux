@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Plux new figures</title>
+<style>@font-face{font-family:Allo;src:url(../1_report_branch/docs/brand/fonts/Allo-Text-14-420-40.woff2)}
+body{margin:0;font:15px Allo,'Helvetica Neue',Arial,sans-serif;color:#141414;background:#fbfaf7;
+background-image:linear-gradient(#d9d4ca 1px,transparent 1px),linear-gradient(90deg,#d9d4ca 1px,transparent 1px),linear-gradient(rgba(217,212,202,.5) .5px,transparent .5px),linear-gradient(90deg,rgba(217,212,202,.5) .5px,transparent .5px);
+background-size:120px 120px,120px 120px,24px 24px,24px 24px;padding:48px}
+h1{font-size:32px;margin:0 0 8px}p{color:#5e5b55;margin:0 0 32px}
+section{background:#fbfaf7;border:1px solid #d9d4ca;margin:0 0 48px;padding:24px}
+h2{margin:0 0 12px;font-size:20px}h2 a{color:#c2611a}.row{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.row div{font-size:12px;color:#5e5b55}img{width:100%;border:1px solid #d9d4ca;background:#fbfaf7}</style>
+<h1>Plux new figures</h1><p>Swiss ledger tokens on the graph-paper field. Each figure has a simple slide version and a complex engineering version.</p>
+<div id="g"></div>
+<script>
+const F=[["groundedness","Grounded answers"],["engineering-flow","Engineering flow"],["core-loop","Core learning loop"],["plan-field","Plan on the field"],["evidence-field","Evidence on the field"],["knowledge-graph","Knowledge graph field"],["student-memory","Student memory"],["guardrails-privacy","Guardrails and privacy"]];
+document.getElementById('g').innerHTML=F.map(([s,t])=>`<section><h2>${t} <a href="${s}/index.html">open</a></h2><div class="row"><div><img src="${s}/simple.svg" alt="${t}, simple">Simple</div><div><img src="${s}/complex.svg" alt="${t}, complex">Complex</div></div></section>`).join('');
+</script></html>
