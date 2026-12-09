@@ -9,7 +9,7 @@ Source: `origin/v2-final` e7b82252, checked against the judged build `v2-final-d
 ## Overview
 
 - **Say:** Plux is one agent that code checks at every step. Answers are grounded in a knowledge graph stored in Postgres. Read the columns left to right: the student, the guardrails and context, the agent and its tools, then knowledge and memory, the core loop, and grounding and scale.
-- **Bottom band:** the core loop, drawn as a real loop. It runs answer → grading → CoreLoop (mastery) → Engine B (triggers) → planner → verify_plan → plan_versions → Today, then back to the next check. The three engines (personalisation, mastery, adaptability) and the tables they write sit under it. Arrows from the turn path show the three ways in: the student answers a check, `sync_student` copies the profile, and an approved proposal arrives.
+- **Bottom band:** the core loop, drawn as a real loop. It runs answer → grading → CoreLoop (mastery) → practice evidence → weekly planner → verify_plan → plan_versions → Today, then back to the next check. The three engines (personalisation, mastery, adaptability) and the tables they write sit under it. Arrows from the turn path show the three ways in: the student answers a check, `sync_student` copies the profile, and an approved proposal arrives.
 - **Rule to repeat:** the model proposes, code checks, and the student decides (E1).
 - **Tech stack:**
   - Backend: Python 3.12, FastAPI.
@@ -231,22 +231,7 @@ Source: `origin/v2-final` e7b82252, checked against the judged build `v2-final-d
   - prove_it and test_out.
   - The research-confidence formula.
 
-## 14 Adaptability engine
-
-- **Say:**
-  - **Triggers:** T1–T7. Micro triggers T1–T3 re-plan the week; macro triggers T4–T7 can re-plan the semester with CP-SAT over degree_rules, returning a minimal conflict set when nothing fits. Priority order is T7, T6, T5, T2, T3, T1, T4.
-  - **Week presets:** PROTECT_CPI, BALANCED, GOAL_SPRINT.
-  - **Checking:** `verify_plan` is independent, and a PlanInvalid plan is never saved.
-  - **Busy days:** TAKERS = 2 other days absorb the work, up to 56 days ahead.
-- **Proposals from the agent:**
-  1. Dry run on a copy.
-  2. `control.decide` returns invalid, ask or apply_undo.
-  3. The student approves, by tap or by saying "confirm" within 20 s.
-  4. The plan version is re-checked before applying.
-  5. Proposals go stale after 7 days.
-- **Why:** the agent can never change the plan directly. Code checks the plan, the student agrees, and every change can be undone.
-
-## 15 Personalisation engine
+## 14 Personalisation engine
 
 - **Say:**
   - `sync_student` copies programme, semester, goals, grades, hours and CPI into CoreLoop.
@@ -257,7 +242,7 @@ Source: `origin/v2-final` e7b82252, checked against the judged build `v2-final-d
 - **Why:** what students say about themselves is useful as a starting point but is not proof. Only graded answers move mastery.
 - **Not built:** the research-confidence formula.
 
-## 16 Voice calls
+## 15 Voice calls
 
 - **Say:**
   - **Speech in:** Parakeet TDT 0.6B int8 runs in the browser and takes 0.37–0.76 s. Audio never leaves the device.
@@ -271,7 +256,7 @@ Source: `origin/v2-final` e7b82252, checked against the judged build `v2-final-d
 - **Research pauses:** presearch runs beside the context build, so most graph retrieval hides inside the reflex window. A deeper pass shows "Searching your notes" on screen.
 - **Honest gap:** there is about 2 s of silence after the reflex line while the model writes; reflex to reply measured 3.2–3.4 s. Nothing is spoken during a deeper pass.
 
-## 17 Scale, caching and cost
+## 16 Scale, caching and cost
 
 - **Say:** the system is built and checked for one judge at a time. No load test has been run.
 - **What lets it grow:**

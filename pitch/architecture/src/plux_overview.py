@@ -121,23 +121,23 @@ def overview(sheets):
     c(6, R1, "Deeper Pass", "No note cited: search again, read-only tools", GREEN2, "refresh", "citations")
     c(6, R2, "Validators & Cites", "Only retrieved ids survive; claims checked", GREEN, "quote", "citations")
     c(6, R3, "Ledger Commit", "Saved only if the turn did not fall back", GREEN, "db", "memory-schema")
-    c(6, R4, "Plan Proposals", "Dry run → decide → student approves", LIME, "calendar", "adaptability")
+    c(6, R4, "Plan Proposals", "Dry run → decide → student approves", LIME, "calendar", "core-loop")
     c(7, R1, "Speech Out", "Supertonic 3, sentence by sentence; barge-in trims", BLUE, "speaker", "voice")
     c(7, R2, "Reply + Sources", "SSE text, say refs, cites, sources", LIME, "chat", "citations")
     c(7, R3, "Scale & Caching", "Slots in Postgres, six caches, measured cost", ORANGE, "gauge", "scale")
     A = [("Student Answers", "A check, a review or a rapid-fire question", BLUE, "user", None, None),
          ("Grade Answer", "grading.py vs kg_answers; hint, retry, speed noted", GREEN, "check", "core-loop", "MASTERY"),
          ("Update Scores", "Skill score per student (B1PL) and next review (FSRS-7)", LIME, "target", "mastery", "MASTERY"),
-         ("Engine B", "Evidence log; triggers T1–T7", LIME, "bolt", "adaptability", "ADAPTABILITY"),
-         ("Planner", "Week presets; semester CP-SAT", LIME, "t:CP", "adaptability", "ADAPTABILITY"),
-         ("verify_plan", "Independent check; invalid never saved", GREEN, "shield", "adaptability", "ADAPTABILITY"),
+         ("Practice Evidence", "Record time spent and paced practice", LIME, "bolt", "core-loop", "ADAPTABILITY"),
+         ("Planner", "Week presets; semester CP-SAT", LIME, "t:CP", "core-loop", "ADAPTABILITY"),
+         ("verify_plan", "Independent check; invalid never saved", GREEN, "shield", "core-loop", "ADAPTABILITY"),
          ("plan_versions", "One row per plan; one-tap undo", YELLOW, "postgresql", "profile-schema", None),
          ("Today View", "show_cards, next checks, reviews", BLUE, "eye", "core-loop", None)]
     for i, (t, b, f, ic, l, tag) in enumerate(A):
         c(i, RA, t, b, f, ic, l, tag)
     B = [("Personalisation", "Profile sync · rapid fire 3–8 Q · claims set priors only, never theta (PRN-01) · modality offers", LIME, "user", "personalisation"),
          ("Mastery", "B1PL grid · proven = P ≥ 0.80 + 2 clean answers in 2 families + confirm · FSRS-7 · nightly calibration", LIME, "target", "mastery"),
-         ("Adaptability", "Micro T1–T3 re-plan the week · macro T4–T7 re-plan the semester · proposals with undo", LIME, "calendar", "adaptability"),
+         ("Adaptability", "Weekly replanning · approved proposals with undo", LIME, "calendar", "core-loop"),
          ("Tables it writes", "cl_answer_log · cl_skill_state · engine.evidence_log · planning_states · plan_versions", YELLOW, "db", "core-loop")]
     for k, (t, b, f, ic, l) in enumerate(B):
         S.card(60 + k * 600, RB, 562, t, b, f, 140, ic, l, tsize=20, bsize=15)

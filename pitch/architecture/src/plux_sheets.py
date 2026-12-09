@@ -167,7 +167,7 @@ def s_context(S, n):
 @sheet("tools", "The 15 Tools", "How each tool call runs, in code", "tool")
 def s_tools(S, n):
     S.header(n, "The 15 Tools", "tool", "12 core tools plus 3 add-ons. The model picks a tool and its arguments. Code checks, runs it and returns data or one error shape.")
-    T = [("propose_change", "kgdata.known + _busy_day → staged proposal → dry run on a copy → control.decide", GREEN, "adaptability"),
+    T = [("propose_change", "kgdata.known + _busy_day → staged proposal → dry run on a copy → control.decide", GREEN, "core-loop"),
          ("start_check", "Staged; CoreLoop picks questions near P(correct) 0.70", GREEN, "mastery"),
          ("show_cards", "progress_view.read_cards → engine world → cards on screen", GREEN, "core-loop"),
          ("open_lesson", "Board scene by card · level · language · version; next 2 pre-built", GREEN, None),
@@ -484,7 +484,7 @@ def s_prof(S, n):
          ("p1_calendar_busy · exams · slots", [("student_id", "text", "FK"), ("day", "date", ""), ("kind", "text", "")])]
     for i, (nm, cols) in enumerate(E):
         S.entity(60 + i * 458, 640, 430, nm, cols, LIME)
-    R = [("S2 student card", "800 tokens in every model call", "layers", "context"), ("Planner", "Semester CP-SAT and week plan read it", "calendar", "adaptability"),
+    R = [("S2 student card", "800 tokens in every model call", "layers", "context"), ("Planner", "Semester CP-SAT and week plan read it", "calendar", "core-loop"),
          ("CoreLoop sync", "sync_student: programme, semester, goals, grades, hours, CPI", "refresh", "personalisation"),
          ("Claims check", "Record numbers in a reply must match it", "check", "citations")]
     for i, (a, b, ic, l) in enumerate(R):
@@ -501,18 +501,18 @@ def db(S, x, y, w, name, sub, col=YELLOW):
 
 
 # ------------------------------------------------------------------ 12 core loop
-@sheet("core-loop", "Core Loop", "Answer → mastery → triggers → plan", "refresh")
+@sheet("core-loop", "Core Loop", "Answer → mastery → week plan", "refresh")
 def s_core(S, n):
-    S.header(n, "Core Loop", "refresh", "One answer moves mastery, mastery fires triggers, triggers re-plan, and every step writes its own table. No model in this loop.")
-    S.columns(["Answer", "Grade", "Mastery", "Triggers", "Plan", "Verify", "Show"])
+    S.header(n, "Core Loop", "refresh", "A graded answer updates mastery and can refresh the weekly plan. No model grades or replans this loop.")
+    S.columns(["Answer", "Grade", "Mastery", "Evidence", "Plan", "Verify", "Show"])
     Y, HH = 215, 200
     for i in range(6):
         S.route([(mid(i), Y + 100), (COLX[i + 1] - 3, Y + 100)])
     S.card(COLX[0], Y, CW, "Student Answers", "A check, a review or a rapid-fire question", BLUE, HH, "user")
     S.card(COLX[1], Y, CW, "grading.py", "Compared with kg_answers; hint, retry, reveal and speed noted", GREEN, HH, "check")
     S.card(COLX[2], Y, CW, "CoreLoop", "bridge() → record_answer: B1PL posterior, FSRS-7 review due", LIME, HH, "target", "mastery")
-    S.card(COLX[3], Y, CW, "Engine B", "submit_block: evidence, triggers T1–T7, micro re-plan", LIME, HH, "bolt", "adaptability")
-    S.card(COLX[4], Y, CW, "Planner", "planning_states overlay → week plan; semester CP-SAT on macro triggers", LIME, HH, "calendar", "adaptability")
+    S.card(COLX[3], Y, CW, "Practice Evidence", "Record time spent and paced practice", LIME, HH, "bolt", "core-loop")
+    S.card(COLX[4], Y, CW, "Planner", "CoreLoop updates the weekly plan after a recorded answer", LIME, HH, "calendar", "core-loop")
     S.card(COLX[5], Y, CW, "verify_plan", "Independent checker; PlanInvalid is never saved", GREEN, HH, "shield")
     S.card(COLX[6], Y, CW, "Today View", "show_cards and the Today page read the new plan", BLUE, HH, "eye")
     # writes
@@ -529,7 +529,7 @@ def s_core(S, n):
     S.text(60, 690, "THREE ENGINES ON ONE PROFILE", 14, 700, MUTED, ls=1.3)
     S.add(f'<line x1="60" y1="702" x2="1866" y2="702" stroke="{RULE}" stroke-width="1.25"/>')
     E = [("Mastery", "What the student can do: B1PL on a grid, proven rule, FSRS-7, nightly calibration", LIME, "target", "mastery"),
-         ("Adaptability", "What changes when life does: triggers, week and semester re-plan, proposals", LIME, "calendar", "adaptability"),
+         ("Adaptability", "Weekly replanning and approved plan changes", LIME, "calendar", "core-loop"),
          ("Personalisation", "Who this student is: goal, grades, hours, claims, placement, modality offers", LIME, "user", "personalisation"),
          ("Student Profile", "engine.students.profile_json: the one record all three read; sync_student keeps CoreLoop in step", YELLOW, "postgresql", "profile-schema")]
     for i, (a, b, col, ic, l) in enumerate(E):
@@ -579,39 +579,6 @@ def s_mastery(S, n):
     S.footnote("Source: experiments/core_loop_final (irt, fsrs, calibrate, proven) · prototype_1_3/engine.py (Elo) · grading.py.")
 
 
-# ------------------------------------------------------------------ 14 adaptability
-@sheet("adaptability", "Adaptability Engine", "Triggers, re-plans and proposals", "calendar")
-def s_adapt(S, n):
-    S.header(n, "Adaptability Engine", "calendar", "Evidence and life events fire triggers; code re-plans and verifies. The agent can only propose; the student approves.")
-    band(S, 196, "FROM EVIDENCE TO A NEW PLAN", LIME)
-    Y, HH = 222, 190
-    for i in range(5):
-        S.route([(mid(i), Y + 95), (COLX[i + 1] - 3, Y + 95)])
-    S.card(COLX[0], Y, CW, "Evidence", "Answers, missed sessions, busy days, goal or hours change", BLUE, HH, "list")
-    S.card(COLX[1], Y, CW, "Triggers T1–T7", "Micro T1–T3 · macro T4–T7. Priority T7, T6, T5, T2, T3, T1, T4", ORANGE, HH, "bolt")
-    S.card(COLX[2], Y, CW, "Week Plan", "weekly.py presets: PROTECT_CPI, BALANCED, GOAL_SPRINT", LIME, HH, "calendar")
-    S.card(COLX[3], Y, CW, "Semester Plan", "OR-Tools CP-SAT over degree_rules; minimal conflict set if infeasible", LIME, HH, "t:CP")
-    S.card(COLX[4], Y, CW, "verify_plan", "A separate checker. PlanInvalid is never saved", GREEN, HH, "shield")
-    S.card(COLX[5], Y, CW, "plan_versions", "New version row; Today reads it", YELLOW, HH, "postgresql")
-    S.card(COLX[6], Y, CW, "Busy Days", "TAKERS = 2 days absorb the work; ≤ 56 days ahead", BLUE, HH, "clock")
-    band(S, 470, "WHEN THE AGENT WANTS A CHANGE · PROPOSALS (p1_proposals)", PURPLE)
-    Y2 = 496
-    for i in range(5):
-        S.route([(mid(i), Y2 + 95), (COLX[i + 1] - 3, Y2 + 95)])
-    S.card(COLX[0], Y2, CW, "propose_change", "The model names a kind and arguments", PURPLE, HH, "tool", "tools")
-    S.card(COLX[1], Y2, CW, "Dry Run", "Applied to a copy of the plan, never the real one", GREEN, HH, "layers")
-    S.card(COLX[2], Y2, CW, "control.decide", "invalid · ask · apply_undo", ORANGE, HH, "filter")
-    S.card(COLX[3], Y2, CW, "Student Approves", "Tap, or \"confirm\" by voice within 20 s", BLUE, HH, "user", "voice")
-    S.card(COLX[4], Y2, CW, "Version Re-check", "Plan changed meanwhile? Re-run, don't apply", GREEN, HH, "refresh")
-    S.card(COLX[5], Y2, CW, "Applied + Undo", "New plan version; one-tap undo", LIME, HH, "check")
-    S.card(COLX[6], Y2, CW, "Stale After 7 Days", "Old proposals expire, not applied late", SALMON, HH, "clock")
-    S.card(60, 730, 890, "Kinds that reach the engine", "change_goal · busy_day · set_hours", GREEN, 110, "check", tsize=19, bsize=16)
-    S.card(976, 730, 890, "Kinds with no engine change yet", "add_review · pin_first · defer · set_minutes · set_steps_done (accepted, not applied)", SALMON, 110, "lock", tsize=19, bsize=16)
-    strip(S, "MEASURED (I-504), NO MODEL IN THE LOOP", [("343 / 436 ms", "micro re-plan p50 / p95"), ("548 / 1,523 ms", "macro re-plan p50 / p95"),
-          ("1,393 ms", "goal switch end to end"), ("7 days", "proposal lifetime")], y=870, h=118)
-    S.footnote("Source: prototype_1_3/engine.py (triggers), weekly.py, semester CP-SAT, verify_plan · plux control.decide, p1_proposals · v2-final-demo busy_day.")
-
-
 # ------------------------------------------------------------------ 15 personalisation
 @sheet("personalisation", "Personalisation Engine", "Who the student is shapes plan, pace and voice", "user")
 def s_pers(S, n):
@@ -627,7 +594,7 @@ def s_pers(S, n):
     for i, (a, b, col, ic, l) in enumerate(I):
         y = 205 + i * 150
         S.card(60, y, 560, a, b, col, 126, ic, l, tsize=19, bsize=15.5)
-    hubs = [("CoreLoop priors", 245, LIME, "mastery"), ("Week + semester planner", 455, LIME, "adaptability"), ("Context S1 · S2 · S3", 665, GREEN, "context")]
+    hubs = [("CoreLoop priors", 245, LIME, "mastery"), ("Week + semester planner", 455, LIME, "core-loop"), ("Context S1 · S2 · S3", 665, GREEN, "context")]
     for nm, y, col, l in hubs:
         S.card(760, y, 500, nm, "", col, 96, None, l, tsize=20)
     E = [(1400, 205, "Starting difficulty per skill", "No cold start at 0 for a student who already knows it"),
@@ -675,7 +642,7 @@ def s_voice(S, n):
     S.rect(X(1.2), 222 + 4 * 68 + 8, X(3.4) - X(1.2), 40, "#FFFFFF", "#C2410C", rx=8, dash="6 5")
     S.text((X(1.2) + X(3.4)) / 2, 222 + 4 * 68 + 34, "≈ 2 s of silence (honest gap)", 14, 700, "#C2410C", "middle")
     C = [("Same 15 tools", "Voice is a turn with mode=ptt|call; the agent, tools, checks and citations are the same", PURPLE, "tool", "tools"),
-         ("Plan change by voice", "Pending action (p1_voice_pending); code reads it back; \"confirm\" or \"pakka\" within 20 s. Goal changes are tap-only", BLUE, "check", "adaptability"),
+         ("Plan change by voice", "Pending action (p1_voice_pending); code reads it back; \"confirm\" or \"pakka\" within 20 s. Goal changes are tap-only", BLUE, "check", "core-loop"),
          ("Code grammar", "\"cancel\", \"stop\", \"haan\" matched by voice/grammar.py; never reach the model", GREEN, "shield", None),
          ("Say by reference", "Each sentence is stored first; the browser fetches audio by ref, so the voice can only say stored text", YELLOW, "speaker", None)]
     for i, (a, b, col, ic, l) in enumerate(C):
