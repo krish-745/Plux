@@ -10,6 +10,10 @@ and, unless --no-zip, ../Plux_deck_package.zip containing deck/, review/, skills
 """
 import html, json, os, re, shutil, subprocess, sys
 
+os.environ.setdefault('PYTHONUTF8', '1')  # Windows: child scripts print and read UTF-8
+try: sys.stdout.reconfigure(encoding='utf-8')
+except Exception: pass
+
 DECK = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 ROOT = os.path.dirname(DECK)
 REVIEW = os.path.join(ROOT, 'review')
@@ -37,7 +41,7 @@ def slide_meta():
 def main():
     zip_it = '--no-zip' not in sys.argv
     run([sys.executable, os.path.join(DECK, 'build', 'build.py')])
-    run(['zsh', os.path.join(DECK, 'build', 'export.sh')])
+    run([shutil.which('zsh') or shutil.which('bash') or 'bash', os.path.join(DECK, 'build', 'export.sh')])  # bash on Windows (Git Bash)
     meta = slide_meta()
     shots = os.path.join(REVIEW, 'slides')
     shutil.rmtree(shots, ignore_errors=True); os.makedirs(shots)
