@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" font-family="Allo, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<defs><pattern id="mi" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d9d4ca" stroke-width="0.5" opacity="0.5"/></pattern><pattern id="ma" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M120 0H0V120" fill="none" stroke="#d9d4ca" stroke-width="1"/></pattern></defs>
+<rect width="1920" height="1080" fill="#fbfaf7"/><rect width="1920" height="1080" fill="url(#mi)"/><rect width="1920" height="1080" fill="url(#ma)"/>
+<!-- source: figma.md categories lines 9-35 and gaps lines 52-56. ALM 27:433; AI study tools 20:316,20:320; coding 68:511,76:1073,68:614; general AI 20:352,20:360; MOOC/open 17:117,17:234,20:340; flashcards 20:324,20:328 -->
+<text x="96" y="120" font-size="44" fill="#141414" font-weight="bold" text-anchor="start">Six kinds of rival, one shared gap</text>
+<rect x="96" y="216" width="440" height="168" fill="#ece7de" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="120" y="264" font-size="28" fill="#141414" font-weight="bold" text-anchor="start">Corporate LMS</text>
+<text x="120" y="308" font-size="22" fill="#5e5b55" font-weight="normal" text-anchor="start">Adobe Learning Manager</text>
+<line x1="536" y1="300" x2="750" y2="300" stroke="#5e5b55" stroke-width="2.5"/>
+<polygon points="760,300 746,293 746,307" fill="#5e5b55"/>
+<text x="648.0" y="266" font-size="18" fill="#5e5b55" font-weight="normal" text-anchor="middle">no re-plan</text>
+<text x="648.0" y="286" font-size="18" fill="#5e5b55" font-weight="normal" text-anchor="middle">from quizzes</text>
+<rect x="96" y="432" width="440" height="168" fill="#ece7de" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="120" y="480" font-size="28" fill="#141414" font-weight="bold" text-anchor="start">AI study tools</text>
+<text x="120" y="524" font-size="22" fill="#5e5b55" font-weight="normal" text-anchor="start">StudyFetch, StudySmarter</text>
+<line x1="536" y1="516" x2="750" y2="516" stroke="#5e5b55" stroke-width="2.5"/>
+<polygon points="760,516 746,509 746,523" fill="#5e5b55"/>
+<text x="648.0" y="482" font-size="18" fill="#5e5b55" font-weight="normal" text-anchor="middle">generic</text>
+<text x="648.0" y="502" font-size="18" fill="#5e5b55" font-weight="normal" text-anchor="middle">content, paywall</text>
+<rect x="96" y="648" width="440" height="168" fill="#ece7de" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="120" y="696" font-size="28" fill="#141414" font-weight="bold" text-anchor="start">Coding platforms</text>
+<text x="120" y="740" font-size="22" fill="#5e5b55" font-weight="normal" text-anchor="start">DataCamp, Educative, Sololearn</text>
+<line x1="536" y1="732" x2="750" y2="732" stroke="#5e5b55" stroke-width="2.5"/>
+<polygon points="760,732 746,725 746,739" fill="#5e5b55"/>
+<text x="648.0" y="698" font-size="18" fill="#5e5b55" font-weight="normal" text-anchor="middle">plan is a</text>
+<text x="648.0" y="718" font-size="18" fill="#5e5b55" font-weight="normal" text-anchor="middle">chat reply</text>
+<rect x="1384" y="216" width="440" height="168" fill="#ece7de" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="1408" y="264" font-size="28" fill="#141414" font-weight="bold" text-anchor="start">General AI</text>
+<text x="1408" y="308" font-size="22" fill="#5e5b55" font-weight="normal" text-anchor="start">ChatGPT, Gemini, NotebookLM</text>
+<line x1="1384" y1="300" x2="1170" y2="300" stroke="#5e5b55" stroke-width="2.5"/>
+<polygon points="1160,300 1174,293 1174,307" fill="#5e5b55"/>
+<text x="1272.0" y="266" font-size="18" fill="#5e5b55" font-weight="normal" text-anchor="middle">forgets, no</text>
+<text x="1272.0" y="286" font-size="18" fill="#5e5b55" font-weight="normal" text-anchor="middle">institute data</text>
+<rect x="1384" y="432" width="440" height="168" fill="#ece7de" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="1408" y="480" font-size="28" fill="#141414" font-weight="bold" text-anchor="start">Courses and MOOCs</text>
+<text x="1408" y="524" font-size="22" fill="#5e5b55" font-weight="normal" text-anchor="start">Khan Academy, NPTEL + SWAYAM,</text>
+<text x="1408" y="552" font-size="22" fill="#5e5b55" font-weight="normal" text-anchor="start">Udemy</text>
+<line x1="1384" y1="516" x2="1170" y2="516" stroke="#5e5b55" stroke-width="2.5"/>
+<polygon points="1160,516 1174,509 1174,523" fill="#5e5b55"/>
+<text x="1272.0" y="482" font-size="18" fill="#5e5b55" font-weight="normal" text-anchor="middle">no path, not</text>
+<text x="1272.0" y="502" font-size="18" fill="#5e5b55" font-weight="normal" text-anchor="middle">tied to a degree</text>
+<rect x="1384" y="648" width="440" height="168" fill="#ece7de" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="1408" y="696" font-size="28" fill="#141414" font-weight="bold" text-anchor="start">Flashcards, organisers</text>
+<text x="1408" y="740" font-size="22" fill="#5e5b55" font-weight="normal" text-anchor="start">Quizlet, Anki, Notion</text>
+<line x1="1384" y1="732" x2="1170" y2="732" stroke="#5e5b55" stroke-width="2.5"/>
+<polygon points="1160,732 1174,725 1174,739" fill="#5e5b55"/>
+<text x="1272.0" y="698" font-size="18" fill="#5e5b55" font-weight="normal" text-anchor="middle">no plan,</text>
+<text x="1272.0" y="718" font-size="18" fill="#5e5b55" font-weight="normal" text-anchor="middle">no goal</text>
+<rect x="760" y="216" width="400" height="600" fill="#c2611a"/>
+<text x="960" y="396" font-size="64" fill="#fbfaf7" font-weight="bold" text-anchor="middle">Plux</text>
+<text x="960" y="480" font-size="24" fill="#fbfaf7" font-weight="normal" text-anchor="middle">Plan from your</text>
+<text x="960" y="524" font-size="24" fill="#fbfaf7" font-weight="normal" text-anchor="middle">institute's catalogue</text>
+<text x="960" y="576" font-size="24" fill="#fbfaf7" font-weight="normal" text-anchor="middle">Re-plans after a miss</text>
+<text x="960" y="620" font-size="24" fill="#fbfaf7" font-weight="normal" text-anchor="middle">Proof per skill</text>
+<text x="960" y="664" font-size="24" fill="#fbfaf7" font-weight="normal" text-anchor="middle">Help is free</text>
+<text x="96" y="900" font-size="22" fill="#5e5b55" font-weight="normal" text-anchor="start">Each arrow names what that group leaves open. Source: the team's competitor notes.</text>
+</svg>

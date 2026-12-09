@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" font-family="Allo, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<defs><pattern id="mi" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d9d4ca" stroke-width="0.5" opacity="0.5"/></pattern><pattern id="ma" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M120 0H0V120" fill="none" stroke="#d9d4ca" stroke-width="1"/></pattern></defs>
+<rect width="1920" height="1080" fill="#fbfaf7"/><rect width="1920" height="1080" fill="url(#mi)"/><rect width="1920" height="1080" fill="url(#ma)"/>
+<!-- source: _facts/figma.md:29 positioning line 29:640; 27 products = rows of competitor table lines 9-35; no-replan 20:226, no-institute 20:222 (lines 52-53) -->
+<text x="96" y="120" font-size="44" fill="#141414" font-weight="bold" text-anchor="start">Where Plux sits</text>
+<rect x="96" y="240" width="480" height="480" fill="#ece7de" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="336" y="520" font-size="200" fill="#141414" font-weight="bold" text-anchor="middle">27</text>
+<text x="336" y="600" font-size="24" fill="#5e5b55" font-weight="normal" text-anchor="middle">products on our research board</text>
+<rect x="648" y="240" width="600" height="480" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<text x="948" y="320" font-size="24" fill="#b3261e" font-weight="bold" text-anchor="middle">What none of them did</text>
+<text x="948" y="420" font-size="34" fill="#141414" font-weight="bold" text-anchor="middle">Re-plan after a miss,</text>
+<text x="948" y="464" font-size="34" fill="#141414" font-weight="bold" text-anchor="middle">and say why</text>
+<text x="948" y="560" font-size="34" fill="#141414" font-weight="bold" text-anchor="middle">Use the institute's courses,</text>
+<text x="948" y="604" font-size="34" fill="#141414" font-weight="bold" text-anchor="middle">prerequisites and credits</text>
+<text x="948" y="684" font-size="20" fill="#5e5b55" font-weight="normal" text-anchor="middle">as tested on the board</text>
+<rect x="1320" y="240" width="504" height="480" fill="#c2611a"/>
+<text x="1572" y="420" font-size="96" fill="#fbfaf7" font-weight="bold" text-anchor="middle">Plux</text>
+<text x="1572" y="520" font-size="36" fill="#fbfaf7" font-weight="bold" text-anchor="middle">Learn anywhere,</text>
+<text x="1572" y="568" font-size="36" fill="#fbfaf7" font-weight="bold" text-anchor="middle">prove here.</text>
+<text x="1572" y="650" font-size="24" fill="#fbfaf7" font-weight="normal" text-anchor="middle">One plan built on your</text>
+<text x="1572" y="684" font-size="24" fill="#fbfaf7" font-weight="normal" text-anchor="middle">institute and your proof</text>
+<line x1="576" y1="480" x2="630" y2="480" stroke="#5e5b55" stroke-width="2.5"/>
+<polygon points="640,480 626,473 626,487" fill="#5e5b55"/>
+<line x1="1248" y1="480" x2="1302" y2="480" stroke="#c2611a" stroke-width="2.5"/>
+<polygon points="1312,480 1298,473 1298,487" fill="#c2611a"/>
+<text x="96" y="840" font-size="24" fill="#5e5b55" font-weight="normal" text-anchor="start">The gap Plux fills, from the team's competitor notes.</text>
+</svg>

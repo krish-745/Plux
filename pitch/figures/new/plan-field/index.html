@@ -1,11 +1,8 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>plan-field</title>
-<style>
-@font-face{font-family:'Allo';src:url('../../1_report_branch/docs/brand/fonts/Allo-Text-14-420-40.woff2');font-weight:400}
-@font-face{font-family:'Allo';src:url('../../1_report_branch/docs/brand/fonts/Allo-Label-14-640-60.woff2');font-weight:600}
-body{margin:0;background:#fbfaf7;color:#141414;font-family:'Allo','Helvetica Neue',Arial,sans-serif;display:flex;gap:24px;padding:24px}
-figure{margin:0;flex:1}img{width:100%;border:1px solid #d9d4ca;display:block}
-figcaption{font-size:16px;color:#5e5b55;margin-top:8px}
-</style></head><body>
-<figure><img src="simple.svg" alt="One week before and after"><figcaption>Simple: one week, before and after. A hackathon day is kept free.<br>Its study blocks move to the neighbouring days.</figcaption></figure>
-<figure><img src="complex.svg" alt="Semester view"><figcaption>Complex: a semester on the same grid, exams as vertical markers.<br>Reviews are small dots; the freed day moves its blocks to adjacent weeks. Illustrative.</figcaption></figure>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>plan-field</title><style>body{margin:0;background:#fbfaf7;color:#141414;font-family:Allo,"Helvetica Neue",Arial,sans-serif;display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:24px}figure{margin:0}img{width:100%;border:1px solid #d9d4ca;display:block}figcaption{font-size:16px;color:#5e5b55;margin-top:8px}</style></head><body>
+<figure><img src="l1.svg" alt="One day: three blocks, 100 minutes."><figcaption>One day: three blocks, 100 minutes.<br>Each block snaps to the grid. Illustrative.</figcaption></figure>
+<figure><img src="l2.svg" alt="One week: daily columns under a 90 minute cap."><figcaption>One week: daily columns under a 90 minute cap.<br>Saturday is empty by choice. Illustrative.</figcaption></figure>
+<figure><img src="l3.svg" alt="Kept-free Saturday: two blocks move to Friday and Sunday."><figcaption>Kept-free Saturday: two blocks move to Friday and Sunday.<br>Reviews stay put. Illustrative.</figcaption></figure>
+<figure><img src="l4.svg" alt="A semester of 16 weeks with two exams and a replan."><figcaption>A semester of 16 weeks with two exams and a replan.<br>Bars rise toward each exam. Illustrative.</figcaption></figure>
+<figure><img src="l5.svg" alt="Eight semesters with exams, reviews, replans, stores and failure branches."><figcaption>Eight semesters with exams, reviews, replans, stores and failure branches.<br>Same grid at degree scale. Illustrative.</figcaption></figure>
+<figure><img src="lens-example.svg" alt="Worked case: student asks, Plux proposes, plan after."><figcaption>Worked case: student asks, Plux proposes, plan after.<br>Hackathon on Saturday. Illustrative.</figcaption></figure>
 </body></html>

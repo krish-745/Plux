@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" role="img" aria-label="False proofs on DBE-KT22: 7.1% vs 3.3%" font-family="Allo, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<title>False proofs on DBE-KT22: 7.1% vs 3.3%</title>
+<defs><pattern id="g24" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d9d4ca" stroke-width="0.5" opacity=".5"/></pattern>
+<pattern id="g120" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M120 0H0V120" fill="none" stroke="#d9d4ca" stroke-width="1"/></pattern></defs>
+<rect width="1920" height="1080" fill="#fbfaf7"/><rect width="1920" height="1080" fill="url(#g24)"/><rect width="1920" height="1080" fill="url(#g120)"/>
+<!-- source: wins_audit.md:22 (7.1/14.1/37.0 vs 3.3/4.8/13.7; DBE-KT22 1,261, KDD Cup 342, CodeBench 748); facts.md:215-216 REPORT-ONLY. 3.3 vs 3.5 conflict: facts.md:217, shown 3.3 reported -->
+<text x="96" y="120" font-size="22" fill="#c2611a" font-weight="640" text-anchor="start" letter-spacing=".06em">MASTERY EVIDENCE</text>
+<text x="96" y="180" font-size="44" fill="#141414" font-weight="700" text-anchor="start" >One dataset, one pair of bars</text>
+<line x1="480" y1="912" x2="1440" y2="912" stroke="#5e5b55" stroke-width="1.5"/>
+<rect x="600" y="486.0" width="288.0" height="426.0" fill="#3d6db5"/>
+<rect x="1032" y="714.0" width="288.0" height="198.0" fill="#c2611a"/>
+<text x="744" y="468.0" font-size="56" fill="#5e5b55" font-weight="700" text-anchor="middle" >7.1%</text>
+<text x="1176" y="696.0" font-size="72" fill="#c2611a" font-weight="700" text-anchor="middle" >3.3%</text>
+<text x="744" y="952" font-size="26" fill="#141414" font-weight="640" text-anchor="middle" >Completed the module</text>
+<text x="1176" y="952" font-size="26" fill="#c2611a" font-weight="640" text-anchor="middle" >Plux proof rule</text>
+<text x="96" y="264" font-size="28" fill="#5e5b55" font-weight="400" text-anchor="start" >Skills marked proven that fail the next 3 new questions</text>
+<text x="96" y="312" font-size="28" fill="#141414" font-weight="640" text-anchor="start" >DBE-KT22, 1,261 students</text>
+<rect x="480" y="288" width="100.0" height="28.0" fill="#fbfaf7" stroke="#5e5b55" stroke-width="1"/>
+<text x="530" y="308" font-size="16" fill="#5e5b55" font-weight="640" text-anchor="middle" >reported</text>
+</svg>

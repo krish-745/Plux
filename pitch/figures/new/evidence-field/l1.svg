@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" role="img" aria-label="Plux proof rule: 3.3% false proofs vs 7.1%" font-family="Allo, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<title>Plux proof rule: 3.3% false proofs vs 7.1%</title>
+<defs><pattern id="g24" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d9d4ca" stroke-width="0.5" opacity=".5"/></pattern>
+<pattern id="g120" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M120 0H0V120" fill="none" stroke="#d9d4ca" stroke-width="1"/></pattern></defs>
+<rect width="1920" height="1080" fill="#fbfaf7"/><rect width="1920" height="1080" fill="url(#g24)"/><rect width="1920" height="1080" fill="url(#g120)"/>
+<!-- source: wins_audit.md:22 (7.1/14.1/37.0 vs 3.3/4.8/13.7; DBE-KT22 1,261, KDD Cup 342, CodeBench 748); facts.md:215-216 REPORT-ONLY. 3.3 vs 3.5 conflict: facts.md:217, shown 3.3 reported -->
+<text x="96" y="120" font-size="22" fill="#c2611a" font-weight="640" text-anchor="start" letter-spacing=".06em">MASTERY EVIDENCE</text>
+<text x="96" y="180" font-size="44" fill="#141414" font-weight="700" text-anchor="start" >Plux's proof rule halves false proofs</text>
+<text x="96" y="600" font-size="360" fill="#c2611a" font-weight="700" text-anchor="start" letter-spacing="-8">3.3%</text>
+<text x="1080" y="456" font-size="96" fill="#3d6db5" font-weight="700" text-anchor="start" >vs 7.1%</text>
+<text x="1080" y="528" font-size="28" fill="#5e5b55" font-weight="400" text-anchor="start" >when "completed the module" counts as proof</text>
+<text x="1080" y="624" font-size="24" fill="#5e5b55" font-weight="400" text-anchor="start" >Share of proven skills failed on the next 3 new questions</text>
+<rect x="1080" y="672" width="100.0" height="28.0" fill="#fbfaf7" stroke="#5e5b55" stroke-width="1"/>
+<text x="1130" y="692" font-size="16" fill="#5e5b55" font-weight="640" text-anchor="middle" >reported</text>
+<text x="1200" y="694" font-size="22" fill="#5e5b55" font-weight="400" text-anchor="start" >DBE-KT22, 1,261 students</text>
+</svg>

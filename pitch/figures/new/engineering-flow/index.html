@@ -1,17 +1,7 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Engineering flow</title>
-<style>
-@font-face{font-family:'Allo';src:url('../../1_report_branch/docs/brand/fonts/Allo-Text-14-420-40.woff2') format('woff2');font-weight:400}
-@font-face{font-family:'Allo';src:url('../../1_report_branch/docs/brand/fonts/Allo-Label-14-640-60.woff2') format('woff2');font-weight:640}
-body{margin:0;padding:32px;background:#fbfaf7;color:#141414;font-family:'Allo','Helvetica Neue',Arial,sans-serif}
-h1{font-weight:640;font-size:24px;margin:0 0 24px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:32px}
-figure{margin:0}img{width:100%;border:1px solid #d9d4ca;display:block}
-figcaption{font-size:14px;color:#5e5b55;margin-top:10px;line-height:1.5}
-b{color:#141414;font-weight:640}
-</style></head><body>
-<h1>Engineering flow: one message through the backend</h1>
-<div class="row">
-<figure><img src="simple.svg" alt="Simple engineering flow"><figcaption><b>Simple.</b> Six steps: app, API and guard, context, model door, tools and plan, save and reply.<br>Taps skip the model; the model door is the only outbound call.</figcaption></figure>
-<figure><img src="complex.svg" alt="Complex engineering flow"><figcaption><b>Complex.</b> Guard, five paths, prompt blocks, the door's ten steps, tool loop, validator and one-transaction save.<br>Bottom row shows the stores each step reads or writes, plus the job queue.</figcaption></figure>
-</div></body></html>
+<!doctype html><meta charset=utf-8><title>engineering-flow</title><body style='font-family:sans-serif;background:#fbfaf7'>
+<figure><img src='l1.svg' width='960'><figcaption>Three jobs: code decides, the model proposes, code checks.<br>The whole idea in one glance.</figcaption></figure>
+<figure><img src='l2.svg' width='960'><figcaption>Five stops from message to saved reply.<br>Taps skip the model entirely.</figcaption></figure>
+<figure><img src='l3.svg' width='960'><figcaption>Seven parts with labelled hand-offs.<br>Database is the only place anything is saved.</figcaption></figure>
+<figure><img src='l4.svg' width='960'><figcaption>Guard, five paths, context, model door, checks.<br>Full flow, one reading direction, no crossings.</figcaption></figure>
+<figure><img src='l5.svg' width='960'><figcaption>Adds data stores, the AI-down branch, limits and a legend.<br>Poster view of the same flow.</figcaption></figure>
+<figure><img src='lens-tech.svg' width='960'><figcaption>Sequence diagram of a change request, 17 numbered calls.<br>Lifelines: app, API, guard, context builder, model door, tools, database.</figcaption></figure>

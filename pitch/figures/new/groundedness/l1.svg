@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" font-family="Allo, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<title>Plux answers from your notes, or says it didn't</title>
+<defs>
+<pattern id="g24" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d9d4ca" stroke-width="0.5" opacity=".5"/></pattern>
+<pattern id="g120" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M120 0H0V120" fill="none" stroke="#d9d4ca" stroke-width="1"/></pattern>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#141414"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b3261e"/></marker>
+<marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c2611a"/></marker>
+</defs><rect width="1920" height="1080" fill="#fbfaf7"/><rect width="1920" height="1080" fill="url(#g24)"/><rect width="1920" height="1080" fill="url(#g120)"/>
+<rect x="96" y="72" width="16" height="16" fill="#c2611a"/>
+<text x="128" y="89" font-size="22" fill="#5e5b55" font-weight="640" text-anchor="start">GROUNDED ANSWERS</text>
+<text x="96" y="144" font-size="44" fill="#141414" font-weight="640" text-anchor="start">Plux answers from your notes, or says it didn't</text>
+<!-- source: pitch/figures/new/_facts/resolved.md:12-14 -->
+<rect x="96" y="312" width="432" height="432" fill="#ece7de" stroke="#141414" stroke-width="2"/>
+<text x="112" y="348" font-size="34" fill="#141414" font-weight="640" text-anchor="start">Your notes</text>
+<text x="112" y="396" font-size="26" fill="#5e5b55" font-weight="420" text-anchor="start">pages you uploaded</text>
+<text x="112" y="436" font-size="26" fill="#5e5b55" font-weight="420" text-anchor="start">and your course notes</text>
+<rect x="144" y="504" width="240" height="144" fill="#fbfaf7" stroke="#141414" stroke-width="2"/>
+<rect x="168" y="528" width="240" height="144" fill="#fbfaf7" stroke="#141414" stroke-width="2"/>
+<rect x="192" y="552" width="240" height="144" fill="#fbfaf7" stroke="#141414" stroke-width="2"/>
+<text x="168" y="576" font-size="24" fill="#5e5b55" font-weight="640" text-anchor="start">p. 14</text>
+<polyline points="528,420 744,420" fill="none" stroke="#c2611a" stroke-width="4" marker-end="url(#aa)"/>
+<polyline points="528,648 744,648" fill="none" stroke="#b3261e" stroke-width="4" stroke-dasharray="8 6" marker-end="url(#ar)"/>
+<rect x="744" y="312" width="1080" height="216" fill="#fbfaf7" stroke="#c2611a" stroke-width="4"/>
+<text x="760" y="348" font-size="34" fill="#141414" font-weight="640" text-anchor="start">Answer from your notes</text>
+<text x="760" y="400" font-size="28" fill="#5e5b55" font-weight="420" text-anchor="start">Each claim carries the page it came from.</text>
+<rect x="776" y="456" width="232" height="44" fill="#c2611a"/>
+<text x="892" y="490" font-size="22" fill="#fbfaf7" font-weight="640" text-anchor="middle">your notes p. 14</text>
+<rect x="744" y="576" width="1080" height="216" fill="#fbfaf7" stroke="#b3261e" stroke-width="3" stroke-dasharray="8 6"/>
+<text x="760" y="612" font-size="34" fill="#141414" font-weight="640" text-anchor="start">Answer not in your notes</text>
+<text x="760" y="664" font-size="28" fill="#5e5b55" font-weight="420" text-anchor="start">Plux still helps, and says so.</text>
+<rect x="776" y="720" width="320" height="44" fill="#b3261e"/>
+<text x="936" y="754" font-size="24" fill="#fbfaf7" font-weight="640" text-anchor="middle">Not from your notes</text>
+</svg>

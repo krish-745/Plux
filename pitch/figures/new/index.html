@@ -1,15 +1,112 @@
-<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Plux new figures</title>
-<style>@font-face{font-family:Allo;src:url(../1_report_branch/docs/brand/fonts/Allo-Text-14-420-40.woff2)}
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Plux figures</title><style>@font-face{font-family:Allo;src:url(../1_report_branch/docs/brand/fonts/Allo-Text-14-420-40.woff2)}
 body{margin:0;font:15px Allo,'Helvetica Neue',Arial,sans-serif;color:#141414;background:#fbfaf7;
 background-image:linear-gradient(#d9d4ca 1px,transparent 1px),linear-gradient(90deg,#d9d4ca 1px,transparent 1px),linear-gradient(rgba(217,212,202,.5) .5px,transparent .5px),linear-gradient(90deg,rgba(217,212,202,.5) .5px,transparent .5px);
 background-size:120px 120px,120px 120px,24px 24px,24px 24px;padding:48px}
-h1{font-size:32px;margin:0 0 8px}p{color:#5e5b55;margin:0 0 32px}
+h1{font-size:32px;margin:0 0 8px}p.s{color:#5e5b55;margin:0 0 16px}nav{margin:0 0 32px;line-height:2}nav a{color:#c2611a;margin-right:14px}
 section{background:#fbfaf7;border:1px solid #d9d4ca;margin:0 0 48px;padding:24px}
-h2{margin:0 0 12px;font-size:20px}h2 a{color:#c2611a}.row{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.row div{font-size:12px;color:#5e5b55}img{width:100%;border:1px solid #d9d4ca;background:#fbfaf7}</style>
-<h1>Plux new figures</h1><p>Swiss ledger tokens on the graph-paper field. Each figure has a simple slide version and a complex engineering version.</p>
-<div id="g"></div>
-<script>
-const F=[["groundedness","Grounded answers"],["engineering-flow","Engineering flow"],["core-loop","Core learning loop"],["plan-field","Plan on the field"],["evidence-field","Evidence on the field"],["knowledge-graph","Knowledge graph field"],["student-memory","Student memory"],["guardrails-privacy","Guardrails and privacy"]];
-document.getElementById('g').innerHTML=F.map(([s,t])=>`<section><h2>${t} <a href="${s}/index.html">open</a></h2><div class="row"><div><img src="${s}/simple.svg" alt="${t}, simple">Simple</div><div><img src="${s}/complex.svg" alt="${t}, complex">Complex</div></div></section>`).join('');
-</script></html>
+h2{margin:0 0 12px;font-size:20px}h2 a{color:#c2611a;font-size:14px;margin-left:8px}
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:20px}
+figure{margin:0;font-size:12px;color:#5e5b55}figure a{color:inherit;text-decoration:none}
+img{width:100%;border:1px solid #d9d4ca;background:#fbfaf7;display:block;margin-bottom:4px}</style>
+<h1>Plux figures</h1><p class="s">12 families, 64 figures. Swiss ledger tokens on the graph-paper field. Click a figure to open it full size.</p><nav>
+<a href="#competition">Competitive landscape</a>
+<a href="#core-loop">Core loop</a>
+<a href="#data-quality">Data quality: how good Plux&#x27;s course data is and how we check it</a>
+<a href="#engineering-flow">One message through the backend</a>
+<a href="#evidence-field">Evidence field</a>
+<a href="#groundedness">Grounded answers</a>
+<a href="#guardrails-privacy">Safety and privacy</a>
+<a href="#journeys">Student journeys: three synthetic profiles</a>
+<a href="#knowledge-graph">Knowledge graph</a>
+<a href="#plan-field">Plan on the field</a>
+<a href="#student-memory">Student memory</a>
+<a href="#survey">What students told us</a>
+</nav>
+<section id="competition"><h2>Competitive landscape <a href="competition/index.html">page</a></h2><div class="row">
+<figure><a href="competition/l1.svg"><img loading="lazy" src="competition/l1.svg" alt="Competitive landscape, Simple 1">Simple 1</a></figure>
+<figure><a href="competition/l2.svg"><img loading="lazy" src="competition/l2.svg" alt="Competitive landscape, Simple 2">Simple 2</a></figure>
+<figure><a href="competition/l3.svg"><img loading="lazy" src="competition/l3.svg" alt="Competitive landscape, Mid">Mid</a></figure>
+<figure><a href="competition/l4.svg"><img loading="lazy" src="competition/l4.svg" alt="Competitive landscape, Complex">Complex</a></figure>
+<figure><a href="competition/l5.svg"><img loading="lazy" src="competition/l5.svg" alt="Competitive landscape, Very complex">Very complex</a></figure>
+<figure><a href="competition/lens-product.svg"><img loading="lazy" src="competition/lens-product.svg" alt="Competitive landscape, Product lens">Product lens</a></figure>
+</div></section>
+<section id="core-loop"><h2>Core loop <a href="core-loop/index.html">page</a></h2><div class="row">
+<figure><a href="core-loop/simple.svg"><img loading="lazy" src="core-loop/simple.svg" alt="Core loop, Simple (v1)">Simple (v1)</a></figure>
+<figure><a href="core-loop/complex.svg"><img loading="lazy" src="core-loop/complex.svg" alt="Core loop, Complex (v1)">Complex (v1)</a></figure>
+</div></section>
+<section id="data-quality"><h2>Data quality: how good Plux&#x27;s course data is and how we check it <a href="data-quality/index.html">page</a></h2><div class="row">
+<figure><a href="data-quality/l1.svg"><img loading="lazy" src="data-quality/l1.svg" alt="Data quality: how good Plux&#x27;s course data is and how we check it, Simple 1">Simple 1</a></figure>
+<figure><a href="data-quality/l2.svg"><img loading="lazy" src="data-quality/l2.svg" alt="Data quality: how good Plux&#x27;s course data is and how we check it, Simple 2">Simple 2</a></figure>
+<figure><a href="data-quality/l3.svg"><img loading="lazy" src="data-quality/l3.svg" alt="Data quality: how good Plux&#x27;s course data is and how we check it, Mid">Mid</a></figure>
+<figure><a href="data-quality/l4.svg"><img loading="lazy" src="data-quality/l4.svg" alt="Data quality: how good Plux&#x27;s course data is and how we check it, Complex">Complex</a></figure>
+<figure><a href="data-quality/l5.svg"><img loading="lazy" src="data-quality/l5.svg" alt="Data quality: how good Plux&#x27;s course data is and how we check it, Very complex">Very complex</a></figure>
+<figure><a href="data-quality/lens-tech.svg"><img loading="lazy" src="data-quality/lens-tech.svg" alt="Data quality: how good Plux&#x27;s course data is and how we check it, Tech lens">Tech lens</a></figure>
+</div></section>
+<section id="engineering-flow"><h2>One message through the backend <a href="engineering-flow/index.html">page</a></h2><div class="row">
+<figure><a href="engineering-flow/l1.svg"><img loading="lazy" src="engineering-flow/l1.svg" alt="One message through the backend, Simple 1">Simple 1</a></figure>
+<figure><a href="engineering-flow/l2.svg"><img loading="lazy" src="engineering-flow/l2.svg" alt="One message through the backend, Simple 2">Simple 2</a></figure>
+<figure><a href="engineering-flow/l3.svg"><img loading="lazy" src="engineering-flow/l3.svg" alt="One message through the backend, Mid">Mid</a></figure>
+<figure><a href="engineering-flow/l4.svg"><img loading="lazy" src="engineering-flow/l4.svg" alt="One message through the backend, Complex">Complex</a></figure>
+<figure><a href="engineering-flow/l5.svg"><img loading="lazy" src="engineering-flow/l5.svg" alt="One message through the backend, Very complex">Very complex</a></figure>
+<figure><a href="engineering-flow/lens-tech.svg"><img loading="lazy" src="engineering-flow/lens-tech.svg" alt="One message through the backend, Tech lens">Tech lens</a></figure>
+</div></section>
+<section id="evidence-field"><h2>Evidence field <a href="evidence-field/index.html">page</a></h2><div class="row">
+<figure><a href="evidence-field/l1.svg"><img loading="lazy" src="evidence-field/l1.svg" alt="Evidence field, Simple 1">Simple 1</a></figure>
+<figure><a href="evidence-field/l2.svg"><img loading="lazy" src="evidence-field/l2.svg" alt="Evidence field, Simple 2">Simple 2</a></figure>
+<figure><a href="evidence-field/l3.svg"><img loading="lazy" src="evidence-field/l3.svg" alt="Evidence field, Mid">Mid</a></figure>
+<figure><a href="evidence-field/l4.svg"><img loading="lazy" src="evidence-field/l4.svg" alt="Evidence field, Complex">Complex</a></figure>
+<figure><a href="evidence-field/l5.svg"><img loading="lazy" src="evidence-field/l5.svg" alt="Evidence field, Very complex">Very complex</a></figure>
+<figure><a href="evidence-field/lens-science.svg"><img loading="lazy" src="evidence-field/lens-science.svg" alt="Evidence field, Science lens">Science lens</a></figure>
+</div></section>
+<section id="groundedness"><h2>Grounded answers <a href="groundedness/index.html">page</a></h2><div class="row">
+<figure><a href="groundedness/l1.svg"><img loading="lazy" src="groundedness/l1.svg" alt="Grounded answers, Simple 1">Simple 1</a></figure>
+<figure><a href="groundedness/l2.svg"><img loading="lazy" src="groundedness/l2.svg" alt="Grounded answers, Simple 2">Simple 2</a></figure>
+<figure><a href="groundedness/l3.svg"><img loading="lazy" src="groundedness/l3.svg" alt="Grounded answers, Mid">Mid</a></figure>
+<figure><a href="groundedness/l4.svg"><img loading="lazy" src="groundedness/l4.svg" alt="Grounded answers, Complex">Complex</a></figure>
+<figure><a href="groundedness/l5.svg"><img loading="lazy" src="groundedness/l5.svg" alt="Grounded answers, Very complex">Very complex</a></figure>
+<figure><a href="groundedness/lens-tech.svg"><img loading="lazy" src="groundedness/lens-tech.svg" alt="Grounded answers, Tech lens">Tech lens</a></figure>
+</div></section>
+<section id="guardrails-privacy"><h2>Safety and privacy <a href="guardrails-privacy/index.html">page</a></h2><div class="row">
+<figure><a href="guardrails-privacy/l1.svg"><img loading="lazy" src="guardrails-privacy/l1.svg" alt="Safety and privacy, Simple 1">Simple 1</a></figure>
+<figure><a href="guardrails-privacy/l2.svg"><img loading="lazy" src="guardrails-privacy/l2.svg" alt="Safety and privacy, Simple 2">Simple 2</a></figure>
+<figure><a href="guardrails-privacy/l3.svg"><img loading="lazy" src="guardrails-privacy/l3.svg" alt="Safety and privacy, Mid">Mid</a></figure>
+<figure><a href="guardrails-privacy/l4.svg"><img loading="lazy" src="guardrails-privacy/l4.svg" alt="Safety and privacy, Complex">Complex</a></figure>
+<figure><a href="guardrails-privacy/l5.svg"><img loading="lazy" src="guardrails-privacy/l5.svg" alt="Safety and privacy, Very complex">Very complex</a></figure>
+<figure><a href="guardrails-privacy/lens-product.svg"><img loading="lazy" src="guardrails-privacy/lens-product.svg" alt="Safety and privacy, Product lens">Product lens</a></figure>
+</div></section>
+<section id="journeys"><h2>Student journeys: three synthetic profiles <a href="journeys/index.html">page</a></h2><div class="row">
+<figure><a href="journeys/l1.svg"><img loading="lazy" src="journeys/l1.svg" alt="Student journeys: three synthetic profiles, Simple 1">Simple 1</a></figure>
+<figure><a href="journeys/l2.svg"><img loading="lazy" src="journeys/l2.svg" alt="Student journeys: three synthetic profiles, Simple 2">Simple 2</a></figure>
+<figure><a href="journeys/l3.svg"><img loading="lazy" src="journeys/l3.svg" alt="Student journeys: three synthetic profiles, Mid">Mid</a></figure>
+<figure><a href="journeys/l4.svg"><img loading="lazy" src="journeys/l4.svg" alt="Student journeys: three synthetic profiles, Complex">Complex</a></figure>
+<figure><a href="journeys/l5.svg"><img loading="lazy" src="journeys/l5.svg" alt="Student journeys: three synthetic profiles, Very complex">Very complex</a></figure>
+<figure><a href="journeys/lens-product.svg"><img loading="lazy" src="journeys/lens-product.svg" alt="Student journeys: three synthetic profiles, Product lens">Product lens</a></figure>
+</div></section>
+<section id="knowledge-graph"><h2>Knowledge graph</h2><div class="row">
+<figure><a href="knowledge-graph/simple.svg"><img loading="lazy" src="knowledge-graph/simple.svg" alt="Knowledge graph, Simple (v1)">Simple (v1)</a></figure>
+<figure><a href="knowledge-graph/complex.svg"><img loading="lazy" src="knowledge-graph/complex.svg" alt="Knowledge graph, Complex (v1)">Complex (v1)</a></figure>
+</div></section>
+<section id="plan-field"><h2>Plan on the field <a href="plan-field/index.html">page</a></h2><div class="row">
+<figure><a href="plan-field/l1.svg"><img loading="lazy" src="plan-field/l1.svg" alt="Plan on the field, Simple 1">Simple 1</a></figure>
+<figure><a href="plan-field/l2.svg"><img loading="lazy" src="plan-field/l2.svg" alt="Plan on the field, Simple 2">Simple 2</a></figure>
+<figure><a href="plan-field/l3.svg"><img loading="lazy" src="plan-field/l3.svg" alt="Plan on the field, Mid">Mid</a></figure>
+<figure><a href="plan-field/l4.svg"><img loading="lazy" src="plan-field/l4.svg" alt="Plan on the field, Complex">Complex</a></figure>
+<figure><a href="plan-field/l5.svg"><img loading="lazy" src="plan-field/l5.svg" alt="Plan on the field, Very complex">Very complex</a></figure>
+<figure><a href="plan-field/lens-example.svg"><img loading="lazy" src="plan-field/lens-example.svg" alt="Plan on the field, Worked example">Worked example</a></figure>
+</div></section>
+<section id="student-memory"><h2>Student memory <a href="student-memory/index.html">page</a></h2><div class="row">
+<figure><a href="student-memory/l1.svg"><img loading="lazy" src="student-memory/l1.svg" alt="Student memory, Simple 1">Simple 1</a></figure>
+<figure><a href="student-memory/l2.svg"><img loading="lazy" src="student-memory/l2.svg" alt="Student memory, Simple 2">Simple 2</a></figure>
+<figure><a href="student-memory/l3.svg"><img loading="lazy" src="student-memory/l3.svg" alt="Student memory, Mid">Mid</a></figure>
+<figure><a href="student-memory/l4.svg"><img loading="lazy" src="student-memory/l4.svg" alt="Student memory, Complex">Complex</a></figure>
+<figure><a href="student-memory/l5.svg"><img loading="lazy" src="student-memory/l5.svg" alt="Student memory, Very complex">Very complex</a></figure>
+<figure><a href="student-memory/lens-example.svg"><img loading="lazy" src="student-memory/lens-example.svg" alt="Student memory, Worked example">Worked example</a></figure>
+</div></section>
+<section id="survey"><h2>What students told us <a href="survey/index.html">page</a></h2><div class="row">
+<figure><a href="survey/l1.svg"><img loading="lazy" src="survey/l1.svg" alt="What students told us, Simple 1">Simple 1</a></figure>
+<figure><a href="survey/l2.svg"><img loading="lazy" src="survey/l2.svg" alt="What students told us, Simple 2">Simple 2</a></figure>
+<figure><a href="survey/l3.svg"><img loading="lazy" src="survey/l3.svg" alt="What students told us, Mid">Mid</a></figure>
+<figure><a href="survey/l4.svg"><img loading="lazy" src="survey/l4.svg" alt="What students told us, Complex">Complex</a></figure>
+<figure><a href="survey/l5.svg"><img loading="lazy" src="survey/l5.svg" alt="What students told us, Very complex">Very complex</a></figure>
+<figure><a href="survey/lens-science.svg"><img loading="lazy" src="survey/lens-science.svg" alt="What students told us, Science lens">Science lens</a></figure>
+</div></section>

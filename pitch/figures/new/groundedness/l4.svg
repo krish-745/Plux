@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" font-family="Allo, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<title>One entry point grounds every answer; every fallback is recorded</title>
+<defs>
+<pattern id="g24" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d9d4ca" stroke-width="0.5" opacity=".5"/></pattern>
+<pattern id="g120" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M120 0H0V120" fill="none" stroke="#d9d4ca" stroke-width="1"/></pattern>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#141414"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b3261e"/></marker>
+<marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c2611a"/></marker>
+</defs><rect width="1920" height="1080" fill="#fbfaf7"/><rect width="1920" height="1080" fill="url(#g24)"/><rect width="1920" height="1080" fill="url(#g120)"/>
+<rect x="96" y="72" width="16" height="16" fill="#c2611a"/>
+<text x="128" y="89" font-size="22" fill="#5e5b55" font-weight="640" text-anchor="start">GROUNDED ANSWERS: FULL PATH</text>
+<text x="96" y="144" font-size="44" fill="#141414" font-weight="640" text-anchor="start">One entry point grounds every answer; every fallback is recorded</text>
+<!-- source: pitch/figures/1_report_branch/docs/backend/diagrams/03-retrieval.svg steps 0-7 -->
+<rect x="96" y="264" width="384" height="216" fill="#fbfaf7" stroke="#141414" stroke-width="2"/>
+<rect x="96" y="264" width="40" height="40" fill="#c2611a"/>
+<text x="116" y="293" font-size="24" fill="#fbfaf7" font-weight="640" text-anchor="middle">0</text>
+<text x="148" y="300" font-size="26" fill="#141414" font-weight="640" text-anchor="start">Embed the question</text>
+<text x="112" y="338" font-size="20" fill="#5e5b55" font-weight="420" text-anchor="start">text-embedding-3-large, 768 dims</text>
+<text x="112" y="364" font-size="20" fill="#5e5b55" font-weight="420" text-anchor="start">limit 2.5 s, then words only</text>
+<text x="112" y="390" font-size="20" fill="#5e5b55" font-weight="420" text-anchor="start">vector reused by memory</text>
+<text x="112" y="464" font-size="18" fill="#b3261e" font-weight="640" text-anchor="start">Else: words only (no_vector)</text>
+<rect x="528" y="264" width="384" height="216" fill="#fbfaf7" stroke="#141414" stroke-width="2"/>
+<rect x="528" y="264" width="40" height="40" fill="#c2611a"/>
+<text x="548" y="293" font-size="24" fill="#fbfaf7" font-weight="640" text-anchor="middle">1</text>
+<text x="580" y="300" font-size="26" fill="#141414" font-weight="640" text-anchor="start">Which topics?</text>
+<text x="544" y="338" font-size="20" fill="#5e5b55" font-weight="420" text-anchor="start">three ranked lists: words,</text>
+<text x="544" y="364" font-size="20" fill="#5e5b55" font-weight="420" text-anchor="start">meaning, your plan</text>
+<text x="544" y="390" font-size="20" fill="#5e5b55" font-weight="420" text-anchor="start">fused into one ranking (RRF)</text>
+<text x="544" y="464" font-size="18" fill="#b3261e" font-weight="640" text-anchor="start">Else: no_node</text>
+<rect x="960" y="264" width="384" height="216" fill="#fbfaf7" stroke="#141414" stroke-width="2"/>
+<rect x="960" y="264" width="40" height="40" fill="#c2611a"/>
+<text x="980" y="293" font-size="24" fill="#fbfaf7" font-weight="640" text-anchor="middle">2</text>
+<text x="1012" y="300" font-size="26" fill="#141414" font-weight="640" text-anchor="start">Walk to the notes</text>
+<text x="976" y="338" font-size="20" fill="#5e5b55" font-weight="420" text-anchor="start">edges lead to notes, note</text>
+<text x="976" y="364" font-size="20" fill="#5e5b55" font-weight="420" text-anchor="start">parts and links; only your</text>
+<text x="976" y="390" font-size="20" fill="#5e5b55" font-weight="420" text-anchor="start">own graphs can answer</text>
+<rect x="1392" y="264" width="384" height="216" fill="#fbfaf7" stroke="#141414" stroke-width="2"/>
+<rect x="1392" y="264" width="40" height="40" fill="#c2611a"/>
+<text x="1412" y="293" font-size="24" fill="#fbfaf7" font-weight="640" text-anchor="middle">3</text>
+<text x="1444" y="300" font-size="26" fill="#141414" font-weight="640" text-anchor="start">Rank, keep top 5</text>
+<text x="1408" y="338" font-size="20" fill="#5e5b55" font-weight="420" text-anchor="start">words + meaning, best part</text>
+<text x="1408" y="364" font-size="20" fill="#5e5b55" font-weight="420" text-anchor="start">of each note scores the note</text>
+<text x="1408" y="390" font-size="20" fill="#5e5b55" font-weight="420" text-anchor="start">similarity floor cuts weak</text>
+<text x="1408" y="464" font-size="18" fill="#b3261e" font-weight="640" text-anchor="start">Else: low_rank</text>
+<rect x="1392" y="552" width="384" height="216" fill="#ece7de" stroke="#c2611a" stroke-width="4"/>
+<rect x="1392" y="552" width="40" height="40" fill="#c2611a"/>
+<text x="1412" y="581" font-size="24" fill="#fbfaf7" font-weight="640" text-anchor="middle">4</text>
+<text x="1444" y="588" font-size="26" fill="#141414" font-weight="640" text-anchor="start">Grounding</text>
+<text x="1408" y="626" font-size="20" fill="#5e5b55" font-weight="420" text-anchor="start">topics, passages with page,</text>
+<text x="1408" y="652" font-size="20" fill="#5e5b55" font-weight="420" text-anchor="start">fallback reason, time taken</text>
+<text x="1408" y="678" font-size="20" fill="#5e5b55" font-weight="420" text-anchor="start">the only citable sources</text>
+<rect x="960" y="552" width="384" height="216" fill="#fbfaf7" stroke="#141414" stroke-width="2"/>
+<rect x="960" y="552" width="40" height="40" fill="#c2611a"/>
+<text x="980" y="581" font-size="24" fill="#fbfaf7" font-weight="640" text-anchor="middle">5</text>
+<text x="1012" y="588" font-size="26" fill="#141414" font-weight="640" text-anchor="start">AI drafts the answer</text>
+<text x="976" y="626" font-size="20" fill="#5e5b55" font-weight="420" text-anchor="start">told to cite only the passages</text>
+<text x="976" y="652" font-size="20" fill="#5e5b55" font-weight="420" text-anchor="start">in the Grounding, a source</text>
+<text x="976" y="678" font-size="20" fill="#5e5b55" font-weight="420" text-anchor="start">tag on each claim</text>
+<text x="976" y="752" font-size="18" fill="#b3261e" font-weight="640" text-anchor="start">Else: AI down, template reply</text>
+<rect x="528" y="552" width="384" height="216" fill="#fbfaf7" stroke="#141414" stroke-width="2"/>
+<rect x="528" y="552" width="40" height="40" fill="#c2611a"/>
+<text x="548" y="581" font-size="24" fill="#fbfaf7" font-weight="640" text-anchor="middle">6</text>
+<text x="580" y="588" font-size="26" fill="#141414" font-weight="640" text-anchor="start">Sentence check</text>
+<text x="544" y="626" font-size="20" fill="#5e5b55" font-weight="420" text-anchor="start">every sentence checked</text>
+<text x="544" y="652" font-size="20" fill="#5e5b55" font-weight="420" text-anchor="start">unlisted source tag: the</text>
+<text x="544" y="678" font-size="20" fill="#5e5b55" font-weight="420" text-anchor="start">sentence is refused</text>
+<text x="544" y="752" font-size="18" fill="#b3261e" font-weight="640" text-anchor="start">Else: sentence refused</text>
+<rect x="96" y="552" width="384" height="216" fill="#fbfaf7" stroke="#c2611a" stroke-width="4"/>
+<rect x="96" y="552" width="40" height="40" fill="#c2611a"/>
+<text x="116" y="581" font-size="24" fill="#fbfaf7" font-weight="640" text-anchor="middle">7</text>
+<text x="148" y="588" font-size="26" fill="#141414" font-weight="640" text-anchor="start">Answer with citations</text>
+<text x="112" y="626" font-size="20" fill="#5e5b55" font-weight="420" text-anchor="start">each claim points to a note</text>
+<text x="112" y="652" font-size="20" fill="#5e5b55" font-weight="420" text-anchor="start">and its page; the student</text>
+<text x="112" y="678" font-size="20" fill="#5e5b55" font-weight="420" text-anchor="start">opens the passage to read it</text>
+<polyline points="480,372 528,372" fill="none" stroke="#141414" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="912,372 960,372" fill="none" stroke="#141414" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="1344,372 1392,372" fill="none" stroke="#141414" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="1584,480 1584,552" fill="none" stroke="#141414" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="1392,660 1344,660" fill="none" stroke="#141414" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="960,660 912,660" fill="none" stroke="#141414" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="528,660 480,660" fill="none" stroke="#141414" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="96" y="840" width="888" height="168" fill="#fbfaf7" stroke="#b3261e" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="112" y="876" font-size="26" fill="#b3261e" font-weight="640" text-anchor="start">Fallback: no topic, or nothing above the floor</text>
+<text x="112" y="914" font-size="22" fill="#b3261e" font-weight="420" text-anchor="start">Plux answers labelled “Not from your notes”, no citations either way.</text>
+<text x="112" y="944" font-size="22" fill="#b3261e" font-weight="420" text-anchor="start">Logged for the admin status page: reason and time, never the message.</text>
+<rect x="1032" y="840" width="792" height="168" fill="#fbfaf7" stroke="#141414" stroke-width="2"/>
+<text x="1048" y="876" font-size="26" fill="#141414" font-weight="640" text-anchor="start">Other fallbacks</text>
+<text x="1048" y="914" font-size="22" fill="#5e5b55" font-weight="420" text-anchor="start">Embedding slow or off: word-only search, still answers.</text>
+<text x="1048" y="944" font-size="22" fill="#5e5b55" font-weight="420" text-anchor="start">AI slow or down: passages shown with a template reply.</text>
+<text x="1048" y="974" font-size="22" fill="#5e5b55" font-weight="420" text-anchor="start">No error text ever reaches the student.</text>
+</svg>

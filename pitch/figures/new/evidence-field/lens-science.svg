@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" role="img" aria-label="Method card: what was measured, baseline, and size" font-family="Allo, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<title>Method card: what was measured, baseline, and size</title>
+<defs><pattern id="g24" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d9d4ca" stroke-width="0.5" opacity=".5"/></pattern>
+<pattern id="g120" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M120 0H0V120" fill="none" stroke="#d9d4ca" stroke-width="1"/></pattern></defs>
+<rect width="1920" height="1080" fill="#fbfaf7"/><rect width="1920" height="1080" fill="url(#g24)"/><rect width="1920" height="1080" fill="url(#g120)"/>
+<!-- source: wins_audit.md:22 (7.1/14.1/37.0 vs 3.3/4.8/13.7; DBE-KT22 1,261, KDD Cup 342, CodeBench 748); facts.md:215-216 REPORT-ONLY. 3.3 vs 3.5 conflict: facts.md:217, shown 3.3 reported -->
+<!-- source: wins_audit.md:25 (77% -> 97.5% caught, 0.6% wrongly blocked, held-out 96.6%) -->
+<!-- source: wins_audit.md:26 (recall 0.51 -> 0.975; Hinglish 0.60 -> 1.00; synthetic 48 messages, 36 memories) -->
+<!-- source: facts.md:420 (blind-solver 99.5% 2,449/2,461; independent 99.0% 16,973/17,147; past-paper 96.9% 1,218/1,257; person-read 34.9% 5,992/17,147) -->
+<!-- source: wins_audit.md:22 caveat (DBE coverage 34% vs 88%) -->
+<text x="96" y="120" font-size="22" fill="#c2611a" font-weight="640" text-anchor="start" letter-spacing=".06em">LENS: SCIENCE</text>
+<text x="96" y="180" font-size="44" fill="#141414" font-weight="700" text-anchor="start" >What was measured, against what, on how many</text>
+<text x="96" y="228" font-size="26" fill="#5e5b55" font-weight="400" text-anchor="start" >Method card for each result. Higher or lower is better as marked.</text>
+<text x="96" y="288" font-size="20" fill="#5e5b55" font-weight="640" text-anchor="start" >Result</text>
+<text x="408" y="288" font-size="20" fill="#5e5b55" font-weight="640" text-anchor="start" >Measured as</text>
+<text x="840" y="288" font-size="20" fill="#5e5b55" font-weight="640" text-anchor="start" >Baseline</text>
+<text x="1296" y="288" font-size="20" fill="#5e5b55" font-weight="640" text-anchor="start" >Size</text>
+<line x1="96" y1="304" x2="1824" y2="304" stroke="#141414" stroke-width="1.5"/>
+<rect x="96" y="312" width="1728.0" height="120.0" fill="#ece7de"/>
+<text x="108" y="352" font-size="24" fill="#141414" font-weight="700" text-anchor="start" >False proofs</text>
+<text x="408" y="344" font-size="19" fill="#141414" font-weight="400" text-anchor="start" >Proven skills failing the next</text>
+<text x="408" y="372" font-size="19" fill="#141414" font-weight="400" text-anchor="start" >3 new questions (lower)</text>
+<text x="840" y="344" font-size="19" fill="#5e5b55" font-weight="400" text-anchor="start" >Completed the module: 7.1 / 14.1 /</text>
+<text x="840" y="372" font-size="19" fill="#5e5b55" font-weight="400" text-anchor="start" >37.0%</text>
+<text x="1296" y="344" font-size="19" fill="#5e5b55" font-weight="400" text-anchor="start" >DBE-KT22 1,261; KDD Cup 342;</text>
+<text x="1296" y="372" font-size="19" fill="#5e5b55" font-weight="400" text-anchor="start" >CodeBench 748 students</text>
+<rect x="108" y="372" width="100.0" height="28.0" fill="#fbfaf7" stroke="#5e5b55" stroke-width="1"/>
+<text x="158" y="392" font-size="16" fill="#5e5b55" font-weight="640" text-anchor="middle" >reported</text>
+<text x="108" y="472" font-size="24" fill="#141414" font-weight="700" text-anchor="start" >Coverage cost</text>
+<text x="408" y="464" font-size="19" fill="#141414" font-weight="400" text-anchor="start" >Share of skills the rule marks</text>
+<text x="408" y="492" font-size="19" fill="#141414" font-weight="400" text-anchor="start" >proven, DBE-KT22</text>
+<text x="840" y="464" font-size="19" fill="#5e5b55" font-weight="400" text-anchor="start" >Completed the module: 88%; Plux</text>
+<text x="840" y="492" font-size="19" fill="#5e5b55" font-weight="400" text-anchor="start" >34%</text>
+<text x="1296" y="464" font-size="19" fill="#5e5b55" font-weight="400" text-anchor="start" >DBE-KT22, 1,261 students</text>
+<rect x="108" y="492" width="100.0" height="28.0" fill="#fbfaf7" stroke="#5e5b55" stroke-width="1"/>
+<text x="158" y="512" font-size="16" fill="#5e5b55" font-weight="640" text-anchor="middle" >reported</text>
+<rect x="96" y="552" width="1728.0" height="120.0" fill="#ece7de"/>
+<text x="108" y="592" font-size="24" fill="#141414" font-weight="700" text-anchor="start" >False claims caught</text>
+<text x="408" y="584" font-size="19" fill="#141414" font-weight="400" text-anchor="start" >Planted false claims flagged</text>
+<text x="408" y="612" font-size="19" fill="#141414" font-weight="400" text-anchor="start" >in replies (higher)</text>
+<text x="840" y="584" font-size="19" fill="#5e5b55" font-weight="400" text-anchor="start" >Before the check: 77%</text>
+<text x="1296" y="584" font-size="19" fill="#5e5b55" font-weight="400" text-anchor="start" >580-sentence set; held-out 96.6%</text>
+<text x="108" y="712" font-size="24" fill="#141414" font-weight="700" text-anchor="start" >Memory recall</text>
+<text x="408" y="704" font-size="19" fill="#141414" font-weight="400" text-anchor="start" >Reworded + Hinglish recall</text>
+<text x="408" y="732" font-size="19" fill="#141414" font-weight="400" text-anchor="start" >across sessions (higher)</text>
+<text x="840" y="704" font-size="19" fill="#5e5b55" font-weight="400" text-anchor="start" >Before: 0.51; Hinglish alone 0.60</text>
+<text x="1296" y="704" font-size="19" fill="#5e5b55" font-weight="400" text-anchor="start" >Synthetic: 48 messages, 36</text>
+<text x="1296" y="732" font-size="19" fill="#5e5b55" font-weight="400" text-anchor="start" >memories</text>
+<rect x="96" y="792" width="1728.0" height="120.0" fill="#ece7de"/>
+<text x="108" y="832" font-size="24" fill="#141414" font-weight="700" text-anchor="start" >Answer keys</text>
+<text x="408" y="824" font-size="19" fill="#141414" font-weight="400" text-anchor="start" >Keys agreeing with blind</text>
+<text x="408" y="852" font-size="19" fill="#141414" font-weight="400" text-anchor="start" >solvers or independent check</text>
+<text x="840" y="824" font-size="19" fill="#5e5b55" font-weight="400" text-anchor="start" >Read by a person: 34.9%</text>
+<text x="1296" y="824" font-size="19" fill="#5e5b55" font-weight="400" text-anchor="start" >17,147 questions in the bank</text>
+<text x="96" y="1008" font-size="22" fill="#5e5b55" font-weight="400" text-anchor="start" >Mastery results are reported from replays; memory and claim sets were built by the team.</text>
+</svg>

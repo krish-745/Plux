@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" font-family="Allo, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<defs><pattern id="mi" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d9d4ca" stroke-width="0.5" opacity="0.5"/></pattern><pattern id="ma" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M120 0H0V120" fill="none" stroke="#d9d4ca" stroke-width="1"/></pattern></defs>
+<rect width="1920" height="1080" fill="#fbfaf7"/><rect width="1920" height="1080" fill="url(#mi)"/><rect width="1920" height="1080" fill="url(#ma)"/>
+<!-- source: figma.md competitor table lines 9-35 and gaps 52-56. Rows are the 10 closest by the board (ALM first, 72:1045). Blank = not stated, never guessed. -->
+<text x="96" y="120" font-size="44" fill="#141414" font-weight="bold" text-anchor="start">Feature grid: Plux against ten rivals</text>
+<text x="515.0" y="254" font-size="20" fill="#141414" font-weight="bold" text-anchor="middle">Plan from goal and</text>
+<text x="515.0" y="278" font-size="20" fill="#141414" font-weight="bold" text-anchor="middle">time</text>
+<text x="713.0" y="254" font-size="20" fill="#141414" font-weight="bold" text-anchor="middle">Plan saved</text>
+<text x="911.0" y="254" font-size="20" fill="#141414" font-weight="bold" text-anchor="middle">Uses institute</text>
+<text x="911.0" y="278" font-size="20" fill="#141414" font-weight="bold" text-anchor="middle">rules</text>
+<text x="1109.0" y="254" font-size="20" fill="#141414" font-weight="bold" text-anchor="middle">Re-plans after a</text>
+<text x="1109.0" y="278" font-size="20" fill="#141414" font-weight="bold" text-anchor="middle">miss</text>
+<text x="1307.0" y="254" font-size="20" fill="#141414" font-weight="bold" text-anchor="middle">Proof per skill</text>
+<text x="1505.0" y="254" font-size="20" fill="#141414" font-weight="bold" text-anchor="middle">Help is free</text>
+<text x="1703.0" y="254" font-size="20" fill="#141414" font-weight="bold" text-anchor="middle">Cites sources</text>
+<rect x="96" y="300" width="1706" height="64" fill="#f4f1ea"/>
+<rect x="104" y="308" width="304" height="48" fill="#ece7de" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="256.0" y="339.0" font-size="20" fill="#141414" font-weight="normal" text-anchor="middle">Adobe Learning Manager</text>
+<rect x="505.0" y="322.0" width="20" height="20" fill="#141414"/>
+<rect x="901.0" y="322.0" width="20" height="20" fill="#fbfaf7" stroke="#141414" stroke-width="2"/>
+<rect x="901.0" y="322.0" width="10" height="20" fill="#141414"/>
+<rect x="1099.0" y="322.0" width="20" height="20" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<line x1="1099.0" y1="322.0" x2="1119.0" y2="342.0" stroke="#b3261e" stroke-width="2"/>
+<line x1="1099.0" y1="342.0" x2="1119.0" y2="322.0" stroke="#b3261e" stroke-width="2"/>
+<rect x="1495.0" y="322.0" width="20" height="20" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<line x1="1495.0" y1="322.0" x2="1515.0" y2="342.0" stroke="#b3261e" stroke-width="2"/>
+<line x1="1495.0" y1="342.0" x2="1515.0" y2="322.0" stroke="#b3261e" stroke-width="2"/>
+<rect x="1693.0" y="322.0" width="20" height="20" fill="#141414"/>
+<rect x="96" y="364" width="1706" height="64" fill="#fbfaf7"/>
+<rect x="104" y="372" width="304" height="48" fill="#ece7de" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="256.0" y="403.0" font-size="20" fill="#141414" font-weight="normal" text-anchor="middle">StudyFetch</text>
+<rect x="505.0" y="386.0" width="20" height="20" fill="#141414"/>
+<rect x="1495.0" y="386.0" width="20" height="20" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<line x1="1495.0" y1="386.0" x2="1515.0" y2="406.0" stroke="#b3261e" stroke-width="2"/>
+<line x1="1495.0" y1="406.0" x2="1515.0" y2="386.0" stroke="#b3261e" stroke-width="2"/>
+<rect x="96" y="428" width="1706" height="64" fill="#f4f1ea"/>
+<rect x="104" y="436" width="304" height="48" fill="#ece7de" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="256.0" y="467.0" font-size="20" fill="#141414" font-weight="normal" text-anchor="middle">Educative</text>
+<rect x="505.0" y="450.0" width="20" height="20" fill="#141414"/>
+<rect x="703.0" y="450.0" width="20" height="20" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<line x1="703.0" y1="450.0" x2="723.0" y2="470.0" stroke="#b3261e" stroke-width="2"/>
+<line x1="703.0" y1="470.0" x2="723.0" y2="450.0" stroke="#b3261e" stroke-width="2"/>
+<rect x="1495.0" y="450.0" width="20" height="20" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<line x1="1495.0" y1="450.0" x2="1515.0" y2="470.0" stroke="#b3261e" stroke-width="2"/>
+<line x1="1495.0" y1="470.0" x2="1515.0" y2="450.0" stroke="#b3261e" stroke-width="2"/>
+<rect x="96" y="492" width="1706" height="64" fill="#fbfaf7"/>
+<rect x="104" y="500" width="304" height="48" fill="#ece7de" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="256.0" y="531.0" font-size="20" fill="#141414" font-weight="normal" text-anchor="middle">DataCamp</text>
+<rect x="505.0" y="514.0" width="20" height="20" fill="#141414"/>
+<rect x="703.0" y="514.0" width="20" height="20" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<line x1="703.0" y1="514.0" x2="723.0" y2="534.0" stroke="#b3261e" stroke-width="2"/>
+<line x1="703.0" y1="534.0" x2="723.0" y2="514.0" stroke="#b3261e" stroke-width="2"/>
+<rect x="901.0" y="514.0" width="20" height="20" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<line x1="901.0" y1="514.0" x2="921.0" y2="534.0" stroke="#b3261e" stroke-width="2"/>
+<line x1="901.0" y1="534.0" x2="921.0" y2="514.0" stroke="#b3261e" stroke-width="2"/>
+<rect x="1099.0" y="514.0" width="20" height="20" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<line x1="1099.0" y1="514.0" x2="1119.0" y2="534.0" stroke="#b3261e" stroke-width="2"/>
+<line x1="1099.0" y1="534.0" x2="1119.0" y2="514.0" stroke="#b3261e" stroke-width="2"/>
+<rect x="1495.0" y="514.0" width="20" height="20" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<line x1="1495.0" y1="514.0" x2="1515.0" y2="534.0" stroke="#b3261e" stroke-width="2"/>
+<line x1="1495.0" y1="534.0" x2="1515.0" y2="514.0" stroke="#b3261e" stroke-width="2"/>
+<rect x="96" y="556" width="1706" height="64" fill="#f4f1ea"/>
+<rect x="104" y="564" width="304" height="48" fill="#ece7de" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="256.0" y="595.0" font-size="20" fill="#141414" font-weight="normal" text-anchor="middle">StudySmarter</text>
+<rect x="1495.0" y="578.0" width="20" height="20" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<line x1="1495.0" y1="578.0" x2="1515.0" y2="598.0" stroke="#b3261e" stroke-width="2"/>
+<line x1="1495.0" y1="598.0" x2="1515.0" y2="578.0" stroke="#b3261e" stroke-width="2"/>
+<rect x="96" y="620" width="1706" height="64" fill="#fbfaf7"/>
+<rect x="104" y="628" width="304" height="48" fill="#ece7de" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="256.0" y="659.0" font-size="20" fill="#141414" font-weight="normal" text-anchor="middle">Wondering</text>
+<rect x="901.0" y="642.0" width="20" height="20" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<line x1="901.0" y1="642.0" x2="921.0" y2="662.0" stroke="#b3261e" stroke-width="2"/>
+<line x1="901.0" y1="662.0" x2="921.0" y2="642.0" stroke="#b3261e" stroke-width="2"/>
+<rect x="1099.0" y="642.0" width="20" height="20" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<line x1="1099.0" y1="642.0" x2="1119.0" y2="662.0" stroke="#b3261e" stroke-width="2"/>
+<line x1="1099.0" y1="662.0" x2="1119.0" y2="642.0" stroke="#b3261e" stroke-width="2"/>
+<rect x="1495.0" y="642.0" width="20" height="20" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<line x1="1495.0" y1="642.0" x2="1515.0" y2="662.0" stroke="#b3261e" stroke-width="2"/>
+<line x1="1495.0" y1="662.0" x2="1515.0" y2="642.0" stroke="#b3261e" stroke-width="2"/>
+<rect x="96" y="684" width="1706" height="64" fill="#f4f1ea"/>
+<rect x="104" y="692" width="304" height="48" fill="#ece7de" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="256.0" y="723.0" font-size="20" fill="#141414" font-weight="normal" text-anchor="middle">NotebookLM</text>
+<rect x="505.0" y="706.0" width="20" height="20" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<line x1="505.0" y1="706.0" x2="525.0" y2="726.0" stroke="#b3261e" stroke-width="2"/>
+<line x1="505.0" y1="726.0" x2="525.0" y2="706.0" stroke="#b3261e" stroke-width="2"/>
+<rect x="901.0" y="706.0" width="20" height="20" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<line x1="901.0" y1="706.0" x2="921.0" y2="726.0" stroke="#b3261e" stroke-width="2"/>
+<line x1="901.0" y1="726.0" x2="921.0" y2="706.0" stroke="#b3261e" stroke-width="2"/>
+<rect x="1693.0" y="706.0" width="20" height="20" fill="#141414"/>
+<rect x="96" y="748" width="1706" height="64" fill="#fbfaf7"/>
+<rect x="104" y="756" width="304" height="48" fill="#ece7de" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="256.0" y="787.0" font-size="20" fill="#141414" font-weight="normal" text-anchor="middle">ChatGPT</text>
+<rect x="901.0" y="770.0" width="20" height="20" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<line x1="901.0" y1="770.0" x2="921.0" y2="790.0" stroke="#b3261e" stroke-width="2"/>
+<line x1="901.0" y1="790.0" x2="921.0" y2="770.0" stroke="#b3261e" stroke-width="2"/>
+<rect x="96" y="812" width="1706" height="64" fill="#f4f1ea"/>
+<rect x="104" y="820" width="304" height="48" fill="#ece7de" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="256.0" y="851.0" font-size="20" fill="#141414" font-weight="normal" text-anchor="middle">Khan Academy</text>
+<rect x="901.0" y="834.0" width="20" height="20" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<line x1="901.0" y1="834.0" x2="921.0" y2="854.0" stroke="#b3261e" stroke-width="2"/>
+<line x1="901.0" y1="854.0" x2="921.0" y2="834.0" stroke="#b3261e" stroke-width="2"/>
+<rect x="1297.0" y="834.0" width="20" height="20" fill="#141414"/>
+<rect x="1495.0" y="834.0" width="20" height="20" fill="#141414"/>
+<rect x="96" y="876" width="1706" height="64" fill="#fbfaf7"/>
+<rect x="104" y="884" width="304" height="48" fill="#ece7de" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="256.0" y="915.0" font-size="20" fill="#141414" font-weight="normal" text-anchor="middle">NPTEL + SWAYAM</text>
+<rect x="505.0" y="898.0" width="20" height="20" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<line x1="505.0" y1="898.0" x2="525.0" y2="918.0" stroke="#b3261e" stroke-width="2"/>
+<line x1="505.0" y1="918.0" x2="525.0" y2="898.0" stroke="#b3261e" stroke-width="2"/>
+<rect x="901.0" y="898.0" width="20" height="20" fill="#fbfaf7" stroke="#141414" stroke-width="2"/>
+<rect x="901.0" y="898.0" width="10" height="20" fill="#141414"/>
+<rect x="96" y="948" width="1706" height="64" fill="#f6e3d1"/>
+<rect x="104" y="956" width="304" height="48" fill="#c2611a" stroke="#c2611a" stroke-width="1.5"/>
+<text x="256.0" y="987.0" font-size="20" fill="#fbfaf7" font-weight="bold" text-anchor="middle">Plux</text>
+<rect x="505.0" y="970.0" width="20" height="20" fill="#c2611a"/>
+<rect x="901.0" y="970.0" width="20" height="20" fill="#c2611a"/>
+<rect x="1099.0" y="970.0" width="20" height="20" fill="#c2611a"/>
+<rect x="1297.0" y="970.0" width="20" height="20" fill="#c2611a"/>
+<rect x="1495.0" y="970.0" width="20" height="20" fill="#c2611a"/>
+<rect x="1693.0" y="970.0" width="20" height="20" fill="#c2611a"/>
+<rect x="96" y="1038" width="20" height="20" fill="#141414"/>
+<text x="128" y="1054" font-size="18" fill="#5e5b55" font-weight="normal" text-anchor="start">stated yes</text>
+<rect x="276" y="1038" width="20" height="20" fill="#fbfaf7" stroke="#141414" stroke-width="2"/>
+<rect x="276" y="1038" width="10" height="20" fill="#141414"/>
+<text x="308" y="1054" font-size="18" fill="#5e5b55" font-weight="normal" text-anchor="start">partly</text>
+<rect x="416" y="1038" width="20" height="20" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<line x1="416" y1="1038" x2="436" y2="1058" stroke="#b3261e" stroke-width="2"/>
+<line x1="416" y1="1058" x2="436" y2="1038" stroke="#b3261e" stroke-width="2"/>
+<text x="448" y="1054" font-size="18" fill="#5e5b55" font-weight="normal" text-anchor="start">stated no</text>
+<text x="586" y="1054" font-size="18" fill="#5e5b55" font-weight="normal" text-anchor="start">blank = the notes do not say</text>
+<!-- source: _facts/figma.md competitor table (lines 9-35) and positioning axes (lines 39-45); blank cell = not stated -->
+</svg>

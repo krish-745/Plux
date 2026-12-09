@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" font-family="Allo, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<defs><pattern id="mi" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d9d4ca" stroke-width="0.5" opacity="0.5"/></pattern><pattern id="ma" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M120 0H0V120" fill="none" stroke="#d9d4ca" stroke-width="1"/></pattern></defs>
+<rect width="1920" height="1080" fill="#fbfaf7"/><rect width="1920" height="1080" fill="url(#mi)"/><rect width="1920" height="1080" fill="url(#ma)"/>
+<!-- source: figma.md rows lines 9-35; recurring gaps lines 52-56 (20:226, 20:222, 20:230/20:282, 68:614/76:1164, 20:238/68:652); Plux weakness SWOT 27:571 section (line 71). Blank = not stated. -->
+<text x="96" y="120" font-size="44" fill="#141414" font-weight="bold" text-anchor="start">Grid, strengths, gaps: the full competitor view</text>
+<rect x="340" y="208" width="48" height="40" fill="#141414" stroke="#141414" stroke-width="1.5"/>
+<text x="364.0" y="235.7" font-size="22" fill="#fbfaf7" font-weight="bold" text-anchor="middle">1</text>
+<rect x="412" y="208" width="48" height="40" fill="#141414" stroke="#141414" stroke-width="1.5"/>
+<text x="436.0" y="235.7" font-size="22" fill="#fbfaf7" font-weight="bold" text-anchor="middle">2</text>
+<rect x="484" y="208" width="48" height="40" fill="#141414" stroke="#141414" stroke-width="1.5"/>
+<text x="508.0" y="235.7" font-size="22" fill="#fbfaf7" font-weight="bold" text-anchor="middle">3</text>
+<rect x="556" y="208" width="48" height="40" fill="#141414" stroke="#141414" stroke-width="1.5"/>
+<text x="580.0" y="235.7" font-size="22" fill="#fbfaf7" font-weight="bold" text-anchor="middle">4</text>
+<rect x="628" y="208" width="48" height="40" fill="#141414" stroke="#141414" stroke-width="1.5"/>
+<text x="652.0" y="235.7" font-size="22" fill="#fbfaf7" font-weight="bold" text-anchor="middle">5</text>
+<rect x="700" y="208" width="48" height="40" fill="#141414" stroke="#141414" stroke-width="1.5"/>
+<text x="724.0" y="235.7" font-size="22" fill="#fbfaf7" font-weight="bold" text-anchor="middle">6</text>
+<rect x="772" y="208" width="48" height="40" fill="#141414" stroke="#141414" stroke-width="1.5"/>
+<text x="796.0" y="235.7" font-size="22" fill="#fbfaf7" font-weight="bold" text-anchor="middle">7</text>
+<rect x="96" y="256" width="736" height="52" fill="#f4f1ea"/>
+<rect x="104" y="264" width="216" height="36" fill="#ece7de" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="212.0" y="288.3" font-size="18" fill="#141414" font-weight="normal" text-anchor="middle">Adobe Learning Manager</text>
+<rect x="354.0" y="272.0" width="20" height="20" fill="#141414"/>
+<rect x="498.0" y="272.0" width="20" height="20" fill="#fbfaf7" stroke="#141414" stroke-width="2"/>
+<rect x="498.0" y="272.0" width="10" height="20" fill="#141414"/>
+<rect x="570.0" y="272.0" width="20" height="20" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<line x1="570.0" y1="272.0" x2="590.0" y2="292.0" stroke="#b3261e" stroke-width="2"/>
+<line x1="570.0" y1="292.0" x2="590.0" y2="272.0" stroke="#b3261e" stroke-width="2"/>
+<rect x="714.0" y="272.0" width="20" height="20" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<line x1="714.0" y1="272.0" x2="734.0" y2="292.0" stroke="#b3261e" stroke-width="2"/>
+<line x1="714.0" y1="292.0" x2="734.0" y2="272.0" stroke="#b3261e" stroke-width="2"/>
+<rect x="786.0" y="272.0" width="20" height="20" fill="#141414"/>
+<rect x="96" y="308" width="736" height="52" fill="#fbfaf7"/>
+<rect x="104" y="316" width="216" height="36" fill="#ece7de" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="212.0" y="340.3" font-size="18" fill="#141414" font-weight="normal" text-anchor="middle">StudyFetch</text>
+<rect x="354.0" y="324.0" width="20" height="20" fill="#141414"/>
+<rect x="714.0" y="324.0" width="20" height="20" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<line x1="714.0" y1="324.0" x2="734.0" y2="344.0" stroke="#b3261e" stroke-width="2"/>
+<line x1="714.0" y1="344.0" x2="734.0" y2="324.0" stroke="#b3261e" stroke-width="2"/>
+<rect x="96" y="360" width="736" height="52" fill="#f4f1ea"/>
+<rect x="104" y="368" width="216" height="36" fill="#ece7de" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="212.0" y="392.3" font-size="18" fill="#141414" font-weight="normal" text-anchor="middle">Educative</text>
+<rect x="354.0" y="376.0" width="20" height="20" fill="#141414"/>
+<rect x="426.0" y="376.0" width="20" height="20" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<line x1="426.0" y1="376.0" x2="446.0" y2="396.0" stroke="#b3261e" stroke-width="2"/>
+<line x1="426.0" y1="396.0" x2="446.0" y2="376.0" stroke="#b3261e" stroke-width="2"/>
+<rect x="714.0" y="376.0" width="20" height="20" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<line x1="714.0" y1="376.0" x2="734.0" y2="396.0" stroke="#b3261e" stroke-width="2"/>
+<line x1="714.0" y1="396.0" x2="734.0" y2="376.0" stroke="#b3261e" stroke-width="2"/>
+<rect x="96" y="412" width="736" height="52" fill="#fbfaf7"/>
+<rect x="104" y="420" width="216" height="36" fill="#ece7de" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="212.0" y="444.3" font-size="18" fill="#141414" font-weight="normal" text-anchor="middle">DataCamp</text>
+<rect x="354.0" y="428.0" width="20" height="20" fill="#141414"/>
+<rect x="426.0" y="428.0" width="20" height="20" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<line x1="426.0" y1="428.0" x2="446.0" y2="448.0" stroke="#b3261e" stroke-width="2"/>
+<line x1="426.0" y1="448.0" x2="446.0" y2="428.0" stroke="#b3261e" stroke-width="2"/>
+<rect x="498.0" y="428.0" width="20" height="20" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<line x1="498.0" y1="428.0" x2="518.0" y2="448.0" stroke="#b3261e" stroke-width="2"/>
+<line x1="498.0" y1="448.0" x2="518.0" y2="428.0" stroke="#b3261e" stroke-width="2"/>
+<rect x="570.0" y="428.0" width="20" height="20" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<line x1="570.0" y1="428.0" x2="590.0" y2="448.0" stroke="#b3261e" stroke-width="2"/>
+<line x1="570.0" y1="448.0" x2="590.0" y2="428.0" stroke="#b3261e" stroke-width="2"/>
+<rect x="714.0" y="428.0" width="20" height="20" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<line x1="714.0" y1="428.0" x2="734.0" y2="448.0" stroke="#b3261e" stroke-width="2"/>
+<line x1="714.0" y1="448.0" x2="734.0" y2="428.0" stroke="#b3261e" stroke-width="2"/>
+<rect x="96" y="464" width="736" height="52" fill="#f4f1ea"/>
+<rect x="104" y="472" width="216" height="36" fill="#ece7de" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="212.0" y="496.3" font-size="18" fill="#141414" font-weight="normal" text-anchor="middle">StudySmarter</text>
+<rect x="714.0" y="480.0" width="20" height="20" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<line x1="714.0" y1="480.0" x2="734.0" y2="500.0" stroke="#b3261e" stroke-width="2"/>
+<line x1="714.0" y1="500.0" x2="734.0" y2="480.0" stroke="#b3261e" stroke-width="2"/>
+<rect x="96" y="516" width="736" height="52" fill="#fbfaf7"/>
+<rect x="104" y="524" width="216" height="36" fill="#ece7de" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="212.0" y="548.3" font-size="18" fill="#141414" font-weight="normal" text-anchor="middle">Wondering</text>
+<rect x="498.0" y="532.0" width="20" height="20" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<line x1="498.0" y1="532.0" x2="518.0" y2="552.0" stroke="#b3261e" stroke-width="2"/>
+<line x1="498.0" y1="552.0" x2="518.0" y2="532.0" stroke="#b3261e" stroke-width="2"/>
+<rect x="570.0" y="532.0" width="20" height="20" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<line x1="570.0" y1="532.0" x2="590.0" y2="552.0" stroke="#b3261e" stroke-width="2"/>
+<line x1="570.0" y1="552.0" x2="590.0" y2="532.0" stroke="#b3261e" stroke-width="2"/>
+<rect x="714.0" y="532.0" width="20" height="20" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<line x1="714.0" y1="532.0" x2="734.0" y2="552.0" stroke="#b3261e" stroke-width="2"/>
+<line x1="714.0" y1="552.0" x2="734.0" y2="532.0" stroke="#b3261e" stroke-width="2"/>
+<rect x="96" y="568" width="736" height="52" fill="#f4f1ea"/>
+<rect x="104" y="576" width="216" height="36" fill="#ece7de" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="212.0" y="600.3" font-size="18" fill="#141414" font-weight="normal" text-anchor="middle">NotebookLM</text>
+<rect x="354.0" y="584.0" width="20" height="20" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<line x1="354.0" y1="584.0" x2="374.0" y2="604.0" stroke="#b3261e" stroke-width="2"/>
+<line x1="354.0" y1="604.0" x2="374.0" y2="584.0" stroke="#b3261e" stroke-width="2"/>
+<rect x="498.0" y="584.0" width="20" height="20" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<line x1="498.0" y1="584.0" x2="518.0" y2="604.0" stroke="#b3261e" stroke-width="2"/>
+<line x1="498.0" y1="604.0" x2="518.0" y2="584.0" stroke="#b3261e" stroke-width="2"/>
+<rect x="786.0" y="584.0" width="20" height="20" fill="#141414"/>
+<rect x="96" y="620" width="736" height="52" fill="#fbfaf7"/>
+<rect x="104" y="628" width="216" height="36" fill="#ece7de" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="212.0" y="652.3" font-size="18" fill="#141414" font-weight="normal" text-anchor="middle">ChatGPT</text>
+<rect x="498.0" y="636.0" width="20" height="20" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<line x1="498.0" y1="636.0" x2="518.0" y2="656.0" stroke="#b3261e" stroke-width="2"/>
+<line x1="498.0" y1="656.0" x2="518.0" y2="636.0" stroke="#b3261e" stroke-width="2"/>
+<rect x="96" y="672" width="736" height="52" fill="#f4f1ea"/>
+<rect x="104" y="680" width="216" height="36" fill="#ece7de" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="212.0" y="704.3" font-size="18" fill="#141414" font-weight="normal" text-anchor="middle">Khan Academy</text>
+<rect x="498.0" y="688.0" width="20" height="20" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<line x1="498.0" y1="688.0" x2="518.0" y2="708.0" stroke="#b3261e" stroke-width="2"/>
+<line x1="498.0" y1="708.0" x2="518.0" y2="688.0" stroke="#b3261e" stroke-width="2"/>
+<rect x="642.0" y="688.0" width="20" height="20" fill="#141414"/>
+<rect x="714.0" y="688.0" width="20" height="20" fill="#141414"/>
+<rect x="96" y="724" width="736" height="52" fill="#fbfaf7"/>
+<rect x="104" y="732" width="216" height="36" fill="#ece7de" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="212.0" y="756.3" font-size="18" fill="#141414" font-weight="normal" text-anchor="middle">NPTEL + SWAYAM</text>
+<rect x="354.0" y="740.0" width="20" height="20" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<line x1="354.0" y1="740.0" x2="374.0" y2="760.0" stroke="#b3261e" stroke-width="2"/>
+<line x1="354.0" y1="760.0" x2="374.0" y2="740.0" stroke="#b3261e" stroke-width="2"/>
+<rect x="498.0" y="740.0" width="20" height="20" fill="#fbfaf7" stroke="#141414" stroke-width="2"/>
+<rect x="498.0" y="740.0" width="10" height="20" fill="#141414"/>
+<rect x="96" y="784" width="736" height="52" fill="#f6e3d1"/>
+<rect x="104" y="792" width="216" height="36" fill="#c2611a" stroke="#c2611a" stroke-width="1.5"/>
+<text x="212.0" y="816.3" font-size="18" fill="#fbfaf7" font-weight="bold" text-anchor="middle">Plux</text>
+<rect x="354.0" y="800.0" width="20" height="20" fill="#c2611a"/>
+<rect x="498.0" y="800.0" width="20" height="20" fill="#c2611a"/>
+<rect x="570.0" y="800.0" width="20" height="20" fill="#c2611a"/>
+<rect x="642.0" y="800.0" width="20" height="20" fill="#c2611a"/>
+<rect x="714.0" y="800.0" width="20" height="20" fill="#c2611a"/>
+<rect x="786.0" y="800.0" width="20" height="20" fill="#c2611a"/>
+<text x="856" y="240" font-size="20" fill="#141414" font-weight="bold" text-anchor="start">Best at</text>
+<text x="1276" y="240" font-size="20" fill="#141414" font-weight="bold" text-anchor="start">Gap</text>
+<text x="856" y="289" font-size="17" fill="#141414" font-weight="normal" text-anchor="start">Catalogue, prerequisites, skills, analytics</text>
+<text x="1276" y="289" font-size="17" fill="#b3261e" font-weight="normal" text-anchor="start">Company catalogue only; no re-plan from quizzes</text>
+<text x="856" y="341" font-size="17" fill="#141414" font-weight="normal" text-anchor="start">Level check, then plan and cram mode</text>
+<text x="1276" y="341" font-size="17" fill="#b3261e" font-weight="normal" text-anchor="start">Generic content; paywall</text>
+<text x="856" y="393" font-size="17" fill="#141414" font-weight="normal" text-anchor="start">Plans from hours and exam date</text>
+<text x="1276" y="393" font-size="17" fill="#b3261e" font-weight="normal" text-anchor="start">Plan is a chat reply; 3 free AI tries</text>
+<text x="856" y="445" font-size="17" fill="#141414" font-weight="normal" text-anchor="start">AI chat plans by hours a week</text>
+<text x="1276" y="445" font-size="17" fill="#b3261e" font-weight="normal" text-anchor="start">Not saved or re-planned; no syllabus</text>
+<text x="856" y="497" font-size="17" fill="#141414" font-weight="normal" text-anchor="start">Asks uni and exam date</text>
+<text x="1276" y="497" font-size="17" fill="#b3261e" font-weight="normal" text-anchor="start">About 20 screens, then paywall</text>
+<text x="856" y="549" font-size="17" fill="#141414" font-weight="normal" text-anchor="start">3 questions, then first lesson</text>
+<text x="1276" y="549" font-size="17" fill="#b3261e" font-weight="normal" text-anchor="start">Any topic, no syllabus; kept old plan</text>
+<text x="856" y="601" font-size="17" fill="#141414" font-weight="normal" text-anchor="start">Answers from your sources</text>
+<text x="1276" y="601" font-size="17" fill="#b3261e" font-weight="normal" text-anchor="start">No curriculum</text>
+<text x="856" y="653" font-size="17" fill="#141414" font-weight="normal" text-anchor="start">Diagnoses and quizzes on request</text>
+<text x="1276" y="653" font-size="17" fill="#b3261e" font-weight="normal" text-anchor="start">Forgets; no institute data</text>
+<text x="856" y="705" font-size="17" fill="#141414" font-weight="normal" text-anchor="start">Per-skill mastery map, free</text>
+<text x="1276" y="705" font-size="17" fill="#b3261e" font-weight="normal" text-anchor="start">Not tied to a degree</text>
+<text x="856" y="757" font-size="17" fill="#141414" font-weight="normal" text-anchor="start">Courses that count for credit</text>
+<text x="1276" y="757" font-size="17" fill="#b3261e" font-weight="normal" text-anchor="start">No path; low completion</text>
+<text x="856" y="817" font-size="17" fill="#141414" font-weight="normal" text-anchor="start">Plan from the catalogue, rule named</text>
+<text x="1276" y="817" font-size="17" fill="#5e5b55" font-weight="normal" text-anchor="start">Prototype; rests on one institute's data</text>
+<text x="96" y="870" font-size="18" fill="#5e5b55" font-weight="normal" text-anchor="start">1  Plan from goal and time</text>
+<text x="528" y="870" font-size="18" fill="#5e5b55" font-weight="normal" text-anchor="start">2  Plan saved</text>
+<text x="960" y="870" font-size="18" fill="#5e5b55" font-weight="normal" text-anchor="start">3  Uses institute rules</text>
+<text x="1392" y="870" font-size="18" fill="#5e5b55" font-weight="normal" text-anchor="start">4  Re-plans after a miss</text>
+<text x="96" y="900" font-size="18" fill="#5e5b55" font-weight="normal" text-anchor="start">5  Proof per skill</text>
+<text x="528" y="900" font-size="18" fill="#5e5b55" font-weight="normal" text-anchor="start">6  Help is free</text>
+<text x="960" y="900" font-size="18" fill="#5e5b55" font-weight="normal" text-anchor="start">7  Cites sources</text>
+<rect x="96" y="938" width="560" height="72" fill="#fbfaf7" stroke="#c2611a" stroke-width="3"/>
+<rect x="96" y="938" width="8" height="72" fill="#c2611a"/>
+<text x="124" y="968" font-size="16" fill="#c2611a" font-weight="bold" text-anchor="start">Plux gap</text>
+<text x="124" y="994" font-size="19" fill="#141414" font-weight="normal" text-anchor="start">No product re-plans after a miss and says why</text>
+<rect x="680" y="938" width="560" height="72" fill="#fbfaf7" stroke="#c2611a" stroke-width="3"/>
+<rect x="680" y="938" width="8" height="72" fill="#c2611a"/>
+<text x="708" y="968" font-size="16" fill="#c2611a" font-weight="bold" text-anchor="start">Plux gap</text>
+<text x="708" y="994" font-size="19" fill="#141414" font-weight="normal" text-anchor="start">Nobody uses courses, prerequisites or credit caps</text>
+<rect x="1264" y="938" width="560" height="72" fill="#fbfaf7" stroke="#c2611a" stroke-width="3"/>
+<rect x="1264" y="938" width="8" height="72" fill="#c2611a"/>
+<text x="1292" y="968" font-size="16" fill="#c2611a" font-weight="bold" text-anchor="start">Plux gap</text>
+<text x="1292" y="994" font-size="19" fill="#141414" font-weight="normal" text-anchor="start">Mastery shown as streaks and XP, not proof</text>
+<rect x="96" y="1032" width="20" height="20" fill="#141414"/>
+<text x="128" y="1048" font-size="18" fill="#5e5b55" font-weight="normal" text-anchor="start">stated yes</text>
+<rect x="276" y="1032" width="20" height="20" fill="#fbfaf7" stroke="#141414" stroke-width="2"/>
+<rect x="276" y="1032" width="10" height="20" fill="#141414"/>
+<text x="308" y="1048" font-size="18" fill="#5e5b55" font-weight="normal" text-anchor="start">partly</text>
+<rect x="416" y="1032" width="20" height="20" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<line x1="416" y1="1032" x2="436" y2="1052" stroke="#b3261e" stroke-width="2"/>
+<line x1="416" y1="1052" x2="436" y2="1032" stroke="#b3261e" stroke-width="2"/>
+<text x="448" y="1048" font-size="18" fill="#5e5b55" font-weight="normal" text-anchor="start">stated no</text>
+<text x="586" y="1048" font-size="18" fill="#5e5b55" font-weight="normal" text-anchor="start">blank = the notes do not say</text>
+<!-- callout sources: 20:226, 20:222, 20:230 in figma.md lines 52-54 -->
+</svg>

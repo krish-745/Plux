@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" font-family="Allo, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<defs><pattern id="mi" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d9d4ca" stroke-width="0.5" opacity="0.5"/></pattern><pattern id="ma" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M120 0H0V120" fill="none" stroke="#d9d4ca" stroke-width="1"/></pattern></defs>
+<rect width="1920" height="1080" fill="#fbfaf7"/><rect width="1920" height="1080" fill="url(#mi)"/><rect width="1920" height="1080" fill="url(#ma)"/>
+<!-- NOTE: the FigJam board draws no 2x2. Axes are the two the board notes imply (figma.md lines 39-45): generic goal vs institute rules, and static plan vs re-plan after a miss. Placement is qualitative from board notes (20:222, 20:226), not measured. source: figma.md -->
+<text x="96" y="120" font-size="44" fill="#141414" font-weight="bold" text-anchor="start">Nobody sits in the top-right corner</text>
+<rect x="240" y="216" width="1344" height="672" fill="#fbfaf7" stroke="#5e5b55" stroke-width="2"/>
+<line x1="912.0" y1="216" x2="912.0" y2="888" stroke="#d9d4ca" stroke-width="2"/>
+<line x1="240" y1="552.0" x2="1584" y2="552.0" stroke="#d9d4ca" stroke-width="2"/>
+<text x="912.0" y="936" font-size="24" fill="#5e5b55" font-weight="normal" text-anchor="middle">Generic goal   to   institute rules (courses, prerequisites, credits)</text>
+<text transform="translate(168 552.0) rotate(-90)" font-size="24" fill="#5e5b55" text-anchor="middle">Static plan   to   re-plans after a miss</text>
+<rect x="1224" y="264" width="264" height="72" fill="#c2611a" stroke="#c2611a" stroke-width="1.5"/>
+<text x="1356.0" y="311.9" font-size="34" fill="#fbfaf7" font-weight="bold" text-anchor="middle">Plux</text>
+<text x="1356" y="372" font-size="20" fill="#5e5b55" font-weight="normal" text-anchor="middle">re-plans, rule named</text>
+<rect x="1008" y="696" width="336" height="72" fill="#ece7de" stroke="#5e5b55" stroke-width="1.5"/>
+<text x="1176.0" y="740.4" font-size="24" fill="#141414" font-weight="bold" text-anchor="middle">Adobe Learning Manager</text>
+<text x="1176" y="804" font-size="18" fill="#5e5b55" font-weight="normal" text-anchor="middle">closest rival: company catalogue, no re-plan</text>
+<rect x="288" y="624" width="528" height="216" fill="#ece7de" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="312" y="664" font-size="24" fill="#141414" font-weight="bold" text-anchor="start">Generic, static plans</text>
+<text x="312" y="708" font-size="22" fill="#5e5b55" font-weight="normal" text-anchor="start">StudyFetch, Educative, DataCamp</text>
+<text x="312" y="744" font-size="22" fill="#5e5b55" font-weight="normal" text-anchor="start">StudySmarter, Wondering</text>
+<text x="312" y="780" font-size="22" fill="#5e5b55" font-weight="normal" text-anchor="start">NotebookLM, ChatGPT, Khan Academy</text>
+<text x="1608" y="232" font-size="18" fill="#5e5b55" font-weight="normal" text-anchor="start">Placed from</text>
+<text x="1608" y="254" font-size="18" fill="#5e5b55" font-weight="normal" text-anchor="start">board notes,</text>
+<text x="1608" y="276" font-size="18" fill="#5e5b55" font-weight="normal" text-anchor="start">not measured</text>
+</svg>

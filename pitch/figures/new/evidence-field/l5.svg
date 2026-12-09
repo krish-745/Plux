@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" role="img" aria-label="Plux evidence: four results, the coverage trade-off, and method notes" font-family="Allo, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<title>Plux evidence: four results, the coverage trade-off, and method notes</title>
+<defs><pattern id="g24" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d9d4ca" stroke-width="0.5" opacity=".5"/></pattern>
+<pattern id="g120" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M120 0H0V120" fill="none" stroke="#d9d4ca" stroke-width="1"/></pattern></defs>
+<rect width="1920" height="1080" fill="#fbfaf7"/><rect width="1920" height="1080" fill="url(#g24)"/><rect width="1920" height="1080" fill="url(#g120)"/>
+<text x="96" y="120" font-size="22" fill="#c2611a" font-weight="640" text-anchor="start" letter-spacing=".06em">PLUX EVIDENCE</text>
+<text x="96" y="180" font-size="44" fill="#141414" font-weight="700" text-anchor="start" >Four measured results, and what they cost</text>
+<text x="1100" y="180" font-size="22" fill="#5e5b55" font-weight="400" text-anchor="start" >Orange is Plux. Blue is the baseline.</text>
+<!-- source: wins_audit.md:22 (7.1/14.1/37.0 vs 3.3/4.8/13.7; DBE-KT22 1,261, KDD Cup 342, CodeBench 748); facts.md:215-216 REPORT-ONLY. 3.3 vs 3.5 conflict: facts.md:217, shown 3.3 reported -->
+<rect x="96" y="216" width="408.0" height="432.0" fill="#fbfaf7" stroke="#d9d4ca" stroke-width="1"/>
+<text x="120" y="256" font-size="24" fill="#141414" font-weight="700" text-anchor="start" >False proofs</text>
+<text x="120" y="282" font-size="16" fill="#5e5b55" font-weight="400" text-anchor="start" >Failed on next 3 new questions</text>
+<line x1="144" y1="447.0" x2="500" y2="447.0" stroke="#d9d4ca" stroke-width="1"/>
+<text x="138" y="453.0" font-size="16" fill="#5e5b55" font-weight="400" text-anchor="end" >20%</text>
+<line x1="144" y1="326.0" x2="500" y2="326.0" stroke="#d9d4ca" stroke-width="1"/>
+<text x="138" y="332.0" font-size="16" fill="#5e5b55" font-weight="400" text-anchor="end" >40%</text>
+<line x1="144" y1="568" x2="500" y2="568" stroke="#5e5b55" stroke-width="1.5"/>
+<rect x="163.0" y="525.045" width="44.0" height="43.0" fill="#3d6db5"/>
+<text x="185.0" y="515.045" font-size="18" fill="#5e5b55" font-weight="700" text-anchor="middle" >7.1%</text>
+<rect x="213.0" y="548.035" width="44.0" height="20.0" fill="#c2611a"/>
+<text x="235.0" y="538.035" font-size="18" fill="#c2611a" font-weight="700" text-anchor="middle" >3.3%</text>
+<text x="210.0" y="596" font-size="18" fill="#141414" font-weight="640" text-anchor="middle" >DBE-KT22</text>
+<text x="210.0" y="620" font-size="16" fill="#5e5b55" font-weight="400" text-anchor="middle" >1,261 students</text>
+<rect x="279.0" y="482.695" width="44.0" height="85.3" fill="#3d6db5"/>
+<text x="301.0" y="472.695" font-size="18" fill="#5e5b55" font-weight="700" text-anchor="middle" >14.1%</text>
+<rect x="329.0" y="538.96" width="44.0" height="29.0" fill="#c2611a"/>
+<text x="351.0" y="528.96" font-size="18" fill="#c2611a" font-weight="700" text-anchor="middle" >4.8%</text>
+<text x="326.0" y="596" font-size="18" fill="#141414" font-weight="640" text-anchor="middle" >KDD Cup</text>
+<text x="326.0" y="620" font-size="16" fill="#5e5b55" font-weight="400" text-anchor="middle" >342 students</text>
+<rect x="395.0" y="344.15" width="44.0" height="223.9" fill="#3d6db5"/>
+<text x="417.0" y="334.15" font-size="18" fill="#5e5b55" font-weight="700" text-anchor="middle" >37.0%</text>
+<rect x="445.0" y="485.115" width="44.0" height="82.9" fill="#c2611a"/>
+<text x="467.0" y="475.115" font-size="18" fill="#c2611a" font-weight="700" text-anchor="middle" >13.7%</text>
+<text x="442.0" y="596" font-size="18" fill="#141414" font-weight="640" text-anchor="middle" >CodeBench</text>
+<text x="442.0" y="620" font-size="16" fill="#5e5b55" font-weight="400" text-anchor="middle" >748 students</text>
+<rect x="380" y="228" width="100.0" height="28.0" fill="#fbfaf7" stroke="#5e5b55" stroke-width="1"/>
+<text x="430" y="248" font-size="16" fill="#5e5b55" font-weight="640" text-anchor="middle" >reported</text>
+<!-- source: wins_audit.md:25 (77% -> 97.5% caught, 0.6% wrongly blocked, held-out 96.6%) -->
+<rect x="528" y="216" width="408.0" height="432.0" fill="#fbfaf7" stroke="#d9d4ca" stroke-width="1"/>
+<text x="552" y="256" font-size="24" fill="#141414" font-weight="700" text-anchor="start" >False claims caught</text>
+<text x="552" y="282" font-size="16" fill="#5e5b55" font-weight="400" text-anchor="start" >580-sentence set</text>
+<line x1="576" y1="447.0" x2="932" y2="447.0" stroke="#d9d4ca" stroke-width="1"/>
+<text x="570" y="453.0" font-size="16" fill="#5e5b55" font-weight="400" text-anchor="end" >50%</text>
+<line x1="576" y1="326.0" x2="932" y2="326.0" stroke="#d9d4ca" stroke-width="1"/>
+<text x="570" y="332.0" font-size="16" fill="#5e5b55" font-weight="400" text-anchor="end" >100%</text>
+<line x1="576" y1="568" x2="932" y2="568" stroke="#5e5b55" stroke-width="1.5"/>
+<rect x="614.0" y="381.65999999999997" width="56.0" height="186.3" fill="#3d6db5"/>
+<text x="642.0" y="371.65999999999997" font-size="20" fill="#5e5b55" font-weight="700" text-anchor="middle" >77%</text>
+<text x="642.0" y="596" font-size="18" fill="#141414" font-weight="640" text-anchor="middle" >Before</text>
+<rect x="730.0" y="332.05" width="56.0" height="235.9" fill="#c2611a"/>
+<text x="758.0" y="322.05" font-size="20" fill="#c2611a" font-weight="700" text-anchor="middle" >97.5%</text>
+<text x="758.0" y="596" font-size="18" fill="#141414" font-weight="640" text-anchor="middle" >Plux check</text>
+<rect x="846.0" y="334.228" width="56.0" height="233.8" fill="#eda461"/>
+<text x="874.0" y="324.228" font-size="20" fill="#eda461" font-weight="700" text-anchor="middle" >96.6%</text>
+<text x="874.0" y="596" font-size="18" fill="#141414" font-weight="640" text-anchor="middle" >Held-out</text>
+<text x="552" y="640" font-size="16" fill="#5e5b55" font-weight="400" text-anchor="start" >0.6% of good sentences wrongly blocked</text>
+<!-- source: wins_audit.md:26 (recall 0.51 -> 0.975; Hinglish 0.60 -> 1.00; synthetic 48 messages, 36 memories) -->
+<rect x="960" y="216" width="408.0" height="432.0" fill="#fbfaf7" stroke="#d9d4ca" stroke-width="1"/>
+<text x="984" y="256" font-size="24" fill="#141414" font-weight="700" text-anchor="start" >Memory recall</text>
+<text x="984" y="282" font-size="16" fill="#5e5b55" font-weight="400" text-anchor="start" >Synthetic: 48 messages, 36 memories</text>
+<line x1="1008" y1="447.0" x2="1356" y2="447.0" stroke="#d9d4ca" stroke-width="1"/>
+<text x="1002" y="453.0" font-size="16" fill="#5e5b55" font-weight="400" text-anchor="end" >0.5</text>
+<line x1="1008" y1="326.0" x2="1356" y2="326.0" stroke="#d9d4ca" stroke-width="1"/>
+<text x="1002" y="332.0" font-size="16" fill="#5e5b55" font-weight="400" text-anchor="end" >1.0</text>
+<line x1="1008" y1="568" x2="1356" y2="568" stroke="#5e5b55" stroke-width="1.5"/>
+<rect x="1042.0" y="444.58" width="56.0" height="123.4" fill="#3d6db5"/>
+<text x="1070.0" y="434.58" font-size="20" fill="#5e5b55" font-weight="700" text-anchor="middle" >0.51</text>
+<rect x="1104.0" y="332.05" width="56.0" height="235.9" fill="#c2611a"/>
+<text x="1132.0" y="322.05" font-size="20" fill="#c2611a" font-weight="700" text-anchor="middle" >0.975</text>
+<text x="1101.0" y="596" font-size="18" fill="#141414" font-weight="640" text-anchor="middle" >Reworded</text>
+<text x="1101.0" y="620" font-size="16" fill="#5e5b55" font-weight="400" text-anchor="middle" >+ Hinglish</text>
+<rect x="1212.0" y="422.8" width="56.0" height="145.2" fill="#3d6db5"/>
+<text x="1240.0" y="412.8" font-size="20" fill="#5e5b55" font-weight="700" text-anchor="middle" >0.60</text>
+<rect x="1274.0" y="326.0" width="56.0" height="242.0" fill="#c2611a"/>
+<text x="1302.0" y="316.0" font-size="20" fill="#c2611a" font-weight="700" text-anchor="middle" >1.00</text>
+<text x="1271.0" y="596" font-size="18" fill="#141414" font-weight="640" text-anchor="middle" >Hinglish</text>
+<text x="1271.0" y="620" font-size="16" fill="#5e5b55" font-weight="400" text-anchor="middle" >alone</text>
+<!-- source: facts.md:420 (blind-solver 99.5% 2,449/2,461; independent 99.0% 16,973/17,147; past-paper 96.9% 1,218/1,257; person-read 34.9% 5,992/17,147) -->
+<rect x="1392" y="216" width="408.0" height="432.0" fill="#fbfaf7" stroke="#d9d4ca" stroke-width="1"/>
+<text x="1416" y="256" font-size="24" fill="#141414" font-weight="700" text-anchor="start" >Answer keys checked</text>
+<text x="1416" y="282" font-size="16" fill="#5e5b55" font-weight="400" text-anchor="start" >17,147 questions in the bank</text>
+<text x="1416" y="312.0" font-size="18" fill="#141414" font-weight="640" text-anchor="start" >Blind solvers agree</text>
+<rect x="1416" y="322.0" width="270.0" height="22.0" fill="#ece7de"/>
+<rect x="1416" y="322.0" width="268.6" height="22.0" fill="#c2611a"/>
+<text x="1776" y="342.0" font-size="22" fill="#c2611a" font-weight="700" text-anchor="end" >99.5%</text>
+<text x="1416" y="392.5" font-size="18" fill="#141414" font-weight="640" text-anchor="start" >Independent key check</text>
+<rect x="1416" y="402.5" width="270.0" height="22.0" fill="#ece7de"/>
+<rect x="1416" y="402.5" width="267.3" height="22.0" fill="#c2611a"/>
+<text x="1776" y="422.5" font-size="22" fill="#c2611a" font-weight="700" text-anchor="end" >99.0%</text>
+<text x="1416" y="473.0" font-size="18" fill="#141414" font-weight="640" text-anchor="start" >Past-paper keys verified</text>
+<rect x="1416" y="483.0" width="270.0" height="22.0" fill="#ece7de"/>
+<rect x="1416" y="483.0" width="261.6" height="22.0" fill="#c2611a"/>
+<text x="1776" y="503.0" font-size="22" fill="#c2611a" font-weight="700" text-anchor="end" >96.9%</text>
+<text x="1416" y="553.5" font-size="18" fill="#141414" font-weight="640" text-anchor="start" >Read by a person</text>
+<rect x="1416" y="563.5" width="270.0" height="22.0" fill="#ece7de"/>
+<rect x="1416" y="563.5" width="94.2" height="22.0" fill="#eda461"/>
+<text x="1776" y="583.5" font-size="22" fill="#5e5b55" font-weight="700" text-anchor="end" >34.9%</text>
+<!-- source: wins_audit.md:22 caveat (DBE coverage 34% vs 88%) -->
+<rect x="96" y="672" width="792.0" height="336.0" fill="#ece7de" stroke="#d9d4ca" stroke-width="1"/>
+<text x="120" y="716" font-size="24" fill="#b3261e" font-weight="700" text-anchor="start" >The trade-off: strictness proves fewer skills</text>
+<text x="120" y="748" font-size="16" fill="#5e5b55" font-weight="400" text-anchor="start" >Skills Plux marks proven, DBE-KT22 (reported)</text>
+<rect x="768" y="724" width="100.0" height="28.0" fill="#fbfaf7" stroke="#5e5b55" stroke-width="1"/>
+<text x="818" y="744" font-size="16" fill="#5e5b55" font-weight="640" text-anchor="middle" >reported</text>
+<text x="120" y="820" font-size="22" fill="#141414" font-weight="640" text-anchor="start" >Completed the module</text>
+<rect x="384" y="792" width="316.8" height="40.0" fill="#3d6db5"/>
+<text x="714.8" y="822" font-size="28" fill="#5e5b55" font-weight="700" text-anchor="start" >88%</text>
+<text x="120" y="892" font-size="22" fill="#141414" font-weight="640" text-anchor="start" >Plux proof rule</text>
+<rect x="384" y="864" width="122.4" height="40.0" fill="#c2611a"/>
+<text x="520.4" y="894" font-size="28" fill="#c2611a" font-weight="700" text-anchor="start" >34%</text>
+<text x="120" y="964" font-size="22" fill="#141414" font-weight="400" text-anchor="start" >Fewer proofs, but fewer wrong ones: 3.3% false vs 7.1%.</text>
+<!-- source: wins_audit.md:22, :25, :26; facts.md:215-217, :420 -->
+<rect x="912" y="672" width="912.0" height="336.0" fill="#fbfaf7" stroke="#d9d4ca" stroke-width="1"/>
+<text x="936" y="716" font-size="24" fill="#141414" font-weight="700" text-anchor="start" >Method notes</text>
+<text x="936" y="754" font-size="20" fill="#5e5b55" font-weight="400" text-anchor="start" >False proof: skill marked proven, then failed on the next 3 new questions.</text>
+<text x="936" y="788" font-size="20" fill="#5e5b55" font-weight="400" text-anchor="start" >Baseline: completed the module counts as proof (old score rule 7.5% on DBE-KT22).</text>
+<text x="936" y="822" font-size="20" fill="#5e5b55" font-weight="400" text-anchor="start" >Datasets: DBE-KT22 1,261 students; KDD Cup 342; CodeBench 748.</text>
+<text x="936" y="856" font-size="20" fill="#5e5b55" font-weight="400" text-anchor="start" >Mastery numbers are reported; raw data is not included.</text>
+<text x="936" y="890" font-size="20" fill="#5e5b55" font-weight="400" text-anchor="start" >Reported 3.3% is the latest figure; an earlier run gave 3.5%.</text>
+<text x="936" y="924" font-size="20" fill="#5e5b55" font-weight="400" text-anchor="start" >Claims: 580-sentence set, 145 planted false claims in the receipt run.</text>
+<text x="936" y="958" font-size="20" fill="#5e5b55" font-weight="400" text-anchor="start" >Memory: synthetic set. Keys: whole bank, 17,147 questions.</text>
+</svg>
