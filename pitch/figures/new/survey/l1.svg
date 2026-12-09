@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" font-family="Allo, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<defs><pattern id="mn" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d9d4ca" stroke-width="0.5" opacity="0.5"/></pattern>
+<pattern id="mj" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M120 0H0V120" fill="none" stroke="#d9d4ca" stroke-width="1"/></pattern></defs>
+<rect width="1920" height="1080" fill="#fbfaf7"/><rect width="1920" height="1080" fill="url(#mn)"/><rect width="1920" height="1080" fill="url(#mj)"/>
+<text x="96" y="120" font-size="44" fill="#141414" font-weight="bold" text-anchor="start">Most students dropped their study plan</text>
+<!-- source: I-508:121 Q15 -->
+<text x="96" y="624" font-size="360" fill="#c2611a" font-weight="bold" text-anchor="start">70%</text>
+<text x="110" y="708" font-size="32" fill="#141414" font-weight="normal" text-anchor="start">dropped a study plan last semester, once or more</text>
+<text x="110" y="756" font-size="26" fill="#5e5b55" font-weight="normal" text-anchor="start">64 of 92 students in the survey</text>
+<rect x="1008" y="408" width="720" height="48" fill="#ece7de" stroke="#d9d4ca" stroke-width="1.5"/>
+<rect x="1008" y="408" width="504" height="48" fill="#c2611a"/>
+<text x="1008" y="488" font-size="20" fill="#5e5b55" font-weight="normal" text-anchor="start">0</text>
+<text x="1728" y="488" font-size="20" fill="#5e5b55" font-weight="normal" text-anchor="end">100%</text>
+<!-- source: I-508:121 64 of 92 -->
+<rect x="96" y="936" width="288" height="36" fill="#ece7de" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="108" y="962" font-size="20" fill="#5e5b55" font-weight="normal" text-anchor="start">n = 92 included students</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" font-family="Allo, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<defs><pattern id="g24" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d9d4ca" stroke-width="0.5" opacity="0.5"/></pattern><pattern id="g120" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M120 0H0V120" fill="none" stroke="#d9d4ca" stroke-width="1"/></pattern>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#141414"/></marker>
+<marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c2611a"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3d6db5"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b3261e"/></marker>
+</defs>
+<title>l2</title><rect width="1920" height="1080" fill="#fbfaf7"/><rect width="1920" height="1080" fill="url(#g24)"/><rect width="1920" height="1080" fill="url(#g120)"/>
+<text x="96" y="72" font-size="44" fill="#141414" font-weight="700" text-anchor="start">One answer moves a skill through a loop</text>
+<rect x="96" y="96" width="360" height="6" fill="#c2611a"/>
+<!-- source: pitch/figures/new/_facts/resolved.md item 1 (engine/types.py:34-37) -->
+<!-- source: pitch/figures/1_report_branch/docs/backend/diagrams/04-memory.svg -->
+<rect x="96" y="336" width="288" height="168" fill="#fbfaf7" stroke="#141414" stroke-width="1.5"/>
+<text x="112" y="374" font-size="28" fill="#141414" font-weight="700" text-anchor="start">1  Practise</text>
+<text x="112" y="408" font-size="22" fill="#5e5b55" font-weight="400" text-anchor="start">The student answers a</text>
+<text x="112" y="436" font-size="22" fill="#5e5b55" font-weight="400" text-anchor="start">question.</text>
+<path d="M384 420L456 420" fill="none" stroke="#141414" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="456" y="336" width="288" height="168" fill="#fbfaf7" stroke="#141414" stroke-width="1.5"/>
+<text x="472" y="374" font-size="28" fill="#141414" font-weight="700" text-anchor="start">2  Graded</text>
+<text x="472" y="408" font-size="22" fill="#5e5b55" font-weight="400" text-anchor="start">The grade goes straight</text>
+<text x="472" y="436" font-size="22" fill="#5e5b55" font-weight="400" text-anchor="start">to mastery.</text>
+<path d="M744 420L816 420" fill="none" stroke="#141414" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="816" y="336" width="288" height="168" fill="#c2611a" stroke="#c2611a" stroke-width="1.5"/>
+<text x="832" y="374" font-size="28" fill="#fbfaf7" font-weight="700" text-anchor="start">3  Mastery moves</text>
+<text x="832" y="408" font-size="22" fill="#fbfaf7" font-weight="400" text-anchor="start">Practising becomes</text>
+<text x="832" y="436" font-size="22" fill="#fbfaf7" font-weight="400" text-anchor="start">proven by a count rule.</text>
+<path d="M1104 420L1176 420" fill="none" stroke="#141414" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="1176" y="336" width="288" height="168" fill="#fbfaf7" stroke="#141414" stroke-width="1.5"/>
+<text x="1192" y="374" font-size="28" fill="#141414" font-weight="700" text-anchor="start">4  Review booked</text>
+<text x="1192" y="408" font-size="22" fill="#5e5b55" font-weight="400" text-anchor="start">The next review date is</text>
+<text x="1192" y="436" font-size="22" fill="#5e5b55" font-weight="400" text-anchor="start">set.</text>
+<path d="M1464 420L1536 420" fill="none" stroke="#141414" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="1536" y="336" width="288" height="168" fill="#fbfaf7" stroke="#141414" stroke-width="1.5"/>
+<text x="1552" y="374" font-size="28" fill="#141414" font-weight="700" text-anchor="start">5  Due again</text>
+<text x="1552" y="408" font-size="22" fill="#5e5b55" font-weight="400" text-anchor="start">Back in the plan; a</text>
+<text x="1552" y="436" font-size="22" fill="#5e5b55" font-weight="400" text-anchor="start">miss shows it fading.</text>
+<path d="M1680 504V600H240V516" fill="none" stroke="#c2611a" stroke-width="2.5" marker-end="url(#aa)"/>
+<text x="960" y="648" font-size="22" fill="#c2611a" font-weight="400" text-anchor="middle">the loop repeats for every skill</text>
+<text x="96" y="792" font-size="24" fill="#5e5b55" font-weight="400" text-anchor="start">Proof is a count, not a score: two strong passes on different items, one an unseen variant done alone.</text>
+</svg>

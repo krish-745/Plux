@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" font-family="Allo, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<defs><pattern id="mn" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d9d4ca" stroke-width="0.5" opacity="0.5"/></pattern>
+<pattern id="mj" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M120 0H0V120" fill="none" stroke="#d9d4ca" stroke-width="1"/></pattern>
+<marker id="ah" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="#5e5b55"/></marker></defs>
+<rect width="1920" height="1080" fill="#fbfaf7"/><rect width="1920" height="1080" fill="url(#mn)"/><rect width="1920" height="1080" fill="url(#mj)"/>
+<text x="96" y="120" font-size="44" font-weight="bold" fill="#141414" text-anchor="start">Three synthetic profiles, six journey stages</text>
+<text x="96" y="160" font-size="22" font-weight="normal" fill="#5e5b55" text-anchor="start">Plux screen and the moment Plux helps, per stage; stage order is the report walkthrough, not a measured path</text>
+<text x="320" y="214" font-size="18" font-weight="bold" fill="#5e5b55" text-anchor="start">Stage 1</text>
+<text x="572" y="214" font-size="18" font-weight="bold" fill="#5e5b55" text-anchor="start">Stage 2</text>
+<text x="824" y="214" font-size="18" font-weight="bold" fill="#5e5b55" text-anchor="start">Stage 3</text>
+<text x="1076" y="214" font-size="18" font-weight="bold" fill="#5e5b55" text-anchor="start">Stage 4</text>
+<text x="1328" y="214" font-size="18" font-weight="bold" fill="#5e5b55" text-anchor="start">Stage 5</text>
+<text x="1580" y="214" font-size="18" font-weight="bold" fill="#5e5b55" text-anchor="start">Stage 6</text>
+<rect x="96" y="230" width="208" height="236" fill="#c2611a" stroke="none" stroke-width="0"/>
+<text x="116" y="290" font-size="64" font-weight="bold" fill="#ffffff" text-anchor="start">A</text>
+<text x="116" y="334" font-size="22" font-weight="bold" fill="#ffffff" text-anchor="start">The software</text>
+<text x="116" y="360" font-size="22" font-weight="bold" fill="#ffffff" text-anchor="start">switcher</text>
+<rect x="116" y="418" width="169" height="28" fill="#ece7de" stroke="none" stroke-width="0"/>
+<text x="126" y="438" font-size="16" font-weight="bold" fill="#5e5b55" text-anchor="start">synthetic profile</text>
+<rect x="312" y="230" width="1512" height="236" fill="#ffffff" stroke="#d9d4ca" stroke-width="1"/>
+<!-- source: pitch/figures/new/_facts/journeys.md:26-31 -->
+<rect x="318" y="240" width="240" height="216" fill="#fbfaf7" stroke="#141414" stroke-width="1.2"/>
+<text x="332" y="274" font-size="22" font-weight="bold" fill="#141414" text-anchor="start">Onboarding</text>
+<rect x="332" y="314" width="165" height="28" fill="#ece7de" stroke="none" stroke-width="0"/>
+<text x="340" y="334" font-size="16" font-weight="bold" fill="#141414" text-anchor="start">Onboarding, Today</text>
+<rect x="332" y="368" width="12" height="12" fill="#c2611a" stroke="none" stroke-width="0"/>
+<text x="352" y="376" font-size="17" font-weight="normal" fill="#141414" text-anchor="start">Proof before any plan</text>
+<rect x="570" y="240" width="240" height="216" fill="#fbfaf7" stroke="#141414" stroke-width="1.2"/>
+<text x="584" y="274" font-size="22" font-weight="bold" fill="#141414" text-anchor="start">Daily check</text>
+<rect x="584" y="314" width="60" height="28" fill="#ece7de" stroke="none" stroke-width="0"/>
+<text x="592" y="334" font-size="16" font-weight="bold" fill="#141414" text-anchor="start">Today</text>
+<rect x="584" y="368" width="12" height="12" fill="#c2611a" stroke="none" stroke-width="0"/>
+<text x="604" y="376" font-size="17" font-weight="normal" fill="#141414" text-anchor="start">One next step, sized</text>
+<text x="604" y="398" font-size="17" font-weight="normal" fill="#141414" text-anchor="start">to time</text>
+<rect x="822" y="240" width="240" height="216" fill="#fbfaf7" stroke="#141414" stroke-width="1.2"/>
+<text x="836" y="274" font-size="22" font-weight="bold" fill="#141414" text-anchor="start">Goal check</text>
+<rect x="836" y="314" width="112" height="28" fill="#ece7de" stroke="none" stroke-width="0"/>
+<text x="844" y="334" font-size="16" font-weight="bold" fill="#141414" text-anchor="start">Plan, goals</text>
+<rect x="836" y="368" width="12" height="12" fill="#c2611a" stroke="none" stroke-width="0"/>
+<text x="856" y="376" font-size="17" font-weight="normal" fill="#141414" text-anchor="start">Goal map shows what</text>
+<text x="856" y="398" font-size="17" font-weight="normal" fill="#141414" text-anchor="start">is proven</text>
+<rect x="1074" y="240" width="240" height="216" fill="#fbfaf7" stroke="#141414" stroke-width="1.2"/>
+<text x="1088" y="274" font-size="22" font-weight="bold" fill="#141414" text-anchor="start">CGPA crosses 7.5</text>
+<rect x="1088" y="314" width="121" height="28" fill="#ece7de" stroke="none" stroke-width="0"/>
+<text x="1096" y="334" font-size="16" font-weight="bold" fill="#141414" text-anchor="start">Plan, degree</text>
+<rect x="1088" y="368" width="12" height="12" fill="#c2611a" stroke="none" stroke-width="0"/>
+<text x="1108" y="376" font-size="17" font-weight="normal" fill="#141414" text-anchor="start">Degree view re-plans</text>
+<rect x="1326" y="240" width="240" height="216" fill="#fbfaf7" stroke="#141414" stroke-width="1.2"/>
+<text x="1340" y="274" font-size="22" font-weight="bold" fill="#141414" text-anchor="start">Proof</text>
+<rect x="1340" y="314" width="112" height="28" fill="#ece7de" stroke="none" stroke-width="0"/>
+<text x="1348" y="334" font-size="16" font-weight="bold" fill="#141414" text-anchor="start">Arena, Plan</text>
+<rect x="1340" y="368" width="12" height="12" fill="#c2611a" stroke="none" stroke-width="0"/>
+<text x="1360" y="376" font-size="17" font-weight="normal" fill="#141414" text-anchor="start">Only tested answers</text>
+<text x="1360" y="398" font-size="17" font-weight="normal" fill="#141414" text-anchor="start">count</text>
+<rect x="1578" y="240" width="240" height="216" fill="#fbfaf7" stroke="#141414" stroke-width="1.2"/>
+<text x="1592" y="274" font-size="22" font-weight="bold" fill="#141414" text-anchor="start">Side question</text>
+<rect x="1592" y="314" width="51" height="28" fill="#ece7de" stroke="none" stroke-width="0"/>
+<text x="1600" y="334" font-size="16" font-weight="bold" fill="#141414" text-anchor="start">Talk</text>
+<rect x="1592" y="368" width="12" height="12" fill="#c2611a" stroke="none" stroke-width="0"/>
+<text x="1612" y="376" font-size="17" font-weight="normal" fill="#141414" text-anchor="start">Answered from notes</text>
+<text x="1612" y="398" font-size="17" font-weight="normal" fill="#141414" text-anchor="start">or declined</text>
+<rect x="96" y="474" width="208" height="236" fill="#3d6db5" stroke="none" stroke-width="0"/>
+<text x="116" y="534" font-size="64" font-weight="bold" fill="#ffffff" text-anchor="start">B</text>
+<text x="116" y="578" font-size="22" font-weight="bold" fill="#ffffff" text-anchor="start">The quant</text>
+<text x="116" y="604" font-size="22" font-weight="bold" fill="#ffffff" text-anchor="start">hopeful</text>
+<rect x="116" y="662" width="169" height="28" fill="#ece7de" stroke="none" stroke-width="0"/>
+<text x="126" y="682" font-size="16" font-weight="bold" fill="#5e5b55" text-anchor="start">synthetic profile</text>
+<rect x="312" y="474" width="1512" height="236" fill="#ffffff" stroke="#d9d4ca" stroke-width="1"/>
+<!-- source: pitch/figures/new/_facts/journeys.md:43-48 -->
+<rect x="318" y="484" width="240" height="216" fill="#fbfaf7" stroke="#141414" stroke-width="1.2"/>
+<text x="332" y="518" font-size="22" font-weight="bold" fill="#141414" text-anchor="start">Onboarding</text>
+<rect x="332" y="558" width="165" height="28" fill="#ece7de" stroke="none" stroke-width="0"/>
+<text x="340" y="578" font-size="16" font-weight="bold" fill="#141414" text-anchor="start">Onboarding, Today</text>
+<rect x="332" y="612" width="12" height="12" fill="#c2611a" stroke="none" stroke-width="0"/>
+<text x="352" y="620" font-size="17" font-weight="normal" fill="#141414" text-anchor="start">Estimate moves, re-</text>
+<text x="352" y="642" font-size="17" font-weight="normal" fill="#141414" text-anchor="start">plans</text>
+<rect x="570" y="484" width="240" height="216" fill="#fbfaf7" stroke="#141414" stroke-width="1.2"/>
+<text x="584" y="518" font-size="22" font-weight="bold" fill="#141414" text-anchor="start">Daily check</text>
+<rect x="584" y="558" width="60" height="28" fill="#ece7de" stroke="none" stroke-width="0"/>
+<text x="592" y="578" font-size="16" font-weight="bold" fill="#141414" text-anchor="start">Today</text>
+<rect x="584" y="612" width="12" height="12" fill="#c2611a" stroke="none" stroke-width="0"/>
+<text x="604" y="620" font-size="17" font-weight="normal" fill="#141414" text-anchor="start">One step, time-sized</text>
+<rect x="822" y="484" width="240" height="216" fill="#fbfaf7" stroke="#141414" stroke-width="1.2"/>
+<text x="836" y="518" font-size="22" font-weight="bold" fill="#141414" text-anchor="start">Trail</text>
+<rect x="836" y="558" width="112" height="28" fill="#ece7de" stroke="none" stroke-width="0"/>
+<text x="844" y="578" font-size="16" font-weight="bold" fill="#141414" text-anchor="start">Plan, trail</text>
+<rect x="836" y="612" width="12" height="12" fill="#c2611a" stroke="none" stroke-width="0"/>
+<text x="856" y="620" font-size="17" font-weight="normal" fill="#141414" text-anchor="start">Trail shows the path</text>
+<rect x="1074" y="484" width="240" height="216" fill="#fbfaf7" stroke="#141414" stroke-width="1.2"/>
+<text x="1088" y="518" font-size="22" font-weight="bold" fill="#141414" text-anchor="start">Hours drop</text>
+<rect x="1088" y="558" width="104" height="28" fill="#ece7de" stroke="none" stroke-width="0"/>
+<text x="1096" y="578" font-size="16" font-weight="bold" fill="#141414" text-anchor="start">Plan, week</text>
+<rect x="1088" y="612" width="12" height="12" fill="#c2611a" stroke="none" stroke-width="0"/>
+<text x="1108" y="620" font-size="17" font-weight="normal" fill="#141414" text-anchor="start">Week shrinks in</text>
+<text x="1108" y="642" font-size="17" font-weight="normal" fill="#141414" text-anchor="start">proportion</text>
+<rect x="1326" y="484" width="240" height="216" fill="#fbfaf7" stroke="#141414" stroke-width="1.2"/>
+<text x="1340" y="518" font-size="22" font-weight="bold" fill="#141414" text-anchor="start">Study week</text>
+<rect x="1340" y="558" width="104" height="28" fill="#ece7de" stroke="none" stroke-width="0"/>
+<text x="1348" y="578" font-size="16" font-weight="bold" fill="#141414" text-anchor="start">Plan, week</text>
+<rect x="1340" y="612" width="12" height="12" fill="#c2611a" stroke="none" stroke-width="0"/>
+<text x="1360" y="620" font-size="17" font-weight="normal" fill="#141414" text-anchor="start">Week fills to own</text>
+<text x="1360" y="642" font-size="17" font-weight="normal" fill="#141414" text-anchor="start">hours</text>
+<rect x="1578" y="484" width="240" height="216" fill="#fbfaf7" stroke="#141414" stroke-width="1.2"/>
+<text x="1592" y="518" font-size="22" font-weight="bold" fill="#141414" text-anchor="start">Practice</text>
+<rect x="1592" y="558" width="60" height="28" fill="#ece7de" stroke="none" stroke-width="0"/>
+<text x="1600" y="578" font-size="16" font-weight="bold" fill="#141414" text-anchor="start">Arena</text>
+<rect x="1592" y="612" width="12" height="12" fill="#c2611a" stroke="none" stroke-width="0"/>
+<text x="1612" y="620" font-size="17" font-weight="normal" fill="#141414" text-anchor="start">Pass skips the lesson</text>
+<rect x="96" y="718" width="208" height="236" fill="#1c1d16" stroke="none" stroke-width="0"/>
+<text x="116" y="778" font-size="64" font-weight="bold" fill="#ffffff" text-anchor="start">C</text>
+<text x="116" y="822" font-size="22" font-weight="bold" fill="#ffffff" text-anchor="start">The founder</text>
+<rect x="116" y="906" width="169" height="28" fill="#ece7de" stroke="none" stroke-width="0"/>
+<text x="126" y="926" font-size="16" font-weight="bold" fill="#5e5b55" text-anchor="start">synthetic profile</text>
+<rect x="312" y="718" width="1512" height="236" fill="#ffffff" stroke="#d9d4ca" stroke-width="1"/>
+<!-- source: pitch/figures/new/_facts/journeys.md:61-65 -->
+<rect x="318" y="728" width="240" height="216" fill="#fbfaf7" stroke="#141414" stroke-width="1.2"/>
+<text x="332" y="762" font-size="22" font-weight="bold" fill="#141414" text-anchor="start">Onboarding</text>
+<rect x="332" y="802" width="104" height="28" fill="#ece7de" stroke="none" stroke-width="0"/>
+<text x="340" y="822" font-size="16" font-weight="bold" fill="#141414" text-anchor="start">Onboarding</text>
+<rect x="332" y="856" width="12" height="12" fill="#c2611a" stroke="none" stroke-width="0"/>
+<text x="352" y="864" font-size="17" font-weight="normal" fill="#141414" text-anchor="start">Plan and first proof</text>
+<text x="352" y="886" font-size="17" font-weight="normal" fill="#141414" text-anchor="start">in minutes</text>
+<rect x="570" y="728" width="240" height="216" fill="#fbfaf7" stroke="#141414" stroke-width="1.2"/>
+<text x="584" y="762" font-size="22" font-weight="bold" fill="#141414" text-anchor="start">Week</text>
+<rect x="584" y="802" width="104" height="28" fill="#ece7de" stroke="none" stroke-width="0"/>
+<text x="592" y="822" font-size="16" font-weight="bold" fill="#141414" text-anchor="start">Plan, week</text>
+<rect x="584" y="856" width="12" height="12" fill="#c2611a" stroke="none" stroke-width="0"/>
+<text x="604" y="864" font-size="17" font-weight="normal" fill="#141414" text-anchor="start">Week fills to own</text>
+<text x="604" y="886" font-size="17" font-weight="normal" fill="#141414" text-anchor="start">hours</text>
+<rect x="822" y="728" width="240" height="216" fill="#fbfaf7" stroke="#141414" stroke-width="1.2"/>
+<text x="836" y="762" font-size="22" font-weight="bold" fill="#141414" text-anchor="start">Schedule shock</text>
+<rect x="836" y="802" width="148" height="28" fill="#ece7de" stroke="none" stroke-width="0"/>
+<text x="844" y="822" font-size="16" font-weight="bold" fill="#141414" text-anchor="start">Talk, then Plan</text>
+<rect x="836" y="856" width="12" height="12" fill="#c2611a" stroke="none" stroke-width="0"/>
+<text x="856" y="864" font-size="17" font-weight="normal" fill="#141414" text-anchor="start">One proposal card</text>
+<rect x="1074" y="728" width="240" height="216" fill="#fbfaf7" stroke="#141414" stroke-width="1.2"/>
+<text x="1088" y="762" font-size="22" font-weight="bold" fill="#141414" text-anchor="start">Memory</text>
+<rect x="1088" y="802" width="95" height="28" fill="#ece7de" stroke="none" stroke-width="0"/>
+<text x="1096" y="822" font-size="16" font-weight="bold" fill="#141414" text-anchor="start">Plan, You</text>
+<rect x="1088" y="856" width="12" height="12" fill="#c2611a" stroke="none" stroke-width="0"/>
+<text x="1108" y="864" font-size="17" font-weight="normal" fill="#141414" text-anchor="start">Saturday kept free,</text>
+<text x="1108" y="886" font-size="17" font-weight="normal" fill="#141414" text-anchor="start">versions kept</text>
+<rect x="1326" y="728" width="240" height="216" fill="#fbfaf7" stroke="#141414" stroke-width="1.2"/>
+<text x="1340" y="762" font-size="22" font-weight="bold" fill="#141414" text-anchor="start">Proof</text>
+<rect x="1340" y="802" width="60" height="28" fill="#ece7de" stroke="none" stroke-width="0"/>
+<text x="1348" y="822" font-size="16" font-weight="bold" fill="#141414" text-anchor="start">Arena</text>
+<rect x="1340" y="856" width="12" height="12" fill="#c2611a" stroke="none" stroke-width="0"/>
+<text x="1360" y="864" font-size="17" font-weight="normal" fill="#141414" text-anchor="start">Only tested answers</text>
+<text x="1360" y="886" font-size="17" font-weight="normal" fill="#141414" text-anchor="start">count</text>
+<rect x="1578" y="728" width="240" height="216" fill="none" stroke="#d9d4ca" stroke-width="1.5" stroke-dasharray="6 6"/>
+<text x="1592" y="778" font-size="16" font-weight="normal" fill="#5e5b55" text-anchor="start">Admin change: not a</text>
+<text x="1592" y="800" font-size="16" font-weight="normal" fill="#5e5b55" text-anchor="start">student step</text>
+<rect x="96" y="1000" width="12" height="12" fill="#c2611a" stroke="none" stroke-width="0"/>
+<text x="120" y="1012" font-size="16" font-weight="bold" fill="#c2611a" text-anchor="start">Moment Plux helps</text>
+<text x="340" y="1012" font-size="16" font-weight="normal" fill="#5e5b55" text-anchor="start">No emotion data exists, so none is drawn.</text>
+</svg>

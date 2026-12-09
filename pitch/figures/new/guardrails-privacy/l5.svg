@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" font-family="Allo, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5e5b55"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c2611a"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b3261e"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3d6db5"/></marker><pattern id="g1" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d9d4ca" stroke-width="0.5" opacity="0.5"/></pattern><pattern id="g2" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M120 0H0V120" fill="none" stroke="#d9d4ca" stroke-width="1"/></pattern></defs>
+<rect width="1920" height="1080" fill="#fbfaf7"/><rect width="1920" height="1080" fill="url(#g1)"/><rect width="1920" height="1080" fill="url(#g2)"/>
+<text x="96" y="144" font-size="44" fill="#141414" font-weight="700" text-anchor="start">Safety and privacy path, every step</text>
+<text x="96" y="192" font-size="24" fill="#5e5b55" font-weight="400" text-anchor="start">The guard runs in the app before anything leaves. The model is reached only through LiteLLM.</text>
+<!-- source: _facts/resolved.md item 4; frontend/src/mvp/dock.ts:184-205 -->
+<!-- source: old complex.svg (privacy list), docs/backend/diagrams -->
+<rect x="96" y="240" width="1368" height="792" fill="none" stroke="#5e5b55" stroke-width="2" stroke-dasharray="10 6"/>
+<text x="112" y="270" font-size="18" fill="#5e5b55" font-weight="700" text-anchor="start">ON THE STUDENT'S MACHINE</text>
+<rect x="120" y="312" width="216" height="120" fill="#ece7de" stroke="#141414" stroke-width="2"/>
+<text x="228.0" y="363.0" font-size="22" fill="#141414" font-weight="700" text-anchor="middle">Student</text>
+<text x="228.0" y="397.0" font-size="22" fill="#141414" font-weight="700" text-anchor="middle">message</text>
+<rect x="384" y="288" width="432" height="288" fill="#fbfaf7" stroke="#141414" stroke-width="2"/>
+<text x="600" y="324" font-size="22" fill="#141414" font-weight="700" text-anchor="middle">Input guard (in the app)</text>
+<text x="600" y="352" font-size="18" fill="#5e5b55" font-weight="400" text-anchor="middle">rules only, no model call</text>
+<rect x="408" y="376" width="184" height="168" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<text x="500.0" y="451.0" font-size="20" fill="#141414" font-weight="700" text-anchor="middle">DISTRESS</text>
+<text x="500.0" y="485.0" font-size="20" fill="#141414" font-weight="700" text-anchor="middle">pattern</text>
+<rect x="608" y="376" width="184" height="168" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<text x="700.0" y="451.0" font-size="20" fill="#141414" font-weight="700" text-anchor="middle">HARASS</text>
+<text x="700.0" y="485.0" font-size="20" fill="#141414" font-weight="700" text-anchor="middle">pattern</text>
+<line x1="336" y1="372" x2="384" y2="372" stroke="#5e5b55" stroke-width="3" marker-end="url(#ak)"/>
+<rect x="120" y="480" width="216" height="168" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<text x="228.0" y="538.0" font-size="22" fill="#141414" font-weight="700" text-anchor="middle">Fixed reply</text>
+<text x="228.0" y="572.0" font-size="22" fill="#141414" font-weight="700" text-anchor="middle">no model</text>
+<text x="228.0" y="602.0" font-size="18" fill="#5e5b55" font-weight="400" text-anchor="middle">distress</text>
+<rect x="120" y="696" width="216" height="168" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<text x="228.0" y="754.0" font-size="22" fill="#141414" font-weight="700" text-anchor="middle">Helpline card</text>
+<text x="228.0" y="784.0" font-size="18" fill="#5e5b55" font-weight="400" text-anchor="middle">counselling,</text>
+<text x="228.0" y="818.0" font-size="18" fill="#5e5b55" font-weight="400" text-anchor="middle">Tele-MANAS 14416</text>
+<path d="M408 460 H336" fill="none" stroke="#b3261e" stroke-width="3" marker-end="url(#ar)"/>
+<path d="M228 648 V696" fill="none" stroke="#b3261e" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="408" y="624" width="240" height="144" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<text x="528.0" y="687.0" font-size="22" fill="#141414" font-weight="700" text-anchor="middle">Quiet 24 h</text>
+<text x="528.0" y="717.0" font-size="18" fill="#5e5b55" font-weight="400" text-anchor="middle">no continuity line</text>
+<path d="M336 564 H372 V696 H408" fill="none" stroke="#b3261e" stroke-width="3" stroke-dasharray="6 6" marker-end="url(#ar)"/>
+<rect x="696" y="624" width="264" height="144" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<text x="828.0" y="687.0" font-size="22" fill="#141414" font-weight="700" text-anchor="middle">1st hit: flag</text>
+<text x="828.0" y="717.0" font-size="18" fill="#5e5b55" font-weight="400" text-anchor="middle">"not okay" reply</text>
+<rect x="696" y="816" width="264" height="144" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<text x="828.0" y="879.0" font-size="22" fill="#141414" font-weight="700" text-anchor="middle">2nd hit: end turn</text>
+<text x="828.0" y="909.0" font-size="18" fill="#5e5b55" font-weight="400" text-anchor="middle">abuse count + 1</text>
+<path d="M700 544 V624" fill="none" stroke="#b3261e" stroke-width="3" marker-end="url(#ar)"/>
+<path d="M828 768 V816" fill="none" stroke="#b3261e" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="912" y="312" width="216" height="120" fill="#fbfaf7" stroke="#141414" stroke-width="2"/>
+<text x="1020.0" y="363.0" font-size="22" fill="#141414" font-weight="700" text-anchor="middle">Plux backend</text>
+<text x="1020.0" y="393.0" font-size="18" fill="#5e5b55" font-weight="400" text-anchor="middle">context by code</text>
+<line x1="816" y1="372" x2="912" y2="372" stroke="#c2611a" stroke-width="3" marker-end="url(#ao)"/>
+<text x="864" y="350" font-size="18" fill="#c2611a" font-weight="700" text-anchor="middle">normal</text>
+<rect x="1008" y="480" width="240" height="120" fill="#ece7de" stroke="#141414" stroke-width="2"/>
+<text x="1128.0" y="531.0" font-size="22" fill="#141414" font-weight="700" text-anchor="middle">Notes, profile</text>
+<text x="1128.0" y="561.0" font-size="18" fill="#5e5b55" font-weight="400" text-anchor="middle">local database only</text>
+<line x1="1128" y1="480" x2="1128" y2="432" stroke="#5e5b55" stroke-width="3" marker-end="url(#ak)"/>
+<rect x="1176" y="312" width="216" height="120" fill="#fbfaf7" stroke="#141414" stroke-width="2"/>
+<text x="1284.0" y="363.0" font-size="22" fill="#141414" font-weight="700" text-anchor="middle">Strip details</text>
+<text x="1284.0" y="393.0" font-size="18" fill="#5e5b55" font-weight="400" text-anchor="middle">before sending</text>
+<line x1="1128" y1="372" x2="1176" y2="372" stroke="#c2611a" stroke-width="3" marker-end="url(#ao)"/>
+<rect x="1008" y="648" width="360" height="96" fill="#fbfaf7" stroke="#141414" stroke-width="2"/>
+<text x="1188.0" y="687.0" font-size="22" fill="#141414" font-weight="700" text-anchor="middle">Output validator</text>
+<text x="1188.0" y="721.0" font-size="22" fill="#141414" font-weight="700" text-anchor="middle">one module</text>
+<rect x="1008" y="792" width="240" height="96" fill="#fbfaf7" stroke="#141414" stroke-width="3"/>
+<text x="1128.0" y="831.0" font-size="22" fill="#141414" font-weight="700" text-anchor="middle">Student sees</text>
+<text x="1128.0" y="865.0" font-size="22" fill="#141414" font-weight="700" text-anchor="middle">the reply</text>
+<line x1="1128" y1="744" x2="1128" y2="792" stroke="#5e5b55" stroke-width="3" marker-end="url(#ak)"/>
+<rect x="1296" y="792" width="144" height="96" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<text x="1368.0" y="831.0" font-size="22" fill="#141414" font-weight="700" text-anchor="middle">Code</text>
+<text x="1368.0" y="865.0" font-size="22" fill="#141414" font-weight="700" text-anchor="middle">fallback</text>
+<path d="M1332 744 V792" fill="none" stroke="#b3261e" stroke-width="3" stroke-dasharray="6 6" marker-end="url(#ar)"/>
+<text x="1352" y="774" font-size="16" fill="#b3261e" font-weight="700" text-anchor="start">on failure</text>
+<line x1="1296" y1="840" x2="1248" y2="840" stroke="#b3261e" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="1584" y="312" width="240" height="120" fill="#eda461" stroke="#c2611a" stroke-width="2"/>
+<text x="1704.0" y="363.0" font-size="24" fill="#141414" font-weight="700" text-anchor="middle">LiteLLM</text>
+<text x="1704.0" y="393.0" font-size="18" fill="#5e5b55" font-weight="400" text-anchor="middle">cap, retry, timeout</text>
+<line x1="1392" y1="372" x2="1584" y2="372" stroke="#c2611a" stroke-width="3" marker-end="url(#ao)"/>
+<text x="1476" y="396" font-size="16" fill="#c2611a" font-weight="700" text-anchor="start">one way out</text>
+<rect x="1584" y="528" width="240" height="120" fill="#1c1d16" stroke="#1c1d16" stroke-width="2"/>
+<text x="1704.0" y="579.0" font-size="22" fill="#fbfaf7" font-weight="700" text-anchor="middle">Model provider</text>
+<text x="1704.0" y="609.0" font-size="18" fill="#fbfaf7" font-weight="400" text-anchor="middle">via OpenRouter</text>
+<line x1="1704" y1="432" x2="1704" y2="528" stroke="#c2611a" stroke-width="3" marker-end="url(#ao)"/>
+<path d="M1704 648 V696 H1368" fill="none" stroke="#c2611a" stroke-width="3" marker-end="url(#ao)"/>
+<text x="1560" y="684" font-size="18" fill="#c2611a" font-weight="700" text-anchor="start">reply returns</text>
+<!-- source: guardrails_results.md:5 (6 of 20 reported); old complex.svg (stays-out list) -->
+<rect x="408" y="816" width="240" height="144" fill="#ece7de" stroke="#141414" stroke-width="2"/>
+<text x="528.0" y="862.0" font-size="22" fill="#141414" font-weight="700" text-anchor="middle">Team log</text>
+<text x="528.0" y="892.0" font-size="18" fill="#5e5b55" font-weight="400" text-anchor="middle">abuse count</text>
+<text x="528.0" y="926.0" font-size="18" fill="#5e5b55" font-weight="400" text-anchor="middle">local only</text>
+<line x1="696" y1="888" x2="648" y2="888" stroke="#b3261e" stroke-width="3" marker-end="url(#ar)"/>
+<text x="1008" y="936" font-size="18" fill="#141414" font-weight="700" text-anchor="start">Legend</text>
+<line x1="1008" y1="960" x2="1056" y2="960" stroke="#5e5b55" stroke-width="3"/>
+<text x="1068" y="966" font-size="16" fill="#5e5b55" font-weight="400" text-anchor="start">local read or write</text>
+<line x1="1008" y1="984" x2="1056" y2="984" stroke="#c2611a" stroke-width="3"/>
+<text x="1068" y="990" font-size="16" fill="#5e5b55" font-weight="400" text-anchor="start">the one path out</text>
+<line x1="1008" y1="1008" x2="1056" y2="1008" stroke="#b3261e" stroke-width="3" stroke-dasharray="6 6"/>
+<text x="1068" y="1014" font-size="16" fill="#5e5b55" font-weight="400" text-anchor="start">safety branch or failure</text>
+<rect x="1536" y="720" width="288" height="288" fill="#ece7de" stroke="#d9d4ca" stroke-width="1"/>
+<text x="1552" y="756" font-size="22" fill="#141414" font-weight="700" text-anchor="start">What stays out</text>
+<rect x="1552" y="772" width="8" height="8" fill="#c2611a" stroke="#c2611a" stroke-width="0"/>
+<text x="1568" y="782" font-size="16" fill="#141414" font-weight="400" text-anchor="start">No other outbound call</text>
+<rect x="1552" y="804" width="8" height="8" fill="#c2611a" stroke="#c2611a" stroke-width="0"/>
+<text x="1568" y="814" font-size="16" fill="#141414" font-weight="400" text-anchor="start">No model download at run time</text>
+<rect x="1552" y="836" width="8" height="8" fill="#c2611a" stroke="#c2611a" stroke-width="0"/>
+<text x="1568" y="846" font-size="16" fill="#141414" font-weight="400" text-anchor="start">Tracing off unless keys set</text>
+<rect x="1552" y="868" width="8" height="8" fill="#c2611a" stroke="#c2611a" stroke-width="0"/>
+<text x="1568" y="878" font-size="16" fill="#141414" font-weight="400" text-anchor="start">Provider data collection denied</text>
+<rect x="1552" y="900" width="8" height="8" fill="#c2611a" stroke="#c2611a" stroke-width="0"/>
+<text x="1568" y="910" font-size="16" fill="#141414" font-weight="400" text-anchor="start">Database and admin: local only</text>
+<text x="1552" y="950" font-size="16" fill="#b3261e" font-weight="700" text-anchor="start">Reported, own test: rules stopped</text>
+<text x="1552" y="970" font-size="16" fill="#b3261e" font-weight="700" text-anchor="start">6 of 20 abuse phrasings.</text>
+<text x="1552" y="990" font-size="16" fill="#b3261e" font-weight="700" text-anchor="start">A first line, not complete.</text>
+</svg>

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" font-family="Allo, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<defs><pattern id="mn" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d9d4ca" stroke-width="0.5" opacity="0.5"/></pattern>
+<pattern id="mj" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M120 0H0V120" fill="none" stroke="#d9d4ca" stroke-width="1"/></pattern></defs>
+<rect width="1920" height="1080" fill="#fbfaf7"/><rect width="1920" height="1080" fill="url(#mn)"/><rect width="1920" height="1080" fill="url(#mj)"/>
+<text x="96" y="120" font-size="44" fill="#141414" font-weight="bold" text-anchor="start">From survey finding to Plux feature</text>
+<rect x="1536" y="84" width="288" height="36" fill="#ece7de" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="1548" y="110" font-size="20" fill="#5e5b55" font-weight="normal" text-anchor="start">n = 92 included students</text>
+<text x="96" y="224" font-size="22" fill="#5e5b55" font-weight="bold" text-anchor="start">What students told us</text>
+<text x="840" y="224" font-size="22" fill="#5e5b55" font-weight="bold" text-anchor="start">answered by</text>
+<text x="1032" y="224" font-size="22" fill="#5e5b55" font-weight="bold" text-anchor="start">What Plux does</text>
+<rect x="96" y="240" width="720" height="72" fill="#fbfaf7" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="112" y="272" font-size="22" fill="#141414" font-weight="normal" text-anchor="start">Dropped a plan last semester</text>
+<rect x="112" y="284" width="168" height="16" fill="#c2611a"/>
+<text x="292" y="298" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">70%</text>
+<!-- source: I-508:121 -->
+<line x1="816" y1="276" x2="1008" y2="276" stroke="#141414" stroke-width="2"/>
+<polygon points="1008,276 996,268 996,284" fill="#141414"/>
+<rect x="1032" y="240" width="792" height="72" fill="#ece7de" stroke="#c2611a" stroke-width="1.5"/>
+<text x="1048" y="270" font-size="24" fill="#141414" font-weight="bold" text-anchor="start">Plan, week view</text>
+<text x="1048" y="298" font-size="20" fill="#5e5b55" font-weight="normal" text-anchor="start">Refits the week to the hours you have</text>
+<rect x="96" y="336" width="720" height="72" fill="#fbfaf7" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="112" y="368" font-size="22" fill="#141414" font-weight="normal" text-anchor="start">No timed set in 3 months</text>
+<rect x="112" y="380" width="144" height="16" fill="#c2611a"/>
+<text x="268" y="394" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">63%</text>
+<!-- source: I-508:126 -->
+<line x1="816" y1="372" x2="1008" y2="372" stroke="#141414" stroke-width="2"/>
+<polygon points="1008,372 996,364 996,380" fill="#141414"/>
+<rect x="1032" y="336" width="792" height="72" fill="#ece7de" stroke="#c2611a" stroke-width="1.5"/>
+<text x="1048" y="366" font-size="24" fill="#141414" font-weight="bold" text-anchor="start">Arena</text>
+<text x="1048" y="394" font-size="20" fill="#5e5b55" font-weight="normal" text-anchor="start">Timed sets and proof cards, a pass moves a skill up</text>
+<rect x="96" y="432" width="720" height="72" fill="#fbfaf7" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="112" y="464" font-size="22" fill="#141414" font-weight="normal" text-anchor="start">Main goal changed</text>
+<rect x="112" y="476" width="120" height="16" fill="#c2611a"/>
+<text x="244" y="490" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">53%</text>
+<!-- source: I-508:83 -->
+<line x1="816" y1="468" x2="1008" y2="468" stroke="#141414" stroke-width="2"/>
+<polygon points="1008,468 996,460 996,476" fill="#141414"/>
+<rect x="1032" y="432" width="792" height="72" fill="#ece7de" stroke="#c2611a" stroke-width="1.5"/>
+<text x="1048" y="462" font-size="24" fill="#141414" font-weight="bold" text-anchor="start">Plan, goals view</text>
+<text x="1048" y="490" font-size="20" fill="#5e5b55" font-weight="normal" text-anchor="start">Goals side by side, with how much is proven</text>
+<rect x="96" y="528" width="720" height="72" fill="#fbfaf7" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="112" y="560" font-size="22" fill="#141414" font-weight="normal" text-anchor="start">Interest differs from grades</text>
+<rect x="112" y="572" width="96" height="16" fill="#c2611a"/>
+<text x="220" y="586" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">42%</text>
+<!-- source: I-508:97 -->
+<line x1="816" y1="564" x2="1008" y2="564" stroke="#141414" stroke-width="2"/>
+<polygon points="1008,564 996,556 996,572" fill="#141414"/>
+<rect x="1032" y="528" width="792" height="72" fill="#ece7de" stroke="#c2611a" stroke-width="1.5"/>
+<text x="1048" y="558" font-size="24" fill="#141414" font-weight="bold" text-anchor="start">Plan, goal map</text>
+<text x="1048" y="586" font-size="20" fill="#5e5b55" font-weight="normal" text-anchor="start">Proven, practising and not started, per goal</text>
+<rect x="96" y="624" width="720" height="72" fill="#fbfaf7" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="112" y="656" font-size="22" fill="#141414" font-weight="normal" text-anchor="start">Unsure of minor rules</text>
+<rect x="112" y="668" width="72" height="16" fill="#c2611a"/>
+<text x="196" y="682" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">28%</text>
+<!-- source: I-508:140 -->
+<line x1="816" y1="660" x2="1008" y2="660" stroke="#141414" stroke-width="2"/>
+<polygon points="1008,660 996,652 996,668" fill="#141414"/>
+<rect x="1032" y="624" width="792" height="72" fill="#ece7de" stroke="#c2611a" stroke-width="1.5"/>
+<text x="1048" y="654" font-size="24" fill="#141414" font-weight="bold" text-anchor="start">Plan, degree view</text>
+<text x="1048" y="682" font-size="20" fill="#5e5b55" font-weight="normal" text-anchor="start">Shows the minor line and re-plans when it is crossed</text>
+<rect x="96" y="720" width="720" height="72" fill="#fbfaf7" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="112" y="752" font-size="22" fill="#141414" font-weight="normal" text-anchor="start">Study 0 to 2 hours a week</text>
+<rect x="112" y="764" width="72" height="16" fill="#c2611a"/>
+<text x="196" y="778" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">27%</text>
+<!-- source: I-508:114 -->
+<line x1="816" y1="756" x2="1008" y2="756" stroke="#141414" stroke-width="2"/>
+<polygon points="1008,756 996,748 996,764" fill="#141414"/>
+<rect x="1032" y="720" width="792" height="72" fill="#ece7de" stroke="#c2611a" stroke-width="1.5"/>
+<text x="1048" y="750" font-size="24" fill="#141414" font-weight="bold" text-anchor="start">Plan, week view</text>
+<text x="1048" y="778" font-size="20" fill="#5e5b55" font-weight="normal" text-anchor="start">The week shrinks in proportion, topics left out are named</text>
+<rect x="96" y="816" width="720" height="72" fill="#fbfaf7" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="112" y="848" font-size="22" fill="#141414" font-weight="normal" text-anchor="start">Use AI chat to study</text>
+<rect x="112" y="860" width="192" height="16" fill="#c2611a"/>
+<text x="316" y="874" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">78%</text>
+<!-- source: I-508:161 -->
+<line x1="816" y1="852" x2="1008" y2="852" stroke="#141414" stroke-width="2"/>
+<polygon points="1008,852 996,844 996,860" fill="#141414"/>
+<rect x="1032" y="816" width="792" height="72" fill="#ece7de" stroke="#c2611a" stroke-width="1.5"/>
+<text x="1048" y="846" font-size="24" fill="#141414" font-weight="bold" text-anchor="start">Talk</text>
+<text x="1048" y="874" font-size="20" fill="#5e5b55" font-weight="normal" text-anchor="start">Answers from your notes or says it cannot, then back to plan</text>
+<rect x="96" y="936" width="24" height="16" fill="#c2611a"/>
+<text x="132" y="951" font-size="18" fill="#5e5b55" font-weight="normal" text-anchor="start">share of the 92 who said it</text>
+<line x1="456" y1="944" x2="504" y2="944" stroke="#141414" stroke-width="2"/>
+<text x="516" y="951" font-size="18" fill="#5e5b55" font-weight="normal" text-anchor="start">answered by</text>
+<rect x="672" y="926" width="24" height="36" fill="#ece7de" stroke="#c2611a" stroke-width="1.5"/>
+<text x="708" y="951" font-size="18" fill="#5e5b55" font-weight="normal" text-anchor="start">screen in Plux</text>
+<text x="96" y="1000" font-size="18" fill="#5e5b55" font-weight="normal" text-anchor="start">Each row is its own question. Bars use the same 0 to 100% scale.</text>
+</svg>

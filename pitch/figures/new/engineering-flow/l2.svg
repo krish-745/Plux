@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" font-family="Allo, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<defs>
+<pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d9d4ca" stroke-width="0.5" opacity=".5"/></pattern>
+<pattern id="G" width="120" height="120" patternUnits="userSpaceOnUse"><rect width="120" height="120" fill="url(#g)"/><path d="M120 0H0V120" fill="none" stroke="#d9d4ca" stroke-width="1"/></pattern>
+<marker id="ma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c2611a"/></marker>
+<marker id="mk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5e5b55"/></marker>
+<marker id="mr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b3261e"/></marker>
+<marker id="mi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#141414"/></marker>
+</defs>
+<rect width="1920" height="1080" fill="#fbfaf7"/><rect width="1920" height="1080" fill="url(#G)"/>
+<text x="96" y="120" font-size="44" font-weight="700" fill="#141414">One message, five stops</text>
+<text x="96" y="168" font-size="24" fill="#5e5b55">Taps skip the model. Everything else is checked before it is saved.</text>
+<!-- source: diagrams/02-message-flow.svg five paths; taps 0 AI calls -->
+<rect x="96" y="432" width="288" height="192" fill="#fbfaf7" stroke="#141414" stroke-width="2"/>
+<text x="112" y="468" font-size="20" font-weight="700" fill="#c2611a" text-anchor="start">1</text>
+<text x="144" y="468" font-size="24" font-weight="700" fill="#141414" text-anchor="start">Message</text>
+<text x="112" y="498" font-size="18" font-weight="400" fill="#5e5b55" text-anchor="start">in the app</text>
+<path d="M384 528 L432 528" fill="none" stroke="#c2611a" stroke-width="2.5" marker-end="url(#ma)"/>
+<rect x="432" y="432" width="288" height="192" fill="#fbfaf7" stroke="#141414" stroke-width="2"/>
+<text x="448" y="468" font-size="20" font-weight="700" fill="#c2611a" text-anchor="start">2</text>
+<text x="480" y="468" font-size="24" font-weight="700" fill="#141414" text-anchor="start">Guard</text>
+<text x="448" y="498" font-size="18" font-weight="400" fill="#5e5b55" text-anchor="start">attack and off-topic</text>
+<text x="448" y="524" font-size="18" font-weight="400" fill="#5e5b55" text-anchor="start">rules, no AI</text>
+<path d="M720 528 L768 528" fill="none" stroke="#c2611a" stroke-width="2.5" marker-end="url(#ma)"/>
+<rect x="768" y="432" width="288" height="192" fill="#fbfaf7" stroke="#141414" stroke-width="2"/>
+<text x="784" y="468" font-size="20" font-weight="700" fill="#c2611a" text-anchor="start">3</text>
+<text x="816" y="468" font-size="24" font-weight="700" fill="#141414" text-anchor="start">Pick a path</text>
+<text x="784" y="498" font-size="18" font-weight="400" fill="#5e5b55" text-anchor="start">first match wins,</text>
+<text x="784" y="524" font-size="18" font-weight="400" fill="#5e5b55" text-anchor="start">one of five</text>
+<path d="M1056 528 L1104 528" fill="none" stroke="#c2611a" stroke-width="2.5" marker-end="url(#ma)"/>
+<rect x="1104" y="432" width="288" height="192" fill="#1c1d16" stroke="#1c1d16" stroke-width="2"/>
+<text x="1120" y="468" font-size="20" font-weight="700" fill="#eda461" text-anchor="start">4</text>
+<text x="1152" y="468" font-size="24" font-weight="700" fill="#fbfaf7" text-anchor="start">Model proposes</text>
+<text x="1120" y="498" font-size="18" font-weight="400" fill="#d9d4ca" text-anchor="start">only for learn,</text>
+<text x="1120" y="524" font-size="18" font-weight="400" fill="#d9d4ca" text-anchor="start">change, aside</text>
+<path d="M1392 528 L1440 528" fill="none" stroke="#c2611a" stroke-width="2.5" marker-end="url(#ma)"/>
+<rect x="1440" y="432" width="288" height="192" fill="#fbfaf7" stroke="#c2611a" stroke-width="3"/>
+<text x="1456" y="468" font-size="20" font-weight="700" fill="#c2611a" text-anchor="start">5</text>
+<text x="1488" y="468" font-size="24" font-weight="700" fill="#141414" text-anchor="start">Check and save</text>
+<text x="1456" y="498" font-size="18" font-weight="400" fill="#5e5b55" text-anchor="start">sentences, numbers,</text>
+<text x="1456" y="524" font-size="18" font-weight="400" fill="#5e5b55" text-anchor="start">one transaction</text>
+<path d="M912 432 L912 336 L1584 336 L1584 432" fill="none" stroke="#5e5b55" stroke-width="2.5" stroke-dasharray="9 6" marker-end="url(#mk)"/>
+<rect x="1006" y="314" width="484" height="26" fill="#fbfaf7"/>
+<text x="1248" y="332" font-size="18" font-weight="600" fill="#5e5b55" text-anchor="middle">Tap or fixed question: code answers, 0 AI calls</text>
+<path d="M1584 624 L1584 720 L240 720 L240 624" fill="none" stroke="#c2611a" stroke-width="2.5" marker-end="url(#ma)"/>
+<rect x="715" y="698" width="393" height="26" fill="#fbfaf7"/>
+<text x="912" y="716" font-size="18" font-weight="600" fill="#5e5b55" text-anchor="middle">reply and change cards back to the app</text>
+</svg>

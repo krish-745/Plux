@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" font-family="Allo, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<defs><pattern id="mn" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d9d4ca" stroke-width="0.5" opacity="0.5"/></pattern>
+<pattern id="mj" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M120 0H0V120" fill="none" stroke="#d9d4ca" stroke-width="1"/></pattern>
+<marker id="ah" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="#5e5b55"/></marker></defs>
+<rect width="1920" height="1080" fill="#fbfaf7"/><rect width="1920" height="1080" fill="url(#mn)"/><rect width="1920" height="1080" fill="url(#mj)"/>
+<text x="96" y="120" font-size="44" font-weight="bold" fill="#141414" text-anchor="start">Journeys, data points and the Plux feature that answers each</text>
+<text x="96" y="152" font-size="20" font-weight="normal" fill="#5e5b55" text-anchor="start">Data points come from the report, not stated pains. Stage 1 to 6 follow the report walkthrough.</text>
+<rect x="96" y="186" width="208" height="246" fill="#c2611a" stroke="none" stroke-width="0"/>
+<text x="116" y="242" font-size="56" font-weight="bold" fill="#ffffff" text-anchor="start">A</text>
+<text x="116" y="278" font-size="20" font-weight="bold" fill="#ffffff" text-anchor="start">The software</text>
+<text x="116" y="302" font-size="20" font-weight="bold" fill="#ffffff" text-anchor="start">switcher</text>
+<text x="116" y="418" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="start">synthetic</text>
+<rect x="312" y="186" width="1512" height="246" fill="#ffffff" stroke="#d9d4ca" stroke-width="1"/>
+<!-- source: pitch/figures/new/_facts/journeys.md:26-31 -->
+<rect x="318" y="194" width="240" height="92" fill="#fbfaf7" stroke="#141414" stroke-width="1.2"/>
+<text x="328" y="220" font-size="18" font-weight="bold" fill="#141414" text-anchor="start">1 Onboarding</text>
+<text x="328" y="246" font-size="16" font-weight="normal" fill="#5e5b55" text-anchor="start">Onboarding, Today</text>
+<rect x="328" y="264" width="12" height="12" fill="#c2611a" stroke="none" stroke-width="0"/>
+<text x="348" y="275" font-size="16" font-weight="normal" fill="#c2611a" text-anchor="start">Plux helps</text>
+<rect x="570" y="194" width="240" height="92" fill="#fbfaf7" stroke="#141414" stroke-width="1.2"/>
+<text x="580" y="220" font-size="18" font-weight="bold" fill="#141414" text-anchor="start">2 Daily check</text>
+<text x="580" y="246" font-size="16" font-weight="normal" fill="#5e5b55" text-anchor="start">Today</text>
+<rect x="580" y="264" width="12" height="12" fill="#c2611a" stroke="none" stroke-width="0"/>
+<text x="600" y="275" font-size="16" font-weight="normal" fill="#c2611a" text-anchor="start">Plux helps</text>
+<rect x="822" y="194" width="240" height="92" fill="#fbfaf7" stroke="#141414" stroke-width="1.2"/>
+<text x="832" y="220" font-size="18" font-weight="bold" fill="#141414" text-anchor="start">3 Goal check</text>
+<text x="832" y="246" font-size="16" font-weight="normal" fill="#5e5b55" text-anchor="start">Plan, goals</text>
+<rect x="832" y="264" width="12" height="12" fill="#c2611a" stroke="none" stroke-width="0"/>
+<text x="852" y="275" font-size="16" font-weight="normal" fill="#c2611a" text-anchor="start">Plux helps</text>
+<rect x="1074" y="194" width="240" height="92" fill="#fbfaf7" stroke="#141414" stroke-width="1.2"/>
+<text x="1084" y="220" font-size="18" font-weight="bold" fill="#141414" text-anchor="start">4 CGPA crosses 7.5</text>
+<text x="1084" y="246" font-size="16" font-weight="normal" fill="#5e5b55" text-anchor="start">Plan, degree</text>
+<rect x="1084" y="264" width="12" height="12" fill="#c2611a" stroke="none" stroke-width="0"/>
+<text x="1104" y="275" font-size="16" font-weight="normal" fill="#c2611a" text-anchor="start">Plux helps</text>
+<rect x="1326" y="194" width="240" height="92" fill="#fbfaf7" stroke="#141414" stroke-width="1.2"/>
+<text x="1336" y="220" font-size="18" font-weight="bold" fill="#141414" text-anchor="start">5 Proof</text>
+<text x="1336" y="246" font-size="16" font-weight="normal" fill="#5e5b55" text-anchor="start">Arena, Plan</text>
+<rect x="1336" y="264" width="12" height="12" fill="#c2611a" stroke="none" stroke-width="0"/>
+<text x="1356" y="275" font-size="16" font-weight="normal" fill="#c2611a" text-anchor="start">Plux helps</text>
+<rect x="1578" y="194" width="240" height="92" fill="#fbfaf7" stroke="#141414" stroke-width="1.2"/>
+<text x="1588" y="220" font-size="18" font-weight="bold" fill="#141414" text-anchor="start">6 Side question</text>
+<text x="1588" y="246" font-size="16" font-weight="normal" fill="#5e5b55" text-anchor="start">Talk</text>
+<rect x="1588" y="264" width="12" height="12" fill="#c2611a" stroke="none" stroke-width="0"/>
+<text x="1608" y="275" font-size="16" font-weight="normal" fill="#c2611a" text-anchor="start">Plux helps</text>
+<!-- source: PDF p4 Fig 8; journeys.md:20 -->
+<rect x="822" y="294" width="240" height="50" fill="#ffffff" stroke="#b3261e" stroke-width="1.5"/>
+<text x="832" y="316" font-size="16" font-weight="normal" fill="#b3261e" text-anchor="start">16 of 67 software topics</text>
+<text x="832" y="335" font-size="16" font-weight="normal" fill="#b3261e" text-anchor="start">proven</text>
+<line x1="942" y1="344" x2="942" y2="352" stroke="#5e5b55" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="822" y="354" width="240" height="70" fill="#fbeede" stroke="#c2611a" stroke-width="1.5"/>
+<text x="832" y="374" font-size="16" font-weight="normal" fill="#141414" text-anchor="start">Goal map: proven,</text>
+<text x="832" y="393" font-size="16" font-weight="normal" fill="#141414" text-anchor="start">practising, said, not</text>
+<text x="832" y="412" font-size="16" font-weight="normal" fill="#141414" text-anchor="start">started</text>
+<!-- source: PDF p8 Fig 15; journeys.md:20 -->
+<rect x="1074" y="294" width="240" height="50" fill="#ffffff" stroke="#b3261e" stroke-width="1.5"/>
+<text x="1084" y="316" font-size="16" font-weight="normal" fill="#b3261e" text-anchor="start">CGPA 7.4, minor line 7.5</text>
+<line x1="1194" y1="344" x2="1194" y2="352" stroke="#5e5b55" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="1074" y="354" width="240" height="70" fill="#fbeede" stroke="#c2611a" stroke-width="1.5"/>
+<text x="1084" y="374" font-size="16" font-weight="normal" fill="#141414" text-anchor="start">Degree view adds a minor</text>
+<text x="1084" y="393" font-size="16" font-weight="normal" fill="#141414" text-anchor="start">course to semester 4</text>
+<rect x="96" y="440" width="208" height="246" fill="#3d6db5" stroke="none" stroke-width="0"/>
+<text x="116" y="496" font-size="56" font-weight="bold" fill="#ffffff" text-anchor="start">B</text>
+<text x="116" y="532" font-size="20" font-weight="bold" fill="#ffffff" text-anchor="start">The quant hopeful</text>
+<text x="116" y="672" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="start">synthetic</text>
+<rect x="312" y="440" width="1512" height="246" fill="#ffffff" stroke="#d9d4ca" stroke-width="1"/>
+<!-- source: pitch/figures/new/_facts/journeys.md:43-48 -->
+<rect x="318" y="448" width="240" height="92" fill="#fbfaf7" stroke="#141414" stroke-width="1.2"/>
+<text x="328" y="474" font-size="18" font-weight="bold" fill="#141414" text-anchor="start">1 Onboarding</text>
+<text x="328" y="500" font-size="16" font-weight="normal" fill="#5e5b55" text-anchor="start">Onboarding, Today</text>
+<rect x="328" y="518" width="12" height="12" fill="#c2611a" stroke="none" stroke-width="0"/>
+<text x="348" y="529" font-size="16" font-weight="normal" fill="#c2611a" text-anchor="start">Plux helps</text>
+<rect x="570" y="448" width="240" height="92" fill="#fbfaf7" stroke="#141414" stroke-width="1.2"/>
+<text x="580" y="474" font-size="18" font-weight="bold" fill="#141414" text-anchor="start">2 Daily check</text>
+<text x="580" y="500" font-size="16" font-weight="normal" fill="#5e5b55" text-anchor="start">Today</text>
+<rect x="580" y="518" width="12" height="12" fill="#c2611a" stroke="none" stroke-width="0"/>
+<text x="600" y="529" font-size="16" font-weight="normal" fill="#c2611a" text-anchor="start">Plux helps</text>
+<rect x="822" y="448" width="240" height="92" fill="#fbfaf7" stroke="#141414" stroke-width="1.2"/>
+<text x="832" y="474" font-size="18" font-weight="bold" fill="#141414" text-anchor="start">3 Trail</text>
+<text x="832" y="500" font-size="16" font-weight="normal" fill="#5e5b55" text-anchor="start">Plan, trail</text>
+<rect x="832" y="518" width="12" height="12" fill="#c2611a" stroke="none" stroke-width="0"/>
+<text x="852" y="529" font-size="16" font-weight="normal" fill="#c2611a" text-anchor="start">Plux helps</text>
+<rect x="1074" y="448" width="240" height="92" fill="#fbfaf7" stroke="#141414" stroke-width="1.2"/>
+<text x="1084" y="474" font-size="18" font-weight="bold" fill="#141414" text-anchor="start">4 Hours drop</text>
+<text x="1084" y="500" font-size="16" font-weight="normal" fill="#5e5b55" text-anchor="start">Plan, week</text>
+<rect x="1084" y="518" width="12" height="12" fill="#c2611a" stroke="none" stroke-width="0"/>
+<text x="1104" y="529" font-size="16" font-weight="normal" fill="#c2611a" text-anchor="start">Plux helps</text>
+<rect x="1326" y="448" width="240" height="92" fill="#fbfaf7" stroke="#141414" stroke-width="1.2"/>
+<text x="1336" y="474" font-size="18" font-weight="bold" fill="#141414" text-anchor="start">5 Study week</text>
+<text x="1336" y="500" font-size="16" font-weight="normal" fill="#5e5b55" text-anchor="start">Plan, week</text>
+<rect x="1336" y="518" width="12" height="12" fill="#c2611a" stroke="none" stroke-width="0"/>
+<text x="1356" y="529" font-size="16" font-weight="normal" fill="#c2611a" text-anchor="start">Plux helps</text>
+<rect x="1578" y="448" width="240" height="92" fill="#fbfaf7" stroke="#141414" stroke-width="1.2"/>
+<text x="1588" y="474" font-size="18" font-weight="bold" fill="#141414" text-anchor="start">6 Practice</text>
+<text x="1588" y="500" font-size="16" font-weight="normal" fill="#5e5b55" text-anchor="start">Arena</text>
+<rect x="1588" y="518" width="12" height="12" fill="#c2611a" stroke="none" stroke-width="0"/>
+<text x="1608" y="529" font-size="16" font-weight="normal" fill="#c2611a" text-anchor="start">Plux helps</text>
+<!-- source: PDF p8-9 Fig 16; journeys.md:38,46 -->
+<rect x="1074" y="548" width="240" height="50" fill="#ffffff" stroke="#b3261e" stroke-width="1.5"/>
+<text x="1084" y="570" font-size="16" font-weight="normal" fill="#b3261e" text-anchor="start">Hours cut from 5 to 2 a</text>
+<text x="1084" y="589" font-size="16" font-weight="normal" fill="#b3261e" text-anchor="start">week</text>
+<line x1="1194" y1="598" x2="1194" y2="606" stroke="#5e5b55" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="1074" y="608" width="240" height="70" fill="#fbeede" stroke="#c2611a" stroke-width="1.5"/>
+<text x="1084" y="628" font-size="16" font-weight="normal" fill="#141414" text-anchor="start">Week shrinks 300 to 119</text>
+<text x="1084" y="647" font-size="16" font-weight="normal" fill="#141414" text-anchor="start">min; topics that no longer</text>
+<text x="1084" y="666" font-size="16" font-weight="normal" fill="#141414" text-anchor="start">fit listed by name</text>
+<rect x="96" y="694" width="208" height="246" fill="#1c1d16" stroke="none" stroke-width="0"/>
+<text x="116" y="750" font-size="56" font-weight="bold" fill="#ffffff" text-anchor="start">C</text>
+<text x="116" y="786" font-size="20" font-weight="bold" fill="#ffffff" text-anchor="start">The founder</text>
+<text x="116" y="926" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="start">synthetic</text>
+<rect x="312" y="694" width="1512" height="246" fill="#ffffff" stroke="#d9d4ca" stroke-width="1"/>
+<!-- source: pitch/figures/new/_facts/journeys.md:61-65 -->
+<rect x="318" y="702" width="240" height="92" fill="#fbfaf7" stroke="#141414" stroke-width="1.2"/>
+<text x="328" y="728" font-size="18" font-weight="bold" fill="#141414" text-anchor="start">1 Onboarding</text>
+<text x="328" y="754" font-size="16" font-weight="normal" fill="#5e5b55" text-anchor="start">Onboarding</text>
+<rect x="328" y="772" width="12" height="12" fill="#c2611a" stroke="none" stroke-width="0"/>
+<text x="348" y="783" font-size="16" font-weight="normal" fill="#c2611a" text-anchor="start">Plux helps</text>
+<rect x="570" y="702" width="240" height="92" fill="#fbfaf7" stroke="#141414" stroke-width="1.2"/>
+<text x="580" y="728" font-size="18" font-weight="bold" fill="#141414" text-anchor="start">2 Week</text>
+<text x="580" y="754" font-size="16" font-weight="normal" fill="#5e5b55" text-anchor="start">Plan, week</text>
+<rect x="580" y="772" width="12" height="12" fill="#c2611a" stroke="none" stroke-width="0"/>
+<text x="600" y="783" font-size="16" font-weight="normal" fill="#c2611a" text-anchor="start">Plux helps</text>
+<rect x="822" y="702" width="240" height="92" fill="#fbfaf7" stroke="#141414" stroke-width="1.2"/>
+<text x="832" y="728" font-size="18" font-weight="bold" fill="#141414" text-anchor="start">3 Schedule shock</text>
+<text x="832" y="754" font-size="16" font-weight="normal" fill="#5e5b55" text-anchor="start">Talk, then Plan</text>
+<rect x="832" y="772" width="12" height="12" fill="#c2611a" stroke="none" stroke-width="0"/>
+<text x="852" y="783" font-size="16" font-weight="normal" fill="#c2611a" text-anchor="start">Plux helps</text>
+<rect x="1074" y="702" width="240" height="92" fill="#fbfaf7" stroke="#141414" stroke-width="1.2"/>
+<text x="1084" y="728" font-size="18" font-weight="bold" fill="#141414" text-anchor="start">4 Memory</text>
+<text x="1084" y="754" font-size="16" font-weight="normal" fill="#5e5b55" text-anchor="start">Plan, You</text>
+<rect x="1084" y="772" width="12" height="12" fill="#c2611a" stroke="none" stroke-width="0"/>
+<text x="1104" y="783" font-size="16" font-weight="normal" fill="#c2611a" text-anchor="start">Plux helps</text>
+<rect x="1326" y="702" width="240" height="92" fill="#fbfaf7" stroke="#141414" stroke-width="1.2"/>
+<text x="1336" y="728" font-size="18" font-weight="bold" fill="#141414" text-anchor="start">5 Proof</text>
+<text x="1336" y="754" font-size="16" font-weight="normal" fill="#5e5b55" text-anchor="start">Arena</text>
+<rect x="1336" y="772" width="12" height="12" fill="#c2611a" stroke="none" stroke-width="0"/>
+<text x="1356" y="783" font-size="16" font-weight="normal" fill="#c2611a" text-anchor="start">Plux helps</text>
+<rect x="1578" y="702" width="240" height="92" fill="none" stroke="#d9d4ca" stroke-width="1.5" stroke-dasharray="6 6"/>
+<text x="1588" y="734" font-size="16" font-weight="normal" fill="#5e5b55" text-anchor="start">Admin change, not a</text>
+<text x="1588" y="754" font-size="16" font-weight="normal" fill="#5e5b55" text-anchor="start">student step</text>
+<!-- source: PDF p4 Fig 7; journeys.md:62 -->
+<rect x="570" y="802" width="240" height="50" fill="#ffffff" stroke="#b3261e" stroke-width="1.5"/>
+<text x="580" y="824" font-size="16" font-weight="normal" fill="#b3261e" text-anchor="start">Week to fill: 8 h of 8 h</text>
+<line x1="690" y1="852" x2="690" y2="860" stroke="#5e5b55" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="570" y="862" width="240" height="70" fill="#fbeede" stroke="#c2611a" stroke-width="1.5"/>
+<text x="580" y="882" font-size="16" font-weight="normal" fill="#141414" text-anchor="start">Week fills to own hours;</text>
+<text x="580" y="901" font-size="16" font-weight="normal" fill="#141414" text-anchor="start">strip says what is left</text>
+<text x="580" y="920" font-size="16" font-weight="normal" fill="#141414" text-anchor="start">out</text>
+<!-- source: PDF p7 Fig 12-13; journeys.md:63 -->
+<rect x="822" y="802" width="240" height="50" fill="#ffffff" stroke="#b3261e" stroke-width="1.5"/>
+<text x="832" y="824" font-size="16" font-weight="normal" fill="#b3261e" text-anchor="start">Hackathon on Saturday</text>
+<line x1="942" y1="852" x2="942" y2="860" stroke="#5e5b55" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="822" y="862" width="240" height="70" fill="#fbeede" stroke="#c2611a" stroke-width="1.5"/>
+<text x="832" y="882" font-size="16" font-weight="normal" fill="#141414" text-anchor="start">Proposal card: Approve or</text>
+<text x="832" y="901" font-size="16" font-weight="normal" fill="#141414" text-anchor="start">Not now; nothing moves</text>
+<text x="832" y="920" font-size="16" font-weight="normal" fill="#141414" text-anchor="start">until Approve</text>
+<rect x="96" y="1000" width="16" height="16" fill="#ffffff" stroke="#141414" stroke-width="1.2"/>
+<text x="120" y="1014" font-size="16" font-weight="normal" fill="#5e5b55" text-anchor="start">Journey stage and Plux screen</text>
+<rect x="430" y="1000" width="16" height="16" fill="#ffffff" stroke="#b3261e" stroke-width="1.5"/>
+<text x="454" y="1014" font-size="16" font-weight="normal" fill="#5e5b55" text-anchor="start">Data point (report)</text>
+<rect x="640" y="1000" width="16" height="16" fill="#fbeede" stroke="#c2611a" stroke-width="1.5"/>
+<text x="664" y="1014" font-size="16" font-weight="normal" fill="#5e5b55" text-anchor="start">Plux feature that answers it</text>
+<rect x="938" y="1002" width="12" height="12" fill="#c2611a" stroke="none" stroke-width="0"/>
+<text x="956" y="1014" font-size="16" font-weight="normal" fill="#5e5b55" text-anchor="start">Moment Plux helps</text>
+<rect x="1124" y="1000" width="16" height="16" fill="none" stroke="#d9d4ca" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="1148" y="1014" font-size="16" font-weight="normal" fill="#5e5b55" text-anchor="start">Admin step, not shown to students</text>
+<text x="1500" y="1014" font-size="16" font-weight="normal" fill="#5e5b55" text-anchor="start">No emotion data exists.</text>
+</svg>

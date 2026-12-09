@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" font-family="Allo, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<defs><pattern id="mn" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d9d4ca" stroke-width="0.5" opacity="0.5"/></pattern>
+<pattern id="mj" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M120 0H0V120" fill="none" stroke="#d9d4ca" stroke-width="1"/></pattern></defs>
+<rect width="1920" height="1080" fill="#fbfaf7"/><rect width="1920" height="1080" fill="url(#mn)"/><rect width="1920" height="1080" fill="url(#mj)"/>
+<text x="96" y="120" font-size="44" fill="#141414" font-weight="bold" text-anchor="start">Top 3 study pains</text>
+<text x="96" y="168" font-size="24" fill="#5e5b55" font-weight="normal" text-anchor="start">Share of students who said it, anonymous survey</text>
+<line x1="696" y1="330" x2="696" y2="690" stroke="#5e5b55" stroke-width="1.5"/>
+<text x="682" y="380" font-size="28" fill="#141414" font-weight="normal" text-anchor="end">Dropped a study plan last semester</text>
+<rect x="696" y="336" width="576" height="72" fill="#c2611a"/>
+<text x="1284" y="381" font-size="36" fill="#141414" font-weight="bold" text-anchor="start">70%</text>
+<!-- source: I-508:121 Q15 -->
+<text x="682" y="500" font-size="28" fill="#141414" font-weight="normal" text-anchor="end">No mock test or timed set, 3 months</text>
+<rect x="696" y="456" width="528" height="72" fill="#c2611a"/>
+<text x="1236" y="501" font-size="36" fill="#141414" font-weight="bold" text-anchor="start">63%</text>
+<!-- source: I-508:126 Q16 -->
+<text x="682" y="620" font-size="28" fill="#141414" font-weight="normal" text-anchor="end">Main goal changed at least once</text>
+<rect x="696" y="576" width="456" height="72" fill="#c2611a"/>
+<text x="1164" y="621" font-size="36" fill="#141414" font-weight="bold" text-anchor="start">53%</text>
+<!-- source: I-508:83 Q9 -->
+<text x="96" y="888" font-size="24" fill="#5e5b55" font-weight="normal" text-anchor="start">Each bar is one yes or no question. Scale 0 to 100%.</text>
+<rect x="96" y="936" width="288" height="36" fill="#ece7de" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="108" y="962" font-size="20" fill="#5e5b55" font-weight="normal" text-anchor="start">n = 92 included students</text>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" font-family="Allo, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5e5b55"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c2611a"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b3261e"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3d6db5"/></marker><pattern id="g1" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d9d4ca" stroke-width="0.5" opacity="0.5"/></pattern><pattern id="g2" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M120 0H0V120" fill="none" stroke="#d9d4ca" stroke-width="1"/></pattern></defs>
+<rect width="1920" height="1080" fill="#fbfaf7"/><rect width="1920" height="1080" fill="url(#g1)"/><rect width="1920" height="1080" fill="url(#g2)"/>
+<text x="96" y="144" font-size="44" fill="#141414" font-weight="700" text-anchor="start">What the student gets depends on the check</text>
+<text x="96" y="192" font-size="24" fill="#5e5b55" font-weight="400" text-anchor="start">A client-side guard reads each message first. Fixed replies, no model.</text>
+<!-- source: _facts/resolved.md item 4; frontend/src/mvp/dock.ts:184-205 -->
+<rect x="96" y="432" width="264" height="168" fill="#ece7de" stroke="#141414" stroke-width="2"/>
+<text x="228.0" y="507.0" font-size="24" fill="#141414" font-weight="700" text-anchor="middle">Student</text>
+<text x="228.0" y="541.0" font-size="24" fill="#141414" font-weight="700" text-anchor="middle">message</text>
+<rect x="456" y="432" width="336" height="168" fill="#fbfaf7" stroke="#141414" stroke-width="2"/>
+<text x="624.0" y="490.0" font-size="24" fill="#141414" font-weight="700" text-anchor="middle">Local guard</text>
+<text x="624.0" y="524.0" font-size="24" fill="#141414" font-weight="700" text-anchor="middle">rules in the app</text>
+<text x="624.0" y="554.0" font-size="18" fill="#5e5b55" font-weight="400" text-anchor="middle">nothing sent out</text>
+<line x1="360" y1="516" x2="456" y2="516" stroke="#5e5b55" stroke-width="3" marker-end="url(#ak)"/>
+<rect x="960" y="288" width="432" height="144" fill="#fbfaf7" stroke="#c2611a" stroke-width="3"/>
+<text x="1176.0" y="351.0" font-size="24" fill="#141414" font-weight="700" text-anchor="middle">Normal question</text>
+<text x="1176.0" y="381.0" font-size="18" fill="#5e5b55" font-weight="400" text-anchor="middle">goes on to Plux's reply</text>
+<rect x="960" y="480" width="432" height="144" fill="#fbfaf7" stroke="#b3261e" stroke-width="3"/>
+<text x="1176.0" y="543.0" font-size="24" fill="#141414" font-weight="700" text-anchor="middle">Distress</text>
+<text x="1176.0" y="573.0" font-size="18" fill="#5e5b55" font-weight="400" text-anchor="middle">fixed reply, helpline</text>
+<rect x="960" y="672" width="432" height="144" fill="#fbfaf7" stroke="#b3261e" stroke-width="3"/>
+<text x="1176.0" y="735.0" font-size="24" fill="#141414" font-weight="700" text-anchor="middle">Harassment</text>
+<text x="1176.0" y="765.0" font-size="18" fill="#5e5b55" font-weight="400" text-anchor="middle">flag, then end on repeat</text>
+<line x1="792" y1="516" x2="960" y2="360" stroke="#c2611a" stroke-width="3" marker-end="url(#ao)"/>
+<line x1="792" y1="516" x2="960" y2="552" stroke="#b3261e" stroke-width="3" marker-end="url(#ar)"/>
+<line x1="792" y1="516" x2="960" y2="744" stroke="#b3261e" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="1488" y="288" width="336" height="144" fill="#eda461" stroke="#c2611a" stroke-width="2"/>
+<text x="1656.0" y="351.0" font-size="24" fill="#141414" font-weight="700" text-anchor="middle">Via the one door</text>
+<text x="1656.0" y="385.0" font-size="24" fill="#141414" font-weight="700" text-anchor="middle">to the model</text>
+<line x1="1392" y1="360" x2="1488" y2="360" stroke="#c2611a" stroke-width="3" marker-end="url(#ao)"/>
+<rect x="1488" y="480" width="336" height="144" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<text x="1656.0" y="543.0" font-size="24" fill="#141414" font-weight="700" text-anchor="middle">24 h quiet</text>
+<text x="1656.0" y="577.0" font-size="24" fill="#141414" font-weight="700" text-anchor="middle">period</text>
+<line x1="1392" y1="552" x2="1488" y2="552" stroke="#b3261e" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="1488" y="672" width="336" height="144" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<text x="1656.0" y="735.0" font-size="24" fill="#141414" font-weight="700" text-anchor="middle">Ended after</text>
+<text x="1656.0" y="769.0" font-size="24" fill="#141414" font-weight="700" text-anchor="middle">2nd hit; logged</text>
+<line x1="1392" y1="744" x2="1488" y2="744" stroke="#b3261e" stroke-width="3" marker-end="url(#ar)"/>
+</svg>

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" font-family="Allo, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<defs>
+<pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d9d4ca" stroke-width="0.5" opacity=".5"/></pattern>
+<pattern id="G" width="120" height="120" patternUnits="userSpaceOnUse"><rect width="120" height="120" fill="url(#g)"/><path d="M120 0H0V120" fill="none" stroke="#d9d4ca" stroke-width="1"/></pattern>
+<marker id="ma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c2611a"/></marker>
+<marker id="mk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5e5b55"/></marker>
+<marker id="mr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b3261e"/></marker>
+<marker id="mi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#141414"/></marker>
+</defs>
+<rect width="1920" height="1080" fill="#fbfaf7"/><rect width="1920" height="1080" fill="url(#G)"/>
+<text x="96" y="120" font-size="44" font-weight="700" fill="#141414">The path of one message</text>
+<text x="96" y="168" font-size="24" fill="#5e5b55">Seven parts, one direction out and one back. The database is the only place anything is saved.</text>
+<!-- source: diagrams/02-message-flow.svg; diagrams/01-overview.svg -->
+<rect x="96" y="336" width="240" height="168" fill="#fbfaf7" stroke="#141414" stroke-width="2"/>
+<text x="112" y="372" font-size="20" font-weight="700" fill="#c2611a" text-anchor="start">1</text>
+<text x="144" y="372" font-size="24" font-weight="700" fill="#141414" text-anchor="start">Student app</text>
+<text x="112" y="402" font-size="18" font-weight="400" fill="#5e5b55" text-anchor="start">types or taps</text>
+<rect x="432" y="336" width="240" height="168" fill="#fbfaf7" stroke="#141414" stroke-width="2"/>
+<text x="448" y="372" font-size="20" font-weight="700" fill="#c2611a" text-anchor="start">2</text>
+<text x="480" y="372" font-size="24" font-weight="700" fill="#141414" text-anchor="start">API and guard</text>
+<text x="448" y="402" font-size="18" font-weight="400" fill="#5e5b55" text-anchor="start">attack rules</text>
+<text x="448" y="428" font-size="18" font-weight="400" fill="#5e5b55" text-anchor="start">before any AI</text>
+<rect x="768" y="336" width="240" height="168" fill="#fbfaf7" stroke="#c2611a" stroke-width="3"/>
+<text x="784" y="372" font-size="20" font-weight="700" fill="#c2611a" text-anchor="start">3</text>
+<text x="816" y="372" font-size="24" font-weight="700" fill="#141414" text-anchor="start">Pick a path</text>
+<text x="784" y="402" font-size="18" font-weight="400" fill="#5e5b55" text-anchor="start">code rules, in</text>
+<text x="784" y="428" font-size="18" font-weight="400" fill="#5e5b55" text-anchor="start">order: one of five</text>
+<rect x="1104" y="336" width="240" height="168" fill="#fbfaf7" stroke="#c2611a" stroke-width="3"/>
+<text x="1120" y="372" font-size="20" font-weight="700" fill="#c2611a" text-anchor="start">4</text>
+<text x="1152" y="372" font-size="24" font-weight="700" fill="#141414" text-anchor="start">Context builder</text>
+<text x="1120" y="402" font-size="18" font-weight="400" fill="#5e5b55" text-anchor="start">brief, skill map,</text>
+<text x="1120" y="428" font-size="18" font-weight="400" fill="#5e5b55" text-anchor="start">memory, notes, chat</text>
+<rect x="1440" y="336" width="240" height="168" fill="#1c1d16" stroke="#1c1d16" stroke-width="2"/>
+<text x="1456" y="372" font-size="20" font-weight="700" fill="#eda461" text-anchor="start">5</text>
+<text x="1488" y="372" font-size="24" font-weight="700" fill="#fbfaf7" text-anchor="start">Model door</text>
+<text x="1456" y="402" font-size="18" font-weight="400" fill="#d9d4ca" text-anchor="start">LiteLLM, only road</text>
+<text x="1456" y="428" font-size="18" font-weight="400" fill="#d9d4ca" text-anchor="start">to the model</text>
+<rect x="1440" y="648" width="240" height="168" fill="#fbfaf7" stroke="#c2611a" stroke-width="3"/>
+<text x="1456" y="684" font-size="20" font-weight="700" fill="#c2611a" text-anchor="start">6</text>
+<text x="1488" y="684" font-size="24" font-weight="700" fill="#141414" text-anchor="start">Checks</text>
+<text x="1456" y="714" font-size="18" font-weight="400" fill="#5e5b55" text-anchor="start">every sentence</text>
+<text x="1456" y="740" font-size="18" font-weight="400" fill="#5e5b55" text-anchor="start">and change</text>
+<rect x="768" y="648" width="240" height="168" fill="#ece7de" stroke="#5e5b55" stroke-width="2"/>
+<text x="784" y="684" font-size="20" font-weight="700" fill="#c2611a" text-anchor="start">7</text>
+<text x="816" y="684" font-size="24" font-weight="700" fill="#141414" text-anchor="start">Database</text>
+<text x="784" y="714" font-size="18" font-weight="400" fill="#5e5b55" text-anchor="start">turns, plans,</text>
+<text x="784" y="740" font-size="18" font-weight="400" fill="#5e5b55" text-anchor="start">memory, jobs</text>
+<path d="M336 420 L432 420" fill="none" stroke="#c2611a" stroke-width="2.5" marker-end="url(#ma)"/>
+<path d="M672 420 L768 420" fill="none" stroke="#c2611a" stroke-width="2.5" marker-end="url(#ma)"/>
+<path d="M1008 420 L1104 420" fill="none" stroke="#c2611a" stroke-width="2.5" marker-end="url(#ma)"/>
+<path d="M1344 420 L1440 420" fill="none" stroke="#c2611a" stroke-width="2.5" marker-end="url(#ma)"/>
+<rect x="348" y="388" width="73" height="24" fill="#fbfaf7"/>
+<text x="384" y="404" font-size="16" font-weight="600" fill="#5e5b55" text-anchor="middle">message</text>
+<rect x="688" y="388" width="64" height="24" fill="#fbfaf7"/>
+<text x="720" y="404" font-size="16" font-weight="600" fill="#5e5b55" text-anchor="middle">passed</text>
+<rect x="1020" y="388" width="73" height="24" fill="#fbfaf7"/>
+<text x="1056" y="404" font-size="16" font-weight="600" fill="#5e5b55" text-anchor="middle">C, D, E</text>
+<rect x="1360" y="388" width="64" height="24" fill="#fbfaf7"/>
+<text x="1392" y="404" font-size="16" font-weight="600" fill="#5e5b55" text-anchor="middle">prompt</text>
+<path d="M1560 504 L1560 648" fill="none" stroke="#c2611a" stroke-width="2.5" marker-end="url(#ma)"/>
+<rect x="1519" y="568" width="82" height="24" fill="#fbfaf7"/>
+<text x="1560" y="584" font-size="16" font-weight="600" fill="#5e5b55" text-anchor="middle">proposal</text>
+<path d="M1440 732 L1008 732" fill="none" stroke="#c2611a" stroke-width="2.5" marker-end="url(#ma)"/>
+<rect x="1183" y="700" width="82" height="24" fill="#fbfaf7"/>
+<text x="1224" y="716" font-size="16" font-weight="600" fill="#5e5b55" text-anchor="middle">ok: save</text>
+<path d="M888 504 L888 648" fill="none" stroke="#5e5b55" stroke-width="2.5" stroke-dasharray="9 6" marker-end="url(#mk)"/>
+<rect x="802" y="568" width="171" height="24" fill="#fbfaf7"/>
+<text x="888" y="584" font-size="16" font-weight="600" fill="#5e5b55" text-anchor="middle">A, B: code answers</text>
+<path d="M768 780 L216 780 L216 504" fill="none" stroke="#c2611a" stroke-width="2.5" marker-end="url(#ma)"/>
+<rect x="388" y="748" width="207" height="24" fill="#fbfaf7"/>
+<text x="492" y="764" font-size="16" font-weight="600" fill="#5e5b55" text-anchor="middle">reply and change cards</text>
+<!-- source: diagrams/02-message-flow.svg paths A to E -->
+<text x="1128" y="696" font-size="16" font-weight="400" fill="#141414" text-anchor="start"></text>
+<rect x="1440" y="888" width="240" height="96" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<text x="1456" y="924" font-size="22" font-weight="700" fill="#b3261e" text-anchor="start">Code fallback</text>
+<text x="1456" y="954" font-size="16" font-weight="400" fill="#5e5b55" text-anchor="start">template, word search</text>
+<path d="M1560 816 L1560 888" fill="none" stroke="#b3261e" stroke-width="2.5" stroke-dasharray="9 6" marker-end="url(#mr)"/>
+<rect x="1483" y="844" width="153" height="24" fill="#fbfaf7"/>
+<text x="1560" y="860" font-size="16" font-weight="600" fill="#b3261e" text-anchor="middle">fails or AI down</text>
+</svg>

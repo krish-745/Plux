@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" font-family="Allo, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<defs><pattern id="mn" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d9d4ca" stroke-width="0.5" opacity="0.5"/></pattern>
+<pattern id="mj" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M120 0H0V120" fill="none" stroke="#d9d4ca" stroke-width="1"/></pattern></defs>
+<rect width="1920" height="1080" fill="#fbfaf7"/><rect width="1920" height="1080" fill="url(#mn)"/><rect width="1920" height="1080" fill="url(#mj)"/>
+<text x="96" y="120" font-size="44" fill="#141414" font-weight="bold" text-anchor="start">What students told us, six views</text>
+<rect x="1536" y="84" width="288" height="36" fill="#ece7de" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="1548" y="110" font-size="20" fill="#5e5b55" font-weight="normal" text-anchor="start">n = 92 included students</text>
+<rect x="96" y="216" width="552" height="360" fill="#fbfaf7" stroke="#d9d4ca" stroke-width="1.5"/>
+<rect x="96" y="216" width="552" height="48" fill="#ece7de"/>
+<text x="112" y="248" font-size="24" fill="#141414" font-weight="bold" text-anchor="start">Planning habits</text>
+<text x="632" y="248" font-size="18" fill="#5e5b55" font-weight="normal" text-anchor="end">Q9 Q10 Q15 Q16</text>
+<line x1="362" y1="288" x2="362" y2="448" stroke="#5e5b55" stroke-width="1.5"/>
+<text x="348" y="314" font-size="18" fill="#141414" font-weight="normal" text-anchor="end">Dropped a plan</text>
+<rect x="362" y="294" width="168" height="24" fill="#c2611a"/>
+<text x="542" y="315" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">70%</text>
+<!-- source: I-508:121 -->
+<text x="348" y="354" font-size="18" fill="#141414" font-weight="normal" text-anchor="end">No timed set</text>
+<rect x="362" y="334" width="144" height="24" fill="#c2611a"/>
+<text x="518" y="355" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">63%</text>
+<!-- source: I-508:126 -->
+<text x="348" y="394" font-size="18" fill="#141414" font-weight="normal" text-anchor="end">Goal changed</text>
+<rect x="362" y="374" width="120" height="24" fill="#c2611a"/>
+<text x="494" y="395" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">53%</text>
+<!-- source: I-508:83 -->
+<text x="348" y="434" font-size="18" fill="#141414" font-weight="normal" text-anchor="end">No action, 3 mo</text>
+<rect x="362" y="414" width="96" height="24" fill="#c2611a"/>
+<text x="470" y="435" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">36%</text>
+<!-- source: I-508:88 -->
+<rect x="684" y="216" width="552" height="360" fill="#fbfaf7" stroke="#d9d4ca" stroke-width="1.5"/>
+<rect x="684" y="216" width="552" height="48" fill="#ece7de"/>
+<text x="700" y="248" font-size="24" fill="#141414" font-weight="bold" text-anchor="start">Tools used to study</text>
+<text x="1220" y="248" font-size="18" fill="#5e5b55" font-weight="normal" text-anchor="end">Q21</text>
+<line x1="950" y1="288" x2="950" y2="568" stroke="#5e5b55" stroke-width="1.5"/>
+<text x="936" y="314" font-size="18" fill="#141414" font-weight="normal" text-anchor="end">AI chat</text>
+<rect x="950" y="294" width="192" height="24" fill="#c2611a"/>
+<text x="1154" y="315" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">78%</text>
+<!-- source: I-508:161 -->
+<text x="936" y="354" font-size="18" fill="#141414" font-weight="normal" text-anchor="end">YouTube</text>
+<rect x="950" y="334" width="168" height="24" fill="#c2611a"/>
+<text x="1130" y="355" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">68%</text>
+<!-- source: I-508:161 -->
+<text x="936" y="394" font-size="18" fill="#141414" font-weight="normal" text-anchor="end">Coding platforms</text>
+<rect x="950" y="374" width="96" height="24" fill="#c2611a"/>
+<text x="1058" y="395" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">42%</text>
+<!-- source: I-508:161 -->
+<text x="936" y="434" font-size="18" fill="#141414" font-weight="normal" text-anchor="end">Textbooks</text>
+<rect x="950" y="414" width="96" height="24" fill="#c2611a"/>
+<text x="1058" y="435" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">39%</text>
+<!-- source: I-508:161 -->
+<text x="936" y="474" font-size="18" fill="#141414" font-weight="normal" text-anchor="end">Seniors' notes</text>
+<rect x="950" y="454" width="48" height="24" fill="#c2611a"/>
+<text x="1010" y="475" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">22%</text>
+<!-- source: I-508:161 -->
+<text x="936" y="514" font-size="18" fill="#141414" font-weight="normal" text-anchor="end">Nothing regular</text>
+<rect x="950" y="494" width="24" height="24" fill="#c2611a"/>
+<text x="986" y="515" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">8%</text>
+<!-- source: I-508:161 -->
+<text x="936" y="554" font-size="18" fill="#141414" font-weight="normal" text-anchor="end">Coaching</text>
+<rect x="950" y="534" width="24" height="24" fill="#c2611a"/>
+<text x="986" y="555" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">8%</text>
+<!-- source: I-508:161 -->
+<rect x="1272" y="216" width="552" height="360" fill="#fbfaf7" stroke="#d9d4ca" stroke-width="1.5"/>
+<rect x="1272" y="216" width="552" height="48" fill="#ece7de"/>
+<text x="1288" y="248" font-size="24" fill="#141414" font-weight="bold" text-anchor="start">Preferred formats</text>
+<text x="1808" y="248" font-size="18" fill="#5e5b55" font-weight="normal" text-anchor="end">Q17</text>
+<line x1="1538" y1="288" x2="1538" y2="528" stroke="#5e5b55" stroke-width="1.5"/>
+<text x="1524" y="314" font-size="18" fill="#141414" font-weight="normal" text-anchor="end">Practice problems</text>
+<rect x="1538" y="294" width="96" height="24" fill="#c2611a"/>
+<text x="1646" y="315" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">42%</text>
+<!-- source: I-508:132 -->
+<text x="1524" y="354" font-size="18" fill="#141414" font-weight="normal" text-anchor="end">Notes or books</text>
+<rect x="1538" y="334" width="96" height="24" fill="#c2611a"/>
+<text x="1646" y="355" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">39%</text>
+<!-- source: I-508:132 -->
+<text x="1524" y="394" font-size="18" fill="#141414" font-weight="normal" text-anchor="end">Full lectures</text>
+<rect x="1538" y="374" width="72" height="24" fill="#c2611a"/>
+<text x="1622" y="395" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">34%</text>
+<!-- source: I-508:132 -->
+<text x="1524" y="434" font-size="18" fill="#141414" font-weight="normal" text-anchor="end">Short videos</text>
+<rect x="1538" y="414" width="72" height="24" fill="#c2611a"/>
+<text x="1622" y="435" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">27%</text>
+<!-- source: I-508:132 -->
+<text x="1524" y="474" font-size="18" fill="#141414" font-weight="normal" text-anchor="end">Projects</text>
+<rect x="1538" y="454" width="72" height="24" fill="#c2611a"/>
+<text x="1622" y="475" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">26%</text>
+<!-- source: I-508:132 -->
+<text x="1524" y="514" font-size="18" fill="#141414" font-weight="normal" text-anchor="end">Talking it through</text>
+<rect x="1538" y="494" width="24" height="24" fill="#c2611a"/>
+<text x="1574" y="515" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">13%</text>
+<!-- source: I-508:132 -->
+<rect x="96" y="600" width="552" height="360" fill="#fbfaf7" stroke="#d9d4ca" stroke-width="1.5"/>
+<rect x="96" y="600" width="552" height="48" fill="#ece7de"/>
+<text x="112" y="632" font-size="24" fill="#141414" font-weight="bold" text-anchor="start">Actions toward goal</text>
+<text x="632" y="632" font-size="18" fill="#5e5b55" font-weight="normal" text-anchor="end">Q10, last 3 months</text>
+<line x1="362" y1="672" x2="362" y2="912" stroke="#5e5b55" stroke-width="1.5"/>
+<text x="348" y="698" font-size="18" fill="#141414" font-weight="normal" text-anchor="end">Practice problems</text>
+<rect x="362" y="678" width="96" height="24" fill="#c2611a"/>
+<text x="470" y="699" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">39%</text>
+<!-- source: I-508:88 -->
+<text x="348" y="738" font-size="18" fill="#141414" font-weight="normal" text-anchor="end">A project</text>
+<rect x="362" y="718" width="96" height="24" fill="#c2611a"/>
+<text x="470" y="739" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">38%</text>
+<!-- source: I-508:88 -->
+<text x="348" y="778" font-size="18" fill="#141414" font-weight="normal" text-anchor="end">Online course</text>
+<rect x="362" y="758" width="72" height="24" fill="#c2611a"/>
+<text x="446" y="779" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">30%</text>
+<!-- source: I-508:88 -->
+<text x="348" y="818" font-size="18" fill="#141414" font-weight="normal" text-anchor="end">Club or contest</text>
+<rect x="362" y="798" width="72" height="24" fill="#c2611a"/>
+<text x="446" y="819" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">27%</text>
+<!-- source: I-508:88 -->
+<text x="348" y="858" font-size="18" fill="#141414" font-weight="normal" text-anchor="end">Credit course</text>
+<rect x="362" y="838" width="48" height="24" fill="#c2611a"/>
+<text x="422" y="859" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">25%</text>
+<!-- source: I-508:88 -->
+<text x="348" y="898" font-size="18" fill="#141414" font-weight="normal" text-anchor="end">Internship, research</text>
+<rect x="362" y="878" width="48" height="24" fill="#c2611a"/>
+<text x="422" y="899" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">20%</text>
+<!-- source: I-508:88 -->
+<rect x="684" y="600" width="552" height="360" fill="#fbfaf7" stroke="#d9d4ca" stroke-width="1.5"/>
+<rect x="684" y="600" width="552" height="48" fill="#ece7de"/>
+<text x="700" y="632" font-size="24" fill="#141414" font-weight="bold" text-anchor="start">Weekly study hours</text>
+<text x="1220" y="632" font-size="18" fill="#5e5b55" font-weight="normal" text-anchor="end">Q14, outside class</text>
+<line x1="950" y1="672" x2="950" y2="872" stroke="#5e5b55" stroke-width="1.5"/>
+<text x="936" y="698" font-size="18" fill="#141414" font-weight="normal" text-anchor="end">0 to 2 h</text>
+<rect x="950" y="678" width="72" height="24" fill="#c2611a"/>
+<text x="1034" y="699" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">27%</text>
+<!-- source: I-508:114 -->
+<text x="936" y="738" font-size="18" fill="#141414" font-weight="normal" text-anchor="end">2 to 5 h</text>
+<rect x="950" y="718" width="72" height="24" fill="#c2611a"/>
+<text x="1034" y="739" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">27%</text>
+<!-- source: I-508:114 -->
+<text x="936" y="778" font-size="18" fill="#141414" font-weight="normal" text-anchor="end">5 to 10 h</text>
+<rect x="950" y="758" width="72" height="24" fill="#c2611a"/>
+<text x="1034" y="779" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">27%</text>
+<!-- source: I-508:114 -->
+<text x="936" y="818" font-size="18" fill="#141414" font-weight="normal" text-anchor="end">10 to 15 h</text>
+<rect x="950" y="798" width="24" height="24" fill="#c2611a"/>
+<text x="986" y="819" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">8%</text>
+<!-- source: I-508:114 -->
+<text x="936" y="858" font-size="18" fill="#141414" font-weight="normal" text-anchor="end">15 h or more</text>
+<rect x="950" y="838" width="24" height="24" fill="#c2611a"/>
+<text x="986" y="859" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">10%</text>
+<!-- source: I-508:114 -->
+<rect x="1272" y="600" width="552" height="360" fill="#fbfaf7" stroke="#d9d4ca" stroke-width="1.5"/>
+<rect x="1272" y="600" width="552" height="48" fill="#ece7de"/>
+<text x="1288" y="632" font-size="24" fill="#141414" font-weight="bold" text-anchor="start">Courses and electives</text>
+<text x="1808" y="632" font-size="18" fill="#5e5b55" font-weight="normal" text-anchor="end">Q19 Q20</text>
+<line x1="1538" y1="672" x2="1538" y2="872" stroke="#5e5b55" stroke-width="1.5"/>
+<text x="1524" y="698" font-size="18" fill="#141414" font-weight="normal" text-anchor="end">Online: never</text>
+<rect x="1538" y="678" width="192" height="24" fill="#c2611a"/>
+<text x="1742" y="699" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">78%</text>
+<!-- source: I-508:156 -->
+<text x="1524" y="738" font-size="18" fill="#141414" font-weight="normal" text-anchor="end">Online: no credit</text>
+<rect x="1538" y="718" width="24" height="24" fill="#c2611a"/>
+<text x="1574" y="739" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">13%</text>
+<!-- source: I-508:156 -->
+<text x="1524" y="778" font-size="18" fill="#141414" font-weight="normal" text-anchor="end">Online: for credit</text>
+<rect x="1538" y="758" width="24" height="24" fill="#c2611a"/>
+<text x="1574" y="779" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">5%</text>
+<!-- source: I-508:156 -->
+<text x="1524" y="818" font-size="18" fill="#141414" font-weight="normal" text-anchor="end">Elective: easy grading</text>
+<rect x="1538" y="798" width="96" height="24" fill="#c2611a"/>
+<text x="1646" y="819" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">36%</text>
+<!-- source: I-508:147 -->
+<text x="1524" y="858" font-size="18" fill="#141414" font-weight="normal" text-anchor="end">Elective: goal fit</text>
+<rect x="1538" y="838" width="24" height="24" fill="#c2611a"/>
+<text x="1574" y="859" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">10%</text>
+<!-- source: I-508:147 -->
+</svg>

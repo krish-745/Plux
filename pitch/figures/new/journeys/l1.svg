@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" font-family="Allo, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<defs><pattern id="mn" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d9d4ca" stroke-width="0.5" opacity="0.5"/></pattern>
+<pattern id="mj" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M120 0H0V120" fill="none" stroke="#d9d4ca" stroke-width="1"/></pattern>
+<marker id="ah" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="#5e5b55"/></marker></defs>
+<rect width="1920" height="1080" fill="#fbfaf7"/><rect width="1920" height="1080" fill="url(#mn)"/><rect width="1920" height="1080" fill="url(#mj)"/>
+<text x="96" y="120" font-size="44" font-weight="bold" fill="#141414" text-anchor="start">Three synthetic students, three different goals</text>
+<!-- source: pitch/figures/new/_facts/journeys.md:7-11 (all three synthetic) -->
+<!-- source: data/student_profiles.json:12516; pitch/figures/new/_facts/journeys.md:16-18 -->
+<rect x="96" y="264" width="528" height="552" fill="#ffffff" stroke="#141414" stroke-width="1.5"/>
+<rect x="96" y="264" width="528" height="16" fill="#c2611a" stroke="none" stroke-width="0"/>
+<text x="132" y="394" font-size="96" font-weight="bold" fill="#c2611a" text-anchor="start">A</text>
+<text x="132" y="460" font-size="32" font-weight="bold" fill="#141414" text-anchor="start">The software switcher</text>
+<rect x="132" y="484" width="169" height="28" fill="#ece7de" stroke="none" stroke-width="0"/>
+<text x="142" y="504" font-size="16" font-weight="bold" fill="#5e5b55" text-anchor="start">synthetic profile</text>
+<line x1="132" y1="554" x2="588" y2="554" stroke="#d9d4ca" stroke-width="1"/>
+<text x="132" y="594" font-size="18" font-weight="bold" fill="#5e5b55" text-anchor="start">Goal</text>
+<text x="132" y="636" font-size="30" font-weight="normal" fill="#141414" text-anchor="start">A software engineering role</text>
+<text x="132" y="674" font-size="30" font-weight="normal" fill="#141414" text-anchor="start">at placements</text>
+<!-- source: data/student_profiles.json:3420; pitch/figures/new/_facts/journeys.md:36 -->
+<rect x="696" y="264" width="528" height="552" fill="#ffffff" stroke="#141414" stroke-width="1.5"/>
+<rect x="696" y="264" width="528" height="16" fill="#3d6db5" stroke="none" stroke-width="0"/>
+<text x="732" y="394" font-size="96" font-weight="bold" fill="#3d6db5" text-anchor="start">B</text>
+<text x="732" y="460" font-size="32" font-weight="bold" fill="#141414" text-anchor="start">The quant hopeful</text>
+<rect x="732" y="484" width="169" height="28" fill="#ece7de" stroke="none" stroke-width="0"/>
+<text x="742" y="504" font-size="16" font-weight="bold" fill="#5e5b55" text-anchor="start">synthetic profile</text>
+<line x1="732" y1="554" x2="1188" y2="554" stroke="#d9d4ca" stroke-width="1"/>
+<text x="732" y="594" font-size="18" font-weight="bold" fill="#5e5b55" text-anchor="start">Goal</text>
+<text x="732" y="636" font-size="30" font-weight="normal" fill="#141414" text-anchor="start">A quant trading or research</text>
+<text x="732" y="674" font-size="30" font-weight="normal" fill="#141414" text-anchor="start">role</text>
+<!-- source: data/student_profiles.json:25771; pitch/figures/new/_facts/journeys.md:54 -->
+<rect x="1296" y="264" width="528" height="552" fill="#ffffff" stroke="#141414" stroke-width="1.5"/>
+<rect x="1296" y="264" width="528" height="16" fill="#1c1d16" stroke="none" stroke-width="0"/>
+<text x="1332" y="394" font-size="96" font-weight="bold" fill="#1c1d16" text-anchor="start">C</text>
+<text x="1332" y="460" font-size="32" font-weight="bold" fill="#141414" text-anchor="start">The founder</text>
+<rect x="1332" y="484" width="169" height="28" fill="#ece7de" stroke="none" stroke-width="0"/>
+<text x="1342" y="504" font-size="16" font-weight="bold" fill="#5e5b55" text-anchor="start">synthetic profile</text>
+<line x1="1332" y1="554" x2="1788" y2="554" stroke="#d9d4ca" stroke-width="1"/>
+<text x="1332" y="594" font-size="18" font-weight="bold" fill="#5e5b55" text-anchor="start">Goal</text>
+<text x="1332" y="636" font-size="30" font-weight="normal" fill="#141414" text-anchor="start">Build and launch my own</text>
+<text x="1332" y="674" font-size="30" font-weight="normal" fill="#141414" text-anchor="start">venture</text>
+<text x="96" y="1000" font-size="20" font-weight="normal" fill="#5e5b55" text-anchor="start">Goals are one line each, taken from the synthetic profile records.</text>
+</svg>

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" font-family="Allo, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<defs><pattern id="mn" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d9d4ca" stroke-width="0.5" opacity="0.5"/></pattern>
+<pattern id="mj" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M120 0H0V120" fill="none" stroke="#d9d4ca" stroke-width="1"/></pattern></defs>
+<rect width="1920" height="1080" fill="#fbfaf7"/><rect width="1920" height="1080" fill="url(#mn)"/><rect width="1920" height="1080" fill="url(#mj)"/>
+<text x="96" y="120" font-size="44" fill="#141414" font-weight="bold" text-anchor="start">Real students vs the synthetic dev cohort</text>
+<text x="96" y="168" font-size="24" fill="#5e5b55" font-weight="normal" text-anchor="start">Share within each group. Difference in percentage points, synthetic minus real</text>
+<rect x="1536" y="84" width="145" height="36" fill="#ece7de" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="1548" y="110" font-size="20" fill="#5e5b55" font-weight="normal" text-anchor="start">real n = 92</text>
+<rect x="96" y="204" width="24" height="16" fill="#c2611a"/>
+<text x="132" y="219" font-size="20" fill="#141414" font-weight="normal" text-anchor="start">Real survey</text>
+<rect x="300" y="204" width="24" height="16" fill="#3d6db5"/>
+<text x="336" y="219" font-size="20" fill="#141414" font-weight="normal" text-anchor="start">Synthetic dev cohort</text>
+<text x="1824" y="219" font-size="20" fill="#5e5b55" font-weight="bold" text-anchor="end">difference</text>
+<line x1="480" y1="232" x2="480" y2="848" stroke="#5e5b55" stroke-width="1.5"/>
+<text x="466" y="270" font-size="22" fill="#141414" font-weight="normal" text-anchor="end">Goal never changed</text>
+<rect x="480" y="240" width="384" height="20" fill="#c2611a"/>
+<text x="874" y="257" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">47%</text>
+<rect x="480" y="262" width="720" height="20" fill="#3d6db5"/>
+<text x="1210" y="279" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">86%</text>
+<text x="1824" y="272" font-size="26" fill="#141414" font-weight="bold" text-anchor="end">+40 pp</text>
+<!-- source: RvS:23 -->
+<text x="466" y="326" font-size="22" fill="#141414" font-weight="normal" text-anchor="end">Changed goal once</text>
+<rect x="480" y="296" width="240" height="20" fill="#c2611a"/>
+<text x="730" y="313" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">29%</text>
+<rect x="480" y="318" width="96" height="20" fill="#3d6db5"/>
+<text x="586" y="335" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">11%</text>
+<text x="1824" y="328" font-size="26" fill="#141414" font-weight="bold" text-anchor="end">-19 pp</text>
+<!-- source: RvS:23 -->
+<text x="466" y="382" font-size="22" fill="#141414" font-weight="normal" text-anchor="end">Changed goal twice or more</text>
+<rect x="480" y="352" width="192" height="20" fill="#c2611a"/>
+<text x="682" y="369" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">24%</text>
+<text x="490" y="392" font-size="18" fill="#5e5b55" font-weight="normal" text-anchor="start">synthetic: fewer than 5</text>
+<text x="1824" y="384" font-size="26" fill="#5e5b55" font-weight="bold" text-anchor="end">hidden</text>
+<!-- source: RvS:23 -->
+<text x="466" y="438" font-size="22" fill="#141414" font-weight="normal" text-anchor="end">CGPA 8 to 9</text>
+<rect x="480" y="408" width="336" height="20" fill="#c2611a"/>
+<text x="826" y="425" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">39%</text>
+<rect x="480" y="430" width="48" height="20" fill="#3d6db5"/>
+<text x="538" y="447" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">7%</text>
+<text x="1824" y="440" font-size="26" fill="#141414" font-weight="bold" text-anchor="end">-32 pp</text>
+<!-- source: RvS:19 -->
+<text x="466" y="494" font-size="22" fill="#141414" font-weight="normal" text-anchor="end">CGPA 7 to 8</text>
+<rect x="480" y="464" width="240" height="20" fill="#c2611a"/>
+<text x="730" y="481" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">29%</text>
+<rect x="480" y="486" width="336" height="20" fill="#3d6db5"/>
+<text x="826" y="503" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">40%</text>
+<text x="1824" y="496" font-size="26" fill="#141414" font-weight="bold" text-anchor="end">+11 pp</text>
+<!-- source: RvS:19 -->
+<text x="466" y="550" font-size="22" fill="#141414" font-weight="normal" text-anchor="end">CGPA not given</text>
+<rect x="480" y="520" width="48" height="20" fill="#c2611a"/>
+<text x="538" y="537" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">7%</text>
+<rect x="480" y="542" width="192" height="20" fill="#3d6db5"/>
+<text x="682" y="559" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">23%</text>
+<text x="1824" y="552" font-size="26" fill="#141414" font-weight="bold" text-anchor="end">+16 pp</text>
+<!-- source: RvS:19 -->
+<text x="466" y="606" font-size="22" fill="#141414" font-weight="normal" text-anchor="end">Study 0 to 2 h a week</text>
+<rect x="480" y="576" width="216" height="20" fill="#c2611a"/>
+<text x="706" y="593" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">27%</text>
+<rect x="480" y="598" width="48" height="20" fill="#3d6db5"/>
+<text x="538" y="615" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">5%</text>
+<text x="1824" y="608" font-size="26" fill="#141414" font-weight="bold" text-anchor="end">-22 pp</text>
+<!-- source: RvS:21 -->
+<text x="466" y="662" font-size="22" fill="#141414" font-weight="normal" text-anchor="end">Study 2 to 5 h a week</text>
+<rect x="480" y="632" width="216" height="20" fill="#c2611a"/>
+<text x="706" y="649" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">27%</text>
+<rect x="480" y="654" width="408" height="20" fill="#3d6db5"/>
+<text x="898" y="671" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">48%</text>
+<text x="1824" y="664" font-size="26" fill="#141414" font-weight="bold" text-anchor="end">+21 pp</text>
+<!-- source: RvS:21 -->
+<text x="466" y="718" font-size="22" fill="#141414" font-weight="normal" text-anchor="end">Study 5 to 10 h a week</text>
+<rect x="480" y="688" width="216" height="20" fill="#c2611a"/>
+<text x="706" y="705" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">27%</text>
+<rect x="480" y="710" width="336" height="20" fill="#3d6db5"/>
+<text x="826" y="727" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">39%</text>
+<text x="1824" y="720" font-size="26" fill="#141414" font-weight="bold" text-anchor="end">+12 pp</text>
+<!-- source: RvS:21 -->
+<text x="466" y="774" font-size="22" fill="#141414" font-weight="normal" text-anchor="end">First year</text>
+<rect x="480" y="744" width="144" height="20" fill="#c2611a"/>
+<text x="634" y="761" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">16%</text>
+<rect x="480" y="766" width="48" height="20" fill="#3d6db5"/>
+<text x="538" y="783" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">7%</text>
+<text x="1824" y="776" font-size="26" fill="#141414" font-weight="bold" text-anchor="end">-9 pp</text>
+<!-- source: RvS:13 -->
+<text x="466" y="830" font-size="22" fill="#141414" font-weight="normal" text-anchor="end">Main goal quant or finance</text>
+<rect x="480" y="800" width="72" height="20" fill="#c2611a"/>
+<text x="562" y="817" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">8%</text>
+<rect x="480" y="822" width="120" height="20" fill="#3d6db5"/>
+<text x="610" y="839" font-size="18" fill="#141414" font-weight="bold" text-anchor="start">13%</text>
+<text x="1824" y="832" font-size="26" fill="#141414" font-weight="bold" text-anchor="end">+5 pp</text>
+<!-- source: RvS:16 -->
+<rect x="96" y="872" width="1728" height="96" fill="#ece7de" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="112" y="904" font-size="20" fill="#5e5b55" font-weight="normal" text-anchor="start">Method: shares are counts divided by each group's own size. Difference uses rounded shares.</text>
+<text x="112" y="936" font-size="20" fill="#5e5b55" font-weight="normal" text-anchor="start">Cells under 5 are hidden. Real students: anonymous survey, n = 92. Synthetic: generated dev profiles.</text>
+</svg>

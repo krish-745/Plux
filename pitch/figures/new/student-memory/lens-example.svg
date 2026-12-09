@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" font-family="Allo, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<defs><pattern id="g24" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d9d4ca" stroke-width="0.5" opacity="0.5"/></pattern><pattern id="g120" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M120 0H0V120" fill="none" stroke="#d9d4ca" stroke-width="1"/></pattern>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#141414"/></marker>
+<marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c2611a"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3d6db5"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b3261e"/></marker>
+</defs>
+<title>lens</title><rect width="1920" height="1080" fill="#fbfaf7"/><rect width="1920" height="1080" fill="url(#g24)"/><rect width="1920" height="1080" fill="url(#g120)"/>
+<text x="96" y="72" font-size="44" fill="#141414" font-weight="700" text-anchor="start">One week in one student's memory</text>
+<rect x="96" y="96" width="360" height="6" fill="#c2611a"/>
+<!-- source: pitch/figures/1_report_branch/docs/backend/diagrams/04-memory.svg -->
+<!-- source: pitch/figures/new/_facts/resolved.md item 1 (engine/types.py:34-37) -->
+<text x="1824" y="72" font-size="24" fill="#b3261e" font-weight="700" text-anchor="end">Illustrative</text>
+<rect x="96" y="168" width="528" height="48" fill="#141414" stroke="#141414" stroke-width="1.5"/>
+<text x="112" y="202" font-size="28" fill="#fbfaf7" font-weight="700" text-anchor="start">Day 1</text>
+<rect x="96" y="240" width="528" height="168" fill="#fbfaf7" stroke="#141414" stroke-width="1.5"/>
+<text x="112" y="272" font-size="22" fill="#141414" font-weight="700" text-anchor="start">What happens</text>
+<text x="112" y="300" font-size="22" fill="#5e5b55" font-weight="400" text-anchor="start">Says in chat: my viva is on day 41, and I</text>
+<text x="112" y="328" font-size="22" fill="#5e5b55" font-weight="400" text-anchor="start">like short worked examples.</text>
+<path d="M360 408L360 456" fill="none" stroke="#c2611a" stroke-width="2.5" marker-end="url(#aa)"/>
+<rect x="96" y="456" width="528" height="96" fill="#ece7de" stroke="#141414" stroke-width="1.5"/>
+<text x="112" y="492" font-size="20" fill="#5e5b55" font-weight="400" text-anchor="start">The gate types two facts and keeps them.</text>
+<text x="96" y="600" font-size="22" fill="#5e5b55" font-weight="700" text-anchor="start">What it changes</text>
+<rect x="96" y="624" width="528" height="96" fill="#c2611a" stroke="#c2611a" stroke-width="1.5"/>
+<text x="112" y="654" font-size="20" fill="#fbfaf7" font-weight="700" text-anchor="start">Profile</text>
+<text x="112" y="680" font-size="18" fill="#fbfaf7" font-weight="400" text-anchor="start">goals: viva day 41. learning: short worked examples.</text>
+<rect x="96" y="744" width="528" height="96" fill="#fbfaf7" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="112" y="774" font-size="20" fill="#141414" font-weight="700" text-anchor="start">Mastery</text>
+<text x="112" y="800" font-size="18" fill="#5e5b55" font-weight="400" text-anchor="start">no change</text>
+<rect x="96" y="864" width="528" height="96" fill="#fbfaf7" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="112" y="894" font-size="20" fill="#141414" font-weight="700" text-anchor="start">Review schedule</text>
+<text x="112" y="920" font-size="18" fill="#5e5b55" font-weight="400" text-anchor="start">no change</text>
+<rect x="696" y="168" width="528" height="48" fill="#141414" stroke="#141414" stroke-width="1.5"/>
+<text x="712" y="202" font-size="28" fill="#fbfaf7" font-weight="700" text-anchor="start">Day 4</text>
+<rect x="696" y="240" width="528" height="168" fill="#fbfaf7" stroke="#141414" stroke-width="1.5"/>
+<text x="712" y="272" font-size="22" fill="#141414" font-weight="700" text-anchor="start">What happens</text>
+<text x="712" y="300" font-size="22" fill="#5e5b55" font-weight="400" text-anchor="start">Solves two bias and variance questions, the</text>
+<text x="712" y="328" font-size="22" fill="#5e5b55" font-weight="400" text-anchor="start">second a new variant done alone.</text>
+<path d="M960 408L960 456" fill="none" stroke="#c2611a" stroke-width="2.5" marker-end="url(#aa)"/>
+<rect x="696" y="456" width="528" height="96" fill="#ece7de" stroke="#141414" stroke-width="1.5"/>
+<text x="712" y="492" font-size="20" fill="#5e5b55" font-weight="400" text-anchor="start">The count rule is met, so the skill reads proven.</text>
+<text x="696" y="600" font-size="22" fill="#5e5b55" font-weight="700" text-anchor="start">What it changes</text>
+<rect x="696" y="624" width="528" height="96" fill="#fbfaf7" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="712" y="654" font-size="20" fill="#141414" font-weight="700" text-anchor="start">Profile</text>
+<text x="712" y="680" font-size="18" fill="#5e5b55" font-weight="400" text-anchor="start">no change</text>
+<rect x="696" y="744" width="528" height="96" fill="#c2611a" stroke="#c2611a" stroke-width="1.5"/>
+<text x="712" y="774" font-size="20" fill="#fbfaf7" font-weight="700" text-anchor="start">Mastery</text>
+<text x="712" y="800" font-size="18" fill="#fbfaf7" font-weight="400" text-anchor="start">bias and variance: practising to proven</text>
+<rect x="696" y="864" width="528" height="96" fill="#c2611a" stroke="#c2611a" stroke-width="1.5"/>
+<text x="712" y="894" font-size="20" fill="#fbfaf7" font-weight="700" text-anchor="start">Review schedule</text>
+<text x="712" y="920" font-size="18" fill="#fbfaf7" font-weight="400" text-anchor="start">first review booked</text>
+<rect x="1296" y="168" width="528" height="48" fill="#141414" stroke="#141414" stroke-width="1.5"/>
+<text x="1312" y="202" font-size="28" fill="#fbfaf7" font-weight="700" text-anchor="start">Day 6</text>
+<rect x="1296" y="240" width="528" height="168" fill="#fbfaf7" stroke="#141414" stroke-width="1.5"/>
+<text x="1312" y="272" font-size="22" fill="#141414" font-weight="700" text-anchor="start">What happens</text>
+<text x="1312" y="300" font-size="22" fill="#5e5b55" font-weight="400" text-anchor="start">Says: the viva moved to day 52.</text>
+<path d="M1560 408L1560 456" fill="none" stroke="#c2611a" stroke-width="2.5" marker-end="url(#aa)"/>
+<rect x="1296" y="456" width="528" height="96" fill="#ece7de" stroke="#141414" stroke-width="1.5"/>
+<text x="1312" y="492" font-size="20" fill="#5e5b55" font-weight="400" text-anchor="start">Dates differ, so Plux asks: still true? The old</text>
+<text x="1312" y="518" font-size="20" fill="#5e5b55" font-weight="400" text-anchor="start">goal waits.</text>
+<text x="1296" y="600" font-size="22" fill="#5e5b55" font-weight="700" text-anchor="start">What it changes</text>
+<rect x="1296" y="624" width="528" height="96" fill="#c2611a" stroke="#c2611a" stroke-width="1.5"/>
+<text x="1312" y="654" font-size="20" fill="#fbfaf7" font-weight="700" text-anchor="start">Profile</text>
+<text x="1312" y="680" font-size="18" fill="#fbfaf7" font-weight="400" text-anchor="start">goal day 41 asks to be confirmed</text>
+<rect x="1296" y="744" width="528" height="96" fill="#fbfaf7" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="1312" y="774" font-size="20" fill="#141414" font-weight="700" text-anchor="start">Mastery</text>
+<text x="1312" y="800" font-size="18" fill="#5e5b55" font-weight="400" text-anchor="start">no change</text>
+<rect x="1296" y="864" width="528" height="96" fill="#fbfaf7" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="1312" y="894" font-size="20" fill="#141414" font-weight="700" text-anchor="start">Review schedule</text>
+<text x="1312" y="920" font-size="18" fill="#5e5b55" font-weight="400" text-anchor="start">no change</text>
+<text x="96" y="1008" font-size="24" fill="#5e5b55" font-weight="400" text-anchor="start">Three events in a week change three different parts of memory; most stores stay still.</text>
+</svg>

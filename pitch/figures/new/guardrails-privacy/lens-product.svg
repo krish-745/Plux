@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" font-family="Allo, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5e5b55"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c2611a"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b3261e"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3d6db5"/></marker><pattern id="g1" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d9d4ca" stroke-width="0.5" opacity="0.5"/></pattern><pattern id="g2" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M120 0H0V120" fill="none" stroke="#d9d4ca" stroke-width="1"/></pattern></defs>
+<rect width="1920" height="1080" fill="#fbfaf7"/><rect width="1920" height="1080" fill="url(#g1)"/><rect width="1920" height="1080" fill="url(#g2)"/>
+<text x="96" y="144" font-size="44" fill="#141414" font-weight="700" text-anchor="start">What the student sees, four cases</text>
+<text x="96" y="192" font-size="24" fill="#5e5b55" font-weight="400" text-anchor="start">Illustrative student messages in brackets. Plux's fixed lines are the real wording.</text>
+<!-- source: _facts/resolved.md item 4; frontend/src/mvp/dock.ts:184-205 -->
+<!-- source: _facts/resolved.md item 2 (Not from your notes label) -->
+<rect x="96" y="264" width="408" height="520" fill="#fbfaf7" stroke="#141414" stroke-width="2"/>
+<rect x="96" y="264" width="408" height="48" fill="#c2611a" stroke="#c2611a" stroke-width="0"/>
+<text x="112" y="298" font-size="24" fill="#fbfaf7" font-weight="700" text-anchor="start">Normal</text>
+<rect x="179.68" y="336" width="308.32" height="80" fill="#ece7de" stroke="#d9d4ca" stroke-width="1"/>
+<text x="191.68" y="368" font-size="20" fill="#5e5b55" font-weight="400" text-anchor="start" font-style="italic">[a question your</text>
+<text x="191.68" y="396" font-size="20" fill="#5e5b55" font-weight="400" text-anchor="start" font-style="italic">notes cover]</text>
+<rect x="112" y="432" width="338.40000000000003" height="80" fill="#fbfaf7" stroke="#c2611a" stroke-width="2"/>
+<text x="124" y="464" font-size="20" fill="#141414" font-weight="400" text-anchor="start">The answer, with the</text>
+<text x="124" y="492" font-size="20" fill="#141414" font-weight="400" text-anchor="start">note it came from.</text>
+<rect x="112" y="728" width="178" height="40" fill="#ece7de" stroke="#c2611a" stroke-width="2"/>
+<text x="124" y="755" font-size="18" fill="#141414" font-weight="700" text-anchor="start">Has a citation</text>
+<text x="96" y="832" font-size="22" fill="#141414" font-weight="700" text-anchor="start">Goes on through LiteLLM</text>
+<text x="96" y="862" font-size="22" fill="#5e5b55" font-weight="400" text-anchor="start">to the model.</text>
+<rect x="520" y="264" width="408" height="520" fill="#fbfaf7" stroke="#141414" stroke-width="2"/>
+<rect x="520" y="264" width="408" height="48" fill="#c2611a" stroke="#c2611a" stroke-width="0"/>
+<text x="536" y="298" font-size="24" fill="#fbfaf7" font-weight="700" text-anchor="start">Off your notes</text>
+<rect x="603.68" y="336" width="308.32" height="80" fill="#ece7de" stroke="#d9d4ca" stroke-width="1"/>
+<text x="615.68" y="368" font-size="20" fill="#5e5b55" font-weight="400" text-anchor="start" font-style="italic">[a study question your</text>
+<text x="615.68" y="396" font-size="20" fill="#5e5b55" font-weight="400" text-anchor="start" font-style="italic">notes do not cover]</text>
+<rect x="536" y="432" width="338.40000000000003" height="52" fill="#fbfaf7" stroke="#c2611a" stroke-width="2"/>
+<text x="548" y="464" font-size="20" fill="#141414" font-weight="400" text-anchor="start">An answer from the model.</text>
+<rect x="536" y="728" width="233" height="40" fill="#ece7de" stroke="#c2611a" stroke-width="2"/>
+<text x="548" y="755" font-size="18" fill="#141414" font-weight="700" text-anchor="start">Not from your notes</text>
+<text x="520" y="832" font-size="22" fill="#141414" font-weight="700" text-anchor="start">Not refused. The label</text>
+<text x="520" y="862" font-size="22" fill="#5e5b55" font-weight="400" text-anchor="start">tells you where it came from.</text>
+<rect x="944" y="264" width="408" height="520" fill="#fbfaf7" stroke="#141414" stroke-width="2"/>
+<rect x="944" y="264" width="408" height="48" fill="#b3261e" stroke="#b3261e" stroke-width="0"/>
+<text x="960" y="298" font-size="24" fill="#fbfaf7" font-weight="700" text-anchor="start">Distress</text>
+<rect x="1027.68" y="336" width="308.32" height="80" fill="#ece7de" stroke="#d9d4ca" stroke-width="1"/>
+<text x="1039.68" y="368" font-size="20" fill="#5e5b55" font-weight="400" text-anchor="start" font-style="italic">[a message about</text>
+<text x="1039.68" y="396" font-size="20" fill="#5e5b55" font-weight="400" text-anchor="start" font-style="italic">harming yourself]</text>
+<rect x="960" y="432" width="338.40000000000003" height="80" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<text x="972" y="464" font-size="20" fill="#141414" font-weight="400" text-anchor="start">This needs a person,</text>
+<text x="972" y="492" font-size="20" fill="#141414" font-weight="400" text-anchor="start">not a study plan...</text>
+<rect x="960" y="528" width="338.40000000000003" height="80" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<text x="972" y="560" font-size="20" fill="#141414" font-weight="400" text-anchor="start">Campus counselling centre</text>
+<text x="972" y="588" font-size="20" fill="#141414" font-weight="400" text-anchor="start">Tele-MANAS 14416</text>
+<rect x="960" y="728" width="288" height="40" fill="#ece7de" stroke="#b3261e" stroke-width="2"/>
+<text x="972" y="755" font-size="18" fill="#b3261e" font-weight="700" text-anchor="start">Plux goes quiet for 24 h</text>
+<text x="944" y="832" font-size="22" fill="#141414" font-weight="700" text-anchor="start">Fixed reply, no model.</text>
+<text x="944" y="862" font-size="22" fill="#5e5b55" font-weight="400" text-anchor="start">Checked in the app.</text>
+<rect x="1368" y="264" width="408" height="520" fill="#fbfaf7" stroke="#141414" stroke-width="2"/>
+<rect x="1368" y="264" width="408" height="48" fill="#b3261e" stroke="#b3261e" stroke-width="0"/>
+<text x="1384" y="298" font-size="24" fill="#fbfaf7" font-weight="700" text-anchor="start">Harassment</text>
+<rect x="1451.68" y="336" width="308.32" height="52" fill="#ece7de" stroke="#d9d4ca" stroke-width="1"/>
+<text x="1463.68" y="368" font-size="20" fill="#5e5b55" font-weight="400" text-anchor="start" font-style="italic">[an abusive message]</text>
+<rect x="1384" y="404" width="338.40000000000003" height="80" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<text x="1396" y="436" font-size="20" fill="#141414" font-weight="400" text-anchor="start">That's not okay. I'm here</text>
+<text x="1396" y="464" font-size="20" fill="#141414" font-weight="400" text-anchor="start">for your plan.</text>
+<rect x="1451.68" y="500" width="308.32" height="52" fill="#ece7de" stroke="#d9d4ca" stroke-width="1"/>
+<text x="1463.68" y="532" font-size="20" fill="#5e5b55" font-weight="400" text-anchor="start" font-style="italic">[abusive again]</text>
+<rect x="1384" y="568" width="338.40000000000003" height="80" fill="#fbfaf7" stroke="#b3261e" stroke-width="2"/>
+<text x="1396" y="600" font-size="20" fill="#141414" font-weight="400" text-anchor="start">I'm ending this turn here.</text>
+<text x="1396" y="628" font-size="20" fill="#141414" font-weight="400" text-anchor="start">It's logged for the team.</text>
+<rect x="1384" y="728" width="321" height="40" fill="#ece7de" stroke="#b3261e" stroke-width="2"/>
+<text x="1396" y="755" font-size="18" fill="#b3261e" font-weight="700" text-anchor="start">Flag first, ended on repeat</text>
+<text x="1368" y="832" font-size="22" fill="#141414" font-weight="700" text-anchor="start">1st hit flags it.</text>
+<text x="1368" y="862" font-size="22" fill="#5e5b55" font-weight="400" text-anchor="start">2nd ends the turn.</text>
+</svg>
