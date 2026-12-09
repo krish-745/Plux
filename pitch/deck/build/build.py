@@ -48,36 +48,68 @@ def table(head, rows, us=None, right=()):
         tr += f'<tr class="{"us" if us is not None and ri in (us if isinstance(us, (list, tuple, set)) else [us]) else ""}">{tds}</tr>'
     return f'<table class="t"><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table>'
 
+def test_rows(rows):  # one headline test per data level: level · test · bar · pct · count
+    h = ''
+    for lvl, lab, v, pct, cnt in rows:
+        h += (f'<div class="faint" style="font-size:24px;letter-spacing:.04em">{lvl}</div>'
+              f'<div style="font-size:32px">{lab}</div>'
+              f'<div style="height:30px;background:var(--line);border-radius:6px;overflow:hidden"><div style="height:100%;width:{v}%;background:var(--paper);opacity:.85"></div></div>'
+              f'<div style="font-size:44px;font-weight:700;font-variant-numeric:tabular-nums">{pct}</div>'
+              f'<div class="faint" style="font-size:24px;text-align:right;font-variant-numeric:tabular-nums">{cnt}</div>')
+    return f'<div style="display:grid;grid-template-columns:auto auto 1fr auto auto;column-gap:36px;row-gap:44px;align-items:center;margin:auto 0">{h}</div>'
 def _box(x, y, w, h, txt, cls='ck', tcls='ckt'):
     return (f'<rect class="{cls}" x="{x}" y="{y}" width="{w}" height="{h}" rx="14"/>'
             f'<text class="{tcls}" x="{x + w/2}" y="{y + h/2 + 9}" text-anchor="middle">{txt}</text>')
 def _graph():
     o = ['<svg class="chalkboard" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet">']
-    # hierarchy: course > topic > skill
-    for i, (lab, txt) in enumerate([('course', 'Data Structures'), ('topic', 'Trees'), ('skill', 'Tree traversal')]):
-        y = 60 + i * 190
-        o.append(f'<text class="ckl" x="30" y="{y - 14}">{lab}</text>')
-        o.append(_box(30, y, 250, 70, txt, 'ck-lit' if i == 2 else 'ck'))
-        if i < 2:
-            o.append(f'<line class="ck-soft" x1="155" y1="{y + 70}" x2="155" y2="{y + 190}"/>'
-                     f'<text class="ckl" x="168" y="{y + 135}">part of</text>')
-    # skills needed by the goal, with weights
-    chips = [('Tree traversal', 1.0, True), ('Graph search', 0.7, False), ('Dynamic programming', 0.4, False), ('Hashing', 0.2, False)]
-    gx, gy = 840, 300
-    for i, (txt, w, lit) in enumerate(chips):
+    # each row: course (topic inside) -> skill -> goal, weighted
+    chips = [('Data Structures', 'Hashing', 'Hash maps', 1.0, True), ('Databases', 'Joins', 'SQL joins', 0.7, False),
+             ('Operating Systems', 'CPU scheduling', 'Process scheduling', 0.4, False), ('Theory of Computation', 'Regular languages', 'Regular expressions', 0.2, False)]
+    o.append('<text class="ckl" x="30" y="44">course · topic</text><text class="ckl" x="410" y="44">skill</text>')
+    gx, gy = 875, 300
+    for i, (course, topic, txt, w, lit) in enumerate(chips):
         y = 60 + i * 135
-        o.append(f'<line class="ck-need" x1="640" y1="{y + 35}" x2="{gx - 95}" y2="{gy}" style="stroke-width:{1 + w * 9:.1f}px"/>')
-        mx, my = (640 + gx - 95) / 2, (y + 35 + gy) / 2
-        o.append(f'<text class="ckw" x="{mx}" y="{my - 12}" text-anchor="middle">{w:.1f}</text>')
-        o.append(_box(380, y, 260, 70, txt, 'ck-lit' if lit else 'ck'))
-    o.append('<path class="ck-faint" d="M280 475 C 330 475, 330 95, 380 95"/>')
+        o.append(f'<rect class="ck" x="30" y="{y}" width="300" height="70" rx="14"/>'
+                 f'<text class="ckt" x="180" y="{y + 32}" text-anchor="middle">{course}</text>'
+                 f'<text class="ckl" x="180" y="{y + 58}" text-anchor="middle">{topic}</text>')
+        o.append(f'<line class="ck-soft" x1="330" y1="{y + 35}" x2="410" y2="{y + 35}"/>')
+        o.append(f'<line class="ck-need" x1="725" y1="{y + 35}" x2="{gx - 95}" y2="{gy}" style="stroke-width:{1 + w * 9:.1f}px"/>')
+        o.append(f'<text class="ckw" x="698" y="{y + 44}" text-anchor="middle">{w:.1f}</text>')
+        o.append(_box(410, y, 260, 70, txt, 'ck-lit' if lit else 'ck'))
     o.append(f'<circle class="ck-mark" cx="{gx}" cy="{gy}" r="95"/>'
              f'<text class="ckt big" x="{gx}" y="{gy - 4}" text-anchor="middle">Software</text>'
-             f'<text class="ckt big" x="{gx}" y="{gy + 34}" text-anchor="middle">job</text>'
+             f'<text class="ckt big" x="{gx}" y="{gy + 34}" text-anchor="middle">engineer</text>'
              f'<text class="ckl" x="{gx}" y="{gy + 130}" text-anchor="middle">goal · needs, weighted</text>')
     o.append('</svg>')
     return ''.join(o)
 GRAPH_SVG = _graph()
+def _ladder():  # L1 > L2 > L3 as one real branch of the CS graph, count per level on the left
+    o = ['<svg class="chalkboard" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid meet">'
+         '<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">'
+         '<path d="M0 0L10 5L0 10z" fill="var(--chalk-soft)"/></marker>'
+         '<marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">'
+         '<path d="M0 0L10 5L0 10z" fill="var(--good)"/></marker></defs>']
+    rows = [(60, '29', 'L1 · areas'), (268, '473', 'L2 · topics'), (476, '4,577', 'L3 · skills')]
+    for y, n, lab in rows:
+        o.append(f'<text class="ckt" x="10" y="{y + 40}" style="font-size:54px;font-variation-settings:\'wght\' 700">{n}</text>'
+                 f'<text class="ckl" x="12" y="{y + 76}">{lab}</text>')
+    def node(cx, y, w, txt, lit=False):
+        return _box(cx - w / 2, y, w, 64, txt, 'ck-lit' if lit else 'ck')
+    def edge(x1, y1, x2, y2, lit=False):
+        st = 'stroke:var(--good);stroke-width:3px' if lit else ''
+        return f'<line class="ck-soft" x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2 - 4}" style="{st}" marker-end="url(#{"arrg" if lit else "arr"})"/>'
+    o.append(node(400, 60, 150, 'DSA', True))
+    for cx, txt in [(262, 'Graphs'), (400, 'Hashing'), (538, 'Trees')]:
+        o.append(edge(400, 124, cx, 268, txt == 'Hashing'))
+        o.append(node(cx, 268, 116, txt, txt == 'Hashing'))
+    o.append('<text class="ckl" x="538" y="362" text-anchor="middle">+10 more</text>')
+    for cx, txt in [(315, 'Hash maps'), (490, 'Rolling hash')]:
+        o.append(edge(400, 332, cx, 476, txt == 'Hash maps'))
+        o.append(node(cx, 476, 165, txt, txt == 'Hash maps'))
+    o.append('<text class="ckl" x="490" y="570" text-anchor="middle">+1 more</text>')
+    o.append('</svg>')
+    return ''.join(o)
+LADDER_SVG = _ladder()
 
 
 SURVEY = 'Survey of 92 students at the institute, Dec 2026 · 30 interviews'
@@ -145,17 +177,10 @@ slide(f'''<div class="row grow" style="gap:var(--gap)">
 
 slide(f'''<div class="row grow" style="gap:var(--gap)">
   {tile(f"""<div class="label">How a goal reaches a skill · an example</div>{GRAPH_SVG}""", 'board', 'flex:1.5')}
-  <div class="col" style="flex:1;gap:var(--gap)">
-    {tile(stat('4,577', 'skills across 7 graphs'))}{tile(stat('88,578', 'typed links between them'))}{tile(stat('17,147', 'questions, each tied to the skills it tests'))}
-  </div></div>''', title='Every recommendation traces back to the institute’s own courses.', track='Data',
+  {tile(f"""<div class="label">The whole graph, level by level · one branch shown</div>{LADDER_SVG}""", 'board', 'flex:1')}</div>''', title='From a goal to a single skill, every link is weighted and traceable.', track='Data',
       src='seed_data/kg, 7 graphs · goal links take 4 weights; CS alone has 187 / 666 / 337 / 527')
 
-slide(f'''<div class="row grow" style="gap:var(--gap)">
-  {tile(f"""<div class="label">Answer keys that pass an independent check</div><div class="hero amber-t" style="margin-top:auto">99%</div><div class="note" style="margin-top:10px">16,973 of 17,147 questions</div>""", style='flex:1.15')}
-  <div class="col" style="flex:1.6;gap:var(--gap)">
-    <div class="row" style="flex:1;gap:var(--gap)">{tile(stat('99.5%', 'blind solvers agree with the key'), style='flex:1')}{tile(stat('96.9%', 'past-paper keys verified'), style='flex:1')}</div>
-    <div class="row" style="flex:1;gap:var(--gap)">{tile(stat('99.6%', 'have no exact duplicate'), style='flex:1')}{tile(stat('6,166', 'answer keys read by a person · 174 wrong keys caught'), style='flex:1')}</div>
-  </div></div>''', title='99% of answer keys pass an independent check.', track='Data')
+slide(f'''<div class="col grow">{tile(test_rows([('Correctness', 'Answer key passes an independent check', 99.0, '99.0%', '16,973 of 17,147'), ('Coverage', 'Goal skills with practice questions', 98.1, '98.1%', '1,727 of 1,760'), ('Grounding', 'Notes cite a real page', 99.95, '&gt;99.9%', '7,051 of 7,052'), ('Reading', 'Words read right from scanned notes', 97.5, '97.5%', '25 pages'), ('Retrieval', 'Right skill found in top 5', 90.5, '90.5%', '42 queries')]) + '<div class="note" style="margin-top:auto;padding-top:22px;border-top:1px solid var(--line)">Five of 21 tests shown. All 21 are in the appendix.</div>', style='flex:1')}</div>''', title='We check every answer key and every note before a student sees them.', track='Data')
 
 slide(f'''<div class="row grow" style="gap:var(--gap)">
   {tile(f"""<div class="label">Predicts a later graded test · 748 students · 0.5 = chance</div><div style="flex:1;margin-top:18px">{chart('hbar', {'rows': [{'label': 'Plux proof rule', 'value': 0.636, 'us': True}, {'label': 'Our old score rule', 'value': 0.571}, {'label': '70% right after 3 answers', 'value': 0.558}, {'label': 'Textbook rule', 'value': 0.554}], 'min': 0.5, 'max': 0.66, 'dec': 3, 'labelW': 340, 'barH': 84, 'gap': 44}, 'height:100%')}</div>""", style='flex:1')}

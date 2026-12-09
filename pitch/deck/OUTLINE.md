@@ -178,15 +178,16 @@ Speakers: **S1** = Speaker 1, **S2** = Speaker 2. Times are cumulative. "Stage" 
 - **Q&A → A15 (OCR conditions), A38 (privacy).**
 
 #### 8 · Data · 2:25–2:48 · S2 · tracker: Data
-- **Title:** Every recommendation traces back to the institute's own courses: 4,577 skills, 88,578 links.
-- **Stage:** left, a **board tile** (chalk drawing, labelled "an example"): Course → Topic → Skill stacked on the left (chalk-stroked boxes, "part of" chalk-soft lines); four skill chips in the middle, one lit pistachio (proven); a Goal node on the right ringed amber; four "needs" lines from the skills to the goal at thicknesses for weights 1.0 / 0.7 / 0.4 / 0.2, each weight written on its line. Right, three solid stat tiles: **4,577** skills across 7 graphs · **88,578** typed links between them · **17,147** questions, each tied to the skills it tests.
+- **Title:** From a goal to a single skill, every link is weighted and traceable.
+- **Stage:** left, a **board tile** (chalk drawing, labelled "an example"): four rows, each one path left to right: a course box with its topic underneath (Data Structures · Hashing, Databases · Joins, Operating Systems · CPU scheduling, Theory of Computation · Regular languages), a short line to its skill chip (Hash maps lit pistachio, SQL joins, Process scheduling, Regular expressions), then a "needs" line into a Goal node ("Software engineer", ringed amber) at thicknesses for weights 1.0 / 0.7 / 0.4 / 0.2, each weight written beside its skill. Right, a second board tile: one real branch of the CS graph drawn as a tree, DSA (L1) → Graphs, Hashing, Trees, then "+10 more" under Trees (L2) → Hash maps, Rolling hash, +1 more (L3), the DSA → Hashing → Hash maps path lit pistachio with arrows; each level carries its total on the left: **29** L1 areas · **473** L2 topics · **4,577** L3 skills.
 - **Say:** "We split every course into topics and skills, then tied each goal to the skills it needs, weighted. So 'software job' isn't a vibe. In CS it's 527 heavy links and 187 light ones."
 - **Data:** VERIFIED (seed_data/kg). Weights {0.2, 0.4, 0.7, 1.0}; CS counts 187 / 666 / 337 / 527.
-- **Source line:** seed_data/kg, 7 graphs · skill names in the drawing are illustrative.
+- **Source line:** seed_data/kg, 7 graphs · skill names and weights in the drawing are illustrative.
 - **Q&A → A9, A10.**
 
 #### 9 · Data quality · 2:48–3:10 · S2 · tracker: Data
-- **Title:** We took machine-checked answer keys from 14% to 75% in five days.
+- **Title:** We check every answer key and every note before a student sees them.
+- **Stage (deck slide 13):** one solid tile, five independent checks out of 21: Correctness · answer key passes an independent check 99.0% (16,973 of 17,147); Coverage · goal skills with practice questions 98.1% (1,727 of 1,760); Grounding · notes cite a real page >99.9% (7,051 of 7,052); Reading · words read right from scanned notes 97.5% (25 pages); Retrieval · right skill found in top 5 90.5% (42 queries). Note line: "Five of 21 tests shown. All 21 are in the appendix." Under 30 seconds.
 - **Stage:** one amber line over 62 releases (x: 1, 10, 20, 30, 38, 40, 50, 53, 58, 62; y: 14.2, 29.8, 47.5, 55.3, 60.5, 62.6, 72.0, 73.8, 73.8, 74.5 %), end labelled "74.5%". **No x-axis word "release"** (it collided with the last tick); put "release" in the unit line. Under it, three small tiles: **Develop** (bank grew 7,588 → 17,147), **Measure** (two blind solvers must agree with the key; code recomputes every generated answer), **Improve** (shape failures fell 2,429 → 1,603; disagreements go to a person).
 - **Say:** "We didn't trust our own questions. Two blind solvers have to agree with the key, and code recomputes every generated answer. When they disagree on a past paper, a person decides."
 - **Don't say:** "6,000 human-reviewed" unless the team exports the local ratings (red flag).
