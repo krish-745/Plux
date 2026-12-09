@@ -1,0 +1,22 @@
+/* v3 token contract. Every v3 component colours itself ONLY from these names, so it always belongs to the
+   ground it sits on. Lane A (system) may retune the values; nobody renames or adds colour literals elsewhere.
+   --ink       primary text / primary stroke on this ground
+   --ink-2     secondary text (72%)        --ink-3  tertiary / axis text (48%)
+   --hair      hairline rules and guides   --mute   neutral marks: baselines, "others", the past
+   --accent    Plux. One thing per slide.  --good   proven / passed (pistachio)   --bad  failed / broke (brick)
+   --stock     a matte surface that IS a product object (card, key, window chrome), never a layout box
+   --stock-rim its 1px rim                 --shadow its contact shadow
+   --ground    the slide's own ground colour (for knock-outs, gaps between marks) */
+.slide { --ink: #f4efe6; --ink-2: rgb(244 239 230 / .72); --ink-3: rgb(244 239 230 / .48); --hair: rgb(244 239 230 / .14);
+  --mute: #8a8178; --accent: #d8a25e; --good: #bed599; --bad: #f0a08c;
+  --stock: #2e2721; --stock-rim: rgb(255 240 220 / .10); --shadow: 0 1px 0 rgb(255 240 220 / .06) inset, 0 18px 40px -18px rgb(0 0 0 / .7);
+  --ground: #181410; }
+/* Then: chalk on the product's Chalkboard sky. Strokes are chalk, accent is amber chalk. */
+.slide.era-then { --ink: #eef2e8; --ink-2: rgb(238 242 232 / .70); --ink-3: rgb(238 242 232 / .42); --hair: rgb(238 242 232 / .16);
+  --mute: #7f9a8b; --accent: #e3b36e; --stock: #22302a; --stock-rim: rgb(220 245 230 / .10); --ground: #101c17; }
+/* Now: the product's Walnut desk. Matte paper and walnut stock. */
+.slide.era-now { --ground: #181410; }
+/* Next: the product's ASCII light on near-black (chalk → paper → light). */
+.slide.era-next { --ink: #f2efe9; --mute: #77716a; --stock: #1d1b19; --stock-rim: rgb(255 255 255 / .09); --ground: #0f0e0d; }
+/* Appendix: reference material. Flat product ground, no sky, no glow. */
+.slide.appx { --ground: #1e1e1e; --stock: #2b2b2a; --stock-rim: rgb(255 255 255 / .08); --mute: #8a8784; }

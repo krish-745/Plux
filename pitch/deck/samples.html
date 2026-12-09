@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Plux deck samples</title>
+<style>
+@font-face { font-family: 'Allo'; src: url('assets/AlloVariable.woff2') format('woff2-variations'), url('assets/AlloVariable.woff2') format('woff2'); font-weight: 100 900; font-display: block; }
+@font-face { font-family: 'Virgil'; src: url('assets/Virgil.woff2') format('woff2'); font-display: block; }
+:root {
+  /* Product tokens (base.css, look-desk.css, look-ascii.css) */
+  --paper: #f4f1ec; --paper-rgb: 244 241 236; --ink: #21180f; --amber: #d8a25e; --pis: #bed599;
+  --desk: #15110d; --stock: #2a2826; --stock-up: #33302d; --stock-sunk: #1e1c1b;
+  --slate: #1b211e; --chalk: #ece8dc; --chalk-soft: rgb(236 232 220 / 0.62); --chalk-faint: rgb(236 232 220 / 0.3);
+  --soft: rgb(var(--paper-rgb) / 0.72); --faint: rgb(var(--paper-rgb) / 0.48); --hair: rgb(var(--paper-rgb) / 0.1);
+  --rim: linear-gradient(180deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.04) 42%, rgb(255 255 255 / 0.02));
+  --raised: 0 0 0 1px rgb(0 0 0 / 0.42), 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 28px -12px rgb(0 0 0 / 0.7);
+  --key: inset 0 1px 0 rgb(255 255 255 / 0.6), inset 0 -2px 0 rgb(0 0 0 / 0.1), 0 0 0 1px rgb(0 0 0 / 0.42), 0 1px 1px rgb(0 0 0 / 0.3), 0 30px 60px -24px rgb(0 0 0 / 0.9);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #0a0806; }
+body { font-family: 'Allo', ui-sans-serif, system-ui, sans-serif; color: var(--paper); font-variation-settings: 'opsz' 14, 'ROND' 40; font-weight: 420; -webkit-font-smoothing: antialiased; }
+.slide { width: 1920px; height: 1080px; position: relative; overflow: hidden; padding: 84px 112px 60px; display: flex; flex-direction: column; margin: 0 auto 40px; break-after: page; isolation: isolate; }
+@media print { .slide { margin: 0; } @page { size: 1920px 1080px; margin: 0; } }
+.head h1 { font-size: 60px; line-height: 1.07; max-width: 1400px; text-wrap: balance; font-weight: 700; font-variation-settings: 'opsz' 32, 'ROND' 60; letter-spacing: -0.022em; }
+.sub { font-size: 28px; color: var(--soft); margin-top: 18px; }
+.body { flex: 1; min-height: 0; margin-top: 56px; display: flex; flex-direction: column; }
+.bleed .body { margin-top: 0; }
+.foot { display: flex; justify-content: flex-end; gap: 18px; font-size: 17px; color: var(--faint); margin-top: 24px; font-feature-settings: 'tnum'; }
+.foot .mark b { color: var(--amber); font-weight: 700; }
+.row { display: flex; } .col { display: flex; flex-direction: column; } .grow { flex: 1; min-height: 0; }
+.lab { font-size: 20px; font-weight: 640; font-variation-settings: 'opsz' 12, 'ROND' 60; color: var(--faint); letter-spacing: 0.01em; }
+.ic { flex: none; display: block; }
+
+/* ── THEN: chalk on slate ─────────────────────────────── */
+.era-then { background: var(--slate); color: var(--chalk); }
+.era-then::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(70% 60% at 30% 30%, rgb(255 255 255 / 0.05), transparent 70%), radial-gradient(120% 100% at 50% 50%, transparent 55%, rgb(0 0 0 / 0.45));
+}
+.era-then::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .5; mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.era-then .head h1 { color: var(--chalk); }
+.era-then .foot { color: var(--chalk-faint); }
+.hand { font-family: 'Virgil', 'Allo', sans-serif; color: var(--chalk); filter: url(#chalky); }
+.chalk { filter: url(#chalky); }
+.chalk .ck { fill: none; stroke: var(--chalk); stroke-width: 3.5; stroke-linejoin: round; }
+.chalk .ck-thin { fill: none; stroke: var(--chalk-soft); stroke-width: 2.5; stroke-linecap: round; }
+.chalk .ck-dash { fill: none; stroke: var(--chalk-faint); stroke-width: 3; stroke-dasharray: 8 9; }
+.chalk .ck-x { fill: none; stroke: var(--amber); stroke-width: 4.5; stroke-linecap: round; opacity: .92; }
+.chalk-mascot { filter: url(#chalky); }
+.chalk-mascot path { stroke: var(--chalk); stroke-width: 5; stroke-linejoin: round; }
+.chalk-mascot path:first-child { stroke: var(--amber); }
+.opener-then { flex: 1; display: flex; align-items: center; gap: 110px; padding-left: 40px; }
+.op-word { font-size: 260px; line-height: .9; letter-spacing: -0.01em; }
+.op-line { font-size: 44px; margin-top: 24px; }
+.opener-then .op-line { color: var(--chalk-soft); }
+.n-hand { font-size: 150px; line-height: 1; }
+.amber-chalk { color: var(--amber); }
+.cap-hand { font-size: 34px; color: var(--chalk-soft); }
+.quote-hand { font-size: 84px; line-height: 1.1; }
+.cap-chalk { font-size: 24px; color: var(--chalk-faint); font-weight: 640; }
+.strike-chalk { position: relative; color: var(--chalk-soft); }
+.strike-chalk::after { content: ''; position: absolute; left: -6%; right: -6%; top: 52%; height: 5px; background: var(--amber); border-radius: 3px; transform: rotate(-4deg); }
+
+/* ── NOW: the Night desk ──────────────────────────────── */
+.era-now { background: var(--desk); }
+.era-now::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: var(--toner, none); background-size: 256px 256px; }
+.era-now::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(120% 90% at 50% 30%, transparent 40%, rgb(0 0 0 / 0.55)); }
+.paper-card { background: var(--paper); color: var(--ink); border-radius: 26px; box-shadow: var(--key); position: relative;
+  background-image: linear-gradient(180deg, rgb(255 255 255 / .35), rgb(255 255 255 / 0) 40%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23p)'/%3E%3C/svg%3E"); }
+.pc-lab { font-size: 22px; font-weight: 640; font-variation-settings: 'opsz' 12, 'ROND' 60; color: rgb(33 24 15 / .6); }
+.pc-num { font-size: 300px; font-weight: 800; font-variation-settings: 'opsz' 32, 'ROND' 75; letter-spacing: -0.05em; line-height: .86; font-feature-settings: 'tnum'; margin-top: 28px; }
+.pc-foot { font-size: 26px; color: rgb(33 24 15 / .66); margin-top: 22px; }
+.stock { border: 1px solid transparent; border-radius: 26px; background: linear-gradient(var(--stock-up), var(--stock)) padding-box, var(--rim) border-box; box-shadow: var(--raised); }
+.stock .lab { margin-bottom: 4px; }
+
+/* The product's own top nav: bare icon tiles, the place you're on is a lit square with its name */
+.topnav { position: absolute; top: 70px; right: 104px; z-index: 3; }
+.topnav ul { display: flex; gap: 6px; list-style: none; }
+.tn { display: inline-flex; align-items: center; gap: 12px; height: 56px; padding: 0 17px; border-radius: 18px; color: rgb(var(--paper-rgb) / .42); }
+.tn.on { color: var(--paper); border: 1px solid transparent; background: linear-gradient(var(--stock-up), var(--stock)) padding-box, var(--rim) border-box; box-shadow: var(--raised); padding-right: 22px; }
+.tn.on .ic { color: var(--amber); }
+.tn b { font-size: 21px; font-weight: 700; font-variation-settings: 'opsz' 12, 'ROND' 60; letter-spacing: .1px; }
+.era-now .head h1 { max-width: 1050px; }
+
+.opener-now { flex: 1; display: flex; align-items: center; gap: 120px; padding-left: 60px; }
+.app-tile { width: 460px; height: 460px; border-radius: 22.4%; background: var(--paper); box-shadow: var(--key); display: grid; place-items: center; transform: rotate(-3deg); }
+.app-tile img { width: 70%; filter: brightness(0) saturate(100%) invert(9%) sepia(16%) saturate(1500%) hue-rotate(350deg); }
+.app-tile::after { content: ''; }
+.now-word { font-family: 'Allo'; font-size: 240px; font-weight: 800; font-variation-settings: 'opsz' 32, 'ROND' 75; letter-spacing: -0.045em; line-height: .9; }
+.now-line { color: var(--soft); font-size: 42px; }
+
+.dq-card { flex: none; width: 700px; padding: 54px 60px 50px; transform: rotate(-1.6deg); }
+.stamp { position: absolute; right: 50px; bottom: 46px; width: 132px; height: 132px; border-radius: 50%; border: 4px solid #b9782f; color: #b9782f; display: grid; place-items: center; transform: rotate(12deg); opacity: .85; }
+.stamp span { position: absolute; bottom: 18px; font-size: 17px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.stamp .ic { margin-top: -18px; }
+.bare-list { flex: 1; display: flex; flex-direction: column; }
+.bare-row { display: grid; grid-template-columns: 56px 270px 1fr; align-items: center; gap: 28px; padding: 30px 0; border-top: 1px solid var(--hair); }
+.bare-row:last-child { border-bottom: 1px solid var(--hair); }
+.soft-ic { color: var(--amber); }
+.br-num { font-size: 84px; font-weight: 800; font-variation-settings: 'opsz' 32, 'ROND' 75; letter-spacing: -0.04em; line-height: 1; font-feature-settings: 'tnum'; }
+.br-cap { font-size: 30px; font-weight: 640; }
+.br-sub { font-size: 24px; color: var(--faint); margin-top: 4px; }
+
+/* old → new: the old way is chalk on a slate strip, the new way is paper */
+.on-row { display: grid; grid-template-columns: 300px 400px 90px 400px 1fr; align-items: center; gap: 20px; }
+.on-what { font-size: 30px; font-weight: 700; font-variation-settings: 'opsz' 32, 'ROND' 60; }
+.slate-strip { height: 190px; border-radius: 22px; background: var(--slate); box-shadow: inset 0 2px 6px rgb(0 0 0 / .6), inset 0 0 0 1px rgb(0 0 0 / .4), 0 1px 0 rgb(255 255 255 / .05); padding: 26px 34px; display: flex; flex-direction: column; justify-content: space-between; position: relative; }
+.on-oldname { font-size: 28px; color: var(--chalk-soft); }
+.on-old { font-size: 92px; line-height: 1; position: relative; display: inline-block; align-self: flex-start; color: var(--chalk-soft); }
+.on-old::after { content: ''; position: absolute; left: -4%; right: -4%; top: 50%; height: 6px; border-radius: 3px; background: var(--chalk); opacity: .8; transform: rotate(-5deg); }
+.on-arrow { color: var(--amber); display: grid; place-items: center; }
+.on-arrow .ic { transform: rotate(0deg); }
+.on-new { height: 190px; padding: 26px 34px; display: flex; flex-direction: column; justify-content: space-between; }
+.on-newv { font-size: 104px; font-weight: 800; font-variation-settings: 'opsz' 32, 'ROND' 75; letter-spacing: -0.045em; line-height: .9; font-feature-settings: 'tnum'; }
+.on-why { font-size: 25px; color: var(--soft); line-height: 1.35; padding-left: 20px; max-width: 420px; }
+
+/* bento: each tile is one claim from the title, sized by its weight; paper marks the headline claim */
+.bento2 { flex: 1; display: grid; grid-template-columns: 560px 1fr 1fr; grid-template-rows: 1.15fr 1fr; gap: 22px; }
+.bento2 > * { padding: 38px 42px; display: flex; flex-direction: column; min-height: 0; }
+.b-laptop { grid-row: span 2; }
+.b-cost { grid-column: span 2; transform: none; }
+.b-head { display: flex; align-items: center; gap: 14px; font-size: 26px; font-weight: 700; color: var(--soft); }
+.b-head .ic { color: var(--amber); }
+.b-big { font-size: 130px; font-weight: 800; font-variation-settings: 'opsz' 32, 'ROND' 75; letter-spacing: -0.045em; line-height: .9; margin-top: auto; }
+.b-big small { font-size: .38em; letter-spacing: -0.01em; color: var(--soft); margin-left: 8px; }
+.b-cap { font-size: 24px; color: var(--soft); margin-top: 14px; }
+.laptop { margin: 34px 0 30px; }
+.lt-screen { border-radius: 18px 18px 4px 4px; background: #0f0c09; border: 10px solid #3a3836; border-bottom-width: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; }
+.lt-row { display: flex; align-items: center; gap: 14px; font-size: 22px; font-weight: 640; color: var(--paper); padding: 10px 14px; border-radius: 12px; background: rgb(255 255 255 / .05); }
+.lt-row .ic { color: var(--amber); }
+.lt-base { height: 18px; margin: 0 -26px; border-radius: 3px 3px 14px 14px; background: linear-gradient(#4a4744, #2c2a28); box-shadow: 0 10px 20px -8px rgb(0 0 0 / .8); }
+.b-cost .pc-num { margin-top: 18px; }
+.half-cent { width: 170px; height: 170px; border-radius: 50%; position: relative; background: conic-gradient(#c8873e 0 50%, transparent 0); box-shadow: inset 0 0 0 4px #b9782f; display: grid; place-items: center; }
+.half-cent::before { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 4px dashed rgb(33 24 15 / .25); clip-path: inset(0 0 0 50%); }
+.half-cent span { font-size: 64px; font-weight: 800; color: var(--ink); position: relative; }
+.turns { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; }
+.turns i { width: 15px; height: 15px; border-radius: 50%; background: #c8873e; opacity: .8; }
+.runs { display: flex; flex-direction: column; gap: 14px; margin-top: auto; }
+.run { display: grid; grid-template-columns: 80px 1fr; align-items: center; font-size: 20px; color: var(--faint); font-weight: 640; }
+.strip { display: flex; gap: 5px; height: 38px; }
+.strip i { flex: 1; border-radius: 7px; }
+.strip .b1 { background: var(--amber); } .strip .b2 { background: var(--pis); } .strip .b3 { background: #96c5f9; }
+.lat { margin-top: 18px; }
+.lat-bar { position: relative; height: 10px; border-radius: 5px; background: var(--stock-sunk); box-shadow: inset 0 1px 2px rgb(0 0 0 / .6); margin: 34px 0 6px; }
+.lat-bar i { position: absolute; top: -9px; width: 4px; height: 28px; border-radius: 2px; background: var(--amber); }
+.lat-bar i.p95 { background: var(--faint); }
+.lat-bar b { position: absolute; bottom: 34px; left: 50%; translate: -50% 0; white-space: nowrap; font-size: 17px; color: var(--faint); font-weight: 640; }
+
+/* proof ladder: the real card states, laid on the desk, no frame around them */
+.ladder { flex: 1; display: grid; grid-template-columns: 250px 1fr 250px 1fr 250px 1fr 250px; grid-template-rows: auto 1fr; column-gap: 12px; row-gap: 34px; align-items: center; }
+.ld-row, .ld-low { display: contents; }
+.st { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.st img { width: 250px; display: block; border-radius: 28px; box-shadow: 0 0 0 1px rgb(0 0 0 / .4), 0 26px 50px -22px rgb(0 0 0 / .9); }
+.st-name { font-size: 26px; font-weight: 700; color: var(--soft); }
+.st-proven .st-name { color: #96c5f9; } .st-advanced .st-name { color: var(--amber); }
+.st-arr { display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 21px; line-height: 1.3; color: var(--soft); text-align: center; padding-top: 30px; }
+.st-arr svg { width: 100%; height: 20px; overflow: visible; }
+.st-arr path { fill: none; stroke: var(--amber); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.ld-claim, .ld-shaky { display: flex; align-items: center; gap: 30px; align-self: start; }
+.ld-claim { grid-column: 1 / span 3; }
+.ld-shaky { grid-column: 4 / span 4; justify-self: start; margin-left: 40px; }
+.ld-claim .st img, .ld-shaky .st img { width: 190px; }
+.ld-claim .st-claimed img { opacity: .8; }
+.ld-claim p, .ld-shaky p { font-size: 23px; color: var(--faint); max-width: 300px; line-height: 1.35; }
+.ld-loop { display: flex; flex-direction: column; gap: 60px; font-size: 20px; color: var(--soft); text-align: right; }
+
+/* four speeds: rings on the desk, one callout per ring */
+.loopstage { position: relative; flex: 1; margin-top: -20px; }
+.rings { position: absolute; inset: 0; overflow: visible; }
+.rings circle { fill: none; stroke-width: 3; }
+.rings .leader { fill: none; stroke-width: 2; stroke-dasharray: 2 7; stroke-linecap: round; }
+.rings .knot { stroke: var(--desk); stroke-width: 4; }
+.core { position: absolute; left: 848px; top: 360px; translate: -50% -50%; width: 120px; height: 120px; border-radius: 27px; background: var(--paper); box-shadow: var(--key); display: grid; place-items: center; }
+.core img { width: 74%; filter: brightness(0) saturate(100%) invert(9%) sepia(16%) saturate(1500%) hue-rotate(350deg); }
+.call { position: absolute; width: 400px; padding: 24px 30px 26px; }
+.call-k { display: flex; align-items: center; gap: 12px; font-size: 23px; font-weight: 700; color: var(--soft); }
+.call-k i { width: 12px; height: 12px; border-radius: 50%; }
+.call-n { font-size: 76px; font-weight: 800; font-variation-settings: 'opsz' 32, 'ROND' 75; letter-spacing: -0.04em; line-height: 1; margin-top: 14px; font-feature-settings: 'tnum'; }
+.call-c { font-size: 21px; color: var(--faint); margin-top: 8px; line-height: 1.3; }
+
+/* ── NEXT: develop (ASCII toner) ──────────────────────── */
+.era-next { background: #0c0a08; }
+.era-next::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: var(--toner-next, none); background-size: 256px 256px; }
+.era-next .head h1 { max-width: 1300px; }
+.opener-next { flex: 1; display: flex; align-items: center; gap: 90px; padding-left: 10px; }
+.next-line { color: var(--faint); font-size: 42px; margin-top: 18px; }
+canvas { display: block; }
+.nx { gap: 72px; }
+.nx-col { flex: 1; display: flex; flex-direction: column; border-top: 1px solid var(--hair); padding-top: 34px; }
+.nx-col canvas { margin: 0 0 24px -6px; }
+.nx-t { font-size: 40px; font-weight: 700; font-variation-settings: 'opsz' 32, 'ROND' 60; line-height: 1.1; margin-top: 10px; }
+.nx-n { font-size: 104px; font-weight: 800; font-variation-settings: 'opsz' 32, 'ROND' 75; letter-spacing: -0.045em; line-height: 1; margin-top: 34px; font-feature-settings: 'tnum'; }
+.nx-c { font-size: 22px; color: var(--faint); margin-top: 10px; line-height: 1.3; }
+.nx-fix { margin-top: auto; font-size: 25px; line-height: 1.35; color: var(--paper); padding-top: 26px; }
+.nx-fix span { display: block; font-size: 18px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--amber); margin-bottom: 8px; }
+
+/* ── key page: the three materials side by side ───────── */
+.era-sys { padding: 0; }
+.era-sys .foot { position: absolute; right: 112px; bottom: 60px; }
+.sys { flex: 1; display: grid; grid-template-columns: 1fr 1fr 1fr; height: 1080px; }
+.sys-col { position: relative; padding: 110px 70px 90px; display: flex; flex-direction: column; isolation: isolate; overflow: hidden; }
+.sys-col.era-then { background: var(--slate); }
+.sys-col.era-now { background: var(--desk); }
+.sys-col.era-next { background: #0c0a08; }
+.era-tag { font-size: 22px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--amber); }
+.sys-name { font-size: 64px; font-weight: 700; font-variation-settings: 'opsz' 32, 'ROND' 60; letter-spacing: -0.02em; margin-top: 14px; }
+.sys-col.era-then .sys-name { font-family: 'Virgil'; font-weight: 400; filter: url(#chalky); }
+.sys-rule { font-size: 26px; line-height: 1.4; color: var(--soft); margin-top: 20px; max-width: 470px; }
+.sys-demo { margin-top: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 26px; }
+.big-hand { font-size: 96px; }
+.sys-demo .strike-chalk { font-size: 64px; }
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute"><filter id="chalky" x="-5%" y="-5%" width="110%" height="110%">
+  <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="3" result="n"/>
+  <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.25" result="holes"/>
+  <feComposite in="SourceGraphic" in2="holes" operator="in" result="grain"/>
+  <feTurbulence type="turbulence" baseFrequency=".04" numOctaves="2" seed="7" result="w"/>
+  <feDisplacementMap in="grain" in2="w" scale="2.4"/>
+</filter></svg>
+<section class="slide era-sys bleed"><div class="body"><div class="sys">
+  <div class="sys-col era-then"><div class="era-tag">Then</div><div class="sys-name">Chalk</div>
+    <div class="sys-rule">The old way, drawn by hand on slate. Struck out when it fails. Virgil, the board's own hand.</div>
+    <div class="sys-demo"><span class="hand big-hand">plan v1</span><span class="hand strike-chalk">dropped</span></div></div>
+  <div class="sys-col era-now"><div class="era-tag">Now</div><div class="sys-name">Paper on the desk</div>
+    <div class="sys-rule">What Plux does today. Paper for the one thing you act on, card stock for context, amber for now.</div>
+    <div class="sys-demo"><div class="paper-card" style="padding:28px 34px;transform:rotate(-1.2deg)"><div class="pc-lab">Proven</div><div class="pc-num" style="font-size:96px">3.3%</div></div><div class="stock" style="padding:22px 26px"><div class="lab">Context</div><div style="font-size:34px;font-weight:700">card stock</div></div></div></div>
+  <div class="sys-col era-next"><div class="era-tag">Next</div><div class="sys-name">Develop</div>
+    <div class="sys-rule">What isn't true yet is still dither. It develops into ink when it ships. The product's own ASCII toner.</div>
+    <div class="sys-demo"><canvas class="ascii-text" data-text="soon" data-h="210"></canvas></div></div>
+</div></div><footer class="foot"><span class="mark">{<b>plux</b>}</span><span>Key</span></footer></section>
+<section class="slide era-then bleed"><div class="body"><div class="opener-then"><svg class="chalk-mascot" style="height:520px;width:520px" xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640"><defs></defs><g transform="translate(-19.818 7.472) scale(0.99823)"><path fill="none" d="M582.74 157.13C583.11 159.07 583.43 160.83 583.57 162.84C584.51 177.66 585.45 192.48 586.39 207.3C587.27 216.75 589.4 212.22 593.73 218.48C595.84 221.52 596.07 224.88 596.4 228.44C597.11 239.6 597.82 250.75 598.53 261.91C598.54 264.15 598.69 266.12 598 268.31C594.77 278.45 581.56 281.45 574.37 273.54C571.32 270.19 570.94 266.31 570.52 262.01C569.83 251.01 569.14 240.02 568.45 229.03C568.38 225.03 568.54 221.54 571.04 218.17C572.47 216.25 575.03 215.08 575.83 212.79C576.29 211.46 575.79 209.72 575.74 208.36C574.9 195.38 574.06 182.39 573.22 169.41C573.16 168.01 572.66 166.38 573.14 164.98C574.38 161.39 579.66 158.9 582.74 157.13Z"/><path fill="none" fill-rule="evenodd" d="M338.86 88.36C427.2 99.37 515.55 110.39 603.89 121.41C605.82 121.75 607.87 121.85 609.65 122.75C614.73 125.32 616.6 131.89 613.21 136.57C612.14 138.04 610.46 138.99 609.06 140.07C597.98 148.54 586.89 157.01 575.81 165.48C573.81 166.96 571.79 168.49 569.83 169.96C556.74 179.91 543.66 189.85 530.58 199.8C529.1 200.96 527.88 202.06 526.55 203.38C541.75 224.84 551.83 249.77 554.75 275.98C555.19 279.92 555.22 283.93 555.49 287.89C555.49 322.9 555.49 357.9 555.49 392.91C554.06 414.52 549.35 435.42 539.73 454.94C523.52 487.79 494.51 513.75 460.78 527.53C445.14 533.92 428.23 537.02 411.49 538.15C364.15 538.15 316.81 538.15 269.48 538.15C252.14 536.97 234.65 533.75 218.53 526.96C162.08 503.16 128.02 451.88 125.17 391.16C125.17 356.82 125.17 322.48 125.17 288.14C127.19 262.68 130.29 250.14 140.15 226.62C138.82 225.67 137.47 224.81 136.1 223.94C115.06 211.56 94.02 199.18 72.98 186.8C71.12 185.66 68.74 184.65 67.41 182.83C64.37 178.68 66.03 172.7 70.05 169.89C72.01 168.53 74.65 167.95 76.88 167.19C161.31 141.18 245.74 115.18 330.17 89.17C333.33 88.3 335.59 88.11 338.86 88.36ZM158.08 313.46C157.72 323.59 157.36 333.71 157 343.83C157.56 357.83 158.64 371.98 163.28 385.35C178.47 429.06 223.56 447.51 265.94 453.85C280.54 456.03 295.33 456.5 309.93 457.86C327.73 458.14 345.53 458.42 363.33 458.69C368.39 458.04 373.6 458.18 378.75 457.79C385.16 457.3 391.6 456.63 397.98 455.77C421.67 452.58 445.75 444.99 464.96 430.42C485.22 415.06 496.49 392.03 499.79 367.15C500.94 358.42 501.17 349.65 501.53 340.87C502.88 308.46 499.8 278.24 476.32 253.65C456 232.36 415.78 215.54 386.22 220.35C376.68 221.9 367.63 225.73 358.85 229.6C353.81 231.82 348.72 234.39 343.28 235.51C341.17 235.94 339.01 235.99 336.88 236.25C335.57 236.41 334.31 236.83 332.98 236.84C331.33 236.85 329.71 236.42 328.1 236.15C308.67 232.98 294.83 219.5 274.35 216.61C263.51 215.08 252.59 216.46 241.98 218.74C214.69 224.6 187.1 239.25 172.45 263.89C162.91 279.93 160.45 295.38 158.08 313.46Z"/><path fill="none" d="M240.52 244.52C255.21 241.33 269.27 251.26 271.74 266.01C272.95 273.3 271.95 281.07 271.54 288.4C271.16 294.97 271.36 301.73 269.94 308.19C267.15 320.98 257.28 332.17 244.25 334.97C229.46 338.14 215.82 327.86 213.32 313.22C212.16 306.4 213.07 299.22 213.48 292.35C213.89 285.29 213.65 278.01 215.13 271.05C217.82 258.46 227.75 247.29 240.52 244.52ZM392.01 248.51C408.43 245.46 425.36 256.41 429.62 272.56C431.76 280.66 430.31 289.03 430 297.26C429.53 309.57 429.78 322.54 420.25 331.73C416.1 335.74 411.2 338.2 405.56 339.35C389.62 342.57 373.37 332.21 368.25 316.98C365.22 307.99 367.2 294.85 367.74 285.38C367.97 281.27 367.8 277.04 368.52 272.97C370.68 260.84 379.69 250.79 392.01 248.51Z"/></g></svg>
+<div><div class="hand op-word">Then</div>
+  <div class="hand op-line">How students plan today.</div></div></div></div><footer class="foot"><span class="mark">{<b>plux</b>}</span><span>2</span></footer></section>
+<section class="slide era-then "><header class="head"><h1>Two in three students dropped a study plan.</h1></header><div class="body"><div class="row grow" style="gap:90px;align-items:center">
+  <div class="col" style="gap:26px">
+    <svg class="chalk" viewBox="0 0 960 360" width="960"><rect class="ck" x="30" y="30" width="64" height="78" rx="6"/><path class="ck-thin" d="M42 52h40M42 68h32M42 84h36"/><path class="ck-x" d="M24 26L100 114M100 28L26 112"/><rect class="ck" x="122" y="30" width="64" height="78" rx="6"/><path class="ck-thin" d="M134 52h40M134 68h32M134 84h36"/><path class="ck-x" d="M116 26L192 114M192 28L118 112"/><rect class="ck" x="214" y="30" width="64" height="78" rx="6"/><path class="ck-thin" d="M226 52h40M226 68h32M226 84h36"/><path class="ck-x" d="M208 26L284 114M284 28L210 112"/><rect class="ck" x="306" y="30" width="64" height="78" rx="6"/><path class="ck-thin" d="M318 52h40M318 68h32M318 84h36"/><path class="ck-x" d="M300 26L376 114M376 28L302 112"/><rect class="ck" x="398" y="30" width="64" height="78" rx="6"/><path class="ck-thin" d="M410 52h40M410 68h32M410 84h36"/><path class="ck-x" d="M392 26L468 114M468 28L394 112"/><rect class="ck" x="490" y="30" width="64" height="78" rx="6"/><path class="ck-thin" d="M502 52h40M502 68h32M502 84h36"/><path class="ck-x" d="M484 26L560 114M560 28L486 112"/><rect class="ck" x="582" y="30" width="64" height="78" rx="6"/><path class="ck-thin" d="M594 52h40M594 68h32M594 84h36"/><path class="ck-x" d="M576 26L652 114M652 28L578 112"/><rect class="ck" x="674" y="30" width="64" height="78" rx="6"/><path class="ck-thin" d="M686 52h40M686 68h32M686 84h36"/><path class="ck-x" d="M668 26L744 114M744 28L670 112"/><rect class="ck" x="766" y="30" width="64" height="78" rx="6"/><path class="ck-thin" d="M778 52h40M778 68h32M778 84h36"/><path class="ck-x" d="M760 26L836 114M836 28L762 112"/><rect class="ck" x="858" y="30" width="64" height="78" rx="6"/><path class="ck-thin" d="M870 52h40M870 68h32M870 84h36"/><path class="ck-x" d="M852 26L928 114M928 28L854 112"/><rect class="ck" x="30" y="142" width="64" height="78" rx="6"/><path class="ck-thin" d="M42 164h40M42 180h32M42 196h36"/><path class="ck-x" d="M24 138L100 226M100 140L26 224"/><rect class="ck" x="122" y="142" width="64" height="78" rx="6"/><path class="ck-thin" d="M134 164h40M134 180h32M134 196h36"/><path class="ck-x" d="M116 138L192 226M192 140L118 224"/><rect class="ck" x="214" y="142" width="64" height="78" rx="6"/><path class="ck-thin" d="M226 164h40M226 180h32M226 196h36"/><path class="ck-x" d="M208 138L284 226M284 140L210 224"/><rect class="ck" x="306" y="142" width="64" height="78" rx="6"/><path class="ck-thin" d="M318 164h40M318 180h32M318 196h36"/><path class="ck-x" d="M300 138L376 226M376 140L302 224"/><rect class="ck" x="398" y="142" width="64" height="78" rx="6"/><path class="ck-thin" d="M410 164h40M410 180h32M410 196h36"/><path class="ck-x" d="M392 138L468 226M468 140L394 224"/><rect class="ck" x="490" y="142" width="64" height="78" rx="6"/><path class="ck-thin" d="M502 164h40M502 180h32M502 196h36"/><path class="ck-x" d="M484 138L560 226M560 140L486 224"/><rect class="ck" x="582" y="142" width="64" height="78" rx="6"/><path class="ck-thin" d="M594 164h40M594 180h32M594 196h36"/><path class="ck-x" d="M576 138L652 226M652 140L578 224"/><rect class="ck" x="674" y="142" width="64" height="78" rx="6"/><path class="ck-thin" d="M686 164h40M686 180h32M686 196h36"/><path class="ck-x" d="M668 138L744 226M744 140L670 224"/><rect class="ck" x="766" y="142" width="64" height="78" rx="6"/><path class="ck-thin" d="M778 164h40M778 180h32M778 196h36"/><path class="ck-x" d="M760 138L836 226M836 140L762 224"/><rect class="ck" x="858" y="142" width="64" height="78" rx="6"/><path class="ck-thin" d="M870 164h40M870 180h32M870 196h36"/><path class="ck-x" d="M852 138L928 226M928 140L854 224"/><rect class="ck" x="30" y="254" width="64" height="78" rx="6"/><path class="ck-thin" d="M42 276h40M42 292h32M42 308h36"/><path class="ck-x" d="M24 250L100 338M100 252L26 336"/><rect class="ck" x="122" y="254" width="64" height="78" rx="6"/><path class="ck-thin" d="M134 276h40M134 292h32M134 308h36"/><rect class="ck" x="214" y="254" width="64" height="78" rx="6"/><path class="ck-thin" d="M226 276h40M226 292h32M226 308h36"/><rect class="ck" x="306" y="254" width="64" height="78" rx="6"/><path class="ck-thin" d="M318 276h40M318 292h32M318 308h36"/><rect class="ck" x="398" y="254" width="64" height="78" rx="6"/><path class="ck-thin" d="M410 276h40M410 292h32M410 308h36"/><rect class="ck" x="490" y="254" width="64" height="78" rx="6"/><path class="ck-thin" d="M502 276h40M502 292h32M502 308h36"/><rect class="ck" x="582" y="254" width="64" height="78" rx="6"/><path class="ck-thin" d="M594 276h40M594 292h32M594 308h36"/><rect class="ck-dash" x="674" y="254" width="64" height="78" rx="6"/><rect class="ck-dash" x="766" y="254" width="64" height="78" rx="6"/><rect class="ck-dash" x="858" y="254" width="64" height="78" rx="6"/></svg>
+    <div class="row" style="gap:64px;margin-top:10px">
+      <div><div class="hand n-hand">27</div><div class="hand cap-hand">of 30 made a plan</div></div>
+      <div><div class="hand n-hand amber-chalk">21</div><div class="hand cap-hand">dropped it</div></div>
+    </div></div>
+  <div class="col" style="flex:1;gap:22px">
+    <div class="hand quote-hand">“I’m hoping<br>for the best.”</div>
+    <div class="cap-chalk">Third-year student, on placement prep</div></div>
+</div></div><footer class="foot"><span class="mark">{<b>plux</b>}</span><span>3</span></footer></section>
+<section class="slide era-now bleed"><div class="body"><div class="opener-now"><div class="app-tile"><img src="assets/brand/mascot.svg" alt=""></div>
+  <div><div class="op-word now-word">Now</div><div class="op-line now-line">One plan, updated at four speeds.</div></div></div></div><footer class="foot"><span class="mark">{<b>plux</b>}</span><span>4</span></footer></section>
+<section class="slide era-now "><nav class="topnav"><ul><li><span class="tn"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.25V17.75A7.5 2.75 0 0 0 19.5 17.75V6.25"/><path d="M4.5 12A7.5 2.75 0 0 0 19.5 12"/><ellipse cx="12" cy="6.25" rx="7.5" ry="2.75"/></svg>
+</span></li><li><span class="tn"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21C4 17.7 7.6 15 12 15C16.4 15 20 17.7 20 21"/></svg>
+</span></li><li><span class="tn on"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18.93 8A8 8 0 1 0 20 12"/><path d="M18.93 3.75V8H14.75"/></svg>
+<b>Adaptation</b></span></li><li><span class="tn"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21L5 5.5C5 4.557 5 4.086 5.293 3.793C5.586 3.5 6.057 3.5 7 3.5L14.5 3.5C16.621 3.5 17.682 3.5 17.875 3.966C18.068 4.432 17.318 5.182 15.818 6.682C15.197 7.303 14.886 7.614 14.886 8C14.886 8.386 15.197 8.697 15.818 9.318C17.318 10.818 18.068 11.568 17.875 12.034C17.682 12.5 16.621 12.5 14.5 12.5L5 12.5"/></svg>
+</span></li><li><span class="tn"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 18H21.5"/><path d="M6.5 18A5.5 5.5 0 0 1 17.5 18"/><path d="M12 4V7"/><path d="M5 11L3.5 9.5"/><path d="M19 11L20.5 9.5"/></svg>
+</span></li><li><span class="tn"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5L18.5 2.5C19.443 2.5 19.914 2.5 20.207 2.793C20.5 3.086 20.5 3.557 20.5 4.5L20.5 8C20.5 8.943 20.5 9.414 20.207 9.707C19.914 10 19.443 10 18.5 10L5.5 10C4.557 10 4.086 10 3.793 9.707C3.5 9.414 3.5 8.943 3.5 8L3.5 4.5C3.5 3.557 3.5 3.086 3.793 2.793C4.086 2.5 4.557 2.5 5.5 2.5Z"/><path d="M12 14L18.5 14C19.443 14 19.914 14 20.207 14.293C20.5 14.586 20.5 15.057 20.5 16L20.5 19.5C20.5 20.443 20.5 20.914 20.207 21.207C19.914 21.5 19.443 21.5 18.5 21.5L5.5 21.5C4.557 21.5 4.086 21.5 3.793 21.207C3.5 20.914 3.5 20.443 3.5 19.5L3.5 16C3.5 15.057 3.5 14.586 3.793 14.293C4.086 14 4.557 14 5.5 14Z"/><path d="M7 6.25H10"/><path d="M7 17.75H10"/></svg>
+</span></li><li><span class="tn"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5L14.5 3.5C16.621 3.5 17.682 3.5 18.341 4.159C19 4.818 19 5.879 19 8L19 16C19 18.121 19 19.182 18.341 19.841C17.682 20.5 16.621 20.5 14.5 20.5L9.5 20.5C7.379 20.5 6.318 20.5 5.659 19.841C5 19.182 5 18.121 5 16L5 8C5 5.879 5 4.818 5.659 4.159C6.318 3.5 7.379 3.5 9.5 3.5Z"/><path d="M5 9.25L6.75 7.5L8.5 9.25L10.25 7.5L12 9.25L13.75 7.5L15.5 9.25L17.25 7.5L19 9.25"/></svg>
+</span></li></ul></nav><header class="head"><h1>Plux updates one plan at four speeds, from every answer to every semester.</h1></header><div class="body"><div class="loopstage"><svg class="rings" viewBox="0 0 1696 720" width="1696" height="720"><circle cx="848" cy="360" r="305" style="stroke:rgb(244 241 236 / .5)"/><circle cx="848" cy="360" r="235" style="stroke:var(--paper)"/><circle cx="848" cy="360" r="165" style="stroke:var(--pis)"/><circle cx="848" cy="360" r="95" style="stroke:var(--amber)"/><path class="leader" d="M943 360 L1250 395" style="stroke:var(--amber)"/><circle class="knot" cx="943" cy="360" r="9" style="fill:var(--amber)"/><path class="leader" d="M971 250 L1200 135" style="stroke:var(--pis)"/><circle class="knot" cx="971" cy="250" r="9" style="fill:var(--pis)"/><path class="leader" d="M635 261 L470 225" style="stroke:var(--paper)"/><circle class="knot" cx="635" cy="261" r="9" style="fill:var(--paper)"/><path class="leader" d="M579 503 L470 565" style="stroke:rgb(244 241 236 / .5)"/><circle class="knot" cx="579" cy="503" r="9" style="fill:rgb(244 241 236 / .5)"/></svg><div class="core"><img src="assets/brand/mascot.svg" alt=""></div><div class="stock call" style="left:1250px;top:300px"><div class="call-k"><i style="background:var(--amber)"></i>Every answer</div><div class="call-n">70%</div><div class="call-c">chance of success the next question aims for</div></div><div class="stock call" style="left:1200px;top:40px"><div class="call-k"><i style="background:var(--pis)"></i>Every proof</div><div class="call-n">3.3%</div><div class="call-c">of badges didn’t hold up</div></div><div class="stock call" style="left:70px;top:130px"><div class="call-k"><i style="background:var(--paper)"></i>Every week</div><div class="call-n">29 → 21</div><div class="call-c">sessions a week when free hours halved</div></div><div class="stock call" style="left:70px;top:470px"><div class="call-k"><i style="background:rgb(244 241 236 / .5)"></i>Every semester</div><div class="call-n">169/169</div><div class="call-c">plans pass every institute rule</div></div></div></div><footer class="foot"><span class="mark">{<b>plux</b>}</span><span>5</span></footer></section>
+<section class="slide era-now "><nav class="topnav"><ul><li><span class="tn on"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.25V17.75A7.5 2.75 0 0 0 19.5 17.75V6.25"/><path d="M4.5 12A7.5 2.75 0 0 0 19.5 12"/><ellipse cx="12" cy="6.25" rx="7.5" ry="2.75"/></svg>
+<b>Data</b></span></li><li><span class="tn"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21C4 17.7 7.6 15 12 15C16.4 15 20 17.7 20 21"/></svg>
+</span></li><li><span class="tn"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18.93 8A8 8 0 1 0 20 12"/><path d="M18.93 3.75V8H14.75"/></svg>
+</span></li><li><span class="tn"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21L5 5.5C5 4.557 5 4.086 5.293 3.793C5.586 3.5 6.057 3.5 7 3.5L14.5 3.5C16.621 3.5 17.682 3.5 17.875 3.966C18.068 4.432 17.318 5.182 15.818 6.682C15.197 7.303 14.886 7.614 14.886 8C14.886 8.386 15.197 8.697 15.818 9.318C17.318 10.818 18.068 11.568 17.875 12.034C17.682 12.5 16.621 12.5 14.5 12.5L5 12.5"/></svg>
+</span></li><li><span class="tn"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 18H21.5"/><path d="M6.5 18A5.5 5.5 0 0 1 17.5 18"/><path d="M12 4V7"/><path d="M5 11L3.5 9.5"/><path d="M19 11L20.5 9.5"/></svg>
+</span></li><li><span class="tn"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5L18.5 2.5C19.443 2.5 19.914 2.5 20.207 2.793C20.5 3.086 20.5 3.557 20.5 4.5L20.5 8C20.5 8.943 20.5 9.414 20.207 9.707C19.914 10 19.443 10 18.5 10L5.5 10C4.557 10 4.086 10 3.793 9.707C3.5 9.414 3.5 8.943 3.5 8L3.5 4.5C3.5 3.557 3.5 3.086 3.793 2.793C4.086 2.5 4.557 2.5 5.5 2.5Z"/><path d="M12 14L18.5 14C19.443 14 19.914 14 20.207 14.293C20.5 14.586 20.5 15.057 20.5 16L20.5 19.5C20.5 20.443 20.5 20.914 20.207 21.207C19.914 21.5 19.443 21.5 18.5 21.5L5.5 21.5C4.557 21.5 4.086 21.5 3.793 21.207C3.5 20.914 3.5 20.443 3.5 19.5L3.5 16C3.5 15.057 3.5 14.586 3.793 14.293C4.086 14 4.557 14 5.5 14Z"/><path d="M7 6.25H10"/><path d="M7 17.75H10"/></svg>
+</span></li><li><span class="tn"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5L14.5 3.5C16.621 3.5 17.682 3.5 18.341 4.159C19 4.818 19 5.879 19 8L19 16C19 18.121 19 19.182 18.341 19.841C17.682 20.5 16.621 20.5 14.5 20.5L9.5 20.5C7.379 20.5 6.318 20.5 5.659 19.841C5 19.182 5 18.121 5 16L5 8C5 5.879 5 4.818 5.659 4.159C6.318 3.5 7.379 3.5 9.5 3.5Z"/><path d="M5 9.25L6.75 7.5L8.5 9.25L10.25 7.5L12 9.25L13.75 7.5L15.5 9.25L17.25 7.5L19 9.25"/></svg>
+</span></li></ul></nav><header class="head"><h1>99% of answer keys pass an independent check.</h1></header><div class="body"><div class="row grow" style="gap:110px;align-items:center">
+  <div class="paper-card dq-card"><div class="pc-lab">Answer keys that pass an independent check</div>
+    <div class="pc-num">99%</div><div class="pc-foot">16,973 of 17,147 questions</div>
+    <div class="stamp"><svg xmlns="http://www.w3.org/2000/svg" width="54" height="54" class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5L8.086 16.086C8.752 16.752 9.086 17.086 9.5 17.086C9.914 17.086 10.248 16.752 10.914 16.086L19.5 7.5"/></svg>
+<span>checked</span></div></div>
+  <div class="bare-list"><div class="bare-row"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" class="ic soft-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5L8.086 16.086C8.752 16.752 9.086 17.086 9.5 17.086C9.914 17.086 10.248 16.752 10.914 16.086L19.5 7.5"/></svg>
+<div class="br-num">99.5%</div>
+  <div class="br-txt"><div class="br-cap">Blind solvers agree with the key</div><div class="br-sub">They never saw it</div></div></div><div class="bare-row"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" class="ic soft-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3 5V18.5C7 18 10 18.5 12 20C14 18.5 17 18 21 18.5V5C17 4.5 14 5 12 6.5Z"/><path d="M12 6.5V20"/></svg>
+<div class="br-num">96.9%</div>
+  <div class="br-txt"><div class="br-cap">Past-paper keys verified</div><div class="br-sub">Against the official answers</div></div></div><div class="bare-row"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" class="ic soft-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3L15.5 3C17.621 3 18.682 3 19.341 3.659C20 4.318 20 5.379 20 7.5L20 17"/><path d="M9.5 7.5L11 7.5C13.121 7.5 14.182 7.5 14.841 8.159C15.5 8.818 15.5 9.879 15.5 12L15.5 16.75C15.5 18.871 15.5 19.932 14.841 20.591C14.182 21.25 13.121 21.25 11 21.25L8 21.25C5.879 21.25 4.818 21.25 4.159 20.591C3.5 19.932 3.5 18.871 3.5 16.75L3.5 12C3.5 9.879 3.5 8.818 4.159 8.159C4.818 7.5 5.879 7.5 8 7.5Z"/></svg>
+<div class="br-num">99.6%</div>
+  <div class="br-txt"><div class="br-cap">Have no exact duplicate</div><div class="br-sub">Across 17,147 questions</div></div></div><div class="bare-row"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" class="ic soft-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21C4 17.7 7.6 15 12 15C16.4 15 20 17.7 20 21"/></svg>
+<div class="br-num">6,166</div>
+  <div class="br-txt"><div class="br-cap">Keys read by a person</div><div class="br-sub">174 wrong keys caught</div></div></div></div>
+</div></div><footer class="foot"><span class="mark">{<b>plux</b>}</span><span>6</span></footer></section>
+<section class="slide era-now "><nav class="topnav"><ul><li><span class="tn"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.25V17.75A7.5 2.75 0 0 0 19.5 17.75V6.25"/><path d="M4.5 12A7.5 2.75 0 0 0 19.5 12"/><ellipse cx="12" cy="6.25" rx="7.5" ry="2.75"/></svg>
+</span></li><li><span class="tn"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21C4 17.7 7.6 15 12 15C16.4 15 20 17.7 20 21"/></svg>
+</span></li><li><span class="tn"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18.93 8A8 8 0 1 0 20 12"/><path d="M18.93 3.75V8H14.75"/></svg>
+</span></li><li><span class="tn on"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21L5 5.5C5 4.557 5 4.086 5.293 3.793C5.586 3.5 6.057 3.5 7 3.5L14.5 3.5C16.621 3.5 17.682 3.5 17.875 3.966C18.068 4.432 17.318 5.182 15.818 6.682C15.197 7.303 14.886 7.614 14.886 8C14.886 8.386 15.197 8.697 15.818 9.318C17.318 10.818 18.068 11.568 17.875 12.034C17.682 12.5 16.621 12.5 14.5 12.5L5 12.5"/></svg>
+<b>Mastery</b></span></li><li><span class="tn"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 18H21.5"/><path d="M6.5 18A5.5 5.5 0 0 1 17.5 18"/><path d="M12 4V7"/><path d="M5 11L3.5 9.5"/><path d="M19 11L20.5 9.5"/></svg>
+</span></li><li><span class="tn"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5L18.5 2.5C19.443 2.5 19.914 2.5 20.207 2.793C20.5 3.086 20.5 3.557 20.5 4.5L20.5 8C20.5 8.943 20.5 9.414 20.207 9.707C19.914 10 19.443 10 18.5 10L5.5 10C4.557 10 4.086 10 3.793 9.707C3.5 9.414 3.5 8.943 3.5 8L3.5 4.5C3.5 3.557 3.5 3.086 3.793 2.793C4.086 2.5 4.557 2.5 5.5 2.5Z"/><path d="M12 14L18.5 14C19.443 14 19.914 14 20.207 14.293C20.5 14.586 20.5 15.057 20.5 16L20.5 19.5C20.5 20.443 20.5 20.914 20.207 21.207C19.914 21.5 19.443 21.5 18.5 21.5L5.5 21.5C4.557 21.5 4.086 21.5 3.793 21.207C3.5 20.914 3.5 20.443 3.5 19.5L3.5 16C3.5 15.057 3.5 14.586 3.793 14.293C4.086 14 4.557 14 5.5 14Z"/><path d="M7 6.25H10"/><path d="M7 17.75H10"/></svg>
+</span></li><li><span class="tn"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5L14.5 3.5C16.621 3.5 17.682 3.5 18.341 4.159C19 4.818 19 5.879 19 8L19 16C19 18.121 19 19.182 18.341 19.841C17.682 20.5 16.621 20.5 14.5 20.5L9.5 20.5C7.379 20.5 6.318 20.5 5.659 19.841C5 19.182 5 18.121 5 16L5 8C5 5.879 5 4.818 5.659 4.159C6.318 3.5 7.379 3.5 9.5 3.5Z"/><path d="M5 9.25L6.75 7.5L8.5 9.25L10.25 7.5L12 9.25L13.75 7.5L15.5 9.25L17.25 7.5L19 9.25"/></svg>
+</span></li></ul></nav><header class="head"><h1>We replaced our own first ideas after testing them on real students.</h1></header><div class="body"><div class="col grow" style="gap:26px;justify-content:center">
+  <div class="lab" style="font-size:22px">Prediction error on real student answers · lower is better</div><div class="on-row"><div class="on-what">Review schedule</div>
+  <div class="slate-strip"><div class="hand on-oldname">Fixed ladder</div><div class="hand on-old">0.645</div></div>
+  <div class="on-arrow"><svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20"/><path d="M14 6L18.586 10.586C19.252 11.252 19.586 11.586 19.586 12C19.586 12.414 19.252 12.748 18.586 13.414L14 18"/></svg>
+</div>
+  <div class="paper-card on-new"><div class="pc-lab">Memory model</div><div class="on-newv">0.551</div></div>
+  <div class="on-why">Won in our own simulator, came last on real data.</div></div><div class="on-row"><div class="on-what">Next-question picker</div>
+  <div class="slate-strip"><div class="hand on-oldname">Old opener</div><div class="hand on-old">0.440</div></div>
+  <div class="on-arrow"><svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20"/><path d="M14 6L18.586 10.586C19.252 11.252 19.586 11.586 19.586 12C19.586 12.414 19.252 12.748 18.586 13.414L14 18"/></svg>
+</div>
+  <div class="paper-card on-new"><div class="pc-lab">Ability model</div><div class="on-newv">0.429</div></div>
+  <div class="on-why">Its hand-over fired on 14 of 299,566 answers.</div></div><div class="on-row"><div class="on-what">New-question difficulty</div>
+  <div class="slate-strip"><div class="hand on-oldname">Nightly reset</div><div class="hand on-old">0.475</div></div>
+  <div class="on-arrow"><svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20"/><path d="M14 6L18.586 10.586C19.252 11.252 19.586 11.586 19.586 12C19.586 12.414 19.252 12.748 18.586 13.414L14 18"/></svg>
+</div>
+  <div class="paper-card on-new"><div class="pc-lab">Whole-bank anchor</div><div class="on-newv">0.440</div></div>
+  <div class="on-why">The reset erased what each new question had learned.</div></div></div></div><footer class="foot"><span class="mark">{<b>plux</b>}</span><span>7</span></footer></section>
+<section class="slide era-now "><nav class="topnav"><ul><li><span class="tn"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.25V17.75A7.5 2.75 0 0 0 19.5 17.75V6.25"/><path d="M4.5 12A7.5 2.75 0 0 0 19.5 12"/><ellipse cx="12" cy="6.25" rx="7.5" ry="2.75"/></svg>
+</span></li><li><span class="tn"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21C4 17.7 7.6 15 12 15C16.4 15 20 17.7 20 21"/></svg>
+</span></li><li><span class="tn"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18.93 8A8 8 0 1 0 20 12"/><path d="M18.93 3.75V8H14.75"/></svg>
+</span></li><li><span class="tn"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21L5 5.5C5 4.557 5 4.086 5.293 3.793C5.586 3.5 6.057 3.5 7 3.5L14.5 3.5C16.621 3.5 17.682 3.5 17.875 3.966C18.068 4.432 17.318 5.182 15.818 6.682C15.197 7.303 14.886 7.614 14.886 8C14.886 8.386 15.197 8.697 15.818 9.318C17.318 10.818 18.068 11.568 17.875 12.034C17.682 12.5 16.621 12.5 14.5 12.5L5 12.5"/></svg>
+</span></li><li><span class="tn"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 18H21.5"/><path d="M6.5 18A5.5 5.5 0 0 1 17.5 18"/><path d="M12 4V7"/><path d="M5 11L3.5 9.5"/><path d="M19 11L20.5 9.5"/></svg>
+</span></li><li><span class="tn on"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5L18.5 2.5C19.443 2.5 19.914 2.5 20.207 2.793C20.5 3.086 20.5 3.557 20.5 4.5L20.5 8C20.5 8.943 20.5 9.414 20.207 9.707C19.914 10 19.443 10 18.5 10L5.5 10C4.557 10 4.086 10 3.793 9.707C3.5 9.414 3.5 8.943 3.5 8L3.5 4.5C3.5 3.557 3.5 3.086 3.793 2.793C4.086 2.5 4.557 2.5 5.5 2.5Z"/><path d="M12 14L18.5 14C19.443 14 19.914 14 20.207 14.293C20.5 14.586 20.5 15.057 20.5 16L20.5 19.5C20.5 20.443 20.5 20.914 20.207 21.207C19.914 21.5 19.443 21.5 18.5 21.5L5.5 21.5C4.557 21.5 4.086 21.5 3.793 21.207C3.5 20.914 3.5 20.443 3.5 19.5L3.5 16C3.5 15.057 3.5 14.586 3.793 14.293C4.086 14 4.557 14 5.5 14Z"/><path d="M7 6.25H10"/><path d="M7 17.75H10"/></svg>
+<b>Engineering</b></span></li><li><span class="tn"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5L14.5 3.5C16.621 3.5 17.682 3.5 18.341 4.159C19 4.818 19 5.879 19 8L19 16C19 18.121 19 19.182 18.341 19.841C17.682 20.5 16.621 20.5 14.5 20.5L9.5 20.5C7.379 20.5 6.318 20.5 5.659 19.841C5 19.182 5 18.121 5 16L5 8C5 5.879 5 4.818 5.659 4.159C6.318 3.5 7.379 3.5 9.5 3.5Z"/><path d="M5 9.25L6.75 7.5L8.5 9.25L10.25 7.5L12 9.25L13.75 7.5L15.5 9.25L17.25 7.5L19 9.25"/></svg>
+</span></li></ul></nav><header class="head"><h1>Plux runs on one laptop, costs half a cent a turn, and gives the same plan every time.</h1></header><div class="body"><div class="bento2">
+  <div class="stock b-laptop"><div class="b-head"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5L18.5 2.5C19.443 2.5 19.914 2.5 20.207 2.793C20.5 3.086 20.5 3.557 20.5 4.5L20.5 8C20.5 8.943 20.5 9.414 20.207 9.707C19.914 10 19.443 10 18.5 10L5.5 10C4.557 10 4.086 10 3.793 9.707C3.5 9.414 3.5 8.943 3.5 8L3.5 4.5C3.5 3.557 3.5 3.086 3.793 2.793C4.086 2.5 4.557 2.5 5.5 2.5Z"/><path d="M12 14L18.5 14C19.443 14 19.914 14 20.207 14.293C20.5 14.586 20.5 15.057 20.5 16L20.5 19.5C20.5 20.443 20.5 20.914 20.207 21.207C19.914 21.5 19.443 21.5 18.5 21.5L5.5 21.5C4.557 21.5 4.086 21.5 3.793 21.207C3.5 20.914 3.5 20.443 3.5 19.5L3.5 16C3.5 15.057 3.5 14.586 3.793 14.293C4.086 14 4.557 14 5.5 14Z"/><path d="M7 6.25H10"/><path d="M7 17.75H10"/></svg>
+<span>One laptop</span></div>
+    <div class="laptop"><div class="lt-screen"><div class="lt-row"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3C12.6 8.4 15.6 11.4 21 12C15.6 12.6 12.6 15.6 12 21C11.4 15.6 8.4 12.6 3 12C8.4 11.4 11.4 8.4 12 3Z"/></svg>
+<span>Agent</span></div><div class="lt-row"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="18" r="2.5"/><path d="M8 18H15.5A3.25 3.25 0 0 0 15.5 11.5H8.5A3.25 3.25 0 0 1 8.5 5H16"/><circle cx="18.5" cy="5" r="2.5"/></svg>
+<span>Solver + verifier</span></div><div class="lt-row"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18.93 8A8 8 0 1 0 20 12"/><path d="M18.93 3.75V8H14.75"/></svg>
+<span>Learning engine</span></div><div class="lt-row"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.25V17.75A7.5 2.75 0 0 0 19.5 17.75V6.25"/><path d="M4.5 12A7.5 2.75 0 0 0 19.5 12"/><ellipse cx="12" cy="6.25" rx="7.5" ry="2.75"/></svg>
+<span>Postgres, the only store</span></div></div><div class="lt-base"></div></div>
+    <div class="b-big">0 <small>GPUs</small></div><div class="b-cap">One docker compose up runs all of it.</div></div>
+  <div class="paper-card b-cost"><div class="row" style="justify-content:space-between;align-items:flex-start">
+      <div><div class="pc-lab">Cost per real agent turn</div><div class="pc-num" style="font-size:200px">$0.0052</div></div>
+      <div class="half-cent"><span>½¢</span></div></div>
+    <div class="turns"><i style="--d:0"></i><i style="--d:1"></i><i style="--d:2"></i><i style="--d:3"></i><i style="--d:4"></i><i style="--d:5"></i><i style="--d:6"></i><i style="--d:7"></i><i style="--d:8"></i><i style="--d:9"></i><i style="--d:10"></i><i style="--d:11"></i><i style="--d:12"></i><i style="--d:13"></i><i style="--d:14"></i><i style="--d:15"></i><i style="--d:16"></i><i style="--d:17"></i><i style="--d:18"></i><i style="--d:19"></i><i style="--d:20"></i><i style="--d:21"></i><i style="--d:22"></i><i style="--d:23"></i><i style="--d:24"></i><i style="--d:25"></i><i style="--d:26"></i><i style="--d:27"></i><i style="--d:28"></i><i style="--d:29"></i><i style="--d:30"></i><i style="--d:31"></i><i style="--d:32"></i><i style="--d:33"></i><i style="--d:34"></i><i style="--d:35"></i><i style="--d:36"></i><i style="--d:37"></i><i style="--d:38"></i><i style="--d:39"></i><i style="--d:40"></i><i style="--d:41"></i><i style="--d:42"></i><i style="--d:43"></i><i style="--d:44"></i><i style="--d:45"></i><i style="--d:46"></i><i style="--d:47"></i><i style="--d:48"></i><i style="--d:49"></i><i style="--d:50"></i><i style="--d:51"></i><i style="--d:52"></i><i style="--d:53"></i><i style="--d:54"></i><i style="--d:55"></i><i style="--d:56"></i><i style="--d:57"></i><i style="--d:58"></i><i style="--d:59"></i><i style="--d:60"></i><i style="--d:61"></i><i style="--d:62"></i><i style="--d:63"></i><i style="--d:64"></i><i style="--d:65"></i><i style="--d:66"></i><i style="--d:67"></i><i style="--d:68"></i><i style="--d:69"></i><i style="--d:70"></i><i style="--d:71"></i><i style="--d:72"></i><i style="--d:73"></i><i style="--d:74"></i><i style="--d:75"></i><i style="--d:76"></i><i style="--d:77"></i><i style="--d:78"></i><i style="--d:79"></i><i style="--d:80"></i><i style="--d:81"></i><i style="--d:82"></i><i style="--d:83"></i><i style="--d:84"></i><i style="--d:85"></i><i style="--d:86"></i><i style="--d:87"></i></div><div class="pc-foot">88 real turns. $0.46 in total.</div></div>
+  <div class="stock b-same"><div class="b-head"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10.5L15 10.5C17.121 10.5 18.182 10.5 18.841 11.159C19.5 11.818 19.5 12.879 19.5 15L19.5 17C19.5 19.121 19.5 20.182 18.841 20.841C18.182 21.5 17.121 21.5 15 21.5L9 21.5C6.879 21.5 5.818 21.5 5.159 20.841C4.5 20.182 4.5 19.121 4.5 17L4.5 15C4.5 12.879 4.5 11.818 5.159 11.159C5.818 10.5 6.879 10.5 9 10.5Z"/><path d="M8 10.5V7.5A4 4 0 0 1 16 7.5V10.5"/><circle cx="12" cy="16" r="0.3"/></svg>
+<span>Same plan every time</span></div>
+    <div class="runs"><div class="run"><span>Run 1</span><div class="strip"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b1"></i><i class="b2"></i><i class="b2"></i><i class="b3"></i><i class="b1"></i></div></div><div class="run"><span>Run 2</span><div class="strip"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b1"></i><i class="b2"></i><i class="b2"></i><i class="b3"></i><i class="b1"></i></div></div></div>
+    <div class="b-cap">Byte for byte, on every re-run.</div></div>
+  <div class="stock b-fast"><div class="b-head"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 7L12 11.172C12 11.562 12 11.757 12.086 11.964C12.172 12.172 12.31 12.31 12.586 12.586L15.5 15.5"/></svg>
+<span>Fast on a laptop</span></div>
+    <div class="b-big">3.7<small>s</small></div>
+    <div class="lat"><div class="lat-bar"><i style="left:46.2%"><b>avg</b></i><i class="p95" style="left:88.8%"><b>p95 7.1 s</b></i></div></div>
+    <div class="b-cap">An average real turn.</div></div>
+</div></div><footer class="foot"><span class="mark">{<b>plux</b>}</span><span>8</span></footer></section>
+<section class="slide era-now "><nav class="topnav"><ul><li><span class="tn"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.25V17.75A7.5 2.75 0 0 0 19.5 17.75V6.25"/><path d="M4.5 12A7.5 2.75 0 0 0 19.5 12"/><ellipse cx="12" cy="6.25" rx="7.5" ry="2.75"/></svg>
+</span></li><li><span class="tn"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21C4 17.7 7.6 15 12 15C16.4 15 20 17.7 20 21"/></svg>
+</span></li><li><span class="tn"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18.93 8A8 8 0 1 0 20 12"/><path d="M18.93 3.75V8H14.75"/></svg>
+</span></li><li><span class="tn on"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21L5 5.5C5 4.557 5 4.086 5.293 3.793C5.586 3.5 6.057 3.5 7 3.5L14.5 3.5C16.621 3.5 17.682 3.5 17.875 3.966C18.068 4.432 17.318 5.182 15.818 6.682C15.197 7.303 14.886 7.614 14.886 8C14.886 8.386 15.197 8.697 15.818 9.318C17.318 10.818 18.068 11.568 17.875 12.034C17.682 12.5 16.621 12.5 14.5 12.5L5 12.5"/></svg>
+<b>Mastery</b></span></li><li><span class="tn"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 18H21.5"/><path d="M6.5 18A5.5 5.5 0 0 1 17.5 18"/><path d="M12 4V7"/><path d="M5 11L3.5 9.5"/><path d="M19 11L20.5 9.5"/></svg>
+</span></li><li><span class="tn"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5L18.5 2.5C19.443 2.5 19.914 2.5 20.207 2.793C20.5 3.086 20.5 3.557 20.5 4.5L20.5 8C20.5 8.943 20.5 9.414 20.207 9.707C19.914 10 19.443 10 18.5 10L5.5 10C4.557 10 4.086 10 3.793 9.707C3.5 9.414 3.5 8.943 3.5 8L3.5 4.5C3.5 3.557 3.5 3.086 3.793 2.793C4.086 2.5 4.557 2.5 5.5 2.5Z"/><path d="M12 14L18.5 14C19.443 14 19.914 14 20.207 14.293C20.5 14.586 20.5 15.057 20.5 16L20.5 19.5C20.5 20.443 20.5 20.914 20.207 21.207C19.914 21.5 19.443 21.5 18.5 21.5L5.5 21.5C4.557 21.5 4.086 21.5 3.793 21.207C3.5 20.914 3.5 20.443 3.5 19.5L3.5 16C3.5 15.057 3.5 14.586 3.793 14.293C4.086 14 4.557 14 5.5 14Z"/><path d="M7 6.25H10"/><path d="M7 17.75H10"/></svg>
+</span></li><li><span class="tn"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5L14.5 3.5C16.621 3.5 17.682 3.5 18.341 4.159C19 4.818 19 5.879 19 8L19 16C19 18.121 19 19.182 18.341 19.841C17.682 20.5 16.621 20.5 14.5 20.5L9.5 20.5C7.379 20.5 6.318 20.5 5.659 19.841C5 19.182 5 18.121 5 16L5 8C5 5.879 5 4.818 5.659 4.159C6.318 3.5 7.379 3.5 9.5 3.5Z"/><path d="M5 9.25L6.75 7.5L8.5 9.25L10.25 7.5L12 9.25L13.75 7.5L15.5 9.25L17.25 7.5L19 9.25"/></svg>
+</span></li></ul></nav><header class="head"><h1>A skill card stays chalk until the student proves the skill, then it turns to colour.</h1></header><div class="body"><div class="ladder">
+  <div class="ld-row"><figure class="st st-new"><div class="st-name">Not started</div><img src="assets/cards/states/new.png" alt=""></figure><div class="st-arr "><span>first answer<br>that counts</span><svg viewBox="0 0 120 20"><path d="M2 10H112M102 3L114 10L102 17"/></svg></div><figure class="st st-practising"><div class="st-name">In progress</div><img src="assets/cards/states/practising.png" alt=""></figure><div class="st-arr "><span>80% sure, two passes,<br>last answer right</span><svg viewBox="0 0 120 20"><path d="M2 10H112M102 3L114 10L102 17"/></svg></div><figure class="st st-proven"><div class="st-name">Proven</div><img src="assets/cards/states/proven.png" alt=""></figure><div class="st-arr "><span>a hard question<br>and a timed set</span><svg viewBox="0 0 120 20"><path d="M2 10H112M102 3L114 10L102 17"/></svg></div><figure class="st st-advanced"><div class="st-name">Advanced</div><img src="assets/cards/states/advanced.png" alt=""></figure></div>
+  <div class="ld-low"><div class="ld-claim"><figure class="st st-claimed"><div class="st-name">You said so</div><img src="assets/cards/states/claimed.png" alt=""></figure><p>A claim only sets the starting guess. It counts for nothing.</p></div>
+    <div class="ld-shaky"><figure class="st st-shaky"><div class="st-name">Shaky</div><img src="assets/cards/states/shaky.png" alt=""></figure><p>When a review falls due, Proven turns Shaky. Pass it and it’s Proven again; miss it and the proof starts over.</p></div></div>
+</div></div><footer class="foot"><span class="mark">{<b>plux</b>}</span><span>9</span></footer></section>
+<section class="slide era-next bleed"><div class="body"><div class="opener-next"><canvas class="ascii-img" data-src="data:image/png;base64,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" data-cols="92"></canvas>
+  <div><canvas class="ascii-text" data-text="Next" data-h="300"></canvas><div class="op-line next-line">What still slips, and where this goes.</div></div></div></div><footer class="foot"><span class="mark">{<b>plux</b>}</span><span>10</span></footer></section>
+<section class="slide era-next "><header class="head"><h1>Three things Plux still gets wrong, and what we do about each.</h1></header><div class="body"><div class="row grow nx"><div class="nx-col"><canvas class="ascii-icon" data-icon="sprout"></canvas>
+  <div class="lab">Cold start</div><div class="nx-t">Day one is a guess.</div><div class="nx-n">0.539</div><div class="nx-c">picker log loss before any answer, vs 0.540 for chance</div>
+  <div class="nx-fix"><span>Fix</span>A short placement check before the first plan.</div></div><div class="nx-col"><canvas class="ascii-icon" data-icon="cycle"></canvas>
+  <div class="lab">Forgetting</div><div class="nx-t">Some students barely forget.</div><div class="nx-n">0.551</div><div class="nx-c">memory model vs 0.544 for a flat guess</div>
+  <div class="nx-fix"><span>Fix</span>The nightly guard refuses weights that switch forgetting off.</div></div><div class="nx-col"><canvas class="ascii-icon" data-icon="scan"></canvas>
+  <div class="lab">Transcripts</div><div class="nx-t">Blurry photos break reading.</div><div class="nx-n">27.5%</div><div class="nx-c">fields read right on a heavily blurred photo</div>
+  <div class="nx-fix"><span>Fix</span>Ask for a re-take instead of guessing.</div></div></div></div><footer class="foot"><span class="mark">{<b>plux</b>}</span><span>11</span></footer></section>
+<script>
+const ICONS = {"sprout": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21.5V11\"/><path d=\"M12 11A6 6 0 0 1 19 4A6 6 0 0 1 12 11Z\"/><path d=\"M12 14.5A6 6 0 0 0 5 7.5A6 6 0 0 0 12 14.5Z\"/></svg>\n", "cycle": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18.93 8A8 8 0 1 0 20 12\"/><path d=\"M18.93 3.75V8H14.75\"/></svg>\n", "scan": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 8L3 5C3 4.057 3 3.586 3.293 3.293C3.586 3 4.057 3 5 3L8 3\"/><path d=\"M16 3L19 3C19.943 3 20.414 3 20.707 3.293C21 3.586 21 4.057 21 5L21 8\"/><path d=\"M21 16L21 19C21 19.943 21 20.414 20.707 20.707C20.414 21 19.943 21 19 21L16 21\"/><path d=\"M8 21L5 21C4.057 21 3.586 21 3.293 20.707C3 20.414 3 19.943 3 19L3 16\"/><path d=\"M8 9.5H16\"/><path d=\"M8 14.5H13\"/></svg>\n"};
+const RAMP = ' .·:-=+*#%@';
+/* The product's toner tile (DeskGround.tsx): ASCII grain set in Allo, painted once, repeated. */
+function toner(ink, seed, gain) {
+  const T = 256, CW = 8, CH = 12, c = document.createElement('canvas'); c.width = c.height = T * 2;
+  const g = c.getContext('2d'); g.scale(2, 2); g.font = '600 10px Allo'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = ink;
+  const R = ' .·:-=+*', t = 2 * Math.PI / T;
+  for (let y = 0; y < T; y += CH) for (let x = 0; x < T; x += CW) {
+    const v = .5 + .22 * Math.sin(t * (x + 2 * y) + seed) + .16 * Math.sin(t * 3 * (x - y) + seed * 2) + .1 * Math.sin(t * 5 * x + Math.sin(t * 2 * y) * 2);
+    const h = Math.sin((x * 12.9898 + y * 78.233 + seed) * 43758.5453);
+    const d = Math.min(1, Math.max(0, v * .8 + (h - Math.floor(h)) * .35 - .12));
+    const ch = R[Math.floor(d * (R.length - 1))]; if (ch === ' ') continue;
+    g.globalAlpha = (.05 + d * .11) * gain; g.fillText(ch, x + CW / 2, y + CH / 2);
+  }
+  return `url(${c.toDataURL()})`;
+}
+/* Develop: sample any picture into a grid of Allo glyphs. Cream for most, amber where the source is warm. */
+function asciify(cv, src, cols, cellW, opts = {}) {
+  const cellH = cellW * 1.5, rows = Math.round(cols * (src.height / src.width) / 1.5);
+  const o = document.createElement('canvas'); o.width = cols; o.height = rows;
+  const og = o.getContext('2d'); og.drawImage(src, 0, 0, cols, rows);
+  const px = og.getImageData(0, 0, cols, rows).data;
+  cv.width = cols * cellW * 2; cv.height = rows * cellH * 2; cv.style.width = cols * cellW + 'px'; cv.style.height = rows * cellH + 'px';
+  const g = cv.getContext('2d'); g.scale(2, 2); g.font = `700 ${cellW * 1.25}px Allo`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+    const i = (y * cols + x) * 4, r = px[i], gg = px[i + 1], b = px[i + 2], a = px[i + 3] / 255;
+    let L = ((r + gg + b) / 765) * a; if (L < .06) continue;
+    const warm = r - b > 60 && a > .5;
+    // trailing drift: a few cells spill left of the shape, thinning out (the house wind trails left)
+    const ch = RAMP[Math.min(RAMP.length - 1, Math.floor(L * (RAMP.length - 1) + .5))];
+    g.fillStyle = warm ? '#d8a25e' : (opts.ink || '#f4f1ec'); g.globalAlpha = .35 + .65 * L;
+    g.fillText(ch, x * cellW + cellW / 2, y * cellH + cellH / 2);
+    if (opts.drift && L > .5 && Math.sin(x * 91.7 + y * 37.3) > .55) {
+      for (let k = 1; k < 1 + (Math.abs(Math.sin(x * 3.1 + y * 7.7)) * 6 | 0); k++) {
+        g.globalAlpha = .45 / (k + .5); g.fillText(RAMP[2 + (k % 3)], (x - k) * cellW + cellW / 2, y * cellH + cellH / 2);
+      }
+    }
+  }
+}
+function textSource(text, h) {
+  const c = document.createElement('canvas'), g = c.getContext('2d');
+  g.font = `800 ${h}px Allo`; const w = g.measureText(text).width;
+  c.width = Math.ceil(w + h * .1); c.height = Math.ceil(h * 1.1);
+  g.font = `800 ${h}px Allo`; g.fillStyle = '#fff'; g.textBaseline = 'alphabetic'; g.fillText(text, h * .05, h * .88);
+  return c;
+}
+function iconSource(name, px) {
+  return new Promise(res => {
+    const svg = ICONS[name].replace('stroke="currentColor"', 'stroke="#d8a25e"').replace('width="24" height="24"', `width="${px}" height="${px}"`);
+    const im = new Image(); im.onload = () => res(im); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  });
+}
+document.fonts.ready.then(async () => {
+  document.querySelectorAll('.era-now').forEach(s => s.style.setProperty('--toner', toner('#f6f0e4', 1.7, 1)));
+  const tn = toner('#d8a25e', 4.2, 1.6);
+  document.querySelectorAll('.era-next').forEach(s => s.style.setProperty('--toner-next', tn));
+  for (const cv of document.querySelectorAll('canvas.ascii-text')) {
+    const h = +cv.dataset.h, src = textSource(cv.dataset.text, 200), cellW = h / 34, rows = h / (cellW * 1.5);
+    asciify(cv, src, Math.round(rows * 1.5 * src.width / src.height), cellW, { drift: true });
+  }
+  for (const cv of document.querySelectorAll('canvas.ascii-img')) {
+    const im = new Image(); im.src = cv.dataset.src; await im.decode();
+    asciify(cv, im, +cv.dataset.cols, 7.4, { drift: true });
+  }
+  for (const cv of document.querySelectorAll('canvas.ascii-icon')) {
+    asciify(cv, await iconSource(cv.dataset.icon, 240), 36, 8.5, { drift: true, ink: '#d8a25e' });
+  }
+  document.body.dataset.ready = '1';
+});
+</script>
+</body></html>

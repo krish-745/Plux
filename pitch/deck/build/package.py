@@ -27,7 +27,7 @@ def run(cmd, **kw):
 def slide_meta():
     s = open(os.path.join(DECK, 'deck.html'), encoding='utf-8').read()
     out = []
-    for m in re.finditer(r'<section class="slide([^"]*)" data-n="([^"]+)">(.*?)</section>', s, re.S):
+    for m in re.finditer(r'<section class="slide([^"]*)" data-n="([^"]+)"[^>]*>(.*?)</section>', s, re.S):
         cls, n, body = m.groups()
         t = re.search(r'<h1>(.*?)</h1>', body, re.S)
         title = html.unescape(re.sub(r'<[^>]+>', ' ', t.group(1))).strip() if t else ''

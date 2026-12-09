@@ -9,7 +9,7 @@ done
 # Windows (Git Bash): Chrome needs C:/... paths, not /c/...
 HERE="$PWD"; command -v cygpath >/dev/null && HERE="$(cygpath -m "$PWD")"
 URL="file://$HERE/deck.html"; [[ "$HERE" == [A-Za-z]:* ]] && URL="file:///$HERE/deck.html"
-"$CHROME" --headless=new --disable-gpu --no-pdf-header-footer \
+"$CHROME" --headless=new --use-angle=swiftshader --enable-unsafe-swiftshader --no-pdf-header-footer \
   --virtual-time-budget=8000 --run-all-compositor-stages-before-draw \
   --print-to-pdf="$HERE/Plux_5709.pdf" "$URL" 2>/dev/null
 pdfinfo Plux_5709.pdf | grep -E "Pages|Page size"

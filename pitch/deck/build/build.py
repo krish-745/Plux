@@ -1,8 +1,8 @@
 """Builds deck/deck.html: 16 main slides + appendix. Numbers come from deck/research/facts.md only.
 Run: python3 build/build.py  (from deck/)."""
-import json, html, os
+import json, html, os, re
 
-OUT = os.path.join(os.path.dirname(__file__), '..', 'deck.html')
+OUT = os.environ.get('DECK_OUT') or os.path.join(os.path.dirname(__file__), '..', 'deck.html')
 slides = []
 RUBRIC = ['Data', 'Personalisation', 'Adaptation', 'Mastery', 'Experience', 'Engineering', 'Product']
 
@@ -11,9 +11,13 @@ def chart(kind, spec, style=''): return f'<div class="chart" data-kind="{kind}" 
 def card(name, chalk=False, h=300, extra=''):
     d = 'chalk' if chalk else 'skills'
     return f'<img class="{"chalk" if chalk else "creature"}" src="assets/cards/{d}/{name}.webp" style="height:{h}px;{extra}" alt="">'
-def tracker(on):
-    items = ''.join(f'<span class="{"on" if r == on else ""}">{r}</span>' for r in RUBRIC)
-    return f'<div class="tracker">{items}</div>'
+import sys as _s0; _s0.path.insert(0, os.path.dirname(__file__))
+import samples as SMP
+import fixes as FX
+import v3 as V3  # v3 lanes: build/v3/<lane>.py override bodies and titles by the final title
+# the approved samples: bodies, product icons, the product's top nav
+def tracker(on): return SMP.topnav(on)
+ERA = 'then'   # then = chalk on slate · now = the Night desk · next = horizon
 import sys as _sys; _sys.path.insert(0, os.path.dirname(__file__))
 from components import glass, oldnew, swap, cardflip, cardpair, mascot, chip, statrow, shot, ck_svg, ck_node, ck_line, ck_label, fig  # noqa: E402
 def window(label, note, style='', img=None, crop='top left', zoom=1.0, box=None, video=None):
@@ -22,6 +26,18 @@ def window(label, note, style='', img=None, crop='top left', zoom=1.0, box=None,
     return shot(img or '', label, note, crop, zoom, style, box=box, video=video)
 
 def slide(body, title=None, kicker=None, src='', cls='', track=None, sub=None, appx=None):
+    after = None
+    if title in SMP.BODIES and not appx:   # the approved sample layout replaces the old body
+        body = re.sub(r'<canvas class="ascii-icon"[^>]*></canvas>', '', SMP.BODIES[title]); sub = None
+    if title in FX.BODIES and not appx: body = FX.BODIES[title]; sub = None
+    if title in FX.AFTER and not appx: after = FX.AFTER[title]
+    title = FX.TITLES.get(title, title)
+    if title in V3.SKIP: return
+    if title in V3.BODIES: body = V3.BODIES[title]; sub = None
+    if title in V3.CLS: cls = cls + ' ' + V3.CLS[title]
+    if title in V3.TRACK: track = V3.TRACK[title]
+    v3after = V3.AFTER.get(title, [])
+    title = V3.TITLES.get(title, title)
     n = len(slides) + 1
     head = ''
     if kicker or title:
@@ -34,7 +50,13 @@ def slide(body, title=None, kicker=None, src='', cls='', track=None, sub=None, a
     src = ''  # data-lead hygiene rule: no source lines, file paths, versions or dates on slides
     foot = (f'<footer class="foot"><span class="src"></span>'
             f'<span class="pg"><span class="mark">{{<b>plux</b>}}</span><span>{pg}</span></span></footer>')
-    slides.append(f'<section class="slide {cls}" data-n="{pg}">{tr}{head}<div class="body">{body}</div>{foot}</section>')
+    era = 'now' if appx else ERA
+    trail = '' if appx else '<span class="trail">' + ''.join(f'<i class="{"on" if e == era else ""}">{e.title()}</i>' for e in ('then', 'now', 'next')) + '</span>'
+    nav = '' if 'opener' in cls else SMP.topnav(track)
+    foot = f'<footer class="foot">{nav}<span class="mark">{{<b>plux</b>}}{f"<small>{pg}</small>" if appx else ""}</span></footer>'
+    slides.append(f'<section class="slide era-{era} {cls}" data-n="{pg}" data-era="{era}" __PULL__>{head}<div class="body">{body}</div>{foot}</section>')
+    if after: slide(after['body'], title=after['title'], track=after.get('track'))
+    for a in v3after: slide(a['body'], title=a['title'], track=a.get('track'), cls=a.get('cls', ''), appx=(next(A) if a.get('appx') else None))
 
 def tile(inner, cls='', style=''): return f'<div class="tile {cls}" style="{style}">{inner}</div>'
 def stat(num, cap, cls='mid', unit=''):
@@ -127,10 +149,9 @@ slide(f'''<div class="col center grow" style="gap:48px">
   <div class="row" style="align-items:center;gap:56px"><img src="assets/brand/mascot.svg" style="height:300px" alt=""><img src="assets/brand/wordmark.svg" style="height:250px" alt="plux"></div>
   <div class="soft" style="font-size:30px">Team 5709 · Adobe · Inter IIT</div></div>''', cls='opener')
 
-section('Then', 'How students plan today.')
 
 slide(f'''<div class="row grow" style="gap:var(--gap)">
-  {''.join(tile(f'<div class="col center" style="flex:1;justify-content:center">{card(c, chalk=True, h=330)}</div><div class="label" style="margin:0">{pid} · synthetic profile</div><div class="display" style="font-size:44px;margin-top:6px">{a} <span class="faint">→</span> <span class="amber-t">{b}</span></div>', style='flex:1') for c, pid, a, b in [
+  {''.join(tile(f'<div class="col center" style="flex:1;justify-content:center">{card(c, chalk=True, h=330)}</div><div class="label" style="margin:0">{pid} · synthetic profile</div><div class="display hand" style="font-size:54px;margin-top:6px;font-family:Virgil">{a} <span class="faint">→</span> <span style="color:#d8a25e">{b}</span></div>', 'bare', 'flex:1;align-items:center;text-align:center') for c, pid, a, b in [
     ('search_trees', 'N01', 'Mechanical', 'software'), ('probability', 'C011', 'Economics', 'quant'), ('pitching', 'S037', 'CS', 'founder')])}
 </div>''', title='Each of these students wants something their branch doesn’t teach.',
       src='Synthetic profiles from the eval set (169 profiles, all labelled synthetic)')
@@ -140,10 +161,10 @@ slide(f'''<div class="row grow" style="gap:80px;align-items:center">
   <div class="col" style="flex:1;gap:40px">
     <div class="quote">I’m hoping for the best.</div><div class="who">Third-year student, on placement prep</div>
     <div class="note faint" style="margin-top:20px">Of the 30 we interviewed, 27 had made a plan. 21 dropped it.</div></div>
-</div>''', title='64 of 92 survey respondents dropped a study plan.', src=SURVEY + ' · coded interview records')
+</div>''', title='Two in three students dropped a study plan.', src=SURVEY + ' · coded interview records')
 
 slide(f'''<div class="row grow" style="gap:90px">
-  <div style="flex:1.6">{tile(fig('figWaffles', 'width:720px'), '', 'padding:24px')}</div>
+  <div style="flex:1.6">{tile(fig('figWaffles', 'width:760px'), 'bare', '')}</div>
   <div class="col" style="flex:1;justify-content:center;gap:28px">
     <div class="label faint" style="font-size:22px">What none of them knows</div>
     {''.join(f'<div class="display" style="font-size:40px"><span class="strike">{x}</span></div>' for x in ['Your credit cap', 'Your electives', 'Your past papers', 'Whether you learned it'])}
@@ -155,16 +176,16 @@ slide(f'''<div class="col grow" style="justify-content:center">
   {mascot(380, 'host')}</div>''', cls='deep')
 
 # ───────────────────────────────── NOW ─────────────────────────────────
-section('Now', 'One plan, updated at four speeds.')
+ERA = 'now'
 slide(f'''<div class="row grow" style="gap:var(--gap)">
   {tile(engine_svg(), 'board', 'flex:0 0 640px;padding:20px')}
   <div class="loops" style="flex:1"><div class="tile lp"><div class="k" style="color:var(--amber)">Every answer<small>seconds</small></div><div class="d">Ignores answers too fast to be real, updates ability and mastery, then picks the next question at about a 70% chance of success.</div><div class="n" style="color:var(--amber)">70%<small>target chance</small></div></div><div class="tile lp"><div class="k" style="color:var(--good)">Every proof<small>days</small></div><div class="d">Proven needs 80% confidence, two unaided passes and one fresh question. The memory model schedules reviews; two misses send a skill back to practice.</div><div class="n" style="color:var(--good)">3.3%<small>badges that didn’t hold up</small></div></div><div class="tile lp"><div class="k" style="color:var(--paper)">Every week<small>the calendar</small></div><div class="d">Splits free time between coursework and the student’s goal, and re-plans when hours, goals or courses change.</div><div class="n" style="color:var(--paper)">29 → 21<small>sessions when hours fell 8 → 4</small></div></div><div class="tile lp"><div class="k" style="color:var(--soft)">Every semester<small>the courses</small></div><div class="d">A solver picks courses that pass every institute rule, and a separate verifier checks each plan.</div><div class="n" style="color:var(--soft)">169/169<small>plans pass every rule</small></div></div></div></div>''', title='Plux updates one plan at four speeds, from every answer to every semester.',
       sub='Every night it also re-checks question difficulty, and refits the memory model only if the refit passes three checks')
 
-slide(f'''<div class="row grow">{window('Today page', 'Real product, 2×.', 'flex:1', img='assets/shots/board.png', box=(500, 190, 2870, 1150))}</div>''',
+slide(f'''<div class="row grow prod">{window('Today page', 'Real product, 2×.', 'flex:1', img='assets/shots/board.png', box=(500, 190, 2870, 1150))}</div>''',
       title='The Today page shows one next step and how it fits into tonight’s free time.', track='Experience')
 
-slide(f'''<div class="row grow">{window('Skill cards', 'Real product, 2×.', 'flex:1', img='assets/shots/cards.png', box=(180, 380, 2300, 1380))}</div>''',
+slide(f'''<div class="row grow prod">{window('Skill cards', 'Real product, 2×.', 'flex:1', img='assets/shots/cards.png', box=(180, 380, 2300, 1380))}</div>''',
       title='A skill card stays chalk until the student proves the skill, then it turns to colour.', track='Mastery')
 
 PIPE9 = '<div class="row" style="gap:18px;align-items:center;padding:8px 0;border-top:1px solid var(--chalk-faint)"><span style="flex:none;width:36px;height:36px;border-radius:50%;border:2px solid var(--chalk);display:grid;place-items:center;font-weight:700;font-size:19px;color:var(--chalk)">1</span><div style="min-width:0"><div style="font-size:24px;font-weight:680;color:var(--chalk)">Upload</div><div style="font-size:19px;color:var(--chalk-soft);line-height:1.25">PDF or photo, up to 15 MB</div></div></div><div class="row" style="gap:18px;align-items:center;padding:8px 0;border-top:1px solid var(--chalk-faint)"><span style="flex:none;width:36px;height:36px;border-radius:50%;border:2px solid var(--chalk);display:grid;place-items:center;font-weight:700;font-size:19px;color:var(--chalk)">2</span><div style="min-width:0"><div style="font-size:24px;font-weight:680;color:var(--chalk)">Read <img src="assets/brand/mascot.svg" style="height:30px;vertical-align:-4px;margin-left:6px" alt=""></div><div style="font-size:19px;color:var(--chalk-soft);line-height:1.25">The model copies only what is printed</div></div></div><div class="row" style="gap:18px;align-items:center;padding:8px 0;border-top:1px solid var(--chalk-faint)"><span style="flex:none;width:36px;height:36px;border-radius:50%;border:2px solid var(--chalk);display:grid;place-items:center;font-weight:700;font-size:19px;color:var(--chalk)">3</span><div style="min-width:0"><div style="font-size:24px;font-weight:680;color:var(--chalk)">Match</div><div style="font-size:19px;color:var(--chalk-soft);line-height:1.25">Code checks every row against the catalogue and flags unsure ones</div></div></div><div class="row" style="gap:18px;align-items:center;padding:8px 0;border-top:1px solid var(--chalk-faint)"><span style="flex:none;width:36px;height:36px;border-radius:50%;border:2px solid var(--chalk);display:grid;place-items:center;font-weight:700;font-size:19px;color:var(--chalk)">4</span><div style="min-width:0"><div style="font-size:24px;font-weight:680;color:var(--chalk)">Confirm</div><div style="font-size:19px;color:var(--chalk-soft);line-height:1.25">The student fixes or accepts each row</div></div></div><div class="row" style="gap:18px;align-items:center;padding:8px 0;border-top:1px solid var(--chalk-faint)"><span style="flex:none;width:36px;height:36px;border-radius:50%;border:2px solid var(--good);display:grid;place-items:center;font-weight:700;font-size:19px;color:var(--good)">5</span><div style="min-width:0"><div style="font-size:24px;font-weight:680;color:var(--chalk)">Save</div><div style="font-size:19px;color:var(--chalk-soft);line-height:1.25">Only confirmed rows are kept. The file is never stored</div></div></div>'
@@ -231,7 +252,7 @@ slide(bento, title='Plux runs on one laptop, costs half a cent a turn, and gives
       src='evals/tool_rounds (88 real turns) · evals/out/side_questions.json · cost_latency.json')
 
 # ───────────────────────────────── NEXT ─────────────────────────────────
-section('Next', 'What still slips, and where this goes.')
+ERA = 'next'
 slide(f'''<div class="row grow" style="gap:var(--gap)">
   {''.join(tile(f'<div class="label">{k}</div><div class="display" style="font-size:44px;line-height:1.1">{t}</div><div class="mid" style="margin-top:34px;font-size:72px">{n}</div><div class="note faint" style="margin-top:8px">{nc}</div><div class="cap" style="padding-top:26px;border-top:1px solid var(--line)"><span class="amber-t">Fix · </span>{fx}</div>', style='flex:1') for k, t, n, nc, fx in [
     ('Cold start', 'Day one is a guess.', '0.539', 'picker log loss before any answer, vs 0.540 for chance', 'a short placement check before the first plan'),
@@ -245,7 +266,7 @@ snap = f'''<div class="bento" style="grid-template-columns:repeat(4,1fr);grid-te
   {tile(stat('21 + 3', 'Adobe cases re-planned + rightly refused', 'mid'))}{tile(stat('$0.0052', 'per agent turn', 'mid'))}
   {tile(f'<div class="row" style="gap:16px;flex:1;align-items:center;justify-content:center;flex-wrap:nowrap">{card("search_trees", False, 170)}{card("probability", False, 170)}{card("pitching", False, 170)}</div>', style='grid-column:span 2;padding:14px 20px')}
 </div>'''
-slide(snap, src='Every figure on this page appears earlier in the deck, with its source')
+slide(FX.CLOSE, src='Every figure on this page appears earlier in the deck, with its source')
 
 # ─────────────────────────────── APPENDIX ───────────────────────────────
 slide('''<div class="col grow" style="justify-content:center"><div class="opener"><div class="idx">Appendix</div><div class="big-word">The details<br><span class="faint">behind every slide.</span></div></div></div>''', cls='deep')
@@ -375,7 +396,7 @@ ap('The planner’s rulebook, objective and fallback.', f'''<div class="row grow
   <div class="col" style="flex:1;gap:var(--gap)">{tile('<div class="label">Objective</div><div class="note">Maximise goal coverage Σ w·d, then earlier semesters, then course code, so ties break the same way every run.</div>')}{tile('<div class="label">When it’s impossible</div><div class="note">Relax the student’s requests through a minimal unsatisfiable set. Never an institute rule.</div>')}{tile(stat('35', 'students went from relaxed to fully valid with the new planner'))}</div></div>''',
    'prototype_1_3/PROTOTYPE_FULL.md §5 · macro.py (OR-Tools CP-SAT, 1 worker, seed 0)')
 
-ap('The semester view shows every course, its topics and what is proven, on one timeline.', f'''<div class="row grow">{window('Semester view', 'Real product, 2×.', 'flex:1', img='assets/shots/planner.png', box=(560, 200, 2780, 1440))}</div>''')
+ap('The semester view shows every course, its topics and what is proven, on one timeline.', f'''<div class="row grow prod">{window('Semester view', 'Real product, 2×.', 'flex:1', img='assets/shots/planner.png', box=(560, 200, 2780, 1440))}</div>''')
 
 ap('Adobe’s 8 cases, before and after.', tile(table(['Case', 'N01 · Mech → SDE', 'C011 · Econ → quant', 'S037 · CS → founder'], [
     ['1 · Weekly hours cut', '8→4 h · 479→240 min · 42→24 sessions', '5→2 h · 300→119 min · 27→18', '8→4 h · 480→240 min · 29→21'], ['2 · No elective headroom', 'Electives leave Sem 4, 5, 7', 'Sem 7: two out, one in', 'Electives leave Sem 4, 5, 7'],
@@ -438,8 +459,9 @@ ap('Here’s where the minutes go.', f'''<div class="row grow" style="gap:var(--
     <div class="note faint" style="font-size:22px">Required work and due reviews are placed first. A course session that also serves the goal is counted once.</div>
   </div></div>''')
 
-ap('A proof can get stronger. It can also lapse.', tile(fig('cdLadderLoop', 'width:1200px'), '', 'flex:1;padding:24px;justify-content:center'))
-
+if False:  # moved to the main deck (team feedback)
+  ap('A proof can get stronger. It can also lapse.', tile(fig('cdLadderLoop', 'width:1200px'), '', 'flex:1;padding:24px;justify-content:center'))
+  
 ap('Plux has 15 tools. Each one asks code to act; none writes a plan.', tile(table(['Tool', 'What it does'], [
     ['update_profile', 'Saves profile facts the student stated'], ['propose_change', 'Proposes a plan change for the student to approve'], ['start_check', 'Starts a placement, proof, review or test-out check'],
     ['search_notes', 'Searches class notes and cites them'], ['remember · recall · forget', 'Saves, reads and deletes one memory'], ['show_cards', 'Card states, or a goal tally for “how am I doing”'],
@@ -467,19 +489,20 @@ ap('Personal details never reach the model provider.', f'''<div class="row grow"
 
 ap('An admin edit re-plans the affected students at once, and every edit is logged.', f'''<div class="row grow" style="gap:var(--gap)">{window('Admin', 'Real product, 2×.', 'flex:2.2', img='assets/shots/admin_replan.png', box=(790, 300, 2720, 1500))}<div class="col" style="flex:1;gap:var(--gap)">{tile(stat('343 ms', 'median week re-plan (p95 436 ms, 1,142 re-plans)', 'mid amber-t'), style='flex:1')}{tile(stat('1.39 s', 'median goal switch', 'mid'), style='flex:1')}{tile(stat('1 row', 'in the edit log for every change. A bad value is refused and put back.', 'mid'), style='flex:1')}</div></div>''')
 
-ap('The time machine runs a student 60 days ahead on a copy, with no model calls.', f'''<div class="col grow" style="gap:var(--gap)">
-  {window('Time machine', 'Real product, 2×.', 'flex:1', img='assets/shots/time_machine.png', box=(800, 690, 2700, 1400))}
-  <div class="row" style="gap:var(--gap);height:230px">
+ap('The time machine runs a student 60 days ahead on a copy, with no model calls.', f'''<div class="row grow" style="gap:var(--gap)">
+  {window('Time machine', 'Real product, 2×.', '', img='assets/shots/time_machine.png')}
+  <div class="col" style="flex:1;gap:var(--gap);min-width:0">
     {tile(stat('60', 'days forward at most, on throwaway copies', 'mid amber-t'), style='flex:1')}
     {tile(stat('5', 'behaviour personas, up to 5 scenarios per run', 'mid'), style='flex:1')}
-    {tile('<div class="label">Every run checks for</div><div class="note">A false Proven · practice that never moves · plan changes with no reason (must be 0)</div><div class="cap" style="margin-top:auto">Every number it shows is tagged Simulated.</div>', style='flex:1.4')}
+    {tile('<div class="label">Every run checks for</div><div class="note">A false Proven · practice that never moves · plan changes with no reason (must be 0)</div><div class="cap" style="margin-top:auto">Every number it shows is tagged Simulated.</div>', style='flex:1.3')}
   </div></div>''')
 
-ap('Goals are proven with mocks, interviews and projects, not only quizzes.', '<div class="bento" style="grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr">' + ''.join(tile(f'<div class="row" style="gap:22px;align-items:center;flex:1">{card(c, False, 150)}<div><div class="display" style="font-size:34px;line-height:1.15">{t}</div><div class="cap" style="margin-top:10px">{d}</div></div></div>') for c, t, d in [
-    ('timed_sets', 'Timed mocks', 'Including a real mid-semester past paper'), ('q_market_making', 'Quant test and interview', 'Plus a mental-maths sprint and a market-making game'), ('h_gate_cs', 'GATE mock', 'A draft mock on the same proof rules'),
-    ('u_interview', 'Talk rooms', 'Interview, viva and role play, scored criterion by criterion, quoting the student'), ('design_critique', 'Studio rooms', 'A spreadsheet, a design canvas with 5 planted flaws, a pitch room'), ('mock_rounds', 'One proof rule', 'Every room feeds the same mastery engine')]) + '</div>')
-
-ap('The rooms page picks interviews, pitches and vivas for the student’s goal.', f'''<div class="row grow">{window('Rooms', 'Real product, 2×.', 'flex:1', img='assets/shots/rooms.png', box=(180, 200, 2520, 1480))}</div>''')
+if False:  # moved to the main deck (team feedback)
+  ap('Goals are proven with mocks, interviews and projects, not only quizzes.', '<div class="bento" style="grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr">' + ''.join(tile(f'<div class="row" style="gap:22px;align-items:center;flex:1">{card(c, False, 150)}<div><div class="display" style="font-size:34px;line-height:1.15">{t}</div><div class="cap" style="margin-top:10px">{d}</div></div></div>') for c, t, d in [
+      ('timed_sets', 'Timed mocks', 'Including a real mid-semester past paper'), ('q_market_making', 'Quant test and interview', 'Plus a mental-maths sprint and a market-making game'), ('h_gate_cs', 'GATE mock', 'A draft mock on the same proof rules'),
+      ('u_interview', 'Talk rooms', 'Interview, viva and role play, scored criterion by criterion, quoting the student'), ('design_critique', 'Studio rooms', 'A spreadsheet, a design canvas with 5 planted flaws, a pitch room'), ('mock_rounds', 'One proof rule', 'Every room feeds the same mastery engine')]) + '</div>')
+  
+ap('The rooms page picks interviews, pitches and vivas for the student’s goal.', f'''<div class="row grow prod">{window('Rooms', 'Real product, 2×.', 'flex:1', img='assets/shots/rooms.png', box=(180, 200, 2520, 1480))}</div>''')
 
 ap('How we worked: measure, write it down, then decide.', statrow([('5,998', 'commits'), ('294', 'tickets'), ('81', 'handoffs between teammates'), ('32', 'measured insights behind decisions')]))
 
@@ -496,12 +519,35 @@ ap('On a second dataset, the memory model again beats fixed review steps.', stat
 ap('How a student answers, not just whether, halves bad badges.', statrow([('10.3%', 'badges that didn’t hold up, right/wrong only (algebra tutor)'), ('4.8%', 'with every answer signal the tutor records')], hero=1))
 
 
+# the next era's sky leaks into the last three slides of each era, a little more each slide
+main = [i for i, h in enumerate(slides) if 'data-n="A' not in h]
+eras = {i: re.search(r'data-era="(\w+)"', slides[i]).group(1) for i in main}
+for k, i in enumerate(main):
+    nxt = next((j for j in main[k + 1:] if eras[j] != eras[i]), None)
+    pull = ''
+    if nxt is not None and 'data-n="A' not in slides[nxt]:
+        d = main.index(nxt) - k
+        if d <= 3: pull = f'style="--pull:{(4 - d) / 3:.2f}" data-to="{eras[nxt]}"'
+    slides[i] = slides[i].replace('__PULL__', pull)
+slides = [h.replace(' __PULL__', '') for h in slides]
+CHALKY = '''<svg width="0" height="0" style="position:absolute"><filter id="chalky" x="-5%" y="-5%" width="110%" height="110%">
+  <feTurbulence id="chalk-grain" type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="3" result="n"/>
+  <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.25" result="holes"/>
+  <feComposite in="SourceGraphic" in2="holes" operator="in" result="grain"/>
+  <feTurbulence id="chalk-wob" type="turbulence" baseFrequency=".04" numOctaves="2" seed="7" result="w"/>
+  <feDisplacementMap in="grain" in2="w" scale="2.4"/></filter></svg>
+<script>/* chalk boil: a new grain every 125 ms on screen (stop motion), still in print */
+if (!matchMedia('print').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let k = 0; const a = document.getElementById('chalk-grain'), b = document.getElementById('chalk-wob');
+  setInterval(() => { k = (k + 1) % 4; a.setAttribute('seed', 3 + k); b.setAttribute('seed', 7 + k * 2); }, 125);
+}</script>'''
+
 # Algorithms: every core-loop algorithm shipped and tried, with its maths (build/algo_slides.py)
 import algo_slides
 algo_slides.build(ap, tile, table, statrow)
 
 doc = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Plux · Team 5709</title>
-<meta name="viewport" content="width=1920"><link rel="stylesheet" href="assets/deck.css"></head>
-<body>{''.join(slides)}<script src="assets/charts.js"></script></body></html>'''
+<meta name="viewport" content="width=1920"><link rel="stylesheet" href="assets/deck.css"><link rel="stylesheet" href="assets/eras.css"><link rel="stylesheet" href="assets/fx_loop.css"><link rel="stylesheet" href="assets/fx_next.css"><link rel="stylesheet" href="assets/v3/tokens.css">{V3.CSS}</head>
+<body>{CHALKY}{''.join(slides)}<script src="assets/charts.js"></script><script src="assets/sky.js"></script>{V3.ONLY}</body></html>'''
 open(OUT, 'w').write(doc)
 print(f'{len(slides)} slides → {os.path.abspath(OUT)}')
