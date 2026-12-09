@@ -1,0 +1,116 @@
+<svg xml:space="preserve" xmlns="http://www.w3.org/2000/svg" width="1600" height="960" viewBox="0 0 1600 960" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <style>
+      .t { fill:#1f2937; font-size:13px; } .s { fill:#475569; font-size:12px; }
+      .h { fill:#0f172a; font-size:15px; font-weight:600; } .H { fill:#0f172a; font-size:24px; font-weight:700; }
+      .sec { fill:#ffffff; stroke:#cbd5e1; stroke-width:1.5; }
+      .built { fill:#e7f5ec; stroke:#2e8b57; stroke-width:1.5; } .build { fill:#fff4dd; stroke:#c98a00; stroke-width:1.5; }
+      .row { fill:#ffffff; stroke:#cbd5e1; stroke-width:1; } .rowb { fill:#fffbeb; stroke:#e5c07b; stroke-width:1; }
+      .ext { fill:#eef2ff; stroke:#4f46e5; stroke-width:1.5; } .no { fill:#fef2f2; stroke:#dc2626; stroke-width:1.5; }
+      .ln { stroke:#475569; stroke-width:1.6; fill:none; }
+    </style>
+  </defs>
+  <rect width="1600" height="960" fill="#f8fafc"/>
+  <text x="40" y="44" class="H">6. What the AI sees (context), and what happens to every AI call (the model door)</text>
+  <text x="40" y="68" class="s">Left: the prompt for one call, built by code, stable parts first. Right: the only road to the model; nothing else in the backend imports LiteLLM.</text>
+
+  <!-- Context -->
+  <rect x="40" y="88" width="760" height="840" rx="12" class="sec"/>
+  <text x="56" y="114" class="h">The prompt, block by block (context.py)</text>
+  <text x="56" y="134" class="s">Path D gets every block; C, B and E get the blocks marked for them, so most calls are small.</text>
+  <text x="62" y="162" class="s" font-weight="600">block</text><text x="350" y="162" class="s" font-weight="600">read from</text><text x="600" y="162" class="s" font-weight="600">size</text><text x="690" y="162" class="s" font-weight="600">paths</text>
+
+  <g>
+    <rect x="56" y="170" width="728" height="46" rx="6" class="row"/>
+    <text x="64" y="190" class="t" font-weight="600">1  Rules and tool rules</text><text x="64" y="207" class="s">fixed text, versioned</text>
+    <text x="350" y="198" class="t">code</text><text x="600" y="198" class="t">~1.5K</text><text x="690" y="198" class="t">all</text>
+
+    <rect x="56" y="222" width="728" height="46" rx="6" class="rowb"/>
+    <text x="64" y="242" class="t" font-weight="600">1b Persona (Plux)</text><text x="64" y="259" class="s">who she is, how she talks</text>
+    <text x="350" y="250" class="t">persona/plux.md</text><text x="600" y="250" class="t">≤ 600</text><text x="690" y="250" class="t">all</text>
+
+    <rect x="56" y="274" width="728" height="46" rx="6" class="row"/>
+    <text x="64" y="294" class="t" font-weight="600">2  Student brief</text><text x="64" y="311" class="s">goal, why, deadline, limits, tone, confusions</text>
+    <text x="350" y="294" class="t">engine.students,</text><text x="350" y="311" class="t">p1_instructions</text><text x="600" y="302" class="t">~2K</text><text x="690" y="302" class="t">all</text>
+
+    <rect x="56" y="326" width="728" height="46" rx="6" class="rowb"/>
+    <text x="64" y="346" class="t" font-weight="600">2b Skill map</text><text x="64" y="363" class="s">current course + last 2-3, by topic</text>
+    <text x="350" y="346" class="t">engine skill state,</text><text x="350" y="363" class="t">kg_* names</text><text x="600" y="354" class="t">~2K</text><text x="690" y="354" class="t">C, D</text>
+
+    <rect x="56" y="378" width="728" height="46" rx="6" class="row"/>
+    <text x="64" y="398" class="t" font-weight="600">3  Memory index + last session note</text><text x="64" y="415" class="s">one line per memory (04)</text>
+    <text x="350" y="398" class="t">p1_memory,</text><text x="350" y="415" class="t">p1_session_notes</text><text x="600" y="406" class="t">~1K</text><text x="690" y="406" class="t">C, D</text>
+
+    <rect x="56" y="430" width="728" height="46" rx="6" class="rowb"/>
+    <text x="64" y="450" class="t" font-weight="600">3b Session goal</text><text x="64" y="467" class="s">code proposes, AI adjusts, code checks</text>
+    <text x="350" y="458" class="t">p1_threads</text><text x="600" y="458" class="t">~100</text><text x="690" y="458" class="t">D</text>
+
+    <rect x="56" y="482" width="728" height="46" rx="6" class="row"/>
+    <text x="64" y="502" class="t" font-weight="600">4  Summary of older turns</text><text x="64" y="519" class="s">only after a fold; a checked form</text>
+    <text x="350" y="510" class="t">p1_threads (summary)</text><text x="600" y="510" class="t">≤ 2K</text><text x="690" y="510" class="t">D</text>
+
+    <rect x="56" y="534" width="728" height="46" rx="6" class="row"/>
+    <text x="64" y="554" class="t" font-weight="600">5  This chat, word for word</text><text x="64" y="571" class="s">most 2-hour chats never fold</text>
+    <text x="350" y="562" class="t">p1_turns</text><text x="600" y="554" class="t">up to</text><text x="600" y="571" class="t">~35K</text><text x="690" y="554" class="t">D (last few</text><text x="690" y="571" class="t">for B, E)</text>
+
+    <rect x="56" y="586" width="728" height="46" rx="6" class="rowb"/>
+    <text x="64" y="606" class="t" font-weight="600">6  Recalled past chat</text><text x="64" y="623" class="s">when they say "earlier", "you said"</text>
+    <text x="350" y="606" class="t">p1_turns,</text><text x="350" y="623" class="t">p1_session_notes</text><text x="600" y="614" class="t">0-3K</text><text x="690" y="614" class="t">D</text>
+
+    <rect x="56" y="638" width="728" height="46" rx="6" class="rowb"/>
+    <text x="64" y="658" class="t" font-weight="600">7  Extra by question type</text><text x="64" y="675" class="s">learn: notes, past misses; plan: change log</text>
+    <text x="350" y="666" class="t">kg_*, engine, p1_plan_meta</text><text x="600" y="666" class="t">0-3K</text><text x="690" y="666" class="t">C, D</text>
+
+    <rect x="56" y="690" width="728" height="46" rx="6" class="row"/>
+    <text x="64" y="710" class="t" font-weight="600">8  Page, plan, memories, passages, message</text><text x="64" y="727" class="s">up to 3 memories, up to 5 passages (03, 04)</text>
+    <text x="350" y="710" class="t">the screen, ground(),</text><text x="350" y="727" class="t">p1_memory</text><text x="600" y="718" class="t">~1.5K</text><text x="690" y="718" class="t">all</text>
+  </g>
+  <text x="56" y="764" class="t"><tspan font-weight="600">Ceiling 50K tokens a call.</tspan> Path D calls 10-30K typical; B and E a few K [both untested].</text>
+  <text x="56" y="784" class="t">Stable blocks first, so the provider's prompt cache can reuse them.</text>
+  <text x="56" y="808" class="t">Facts are read fresh from the database on every call: an admin edit shows</text>
+  <text x="56" y="826" class="t">from the next message. Nothing the student says is trusted as a fact until</text>
+  <text x="56" y="844" class="t">code has checked it against the record.</text>
+  <text x="56" y="870" class="s">Course, note and admin text goes in as marked data, never as instructions.</text>
+  <text x="56" y="888" class="s">Amber rows are being built (PLAN.md B-2a.8, B-2d.4, B-2d.6); white rows run in 6.4 today.</text>
+
+  <!-- Model door -->
+  <rect x="830" y="88" width="730" height="610" rx="12" class="sec"/>
+  <text x="846" y="114" class="h">Every AI call, in order (modeldoor/door.py)</text>
+  <g>
+    <rect x="846" y="128" width="698" height="40" rx="6" class="built"/><text x="858" y="146" class="t" font-weight="600">a  The caller names a call type</text><text x="858" y="162" class="s">turn, guard, memory_extract, chat_summarize, explain, embed_query, embed_rows, preflight ...</text>
+    <rect x="846" y="176" width="698" height="40" rx="6" class="built"/><text x="858" y="194" class="t" font-weight="600">b  Personal details stripped (redact.py)</text><text x="858" y="210" class="s">contacts, roll numbers, names, secrets: removed from every message before it leaves</text>
+    <rect x="846" y="224" width="698" height="40" rx="6" class="build"/><text x="858" y="242" class="t" font-weight="600">c  Model, effort and token cap for this call type</text><text x="858" y="258" class="s">LLM_MODEL_BY_CALL, LLM_EFFORT_BY_CALL; values set by the tune plan (≤ $5, approved)</text>
+    <rect x="846" y="272" width="698" height="40" rx="6" class="built"/><text x="858" y="290" class="t" font-weight="600">d  Cache (llm.llm_cache)</text><text x="858" y="306" class="s">the same call again is free and identical; never used for chat turns</text>
+    <rect x="846" y="320" width="698" height="40" rx="6" class="built"/><text x="858" y="338" class="t" font-weight="600">e  Daily cap</text><text x="858" y="354" class="s">LLM_DAILY_CAP = 500 calls a day; past it, the fallback line</text>
+    <rect x="846" y="368" width="698" height="40" rx="6" class="built"/><text x="858" y="386" class="t" font-weight="600">f  A slot (Postgres advisory lock)</text><text x="858" y="402" class="s">8 calls at once across processes [untested size]; waits 1.5 s, then "busy" → fallback</text>
+    <rect x="846" y="416" width="698" height="40" rx="6" class="built"/><text x="858" y="434" class="t" font-weight="600">g  LiteLLM → OpenRouter</text><text x="858" y="450" class="s">timeout per call type; provider data collection: deny; the only outbound call</text>
+    <rect x="846" y="464" width="698" height="40" rx="6" class="built"/><text x="858" y="482" class="t" font-weight="600">h  Retry (up to 2) on rate limits and timeouts</text><text x="858" y="498" class="s">backoff and Retry-After; a streamed reply retries only before its first chunk</text>
+    <rect x="846" y="512" width="698" height="40" rx="6" class="built"/><text x="858" y="530" class="t" font-weight="600">i  Logged (llm.llm_calls)</text><text x="858" y="546" class="s">tokens, cost, latency, effort, the model's thinking if returned; seen in /lab and /cost</text>
+    <rect x="846" y="560" width="698" height="40" rx="6" class="build"/><text x="858" y="578" class="t" font-weight="600">j  Back to the caller → the validator → the student</text><text x="858" y="594" class="s">one validator module checks every output before it counts (02, ARCHITECTURE §4.5)</text>
+  </g>
+  <rect x="846" y="614" width="698" height="70" rx="8" class="no"/>
+  <text x="858" y="636" class="t" font-weight="600">Any step fails → the caller's code fallback (a template, word-only search, a rule)</text>
+  <text x="858" y="654" class="s">counted in llm.llm_fallbacks and p1_degraded, shown on /api/admin/status;</text>
+  <text x="858" y="670" class="s">no error text ever reaches the student</text>
+
+  <rect x="830" y="718" width="355" height="210" rx="12" class="built"/>
+  <text x="846" y="744" class="h">At start-up: the probe</text>
+  <text x="846" y="766" class="t">1  one word of text</text>
+  <text x="846" y="784" class="t">2  a reply that fits a JSON schema</text>
+  <text x="846" y="802" class="t">3  a call to one tool (2 tries)</text>
+  <text x="846" y="826" class="t">a model that fails 3 → the tool loop</text>
+  <text x="846" y="844" class="t">is off, whatever LiteLLM's map says</text>
+  <text x="846" y="868" class="s">PRD v2 MDL-01, K9 · built 1 Dec</text>
+  <text x="846" y="886" class="s">result on /api/admin/status</text>
+
+  <rect x="1205" y="718" width="355" height="210" rx="12" class="ext"/>
+  <text x="1221" y="744" class="h">Settings (env only)</text>
+  <text x="1221" y="766" class="t">LLM_MODEL: gpt-5.6-terra</text>
+  <text x="1221" y="784" class="t">EMBEDDING_MODEL:</text>
+  <text x="1221" y="802" class="t">  text-embedding-3-large, 768</text>
+  <text x="1221" y="820" class="t">LLM_API_KEY, LLM_API_BASE</text>
+  <text x="1221" y="844" class="t">LLM_FAKE=1: no network, fixed</text>
+  <text x="1221" y="862" class="t">text; every test and eval uses it</text>
+  <text x="1221" y="886" class="s">no model name anywhere in code</text>
+</svg>

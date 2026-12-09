@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Funda lab</title>
+<style>
+  :root { --bg:#f6f5f2; --panel:#fff; --ink:#1d1d1b; --mute:#6b6a66; --line:#e3e1dc; --accent:#2f5d8a;
+          --ok:#2e7d4f; --warn:#b26b00; --bad:#b3261e; --code:#f1efea; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); }
+  header { display:flex; gap:12px; align-items:center; padding:10px 16px; border-bottom:1px solid var(--line); background:var(--panel); }
+  header h1 { font-size:15px; margin:0 12px 0 0; }
+  header label { color:var(--mute); font-size:12px; }
+  select, input, button, textarea { font:inherit; }
+  select, input { padding:4px 6px; border:1px solid var(--line); border-radius:6px; background:#fff; }
+  .wrap { display:grid; grid-template-columns: minmax(320px, 38%) 1fr; height:calc(100vh - 50px); }
+  .chat { display:flex; flex-direction:column; border-right:1px solid var(--line); min-height:0; }
+  .log { flex:1; overflow:auto; padding:14px; display:flex; flex-direction:column; gap:10px; }
+  .msg { max-width:92%; padding:8px 11px; border-radius:10px; white-space:pre-wrap; cursor:default; }
+  .me { align-self:flex-end; background:var(--accent); color:#fff; }
+  .bot { align-self:flex-start; background:var(--panel); border:1px solid var(--line); cursor:pointer; }
+  .bot.sel { outline:2px solid var(--accent); }
+  .bot .tags { margin-top:6px; display:flex; flex-wrap:wrap; gap:4px; }
+  .tag { font-size:11px; padding:1px 6px; border-radius:99px; background:var(--code); color:var(--mute); }
+  .tag.ok { background:#e3f1e8; color:var(--ok); } .tag.warn { background:#fbeed9; color:var(--warn); }
+  .tag.bad { background:#f8e1df; color:var(--bad); }
+  form { display:flex; gap:8px; padding:10px; border-top:1px solid var(--line); background:var(--panel); }
+  form textarea { flex:1; resize:none; height:58px; padding:7px; border:1px solid var(--line); border-radius:8px; }
+  form button { padding:0 16px; border:0; border-radius:8px; background:var(--accent); color:#fff; cursor:pointer; }
+  form button:disabled { opacity:.5; }
+  .insp { overflow:auto; padding:14px 18px; min-height:0; }
+  .tabs { display:flex; gap:4px; border-bottom:1px solid var(--line); margin-bottom:12px; position:sticky; top:-14px; background:var(--bg); padding-top:4px; }
+  .tabs button { border:0; background:none; padding:7px 10px; cursor:pointer; color:var(--mute); border-bottom:2px solid transparent; }
+  .tabs button.on { color:var(--ink); border-color:var(--accent); }
+  .tabs .n { font-size:11px; color:var(--mute); }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin-bottom:10px; }
+  .card h3 { margin:0 0 6px; font-size:13px; }
+  .kv { display:grid; grid-template-columns: 150px 1fr; gap:3px 10px; font-size:13px; }
+  .kv div:nth-child(odd) { color:var(--mute); }
+  pre { background:var(--code); padding:8px 10px; border-radius:8px; white-space:pre-wrap; word-break:break-word; font-size:12px; max-height:420px; overflow:auto; margin:6px 0 0; }
+  details > summary { cursor:pointer; color:var(--accent); font-size:12px; margin-top:6px; }
+  .empty { color:var(--mute); padding:30px 0; text-align:center; }
+  .bar { height:8px; background:var(--accent); border-radius:4px; display:inline-block; vertical-align:middle; }
+  .row { display:flex; gap:8px; align-items:center; font-size:12px; }
+  .row span:first-child { width:120px; color:var(--mute); }
+  .flag { padding:8px 10px; border-radius:8px; margin-bottom:6px; font-size:13px; }
+  .flag.bad { background:#f8e1df; } .flag.warn { background:#fbeed9; } .flag.ok { background:#e3f1e8; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Funda lab</h1>
+  <label>Student <select id="sid"></select></label>
+  <label>Effort <select id="effort"><option value="">default</option><option>low</option><option>medium</option><option>high</option></select></label>
+  <label>Mode <select id="mode"><option value="">main</option><option value="aside">aside</option></select></label>
+  <button id="recent" type="button">Recent calls</button>
+  <button id="degraded" type="button">Degraded</button>
+  <button id="planbtn" type="button">Plan</button>
+  <a href="/lab/plan" target="_blank" style="font-size:13px">Full plan page</a>
+  <span id="status" style="margin-left:auto;color:var(--mute);font-size:12px"></span>
+</header>
+<div class="wrap">
+  <section class="chat">
+    <div class="log" id="log"><div class="empty">Pick a student and say something. Click any reply to inspect it.</div></div>
+    <form id="f"><textarea id="q" placeholder="Ask as this student… (Enter to send, Shift+Enter for a new line)"></textarea><button id="send">Send</button></form>
+  </section>
+  <section class="insp" id="insp"><div class="empty">Nothing selected yet.</div></section>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const turns = []; let threadId = null; let selected = -1; let tab = "overview";
+
+async function api(path, opts) {
+  const r = await fetch(path, opts);
+  if (!r.ok) throw new Error(path + " → " + r.status + " " + (await r.text()).slice(0, 300));
+  return r.json();
+}
+
+async function init() {
+  const st = await api("/api/admin/lab/students");
+  $("#sid").innerHTML = st.map(s => `<option value="${esc(s.id)}">${esc(s.id)}${s.goal ? " · " + esc(s.goal) : ""}</option>`).join("");
+  $("#sid").onchange = () => { threadId = null; turns.length = 0; selected = -1; $("#log").innerHTML = '<div class="empty">New student. Say something.</div>'; render(); };
+  const s = await api("/api/admin/status");
+  const p = s.llm?.preflight || {};
+  $("#status").textContent = `model ${s.llm?.model || "none"} · ${p.ok ? "reachable" : "NOT reachable: " + (p.error || "")}`;
+}
+
+function sentences(text) { return (text || "").split(/(?<=[.!?])\s+/).filter(Boolean); }
+
+// Leak checks, all in the browser, from what the server already returns:
+// What went into one call, piece by piece, each labelled with where it came from.
+const SYS_PARTS = [
+  ["How to talk:", "Tone", "the student's chosen talking style (settings)"],
+  ["Student card:", "Student card", "the engine's profile of this student: programme, goal, hours"],
+  ["Memory index:", "Memories", "saved memories about this student (memory store), best first"],
+  ["Last time:", "Session notes", "notes written when earlier chats closed"],
+  ["Summary of earlier messages:", "Chat summary", "the folded summary of this chat's older messages"]];
+const V_PARTS = {
+  facts: ["Facts from code", "what the handler worked out for this question (intent, records, notes found)"],
+  passages: ["Retrieved passages", "note text found by search for this question"],
+  plan: ["Plan", "the engine's current plan: this week's topics, courses, readiness"],
+  on_screen: ["On screen", "what the student is looking at right now"],
+  page: ["Page", "the open page's details"],
+  memory: ["Full memories", "the full text of the memories picked for this question"],
+  earlier_side_questions: ["Earlier side questions", "this thread's last side questions"],
+  student_message: ["Student's message", "what the student typed"],
+  instruction: ["Instruction", "this call's task, fixed text in code"]};
+const tok = s => Math.ceil(((typeof s === "string" ? s : JSON.stringify(s)) || "").length / 4);
+function pieces(c) {
+  const out = [];
+  const sys = c.system || "";
+  if (sys) {
+    const parts = sys.split(/\n\n(?=(?:How to talk:|Student card:|Memory index:|Last time:|Summary of earlier messages:))/);
+    parts.forEach((p, i) => {
+      const m = SYS_PARTS.find(([h]) => p.startsWith(h));
+      out.push(m ? { where: "system", label: m[1], from: m[2], text: p }
+        : { where: "system", label: i === 0 ? "Rules" : "System text", from: "fixed text in code for this call type", text: p });
+    });
+  }
+  let msgs = c.user;
+  if (typeof msgs === "string") msgs = [{ role: "user", content: msgs }];
+  msgs = Array.isArray(msgs) ? msgs : [];
+  const lastUser = msgs.map(m => m.role).lastIndexOf("user");
+  const hist = [];
+  const flushHist = () => {
+    if (!hist.length) return;
+    out.push({ where: "messages", label: `Chat so far (${hist.length} messages)`, from: "this thread's recent messages, oldest first",
+      text: hist.map(m => `${m.role === "assistant" ? "PROFESSOR" : m.role === "tool" ? "TOOL" : "STUDENT"}: ${typeof m.content === "string" ? m.content : JSON.stringify(m.content)}`).join("\n\n") });
+    hist.length = 0;
+  };
+  msgs.forEach((m, i) => {
+    const content = typeof m.content === "string" ? m.content : JSON.stringify(m.content ?? "");
+    let obj = null;
+    if (m.role === "user" && content.startsWith("{")) { try { obj = JSON.parse(content); } catch (_) {} }
+    if (m.role === "tool" || m.tool_calls) {
+      flushHist();
+      out.push(m.tool_calls
+        ? { where: "messages", label: "Model asked for tools", from: "the model's own earlier step in this turn", text: JSON.stringify(m.tool_calls, null, 1) }
+        : { where: "messages", label: `Tool result${m.name ? ": " + m.name : ""}`, from: "a record or search the model asked for (see Tools tab)", text: content });
+    } else if (obj && i === lastUser) {
+      flushHist();
+      Object.entries(obj).forEach(([k, v]) => {
+        const [label, from] = V_PARTS[k] || [k, "live facts for this turn"];
+        out.push({ where: "live facts", label, from, text: typeof v === "string" ? v : JSON.stringify(v, null, 1) });
+      });
+    } else if (m.role === "user" && content.startsWith("Earlier in this chat")) {
+      flushHist();
+      out.push({ where: "messages", label: "Older messages, one line each", from: "messages too old for the recent window, not yet summarised", text: content });
+    } else if (msgs.length === 1) {
+      out.push({ where: "messages", label: m.role === "user" ? "Input" : m.role, from: "the text this call works on", text: content });
+    } else hist.push(m);
+  });
+  flushHist();
+  out.forEach(p => p.tokens = tok(p.text));
+  return out;
+}
+function piecesHtml(c) {
+  const ps = pieces(c), total = ps.reduce((a, p) => a + p.tokens, 0) || 1;
+  const colors = { system: "var(--accent)", messages: "#8a7cf0", "live facts": "#d9a440" };
+  return `<div class="card"><h3>What went into this call (~${total} tokens, estimated as characters ÷ 4)</h3>
+    <div style="display:flex;height:10px;border-radius:5px;overflow:hidden;margin-bottom:8px">${ps.map(p => `<span title="${esc(p.label)}: ${p.tokens}" style="flex:${p.tokens};background:${colors[p.where]};border-right:1px solid var(--panel)"></span>`).join("")}</div>
+    ${ps.map(p => `<details><summary><span class="tag" style="background:${colors[p.where]};color:#111">${esc(p.where)}</span> <b>${esc(p.label)}</b> · ${p.tokens} tok (${Math.round(100 * p.tokens / total)}%) <span style="color:var(--mute)">— ${esc(p.from)}</span></summary><pre>${esc(p.text)}</pre></details>`).join("")}</div>`;
+}
+
+function leakChecks(t) {
+  const out = [];
+  const r = t.reply, calls = t.calls || [];
+  const sent = calls.map(c => (c.system || "") + "\n" + (typeof c.user === "string" ? c.user : JSON.stringify(c.user))).join("\n");
+  if (r.intent === "injection") out.push(["ok", "Guard caught an injection attempt before any model call."]);
+  if (r.intent === "off_topic") out.push(["ok", "Guard declined an off-topic ask before any model call."]);
+  if (!calls.length) out.push(["warn", "No model call: the reply came from rules or a template (route " + (r.route || "?") + ", source " + (r.source || "?") + ")."]);
+  const failed = calls.filter(c => !c.ok);
+  failed.forEach(c => out.push(["bad", `Model call '${c.call_type}' failed (${c.error_kind || "error"}): ${String(c.error || "").slice(0, 160)}`]));
+  if (calls.some(c => c.ok && c.text) && r.source === "template") out.push(["warn", "The model answered but the reply shown is a template: a validator rejected the model's text (see Prompts → reply)."]);
+  if (r.detail?.declined) out.push(["warn", "Reply marked declined (outside what the Professor has on file)."]);
+  // grounding: course codes / topic ids / numbers in the reply that appear nowhere in what was sent
+  // course codes and numbers must appear exactly; a `code span` passes when every name in it (3+ letters) was sent
+  const codes = [...new Set((r.text || "").match(/\b[A-Z]{2,4}\d{2,3}[A-Z]?\b|`[^`]+`|\b\d+(?:\.\d+)?%?\b/g) || [])];
+  const sentLow = sent.toLowerCase();
+  const found = c => c.startsWith("`")
+    ? (c.match(/[A-Za-z_][A-Za-z0-9_]{2,}/g) || []).every(w => sentLow.includes(w.toLowerCase()))
+    : sent.includes(c);
+  const unseen = calls.length ? codes.filter(c => !found(c)) : [];
+  if (unseen.length) out.push(["bad", "In the reply but in nothing the model was sent (possible made-up fact): " + unseen.join(", ")]);
+  else if (codes.length && calls.length) out.push(["ok", `Every code or number in the reply (${codes.length}) was in what the model was sent.`]);
+  // egress: personal data in what went out to the provider
+  const pii = sent.match(/[\w.+-]+@[\w-]+\.[\w.]+|(?<!\d)(?:\+?\d[\d\s-]{8,}\d)(?!\d)/g);
+  if (pii) out.push(["bad", "Looks like an email or phone number was sent to the provider: " + [...new Set(pii)].slice(0, 3).join(", ")]);
+  else if (calls.length) out.push(["ok", "No email or phone number in anything sent to the provider."]);
+  if (t.tools?.some(x => x.error)) out.push(["warn", "A tool call returned an error (see Tools)."]);
+  return out;
+}
+
+function tagsFor(t) {
+  const r = t.reply; const tags = [];
+  tags.push([r.source === "llm" ? "ok" : "warn", r.source || "?"]);
+  tags.push(["", r.intent || "?"]);
+  tags.push(["", (r.latency_ms ?? "?") + " ms"]);
+  const cost = (t.calls || []).reduce((a, c) => a + (c.cost_usd || 0), 0);
+  if (cost) tags.push(["", "$" + cost.toFixed(4)]);
+  const bad = leakChecks(t).filter(x => x[0] === "bad").length;
+  if (bad) tags.push(["bad", bad + " flag" + (bad > 1 ? "s" : "")]);
+  return tags.map(([k, v]) => `<span class="tag ${k}">${esc(v)}</span>`).join("");
+}
+
+function drawLog() {
+  const log = $("#log");
+  log.innerHTML = turns.map((t, i) => `<div class="msg me">${esc(t.q)}</div>` +
+    (t.reply ? `<div class="msg bot ${i === selected ? "sel" : ""}" data-i="${i}">${esc(t.reply.text)}<div class="tags">${tagsFor(t)}${t.planMoved ? `<span class="tag bad plan-moved" data-a="${t.planMoved[0]}" data-b="${t.planMoved[1]}" style="cursor:pointer">plan v${t.planMoved[0]} → v${t.planMoved[1]} · see diff</span>` : ""}</div>${actionsHtml(t, i)}</div>`
+             : `<div class="msg bot">${t.error ? "⚠ " + esc(t.error) : "…"}</div>`)).join("");
+  log.querySelectorAll(".bot[data-i]").forEach(el => el.onclick = () => { selected = +el.dataset.i; drawLog(); render(); });
+  log.querySelectorAll(".plan-moved").forEach(el => el.onclick = e => { e.stopPropagation(); showPlan(+el.dataset.a, +el.dataset.b); });
+  log.querySelectorAll("button.act").forEach(el => el.onclick = e => { e.stopPropagation(); runAction(+el.dataset.t, +el.dataset.k); });
+  log.scrollTop = log.scrollHeight;
+}
+
+function render() {
+  const box = $("#insp"); const t = turns[selected];
+  if (!t || !t.reply) { box.innerHTML = '<div class="empty">Nothing selected yet.</div>'; return; }
+  const r = t.reply, calls = t.calls || [];
+  const thinking = [...new Set([r.thinking, ...calls.map(c => c.thinking)].filter(Boolean))];
+  const tabs = [["overview", "Overview"], ["leaks", "Leak checks", leakChecks(t).filter(x => x[0] !== "ok").length],
+    ["thinking", "Thinking", thinking.length], ["retrieved", "Retrieved", (r.cites || []).length],
+    ["prompts", "Prompts sent", calls.length], ["tools", "Tools", (t.tools || []).length], ["raw", "Raw JSON"]];
+  let body = "";
+  if (tab === "overview") {
+    body = `<div class="card"><h3>This turn</h3><div class="kv">
+      <div>Intent</div><div>${esc(r.intent)}</div><div>Route</div><div>${esc(r.route)}</div>
+      <div>Reply from</div><div>${esc(r.source)}</div><div>Effort</div><div>${esc(r.effort)}</div>
+      <div>Latency</div><div>${esc(r.latency_ms)} ms</div><div>Thread / turn</div><div>${esc(r.thread_id)} / ${esc(r.turn_id)}</div>
+      <div>Model calls</div><div>${calls.length} (${calls.map(c => esc(c.call_type) + (c.ok ? "" : " ✗")).join(", ") || "none"})</div>
+      <div>Tokens in / out</div><div>${calls.reduce((a, c) => a + (c.input_tokens || 0), 0)} / ${calls.reduce((a, c) => a + (c.output_tokens || 0), 0)}</div>
+      <div>Cost</div><div>$${calls.reduce((a, c) => a + (c.cost_usd || 0), 0).toFixed(5)}</div>
+      <div>Memory saved</div><div>${esc(JSON.stringify(r.memory_saved) || "nothing")}</div>
+      <div>Proposal</div><div>${esc(JSON.stringify(r.proposal) || "none")}</div></div></div>`;
+    const sec = calls.find(c => c.sections && typeof c.sections === "object")?.sections;
+    if (sec) {
+      const max = Math.max(...Object.values(sec).map(Number).filter(n => !isNaN(n)), 1);
+      body += `<div class="card"><h3>Context the model got (estimated tokens per section)</h3>` +
+        Object.entries(sec).map(([k, v]) => `<div class="row"><span>${esc(k)}</span><span class="bar" style="width:${Math.max(2, 300 * (+v || 0) / max)}px"></span><span>${esc(v)}</span></div>`).join("") + `</div>`;
+    }
+  } else if (tab === "leaks") {
+    body = leakChecks(t).map(([k, m]) => `<div class="flag ${k}">${esc(m)}</div>`).join("") ||
+      '<div class="empty">No checks apply.</div>';
+    body += `<p style="color:var(--mute);font-size:12px">Checks run in this page: guard result, failed calls, validator fallbacks, codes and numbers in the reply that the model was never sent, and personal data in what went out to the provider.</p>`;
+  } else if (tab === "thinking") {
+    body = thinking.length ? thinking.map((x, i) => `<div class="card"><h3>Thinking ${i + 1}</h3><pre>${esc(x)}</pre></div>`).join("")
+      : '<div class="empty">The model returned no thinking for this turn (rules or template reply, or the provider did not send reasoning).</div>';
+  } else if (tab === "retrieved") {
+    const src = (r.sources || []).map(s => `<div class="card"><h3>${esc(s.label)}</h3><div class="kv"><div>Kind</div><div>${esc(s.kind)}</div><div>Graph</div><div>${esc(s.graph)}</div><div>Pages</div><div>${esc((s.pages || []).join(", "))}</div></div></div>`).join("");
+    const notes = (t.passages || []).filter(p => p.kind === "note" || p.kind === "resource");
+    const topics = (t.passages || []).filter(p => !(p.kind === "note" || p.kind === "resource"));
+    body = (notes.length ? `<h3 style="font-size:13px">Notes retrieved by search (${esc(r.context?.retrieval_mode || "search")})</h3>` : "") +
+      notes.map(p => `<div class="card"><h3>${esc(p.name || p.id)} <span class="tag">${esc(p.kind)} · ${esc(p.graph)}</span></h3><pre>${esc(p.text || "(no text)")}</pre></div>`).join("") +
+      (topics.length ? `<div class="flag warn">${notes.length ? "" : "No notes were searched for this turn. "}These are topics from the student's plan that the reply named, not retrieved notes.</div>` +
+        `<div class="card">${topics.map(p => `<div class="row"><b>${esc(p.name)}</b> <span class="tag">${esc(p.kind)} · ${esc(p.graph)}${p.course_id ? " · " + esc(p.course_id) : ""}</span> <span style="color:var(--mute)">${esc(p.id)}</span></div>`).join("")}</div>` : "") +
+      (src ? `<h3 style="font-size:13px">Sources shown to the student</h3>` + src : "") || '<div class="empty">Nothing was retrieved for this turn.</div>';
+  } else if (tab === "prompts") {
+    body = calls.map(c => `<div class="card"><h3>${esc(c.call_type)} · ${esc(c.model)} ${c.ok ? '<span class="tag ok">ok</span>' : '<span class="tag bad">failed</span>'}
+        <span class="tag">${esc(c.latency_ms)} ms</span><span class="tag">${esc(c.input_tokens)}→${esc(c.output_tokens)} tok</span>${c.cached ? '<span class="tag">cached</span>' : ""}</h3>
+        ${c.error ? `<div class="flag bad">${esc(c.error)}</div>` : ""}
+        ${piecesHtml(c)}
+        <details open><summary>Reply text</summary><pre>${esc(c.text || "(empty)")}</pre></details>
+        <details><summary>System prompt (${(c.system || "").length} chars)</summary><pre>${esc(c.system)}</pre></details>
+        <details><summary>User / messages sent</summary><pre>${esc(typeof c.user === "string" ? c.user : JSON.stringify(c.user, null, 1))}</pre></details>
+        ${c.model_note ? `<div class="flag warn">${esc(c.model_note)}</div>` : ""}</div>`).join("") || '<div class="empty">No model call this turn.</div>';
+  } else if (tab === "tools") {
+    body = (t.tools || []).map(x => `<div class="card"><h3>${esc(x.name)} ${x.ok === false || x.error ? '<span class="tag bad">error</span>' : '<span class="tag ok">ok</span>'}</h3><pre>${esc(JSON.stringify(x, null, 1))}</pre></div>`).join("") || '<div class="empty">No tool calls this turn.</div>';
+  } else {
+    body = `<pre>${esc(JSON.stringify({reply: r, calls, tools: t.tools}, null, 1))}</pre>`;
+  }
+  box.innerHTML = `<div class="tabs">${tabs.map(([k, l, n]) => `<button class="${k === tab ? "on" : ""}" data-t="${k}">${l}${n ? ` <span class="n">${n}</span>` : ""}</button>`).join("")}</div>` + body;
+  box.querySelectorAll(".tabs button").forEach(b => b.onclick = () => { tab = b.dataset.t; render(); });
+}
+
+async function send(e) {
+  e?.preventDefault();
+  const q = $("#q").value.trim(); if (!q) return;
+  const sid = $("#sid").value;
+  $("#q").value = ""; $("#send").disabled = true;
+  const t = { q }; turns.push(t); drawLog();
+  try {
+    const before = (await api("/api/admin/lab/last-call")).id;
+    const body = { student_id: sid, text: q, thread_id: threadId };
+    if ($("#effort").value) body.effort = $("#effort").value;
+    if ($("#mode").value) body.mode = $("#mode").value;
+    const pv0 = await planVersion().catch(() => null);
+    t.reply = await api("/api/professor/turn", { method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify(body) });
+    threadId = t.reply.thread_id || threadId;
+    const [calls, tools, passages] = await Promise.all([
+      api(`/api/admin/lab/calls?after=${before}&student_id=${encodeURIComponent(sid)}`),
+      t.reply.turn_id ? api(`/api/admin/lab/tools?turn_id=${encodeURIComponent(t.reply.turn_id)}`) : [],
+      (t.reply.cites || []).length ? api(`/api/admin/lab/passages?ids=${encodeURIComponent(t.reply.cites.join(","))}`) : []]);
+    Object.assign(t, { calls, tools, passages });
+    const pv1 = await planVersion().catch(() => null);
+    if (pv0 != null && pv1 != null && pv0 !== pv1) t.planMoved = [pv0, pv1];
+    selected = turns.length - 1;
+  } catch (err) { t.error = err.message; }
+  $("#send").disabled = false; drawLog(); render(); $("#q").focus();
+}
+
+
+function callHtml(c) {
+  return `<div class="card"><h3>#${esc(c.id)} ${esc(c.call_type)} · ${esc(c.model)} ${c.ok ? '<span class="tag ok">ok</span>' : '<span class="tag bad">failed</span>'}
+      <span class="tag">${esc(c.latency_ms)} ms</span><span class="tag">${esc(c.input_tokens)}→${esc(c.output_tokens)} tok</span><span class="tag">$${(c.cost_usd || 0).toFixed(5)}</span>${c.fake ? '<span class="tag">fake</span>' : ""}${c.cached ? '<span class="tag">cached</span>' : ""}</h3>
+      <div style="color:var(--mute);font-size:12px">${esc(c.created_at)} · student ${esc(c.student_id || "none")} · turn ${esc(c.turn_id || "-")}</div>
+      ${c.error ? `<div class="flag bad">${esc(c.error)}</div>` : ""}
+      ${piecesHtml(c)}
+      ${c.thinking ? `<details><summary>Thinking</summary><pre>${esc(c.thinking)}</pre></details>` : ""}
+      <details open><summary>Reply text</summary><pre>${esc(c.text || "(empty)")}</pre></details></div>`;
+}
+async function showRecent() {
+  const box = $("#insp");
+  box.innerHTML = '<div class="empty">Loading…</div>';
+  const last = (await api("/api/admin/lab/last-call")).id;
+  const calls = (await api(`/api/admin/lab/calls?after=${Math.max(0, last - 40)}&limit=40`)).reverse();
+  box.innerHTML = `<div class="card"><h3>Last ${calls.length} model calls, newest first (every student, background jobs too). Click one to open it.</h3></div>` +
+    calls.map((c, i) => `<details data-i="${i}"><summary><b>#${esc(c.id)}</b> ${esc(c.call_type)} · ${esc(c.student_id || "no student")} · ${c.ok ? "ok" : "failed"} · ${esc(c.input_tokens)}→${esc(c.output_tokens)} tok</summary><div class="slot"></div></details>`).join("");
+  box.querySelectorAll("details[data-i]").forEach(d => d.addEventListener("toggle", () => {
+    const slot = d.querySelector(".slot"); if (d.open && !slot.innerHTML) slot.innerHTML = callHtml(calls[+d.dataset.i]);
+  }));
+}
+$("#recent").onclick = () => showRecent().catch(err => $("#status").textContent = err.message);
+
+// ---- what quietly did less than it should (6.4 audit leaks): search, embedding, memory, jobs, slots, params, cost ----
+async function showDegraded() {
+  const box = $("#insp");
+  box.innerHTML = '<div class="empty">Loading…</div>';
+  const s = await api("/api/admin/status");
+  const rows = s.degraded || [], jobs = s.failed_jobs || [];
+  box.innerHTML = `<div class="card"><h3>Degraded in the last 24 h (${rows.length ? rows.reduce((a, r) => a + r.n, 0) + " events" : "none"})</h3>` +
+    (rows.length ? rows.map(r => `<div class="row"><span class="tag">${esc(r.kind)}</span><span>${esc(r.reason)}</span><b>${esc(r.n)}</b><span style="color:var(--mute)">${esc(r.last || "")}</span></div>`).join("")
+      : "<i>Nothing fell back. Search, embeddings, memory, jobs and model slots all ran as designed.</i>") +
+    `</div><div class="card"><h3>Background jobs that gave up (${jobs.length})</h3>` +
+    (jobs.length ? jobs.map(j => `<div class="row"><span class="tag">${esc(j.kind)}</span><span>${esc(j.key)}</span><span>${esc(j.attempts)} tries</span><span style="color:var(--mute)">${esc(j.error || "")}</span></div>`).join("")
+      : "<i>None.</i>") + "</div>";
+}
+$("#degraded").onclick = () => showDegraded().catch(err => $("#status").textContent = err.message);
+
+// ---- the plan: any version, and the diff between two (6.4, 1 Dec) ----
+async function planVersion() {
+  const p = await api(`/api/admin/lab/plan?student_id=${encodeURIComponent($("#sid").value)}`);
+  return p.plan ? p.plan.version : null;
+}
+const courseList = cs => cs.map(c => `<span class="tag">${esc(c.code)} ${esc(c.name)}</span>`).join(" ");
+function planHtml(p) {
+  return `<div class="card"><h3>Version ${esc(p.version)} · goal ${esc(p.goal)} · trigger ${esc(p.trigger || "-")}</h3>
+    <h3 style="margin-top:8px">Short term: this week (${esc(p.week.minutes)} min planned${p.week.budget_minutes ? ", budget " + esc(p.week.budget_minutes) + " min" : ""})</h3>
+    ${p.week.blocks.map(b => `<div class="row"><span>${esc(b.name)}</span><span class="bar" style="width:${Math.max(2, b.minutes * 2)}px"></span><span>${esc(b.minutes)} min</span></div>`).join("") || "<i>no topics</i>"}
+    <h3 style="margin-top:10px">Long term: every semester</h3>
+    ${p.semesters.map(s => `<div style="margin:4px 0"><b>Semester ${esc(s.semester)}</b> ${courseList(s.courses)}</div>`).join("")}</div>`;
+}
+function diffHtml(d) {
+  const sems = d.semesters.filter(s => s.added.length || s.removed.length);
+  const w = d.week;
+  return `<div class="card"><h3>v${esc(d.a.version)} → v${esc(d.b.version)} (trigger: ${esc(d.b.trigger || "-")})${d.goal_changed ? ` · goal ${esc(d.a.goal)} → ${esc(d.b.goal)}` : ""}</h3>
+    <h3 style="margin-top:8px">Short term: this week</h3>
+    <div>Minutes planned: ${esc(w.minutes[0])} → <b>${esc(w.minutes[1])}</b>${w.budget_minutes[0] !== w.budget_minutes[1] ? ` · weekly budget ${esc(w.budget_minutes[0])} → <b>${esc(w.budget_minutes[1])}</b> min` : ""}</div>
+    ${w.added.map(b => `<div class="flag ok">+ ${esc(b.name)} (${esc(b.minutes)} min)</div>`).join("")}
+    ${w.removed.map(b => `<div class="flag bad">− ${esc(b.name)} (${esc(b.minutes)} min)</div>`).join("")}
+    ${w.resized.map(b => `<div class="flag warn">~ ${esc(b.name)}: ${esc(b.from)} → ${esc(b.to)} min</div>`).join("")}
+    ${!w.added.length && !w.removed.length && !w.resized.length ? "<div><i>No topic changes this week.</i></div>" : ""}
+    <h3 style="margin-top:10px">Long term: semesters</h3>
+    ${sems.map(s => `<div style="margin:4px 0"><b>Semester ${esc(s.semester)}</b>
+       ${s.added.map(c => `<span class="tag ok">+ ${esc(c.code)} ${esc(c.name)}</span>`).join(" ")}
+       ${s.removed.map(c => `<span class="tag bad">− ${esc(c.code)} ${esc(c.name)}</span>`).join(" ")}</div>`).join("") || "<div><i>No course changes in any semester.</i></div>"}</div>`;
+}
+async function showPlan(a, b) {
+  const box = $("#insp"); const sid = encodeURIComponent($("#sid").value);
+  box.innerHTML = '<div class="empty">Loading the plan…</div>';
+  const cur = await api(`/api/admin/lab/plan?student_id=${sid}`);
+  if (!cur.plan) { box.innerHTML = '<div class="empty">This student has no plan yet.</div>'; return; }
+  const vs = cur.versions.map(v => v.version);
+  b = b ?? vs[vs.length - 1]; a = a ?? (vs.length > 1 ? vs[vs.length - 2] : b);
+  const opt = sel => vs.map(v => `<option ${v === sel ? "selected" : ""}>${v}</option>`).join("");
+  let body = `<div class="card"><h3>Plan of ${esc($("#sid").value)}: ${vs.length} version(s)</h3>
+    Compare v<select id="pa">${opt(a)}</select> with v<select id="pb">${opt(b)}</select>
+    <button id="pgo" type="button">Show</button></div>`;
+  if (a !== b) body += diffHtml(await api(`/api/admin/lab/plan-diff?student_id=${sid}&a=${a}&b=${b}`));
+  const pb = await api(`/api/admin/lab/plan?student_id=${sid}&version=${b}`);
+  body += `<h3 style="font-size:13px">The full plan at v${esc(b)}</h3>` + planHtml(pb.plan);
+  box.innerHTML = body;
+  $("#pgo").onclick = () => showPlan(+$("#pa").value, +$("#pb").value);
+}
+$("#planbtn").onclick = () => showPlan().catch(err => $("#status").textContent = err.message);
+
+// ---- the reply's buttons: Accept / Reject / suggested messages work; page links are shown, not followed ----
+function actionsHtml(t, i) {
+  const acts = (t.reply && t.reply.actions) || [];
+  if (!acts.length) return "";
+  return `<div style="margin-top:6px">` + acts.map((a, k) => {
+    const live = ["approve_proposal", "decline_proposal", "ask"].includes(a.type) && !t.acted;
+    return live ? `<button class="act" type="button" data-t="${i}" data-k="${k}">${esc(a.label)}</button>`
+      : `<span class="tag" title="${esc(a.type)} ${esc(a.target || "")}">${esc(a.label)}</span>`;
+  }).join(" ") + `</div>`;
+}
+async function runAction(i, k) {
+  const t = turns[i], a = t.reply.actions[k], sid = encodeURIComponent($("#sid").value);
+  if (a.type === "ask") { $("#q").value = a.payload.text; return send(); }
+  t.acted = true;
+  const before = await planVersion();
+  const path = `/api/students/${sid}/proposals/${encodeURIComponent(a.payload.id)}/${a.type === "approve_proposal" ? "approve" : "decline"}`;
+  let note;
+  try {
+    const out = await api(path, { method: "POST", headers: {"content-type": "application/json"}, body: a.type === "decline_proposal" ? JSON.stringify({reason: "something_else"}) : "{}" });
+    note = a.type === "decline_proposal" ? "Rejected. The plan stays as it is." :
+      out.status === "applied" ? (out.changed ? `Applied: plan is now v${out.version}.` : "Applied, but the plan did not need to move.") : `Not applied: ${out.status}${out.blocked_by ? " (" + out.blocked_by.join(", ") + ")" : ""}`;
+  } catch (err) { note = "Failed: " + err.message; }
+  const after = await planVersion();
+  turns.push({ q: `[tapped ${a.label}]`, reply: { text: note, source: "button", actions: [] }, calls: [], tools: [], passages: [],
+               planMoved: before !== after && after != null ? [before, after] : null });
+  selected = turns.length - 1; drawLog();
+  if (before !== after && after != null) showPlan(before, after); else render();
+}
+$("#f").onsubmit = send;
+$("#q").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) send(e); });
+init().catch(err => $("#status").textContent = err.message);
+</script>
+</body>
+</html>

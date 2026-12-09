@@ -1,0 +1,200 @@
+<html><head><meta charset=utf8><style>body{font:11pt/1.45 Segoe UI,Arial;margin:0;padding:0 8px;color:#1a1a1a}h1{font-size:20pt;page-break-before:always}h2{font-size:15pt}table{border-collapse:collapse;font-size:9.5pt}td,th{border:1px solid #bbb;padding:3px 6px}figure{page-break-inside:avoid;margin:10px 0}img{max-width:100%}figcaption{font-size:9pt;color:#555}.cover{height:230mm;display:flex;flex-direction:column;justify-content:center}.e{margin:3px 0}.n{display:inline-block;border:1px solid #888;border-radius:6px;padding:2px 8px;background:#f4f6fb}.ar{margin:0 6px;color:#555}.flow{margin:8px 0;page-break-inside:avoid}</style></head><body><div class=cover><h1 style="page-break-before:avoid">Plux: student-facing UX design</h1><p>Team code 5709. Adobe x Inter IIT Tech Meet 15.0, end-term submission.</p></div><h1>Product thinking</h1>
+<p><strong>Plux · team code 5709</strong></p>
+<h2>The problem</h2>
+<p>Students have to connect their studies, available time and changing career goals while learning from scattered resources. It can be hard to know what to do next or whether a skill has actually improved. Plux brings those pieces into a living plan: plan, do, prove and adapt. It offers one useful next step, explains why it matters and lets the student make consequential choices.</p>
+<h2>What we heard</h2>
+<p>Research covered 30 student interviews in two rounds. Learning often started and stopped, goals changed, and students described progress made outside courses or apps. Among those who discussed mock tests, few used them. Some wanted plans that fit around commitments and practice that matched their courses. These are patterns in a small, selective sample, not claims about all students; the interviews did not include first-year or design-goal participants.</p>
+<p>The survey handoff compares 92 survey responses with synthetic development profiles and reports differences in goal changes, study time and grade distribution. Synthetic profiles are therefore useful for testing coverage, not evidence of real student outcomes. The survey usefulness check and its claim wording are still pending.</p>
+<h2>Four personas and journeys</h2>
+<p>These are fictional composites for design, not real student records. Their needs are hypotheses to test.</p>
+<h3>Software switcher</h3>
+<p><strong>Goal and pain:</strong> Build software skills alongside a different course of study; scattered prerequisites and limited time make the route unclear.</p>
+<ol>
+<li><strong>Start:</strong> Shares a software goal and existing skills. <em>Emotion:</em> uncertain. <em>Pain:</em> does not know which claims are reliable.</li>
+<li><strong>Check:</strong> Tries a short skills check. <em>Emotion:</em> curious, potentially nervous. <em>Pain:</em> a familiar topic may hide a gap.</li>
+<li><strong>Plan:</strong> Sees an ordered route with a prerequisite and a feasible next step. <em>Emotion:</em> relieved. <em>First value:</em> understands what to learn next and why.</li>
+<li><strong>Return:</strong> Completes a check and sees the plan adjust with a reason. <em>Emotion:</em> more confident. <em>Pain:</em> needs a valid alternative if a recommendation does not fit.</li>
+</ol>
+<h3>Product builder</h3>
+<p><strong>Goal and pain:</strong> Turn an idea into a product while balancing unpredictable commitments; meaningful work happens outside the app.</p>
+<ol>
+<li><strong>Start:</strong> Describes a goal and prior work. <em>Emotion:</em> motivated but busy. <em>Pain:</em> repeating what has already been done feels wasteful.</li>
+<li><strong>Plan:</strong> Reviews a small step towards understanding users. <em>Emotion:</em> focused. <em>First value:</em> sees a practical action tied to the goal.</li>
+<li><strong>Do and prove:</strong> Completes outside work and returns for a check. <em>Emotion:</em> engaged. <em>Pain:</em> a completion claim alone does not show what was learned.</li>
+<li><strong>Adapt:</strong> Available time falls; reviews a proposed smaller plan and its trade-off. <em>Emotion:</em> supported. <em>Pain:</em> needs control over what moves.</li>
+</ol>
+<h3>Design explorer</h3>
+<p><strong>Goal and pain:</strong> Explore design alongside other interests; the route relies heavily on outside learning and the student is not ready to commit.</p>
+<ol>
+<li><strong>Start:</strong> Shares interests without choosing a final career. <em>Emotion:</em> curious but unsure. <em>Pain:</em> pressure to pick too early.</li>
+<li><strong>Explore:</strong> Compares trial paths and shared skills. <em>Emotion:</em> reassured. <em>First value:</em> can try a small design step without closing other options.</li>
+<li><strong>Practise:</strong> Uses a guide and checks a design skill. <em>Emotion:</em> engaged. <em>Pain:</em> needs to know which parts of the route are covered and which are not.</li>
+<li><strong>Choose:</strong> Reviews evidence across paths and decides what to pursue. <em>Emotion:</em> more informed. <em>Pain:</em> interests can change again, so the choice must remain revisable.</li>
+</ol>
+<h3>Quant explorer</h3>
+<p><strong>Goal and pain:</strong> Explore a quantitative career while unsure which preparation is relevant; a complete goal-specific route may not be mapped.</p>
+<ol>
+<li><strong>Start:</strong> Enters a quantitative goal. <em>Emotion:</em> hopeful. <em>Pain:</em> cannot tell whether the product covers it.</li>
+<li><strong>Review:</strong> Sees what is supported and what is missing. <em>Emotion:</em> cautious. <em>First value:</em> receives an honest partial route instead of a fabricated complete plan.</li>
+<li><strong>Act:</strong> Takes a relevant supported step and checks understanding. <em>Emotion:</em> purposeful. <em>Pain:</em> needs clear boundaries around the advice.</li>
+<li><strong>Revisit:</strong> Compares the evidence with another goal or changes direction. <em>Emotion:</em> in control. <em>Pain:</em> wants relevant proof retained when the plan changes.</li>
+</ol>
+<h2>Prioritised requirements</h2>
+<table>
+<thead>
+<tr>
+<th>Priority</th>
+<th>Requirement</th>
+<th>Acceptance criteria</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Reach a useful first plan</td>
+<td>A student can state a goal or uncertainty, take a short check and see a next step with a reason. An unsupported goal shows a clearly labelled partial route and its limits.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Make progress credible</td>
+<td>Each skill shows its evidence and state. A self-claim is labelled as such; assessed evidence is distinguished from completion or a claim. Help remains available and its effect on evidence is clear.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Keep the student in control</td>
+<td>A significant proposed change shows before and after, reason and source; the student can approve or reject it. An applied change can be reviewed and undone.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Fit real life</td>
+<td>The next step reflects available time. When time changes, the student can review a revised plan and its trade-off; a missed day does not trigger shame or punishment.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Support exploration and changes of direction</td>
+<td>An unsure student can explore alternatives, compare evidence and choose a direction. Changing goals retains relevant shared proof and records the change.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Connect outside work to learning</td>
+<td>A plan can point to a known resource or outside action. Completion is recorded as a claim until a return check supplies stronger evidence.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Make the student model inspectable</td>
+<td>The student can see what Plux believes, its source and strength, and correct or delete it. Unknown information is presented as unknown.</td>
+</tr>
+</tbody>
+</table>
+<h2>How success will be measured</h2>
+<p>These measures are proposed; no results or validated targets are claimed.</p>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>How it is measured</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Readiness gained</td>
+<td>Track change in evidence-based readiness per student per week across open journeys.</td>
+</tr>
+<tr>
+<td>Time to first proof</td>
+<td>Time from sign-up to the first assessed proof in observed student sessions.</td>
+</tr>
+<tr>
+<td>Plan validity and grounding</td>
+<td>Run synthetic cases against the rules and check that recommended resources exist in the knowledge base; inspect partial plans for unsupported goals.</td>
+</tr>
+<tr>
+<td>Adaptation and autonomy</td>
+<td>Log plan changes with reasons and the student's approval, rejection or choice of another step; review the patterns in task tests.</td>
+</tr>
+<tr>
+<td>Continued use and usefulness</td>
+<td>With real students, report the share following their plan for at least four weeks and collect usefulness ratings for recommendations.</td>
+</tr>
+<tr>
+<td>Learning</td>
+<td>Compare independent performance on a later check without AI help; synthetic students can test mechanics but cannot establish learning.</td>
+</tr>
+</tbody>
+</table>
+<p>Time in the app and streak length are not success measures.</p>
+<h1>2. Flows</h1>
+<p>Plux · team code 5709</p>
+<p>These flows describe the intended experience; figure slots identify the screens to capture, not proof that every state is already implemented. Examples are illustrative and contain no student data.</p>
+<h2>Onboarding</h2>
+<p><strong>Purpose.</strong> Turn a student's aim and starting point into a useful first step without making them complete a long profile.</p>
+<ol>
+<li>On Welcome, the student chooses skills they could teach and answers short test-out questions. They can choose “Don't know”.</li>
+<li>They enter a goal. If it is vague, Plux asks a clarifying question; if they are unsure, it offers a guided exploration and trial journeys without locking in a choice.</li>
+<li>A short gap check and a question about available time shape the first plan. The student sees the next action and can start.</li>
+<li>Later, when relevant to the plan, Plux asks for semester courses, credits and scores or grades, one question at a time. The student can correct what they enter.</li>
+</ol>
+<p><strong>Why this is recommended:</strong> “Your goal, what you already know and the time you have help me choose a starting point. We can change it.”</p>
+<p><strong>FIG-4 — Welcome and first plan:</strong> <code>#welcome</code> → <code>#today</code>.</p>
+<div class=flow><div class=e><span class=n>Welcome and skills</span><span class=ar>&rarr;</span><span class=n>Test-out questions</span></div><div class=e><span class=n>Test-out questions</span><span class=ar>&rarr;</span><span class=n>Goal</span></div><div class=e><span class=n>Goal</span><span class=ar>&rarr; <i>Vague or unsure</i> </span><span class=n>Clarify or explore</span></div><div class=e><span class=n>Clarify or explore</span><span class=ar>&rarr;</span><span class=n>Gap check and time</span></div><div class=e><span class=n>Goal</span><span class=ar>&rarr;</span><span class=n>Gap check and time</span></div><div class=e><span class=n>Gap check and time</span><span class=ar>&rarr;</span><span class=n>First plan and next step</span></div><div class=e><span class=n>First plan and next step</span><span class=ar>&rarr;</span><span class=n>Later: semester details when relevant</span></div></div>
+
+<h2>Diagnostic assessment</h2>
+<p><strong>Purpose.</strong> Find a useful starting point and distinguish a claim of knowledge from assessed evidence.</p>
+<ol>
+<li>The student answers short placement or test-out questions, or asks to find gaps later.</li>
+<li>They may select “Don't know” and indicate confidence. A guessed correct answer is treated differently from confident evidence.</li>
+<li>Plux shows what is proven, in progress or still unproven, then uses that evidence to suggest the next step. An unavailable or unverifiable assessment is identified as such; it is not presented as proof.</li>
+</ol>
+<p><strong>Why this is recommended:</strong> “A few checks help me avoid repeating what you know and find where support will help.”</p>
+<p><strong>FIG-7 — Diagnostic check:</strong> <code>#welcome</code> → <code>#today</code>; on-demand practice: <code>#arena</code>.</p>
+<div class=flow><div class=e><span class=n>Choose a check</span><span class=ar>&rarr;</span><span class=n>Answer or choose Don't know</span></div><div class=e><span class=n>Answer or choose Don't know</span><span class=ar>&rarr;</span><span class=n>Record answer and confidence</span></div><div class=e><span class=n>Record answer and confidence</span><span class=ar>&rarr;</span><span class=n>Show evidence and proof state</span></div><div class=e><span class=n>Show evidence and proof state</span><span class=ar>&rarr;</span><span class=n>Suggest next step</span></div><div class=e><span class=n>Record answer and confidence</span><span class=ar>&rarr; <i>Cannot verify</i> </span><span class=n>Show limitation; do not claim proof</span></div></div>
+
+<h2>Personalised plan</h2>
+<p><strong>Purpose.</strong> Make the route to a goal visible, explainable and adjustable by the student.</p>
+<ol>
+<li>The student opens the plan in Journey, Degree or Skills view. Near-term steps are detailed; later semesters are provisional.</li>
+<li>Each recommendation gives a reason and its evidence. A change card shows what changed, why, its source and the trade-off; the student can approve, reject or undo as appropriate.</li>
+<li>A weak quiz can bring in a prerequisite or guided practice; a strong quiz can move past a proven step. Both changes explain the evidence behind them.</li>
+<li>If the student changes their goal, Plux proposes a revised route and preserves a history of the change. If they reject a course, it asks why and offers another valid option with its trade-off.</li>
+<li>If a requested combination is not possible, Plux names the blocking rule and offers the best valid option. If a goal or skill is unmapped or cannot be verified, it says what is covered, shows any partial route and does not invent certainty.</li>
+</ol>
+<p><strong>Why this is recommended:</strong> “This route connects your goal to the skills and courses available, using your checks and choices. You can question or change it.”</p>
+<p><strong>FIG-8 — Plan and change card:</strong> <code>#map</code> → <code>#today</code>; comparison: <code>#fork</code>.</p>
+<div class=flow><div class=e><span class=n>Goal and evidence</span><span class=ar>&rarr;</span><span class=n>View plan</span></div><div class=e><span class=n>View plan</span><span class=ar>&rarr;</span><span class=n>See recommendation and reason</span></div><div class=e><span class=n>See recommendation and reason</span><span class=ar>&rarr;</span><span class=n>D</span></div><div class=e><span class=n>D</span><span class=ar>&rarr; <i>Approve</i> </span><span class=n>Apply change and keep history</span></div><div class=e><span class=n>D</span><span class=ar>&rarr; <i>Reject course</i> </span><span class=n>Ask reason and offer valid alternative</span></div><div class=e><span class=n>D</span><span class=ar>&rarr; <i>Change goal</i> </span><span class=n>Propose revised route</span></div><div class=e><span class=n>D</span><span class=ar>&rarr; <i>Undo</i> </span><span class=n>View plan</span></div><div class=e><span class=n>See recommendation and reason</span><span class=ar>&rarr; <i>Weak or strong check</i> </span><span class=n>Adjust support or move past proven step</span></div><div class=e><span class=n>See recommendation and reason</span><span class=ar>&rarr; <i>Impossible or unmapped</i> </span><span class=n>Explain limit and show valid or partial option</span></div><div class=e><span class=n>Ask reason and offer valid alternative</span><span class=ar>&rarr;</span><span class=n>View plan</span></div><div class=e><span class=n>Propose revised route</span><span class=ar>&rarr;</span><span class=n>View plan</span></div><div class=e><span class=n>Adjust support or move past proven step</span><span class=ar>&rarr;</span><span class=n>View plan</span></div></div>
+
+<h2>Learning and practice</h2>
+<p><strong>Purpose.</strong> Help the student take one manageable step, practise and return to the plan.</p>
+<ol>
+<li>Today offers a next step with a reason. The student starts a lesson on the Board, makes an initial guess and then works through the explanation.</li>
+<li>They can ask for help or a side question. Plux answers in context and brings them back to the learning step and plan; help does not cost points.</li>
+<li>The student practises through recall, teaching or a quiz, or takes a mock paper in the Arena. They can skip a daily card with a reason.</li>
+<li>Results and explanations feed the next recommendation. Loading and marking states acknowledge the wait; a failed marking attempt offers a retry.</li>
+</ol>
+<p><strong>Why this is recommended:</strong> “This step addresses the next gap in your plan. Practising it gives us evidence for what to do next.”</p>
+<p><strong>FIG-10 — Lesson and practice:</strong> <code>#today</code> → <code>#board</code> → <code>#arena</code>.</p>
+<div class=flow><div class=e><span class=n>Today's next step</span><span class=ar>&rarr;</span><span class=n>Guess and learn on Board</span></div><div class=e><span class=n>Guess and learn on Board</span><span class=ar>&rarr;</span><span class=n>Ask a side question</span></div><div class=e><span class=n>Ask a side question</span><span class=ar>&rarr;</span><span class=n>Guess and learn on Board</span></div><div class=e><span class=n>Guess and learn on Board</span><span class=ar>&rarr;</span><span class=n>Practise or take a mock</span></div><div class=e><span class=n>Practise or take a mock</span><span class=ar>&rarr;</span><span class=n>Review result and explanation</span></div><div class=e><span class=n>Review result and explanation</span><span class=ar>&rarr;</span><span class=n>Return to plan or next step</span></div><div class=e><span class=n>Practise or take a mock</span><span class=ar>&rarr; <i>Marking fails</i> </span><span class=n>Retry</span></div><div class=e><span class=n>Retry</span><span class=ar>&rarr;</span><span class=n>Practise or take a mock</span></div></div>
+
+<h2>Progress and mastery</h2>
+<p><strong>Purpose.</strong> Show what the student can demonstrate, what still needs practice and why the plan reflects that evidence.</p>
+<ol>
+<li>The student opens You to see skill states, readiness and evidence behind each skill.</li>
+<li>They inspect the source and strength of a belief. Self-reported knowledge is distinguishable from assessed proof; help can affect evidence strength without costing points.</li>
+<li>They can say an observation is wrong and review a correction. Progress and the plan update when supported by evidence.</li>
+<li>Across sessions, Plux retains relevant confirmed facts, evidence and plan history so the student can resume. The student can inspect and correct their information.</li>
+</ol>
+<p><strong>Why this is recommended:</strong> “Your progress is based on evidence, so you can see what is secure and where another check may help.”</p>
+<p><strong>FIG-14 — Evidence and mastery:</strong> <code>#you</code> → <code>#map</code>.</p>
+<div class=flow><div class=e><span class=n>Open progress</span><span class=ar>&rarr;</span><span class=n>Inspect skill and evidence</span></div><div class=e><span class=n>Inspect skill and evidence</span><span class=ar>&rarr;</span><span class=n>C</span></div><div class=e><span class=n>C</span><span class=ar>&rarr; <i>Yes</i> </span><span class=n>Continue recommended practice</span></div><div class=e><span class=n>C</span><span class=ar>&rarr; <i>No</i> </span><span class=n>Submit correction for review</span></div><div class=e><span class=n>Submit correction for review</span><span class=ar>&rarr;</span><span class=n>Update when supported</span></div><div class=e><span class=n>Update when supported</span><span class=ar>&rarr;</span><span class=n>Inspect skill and evidence</span></div><div class=e><span class=n>Continue recommended practice</span><span class=ar>&rarr;</span><span class=n>Resume across sessions</span></div></div>
+
+<h2>Feedback</h2>
+<p><strong>Purpose.</strong> Let the student understand a result, challenge a recommendation and keep control of the next action.</p>
+<ol>
+<li>After a check, Plux shows the result, an explanation and its source. The student can review the evidence rather than receive a bare score.</li>
+<li>On a proposed plan change, they choose Approve or “Not this”. A rejection reason helps Plux offer an alternative; an applied change can be undone.</li>
+<li>The student can correct an observation in You. Plux acknowledges the correction and checks it together with them.</li>
+<li>A rough admin view supports catalogue edits, an impact preview, student evidence and plan history, and event simulation. It is an operational view; the student-facing plan still explains changes and offers the relevant choice or undo.</li>
+</ol>
+<p><strong>Why this is recommended:</strong> “Your feedback helps me correct the plan and explain what happens next. Your choices remain visible.”</p>
+<p><strong>FIG-15 — Feedback and change card:</strong> <code>#today</code> → <code>#you</code>; <strong>FIG-18 — Admin impact preview:</strong> <code>#admin</code>.</p>
+<div class=flow><div class=e><span class=n>Result or proposed change</span><span class=ar>&rarr;</span><span class=n>Read reason and source</span></div><div class=e><span class=n>Read reason and source</span><span class=ar>&rarr;</span><span class=n>C</span></div><div class=e><span class=n>C</span><span class=ar>&rarr; <i>Approve</i> </span><span class=n>Apply and record</span></div><div class=e><span class=n>C</span><span class=ar>&rarr; <i>Not this</i> </span><span class=n>Give reason and see alternative</span></div><div class=e><span class=n>C</span><span class=ar>&rarr; <i>Correct</i> </span><span class=n>Review correction together</span></div><div class=e><span class=n>Apply and record</span><span class=ar>&rarr;</span><span class=n>Undo if needed</span></div><div class=e><span class=n>Admin edits catalogue</span><span class=ar>&rarr;</span><span class=n>Preview impact</span></div><div class=e><span class=n>Preview impact</span><span class=ar>&rarr;</span><span class=n>Result or proposed change</span></div></div>
+<h1>Screens</h1><figure><img src="img/journey-a-onboarding.png"><figcaption>Onboarding</figcaption></figure><figure><img src="img/journey-b-today.png"><figcaption>Today: daily practice</figcaption></figure><figure><img src="img/journey-c-plan.png"><figcaption>Plan</figcaption></figure><figure><img src="img/journey-d-arena.png"><figcaption>Arena: mock paper</figcaption></figure><figure><img src="img/journey-e-notebook.png"><figcaption>Notebook</figcaption></figure><figure><img src="img/journey-f-you.png"><figcaption>You: progress and mastery</figcaption></figure><figure><img src="img/journey-g-talk.png"><figcaption>Talk: chat</figcaption></figure></body></html>

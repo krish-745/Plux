@@ -1,0 +1,138 @@
+<svg xml:space="preserve" xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <style>
+      .t { fill:#1f2937; font-size:13px; } .s { fill:#475569; font-size:12px; }
+      .h { fill:#0f172a; font-size:15px; font-weight:600; } .H { fill:#0f172a; font-size:24px; font-weight:700; }
+      .sec { fill:#ffffff; stroke:#cbd5e1; stroke-width:1.5; }
+      .built { fill:#e7f5ec; stroke:#2e8b57; stroke-width:1.5; } .build { fill:#fff4dd; stroke:#c98a00; stroke-width:1.5; }
+      .no { fill:#fef2f2; stroke:#dc2626; stroke-width:1.5; } .q { fill:#f1f5f9; stroke:#475569; stroke-width:1.5; }
+      .ln { stroke:#475569; stroke-width:1.6; fill:none; } .en { fill:#6d28d9; font-weight:600; } .p1 { fill:#0f766e; font-weight:600; }
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="#f8fafc"/>
+  <text x="40" y="44" class="H">5. Plan changes: only code changes the plan, and only after the student says yes</text>
+  <text x="40" y="68" class="s">The AI can only propose. The engine (experiments/prototype_1_3, CP-SAT planner, the institute's rules) does every check and every plan.</text>
+
+  <!-- Sources -->
+  <rect x="40" y="88" width="365" height="112" rx="10" class="build"/>
+  <text x="54" y="112" class="h">Student asks in chat (path D)</text>
+  <text x="54" y="134" class="t">"I can only give 5 hours a week"</text>
+  <text x="54" y="152" class="t">Plux calls propose_change</text>
+  <text x="54" y="176" class="s">the request is never applied in the chat</text>
+
+  <rect x="425" y="88" width="365" height="112" rx="10" class="built"/>
+  <text x="439" y="112" class="h">Student taps (path A)</text>
+  <text x="439" y="134" class="t">drop a course, set hours, choose</text>
+  <text x="439" y="152" class="t">option A or B on the Plan tab</text>
+  <text x="439" y="176" class="s">exact, so it can apply with Undo</text>
+
+  <rect x="810" y="88" width="365" height="112" rx="10" class="built"/>
+  <text x="824" y="112" class="h">Admin or judge</text>
+  <text x="824" y="134" class="t">edit a score, a profile, a course</text>
+  <text x="824" y="152" class="t">(admin routes, course changes)</text>
+  <text x="824" y="176" class="s">applies at once, audited, re-plans</text>
+
+  <rect x="1195" y="88" width="365" height="112" rx="10" class="built"/>
+  <text x="1209" y="112" class="h">New evidence (engine)</text>
+  <text x="1209" y="134" class="t">an answer moves mastery; a trigger</text>
+  <text x="1209" y="152" class="t">(struggle, long gap, exam nearer)</text>
+  <text x="1209" y="176" class="s">re-plans itself → straight to a new version</text>
+
+  <path d="M222 200 V226" class="ln" marker-end="url(#arr)"/><path d="M607 200 V226" class="ln" marker-end="url(#arr)"/><path d="M992 200 V226" class="ln" marker-end="url(#arr)"/>
+
+  <!-- Steps -->
+  <rect x="40" y="228" width="480" height="122" rx="10" class="built"/>
+  <text x="54" y="252" class="h">1  The request: a kind and its details</text>
+  <text x="54" y="274" class="t">set_hours · change_goal · reject_course · restore_course</text>
+  <text x="54" y="292" class="t">choose_option · clear_option</text>
+  <text x="54" y="316" class="s">a goal given by name ("product guy") is matched to a real</text>
+  <text x="54" y="332" class="s">goal id; the AI never invents one</text>
+  <path d="M520 289 H548" class="ln" marker-end="url(#arr)"/>
+
+  <rect x="550" y="228" width="420" height="122" rx="10" class="built"/>
+  <text x="564" y="252" class="h">2  Quick limits (code)</text>
+  <text x="564" y="274" class="t">a week has 168 hours; the planner plans 1-40</text>
+  <text x="564" y="292" class="t">the goal must exist; the course must be real</text>
+  <text x="564" y="316" class="s">what the student says about their year, CGPA or</text>
+  <text x="564" y="332" class="s">semester is checked against the record first</text>
+  <path d="M970 289 H998" class="ln" marker-end="url(#arr)"/>
+
+  <rect x="1000" y="228" width="560" height="122" rx="10" class="built"/>
+  <text x="1014" y="252" class="h">3  Dry run on a copy (World.preview)</text>
+  <text x="1014" y="274" class="t">copy the student, apply the change, re-plan, compare, drop the copy</text>
+  <text x="1014" y="292" class="t">the live student is never touched; cached per plan version</text>
+  <text x="1014" y="316" class="s">gives: valid or not, what moves (courses, weeks, readiness),</text>
+  <text x="1014" y="332" class="s">and any surprise ("it also moves MA204")</text>
+  <path d="M1280 350 V380 H900 V404" class="ln" marker-end="url(#arr)"/>
+
+  <!-- Valid? -->
+  <rect x="700" y="406" width="200" height="56" rx="10" class="q"/>
+  <text x="748" y="440" class="h">Valid plan?</text>
+  <path d="M700 434 H662" class="ln" marker-end="url(#arr)"/>
+  <text x="672" y="426" class="s">no</text>
+  <path d="M900 434 H938" class="ln" marker-end="url(#arr)"/>
+  <text x="910" y="426" class="s">yes</text>
+
+  <rect x="40" y="376" width="620" height="150" rx="10" class="no"/>
+  <text x="54" y="400" class="h">"Blocked": say why, offer the best valid option. Nothing changes</text>
+  <text x="54" y="422" class="t">the rule that stops it, in plain words, and the nearest thing that works:</text>
+  <text x="54" y="442" class="t">· hours → the nearest of 1-40 (with buttons)</text>
+  <text x="54" y="460" class="t">· credit limit → the lowest limit that has a plan (built 1 Dec)</text>
+  <text x="54" y="478" class="t">· dropping a core course → the nearest option the planner allows</text>
+  <text x="54" y="496" class="t">· a goal not on file → the goals that are</text>
+  <text x="54" y="516" class="s">Adobe case 8. No card, no plan version; the profile is put back.</text>
+
+  <rect x="940" y="376" width="620" height="150" rx="10" class="built"/>
+  <text x="954" y="400" class="h">How to ask (control.decide, code)</text>
+  <text x="954" y="422" class="t"><tspan font-weight="600">Ask</tspan>: a Change card (default for anything said in chat)</text>
+  <text x="954" y="442" class="t"><tspan font-weight="600">Apply with Undo</tspan>: an exact tap with an inverse (drop, restore)</text>
+  <text x="954" y="462" class="t"><tspan font-weight="600">Log only</tspan>: admin edits; they apply at once and are recorded</text>
+  <text x="954" y="486" class="s">limits: one open card of a kind; at most 2 suggestions per chat;</text>
+  <text x="954" y="502" class="s">pasted or suspect turns can't create a card</text>
+  <path d="M1250 526 V552" class="ln" marker-end="url(#arr)"/>
+
+  <!-- Card / answer / apply -->
+  <rect x="1000" y="554" width="560" height="140" rx="10" class="built"/>
+  <text x="1014" y="578" class="h">The Change card (<tspan class="p1">p1_proposals</tspan>, status proposed)</text>
+  <text x="1014" y="600" class="t">what changes, what it gives up, why; worded by the AI,</text>
+  <text x="1014" y="618" class="t">every number checked against the dry run</text>
+  <text x="1014" y="642" class="s">Plux must never say "done" here: the sentence check stops it</text>
+  <text x="1014" y="660" class="s">If the plan moved since, the card is stale and re-checked</text>
+  <path d="M1000 624 H962" class="ln" marker-end="url(#arr)"/>
+
+  <rect x="520" y="554" width="440" height="140" rx="10" class="built"/>
+  <text x="534" y="578" class="h">The student decides (path A)</text>
+  <text x="534" y="600" class="t">taps Accept, or types "yes" / "go ahead"</text>
+  <text x="534" y="618" class="t">taps Reject, or types "no" → nothing changes</text>
+  <text x="534" y="642" class="s">a typed yes answers the newest open card,</text>
+  <text x="534" y="658" class="s">through the same code as the button</text>
+  <path d="M520 624 H482" class="ln" marker-end="url(#arr)"/>
+
+  <rect x="40" y="554" width="440" height="140" rx="10" class="built"/>
+  <text x="54" y="578" class="h">Apply (proposals.approve → World.apply)</text>
+  <text x="54" y="600" class="t">update the profile, re-plan with CP-SAT</text>
+  <text x="54" y="618" class="t">in the <tspan class="en">engine</tspan> schema, under one lock</text>
+  <text x="54" y="642" class="s">refused at this point (rare: the world moved) →</text>
+  <text x="54" y="658" class="s">the profile is put back, the student is told why</text>
+  <path d="M260 694 V718" class="ln" marker-end="url(#arr)"/>
+
+  <!-- Result -->
+  <rect x="40" y="720" width="920" height="156" rx="10" class="built"/>
+  <text x="54" y="744" class="h">A new plan version</text>
+  <text x="54" y="766" class="t"><tspan class="en">engine.plan_versions</tspan>: version, trigger, what moved (delta)</text>
+  <text x="54" y="784" class="t"><tspan class="p1">p1_plan_meta</tspan>: who started it, through what, inputs before and after, whether it can be put back</text>
+  <text x="54" y="802" class="t">the reply: "Done: your weekly hours are now 5. Your plan is now version 4." (code wording)</text>
+  <text x="54" y="820" class="t">explain.py words "what changed and why" after it is saved; the sentence check runs on it</text>
+  <text x="54" y="844" class="s">Undo, or put back from the change log later (the plan tab's history); "Was this change right?" feedback is recorded</text>
+  <text x="54" y="862" class="s">The engine's own re-plans (new evidence) land here directly, with their trigger as the reason</text>
+
+  <rect x="980" y="720" width="580" height="156" rx="10" class="sec"/>
+  <text x="994" y="744" class="h">Adobe's eight cases must keep five rules</text>
+  <text x="994" y="766" class="t">1  the plan is always valid</text>
+  <text x="994" y="784" class="t">2  only what should change, changes</text>
+  <text x="994" y="802" class="t">3  the card names the edit</text>
+  <text x="994" y="820" class="t">4  same snapshot + same edit = same plan</text>
+  <text x="994" y="838" class="t">5  no AI computes the plan</text>
+  <text x="994" y="862" class="s">Checked by the eight-case suite (T059) and /lab/plan</text>
+</svg>
