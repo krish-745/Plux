@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" role="img" aria-label="Course knowledge graph, complex">
+<title>Course knowledge graph, complex</title>
+<style>
+@font-face{font-family:'Allo';src:url('../../1_report_branch/docs/brand/fonts/Allo-Text-14-420-40.woff2') format('woff2');font-weight:400}
+@font-face{font-family:'Allo Label';src:url('../../1_report_branch/docs/brand/fonts/Allo-Label-14-640-60.woff2') format('woff2');font-weight:600}
+text{font-family:'Allo','Helvetica Neue',Arial,sans-serif;fill:#141414}
+.lab{font-family:'Allo Label','Allo','Helvetica Neue',Arial,sans-serif;font-weight:600;letter-spacing:.08em}
+.halo{paint-order:stroke;stroke:#fbfaf7;stroke-width:6px;stroke-linejoin:miter}
+</style>
+<defs>
+<pattern id="g24" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d9d4ca" stroke-width="0.5" opacity=".5"/></pattern>
+<pattern id="g120" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M120 0H0V120" fill="none" stroke="#d9d4ca" stroke-width="1"/></pattern>
+<marker id="ar" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="#5e5b55"/></marker>
+<marker id="arL" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="12" markerHeight="12" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="#5e5b55"/></marker>
+</defs>
+<rect width="1920" height="1080" fill="#fbfaf7"/>
+<rect width="1920" height="1080" fill="url(#g24)"/>
+<rect width="1920" height="1080" fill="url(#g120)"/>
+<text class="lab" x="48" y="64" font-size="18" style="fill:#c2611a">COURSE KNOWLEDGE GRAPH: ALGORITHMS</text>
+<text x="48" y="104" font-size="30">One student's map: 33 skills, 32 prerequisite links, shaded by mastery</text>
+<rect x="72" y="168" width="216" height="768" fill="#ece7de" opacity=".7"/>
+<text class="lab" x="180" y="160" font-size="14" text-anchor="middle" style="fill:#5e5b55">FROM EARLIER COURSES</text>
+<path d="M510 504L784 504" fill="none" stroke="#5e5b55" stroke-width="1.25" marker-end="url(#ar)"/>
+<path d="M198 504L784 504" fill="none" stroke="#5e5b55" stroke-width="1.25" marker-end="url(#ar)"/>
+<path d="M198 216L472 312" fill="none" stroke="#5e5b55" stroke-width="1.25" marker-end="url(#ar)"/>
+<path d="M198 312L472 312" fill="none" stroke="#5e5b55" stroke-width="1.25" marker-end="url(#ar)"/>
+<path d="M510 312L784 408" fill="none" stroke="#5e5b55" stroke-width="1.25" marker-end="url(#ar)"/>
+<path d="M198 408L784 408" fill="none" stroke="#5e5b55" stroke-width="1.25" marker-end="url(#ar)"/>
+<path d="M822 408L1096 408" fill="none" stroke="#5e5b55" stroke-width="1.25" marker-end="url(#ar)"/>
+<path d="M198 600L1408 408" fill="none" stroke="#5e5b55" stroke-width="1.25" marker-end="url(#ar)"/>
+<path d="M1134 408L1408 408" fill="none" stroke="#5e5b55" stroke-width="1.25" marker-end="url(#ar)"/>
+<path d="M1446 408L1720 408" fill="none" stroke="#5e5b55" stroke-width="1.25" marker-end="url(#ar)"/>
+<path d="M822 504L1096 504" fill="none" stroke="#5e5b55" stroke-width="1.25" marker-end="url(#ar)"/>
+<path d="M1134 504L1408 504" fill="none" stroke="#5e5b55" stroke-width="1.25" marker-end="url(#ar)"/>
+<path d="M510 312L776 312" fill="none" stroke="#1c1d16" stroke-width="2.5" marker-end="url(#ar)"/>
+<path d="M822 312L1096 312" fill="none" stroke="#5e5b55" stroke-width="1.25" marker-end="url(#ar)"/>
+<path d="M1134 312L1720 312" fill="none" stroke="#5e5b55" stroke-width="1.25" marker-end="url(#ar)"/>
+<path d="M1446 504L1720 312" fill="none" stroke="#5e5b55" stroke-width="1.25" marker-end="url(#ar)"/>
+<path d="M822 312L1096 216" fill="none" stroke="#5e5b55" stroke-width="1.25" marker-end="url(#ar)"/>
+<path d="M1134 312L1408 216" fill="none" stroke="#5e5b55" stroke-width="1.25" marker-end="url(#ar)"/>
+<path d="M1134 312L1408 312" fill="none" stroke="#5e5b55" stroke-width="1.25" marker-end="url(#ar)"/>
+<path d="M198 696L1408 312" fill="none" stroke="#5e5b55" stroke-width="1.25" marker-end="url(#ar)"/>
+<path d="M198 792L472 696" fill="none" stroke="#5e5b55" stroke-width="1.25" marker-end="url(#ar)"/>
+<path d="M198 696L784 696" fill="none" stroke="#5e5b55" stroke-width="1.25" marker-end="url(#ar)"/>
+<path d="M510 696L784 696" fill="none" stroke="#5e5b55" stroke-width="1.25" marker-end="url(#ar)"/>
+<path d="M198 216L472 216" fill="none" stroke="#5e5b55" stroke-width="1.25" marker-end="url(#ar)"/>
+<path d="M510 216L784 216" fill="none" stroke="#5e5b55" stroke-width="1.25" marker-end="url(#ar)"/>
+<path d="M198 888L472 984" fill="none" stroke="#5e5b55" stroke-width="1.25" marker-end="url(#ar)"/>
+<path d="M198 888L472 888" fill="none" stroke="#5e5b55" stroke-width="1.25" marker-end="url(#ar)"/>
+<path d="M198 792L472 792" fill="none" stroke="#5e5b55" stroke-width="1.25" marker-end="url(#ar)"/>
+<path d="M510 792L784 792" fill="none" stroke="#5e5b55" stroke-width="1.25" marker-end="url(#ar)"/>
+<path d="M822 792L1096 792" fill="none" stroke="#5e5b55" stroke-width="1.25" marker-end="url(#ar)"/>
+<path d="M1134 792L1408 888" fill="none" stroke="#5e5b55" stroke-width="1.25" marker-end="url(#ar)"/>
+<path d="M510 888L1408 888" fill="none" stroke="#5e5b55" stroke-width="1.25" marker-end="url(#ar)"/>
+<rect x="162.0" y="198.0" width="36" height="36" fill="#c2611a" stroke="#c2611a" stroke-width="1.5"/>
+<text class="halo" x="180" y="258.0" font-size="16" text-anchor="middle">Tracing recursion</text>
+<rect x="162.0" y="294.0" width="36" height="36" fill="#c2611a" stroke="#c2611a" stroke-width="1.5"/>
+<text class="halo" x="180" y="354.0" font-size="16" text-anchor="middle">Counting steps</text>
+<rect x="162.0" y="390.0" width="36" height="36" fill="#c2611a" stroke="#c2611a" stroke-width="1.5"/>
+<text class="halo" x="180" y="450.0" font-size="16" text-anchor="middle">Big-Theta</text>
+<rect x="162.0" y="774.0" width="36" height="36" fill="#c2611a" stroke="#c2611a" stroke-width="1.5"/>
+<text class="halo" x="180" y="834.0" font-size="16" text-anchor="middle">Growth-rate ordering</text>
+<rect x="162.0" y="486.0" width="36" height="36" fill="#c2611a" stroke="#c2611a" stroke-width="1.5"/>
+<text class="halo" x="180" y="546.0" font-size="16" text-anchor="middle">Insertion sort</text>
+<rect x="162.0" y="582.0" width="36" height="36" fill="#eda461" stroke="#eda461" stroke-width="1.5"/>
+<text class="halo" x="180" y="642.0" font-size="16" text-anchor="middle">Merge sort</text>
+<rect x="162.0" y="678.0" width="36" height="36" fill="#eda461" stroke="#eda461" stroke-width="1.5"/>
+<text class="halo" x="180" y="738.0" font-size="16" text-anchor="middle">Adjacency matrix</text>
+<rect x="162.0" y="870.0" width="36" height="36" fill="#c2611a" stroke="#c2611a" stroke-width="1.5"/>
+<text class="halo" x="180" y="930.0" font-size="16" text-anchor="middle">Graph terminology</text>
+<rect x="474.0" y="486.0" width="36" height="36" fill="#c2611a" stroke="#c2611a" stroke-width="1.5"/>
+<text class="halo" x="492" y="546.0" font-size="16" text-anchor="middle">Specifying an algorithm</text>
+<rect x="786.0" y="486.0" width="36" height="36" fill="#c2611a" stroke="#c2611a" stroke-width="1.5"/>
+<text class="halo" x="804" y="546.0" font-size="16" text-anchor="middle">Loop invariants</text>
+<rect x="474.0" y="294.0" width="36" height="36" fill="#c2611a" stroke="#c2611a" stroke-width="1.5"/>
+<text class="halo" x="492" y="354.0" font-size="16" text-anchor="middle">Recurrence from code</text>
+<rect x="786.0" y="390.0" width="36" height="36" fill="#c2611a" stroke="#c2611a" stroke-width="1.5"/>
+<text class="halo" x="804" y="450.0" font-size="16" text-anchor="middle">Recursion tree</text>
+<rect x="1098.0" y="390.0" width="36" height="36" fill="#eda461" stroke="#eda461" stroke-width="1.5"/>
+<text class="halo" x="1116" y="450.0" font-size="16" text-anchor="middle">Master Theorem</text>
+<rect x="1410.0" y="390.0" width="36" height="36" fill="#fbfaf7" stroke="#5e5b55" stroke-width="1.5"/>
+<text class="halo" x="1428" y="450.0" font-size="16" text-anchor="middle">Divide and conquer</text>
+<rect x="1722.0" y="390.0" width="36" height="36" fill="#fbfaf7" stroke="#5e5b55" stroke-width="1.5"/>
+<text class="halo" x="1740" y="450.0" font-size="16" text-anchor="middle">Closest pair of points</text>
+<rect x="1098.0" y="486.0" width="36" height="36" fill="#eda461" stroke="#eda461" stroke-width="1.5"/>
+<text class="halo" x="1116" y="546.0" font-size="16" text-anchor="middle">Greedy-choice property</text>
+<rect x="1410.0" y="486.0" width="36" height="36" fill="#f7dcc0" stroke="#eda461" stroke-width="1.5"/>
+<text class="halo" x="1428" y="546.0" font-size="16" text-anchor="middle">Fractional knapsack</text>
+<rect x="778.0" y="286.0" width="52" height="52" fill="none" stroke="#1c1d16" stroke-width="4"/>
+<rect x="786.0" y="294.0" width="36" height="36" fill="#f7dcc0" stroke="#eda461" stroke-width="1.5"/>
+<text class="halo" x="804" y="362.0" font-size="16" text-anchor="middle">DP principles</text>
+<rect x="776.7" y="261.3" width="54.6" height="22.099999999999998" fill="#1c1d16"/>
+<text class="lab" x="804" y="277.55" font-size="13" text-anchor="middle" style="fill:#fbfaf7">NEXT</text>
+<rect x="1098.0" y="294.0" width="36" height="36" fill="#fbfaf7" stroke="#5e5b55" stroke-width="1.5"/>
+<text class="halo" x="1116" y="354.0" font-size="16" text-anchor="middle">Memoise vs tabulate</text>
+<rect x="1722.0" y="294.0" width="36" height="36" fill="#fbfaf7" stroke="#5e5b55" stroke-width="1.5"/>
+<text class="halo" x="1740" y="354.0" font-size="16" text-anchor="middle">0/1 knapsack</text>
+<rect x="1098.0" y="198.0" width="36" height="36" fill="#fbfaf7" stroke="#5e5b55" stroke-width="1.5"/>
+<text class="halo" x="1116" y="258.0" font-size="16" text-anchor="middle">Longest common subseq.</text>
+<rect x="1410.0" y="198.0" width="36" height="36" fill="#fbfaf7" stroke="#5e5b55" stroke-width="1.5"/>
+<text class="halo" x="1428" y="258.0" font-size="16" text-anchor="middle">Matrix chain order</text>
+<rect x="1410.0" y="294.0" width="36" height="36" fill="#fbfaf7" stroke="#5e5b55" stroke-width="1.5"/>
+<text class="halo" x="1428" y="354.0" font-size="16" text-anchor="middle">Floyd-Warshall</text>
+<rect x="474.0" y="678.0" width="36" height="36" fill="#c2611a" stroke="#c2611a" stroke-width="1.5"/>
+<text class="halo" x="492" y="738.0" font-size="16" text-anchor="middle">Brute force</text>
+<rect x="786.0" y="678.0" width="36" height="36" fill="#f7dcc0" stroke="#eda461" stroke-width="1.5"/>
+<text class="halo" x="804" y="738.0" font-size="16" text-anchor="middle">Travelling salesman</text>
+<rect x="474.0" y="198.0" width="36" height="36" fill="#eda461" stroke="#eda461" stroke-width="1.5"/>
+<text class="halo" x="492" y="258.0" font-size="16" text-anchor="middle">State-space trees</text>
+<rect x="786.0" y="198.0" width="36" height="36" fill="#fbfaf7" stroke="#5e5b55" stroke-width="1.5"/>
+<text class="halo" x="804" y="258.0" font-size="16" text-anchor="middle">N-Queens</text>
+<rect x="474.0" y="966.0" width="36" height="36" fill="#fbfaf7" stroke="#5e5b55" stroke-width="1.5"/>
+<text class="halo" x="492" y="1026.0" font-size="16" text-anchor="middle">Flow networks</text>
+<rect x="474.0" y="870.0" width="36" height="36" fill="#f7dcc0" stroke="#eda461" stroke-width="1.5"/>
+<text class="halo" x="492" y="930.0" font-size="16" text-anchor="middle">Vertex cover</text>
+<rect x="474.0" y="774.0" width="36" height="36" fill="#eda461" stroke="#eda461" stroke-width="1.5"/>
+<text class="halo" x="492" y="834.0" font-size="16" text-anchor="middle">Class P</text>
+<rect x="786.0" y="774.0" width="36" height="36" fill="#fbfaf7" stroke="#5e5b55" stroke-width="1.5"/>
+<text class="halo" x="804" y="834.0" font-size="16" text-anchor="middle">Class NP</text>
+<rect x="1098.0" y="774.0" width="36" height="36" fill="#fbfaf7" stroke="#5e5b55" stroke-width="1.5"/>
+<text class="halo" x="1116" y="834.0" font-size="16" text-anchor="middle">Poly-time reductions</text>
+<rect x="1410.0" y="870.0" width="36" height="36" fill="#fbfaf7" stroke="#5e5b55" stroke-width="1.5"/>
+<text class="halo" x="1428" y="930.0" font-size="16" text-anchor="middle">NP-completeness</text>
+<text class="lab" x="624" y="1004" font-size="14" style="fill:#5e5b55">MASTERY</text>
+<rect x="720" y="986" width="24" height="24" fill="#fbfaf7" stroke="#5e5b55" stroke-width="1.5"/>
+<text x="756" y="1004.0" font-size="17">Not started</text>
+<rect x="870" y="986" width="24" height="24" fill="#f7dcc0" stroke="#eda461" stroke-width="1.5"/>
+<text x="906" y="1004.0" font-size="17">Started</text>
+<rect x="1020" y="986" width="24" height="24" fill="#eda461" stroke="#eda461" stroke-width="1.5"/>
+<text x="1056" y="1004.0" font-size="17">Practising</text>
+<rect x="1170" y="986" width="24" height="24" fill="#c2611a" stroke="#c2611a" stroke-width="1.5"/>
+<text x="1206" y="1004.0" font-size="17">Proven</text>
+<rect x="1316" y="982" width="32" height="32" fill="none" stroke="#1c1d16" stroke-width="3"/>
+<rect x="1320" y="986" width="24" height="24" fill="#f7dcc0" stroke="#eda461" stroke-width="1.5"/>
+<text x="1358" y="1004.0" font-size="17">Next: prerequisites proven</text>
+<path d="M1680 998H1728" stroke="#5e5b55" stroke-width="1.25" marker-end="url(#ar)"/>
+<text x="1740" y="1004" font-size="17">Needs (prerequisite)</text>
+</svg>
