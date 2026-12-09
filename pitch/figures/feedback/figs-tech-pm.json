@@ -1,0 +1,137 @@
+{
+ "who": "tech-pm",
+ "exported": "2026-12-09T22:54:12.723Z",
+ "figs": {
+  "bento/lens-product.svg": {
+   "v": "keep",
+   "star": false,
+   "note": "try to add more imagery so that it look more imagery and apple style, some insid egeaar thing on one small box for contrext managemnt, llm thing or warchitecture, dosme for oknowledee grwsaph, number awith images etc"
+  },
+  "bento/l5.svg": {
+   "v": "drop",
+   "star": false,
+   "note": ""
+  },
+  "bento/l4.svg": {
+   "v": "drop",
+   "star": false,
+   "note": ""
+  },
+  "bento/l1.svg": {
+   "v": "drop",
+   "star": false,
+   "note": ""
+  },
+  "bento/l2.svg": {
+   "v": "drop",
+   "star": false,
+   "note": ""
+  },
+  "bento/l3.svg": {
+   "v": "drop",
+   "star": false,
+   "note": ""
+  },
+  "competition/l1.svg": {
+   "v": "keep",
+   "star": false,
+   "note": ""
+  },
+  "competition/lens-product.svg": {
+   "v": "keep",
+   "star": false,
+   "note": "it can be better if it can be more visualized and in spokn english"
+  },
+  "competition/l5.svg": {
+   "v": "keep",
+   "star": false,
+   "note": "more bisualized, more tables of diff types and logos"
+  },
+  "core-loop/l5.svg": {
+   "v": "keep",
+   "star": false,
+   "note": "sections r good, make text less and spoken english and littl ebetter"
+  },
+  "core-loop/lens-science.svg": {
+   "v": "maybe",
+   "star": false,
+   "note": "make it more explanable, if fsrs 7 is used egtc more better viusalsizaiton wise"
+  },
+  "data-quality/lens-tech.svg": {
+   "v": "keep",
+   "star": false,
+   "note": ""
+  },
+  "data-quality/l4.svg": {
+   "v": "maybe",
+   "star": false,
+   "note": ""
+  },
+  "engineering-flow/lens-tech.svg": {
+   "v": "maybe",
+   "star": false,
+   "note": "sipler ad image tool logo embedded nd gifs"
+  },
+  "groundedness/l1.svg": {
+   "v": "maybe",
+   "star": false,
+   "note": "it is good"
+  },
+  "survey/l4.svg": {
+   "v": "maybe",
+   "star": false,
+   "note": ""
+  },
+  "survey/l5.svg": {
+   "v": "maybe",
+   "star": false,
+   "note": ""
+  },
+  "student-memory/l5.svg": {
+   "v": "maybe",
+   "star": false,
+   "note": "boxes goox, reduce text in little spoken english"
+  },
+  "student-memory/lens-example.svg": {
+   "v": "maybe",
+   "star": false,
+   "note": "try to add something from main desing . ss, etc"
+  },
+  "plan-field/l3.svg": {
+   "v": "keep",
+   "star": false,
+   "note": "its gppd"
+  },
+  "knowledge-graph/l5.svg": {
+   "v": "keep",
+   "star": false,
+   "note": "Ty to make it better. , and also "
+  },
+  "knowledge-graph/lens-example.svg": {
+   "v": "keep",
+   "star": false,
+   "note": ""
+  },
+  "knowledge-graph/l3.svg": {
+   "v": "maybe",
+   "star": false,
+   "note": "Assign weights with any one example and regive it"
+  },
+  "journeys/l5.svg": {
+   "v": "maybe",
+   "star": false,
+   "note": "try to give it user gournery wise and it more ilustrative way"
+  },
+  "guardrails-privacy/l3.svg": {
+   "v": "maybe",
+   "star": false,
+   "note": "make it more illustrative, digramatical"
+  },
+  "groundedness/lens-tech.svg": {
+   "v": "keep",
+   "star": false,
+   "note": "make it more image, pngs add, good thing make it more user understandable"
+  }
+ },
+ "fams": {}
+}
