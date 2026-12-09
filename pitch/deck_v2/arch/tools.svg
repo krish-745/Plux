@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="100%" height="100%"><rect width="1920" height="1080" fill="#FFFFFF"/><rect x="60.0" y="40.0" width="72.0" height="72.0" rx="18" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<g transform="translate(74.0 54.0) scale(1.833)" fill="none" stroke="#083D26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5a4 4 0 00-5 5L3.5 16.5l4 4 6-6a4 4 0 005-5l-2.5 2.5-3-1-1-3z"/></g>
+<text x="152.0" y="66.0" font-size="18" font-weight="700" fill="#456358" text-anchor="start" letter-spacing="1.5">04</text>
+<text x="152.0" y="104.0" font-size="36" font-weight="700" fill="#083D26" text-anchor="start">The 15 Tools</text>
+<text x="152.0" y="134.0" font-size="16" font-weight="400" fill="#456358" text-anchor="start">12 core tools plus 3 add-ons. The model picks a tool and its arguments. Code checks, runs it and returns data or one error shape.</text>
+<a class="jump" href="#overview">
+<rect x="1480.0" y="49.0" width="175.0" height="46.0" rx="12" fill="#F1F7F3" stroke="#A6C7B7" stroke-width="1.25"/>
+<text x="1567.5" y="78.5" font-size="18" font-weight="600" fill="#083D26" text-anchor="middle">Overview</text>
+</a><a class="jump back" href="#overview">
+<rect x="1677.0" y="49.0" width="183.0" height="46.0" rx="12" fill="#F1F7F3" stroke="#A6C7B7" stroke-width="1.25"/>
+<text x="1768.5" y="78.5" font-size="18" font-weight="600" fill="#083D26" text-anchor="middle">← Back</text>
+</a>
+<rect x="60.0" y="205.0" width="430.0" height="148.0" rx="12" fill="#A6E3BC" stroke="#083D26" stroke-width="1.25"/>
+<a class="jump" href="#adaptability">
+<text x="76.0" y="239.0" font-size="19" font-weight="700" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">propose_change</text>
+<text x="474.0" y="237.0" font-size="12" font-weight="700" fill="#456358" text-anchor="end" letter-spacing="1.2">PLAN</text>
+<text x="76.0" y="269.0" font-size="15.5" font-weight="400" fill="#083D26" text-anchor="start">kgdata.known + _busy_day → staged proposal → dry</text>
+<text x="76.0" y="289.5" font-size="15.5" font-weight="400" fill="#083D26" text-anchor="start">run on a copy → control.decide</text>
+<rect x="458.0" y="321.0" width="22.0" height="22.0" rx="6" fill="none" stroke="#083D26" stroke-width="1.25"/>
+<path d="M465 336 L473 328 M466.5 328 L473 328 L473 334.5" fill="none" stroke="#083D26" stroke-width="1.8" stroke-linecap="round"/>
+</a>
+<rect x="518.0" y="205.0" width="430.0" height="148.0" rx="12" fill="#A6E3BC" stroke="#083D26" stroke-width="1.25"/>
+<a class="jump" href="#mastery">
+<text x="534.0" y="239.0" font-size="19" font-weight="700" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">start_check</text>
+<text x="932.0" y="237.0" font-size="12" font-weight="700" fill="#456358" text-anchor="end" letter-spacing="1.2">PLAN</text>
+<text x="534.0" y="269.0" font-size="15.5" font-weight="400" fill="#083D26" text-anchor="start">Staged; CoreLoop picks questions near P(correct)</text>
+<text x="534.0" y="289.5" font-size="15.5" font-weight="400" fill="#083D26" text-anchor="start">0.70</text>
+<rect x="916.0" y="321.0" width="22.0" height="22.0" rx="6" fill="none" stroke="#083D26" stroke-width="1.25"/>
+<path d="M923 336 L931 328 M924.5 328 L931 328 L931 334.5" fill="none" stroke="#083D26" stroke-width="1.8" stroke-linecap="round"/>
+</a>
+<rect x="976.0" y="205.0" width="430.0" height="148.0" rx="12" fill="#A6E3BC" stroke="#083D26" stroke-width="1.25"/>
+<a class="jump" href="#core-loop">
+<text x="992.0" y="239.0" font-size="19" font-weight="700" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">show_cards</text>
+<text x="1390.0" y="237.0" font-size="12" font-weight="700" fill="#456358" text-anchor="end" letter-spacing="1.2">PLAN</text>
+<text x="992.0" y="269.0" font-size="15.5" font-weight="400" fill="#083D26" text-anchor="start">progress_view.read_cards → engine world → cards</text>
+<text x="992.0" y="289.5" font-size="15.5" font-weight="400" fill="#083D26" text-anchor="start">on screen</text>
+<rect x="1374.0" y="321.0" width="22.0" height="22.0" rx="6" fill="none" stroke="#083D26" stroke-width="1.25"/>
+<path d="M1381 336 L1389 328 M1382.5 328 L1389 328 L1389 334.5" fill="none" stroke="#083D26" stroke-width="1.8" stroke-linecap="round"/>
+</a>
+<rect x="1434.0" y="205.0" width="430.0" height="148.0" rx="12" fill="#A6E3BC" stroke="#083D26" stroke-width="1.25"/>
+<text x="1450.0" y="239.0" font-size="19" font-weight="700" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">open_lesson</text>
+<text x="1848.0" y="237.0" font-size="12" font-weight="700" fill="#456358" text-anchor="end" letter-spacing="1.2">PLAN</text>
+<text x="1450.0" y="269.0" font-size="15.5" font-weight="400" fill="#083D26" text-anchor="start">Board scene by card · level · language ·</text>
+<text x="1450.0" y="289.5" font-size="15.5" font-weight="400" fill="#083D26" text-anchor="start">version; next 2 pre-built</text>
+<rect x="60.0" y="375.0" width="430.0" height="148.0" rx="12" fill="#D3B9FF" stroke="#083D26" stroke-width="1.25"/>
+<a class="jump" href="#graph-sql">
+<text x="76.0" y="409.0" font-size="19" font-weight="700" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">explain_path</text>
+<text x="474.0" y="407.0" font-size="12" font-weight="700" fill="#456358" text-anchor="end" letter-spacing="1.2">GRAPH</text>
+<text x="76.0" y="439.0" font-size="15.5" font-weight="400" fill="#083D26" text-anchor="start">In-memory kgdata from seed JSON → prerequisite</text>
+<text x="76.0" y="459.5" font-size="15.5" font-weight="400" fill="#083D26" text-anchor="start">chain (not SQL)</text>
+<rect x="458.0" y="491.0" width="22.0" height="22.0" rx="6" fill="none" stroke="#083D26" stroke-width="1.25"/>
+<path d="M465 506 L473 498 M466.5 498 L473 498 L473 504.5" fill="none" stroke="#083D26" stroke-width="1.8" stroke-linecap="round"/>
+</a>
+<rect x="518.0" y="375.0" width="430.0" height="148.0" rx="12" fill="#A6E3BC" stroke="#083D26" stroke-width="1.25"/>
+<a class="jump" href="#personalisation">
+<text x="534.0" y="409.0" font-size="19" font-weight="700" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">start_modality</text>
+<text x="932.0" y="407.0" font-size="12" font-weight="700" fill="#456358" text-anchor="end" letter-spacing="1.2">PLAN</text>
+<text x="534.0" y="439.0" font-size="15.5" font-weight="400" fill="#083D26" text-anchor="start">modality.start; only modes in the MOD-11 OFFERS</text>
+<text x="534.0" y="459.5" font-size="15.5" font-weight="400" fill="#083D26" text-anchor="start">table</text>
+<rect x="916.0" y="491.0" width="22.0" height="22.0" rx="6" fill="none" stroke="#083D26" stroke-width="1.25"/>
+<path d="M923 506 L931 498 M924.5 498 L931 498 L931 504.5" fill="none" stroke="#083D26" stroke-width="1.8" stroke-linecap="round"/>
+</a>
+<rect x="976.0" y="375.0" width="430.0" height="148.0" rx="12" fill="#D3B9FF" stroke="#083D26" stroke-width="1.25"/>
+<a class="jump" href="#retrieval">
+<text x="992.0" y="409.0" font-size="19" font-weight="700" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">search_notes</text>
+<text x="1390.0" y="407.0" font-size="12" font-weight="700" fill="#456358" text-anchor="end" letter-spacing="1.2">NOTES</text>
+<text x="992.0" y="439.0" font-size="15.5" font-weight="400" fill="#083D26" text-anchor="start">retrieval_port.passages → kb.ground → _note_rows</text>
+<text x="992.0" y="459.5" font-size="15.5" font-weight="400" fill="#083D26" text-anchor="start">+ sources_of → 4 passages [id]</text>
+<rect x="1374.0" y="491.0" width="22.0" height="22.0" rx="6" fill="none" stroke="#083D26" stroke-width="1.25"/>
+<path d="M1381 506 L1389 498 M1382.5 498 L1389 498 L1389 504.5" fill="none" stroke="#083D26" stroke-width="1.8" stroke-linecap="round"/>
+</a>
+<rect x="1434.0" y="375.0" width="430.0" height="148.0" rx="12" fill="#F9D447" stroke="#083D26" stroke-width="1.25"/>
+<a class="jump" href="#memory-schema">
+<text x="1450.0" y="409.0" font-size="19" font-weight="700" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">remember</text>
+<text x="1848.0" y="407.0" font-size="12" font-weight="700" fill="#456358" text-anchor="end" letter-spacing="1.2">MEMORY</text>
+<text x="1450.0" y="439.0" font-size="15.5" font-weight="400" fill="#083D26" text-anchor="start">save() gate: shape → never-stored → tombstone →</text>
+<text x="1450.0" y="459.5" font-size="15.5" font-weight="400" fill="#083D26" text-anchor="start">trust → duplicate → caps</text>
+<rect x="1832.0" y="491.0" width="22.0" height="22.0" rx="6" fill="none" stroke="#083D26" stroke-width="1.25"/>
+<path d="M1839 506 L1847 498 M1840.5 498 L1847 498 L1847 504.5" fill="none" stroke="#083D26" stroke-width="1.8" stroke-linecap="round"/>
+</a>
+<rect x="60.0" y="545.0" width="430.0" height="148.0" rx="12" fill="#F9D447" stroke="#083D26" stroke-width="1.25"/>
+<a class="jump" href="#memory-schema">
+<text x="76.0" y="579.0" font-size="19" font-weight="700" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">recall</text>
+<text x="474.0" y="577.0" font-size="12" font-weight="700" fill="#456358" text-anchor="end" letter-spacing="1.2">MEMORY</text>
+<text x="76.0" y="609.0" font-size="15.5" font-weight="400" fill="#083D26" text-anchor="start">English full text + vectors, RRF k=60, floor</text>
+<text x="76.0" y="629.5" font-size="15.5" font-weight="400" fill="#083D26" text-anchor="start">0.35 → ≤ 3 bodies</text>
+<rect x="458.0" y="661.0" width="22.0" height="22.0" rx="6" fill="none" stroke="#083D26" stroke-width="1.25"/>
+<path d="M465 676 L473 668 M466.5 668 L473 668 L473 674.5" fill="none" stroke="#083D26" stroke-width="1.8" stroke-linecap="round"/>
+</a>
+<rect x="518.0" y="545.0" width="430.0" height="148.0" rx="12" fill="#F9D447" stroke="#083D26" stroke-width="1.25"/>
+<a class="jump" href="#memory-schema">
+<text x="534.0" y="579.0" font-size="19" font-weight="700" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">forget</text>
+<text x="932.0" y="577.0" font-size="12" font-weight="700" fill="#456358" text-anchor="end" letter-spacing="1.2">MEMORY</text>
+<text x="534.0" y="609.0" font-size="15.5" font-weight="400" fill="#083D26" text-anchor="start">One transaction: row, tombstone, turn redact,</text>
+<text x="534.0" y="629.5" font-size="15.5" font-weight="400" fill="#083D26" text-anchor="start">vectors, summaries, cached replies</text>
+<rect x="916.0" y="661.0" width="22.0" height="22.0" rx="6" fill="none" stroke="#083D26" stroke-width="1.25"/>
+<path d="M923 676 L931 668 M924.5 668 L931 668 L931 674.5" fill="none" stroke="#083D26" stroke-width="1.8" stroke-linecap="round"/>
+</a>
+<rect x="976.0" y="545.0" width="430.0" height="148.0" rx="12" fill="#83CFEA" stroke="#083D26" stroke-width="1.25"/>
+<a class="jump" href="#profile-schema">
+<text x="992.0" y="579.0" font-size="19" font-weight="700" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">update_profile</text>
+<text x="1390.0" y="577.0" font-size="12" font-weight="700" fill="#456358" text-anchor="end" letter-spacing="1.2">STUDENT</text>
+<text x="992.0" y="609.0" font-size="15.5" font-weight="400" fill="#083D26" text-anchor="start">Staged → engine store writes StudentProfile →</text>
+<text x="992.0" y="629.5" font-size="15.5" font-weight="400" fill="#083D26" text-anchor="start">planlog entry</text>
+<rect x="1374.0" y="661.0" width="22.0" height="22.0" rx="6" fill="none" stroke="#083D26" stroke-width="1.25"/>
+<path d="M1381 676 L1389 668 M1382.5 668 L1389 668 L1389 674.5" fill="none" stroke="#083D26" stroke-width="1.8" stroke-linecap="round"/>
+</a>
+<rect x="1434.0" y="545.0" width="430.0" height="148.0" rx="12" fill="#83CFEA" stroke="#083D26" stroke-width="1.25"/>
+<text x="1450.0" y="579.0" font-size="19" font-weight="700" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">ask_choice</text>
+<text x="1848.0" y="577.0" font-size="12" font-weight="700" fill="#456358" text-anchor="end" letter-spacing="1.2">STUDENT</text>
+<text x="1450.0" y="609.0" font-size="15.5" font-weight="400" fill="#083D26" text-anchor="start">Puts choices on screen; the tap comes back as</text>
+<text x="1450.0" y="629.5" font-size="15.5" font-weight="400" fill="#083D26" text-anchor="start">the next turn</text>
+<rect x="60.0" y="715.0" width="1806.0" height="52.0" rx="12" fill="#FFFFFF" stroke="#A6C7B7" stroke-width="1.25" stroke-dasharray="6 5"/>
+<text x="84.0" y="748.0" font-size="13" font-weight="700" fill="#456358" text-anchor="start" letter-spacing="1.3">+3 ADD-ONS</text>
+<text x="180.0" y="748.0" font-size="16" font-weight="500" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">rehearse_switch · end_roleplay (role-play lane) · attach_figure → kg_external_passages (figures for a passage)</text>
+<path d="M336.0 870.0 L361.0 870.0" fill="none" stroke="#083D26" stroke-width="2.45" stroke-linejoin="round"/>
+<path d="M354.2 874.2 L361.0 870.0 L354.2 865.8" fill="none" stroke="#083D26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="60.0" y="800.0" width="276.0" height="140.0" rx="12" fill="#D3B9FF" stroke="#083D26" stroke-width="1.25"/>
+<text x="74.0" y="833.0" font-size="18" font-weight="600" fill="#083D26" text-anchor="start">Model emits</text>
+<text x="74.0" y="859.7" font-size="14.5" font-weight="400" fill="#083D26" text-anchor="start">tool name + JSON args</text>
+<path d="M640.0 870.0 L665.0 870.0" fill="none" stroke="#083D26" stroke-width="2.45" stroke-linejoin="round"/>
+<path d="M658.2 874.2 L665.0 870.0 L658.2 865.8" fill="none" stroke="#083D26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="364.0" y="800.0" width="276.0" height="140.0" rx="12" fill="#A6E3BC" stroke="#083D26" stroke-width="1.25"/>
+<text x="378.0" y="833.0" font-size="18" font-weight="600" fill="#083D26" text-anchor="start">Strict schema</text>
+<text x="378.0" y="859.7" font-size="14.5" font-weight="400" fill="#083D26" text-anchor="start">bad args → error, not a guess</text>
+<path d="M944.0 870.0 L969.0 870.0" fill="none" stroke="#083D26" stroke-width="2.45" stroke-linejoin="round"/>
+<path d="M962.2 874.2 L969.0 870.0 L962.2 865.8" fill="none" stroke="#083D26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="668.0" y="800.0" width="276.0" height="140.0" rx="12" fill="#A6E3BC" stroke="#083D26" stroke-width="1.25"/>
+<text x="682.0" y="833.0" font-size="18" font-weight="600" fill="#083D26" text-anchor="start">Lane gate</text>
+<text x="682.0" y="859.7" font-size="14.5" font-weight="400" fill="#083D26" text-anchor="start">side: 3 tools · off-record: none</text>
+<text x="682.0" y="878.8" font-size="14.5" font-weight="400" fill="#083D26" text-anchor="start">· pasted text drops writes</text>
+<path d="M1248.0 870.0 L1273.0 870.0" fill="none" stroke="#083D26" stroke-width="2.45" stroke-linejoin="round"/>
+<path d="M1266.2 874.2 L1273.0 870.0 L1266.2 865.8" fill="none" stroke="#083D26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="972.0" y="800.0" width="276.0" height="140.0" rx="12" fill="#A6E3BC" stroke="#083D26" stroke-width="1.25"/>
+<text x="986.0" y="833.0" font-size="18" font-weight="600" fill="#083D26" text-anchor="start">Code runs it</text>
+<text x="986.0" y="859.7" font-size="14.5" font-weight="400" fill="#083D26" text-anchor="start">inside the 20 s turn deadline</text>
+<path d="M1552.0 870.0 L1577.0 870.0" fill="none" stroke="#083D26" stroke-width="2.45" stroke-linejoin="round"/>
+<path d="M1570.2 874.2 L1577.0 870.0 L1570.2 865.8" fill="none" stroke="#083D26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1276.0" y="800.0" width="276.0" height="140.0" rx="12" fill="#F9D447" stroke="#083D26" stroke-width="1.25"/>
+<text x="1290.0" y="833.0" font-size="18" font-weight="600" fill="#083D26" text-anchor="start">Writes staged</text>
+<text x="1290.0" y="859.7" font-size="14.5" font-weight="400" fill="#083D26" text-anchor="start">ledger commits only if the turn</text>
+<text x="1290.0" y="878.8" font-size="14.5" font-weight="400" fill="#083D26" text-anchor="start">did not fall back</text>
+<rect x="1580.0" y="800.0" width="276.0" height="140.0" rx="12" fill="#BAFA15" stroke="#083D26" stroke-width="1.25"/>
+<text x="1594.0" y="833.0" font-size="18" font-weight="600" fill="#083D26" text-anchor="start">Result back</text>
+<text x="1594.0" y="859.7" font-size="14.5" font-weight="400" fill="#083D26" text-anchor="start">data, or not_found · blocked ·</text>
+<text x="1594.0" y="878.8" font-size="14.5" font-weight="400" fill="#083D26" text-anchor="start">unsupported · gated · timeout ·</text>
+<text x="1594.0" y="898.0" font-size="14.5" font-weight="400" fill="#083D26" text-anchor="start">refused</text>
+<text x="60.0" y="1040.0" font-size="14" font-weight="400" fill="#456358" text-anchor="start">≤ 5 tool calls a turn; 12 core tools (ceiling E17) + rehearse_switch, end_roleplay, attach_figure. Source: prototype/api/plux/tools.py, lanes.py, ledger.py.</text></svg>

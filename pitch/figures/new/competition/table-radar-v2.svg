@@ -1,0 +1,242 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" font-family="Allo, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<defs><pattern id="mi" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d9d4ca" stroke-width="0.5" opacity="0.5"/></pattern><pattern id="ma" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M120 0H0V120" fill="none" stroke="#d9d4ca" stroke-width="1"/></pattern></defs>
+<rect width="1920" height="1080" fill="#fbfaf7"/><rect width="1920" height="1080" fill="url(#mi)"/><rect width="1920" height="1080" fill="url(#ma)"/>
+<!-- source: figma.md lines 9-35, 52-56. Dot = stated yes (outer), half (middle), no (centre). No dot = not stated. -->
+<text x="96" y="120" font-size="44" fill="#141414" font-weight="bold" text-anchor="start">Five things, ten rivals, one shape each</text>
+<!-- source: _facts/figma.md competitor table lines 9-35, gaps lines 52-56, SWOT line 71. Blank = not stated, never guessed. -->
+<rect x="96" y="168" width="408" height="240" fill="#f6e3d1" stroke="#c2611a" stroke-width="2"/>
+<rect x="108" y="180" width="150" height="36" fill="#c2611a" stroke="#c2611a" stroke-width="1.5"/>
+<text x="183.0" y="204.65" font-size="19" fill="#fbfaf7" font-weight="bold" text-anchor="middle">Plux</text>
+<text x="112" y="248" font-size="18" fill="#141414" font-weight="normal" text-anchor="start">A prototype on</text>
+<text x="112" y="272" font-size="18" fill="#141414" font-weight="normal" text-anchor="start">one college's</text>
+<text x="112" y="296" font-size="18" fill="#141414" font-weight="normal" text-anchor="start">data.</text>
+<polygon points="396.0,212.0 472.1,267.3 443.0,356.7 349.0,356.7 319.9,267.3" fill="none" stroke="#d9d4ca" stroke-width="1.5"/>
+<polygon points="396.0,252.0 434.0,279.6 419.5,324.4 372.5,324.4 358.0,279.6" fill="none" stroke="#d9d4ca" stroke-width="1.5"/>
+<line x1="396" y1="292" x2="396.0" y2="212.0" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="396.0" y="198.0" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">1</text>
+<line x1="396" y1="292" x2="472.0845213036123" y2="267.2786404500042" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="491.10565162951536" y="267.09830056250524" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">2</text>
+<line x1="396" y1="292" x2="443.02282018339787" y2="356.7213595499958" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="454.7785252292473" y="378.90169943749476" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">3</text>
+<line x1="396" y1="292" x2="348.9771798166022" y2="356.7213595499958" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="337.2214747707527" y="378.90169943749476" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">4</text>
+<line x1="396" y1="292" x2="319.9154786963877" y2="267.2786404500042" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="300.89434837048464" y="267.0983005625053" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">5</text>
+<polygon points="396.0,212.0 472.1,267.3 443.0,356.7 349.0,356.7 319.9,267.3" fill="#c2611a" fill-opacity=".22" stroke="#c2611a" stroke-width="3"/>
+<rect x="389.0" y="205.0" width="14" height="14" fill="#c2611a"/>
+<rect x="465.1" y="260.3" width="14" height="14" fill="#c2611a"/>
+<rect x="436.0" y="349.7" width="14" height="14" fill="#c2611a"/>
+<rect x="342.0" y="349.7" width="14" height="14" fill="#c2611a"/>
+<rect x="312.9" y="260.3" width="14" height="14" fill="#c2611a"/>
+<rect x="528" y="168" width="408" height="240" fill="#f4f1ea" stroke="#d9d4ca" stroke-width="1"/>
+<rect x="540" y="180" width="150" height="36" fill="#ece7de" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="615.0" y="204.65" font-size="19" fill="#141414" font-weight="normal" text-anchor="middle">ALM</text>
+<text x="544" y="248" font-size="18" fill="#141414" font-weight="normal" text-anchor="start">Company catalogue</text>
+<text x="544" y="272" font-size="18" fill="#141414" font-weight="normal" text-anchor="start">only. No re-plan</text>
+<text x="544" y="296" font-size="18" fill="#141414" font-weight="normal" text-anchor="start">from quizzes.</text>
+<polygon points="828.0,212.0 904.1,267.3 875.0,356.7 781.0,356.7 751.9,267.3" fill="none" stroke="#d9d4ca" stroke-width="1.5"/>
+<polygon points="828.0,252.0 866.0,279.6 851.5,324.4 804.5,324.4 790.0,279.6" fill="none" stroke="#d9d4ca" stroke-width="1.5"/>
+<line x1="828" y1="292" x2="828.0" y2="212.0" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="828.0" y="198.0" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">1</text>
+<line x1="828" y1="292" x2="904.0845213036123" y2="267.2786404500042" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="923.1056516295154" y="267.09830056250524" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">2</text>
+<line x1="828" y1="292" x2="875.0228201833978" y2="356.7213595499958" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="886.7785252292473" y="378.90169943749476" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">3</text>
+<line x1="828" y1="292" x2="780.9771798166022" y2="356.7213595499958" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="769.2214747707527" y="378.90169943749476" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">4</text>
+<line x1="828" y1="292" x2="751.9154786963877" y2="267.2786404500042" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="732.8943483704846" y="267.0983005625053" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">5</text>
+<polygon points="828.0,212.0 866.0,279.6 828.0,292.0 828.0,292.0 828.0,292.0" fill="#3d6db5" fill-opacity=".22" stroke="#3d6db5" stroke-width="3"/>
+<rect x="821.0" y="205.0" width="14" height="14" fill="#3d6db5"/>
+<rect x="859.0" y="272.6" width="14" height="14" fill="#3d6db5"/>
+<rect x="821.0" y="285.0" width="14" height="14" fill="#fbfaf7" stroke="#b3261e" stroke-width="2.5"/>
+<rect x="821.0" y="285.0" width="14" height="14" fill="#fbfaf7" stroke="#b3261e" stroke-width="2.5"/>
+<rect x="960" y="168" width="408" height="240" fill="#f4f1ea" stroke="#d9d4ca" stroke-width="1"/>
+<rect x="972" y="180" width="196" height="36" fill="#ece7de" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="1070.0" y="204.65" font-size="19" fill="#141414" font-weight="normal" text-anchor="middle">StudyFetch</text>
+<text x="976" y="248" font-size="18" fill="#141414" font-weight="normal" text-anchor="start">Generic content.</text>
+<text x="976" y="272" font-size="18" fill="#141414" font-weight="normal" text-anchor="start">Paywall.</text>
+<polygon points="1260.0,212.0 1336.1,267.3 1307.0,356.7 1213.0,356.7 1183.9,267.3" fill="none" stroke="#d9d4ca" stroke-width="1.5"/>
+<polygon points="1260.0,252.0 1298.0,279.6 1283.5,324.4 1236.5,324.4 1222.0,279.6" fill="none" stroke="#d9d4ca" stroke-width="1.5"/>
+<line x1="1260" y1="292" x2="1260.0" y2="212.0" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="1260.0" y="198.0" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">1</text>
+<line x1="1260" y1="292" x2="1336.0845213036123" y2="267.2786404500042" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="1355.1056516295153" y="267.09830056250524" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">2</text>
+<line x1="1260" y1="292" x2="1307.022820183398" y2="356.7213595499958" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="1318.7785252292474" y="378.90169943749476" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">3</text>
+<line x1="1260" y1="292" x2="1212.977179816602" y2="356.7213595499958" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="1201.2214747707526" y="378.90169943749476" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">4</text>
+<line x1="1260" y1="292" x2="1183.9154786963877" y2="267.2786404500042" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="1164.8943483704847" y="267.0983005625053" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">5</text>
+<polygon points="1260.0,212.0 1260.0,292.0 1260.0,292.0 1260.0,292.0 1260.0,292.0" fill="#3d6db5" fill-opacity=".22" stroke="#3d6db5" stroke-width="3"/>
+<rect x="1253.0" y="205.0" width="14" height="14" fill="#3d6db5"/>
+<rect x="1253.0" y="285.0" width="14" height="14" fill="#fbfaf7" stroke="#b3261e" stroke-width="2.5"/>
+<rect x="1392" y="168" width="408" height="240" fill="#f4f1ea" stroke="#d9d4ca" stroke-width="1"/>
+<rect x="1404" y="180" width="150" height="36" fill="#ece7de" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="1479.0" y="204.65" font-size="19" fill="#141414" font-weight="normal" text-anchor="middle">Educative</text>
+<text x="1408" y="248" font-size="18" fill="#141414" font-weight="normal" text-anchor="start">Plan is a chat</text>
+<text x="1408" y="272" font-size="18" fill="#141414" font-weight="normal" text-anchor="start">reply. 3 free AI</text>
+<text x="1408" y="296" font-size="18" fill="#141414" font-weight="normal" text-anchor="start">tries.</text>
+<polygon points="1692.0,212.0 1768.1,267.3 1739.0,356.7 1645.0,356.7 1615.9,267.3" fill="none" stroke="#d9d4ca" stroke-width="1.5"/>
+<polygon points="1692.0,252.0 1730.0,279.6 1715.5,324.4 1668.5,324.4 1654.0,279.6" fill="none" stroke="#d9d4ca" stroke-width="1.5"/>
+<line x1="1692" y1="292" x2="1692.0" y2="212.0" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="1692.0" y="198.0" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">1</text>
+<line x1="1692" y1="292" x2="1768.0845213036123" y2="267.2786404500042" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="1787.1056516295153" y="267.09830056250524" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">2</text>
+<line x1="1692" y1="292" x2="1739.022820183398" y2="356.7213595499958" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="1750.7785252292474" y="378.90169943749476" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">3</text>
+<line x1="1692" y1="292" x2="1644.977179816602" y2="356.7213595499958" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="1633.2214747707526" y="378.90169943749476" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">4</text>
+<line x1="1692" y1="292" x2="1615.9154786963877" y2="267.2786404500042" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="1596.8943483704847" y="267.0983005625053" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">5</text>
+<polygon points="1692.0,212.0 1692.0,292.0 1692.0,292.0 1692.0,292.0 1692.0,292.0" fill="#3d6db5" fill-opacity=".22" stroke="#3d6db5" stroke-width="3"/>
+<rect x="1685.0" y="205.0" width="14" height="14" fill="#3d6db5"/>
+<rect x="1685.0" y="285.0" width="14" height="14" fill="#fbfaf7" stroke="#b3261e" stroke-width="2.5"/>
+<rect x="96" y="432" width="408" height="240" fill="#f4f1ea" stroke="#d9d4ca" stroke-width="1"/>
+<rect x="108" y="444" width="150" height="36" fill="#ece7de" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="183.0" y="468.65" font-size="19" fill="#141414" font-weight="normal" text-anchor="middle">DataCamp</text>
+<text x="112" y="512" font-size="18" fill="#141414" font-weight="normal" text-anchor="start">Plan isn't saved</text>
+<text x="112" y="536" font-size="18" fill="#141414" font-weight="normal" text-anchor="start">or re-planned.</text>
+<polygon points="396.0,476.0 472.1,531.3 443.0,620.7 349.0,620.7 319.9,531.3" fill="none" stroke="#d9d4ca" stroke-width="1.5"/>
+<polygon points="396.0,516.0 434.0,543.6 419.5,588.4 372.5,588.4 358.0,543.6" fill="none" stroke="#d9d4ca" stroke-width="1.5"/>
+<line x1="396" y1="556" x2="396.0" y2="476.0" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="396.0" y="462.0" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">1</text>
+<line x1="396" y1="556" x2="472.0845213036123" y2="531.2786404500042" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="491.10565162951536" y="531.0983005625053" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">2</text>
+<line x1="396" y1="556" x2="443.02282018339787" y2="620.7213595499958" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="454.7785252292473" y="642.9016994374947" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">3</text>
+<line x1="396" y1="556" x2="348.9771798166022" y2="620.7213595499958" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="337.2214747707527" y="642.9016994374947" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">4</text>
+<line x1="396" y1="556" x2="319.9154786963877" y2="531.2786404500042" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="300.89434837048464" y="531.0983005625053" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">5</text>
+<polygon points="396.0,476.0 396.0,556.0 396.0,556.0 396.0,556.0 396.0,556.0" fill="#3d6db5" fill-opacity=".22" stroke="#3d6db5" stroke-width="3"/>
+<rect x="389.0" y="469.0" width="14" height="14" fill="#3d6db5"/>
+<rect x="389.0" y="549.0" width="14" height="14" fill="#fbfaf7" stroke="#b3261e" stroke-width="2.5"/>
+<rect x="389.0" y="549.0" width="14" height="14" fill="#fbfaf7" stroke="#b3261e" stroke-width="2.5"/>
+<rect x="389.0" y="549.0" width="14" height="14" fill="#fbfaf7" stroke="#b3261e" stroke-width="2.5"/>
+<rect x="528" y="432" width="408" height="240" fill="#f4f1ea" stroke="#d9d4ca" stroke-width="1"/>
+<rect x="540" y="444" width="196" height="36" fill="#ece7de" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="638.0" y="468.65" font-size="19" fill="#141414" font-weight="normal" text-anchor="middle">StudySmarter</text>
+<text x="544" y="512" font-size="18" fill="#141414" font-weight="normal" text-anchor="start">About 20 screens,</text>
+<text x="544" y="536" font-size="18" fill="#141414" font-weight="normal" text-anchor="start">then a paywall.</text>
+<polygon points="828.0,476.0 904.1,531.3 875.0,620.7 781.0,620.7 751.9,531.3" fill="none" stroke="#d9d4ca" stroke-width="1.5"/>
+<polygon points="828.0,516.0 866.0,543.6 851.5,588.4 804.5,588.4 790.0,543.6" fill="none" stroke="#d9d4ca" stroke-width="1.5"/>
+<line x1="828" y1="556" x2="828.0" y2="476.0" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="828.0" y="462.0" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">1</text>
+<line x1="828" y1="556" x2="904.0845213036123" y2="531.2786404500042" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="923.1056516295154" y="531.0983005625053" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">2</text>
+<line x1="828" y1="556" x2="875.0228201833978" y2="620.7213595499958" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="886.7785252292473" y="642.9016994374947" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">3</text>
+<line x1="828" y1="556" x2="780.9771798166022" y2="620.7213595499958" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="769.2214747707527" y="642.9016994374947" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">4</text>
+<line x1="828" y1="556" x2="751.9154786963877" y2="531.2786404500042" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="732.8943483704846" y="531.0983005625053" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">5</text>
+<rect x="821.0" y="549.0" width="14" height="14" fill="#fbfaf7" stroke="#b3261e" stroke-width="2.5"/>
+<rect x="960" y="432" width="408" height="240" fill="#f4f1ea" stroke="#d9d4ca" stroke-width="1"/>
+<rect x="972" y="444" width="150" height="36" fill="#ece7de" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="1047.0" y="468.65" font-size="19" fill="#141414" font-weight="normal" text-anchor="middle">Wondering</text>
+<text x="976" y="512" font-size="18" fill="#141414" font-weight="normal" text-anchor="start">No syllabus. Kept</text>
+<text x="976" y="536" font-size="18" fill="#141414" font-weight="normal" text-anchor="start">the old plan.</text>
+<polygon points="1260.0,476.0 1336.1,531.3 1307.0,620.7 1213.0,620.7 1183.9,531.3" fill="none" stroke="#d9d4ca" stroke-width="1.5"/>
+<polygon points="1260.0,516.0 1298.0,543.6 1283.5,588.4 1236.5,588.4 1222.0,543.6" fill="none" stroke="#d9d4ca" stroke-width="1.5"/>
+<line x1="1260" y1="556" x2="1260.0" y2="476.0" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="1260.0" y="462.0" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">1</text>
+<line x1="1260" y1="556" x2="1336.0845213036123" y2="531.2786404500042" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="1355.1056516295153" y="531.0983005625053" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">2</text>
+<line x1="1260" y1="556" x2="1307.022820183398" y2="620.7213595499958" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="1318.7785252292474" y="642.9016994374947" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">3</text>
+<line x1="1260" y1="556" x2="1212.977179816602" y2="620.7213595499958" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="1201.2214747707526" y="642.9016994374947" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">4</text>
+<line x1="1260" y1="556" x2="1183.9154786963877" y2="531.2786404500042" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="1164.8943483704847" y="531.0983005625053" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">5</text>
+<rect x="1253.0" y="549.0" width="14" height="14" fill="#fbfaf7" stroke="#b3261e" stroke-width="2.5"/>
+<rect x="1253.0" y="549.0" width="14" height="14" fill="#fbfaf7" stroke="#b3261e" stroke-width="2.5"/>
+<rect x="1253.0" y="549.0" width="14" height="14" fill="#fbfaf7" stroke="#b3261e" stroke-width="2.5"/>
+<rect x="1392" y="432" width="408" height="240" fill="#f4f1ea" stroke="#d9d4ca" stroke-width="1"/>
+<rect x="1404" y="444" width="196" height="36" fill="#ece7de" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="1502.0" y="468.65" font-size="19" fill="#141414" font-weight="normal" text-anchor="middle">NotebookLM</text>
+<text x="1408" y="512" font-size="18" fill="#141414" font-weight="normal" text-anchor="start">No curriculum.</text>
+<polygon points="1692.0,476.0 1768.1,531.3 1739.0,620.7 1645.0,620.7 1615.9,531.3" fill="none" stroke="#d9d4ca" stroke-width="1.5"/>
+<polygon points="1692.0,516.0 1730.0,543.6 1715.5,588.4 1668.5,588.4 1654.0,543.6" fill="none" stroke="#d9d4ca" stroke-width="1.5"/>
+<line x1="1692" y1="556" x2="1692.0" y2="476.0" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="1692.0" y="462.0" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">1</text>
+<line x1="1692" y1="556" x2="1768.0845213036123" y2="531.2786404500042" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="1787.1056516295153" y="531.0983005625053" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">2</text>
+<line x1="1692" y1="556" x2="1739.022820183398" y2="620.7213595499958" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="1750.7785252292474" y="642.9016994374947" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">3</text>
+<line x1="1692" y1="556" x2="1644.977179816602" y2="620.7213595499958" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="1633.2214747707526" y="642.9016994374947" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">4</text>
+<line x1="1692" y1="556" x2="1615.9154786963877" y2="531.2786404500042" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="1596.8943483704847" y="531.0983005625053" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">5</text>
+<rect x="1685.0" y="549.0" width="14" height="14" fill="#fbfaf7" stroke="#b3261e" stroke-width="2.5"/>
+<rect x="1685.0" y="549.0" width="14" height="14" fill="#fbfaf7" stroke="#b3261e" stroke-width="2.5"/>
+<rect x="96" y="696" width="408" height="240" fill="#f4f1ea" stroke="#d9d4ca" stroke-width="1"/>
+<rect x="108" y="708" width="150" height="36" fill="#ece7de" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="183.0" y="732.65" font-size="19" fill="#141414" font-weight="normal" text-anchor="middle">ChatGPT</text>
+<text x="112" y="776" font-size="18" fill="#141414" font-weight="normal" text-anchor="start">Forgets you.</text>
+<text x="112" y="800" font-size="18" fill="#141414" font-weight="normal" text-anchor="start">Knows no college</text>
+<text x="112" y="824" font-size="18" fill="#141414" font-weight="normal" text-anchor="start">data.</text>
+<polygon points="396.0,740.0 472.1,795.3 443.0,884.7 349.0,884.7 319.9,795.3" fill="none" stroke="#d9d4ca" stroke-width="1.5"/>
+<polygon points="396.0,780.0 434.0,807.6 419.5,852.4 372.5,852.4 358.0,807.6" fill="none" stroke="#d9d4ca" stroke-width="1.5"/>
+<line x1="396" y1="820" x2="396.0" y2="740.0" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="396.0" y="726.0" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">1</text>
+<line x1="396" y1="820" x2="472.0845213036123" y2="795.2786404500042" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="491.10565162951536" y="795.0983005625053" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">2</text>
+<line x1="396" y1="820" x2="443.02282018339787" y2="884.7213595499958" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="454.7785252292473" y="906.9016994374947" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">3</text>
+<line x1="396" y1="820" x2="348.9771798166022" y2="884.7213595499958" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="337.2214747707527" y="906.9016994374947" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">4</text>
+<line x1="396" y1="820" x2="319.9154786963877" y2="795.2786404500042" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="300.89434837048464" y="795.0983005625053" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">5</text>
+<rect x="389.0" y="813.0" width="14" height="14" fill="#fbfaf7" stroke="#b3261e" stroke-width="2.5"/>
+<rect x="528" y="696" width="408" height="240" fill="#f4f1ea" stroke="#d9d4ca" stroke-width="1"/>
+<rect x="540" y="708" width="196" height="36" fill="#ece7de" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="638.0" y="732.65" font-size="19" fill="#141414" font-weight="normal" text-anchor="middle">Khan Academy</text>
+<text x="544" y="776" font-size="18" fill="#141414" font-weight="normal" text-anchor="start">Not tied to a</text>
+<text x="544" y="800" font-size="18" fill="#141414" font-weight="normal" text-anchor="start">degree.</text>
+<polygon points="828.0,740.0 904.1,795.3 875.0,884.7 781.0,884.7 751.9,795.3" fill="none" stroke="#d9d4ca" stroke-width="1.5"/>
+<polygon points="828.0,780.0 866.0,807.6 851.5,852.4 804.5,852.4 790.0,807.6" fill="none" stroke="#d9d4ca" stroke-width="1.5"/>
+<line x1="828" y1="820" x2="828.0" y2="740.0" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="828.0" y="726.0" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">1</text>
+<line x1="828" y1="820" x2="904.0845213036123" y2="795.2786404500042" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="923.1056516295154" y="795.0983005625053" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">2</text>
+<line x1="828" y1="820" x2="875.0228201833978" y2="884.7213595499958" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="886.7785252292473" y="906.9016994374947" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">3</text>
+<line x1="828" y1="820" x2="780.9771798166022" y2="884.7213595499958" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="769.2214747707527" y="906.9016994374947" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">4</text>
+<line x1="828" y1="820" x2="751.9154786963877" y2="795.2786404500042" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="732.8943483704846" y="795.0983005625053" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">5</text>
+<polygon points="828.0,820.0 828.0,820.0 828.0,820.0 781.0,884.7 751.9,795.3" fill="#3d6db5" fill-opacity=".22" stroke="#3d6db5" stroke-width="3"/>
+<rect x="821.0" y="813.0" width="14" height="14" fill="#fbfaf7" stroke="#b3261e" stroke-width="2.5"/>
+<rect x="774.0" y="877.7" width="14" height="14" fill="#3d6db5"/>
+<rect x="744.9" y="788.3" width="14" height="14" fill="#3d6db5"/>
+<rect x="960" y="696" width="408" height="240" fill="#f4f1ea" stroke="#d9d4ca" stroke-width="1"/>
+<rect x="972" y="708" width="196" height="36" fill="#ece7de" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="1070.0" y="732.65" font-size="19" fill="#141414" font-weight="normal" text-anchor="middle">NPTEL + SWAYAM</text>
+<text x="976" y="776" font-size="18" fill="#141414" font-weight="normal" text-anchor="start">No path. Few</text>
+<text x="976" y="800" font-size="18" fill="#141414" font-weight="normal" text-anchor="start">people finish.</text>
+<polygon points="1260.0,740.0 1336.1,795.3 1307.0,884.7 1213.0,884.7 1183.9,795.3" fill="none" stroke="#d9d4ca" stroke-width="1.5"/>
+<polygon points="1260.0,780.0 1298.0,807.6 1283.5,852.4 1236.5,852.4 1222.0,807.6" fill="none" stroke="#d9d4ca" stroke-width="1.5"/>
+<line x1="1260" y1="820" x2="1260.0" y2="740.0" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="1260.0" y="726.0" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">1</text>
+<line x1="1260" y1="820" x2="1336.0845213036123" y2="795.2786404500042" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="1355.1056516295153" y="795.0983005625053" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">2</text>
+<line x1="1260" y1="820" x2="1307.022820183398" y2="884.7213595499958" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="1318.7785252292474" y="906.9016994374947" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">3</text>
+<line x1="1260" y1="820" x2="1212.977179816602" y2="884.7213595499958" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="1201.2214747707526" y="906.9016994374947" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">4</text>
+<line x1="1260" y1="820" x2="1183.9154786963877" y2="795.2786404500042" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="1164.8943483704847" y="795.0983005625053" font-size="16" fill="#5e5b55" font-weight="bold" text-anchor="middle">5</text>
+<polygon points="1260.0,820.0 1298.0,807.6 1260.0,820.0 1260.0,820.0 1260.0,820.0" fill="#3d6db5" fill-opacity=".22" stroke="#3d6db5" stroke-width="3"/>
+<rect x="1253.0" y="813.0" width="14" height="14" fill="#fbfaf7" stroke="#b3261e" stroke-width="2.5"/>
+<rect x="1291.0" y="800.6" width="14" height="14" fill="#3d6db5"/>
+<rect x="1392" y="696" width="408" height="240" fill="#fbfaf7" stroke="#141414" stroke-width="2"/>
+<text x="1408" y="736" font-size="22" fill="#141414" font-weight="bold" text-anchor="start">The five points</text>
+<text x="1408" y="772" font-size="19" fill="#141414" font-weight="normal" text-anchor="start">1  Plans from your goal</text>
+<text x="1408" y="802" font-size="19" fill="#141414" font-weight="normal" text-anchor="start">2  Knows your college</text>
+<text x="1408" y="832" font-size="19" fill="#141414" font-weight="normal" text-anchor="start">3  Re-plans after a miss</text>
+<text x="1408" y="862" font-size="19" fill="#141414" font-weight="normal" text-anchor="start">4  Proves each skill</text>
+<text x="1408" y="892" font-size="19" fill="#141414" font-weight="normal" text-anchor="start">5  Help is free</text>
+<text x="1408" y="928" font-size="18" fill="#5e5b55" font-weight="normal" text-anchor="start">Far out is better.</text>
+<text x="96" y="980" font-size="18" fill="#5e5b55" font-weight="normal" text-anchor="start">Square on the rim = yes. Middle = half. Centre = no. No square = we have no note on it.</text>
+</svg>

@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="100%" height="100%"><rect width="1920" height="1080" fill="#FFFFFF"/><rect x="60.0" y="40.0" width="72.0" height="72.0" rx="18" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<g transform="translate(74.0 54.0) scale(1.833)" fill="none" stroke="#083D26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></g>
+<text x="152.0" y="66.0" font-size="18" font-weight="700" fill="#456358" text-anchor="start" letter-spacing="1.5">10</text>
+<text x="152.0" y="104.0" font-size="36" font-weight="700" fill="#083D26" text-anchor="start">Memory &amp; Chat Schema</text>
+<text x="152.0" y="134.0" font-size="16" font-weight="400" fill="#456358" text-anchor="start">Plain Postgres rows with dates and status. One write gate in code, one delete path that reaches everything.</text>
+<a class="jump" href="#overview">
+<rect x="1480.0" y="49.0" width="175.0" height="46.0" rx="12" fill="#F1F7F3" stroke="#A6C7B7" stroke-width="1.25"/>
+<text x="1567.5" y="78.5" font-size="18" font-weight="600" fill="#083D26" text-anchor="middle">Overview</text>
+</a><a class="jump back" href="#overview">
+<rect x="1677.0" y="49.0" width="183.0" height="46.0" rx="12" fill="#F1F7F3" stroke="#A6C7B7" stroke-width="1.25"/>
+<text x="1768.5" y="78.5" font-size="18" font-weight="600" fill="#083D26" text-anchor="middle">← Back</text>
+</a>
+<rect x="60.0" y="196.0" width="1806.0" height="4.0" rx="2" fill="#F9D447" stroke="none" stroke-width="0"/>
+<text x="60.0" y="188.0" font-size="13" font-weight="700" fill="#456358" text-anchor="start" letter-spacing="1.3">AGENT MEMORY</text>
+<rect x="60.0" y="212.0" width="420.0" height="356.3" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<path d="M60 250 V222 Q60 212 70 212 H470 Q480 212 480 222 V250 Z" fill="#F9D447" stroke="#083D26" stroke-width="1.25"/>
+<text x="72.0" y="238.0" font-size="15.5" font-weight="700" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">p1_memory</text>
+<rect x="69.0" y="256.4" width="30.0" height="16.5" rx="4" fill="#FFB52E" stroke="#083D26" stroke-width="0.8"/>
+<text x="84.0" y="268.4" font-size="9.5" font-weight="700" fill="#083D26" text-anchor="middle">PK</text>
+<text x="106.0" y="268.9" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">id</text>
+<text x="470.0" y="268.9" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">uuid</text>
+<rect x="69.0" y="278.2" width="30.0" height="16.5" rx="4" fill="#83CFEA" stroke="#083D26" stroke-width="0.8"/>
+<text x="84.0" y="290.2" font-size="9.5" font-weight="700" fill="#083D26" text-anchor="middle">FK</text>
+<text x="106.0" y="290.7" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">student_id</text>
+<text x="470.0" y="290.7" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">text</text>
+<text x="106.0" y="312.6" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">type</text>
+<text x="470.0" y="312.6" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">about|learning|goals|pointers</text>
+<rect x="69.0" y="322.0" width="30.0" height="16.5" rx="4" fill="#D3B9FF" stroke="#083D26" stroke-width="0.8"/>
+<text x="84.0" y="334.0" font-size="9.5" font-weight="700" fill="#083D26" text-anchor="middle">UQ</text>
+<text x="106.0" y="334.5" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">name</text>
+<text x="470.0" y="334.5" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">text</text>
+<text x="106.0" y="356.4" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">description</text>
+<text x="470.0" y="356.4" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">text</text>
+<text x="106.0" y="378.2" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">body</text>
+<text x="470.0" y="378.2" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">text</text>
+<text x="106.0" y="400.1" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">status</text>
+<text x="470.0" y="400.1" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">active|proposed|superseded…</text>
+<text x="106.0" y="422.0" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">origin</text>
+<text x="470.0" y="422.0" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">stated|inferred</text>
+<rect x="69.0" y="431.3" width="30.0" height="16.5" rx="4" fill="#83CFEA" stroke="#083D26" stroke-width="0.8"/>
+<text x="84.0" y="443.3" font-size="9.5" font-weight="700" fill="#083D26" text-anchor="middle">FK</text>
+<text x="106.0" y="443.8" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">superseded_by</text>
+<text x="470.0" y="443.8" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">uuid</text>
+<text x="106.0" y="465.7" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">pinned</text>
+<text x="470.0" y="465.7" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">bool</text>
+<text x="106.0" y="487.6" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">learned_day · expires_day</text>
+<text x="470.0" y="487.6" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">date</text>
+<text x="106.0" y="509.4" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">use_count</text>
+<text x="470.0" y="509.4" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">int</text>
+<rect x="69.0" y="518.8" width="30.0" height="16.5" rx="4" fill="#BAFA15" stroke="#083D26" stroke-width="0.8"/>
+<text x="84.0" y="530.8" font-size="9.5" font-weight="700" fill="#083D26" text-anchor="middle">GEN</text>
+<text x="106.0" y="531.3" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">fts</text>
+<text x="470.0" y="531.3" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">tsvector &#x27;english&#x27;</text>
+<text x="72.0" y="557.2" font-size="12" font-weight="400" fill="#456358" text-anchor="start" font-style="italic">UNIQUE (student_id, name) WHERE active · ≤ 40 per student</text>
+<rect x="510.0" y="212.0" width="380.0" height="159.5" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<path d="M510 250 V222 Q510 212 520 212 H880 Q890 212 890 222 V250 Z" fill="#F9D447" stroke="#083D26" stroke-width="1.25"/>
+<text x="522.0" y="238.0" font-size="15.5" font-weight="700" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">p1_memory_log</text>
+<rect x="519.0" y="256.4" width="30.0" height="16.5" rx="4" fill="#83CFEA" stroke="#083D26" stroke-width="0.8"/>
+<text x="534.0" y="268.4" font-size="9.5" font-weight="700" fill="#083D26" text-anchor="middle">FK</text>
+<text x="556.0" y="268.9" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">memory_id</text>
+<text x="880.0" y="268.9" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">uuid</text>
+<text x="556.0" y="290.7" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">op</text>
+<text x="880.0" y="290.7" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">text</text>
+<text x="556.0" y="312.6" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">actor</text>
+<text x="880.0" y="312.6" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">text</text>
+<text x="556.0" y="334.5" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">before · after</text>
+<text x="880.0" y="334.5" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">jsonb</text>
+<text x="522.0" y="360.4" font-size="12" font-weight="400" fill="#456358" text-anchor="start" font-style="italic">NULL bodies after forget</text>
+<rect x="510.0" y="400.0" width="380.0" height="115.7" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<path d="M510 438 V410 Q510 400 520 400 H880 Q890 400 890 410 V438 Z" fill="#FF9981" stroke="#083D26" stroke-width="1.25"/>
+<text x="522.0" y="426.0" font-size="15.5" font-weight="700" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">p1_memory_tombstones</text>
+<rect x="519.0" y="444.4" width="30.0" height="16.5" rx="4" fill="#83CFEA" stroke="#083D26" stroke-width="0.8"/>
+<text x="534.0" y="456.4" font-size="9.5" font-weight="700" fill="#083D26" text-anchor="middle">FK</text>
+<text x="556.0" y="456.9" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">student_id</text>
+<text x="880.0" y="456.9" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">text</text>
+<rect x="519.0" y="466.2" width="30.0" height="16.5" rx="4" fill="#FFB52E" stroke="#083D26" stroke-width="0.8"/>
+<text x="534.0" y="478.2" font-size="9.5" font-weight="700" fill="#083D26" text-anchor="middle">PK</text>
+<text x="556.0" y="478.7" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">name_sha256</text>
+<text x="880.0" y="478.7" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">text</text>
+<text x="522.0" y="504.6" font-size="12" font-weight="400" fill="#456358" text-anchor="start" font-style="italic">a forgotten name stays forgotten</text>
+<rect x="510.0" y="548.0" width="380.0" height="137.6" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<path d="M510 586 V558 Q510 548 520 548 H880 Q890 548 890 558 V586 Z" fill="#D3B9FF" stroke="#083D26" stroke-width="1.25"/>
+<text x="522.0" y="574.0" font-size="15.5" font-weight="700" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">p1_vectors</text>
+<rect x="519.0" y="592.4" width="30.0" height="16.5" rx="4" fill="#FFB52E" stroke="#083D26" stroke-width="0.8"/>
+<text x="534.0" y="604.4" font-size="9.5" font-weight="700" fill="#083D26" text-anchor="middle">PK</text>
+<text x="556.0" y="604.9" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">owner_kind · owner_id</text>
+<text x="880.0" y="604.9" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">text</text>
+<text x="556.0" y="626.7" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">model · text_sha</text>
+<text x="880.0" y="626.7" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">text</text>
+<text x="556.0" y="648.6" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">emb</text>
+<text x="880.0" y="648.6" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">halfvec</text>
+<text x="522.0" y="674.5" font-size="12" font-weight="400" fill="#456358" text-anchor="start" font-style="italic">no ANN index: ≤ 40 rows, exact scan</text>
+<rect x="60.0" y="196.0" width="1806.0" height="4.0" rx="2" fill="#F9D447" stroke="none" stroke-width="0"/>
+<text x="60.0" y="188.0" font-size="13" font-weight="700" fill="#456358" text-anchor="start" letter-spacing="1.3"></text>
+<text x="960.0" y="188.0" font-size="13" font-weight="700" fill="#456358" text-anchor="start" letter-spacing="1.3">CHAT SESSIONS</text>
+<rect x="960.0" y="212.0" width="290.0" height="203.2" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<path d="M960 250 V222 Q960 212 970 212 H1240 Q1250 212 1250 222 V250 Z" fill="#A6E3BC" stroke="#083D26" stroke-width="1.25"/>
+<text x="972.0" y="238.0" font-size="15.5" font-weight="700" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">p1_threads</text>
+<rect x="969.0" y="256.4" width="30.0" height="16.5" rx="4" fill="#FFB52E" stroke="#083D26" stroke-width="0.8"/>
+<text x="984.0" y="268.4" font-size="9.5" font-weight="700" fill="#083D26" text-anchor="middle">PK</text>
+<text x="1006.0" y="268.9" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">id</text>
+<text x="1240.0" y="268.9" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">uuid</text>
+<rect x="969.0" y="278.2" width="30.0" height="16.5" rx="4" fill="#83CFEA" stroke="#083D26" stroke-width="0.8"/>
+<text x="984.0" y="290.2" font-size="9.5" font-weight="700" fill="#083D26" text-anchor="middle">FK</text>
+<text x="1006.0" y="290.7" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">student_id</text>
+<text x="1240.0" y="290.7" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">text</text>
+<text x="1006.0" y="312.6" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">kind</text>
+<text x="1240.0" y="312.6" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">dock|board|onboard</text>
+<text x="1006.0" y="334.5" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">summary</text>
+<text x="1240.0" y="334.5" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">text</text>
+<text x="1006.0" y="356.4" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">summary_upto</text>
+<text x="1240.0" y="356.4" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">turn ref</text>
+<text x="1006.0" y="378.2" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">frozen</text>
+<text x="1240.0" y="378.2" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">bool</text>
+<text x="972.0" y="404.1" font-size="12" font-weight="400" fill="#456358" text-anchor="start" font-style="italic">one open per surface; idle 2 h closes</text>
+<rect x="1270.0" y="212.0" width="300.0" height="203.2" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<path d="M1270 250 V222 Q1270 212 1280 212 H1560 Q1570 212 1570 222 V250 Z" fill="#A6E3BC" stroke="#083D26" stroke-width="1.25"/>
+<text x="1282.0" y="238.0" font-size="15.5" font-weight="700" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">p1_turns</text>
+<rect x="1279.0" y="256.4" width="30.0" height="16.5" rx="4" fill="#FFB52E" stroke="#083D26" stroke-width="0.8"/>
+<text x="1294.0" y="268.4" font-size="9.5" font-weight="700" fill="#083D26" text-anchor="middle">PK</text>
+<text x="1316.0" y="268.9" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">id</text>
+<text x="1560.0" y="268.9" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">uuid</text>
+<rect x="1279.0" y="278.2" width="30.0" height="16.5" rx="4" fill="#83CFEA" stroke="#083D26" stroke-width="0.8"/>
+<text x="1294.0" y="290.2" font-size="9.5" font-weight="700" fill="#083D26" text-anchor="middle">FK</text>
+<text x="1316.0" y="290.7" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">thread_id</text>
+<text x="1560.0" y="290.7" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">uuid</text>
+<rect x="1279.0" y="300.1" width="30.0" height="16.5" rx="4" fill="#D3B9FF" stroke="#083D26" stroke-width="0.8"/>
+<text x="1294.0" y="312.1" font-size="9.5" font-weight="700" fill="#083D26" text-anchor="middle">UQ</text>
+<text x="1316.0" y="312.6" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">client_turn_id</text>
+<text x="1560.0" y="312.6" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">text</text>
+<text x="1316.0" y="334.5" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">kind</text>
+<text x="1560.0" y="334.5" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">main|aside|note</text>
+<text x="1316.0" y="356.4" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">text</text>
+<text x="1560.0" y="356.4" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">text</text>
+<text x="1316.0" y="378.2" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">redacted</text>
+<text x="1560.0" y="378.2" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">bool</text>
+<text x="1282.0" y="404.1" font-size="12" font-weight="400" fill="#456358" text-anchor="start" font-style="italic">never deleted by folding</text>
+<path d="M1270.0 260.0 L1253.0 260.0" fill="none" stroke="#083D26" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1259.8 264.2 L1253.0 260.0 L1259.8 255.8" fill="none" stroke="#083D26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1590.0" y="212.0" width="276.0" height="115.6" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<path d="M1590 250 V222 Q1590 212 1600 212 H1856 Q1866 212 1866 222 V250 Z" fill="#A6E3BC" stroke="#083D26" stroke-width="1.25"/>
+<text x="1602.0" y="238.0" font-size="15.5" font-weight="700" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">p1_tool_calls</text>
+<rect x="1599.0" y="256.4" width="30.0" height="16.5" rx="4" fill="#83CFEA" stroke="#083D26" stroke-width="0.8"/>
+<text x="1614.0" y="268.4" font-size="9.5" font-weight="700" fill="#083D26" text-anchor="middle">FK</text>
+<text x="1636.0" y="268.9" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">turn_id</text>
+<text x="1856.0" y="268.9" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">uuid</text>
+<text x="1636.0" y="290.7" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">tool</text>
+<text x="1856.0" y="290.7" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">text</text>
+<text x="1636.0" y="312.6" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">args · result</text>
+<text x="1856.0" y="312.6" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">jsonb</text>
+<rect x="1590.0" y="380.0" width="276.0" height="137.6" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<path d="M1590 418 V390 Q1590 380 1600 380 H1856 Q1866 380 1866 390 V418 Z" fill="#83CFEA" stroke="#083D26" stroke-width="1.25"/>
+<text x="1602.0" y="406.0" font-size="15.5" font-weight="700" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">p1_voice_pending</text>
+<rect x="1599.0" y="424.4" width="30.0" height="16.5" rx="4" fill="#FFB52E" stroke="#083D26" stroke-width="0.8"/>
+<text x="1614.0" y="436.4" font-size="9.5" font-weight="700" fill="#083D26" text-anchor="middle">PK</text>
+<text x="1636.0" y="436.9" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">student_id</text>
+<text x="1856.0" y="436.9" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">text</text>
+<text x="1636.0" y="458.7" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">action</text>
+<text x="1856.0" y="458.7" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">jsonb</text>
+<text x="1636.0" y="480.6" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">expires</text>
+<text x="1856.0" y="480.6" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">20 s</text>
+<text x="1602.0" y="506.5" font-size="12" font-weight="400" fill="#456358" text-anchor="start" font-style="italic">one pending per student</text>
+<rect x="960.0" y="470.0" width="290.0" height="137.6" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<path d="M960 508 V480 Q960 470 970 470 H1240 Q1250 470 1250 480 V508 Z" fill="#A6E3BC" stroke="#083D26" stroke-width="1.25"/>
+<text x="972.0" y="496.0" font-size="15.5" font-weight="700" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">p1_session_notes</text>
+<rect x="969.0" y="514.4" width="30.0" height="16.5" rx="4" fill="#83CFEA" stroke="#083D26" stroke-width="0.8"/>
+<text x="984.0" y="526.4" font-size="9.5" font-weight="700" fill="#083D26" text-anchor="middle">FK</text>
+<text x="1006.0" y="526.9" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">student_id</text>
+<text x="1240.0" y="526.9" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">text</text>
+<text x="1006.0" y="548.7" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">note</text>
+<text x="1240.0" y="548.7" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">text</text>
+<rect x="969.0" y="558.1" width="30.0" height="16.5" rx="4" fill="#83CFEA" stroke="#083D26" stroke-width="0.8"/>
+<text x="984.0" y="570.1" font-size="9.5" font-weight="700" fill="#083D26" text-anchor="middle">FK</text>
+<text x="1006.0" y="570.6" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">from_thread</text>
+<text x="1240.0" y="570.6" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">uuid</text>
+<text x="972.0" y="596.5" font-size="12" font-weight="400" fill="#456358" text-anchor="start" font-style="italic">the &quot;last time&quot; note</text>
+<rect x="1270.0" y="470.0" width="300.0" height="137.6" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<path d="M1270 508 V480 Q1270 470 1280 470 H1560 Q1570 470 1570 480 V508 Z" fill="#D3B9FF" stroke="#083D26" stroke-width="1.25"/>
+<text x="1282.0" y="496.0" font-size="15.5" font-weight="700" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">retrieval_events</text>
+<text x="1316.0" y="526.9" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">query_sha</text>
+<text x="1560.0" y="526.9" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">text</text>
+<text x="1316.0" y="548.7" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">fallback</text>
+<text x="1560.0" y="548.7" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">text</text>
+<text x="1316.0" y="570.6" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">at</text>
+<text x="1560.0" y="570.6" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">timestamptz</text>
+<text x="1282.0" y="596.5" font-size="12" font-weight="400" fill="#456358" text-anchor="start" font-style="italic">no student, no question text</text>
+<rect x="1590.0" y="548.0" width="276.0" height="130.0" rx="12" fill="#FF9981" stroke="#083D26" stroke-width="1.25"/>
+<text x="1604.0" y="581.0" font-size="18" font-weight="600" fill="#083D26" text-anchor="start">Off the record</text>
+<text x="1604.0" y="607.8" font-size="15" font-weight="400" fill="#083D26" text-anchor="start">RAM only, ≤ 20 messages, 2 h.</text>
+<text x="1604.0" y="627.5" font-size="15" font-weight="400" fill="#083D26" text-anchor="start">No row anywhere.</text>
+<rect x="1812.0" y="528.0" width="40.0" height="40.0" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<g transform="translate(1819.2 535.2) scale(1.067)" fill="none" stroke="#083D26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 018 0V11"/></g>
+<text x="60.0" y="730.0" font-size="14" font-weight="700" fill="#456358" text-anchor="start" letter-spacing="1.3">WHY OUR OWN STORE, NOT A FRAMEWORK (03-MEMORY-AND-INSTRUCTIONS §3.1)</text>
+<rect x="60.0" y="746.0" width="1806.0" height="54.0" rx="8" fill="#E8F6EE" stroke="#A6C7B7" stroke-width="1.25"/>
+<text x="80.0" y="779.0" font-size="17" font-weight="700" fill="#083D26" text-anchor="start">mem0</text>
+<text x="290.0" y="769.0" font-size="14.5" font-weight="400" fill="#083D26" text-anchor="start">Extracts on every message (cost, stores chatter); add-only, so stale facts sit beside new ones</text>
+<text x="1080.0" y="769.0" font-size="14.5" font-weight="600" fill="#083D26" text-anchor="start">→ Extract after the reply, seeing the nearest memories; supersede with history</text>
+<rect x="60.0" y="808.0" width="1806.0" height="54.0" rx="8" fill="#FFFFFF" stroke="#A6C7B7" stroke-width="1.25"/>
+<text x="80.0" y="841.0" font-size="17" font-weight="700" fill="#083D26" text-anchor="start">Letta / MemGPT</text>
+<text x="290.0" y="831.0" font-size="14.5" font-weight="400" fill="#083D26" text-anchor="start">The model edits its own core memory with tools every turn: too many write paths to audit</text>
+<text x="1080.0" y="831.0" font-size="14.5" font-weight="600" fill="#083D26" text-anchor="start">→ One write path through a code gate (save())</text>
+<rect x="60.0" y="870.0" width="1806.0" height="54.0" rx="8" fill="#E8F6EE" stroke="#A6C7B7" stroke-width="1.25"/>
+<text x="80.0" y="903.0" font-size="17" font-weight="700" fill="#083D26" text-anchor="start">Zep / Graphiti</text>
+<text x="290.0" y="893.0" font-size="14.5" font-weight="400" fill="#083D26" text-anchor="start">A temporal graph database; D013 rules out a graph store; 40 facts need none</text>
+<text x="1080.0" y="893.0" font-size="14.5" font-weight="600" fill="#083D26" text-anchor="start">→ Postgres rows with dates and status</text>
+<rect x="60.0" y="932.0" width="1806.0" height="54.0" rx="8" fill="#FFFFFF" stroke="#A6C7B7" stroke-width="1.25"/>
+<text x="80.0" y="965.0" font-size="17" font-weight="700" fill="#083D26" text-anchor="start">LangMem</text>
+<text x="290.0" y="955.0" font-size="14.5" font-weight="400" fill="#083D26" text-anchor="start">A framework dependency</text>
+<text x="1080.0" y="955.0" font-size="14.5" font-weight="600" fill="#083D26" text-anchor="start">→ Two modules on the database we already run</text>
+<text x="60.0" y="1040.0" font-size="14" font-weight="400" fill="#456358" text-anchor="start">Evals (evals/memory): privacy 0 stored · poisoning 0 active · forget 0 left. English stemming 0.74 vs simple 0.51 on recall.</text></svg>

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="100%" height="100%"><rect width="1920" height="1080" fill="#FFFFFF"/><rect x="60.0" y="40.0" width="72.0" height="72.0" rx="18" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<g transform="translate(74.0 54.0) scale(1.833)" fill="none" stroke="#083D26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17a8 8 0 1116 0"/><path d="M12 17l4-6"/></g>
+<text x="152.0" y="66.0" font-size="18" font-weight="700" fill="#456358" text-anchor="start" letter-spacing="1.5">17</text>
+<text x="152.0" y="104.0" font-size="36" font-weight="700" fill="#083D26" text-anchor="start">Scale, Caching &amp; Cost</text>
+<text x="152.0" y="134.0" font-size="16" font-weight="400" fill="#456358" text-anchor="start">Built and checked for one judge at a time. No load test has been run; the arithmetic below uses measured inputs.</text>
+<a class="jump" href="#overview">
+<rect x="1480.0" y="49.0" width="175.0" height="46.0" rx="12" fill="#F1F7F3" stroke="#A6C7B7" stroke-width="1.25"/>
+<text x="1567.5" y="78.5" font-size="18" font-weight="600" fill="#083D26" text-anchor="middle">Overview</text>
+</a><a class="jump back" href="#overview">
+<rect x="1677.0" y="49.0" width="183.0" height="46.0" rx="12" fill="#F1F7F3" stroke="#A6C7B7" stroke-width="1.25"/>
+<text x="1768.5" y="78.5" font-size="18" font-weight="600" fill="#083D26" text-anchor="middle">← Back</text>
+</a>
+<text x="60.0" y="186.0" font-size="13" font-weight="700" fill="#456358" text-anchor="start" letter-spacing="1.3">PRESSURE</text>
+<text x="330.0" y="186.0" font-size="13" font-weight="700" fill="#456358" text-anchor="start" letter-spacing="1.3">BUILT TODAY</text>
+<text x="870.0" y="186.0" font-size="13" font-weight="700" fill="#456358" text-anchor="start" letter-spacing="1.3">WHY IT HOLDS</text>
+<text x="1390.0" y="186.0" font-size="13" font-weight="700" fill="#456358" text-anchor="start" letter-spacing="1.3">NEXT LEVER</text>
+<rect x="60.0" y="200.0" width="1806.0" height="40.0" rx="8" fill="#E8F6EE" stroke="#A6C7B7" stroke-width="0.8"/>
+<text x="76.0" y="226.0" font-size="15" font-weight="700" fill="#083D26" text-anchor="start">Model rate limits</text>
+<text x="330.0" y="226.0" font-size="15" font-weight="400" fill="#083D26" text-anchor="start">8 Postgres-counted slots for every call</text>
+<text x="870.0" y="226.0" font-size="15" font-weight="400" fill="#083D26" text-anchor="start">Holds across API processes; nobody waits past 1.5 s</text>
+<text x="1390.0" y="226.0" font-size="15" font-weight="400" fill="#456358" text-anchor="start">Raise LLM_CONCURRENCY (8 untested)</text>
+<rect x="60.0" y="246.0" width="1806.0" height="40.0" rx="8" fill="#FFFFFF" stroke="#A6C7B7" stroke-width="0.8"/>
+<text x="76.0" y="272.0" font-size="15" font-weight="700" fill="#083D26" text-anchor="start">Provider errors</text>
+<text x="330.0" y="272.0" font-size="15" font-weight="400" fill="#083D26" text-anchor="start">Retries, breaker, code fallback</text>
+<text x="870.0" y="272.0" font-size="15" font-weight="400" fill="#083D26" text-anchor="start">Plan, checks and voice confirms are code</text>
+<text x="1390.0" y="272.0" font-size="15" font-weight="400" fill="#456358" text-anchor="start">Option: second provider via LLM_MODELS</text>
+<rect x="60.0" y="292.0" width="1806.0" height="40.0" rx="8" fill="#E8F6EE" stroke="#A6C7B7" stroke-width="0.8"/>
+<text x="76.0" y="318.0" font-size="15" font-weight="700" fill="#083D26" text-anchor="start">More API servers</text>
+<text x="330.0" y="318.0" font-size="15" font-weight="400" fill="#083D26" text-anchor="start">Threads, memory, plan, slots, cache all in Postgres</text>
+<text x="870.0" y="318.0" font-size="15" font-weight="400" fill="#083D26" text-anchor="start">Any process can serve any turn</text>
+<text x="1390.0" y="318.0" font-size="15" font-weight="400" fill="#456358" text-anchor="start">Move scene files before multi-node</text>
+<rect x="60.0" y="338.0" width="1806.0" height="40.0" rx="8" fill="#FFFFFF" stroke="#A6C7B7" stroke-width="0.8"/>
+<text x="76.0" y="364.0" font-size="15" font-weight="700" fill="#083D26" text-anchor="start">Background work</text>
+<text x="330.0" y="364.0" font-size="15" font-weight="400" fill="#083D26" text-anchor="start">One in-process job thread</text>
+<text x="870.0" y="364.0" font-size="15" font-weight="400" fill="#083D26" text-anchor="start">Students never wait on jobs</text>
+<text x="1390.0" y="364.0" font-size="15" font-weight="400" fill="#456358" text-anchor="start">4–8 consumers with leases (L.8)</text>
+<rect x="60.0" y="384.0" width="1806.0" height="40.0" rx="8" fill="#E8F6EE" stroke="#A6C7B7" stroke-width="0.8"/>
+<text x="76.0" y="410.0" font-size="15" font-weight="700" fill="#083D26" text-anchor="start">Long chats</text>
+<text x="330.0" y="410.0" font-size="15" font-weight="400" fill="#083D26" text-anchor="start">50K ceiling, fold every 10K</text>
+<text x="870.0" y="410.0" font-size="15" font-weight="400" fill="#083D26" text-anchor="start">Cost per call stops growing</text>
+<text x="1390.0" y="410.0" font-size="15" font-weight="400" fill="#456358" text-anchor="start">Option: lower CHAT_RECENT_TOKENS</text>
+<rect x="60.0" y="430.0" width="1806.0" height="40.0" rx="8" fill="#FFFFFF" stroke="#A6C7B7" stroke-width="0.8"/>
+<text x="76.0" y="456.0" font-size="15" font-weight="700" fill="#083D26" text-anchor="start">Search growth</text>
+<text x="330.0" y="456.0" font-size="15" font-weight="400" fill="#083D26" text-anchor="start">≤ 10 skills in scope; ≤ 40 memory rows; halfvec</text>
+<text x="870.0" y="456.0" font-size="15" font-weight="400" fill="#083D26" text-anchor="start">Cost follows scope, not corpus</text>
+<text x="1390.0" y="456.0" font-size="15" font-weight="400" fill="#456358" text-anchor="start">Option: HNSW when p95 shows it</text>
+<rect x="60.0" y="476.0" width="1806.0" height="40.0" rx="8" fill="#E8F6EE" stroke="#A6C7B7" stroke-width="0.8"/>
+<text x="76.0" y="502.0" font-size="15" font-weight="700" fill="#083D26" text-anchor="start">No-model work</text>
+<text x="330.0" y="502.0" font-size="15" font-weight="400" fill="#083D26" text-anchor="start">Guard, voice grammar, plan engine</text>
+<text x="870.0" y="502.0" font-size="15" font-weight="400" fill="#083D26" text-anchor="start">Re-plan p50 343 ms with no model</text>
+<text x="1390.0" y="502.0" font-size="15" font-weight="400" fill="#456358" text-anchor="start">More fixed routes</text>
+<rect x="60.0" y="522.0" width="1806.0" height="40.0" rx="8" fill="#FFFFFF" stroke="#A6C7B7" stroke-width="0.8"/>
+<text x="76.0" y="548.0" font-size="15" font-weight="700" fill="#083D26" text-anchor="start">Spend</text>
+<text x="330.0" y="548.0" font-size="15" font-weight="400" fill="#083D26" text-anchor="start">500 calls, 5,000 embeds a day</text>
+<text x="870.0" y="548.0" font-size="15" font-weight="400" fill="#083D26" text-anchor="start">A runaway loop can&#x27;t burn the budget</text>
+<text x="1390.0" y="548.0" font-size="15" font-weight="400" fill="#456358" text-anchor="start">Switch on the per-student cap</text>
+<rect x="60.0" y="590.0" width="600.0" height="250.0" rx="12" fill="#FFB52E" stroke="#083D26" stroke-width="1.25"/>
+<text x="74.0" y="623.0" font-size="19" font-weight="600" fill="#083D26" text-anchor="start">Capacity arithmetic</text>
+<text x="74.0" y="651.1" font-size="15.5" font-weight="400" fill="#083D26" text-anchor="start">1,000 students × 20 turns × 3.0 calls ≈ 60,000 calls a day → 5.6</text>
+<text x="74.0" y="671.5" font-size="15.5" font-weight="400" fill="#083D26" text-anchor="start">calls/s in a 3-hour peak → at ~2 s a call (assumed) ≈ 11 in flight.</text>
+<text x="74.0" y="692.0" font-size="15.5" font-weight="400" fill="#083D26" text-anchor="start">So 8 slots cover ≈ 700 active students. 10,000 students ≈ 110 in</text>
+<text x="74.0" y="712.5" font-size="15.5" font-weight="400" fill="#083D26" text-anchor="start">flight: grow slots and the provider tier; the database and API shape</text>
+<text x="74.0" y="732.9" font-size="15.5" font-weight="400" fill="#083D26" text-anchor="start">stay.</text>
+<rect x="606.0" y="570.0" width="40.0" height="40.0" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<g transform="translate(613.2 577.2) scale(1.067)" fill="none" stroke="#083D26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17a8 8 0 1116 0"/><path d="M12 17l4-6"/></g>
+<rect x="690.0" y="590.0" width="560.0" height="250.0" rx="12" fill="#BAFA15" stroke="#083D26" stroke-width="1.25"/>
+<text x="704.0" y="623.0" font-size="19" font-weight="600" fill="#083D26" text-anchor="start">Cost</text>
+<text x="704.0" y="651.1" font-size="15.5" font-weight="400" fill="#083D26" text-anchor="start">Measured $0.0052 a turn, every call included, cache off. 20</text>
+<text x="704.0" y="671.5" font-size="15.5" font-weight="400" fill="#083D26" text-anchor="start">turns a day ≈ $0.10 per student-day ≈ $104 a day per 1,000</text>
+<text x="704.0" y="692.0" font-size="15.5" font-weight="400" fill="#083D26" text-anchor="start">active students. Embeddings ≈ $0.000013 per message.</text>
+<rect x="1196.0" y="570.0" width="40.0" height="40.0" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<text x="1216.0" y="594.6" font-size="12.8" font-weight="800" fill="#083D26" text-anchor="middle">$</text>
+<rect x="1280.0" y="590.0" width="586.0" height="250.0" rx="12" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<text x="1300.0" y="622.0" font-size="19" font-weight="600" fill="#083D26" text-anchor="start">Six caches</text>
+<text x="1300.0" y="652.0" font-size="15" font-weight="600" fill="#083D26" text-anchor="start">Provider prefix</text>
+<text x="1846.0" y="652.0" font-size="14" font-weight="400" fill="#456358" text-anchor="end">~2,700 stable tokens</text>
+<text x="1300.0" y="683.0" font-size="15" font-weight="600" fill="#083D26" text-anchor="start">Door answer cache</text>
+<text x="1846.0" y="683.0" font-size="14" font-weight="400" fill="#456358" text-anchor="end">per student, Postgres</text>
+<text x="1300.0" y="714.0" font-size="15" font-weight="600" fill="#083D26" text-anchor="start">Query embedding LRU</text>
+<text x="1846.0" y="714.0" font-size="14" font-weight="400" fill="#456358" text-anchor="end">10,000, in process</text>
+<text x="1300.0" y="745.0" font-size="15" font-weight="600" fill="#083D26" text-anchor="start">Seeded vectors</text>
+<text x="1846.0" y="745.0" font-size="14" font-weight="400" fill="#456358" text-anchor="end">25,455 + 2,301 at start</text>
+<text x="1300.0" y="776.0" font-size="15" font-weight="600" fill="#083D26" text-anchor="start">Lesson scenes</text>
+<text x="1846.0" y="776.0" font-size="14" font-weight="400" fill="#456358" text-anchor="end">next 2 cards pre-built</text>
+<text x="1300.0" y="807.0" font-size="15" font-weight="600" fill="#083D26" text-anchor="start">Speech clips</text>
+<text x="1846.0" y="807.0" font-size="14" font-weight="400" fill="#456358" text-anchor="end">64 MB, reflex primed</text>
+<rect x="60.0" y="870.0" width="1806.0" height="118.0" rx="14" fill="#E8F6EE" stroke="#A6C7B7" stroke-width="1.25"/>
+<text x="84.0" y="906.0" font-size="14" font-weight="700" fill="#456358" text-anchor="start" letter-spacing="1.3">SERVER SHAPE</text>
+<text x="84.0" y="952.0" font-size="30" font-weight="700" fill="#083D26" text-anchor="start">1</text>
+<text x="84.0" y="976.0" font-size="14" font-weight="400" fill="#456358" text-anchor="start">FastAPI app (8001) + Next.js (3000)</text>
+<text x="524.0" y="952.0" font-size="30" font-weight="700" fill="#083D26" text-anchor="start">1</text>
+<text x="524.0" y="976.0" font-size="14" font-weight="400" fill="#456358" text-anchor="start">Postgres 16 + pgvector; no Redis, no queue (E9)</text>
+<text x="964.0" y="952.0" font-size="30" font-weight="700" fill="#083D26" text-anchor="start">8 cores / 32 GB</text>
+<text x="964.0" y="976.0" font-size="14" font-weight="400" fill="#456358" text-anchor="start">CPU target; speech-in runs in the browser</text>
+<text x="1404.0" y="952.0" font-size="30" font-weight="700" fill="#083D26" text-anchor="start">4.87 GB</text>
+<text x="1404.0" y="976.0" font-size="14" font-weight="400" fill="#456358" text-anchor="start">images, of the 5 GB cap</text>
+<text x="60.0" y="1040.0" font-size="14" font-weight="400" fill="#456358" text-anchor="start">Source: modeldoor/slots.py, breaker.py · config.py · evals/tool_rounds · DECISIONS E9, L.8 · docker-compose.yml.</text></svg>

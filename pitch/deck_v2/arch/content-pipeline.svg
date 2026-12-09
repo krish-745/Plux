@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="100%" height="100%"><rect width="1920" height="1080" fill="#FFFFFF"/><rect x="60.0" y="40.0" width="72.0" height="72.0" rx="18" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<g transform="translate(74.0 54.0) scale(1.833)" fill="none" stroke="#083D26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V4h4M17 4h4v4M21 16v4h-4M7 20H3v-4M7 12h10"/></g>
+<text x="152.0" y="66.0" font-size="18" font-weight="700" fill="#456358" text-anchor="start" letter-spacing="1.5">09</text>
+<text x="152.0" y="104.0" font-size="36" font-weight="700" fill="#083D26" text-anchor="start">Content Pipeline</text>
+<text x="152.0" y="134.0" font-size="16" font-weight="400" fill="#456358" text-anchor="start">How an uploaded PDF becomes notes in the graph. gpt-5.6-terra reads and tags; code checks every tag before it is saved.</text>
+<a class="jump" href="#overview">
+<rect x="1480.0" y="49.0" width="175.0" height="46.0" rx="12" fill="#F1F7F3" stroke="#A6C7B7" stroke-width="1.25"/>
+<text x="1567.5" y="78.5" font-size="18" font-weight="600" fill="#083D26" text-anchor="middle">Overview</text>
+</a><a class="jump back" href="#overview">
+<rect x="1677.0" y="49.0" width="183.0" height="46.0" rx="12" fill="#F1F7F3" stroke="#A6C7B7" stroke-width="1.25"/>
+<text x="1768.5" y="78.5" font-size="18" font-weight="600" fill="#083D26" text-anchor="middle">← Back</text>
+</a>
+<rect x="60.0" y="196.0" width="1806.0" height="4.0" rx="2" fill="#83CFEA" stroke="none" stroke-width="0"/>
+<text x="60.0" y="188.0" font-size="13" font-weight="700" fill="#456358" text-anchor="start" letter-spacing="1.3">STUDENT UPLOAD · kb/src/kb/ingest</text>
+<path d="M282.0 344.0 L321.0 344.0" fill="none" stroke="#083D26" stroke-width="2.45" stroke-linejoin="round"/>
+<path d="M314.2 348.2 L321.0 344.0 L314.2 339.8" fill="none" stroke="#083D26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M546.0 344.0 L585.0 344.0" fill="none" stroke="#083D26" stroke-width="2.45" stroke-linejoin="round"/>
+<path d="M578.2 348.2 L585.0 344.0 L578.2 339.8" fill="none" stroke="#083D26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M810.0 344.0 L849.0 344.0" fill="none" stroke="#083D26" stroke-width="2.45" stroke-linejoin="round"/>
+<path d="M842.2 348.2 L849.0 344.0 L842.2 339.8" fill="none" stroke="#083D26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1074.0 344.0 L1113.0 344.0" fill="none" stroke="#083D26" stroke-width="2.45" stroke-linejoin="round"/>
+<path d="M1106.2 348.2 L1113.0 344.0 L1106.2 339.8" fill="none" stroke="#083D26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1338.0 344.0 L1377.0 344.0" fill="none" stroke="#083D26" stroke-width="2.45" stroke-linejoin="round"/>
+<path d="M1370.2 348.2 L1377.0 344.0 L1370.2 339.8" fill="none" stroke="#083D26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1602.0 344.0 L1641.0 344.0" fill="none" stroke="#083D26" stroke-width="2.45" stroke-linejoin="round"/>
+<path d="M1634.2 348.2 L1641.0 344.0 L1634.2 339.8" fill="none" stroke="#083D26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="60.0" y="226.0" width="222.0" height="236.0" rx="12" fill="#83CFEA" stroke="#083D26" stroke-width="1.25"/>
+<text x="74.0" y="259.0" font-size="20" font-weight="600" fill="#083D26" text-anchor="start">sha256 Dedupe</text>
+<text x="74.0" y="288.4" font-size="16" font-weight="400" fill="#083D26" text-anchor="start">Same file twice is</text>
+<text x="74.0" y="309.5" font-size="16" font-weight="400" fill="#083D26" text-anchor="start">stored once</text>
+<text x="74.0" y="330.6" font-size="16" font-weight="400" fill="#083D26" text-anchor="start">(documents.sha256)</text>
+<rect x="228.0" y="206.0" width="40.0" height="40.0" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<g transform="translate(235.2 213.2) scale(1.067)" fill="none" stroke="#083D26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 018 0V11"/></g>
+<rect x="324.0" y="226.0" width="222.0" height="236.0" rx="12" fill="#D3B9FF" stroke="#083D26" stroke-width="1.25"/>
+<text x="338.0" y="259.0" font-size="20" font-weight="600" fill="#083D26" text-anchor="start">Page to Text</text>
+<text x="338.0" y="288.4" font-size="16" font-weight="400" fill="#083D26" text-anchor="start">pypdfium2 renders each</text>
+<text x="338.0" y="309.5" font-size="16" font-weight="400" fill="#083D26" text-anchor="start">page; gpt-5.6-terra</text>
+<text x="338.0" y="330.6" font-size="16" font-weight="400" fill="#083D26" text-anchor="start">reads it as an image.</text>
+<text x="338.0" y="351.8" font-size="16" font-weight="400" fill="#083D26" text-anchor="start">4 pages at once, ≤ 40</text>
+<text x="338.0" y="372.9" font-size="16" font-weight="400" fill="#083D26" text-anchor="start">pages</text>
+<rect x="492.0" y="206.0" width="40.0" height="40.0" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<path transform="translate(499.2 213.2) scale(1.067)" fill="#000000" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/>
+<rect x="588.0" y="226.0" width="222.0" height="236.0" rx="12" fill="#A6E3BC" stroke="#083D26" stroke-width="1.25"/>
+<text x="602.0" y="259.0" font-size="20" font-weight="600" fill="#083D26" text-anchor="start">Clean · Split</text>
+<text x="602.0" y="284.0" font-size="20" font-weight="600" fill="#083D26" text-anchor="start">· Embed</text>
+<text x="602.0" y="313.4" font-size="16" font-weight="400" fill="#083D26" text-anchor="start">Names and roll numbers</text>
+<text x="602.0" y="334.5" font-size="16" font-weight="400" fill="#083D26" text-anchor="start">stripped; parts with</text>
+<text x="602.0" y="355.6" font-size="16" font-weight="400" fill="#083D26" text-anchor="start">page numbers;</text>
+<text x="602.0" y="376.8" font-size="16" font-weight="400" fill="#083D26" text-anchor="start">text-embedding-3-large</text>
+<rect x="756.0" y="206.0" width="40.0" height="40.0" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<g transform="translate(763.2 213.2) scale(1.067)" fill="none" stroke="#083D26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 4.5h17l-6.5 8v6l-4 2v-8z"/></g>
+<rect x="852.0" y="226.0" width="222.0" height="236.0" rx="12" fill="#FF9981" stroke="#083D26" stroke-width="1.25"/>
+<text x="866.0" y="259.0" font-size="20" font-weight="600" fill="#083D26" text-anchor="start">Off-topic Gate</text>
+<text x="866.0" y="288.4" font-size="16" font-weight="400" fill="#083D26" text-anchor="start">Similarity below 0.45</text>
+<text x="866.0" y="309.5" font-size="16" font-weight="400" fill="#083D26" text-anchor="start">to the graph:</text>
+<text x="866.0" y="330.6" font-size="16" font-weight="400" fill="#083D26" text-anchor="start">rejected, never tagged</text>
+<rect x="1020.0" y="206.0" width="40.0" height="40.0" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<g transform="translate(1027.2 213.2) scale(1.067)" fill="none" stroke="#083D26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8 3v6c0 5-3.4 8.8-8 10.5C7.4 20.3 4 16.5 4 11.5v-6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></g>
+<rect x="1116.0" y="226.0" width="222.0" height="236.0" rx="12" fill="#D3B9FF" stroke="#083D26" stroke-width="1.25"/>
+<text x="1130.0" y="259.0" font-size="20" font-weight="600" fill="#083D26" text-anchor="start">Course Guess</text>
+<text x="1130.0" y="288.4" font-size="16" font-weight="400" fill="#083D26" text-anchor="start">Top-3 courses, then a</text>
+<text x="1130.0" y="309.5" font-size="16" font-weight="400" fill="#083D26" text-anchor="start">shortlist of skills to</text>
+<text x="1130.0" y="330.6" font-size="16" font-weight="400" fill="#083D26" text-anchor="start">tag against</text>
+<rect x="1284.0" y="206.0" width="40.0" height="40.0" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<g transform="translate(1291.2 213.2) scale(1.067)" fill="none" stroke="#083D26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></g>
+<rect x="1380.0" y="226.0" width="222.0" height="236.0" rx="12" fill="#A6E3BC" stroke="#083D26" stroke-width="1.25"/>
+<text x="1394.0" y="259.0" font-size="20" font-weight="600" fill="#083D26" text-anchor="start">Group &amp; Tag</text>
+<text x="1394.0" y="288.4" font-size="16" font-weight="400" fill="#083D26" text-anchor="start">The model tags parts</text>
+<text x="1394.0" y="309.5" font-size="16" font-weight="400" fill="#083D26" text-anchor="start">with skills; code</text>
+<text x="1394.0" y="330.6" font-size="16" font-weight="400" fill="#083D26" text-anchor="start">checks every tag; up</text>
+<text x="1394.0" y="351.8" font-size="16" font-weight="400" fill="#083D26" text-anchor="start">to 2 retries; keep or</text>
+<text x="1394.0" y="372.9" font-size="16" font-weight="400" fill="#083D26" text-anchor="start">reject</text>
+<rect x="1548.0" y="206.0" width="40.0" height="40.0" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<g transform="translate(1555.2 213.2) scale(1.067)" fill="none" stroke="#083D26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9"/></g>
+<a class="jump" href="#kg-schema">
+<rect x="1644.0" y="226.0" width="222.0" height="236.0" rx="12" fill="#F9D447" stroke="#083D26" stroke-width="1.25"/>
+<text x="1658.0" y="259.0" font-size="20" font-weight="600" fill="#083D26" text-anchor="start">One</text>
+<text x="1658.0" y="284.0" font-size="20" font-weight="600" fill="#083D26" text-anchor="start">Transaction</text>
+<text x="1658.0" y="313.4" font-size="16" font-weight="400" fill="#083D26" text-anchor="start">Notes, parts and</text>
+<text x="1658.0" y="334.5" font-size="16" font-weight="400" fill="#083D26" text-anchor="start">covers edges saved</text>
+<text x="1658.0" y="355.6" font-size="16" font-weight="400" fill="#083D26" text-anchor="start">together; then vectors</text>
+<rect x="1834.0" y="430.0" width="22.0" height="22.0" rx="6" fill="none" stroke="#083D26" stroke-width="1.25"/>
+<path d="M1841.0 445.0 L1849.0 437.0 M1842.5 437.0 L1849.0 437.0 L1849.0 443.5" fill="none" stroke="#083D26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1812.0" y="206.0" width="40.0" height="40.0" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<g transform="translate(1819.2 213.2) scale(1.067)" fill="none" stroke="#083D26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></g>
+</a>
+<text x="60.0" y="520.0" font-size="14" font-weight="700" fill="#456358" text-anchor="start" letter-spacing="1.3">WHAT GETS SAVED</text>
+<line x1="60" y1="532" x2="1866" y2="532" stroke="#A6C7B7" stroke-width="1.25"/>
+<rect x="60.0" y="550.0" width="340.0" height="64.0" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<rect x="60.0" y="550.0" width="10.0" height="64.0" rx="4" fill="#F9D447" stroke="#083D26" stroke-width="1"/>
+<g transform="translate(80.0 568.0) scale(1.083)" fill="none" stroke="#083D26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></g>
+<text x="116.0" y="578.0" font-size="14.5" font-weight="700" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">documents</text>
+<text x="116.0" y="599.0" font-size="13" font-weight="400" fill="#456358" text-anchor="start">sha256, course, dev_only</text>
+<rect x="424.0" y="550.0" width="340.0" height="64.0" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<rect x="424.0" y="550.0" width="10.0" height="64.0" rx="4" fill="#F9D447" stroke="#083D26" stroke-width="1"/>
+<g transform="translate(444.0 568.0) scale(1.083)" fill="none" stroke="#083D26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></g>
+<text x="480.0" y="578.0" font-size="14.5" font-weight="700" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">kg_notes</text>
+<text x="480.0" y="599.0" font-size="13" font-weight="400" fill="#456358" text-anchor="start">one note per upload</text>
+<rect x="788.0" y="550.0" width="340.0" height="64.0" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<rect x="788.0" y="550.0" width="10.0" height="64.0" rx="4" fill="#F9D447" stroke="#083D26" stroke-width="1"/>
+<g transform="translate(808.0 568.0) scale(1.083)" fill="none" stroke="#083D26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></g>
+<text x="844.0" y="578.0" font-size="14.5" font-weight="700" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">kg_note_parts</text>
+<text x="844.0" y="599.0" font-size="13" font-weight="400" fill="#456358" text-anchor="start">text, pages[], tsvector</text>
+<rect x="1152.0" y="550.0" width="340.0" height="64.0" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<rect x="1152.0" y="550.0" width="10.0" height="64.0" rx="4" fill="#F9D447" stroke="#083D26" stroke-width="1"/>
+<g transform="translate(1172.0 568.0) scale(1.083)" fill="none" stroke="#083D26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></g>
+<text x="1208.0" y="578.0" font-size="14.5" font-weight="700" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">kg_edges</text>
+<text x="1208.0" y="599.0" font-size="13" font-weight="400" fill="#456358" text-anchor="start">covers → skills (proposed)</text>
+<rect x="1516.0" y="550.0" width="340.0" height="64.0" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<rect x="1516.0" y="550.0" width="10.0" height="64.0" rx="4" fill="#F9D447" stroke="#083D26" stroke-width="1"/>
+<g transform="translate(1536.0 568.0) scale(1.083)" fill="none" stroke="#083D26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></g>
+<text x="1572.0" y="578.0" font-size="14.5" font-weight="700" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">kg_part_vectors</text>
+<text x="1572.0" y="599.0" font-size="13" font-weight="400" fill="#456358" text-anchor="start">halfvec 768</text>
+<rect x="60.0" y="690.0" width="430.0" height="150.0" rx="12" fill="#A6E3BC" stroke="#083D26" stroke-width="1.25"/>
+<text x="74.0" y="723.0" font-size="19" font-weight="600" fill="#083D26" text-anchor="start">Model reads, code decides</text>
+<text x="74.0" y="751.1" font-size="15.5" font-weight="400" fill="#083D26" text-anchor="start">Tags outside the shortlist or below the checks</text>
+<text x="74.0" y="771.5" font-size="15.5" font-weight="400" fill="#083D26" text-anchor="start">are dropped, never saved</text>
+<rect x="436.0" y="670.0" width="40.0" height="40.0" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<g transform="translate(443.2 677.2) scale(1.067)" fill="none" stroke="#083D26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9"/></g>
+<rect x="518.0" y="690.0" width="430.0" height="150.0" rx="12" fill="#A6E3BC" stroke="#083D26" stroke-width="1.25"/>
+<text x="532.0" y="723.0" font-size="19" font-weight="600" fill="#083D26" text-anchor="start">Anonymity</text>
+<text x="532.0" y="751.1" font-size="15.5" font-weight="400" fill="#083D26" text-anchor="start">Labels use course, exam, year, number, pages;</text>
+<text x="532.0" y="771.5" font-size="15.5" font-weight="400" fill="#083D26" text-anchor="start">never names or titles</text>
+<rect x="894.0" y="670.0" width="40.0" height="40.0" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<g transform="translate(901.2 677.2) scale(1.067)" fill="none" stroke="#083D26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 018 0V11"/></g>
+<rect x="976.0" y="690.0" width="430.0" height="150.0" rx="12" fill="#83CFEA" stroke="#083D26" stroke-width="1.25"/>
+<text x="990.0" y="723.0" font-size="19" font-weight="600" fill="#083D26" text-anchor="start">dev_only documents</text>
+<text x="990.0" y="751.1" font-size="15.5" font-weight="400" fill="#083D26" text-anchor="start">Usable for search, never linked to students</text>
+<rect x="1352.0" y="670.0" width="40.0" height="40.0" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<g transform="translate(1359.2 677.2) scale(1.067)" fill="none" stroke="#083D26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8l4 4v15H6z"/><path d="M14 2.5v4h4M9 12h6M9 16h6"/></g>
+<rect x="1434.0" y="690.0" width="430.0" height="150.0" rx="12" fill="#FF9981" stroke="#083D26" stroke-width="1.25"/>
+<text x="1448.0" y="723.0" font-size="19" font-weight="600" fill="#083D26" text-anchor="start">No human review</text>
+<text x="1448.0" y="751.1" font-size="15.5" font-weight="400" fill="#083D26" text-anchor="start">New edges carry status &#x27;proposed&#x27;; the code</text>
+<text x="1448.0" y="771.5" font-size="15.5" font-weight="400" fill="#083D26" text-anchor="start">checks are the gate</text>
+<rect x="1810.0" y="670.0" width="40.0" height="40.0" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<g transform="translate(1817.2 677.2) scale(1.067)" fill="none" stroke="#083D26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></g>
+<text x="60.0" y="1040.0" font-size="14" font-weight="400" fill="#456358" text-anchor="start">Source: kb/src/kb/ingest (read.py: pages read by LLM_MODEL as vision; model.py; text.py) · kb/migrations.</text></svg>

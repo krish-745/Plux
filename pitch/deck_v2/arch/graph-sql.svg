@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="100%" height="100%"><rect width="1920" height="1080" fill="#FFFFFF"/><rect x="60.0" y="40.0" width="72.0" height="72.0" rx="18" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<g transform="translate(74.0 54.0) scale(1.833)" fill="none" stroke="#083D26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7 7.5l3.8 8.3M17 7.5l-3.8 8.3M7.5 6h9"/></g>
+<text x="152.0" y="66.0" font-size="18" font-weight="700" fill="#456358" text-anchor="start" letter-spacing="1.5">06</text>
+<text x="152.0" y="104.0" font-size="36" font-weight="700" fill="#083D26" text-anchor="start">Graph Traversal in SQL</text>
+<text x="152.0" y="134.0" font-size="16" font-weight="400" fill="#456358" text-anchor="start">The graph lives in two Postgres tables. Walks are plain recursive CTEs, no graph database (D013).</text>
+<a class="jump" href="#overview">
+<rect x="1480.0" y="49.0" width="175.0" height="46.0" rx="12" fill="#F1F7F3" stroke="#A6C7B7" stroke-width="1.25"/>
+<text x="1567.5" y="78.5" font-size="18" font-weight="600" fill="#083D26" text-anchor="middle">Overview</text>
+</a><a class="jump back" href="#overview">
+<rect x="1677.0" y="49.0" width="183.0" height="46.0" rx="12" fill="#F1F7F3" stroke="#A6C7B7" stroke-width="1.25"/>
+<text x="1768.5" y="78.5" font-size="18" font-weight="600" fill="#083D26" text-anchor="middle">← Back</text>
+</a>
+<rect x="60.0" y="190.0" width="960.0" height="329.7" rx="12" fill="#0E2A1D" stroke="#083D26" stroke-width="1.25"/>
+<text x="76.0" y="218.0" font-size="14" font-weight="700" fill="#BAFA15" text-anchor="start" letter-spacing="1.0">RETRIEVE.PREREQS(GRAPH, SKILL, DEPTH = 3)</text>
+<text x="76.0" y="244.0" font-size="14.5" fill="#DDF5E6" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace" xml:space="preserve">WITH RECURSIVE r(skill, depth, path) AS (</text>
+<text x="76.0" y="264.6" font-size="14.5" fill="#DDF5E6" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace" xml:space="preserve">  SELECT e.dst, 1, ARRAY[e.src, e.dst]</text>
+<text x="76.0" y="285.2" font-size="14.5" fill="#DDF5E6" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace" xml:space="preserve">  FROM kg_edges e JOIN kg_nodes n</text>
+<text x="76.0" y="305.8" font-size="14.5" fill="#DDF5E6" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace" xml:space="preserve">    ON n.id = e.dst AND n.kind = &#x27;skill&#x27; AND n.graph = ANY(:g)</text>
+<text x="76.0" y="326.4" font-size="14.5" fill="#DDF5E6" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace" xml:space="preserve">  WHERE e.src = :skill AND e.type = &#x27;requires&#x27;</text>
+<text x="76.0" y="346.9" font-size="14.5" fill="#DDF5E6" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace" xml:space="preserve">UNION ALL</text>
+<text x="76.0" y="367.5" font-size="14.5" fill="#DDF5E6" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace" xml:space="preserve">  SELECT e.dst, r.depth + 1, r.path || e.dst</text>
+<text x="76.0" y="388.1" font-size="14.5" fill="#DDF5E6" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace" xml:space="preserve">  FROM r JOIN kg_edges e ON e.src = r.skill AND e.type = &#x27;requires&#x27;</text>
+<text x="76.0" y="408.7" font-size="14.5" fill="#DDF5E6" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace" xml:space="preserve">  JOIN kg_nodes n ON n.id = e.dst AND n.graph = ANY(:g)</text>
+<text x="76.0" y="429.3" font-size="14.5" fill="#BAFA15" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace" xml:space="preserve">  WHERE r.depth &lt; :d AND e.dst &lt;&gt; ALL(r.path)   -- no cycles</text>
+<text x="76.0" y="449.9" font-size="14.5" fill="#DDF5E6" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace" xml:space="preserve">)</text>
+<text x="76.0" y="470.5" font-size="14.5" fill="#DDF5E6" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace" xml:space="preserve">SELECT skill, name, graph, min(depth) AS depth</text>
+<text x="76.0" y="491.1" font-size="14.5" fill="#DDF5E6" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace" xml:space="preserve">FROM r JOIN kg_skills USING (skill) GROUP BY 1,2,3 ORDER BY 4;</text>
+<rect x="60.0" y="605.0" width="470.0" height="170.0" rx="12" fill="#0E2A1D" stroke="#083D26" stroke-width="1.25"/>
+<text x="76.0" y="633.0" font-size="14" font-weight="700" fill="#BAFA15" text-anchor="start" letter-spacing="1.0">SKILLS_UNDER(NODE)</text>
+<text x="76.0" y="659.0" font-size="14.5" fill="#8FC2A6" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace" xml:space="preserve">-- course/topic -&gt; skills</text>
+<text x="76.0" y="679.6" font-size="14.5" fill="#DDF5E6" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace" xml:space="preserve">walk part_of edges downward</text>
+<text x="76.0" y="700.2" font-size="14.5" fill="#DDF5E6" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace" xml:space="preserve">WHERE depth &lt; 2</text>
+<text x="76.0" y="720.8" font-size="14.5" fill="#8FC2A6" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace" xml:space="preserve">-- L1 -&gt; L2 -&gt; L3, two hops</text>
+<rect x="550.0" y="605.0" width="470.0" height="170.0" rx="12" fill="#0E2A1D" stroke="#083D26" stroke-width="1.25"/>
+<text x="566.0" y="633.0" font-size="14" font-weight="700" fill="#BAFA15" text-anchor="start" letter-spacing="1.0">_SCOPE(SKILLS)  ·  USED BY GROUND()</text>
+<text x="566.0" y="659.0" font-size="14.5" fill="#DDF5E6" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace" xml:space="preserve">prereqs(skill, d &lt; 2)</text>
+<text x="566.0" y="679.6" font-size="14.5" fill="#DDF5E6" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace" xml:space="preserve">∪ parent topics (part_of up)</text>
+<text x="566.0" y="700.2" font-size="14.5" fill="#DDF5E6" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace" xml:space="preserve">∪ sibling skills (same topic)</text>
+<text x="566.0" y="720.8" font-size="14.5" fill="#DDF5E6" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace" xml:space="preserve">JOIN kg_skill_material  -- covers</text>
+<rect x="1070.0" y="190.0" width="796.0" height="586.0" rx="14" fill="#E8F6EE" stroke="#A6C7B7" stroke-width="1.25"/>
+<text x="1094.0" y="224.0" font-size="14" font-weight="700" fill="#456358" text-anchor="start" letter-spacing="1.3">ILLUSTRATION · ONE PREREQUISITE WALK</text>
+<path d="M1290.0 360.0 L1408.0 300.0" fill="none" stroke="#083D26" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1401.2 304.2 L1408.0 300.0 L1401.2 295.8" fill="none" stroke="#083D26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1316.5" y="319.0" width="65.1" height="22.0" rx="6" fill="#FFFFFF" stroke="#A6C7B7" stroke-width="1"/>
+<text x="1349.0" y="334.5" font-size="12.5" font-weight="600" fill="#456358" text-anchor="middle">part_of</text>
+<path d="M1650.0 360.0 L1528.0 300.0" fill="none" stroke="#083D26" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1534.8 304.2 L1528.0 300.0 L1534.8 295.8" fill="none" stroke="#083D26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1556.5" y="319.0" width="65.1" height="22.0" rx="6" fill="#FFFFFF" stroke="#A6C7B7" stroke-width="1"/>
+<text x="1589.0" y="334.5" font-size="12.5" font-weight="600" fill="#456358" text-anchor="middle">part_of</text>
+<path d="M1650.0 470.0 L1650.0 400.0" fill="none" stroke="#083D26" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1654.2 406.8 L1650.0 400.0 L1645.8 406.8" fill="none" stroke="#083D26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1617.5" y="424.0" width="65.1" height="22.0" rx="6" fill="#FFFFFF" stroke="#A6C7B7" stroke-width="1"/>
+<text x="1650.0" y="439.5" font-size="12.5" font-weight="600" fill="#456358" text-anchor="middle">part_of</text>
+<path d="M1600.0 510.0 L1510.0 570.0" fill="none" stroke="#C2410C" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1516.8 574.2 L1510.0 570.0 L1516.8 565.8" fill="none" stroke="#C2410C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1518.8" y="529.0" width="72.4" height="22.0" rx="6" fill="#FFFFFF" stroke="#A6C7B7" stroke-width="1"/>
+<text x="1555.0" y="544.5" font-size="12.5" font-weight="600" fill="#456358" text-anchor="middle">requires</text>
+<path d="M1700.0 510.0 L1750.0 570.0" fill="none" stroke="#C2410C" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1754.2 563.2 L1750.0 570.0 L1745.8 563.2" fill="none" stroke="#C2410C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1420.0 610.0 L1340.0 670.0" fill="none" stroke="#C2410C" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1346.8 674.2 L1340.0 670.0 L1346.8 665.8" fill="none" stroke="#C2410C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1347.5" y="629.0" width="65.1" height="22.0" rx="6" fill="#FFFFFF" stroke="#A6C7B7" stroke-width="1"/>
+<text x="1380.0" y="644.5" font-size="12.5" font-weight="600" fill="#456358" text-anchor="middle">depth 2</text>
+<path d="M1700.0 690.0 L1520.0 610.0" fill="none" stroke="#083D26" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M1526.8 614.2 L1520.0 610.0 L1526.8 605.8" fill="none" stroke="#083D26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1581.1" y="639.0" width="57.8" height="22.0" rx="6" fill="#FFFFFF" stroke="#A6C7B7" stroke-width="1"/>
+<text x="1610.0" y="654.5" font-size="12.5" font-weight="600" fill="#456358" text-anchor="middle">covers</text>
+<rect x="1383.0" y="260.0" width="170.0" height="40.0" rx="20" fill="#83CFEA" stroke="#083D26" stroke-width="1.25"/>
+<text x="1468.0" y="286.0" font-size="15" font-weight="600" fill="#083D26" text-anchor="middle">Course · L1</text>
+<rect x="1215.0" y="360.0" width="150.0" height="40.0" rx="20" fill="#A6E3BC" stroke="#083D26" stroke-width="1.25"/>
+<text x="1290.0" y="386.0" font-size="15" font-weight="600" fill="#083D26" text-anchor="middle">Topic · L2</text>
+<rect x="1575.0" y="360.0" width="150.0" height="40.0" rx="20" fill="#A6E3BC" stroke="#083D26" stroke-width="1.25"/>
+<text x="1650.0" y="386.0" font-size="15" font-weight="600" fill="#083D26" text-anchor="middle">Topic · L2</text>
+<rect x="1565.0" y="470.0" width="170.0" height="40.0" rx="20" fill="#FFB52E" stroke="#083D26" stroke-width="1.25"/>
+<text x="1650.0" y="496.0" font-size="15" font-weight="600" fill="#083D26" text-anchor="middle">Heaps (asked)</text>
+<rect x="1395.0" y="570.0" width="150.0" height="40.0" rx="20" fill="#F9D447" stroke="#083D26" stroke-width="1.25"/>
+<text x="1470.0" y="596.0" font-size="15" font-weight="600" fill="#083D26" text-anchor="middle">Trees · d1</text>
+<rect x="1695.0" y="570.0" width="150.0" height="40.0" rx="20" fill="#F9D447" stroke="#083D26" stroke-width="1.25"/>
+<text x="1770.0" y="596.0" font-size="15" font-weight="600" fill="#083D26" text-anchor="middle">Arrays · d1</text>
+<rect x="1215.0" y="670.0" width="170.0" height="40.0" rx="20" fill="#F9D447" stroke="#083D26" stroke-width="1.25"/>
+<text x="1300.0" y="696.0" font-size="15" font-weight="600" fill="#083D26" text-anchor="middle">Recursion · d2</text>
+<rect x="1635.0" y="690.0" width="150.0" height="40.0" rx="20" fill="#D3B9FF" stroke="#083D26" stroke-width="1.25"/>
+<text x="1710.0" y="716.0" font-size="15" font-weight="600" fill="#083D26" text-anchor="middle">Note part</text>
+<text x="1094.0" y="756.0" font-size="13" font-weight="400" fill="#456358" text-anchor="start">Rank = 1 / depth. Orange: requires edges walked. Example names only.</text>
+<rect x="60.0" y="815.0" width="430.0" height="120.0" rx="12" fill="#A6E3BC" stroke="#083D26" stroke-width="1.25"/>
+<text x="74.0" y="848.0" font-size="19" font-weight="600" fill="#083D26" text-anchor="start">Cycle-safe</text>
+<text x="74.0" y="876.1" font-size="15.5" font-weight="400" fill="#083D26" text-anchor="start">path array; a node already on the path is</text>
+<text x="74.0" y="896.5" font-size="15.5" font-weight="400" fill="#083D26" text-anchor="start">skipped</text>
+<rect x="518.0" y="815.0" width="430.0" height="120.0" rx="12" fill="#83CFEA" stroke="#083D26" stroke-width="1.25"/>
+<text x="532.0" y="848.0" font-size="19" font-weight="600" fill="#083D26" text-anchor="start">Graph-scoped</text>
+<text x="532.0" y="876.1" font-size="15.5" font-weight="400" fill="#083D26" text-anchor="start">n.graph = ANY(visible): cs reaches common, not</text>
+<text x="532.0" y="896.5" font-size="15.5" font-weight="400" fill="#083D26" text-anchor="start">founder</text>
+<rect x="976.0" y="815.0" width="430.0" height="120.0" rx="12" fill="#F9D447" stroke="#083D26" stroke-width="1.25"/>
+<text x="990.0" y="848.0" font-size="19" font-weight="600" fill="#083D26" text-anchor="start">No graph DB</text>
+<text x="990.0" y="876.1" font-size="15.5" font-weight="400" fill="#083D26" text-anchor="start">D013: Postgres only; Apache AGE rejected; one</text>
+<text x="990.0" y="896.5" font-size="15.5" font-weight="400" fill="#083D26" text-anchor="start">backup, one store</text>
+<rect x="1434.0" y="815.0" width="430.0" height="120.0" rx="12" fill="#D3B9FF" stroke="#083D26" stroke-width="1.25"/>
+<text x="1448.0" y="848.0" font-size="19" font-weight="600" fill="#083D26" text-anchor="start">explain_path</text>
+<text x="1448.0" y="876.1" font-size="15.5" font-weight="400" fill="#083D26" text-anchor="start">Uses in-memory kgdata from seed JSON, not this</text>
+<text x="1448.0" y="896.5" font-size="15.5" font-weight="400" fill="#083D26" text-anchor="start">SQL</text>
+<text x="60.0" y="1040.0" font-size="14" font-weight="400" fill="#456358" text-anchor="start">Source: kb/src/kb/retrieve.py (prereqs, skills_under, _scope, visible) · kb/migrations · DECISIONS D013.</text></svg>

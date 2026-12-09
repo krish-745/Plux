@@ -1,0 +1,242 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="100%" height="100%"><rect width="1920" height="1080" fill="#FFFFFF"/><rect x="60.0" y="40.0" width="72.0" height="72.0" rx="18" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<path transform="translate(74.0 54.0) scale(1.833)" fill="#4169E1" d="M23.5594 14.7228a.5269.5269 0 0 0-.0563-.1191c-.139-.2632-.4768-.3418-1.0074-.2321-1.6533.3411-2.2935.1312-2.5256-.0191 1.342-2.0482 2.445-4.522 3.0411-6.8297.2714-1.0507.7982-3.5237.1222-4.7316a1.5641 1.5641 0 0 0-.1509-.235C21.6931.9086 19.8007.0248 17.5099.0005c-1.4947-.0158-2.7705.3461-3.1161.4794a9.449 9.449 0 0 0-.5159-.0816 8.044 8.044 0 0 0-1.3114-.1278c-1.1822-.0184-2.2038.2642-3.0498.8406-.8573-.3211-4.7888-1.645-7.2219.0788C.9359 2.1526.3086 3.8733.4302 6.3043c.0409.818.5069 3.334 1.2423 5.7436.4598 1.5065.9387 2.7019 1.4334 3.582.553.9942 1.1259 1.5933 1.7143 1.7895.4474.1491 1.1327.1441 1.8581-.7279.8012-.9635 1.5903-1.8258 1.9446-2.2069.4351.2355.9064.3625 1.39.3772a.0569.0569 0 0 0 .0004.0041 11.0312 11.0312 0 0 0-.2472.3054c-.3389.4302-.4094.5197-1.5002.7443-.3102.064-1.1344.2339-1.1464.8115-.0025.1224.0329.2309.0919.3268.2269.4231.9216.6097 1.015.6331 1.3345.3335 2.5044.092 3.3714-.6787-.017 2.231.0775 4.4174.3454 5.0874.2212.5529.7618 1.9045 2.4692 1.9043.2505 0 .5263-.0291.8296-.0941 1.7819-.3821 2.5557-1.1696 2.855-2.9059.1503-.8707.4016-2.8753.5388-4.1012.0169-.0703.0357-.1207.057-.1362.0007-.0005.0697-.0471.4272.0307a.3673.3673 0 0 0 .0443.0068l.2539.0223.0149.001c.8468.0384 1.9114-.1426 2.5312-.4308.6438-.2988 1.8057-1.0323 1.5951-1.6698zM2.371 11.8765c-.7435-2.4358-1.1779-4.8851-1.2123-5.5719-.1086-2.1714.4171-3.6829 1.5623-4.4927 1.8367-1.2986 4.8398-.5408 6.108-.13-.0032.0032-.0066.0061-.0098.0094-2.0238 2.044-1.9758 5.536-1.9708 5.7495-.0002.0823.0066.1989.0162.3593.0348.5873.0996 1.6804-.0735 2.9184-.1609 1.1504.1937 2.2764.9728 3.0892.0806.0841.1648.1631.2518.2374-.3468.3714-1.1004 1.1926-1.9025 2.1576-.5677.6825-.9597.5517-1.0886.5087-.3919-.1307-.813-.5871-1.2381-1.3223-.4796-.839-.9635-2.0317-1.4155-3.5126zm6.0072 5.0871c-.1711-.0428-.3271-.1132-.4322-.1772.0889-.0394.2374-.0902.4833-.1409 1.2833-.2641 1.4815-.4506 1.9143-1.0002.0992-.126.2116-.2687.3673-.4426a.3549.3549 0 0 0 .0737-.1298c.1708-.1513.2724-.1099.4369-.0417.156.0646.3078.26.3695.4752.0291.1016.0619.2945-.0452.4444-.9043 1.2658-2.2216 1.2494-3.1676 1.0128zm2.094-3.988-.0525.141c-.133.3566-.2567.6881-.3334 1.003-.6674-.0021-1.3168-.2872-1.8105-.8024-.6279-.6551-.9131-1.5664-.7825-2.5004.1828-1.3079.1153-2.4468.079-3.0586-.005-.0857-.0095-.1607-.0122-.2199.2957-.2621 1.6659-.9962 2.6429-.7724.4459.1022.7176.4057.8305.928.5846 2.7038.0774 3.8307-.3302 4.7363-.084.1866-.1633.3629-.2311.5454zm7.3637 4.5725c-.0169.1768-.0358.376-.0618.5959l-.146.4383a.3547.3547 0 0 0-.0182.1077c-.0059.4747-.054.6489-.115.8693-.0634.2292-.1353.4891-.1794 1.0575-.11 1.4143-.8782 2.2267-2.4172 2.5565-1.5155.3251-1.7843-.4968-2.0212-1.2217a6.5824 6.5824 0 0 0-.0769-.2266c-.2154-.5858-.1911-1.4119-.1574-2.5551.0165-.5612-.0249-1.9013-.3302-2.6462.0044-.2932.0106-.5909.019-.8918a.3529.3529 0 0 0-.0153-.1126 1.4927 1.4927 0 0 0-.0439-.208c-.1226-.4283-.4213-.7866-.7797-.9351-.1424-.059-.4038-.1672-.7178-.0869.067-.276.1831-.5875.309-.9249l.0529-.142c.0595-.16.134-.3257.213-.5012.4265-.9476 1.0106-2.2453.3766-5.1772-.2374-1.0981-1.0304-1.6343-2.2324-1.5098-.7207.0746-1.3799.3654-1.7088.5321a5.6716 5.6716 0 0 0-.1958.1041c.0918-1.1064.4386-3.1741 1.7357-4.4823a4.0306 4.0306 0 0 1 .3033-.276.3532.3532 0 0 0 .1447-.0644c.7524-.5706 1.6945-.8506 2.802-.8325.4091.0067.8017.0339 1.1742.081 1.939.3544 3.2439 1.4468 4.0359 2.3827.8143.9623 1.2552 1.9315 1.4312 2.4543-1.3232-.1346-2.2234.1268-2.6797.779-.9926 1.4189.543 4.1729 1.2811 5.4964.1353.2426.2522.4522.2889.5413.2403.5825.5515.9713.7787 1.2552.0696.087.1372.1714.1885.245-.4008.1155-1.1208.3825-1.0552 1.717-.0123.1563-.0423.4469-.0834.8148-.0461.2077-.0702.4603-.0994.7662zm.8905-1.6211c-.0405-.8316.2691-.9185.5967-1.0105a2.8566 2.8566 0 0 0 .135-.0406 1.202 1.202 0 0 0 .1342.103c.5703.3765 1.5823.4213 3.0068.1344-.2016.1769-.5189.3994-.9533.6011-.4098.1903-1.0957.333-1.7473.3636-.7197.0336-1.0859-.0807-1.1721-.151zm.5695-9.2712c-.0059.3508-.0542.6692-.1054 1.0017-.055.3576-.112.7274-.1264 1.1762-.0142.4368.0404.8909.0932 1.3301.1066.887.216 1.8003-.2075 2.7014a3.5272 3.5272 0 0 1-.1876-.3856c-.0527-.1276-.1669-.3326-.3251-.6162-.6156-1.1041-2.0574-3.6896-1.3193-4.7446.3795-.5427 1.3408-.5661 2.1781-.463zm.2284 7.0137a12.3762 12.3762 0 0 0-.0853-.1074l-.0355-.0444c.7262-1.1995.5842-2.3862.4578-3.4385-.0519-.4318-.1009-.8396-.0885-1.2226.0129-.4061.0666-.7543.1185-1.0911.0639-.415.1288-.8443.1109-1.3505.0134-.0531.0188-.1158.0118-.1902-.0457-.4855-.5999-1.938-1.7294-3.253-.6076-.7073-1.4896-1.4972-2.6889-2.0395.5251-.1066 1.2328-.2035 2.0244-.1859 2.0515.0456 3.6746.8135 4.8242 2.2824a.908.908 0 0 1 .0667.1002c.7231 1.3556-.2762 6.2751-2.9867 10.5405zm-8.8166-6.1162c-.025.1794-.3089.4225-.6211.4225a.5821.5821 0 0 1-.0809-.0056c-.1873-.026-.3765-.144-.5059-.3156-.0458-.0605-.1203-.178-.1055-.2844.0055-.0401.0261-.0985.0925-.1488.1182-.0894.3518-.1226.6096-.0867.3163.0441.6426.1938.6113.4186zm7.9305-.4114c.0111.0792-.049.201-.1531.3102-.0683.0717-.212.1961-.4079.2232a.5456.5456 0 0 1-.075.0052c-.2935 0-.5414-.2344-.5607-.3717-.024-.1765.2641-.3106.5611-.352.297-.0414.6111.0088.6356.1851z"/>
+<text x="152.0" y="66.0" font-size="18" font-weight="700" fill="#456358" text-anchor="start" letter-spacing="1.5">08</text>
+<text x="152.0" y="104.0" font-size="36" font-weight="700" fill="#083D26" text-anchor="start">Knowledge Graph Schema</text>
+<text x="152.0" y="134.0" font-size="16" font-weight="400" fill="#456358" text-anchor="start">One node table with typed twins, one edge table, then the content the OCR pipeline produced at the bottom.</text>
+<a class="jump" href="#overview">
+<rect x="1480.0" y="49.0" width="175.0" height="46.0" rx="12" fill="#F1F7F3" stroke="#A6C7B7" stroke-width="1.25"/>
+<text x="1567.5" y="78.5" font-size="18" font-weight="600" fill="#083D26" text-anchor="middle">Overview</text>
+</a><a class="jump back" href="#overview">
+<rect x="1677.0" y="49.0" width="183.0" height="46.0" rx="12" fill="#F1F7F3" stroke="#A6C7B7" stroke-width="1.25"/>
+<text x="1768.5" y="78.5" font-size="18" font-weight="600" fill="#083D26" text-anchor="middle">← Back</text>
+</a>
+<rect x="60.0" y="196.0" width="1806.0" height="4.0" rx="2" fill="#083D26" stroke="none" stroke-width="0"/>
+<text x="60.0" y="188.0" font-size="13" font-weight="700" fill="#456358" text-anchor="start" letter-spacing="1.3">SPINE · EVERY NODE AND EDGE</text>
+<rect x="60.0" y="212.0" width="330.0" height="137.5" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<path d="M60 250 V222 Q60 212 70 212 H380 Q390 212 390 222 V250 Z" fill="#A6E3BC" stroke="#083D26" stroke-width="1.25"/>
+<text x="72.0" y="238.0" font-size="15.5" font-weight="700" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">kg_nodes</text>
+<rect x="69.0" y="256.4" width="30.0" height="16.5" rx="4" fill="#FFB52E" stroke="#083D26" stroke-width="0.8"/>
+<text x="84.0" y="268.4" font-size="9.5" font-weight="700" fill="#083D26" text-anchor="middle">PK</text>
+<text x="106.0" y="268.9" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">id</text>
+<text x="380.0" y="268.9" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">text</text>
+<text x="106.0" y="290.7" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">kind</text>
+<text x="380.0" y="290.7" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">course|topic|skill|…</text>
+<rect x="69.0" y="300.1" width="30.0" height="16.5" rx="4" fill="#A6E3BC" stroke="#083D26" stroke-width="0.8"/>
+<text x="84.0" y="312.1" font-size="9.5" font-weight="700" fill="#083D26" text-anchor="middle">IX</text>
+<text x="106.0" y="312.6" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">graph</text>
+<text x="380.0" y="312.6" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">cs|aids|me|econ|…</text>
+<text x="106.0" y="334.5" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">origin</text>
+<text x="380.0" y="334.5" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">text</text>
+<rect x="420.0" y="212.0" width="330.0" height="159.4" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<path d="M420 250 V222 Q420 212 430 212 H740 Q750 212 750 222 V250 Z" fill="#A6E3BC" stroke="#083D26" stroke-width="1.25"/>
+<text x="432.0" y="238.0" font-size="15.5" font-weight="700" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">kg_edges</text>
+<rect x="429.0" y="256.4" width="30.0" height="16.5" rx="4" fill="#83CFEA" stroke="#083D26" stroke-width="0.8"/>
+<text x="444.0" y="268.4" font-size="9.5" font-weight="700" fill="#083D26" text-anchor="middle">FK</text>
+<text x="466.0" y="268.9" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">src</text>
+<text x="740.0" y="268.9" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">text</text>
+<rect x="429.0" y="278.2" width="30.0" height="16.5" rx="4" fill="#83CFEA" stroke="#083D26" stroke-width="0.8"/>
+<text x="444.0" y="290.2" font-size="9.5" font-weight="700" fill="#083D26" text-anchor="middle">FK</text>
+<text x="466.0" y="290.7" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">dst</text>
+<text x="740.0" y="290.7" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">text</text>
+<rect x="429.0" y="300.1" width="30.0" height="16.5" rx="4" fill="#A6E3BC" stroke="#083D26" stroke-width="0.8"/>
+<text x="444.0" y="312.1" font-size="9.5" font-weight="700" fill="#083D26" text-anchor="middle">IX</text>
+<text x="466.0" y="312.6" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">type</text>
+<text x="740.0" y="312.6" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">text</text>
+<text x="466.0" y="334.5" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">w</text>
+<text x="740.0" y="334.5" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">real</text>
+<text x="466.0" y="356.4" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">status</text>
+<text x="740.0" y="356.4" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">proposed|…</text>
+<path d="M390.0 270.0 L417.0 270.0" fill="none" stroke="#083D26" stroke-width="2" stroke-linejoin="round"/>
+<path d="M410.2 274.2 L417.0 270.0 L410.2 265.8" fill="none" stroke="#083D26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M417.0 300.0 L390.0 300.0" fill="none" stroke="#083D26" stroke-width="2" stroke-linejoin="round"/>
+<path d="M396.8 304.2 L390.0 300.0 L396.8 295.8" fill="none" stroke="#083D26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<a class="jump" href="#graph-sql">
+<rect x="780.0" y="212.0" width="330.0" height="150.0" rx="12" fill="#E8F6EE" stroke="#083D26" stroke-width="1.25"/>
+<text x="794.0" y="245.0" font-size="19" font-weight="600" fill="#083D26" text-anchor="start">Edge types</text>
+<text x="794.0" y="273.1" font-size="15.5" font-weight="400" fill="#083D26" text-anchor="start">part_of · requires · tests · covers</text>
+<text x="794.0" y="293.5" font-size="15.5" font-weight="400" fill="#083D26" text-anchor="start">· derived_from · needs · same_as</text>
+<rect x="1078.0" y="330.0" width="22.0" height="22.0" rx="6" fill="none" stroke="#083D26" stroke-width="1.25"/>
+<path d="M1085.0 345.0 L1093.0 337.0 M1086.5 337.0 L1093.0 337.0 L1093.0 343.5" fill="none" stroke="#083D26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1056.0" y="192.0" width="40.0" height="40.0" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<g transform="translate(1063.2 199.2) scale(1.067)" fill="none" stroke="#083D26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7 7.5l3.8 8.3M17 7.5l-3.8 8.3M7.5 6h9"/></g>
+</a>
+<rect x="1150.0" y="212.0" width="716.0" height="190.0" rx="12" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<text x="1170.0" y="242.0" font-size="12.5" font-weight="700" fill="#456358" text-anchor="start" letter-spacing="1">GRAPH</text>
+<text x="1410.0" y="242.0" font-size="12.5" font-weight="700" fill="#456358" text-anchor="end" letter-spacing="1">COURSES</text>
+<text x="1550.0" y="242.0" font-size="12.5" font-weight="700" fill="#456358" text-anchor="end" letter-spacing="1">TOPICS</text>
+<text x="1690.0" y="242.0" font-size="12.5" font-weight="700" fill="#456358" text-anchor="end" letter-spacing="1">SKILLS</text>
+<text x="1830.0" y="242.0" font-size="12.5" font-weight="700" fill="#456358" text-anchor="end" letter-spacing="1">QUESTIONS</text>
+<text x="1170.0" y="274.0" font-size="15" font-weight="600" fill="#083D26" text-anchor="start">CSE</text>
+<text x="1410.0" y="274.0" font-size="15" font-weight="400" fill="#083D26" text-anchor="end">129</text>
+<text x="1550.0" y="274.0" font-size="15" font-weight="400" fill="#083D26" text-anchor="end">390</text>
+<text x="1690.0" y="274.0" font-size="15" font-weight="400" fill="#083D26" text-anchor="end">1,583</text>
+<text x="1830.0" y="274.0" font-size="15" font-weight="400" fill="#083D26" text-anchor="end">3,922</text>
+<text x="1170.0" y="302.0" font-size="15" font-weight="600" fill="#083D26" text-anchor="start">AI &amp; DS</text>
+<text x="1410.0" y="302.0" font-size="15" font-weight="400" fill="#083D26" text-anchor="end">126</text>
+<text x="1550.0" y="302.0" font-size="15" font-weight="400" fill="#083D26" text-anchor="end">367</text>
+<text x="1690.0" y="302.0" font-size="15" font-weight="400" fill="#083D26" text-anchor="end">1,512</text>
+<text x="1830.0" y="302.0" font-size="15" font-weight="400" fill="#083D26" text-anchor="end">4,015</text>
+<text x="1170.0" y="330.0" font-size="15" font-weight="600" fill="#083D26" text-anchor="start">ME</text>
+<text x="1410.0" y="330.0" font-size="15" font-weight="400" fill="#083D26" text-anchor="end">111</text>
+<text x="1550.0" y="330.0" font-size="15" font-weight="400" fill="#083D26" text-anchor="end">368</text>
+<text x="1690.0" y="330.0" font-size="15" font-weight="400" fill="#083D26" text-anchor="end">1,431</text>
+<text x="1830.0" y="330.0" font-size="15" font-weight="400" fill="#083D26" text-anchor="end">3,545</text>
+<text x="1170.0" y="358.0" font-size="15" font-weight="600" fill="#083D26" text-anchor="start">Econ</text>
+<text x="1410.0" y="358.0" font-size="15" font-weight="400" fill="#083D26" text-anchor="end">108</text>
+<text x="1550.0" y="358.0" font-size="15" font-weight="400" fill="#083D26" text-anchor="end">382</text>
+<text x="1690.0" y="358.0" font-size="15" font-weight="400" fill="#083D26" text-anchor="end">1,503</text>
+<text x="1830.0" y="358.0" font-size="15" font-weight="400" fill="#083D26" text-anchor="end">3,338</text>
+<text x="1170.0" y="388.0" font-size="12.5" font-weight="400" fill="#456358" text-anchor="start">Plus Founder and Design graphs. All graphs: 32,380 nodes, 25,147 vectors (ops/status.md).</text>
+<rect x="60.0" y="436.0" width="1806.0" height="4.0" rx="2" fill="#83CFEA" stroke="none" stroke-width="0"/>
+<text x="60.0" y="428.0" font-size="13" font-weight="700" fill="#456358" text-anchor="start" letter-spacing="1.3">LEVELS · TWIN TABLES, ONE ROW PER NODE (THREE LEVELS SINCE 17 NOV)</text>
+<rect x="60.0" y="452.0" width="330.0" height="115.6" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<path d="M60 490 V462 Q60 452 70 452 H380 Q390 452 390 462 V490 Z" fill="#83CFEA" stroke="#083D26" stroke-width="1.25"/>
+<text x="72.0" y="478.0" font-size="15.5" font-weight="700" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">kg_courses · L1</text>
+<rect x="69.0" y="496.4" width="30.0" height="16.5" rx="4" fill="#FFB52E" stroke="#083D26" stroke-width="0.8"/>
+<text x="84.0" y="508.4" font-size="9.5" font-weight="700" fill="#083D26" text-anchor="middle">PK</text>
+<text x="106.0" y="508.9" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">id</text>
+<text x="380.0" y="508.9" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">text</text>
+<rect x="69.0" y="518.2" width="30.0" height="16.5" rx="4" fill="#D3B9FF" stroke="#083D26" stroke-width="0.8"/>
+<text x="84.0" y="530.2" font-size="9.5" font-weight="700" fill="#083D26" text-anchor="middle">UQ</text>
+<text x="106.0" y="530.7" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">course_code</text>
+<text x="380.0" y="530.7" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">text</text>
+<text x="106.0" y="552.6" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">name</text>
+<text x="380.0" y="552.6" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">text</text>
+<rect x="480.0" y="452.0" width="330.0" height="93.7" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<path d="M480 490 V462 Q480 452 490 452 H800 Q810 452 810 462 V490 Z" fill="#83CFEA" stroke="#083D26" stroke-width="1.25"/>
+<text x="492.0" y="478.0" font-size="15.5" font-weight="700" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">kg_topics · L2</text>
+<rect x="489.0" y="496.4" width="30.0" height="16.5" rx="4" fill="#FFB52E" stroke="#083D26" stroke-width="0.8"/>
+<text x="504.0" y="508.4" font-size="9.5" font-weight="700" fill="#083D26" text-anchor="middle">PK</text>
+<text x="526.0" y="508.9" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">id</text>
+<text x="800.0" y="508.9" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">text</text>
+<text x="526.0" y="530.7" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">name</text>
+<text x="800.0" y="530.7" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">text</text>
+<rect x="900.0" y="452.0" width="330.0" height="115.6" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<path d="M900 490 V462 Q900 452 910 452 H1220 Q1230 452 1230 462 V490 Z" fill="#83CFEA" stroke="#083D26" stroke-width="1.25"/>
+<text x="912.0" y="478.0" font-size="15.5" font-weight="700" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">kg_skills · L3</text>
+<rect x="909.0" y="496.4" width="30.0" height="16.5" rx="4" fill="#FFB52E" stroke="#083D26" stroke-width="0.8"/>
+<text x="924.0" y="508.4" font-size="9.5" font-weight="700" fill="#083D26" text-anchor="middle">PK</text>
+<text x="946.0" y="508.9" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">id</text>
+<text x="1220.0" y="508.9" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">text</text>
+<text x="946.0" y="530.7" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">name</text>
+<text x="1220.0" y="530.7" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">text</text>
+<text x="946.0" y="552.6" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">aliases</text>
+<text x="1220.0" y="552.6" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">text[]</text>
+<path d="M480.0 500.0 L393.0 500.0" fill="none" stroke="#083D26" stroke-width="2.45" stroke-linejoin="round"/>
+<path d="M399.8 504.2 L393.0 500.0 L399.8 495.8" fill="none" stroke="#083D26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="403.4" y="475.0" width="65.1" height="22.0" rx="6" fill="#FFFFFF" stroke="#A6C7B7" stroke-width="1"/>
+<text x="436.0" y="490.5" font-size="12.5" font-weight="600" fill="#456358" text-anchor="middle">part_of</text>
+<path d="M900.0 500.0 L813.0 500.0" fill="none" stroke="#083D26" stroke-width="2.45" stroke-linejoin="round"/>
+<path d="M819.8 504.2 L813.0 500.0 L819.8 495.8" fill="none" stroke="#083D26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="823.5" y="475.0" width="65.1" height="22.0" rx="6" fill="#FFFFFF" stroke="#A6C7B7" stroke-width="1"/>
+<text x="856.0" y="490.5" font-size="12.5" font-weight="600" fill="#456358" text-anchor="middle">part_of</text>
+<path d="M1230.0 520.0 L1280.0 520.0 Q1290.0 520.0 1290.0 530.0 L1290.0 550.0 Q1290.0 560.0 1280.0 560.0 L1233.0 560.0" fill="none" stroke="#C2410C" stroke-width="2.45" stroke-linejoin="round"/>
+<path d="M1239.8 564.2 L1233.0 560.0 L1239.8 555.8" fill="none" stroke="#C2410C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1293.8" y="530.0" width="72.4" height="22.0" rx="6" fill="#FFFFFF" stroke="#A6C7B7" stroke-width="1"/>
+<text x="1330.0" y="545.5" font-size="12.5" font-weight="600" fill="#456358" text-anchor="middle">requires</text>
+<rect x="1380.0" y="452.0" width="486.0" height="140.0" rx="12" fill="#E8F6EE" stroke="#083D26" stroke-width="1.25"/>
+<text x="1394.0" y="485.0" font-size="19" font-weight="600" fill="#083D26" text-anchor="start">Views over the spine</text>
+<text x="1394.0" y="513.0" font-size="15" font-weight="400" fill="#083D26" text-anchor="start">kg_skill_material (skill → notes, resources) ·</text>
+<text x="1394.0" y="532.8" font-size="15" font-weight="400" fill="#083D26" text-anchor="start">kg_node_courses · kg_skill_canonical (same_as) ·</text>
+<text x="1394.0" y="552.6" font-size="15" font-weight="400" fill="#083D26" text-anchor="start">kg_search_rows (full text)</text>
+<rect x="1812.0" y="432.0" width="40.0" height="40.0" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<g transform="translate(1819.2 439.2) scale(1.067)" fill="none" stroke="#083D26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></g>
+<rect x="60.0" y="636.0" width="1806.0" height="4.0" rx="2" fill="#F9D447" stroke="none" stroke-width="0"/>
+<text x="60.0" y="628.0" font-size="13" font-weight="700" fill="#456358" text-anchor="start" letter-spacing="1.3">CONTENT · FROM THE OCR PIPELINE AND LIVE UPLOADS</text>
+<rect x="60.0" y="652.0" width="280.0" height="137.6" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<path d="M60 690 V662 Q60 652 70 652 H330 Q340 652 340 662 V690 Z" fill="#F9D447" stroke="#083D26" stroke-width="1.25"/>
+<text x="72.0" y="678.0" font-size="15.5" font-weight="700" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">kg_notes</text>
+<rect x="69.0" y="696.4" width="30.0" height="16.5" rx="4" fill="#FFB52E" stroke="#083D26" stroke-width="0.8"/>
+<text x="84.0" y="708.4" font-size="9.5" font-weight="700" fill="#083D26" text-anchor="middle">PK</text>
+<text x="106.0" y="708.9" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">id</text>
+<text x="330.0" y="708.9" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">text</text>
+<text x="106.0" y="730.7" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">title</text>
+<text x="330.0" y="730.7" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">text</text>
+<text x="106.0" y="752.6" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">origin</text>
+<text x="330.0" y="752.6" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">ocr|ai|upload</text>
+<text x="72.0" y="778.5" font-size="12" font-weight="400" fill="#456358" text-anchor="start" font-style="italic">→ skills by covers edges</text>
+<rect x="360.0" y="652.0" width="290.0" height="159.4" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<path d="M360 690 V662 Q360 652 370 652 H640 Q650 652 650 662 V690 Z" fill="#F9D447" stroke="#083D26" stroke-width="1.25"/>
+<text x="372.0" y="678.0" font-size="15.5" font-weight="700" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">kg_note_parts</text>
+<rect x="369.0" y="696.4" width="30.0" height="16.5" rx="4" fill="#83CFEA" stroke="#083D26" stroke-width="0.8"/>
+<text x="384.0" y="708.4" font-size="9.5" font-weight="700" fill="#083D26" text-anchor="middle">FK</text>
+<text x="406.0" y="708.9" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">note_id</text>
+<text x="640.0" y="708.9" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">text</text>
+<text x="406.0" y="730.7" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">ord</text>
+<text x="640.0" y="730.7" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">int</text>
+<text x="406.0" y="752.6" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">pages</text>
+<text x="640.0" y="752.6" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">int[]</text>
+<text x="406.0" y="774.5" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">part_text</text>
+<text x="640.0" y="774.5" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">text</text>
+<rect x="369.0" y="783.9" width="30.0" height="16.5" rx="4" fill="#BAFA15" stroke="#083D26" stroke-width="0.8"/>
+<text x="384.0" y="795.9" font-size="9.5" font-weight="700" fill="#083D26" text-anchor="middle">GEN</text>
+<text x="406.0" y="796.4" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">tsv</text>
+<text x="640.0" y="796.4" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">tsvector</text>
+<rect x="670.0" y="652.0" width="290.0" height="159.5" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<path d="M670 690 V662 Q670 652 680 652 H950 Q960 652 960 662 V690 Z" fill="#F9D447" stroke="#083D26" stroke-width="1.25"/>
+<text x="682.0" y="678.0" font-size="15.5" font-weight="700" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">kg_questions</text>
+<rect x="679.0" y="696.4" width="30.0" height="16.5" rx="4" fill="#FFB52E" stroke="#083D26" stroke-width="0.8"/>
+<text x="694.0" y="708.4" font-size="9.5" font-weight="700" fill="#083D26" text-anchor="middle">PK</text>
+<text x="716.0" y="708.9" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">id</text>
+<text x="950.0" y="708.9" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">text</text>
+<text x="716.0" y="730.7" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">stem</text>
+<text x="950.0" y="730.7" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">text</text>
+<text x="716.0" y="752.6" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">trust</text>
+<text x="950.0" y="752.6" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">proposed→calibrated</text>
+<text x="716.0" y="774.5" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">difficulty</text>
+<text x="950.0" y="774.5" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">1–10</text>
+<text x="682.0" y="800.4" font-size="12" font-weight="400" fill="#456358" text-anchor="start" font-style="italic">→ skills by tests edges</text>
+<rect x="980.0" y="652.0" width="260.0" height="115.6" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<path d="M980 690 V662 Q980 652 990 652 H1230 Q1240 652 1240 662 V690 Z" fill="#F9D447" stroke="#083D26" stroke-width="1.25"/>
+<text x="992.0" y="678.0" font-size="15.5" font-weight="700" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">kg_answers</text>
+<rect x="989.0" y="696.4" width="30.0" height="16.5" rx="4" fill="#83CFEA" stroke="#083D26" stroke-width="0.8"/>
+<text x="1004.0" y="708.4" font-size="9.5" font-weight="700" fill="#083D26" text-anchor="middle">FK</text>
+<text x="1026.0" y="708.9" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">question_id</text>
+<text x="1230.0" y="708.9" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">text</text>
+<text x="1026.0" y="730.7" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">answer</text>
+<text x="1230.0" y="730.7" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">text</text>
+<text x="1026.0" y="752.6" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">grading</text>
+<text x="1230.0" y="752.6" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">→ kg_answer_grading</text>
+<rect x="1260.0" y="652.0" width="290.0" height="159.4" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<path d="M1260 690 V662 Q1260 652 1270 652 H1540 Q1550 652 1550 662 V690 Z" fill="#F9D447" stroke="#083D26" stroke-width="1.25"/>
+<text x="1272.0" y="678.0" font-size="15.5" font-weight="700" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">kg_question_sources</text>
+<rect x="1269.0" y="696.4" width="30.0" height="16.5" rx="4" fill="#83CFEA" stroke="#083D26" stroke-width="0.8"/>
+<text x="1284.0" y="708.4" font-size="9.5" font-weight="700" fill="#083D26" text-anchor="middle">FK</text>
+<text x="1306.0" y="708.9" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">question_id</text>
+<text x="1540.0" y="708.9" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">text</text>
+<text x="1306.0" y="730.7" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">exam</text>
+<text x="1540.0" y="730.7" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">text</text>
+<text x="1306.0" y="752.6" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">year</text>
+<text x="1540.0" y="752.6" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">int</text>
+<text x="1306.0" y="774.5" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">number</text>
+<text x="1540.0" y="774.5" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">text</text>
+<text x="1306.0" y="796.4" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">marks</text>
+<text x="1540.0" y="796.4" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">real</text>
+<rect x="1570.0" y="652.0" width="296.0" height="181.2" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<path d="M1570 690 V662 Q1570 652 1580 652 H1856 Q1866 652 1866 662 V690 Z" fill="#F9D447" stroke="#083D26" stroke-width="1.25"/>
+<text x="1582.0" y="678.0" font-size="15.5" font-weight="700" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">documents</text>
+<rect x="1579.0" y="696.4" width="30.0" height="16.5" rx="4" fill="#FFB52E" stroke="#083D26" stroke-width="0.8"/>
+<text x="1594.0" y="708.4" font-size="9.5" font-weight="700" fill="#083D26" text-anchor="middle">PK</text>
+<text x="1616.0" y="708.9" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">id</text>
+<text x="1856.0" y="708.9" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">text</text>
+<rect x="1579.0" y="718.2" width="30.0" height="16.5" rx="4" fill="#D3B9FF" stroke="#083D26" stroke-width="0.8"/>
+<text x="1594.0" y="730.2" font-size="9.5" font-weight="700" fill="#083D26" text-anchor="middle">UQ</text>
+<text x="1616.0" y="730.7" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">sha256</text>
+<text x="1856.0" y="730.7" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">text</text>
+<text x="1616.0" y="752.6" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">course_code</text>
+<text x="1856.0" y="752.6" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">text</text>
+<text x="1616.0" y="774.5" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">exam_year</text>
+<text x="1856.0" y="774.5" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">int</text>
+<text x="1616.0" y="796.4" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">page_count</text>
+<text x="1856.0" y="796.4" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">int</text>
+<text x="1616.0" y="818.2" font-size="13.5" font-weight="600" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">dev_only</text>
+<text x="1856.0" y="818.2" font-size="12.0" font-weight="400" fill="#456358" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">bool</text>
+<path d="M360.0 700.0 L343.0 700.0" fill="none" stroke="#083D26" stroke-width="2" stroke-linejoin="round"/>
+<path d="M349.8 704.2 L343.0 700.0 L349.8 695.8" fill="none" stroke="#083D26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M980.0 700.0 L963.0 700.0" fill="none" stroke="#083D26" stroke-width="2" stroke-linejoin="round"/>
+<path d="M969.8 704.2 L963.0 700.0 L969.8 695.8" fill="none" stroke="#083D26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1260.0 700.0 L1251.5 700.0 Q1243.0 700.0 1243.0 700.0 L1243.0 700.0" fill="none" stroke="#083D26" stroke-width="0.01" stroke-linejoin="round"/>
+<rect x="60.0" y="900.0" width="1806.0" height="96.0" rx="14" fill="#E8F6EE" stroke="#A6C7B7" stroke-width="1.25"/>
+<text x="84.0" y="932.0" font-size="14" font-weight="700" fill="#456358" text-anchor="start" letter-spacing="1.3">ALSO IN THE CONTENT LAYER</text>
+<text x="84.0" y="966.0" font-size="16" font-weight="500" fill="#083D26" text-anchor="start" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', monospace">kg_vectors (node, halfvec 768) · kg_part_vectors (note part, halfvec 768) · kg_hints · kg_answer_grading · kg_external_passages (figures) · kg_node_summaries · bank_releases</text>
+<text x="60.0" y="1040.0" font-size="14" font-weight="400" fill="#456358" text-anchor="start">Source: kb/migrations 001–025 · kb/SCHEMA.md · kg/build. Column lists are trimmed to the ones the code reads most.</text></svg>

@@ -1,0 +1,37 @@
+/* v2 slide styles, layered on the team's deck.css + eras.css. Classes go in a slide's cls. */
+@font-face{font-family:Allo;src:url(../deck/assets/AlloVariable.woff2)}
+
+/* CEO: one line, huge type, near-empty slide */
+.slide.v2.ceo .head{display:none}
+.slide.v2.ceo .body{justify-content:center;align-items:flex-start;flex-direction:column;padding:0 160px;gap:40px}
+.v2 .ceo-line{font-size:112px;line-height:1.02;font-weight:700;letter-spacing:-.02em;max-width:1500px}
+.v2 .ceo-num{font-size:300px;line-height:.9;font-weight:800;letter-spacing:-.04em;color:var(--accent-era,#d8a25e)}
+.v2 .ceo-sub{font-size:40px;opacity:.7;max-width:1300px}
+
+/* Paper: graph-paper light slide for the Swiss-ledger figures (pattern interrupt) */
+.slide.v2.paper2{background:#fbfaf7 !important;color:#141414;
+  background-image:linear-gradient(#d9d4ca 1px,transparent 1px),linear-gradient(90deg,#d9d4ca 1px,transparent 1px),linear-gradient(rgba(217,212,202,.5) .5px,transparent .5px),linear-gradient(90deg,rgba(217,212,202,.5) .5px,transparent .5px) !important;
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px !important}
+.slide.v2.paper2 h1,.slide.v2.paper2 .foot,.slide.v2.paper2 .mark{color:#141414 !important}
+.slide.v2.paper2 .mark b{color:#c2611a}
+.v2 .figimg{display:block;max-width:100%;max-height:100%;margin:auto;object-fit:contain}
+.v2 .figbox{flex:1;min-height:0;display:flex}
+
+/* Bento keynote: dark grid of tiles */
+.slide.v2.bento{background:#121310 !important}
+.v2 .bgrid{display:grid;gap:16px;flex:1;min-height:0}
+.v2 .bt{background:#1f201a;border-radius:24px;padding:28px;overflow:hidden;position:relative;display:flex;flex-direction:column;color:#fbfaf7}
+.v2 .bt .k{font-size:22px;opacity:.65}.v2 .bt .n{font-size:96px;font-weight:800;color:#eda461;line-height:1}
+.v2 .bt img,.v2 .bt video{width:100%;height:100%;object-fit:cover;border-radius:14px;min-height:0}
+
+/* Dense: small type, many parts, for judges who want depth */
+.slide.v2.dense .body{font-size:20px}
+.v2 .dgrid{display:grid;gap:14px;flex:1;min-height:0}
+.v2 .todo{outline:4px dashed #b3261e}
+
+/* paper must beat the era sky layers */
+.slide.v2.paper2::before,.slide.v2.paper2::after,.slide.v2.paper2 canvas,.slide.v2.paper2 .sky{display:none !important}
+.slide.v2.paper2 .body{position:relative;z-index:2}
+.slide.v2.paper2 .head{position:relative;z-index:2}
+.slide.v2.paper2 .head h1{color:#141414 !important;-webkit-text-fill-color:#141414;background:none !important;filter:none !important}
+.slide.v2.bento::before,.slide.v2.bento::after{display:none !important}

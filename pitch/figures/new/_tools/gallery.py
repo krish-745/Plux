@@ -10,7 +10,12 @@ LABEL = {"l1": "Simple 1", "l2": "Simple 2", "l3": "Mid", "l4": "Complex", "l5":
          "lens-example": "Worked example", "simple": "Simple (v1)", "complex": "Complex (v1)"}
 
 def rank(p):
-    return (ORDER.index(p.stem) if p.stem in ORDER else 99, p.stem)
+    b = p.stem.replace("-v2", "")
+    return (0 if p.stem.endswith("-v2") else 1, ORDER.index(b) if b in ORDER else 99, p.stem)
+
+def lab(stem):
+    b = stem.replace("-v2", "")
+    return LABEL.get(b, b.replace("-", " ").capitalize()) + (" (v2, reworked)" if stem.endswith("-v2") else "")
 
 fams = []
 for d in sorted(p for p in root.iterdir() if p.is_dir() and not p.name.startswith("_")):
@@ -62,7 +67,7 @@ for slug, title, svgs in fams:
     out.append(f'<section id="{slug}"><h2>{html.escape(title)}{page}</h2><div class="row">')
     for s in svgs:
         rel = f"{slug}/{s.name}"
-        out.append(f'<figure data-id="{rel}"><a href="{rel}"><img loading="lazy" src="{rel}" alt="{html.escape(title)}, {LABEL.get(s.stem, s.stem)}">{LABEL.get(s.stem, s.stem)}</a>'
+        out.append(f'<figure data-id="{rel}"><a href="{rel}"><img loading="lazy" src="{rel}" alt="{html.escape(title)}, {lab(s.stem)}">{lab(s.stem)}</a>'
                    '<div class="an"><button data-v="keep">✓ Keep</button><button data-v="maybe">? Maybe</button><button data-v="drop">✗ Drop</button><button data-v="star">★ Slide pick</button></div>'
                    '<textarea placeholder="Note: what to change, which slide"></textarea><div class="team"></div></figure>')
     out.append(f'</div><textarea class="fam" data-fam="{slug}" placeholder="Note on the whole {html.escape(title)} family"></textarea><div class="team" data-famteam="{slug}"></div></section>')

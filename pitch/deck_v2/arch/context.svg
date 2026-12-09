@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="100%" height="100%"><rect width="1920" height="1080" fill="#FFFFFF"/><rect x="60.0" y="40.0" width="72.0" height="72.0" rx="18" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<g transform="translate(74.0 54.0) scale(1.833)" fill="none" stroke="#083D26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></g>
+<text x="152.0" y="66.0" font-size="18" font-weight="700" fill="#456358" text-anchor="start" letter-spacing="1.5">03</text>
+<text x="152.0" y="104.0" font-size="36" font-weight="700" fill="#083D26" text-anchor="start">Context per Call</text>
+<text x="152.0" y="134.0" font-size="16" font-weight="400" fill="#456358" text-anchor="start">Blocks in a fixed order, stable ones first. Facts are re-read from records every turn, so no summary can lose them.</text>
+<a class="jump" href="#overview">
+<rect x="1480.0" y="49.0" width="175.0" height="46.0" rx="12" fill="#F1F7F3" stroke="#A6C7B7" stroke-width="1.25"/>
+<text x="1567.5" y="78.5" font-size="18" font-weight="600" fill="#083D26" text-anchor="middle">Overview</text>
+</a><a class="jump back" href="#overview">
+<rect x="1677.0" y="49.0" width="183.0" height="46.0" rx="12" fill="#F1F7F3" stroke="#A6C7B7" stroke-width="1.25"/>
+<text x="1768.5" y="78.5" font-size="18" font-weight="600" fill="#083D26" text-anchor="middle">← Back</text>
+</a>
+<text x="60.0" y="180.0" font-size="14" font-weight="700" fill="#456358" text-anchor="start" letter-spacing="1.3">BLOCK</text>
+<text x="150.0" y="180.0" font-size="14" font-weight="700" fill="#456358" text-anchor="start" letter-spacing="1.3">CONTENT</text>
+<text x="470.0" y="180.0" font-size="14" font-weight="700" fill="#456358" text-anchor="start" letter-spacing="1.3">CAP (TOKENS)</text>
+<text x="1010.0" y="180.0" font-size="14" font-weight="700" fill="#456358" text-anchor="start" letter-spacing="1.3">WHEN OVER CAP</text>
+<line x1="60" y1="192" x2="1150" y2="192" stroke="#A6C7B7" stroke-width="1.25"/>
+<rect x="60.0" y="210.0" width="64.0" height="40.0" rx="8" fill="#83CFEA" stroke="#083D26" stroke-width="1.25"/>
+<text x="92.0" y="236.0" font-size="15" font-weight="700" fill="#083D26" text-anchor="middle">S0</text>
+<text x="150.0" y="236.0" font-size="17" font-weight="600" fill="#083D26" text-anchor="start">Rules + persona</text>
+<rect x="470.0" y="218.0" width="220.0" height="24.0" rx="6" fill="#83CFEA" stroke="#083D26" stroke-width="1.25"/>
+<text x="700.0" y="236.0" font-size="15" font-weight="600" fill="#083D26" text-anchor="start">1,200</text>
+<text x="1010.0" y="236.0" font-size="15" font-weight="400" fill="#456358" text-anchor="start">never cut</text>
+<rect x="60.0" y="262.0" width="64.0" height="40.0" rx="8" fill="#83CFEA" stroke="#083D26" stroke-width="1.25"/>
+<text x="92.0" y="288.0" font-size="15" font-weight="700" fill="#083D26" text-anchor="middle">S1</text>
+<text x="150.0" y="288.0" font-size="17" font-weight="600" fill="#083D26" text-anchor="start">Tone</text>
+<rect x="470.0" y="270.0" width="45.8" height="24.0" rx="6" fill="#83CFEA" stroke="#083D26" stroke-width="1.25"/>
+<text x="525.8" y="288.0" font-size="15" font-weight="600" fill="#083D26" text-anchor="start">250</text>
+<text x="1010.0" y="288.0" font-size="15" font-weight="400" fill="#456358" text-anchor="start">never cut</text>
+<rect x="60.0" y="314.0" width="64.0" height="40.0" rx="8" fill="#83CFEA" stroke="#083D26" stroke-width="1.25"/>
+<text x="92.0" y="340.0" font-size="15" font-weight="700" fill="#083D26" text-anchor="middle">—</text>
+<text x="150.0" y="340.0" font-size="17" font-weight="600" fill="#083D26" text-anchor="start">Tool schemas (15 tools)</text>
+<rect x="470.0" y="322.0" width="256.7" height="24.0" rx="6" fill="#83CFEA" stroke="#083D26" stroke-width="1.25"/>
+<text x="736.7" y="340.0" font-size="15" font-weight="600" fill="#083D26" text-anchor="start">1,400</text>
+<text x="1010.0" y="340.0" font-size="15" font-weight="400" fill="#456358" text-anchor="start">cached</text>
+<rect x="60.0" y="366.0" width="64.0" height="40.0" rx="8" fill="#F9D447" stroke="#083D26" stroke-width="1.25"/>
+<text x="92.0" y="392.0" font-size="15" font-weight="700" fill="#083D26" text-anchor="middle">S2</text>
+<text x="150.0" y="392.0" font-size="17" font-weight="600" fill="#083D26" text-anchor="start">Student card</text>
+<rect x="470.0" y="374.0" width="146.7" height="24.0" rx="6" fill="#F9D447" stroke="#083D26" stroke-width="1.25"/>
+<text x="626.7" y="392.0" font-size="15" font-weight="600" fill="#083D26" text-anchor="start">800</text>
+<text x="1010.0" y="392.0" font-size="15" font-weight="400" fill="#456358" text-anchor="start">never cut</text>
+<rect x="60.0" y="418.0" width="64.0" height="40.0" rx="8" fill="#F9D447" stroke="#083D26" stroke-width="1.25"/>
+<text x="92.0" y="444.0" font-size="15" font-weight="700" fill="#083D26" text-anchor="middle">S3</text>
+<text x="150.0" y="444.0" font-size="17" font-weight="600" fill="#083D26" text-anchor="start">Memory index + last time</text>
+<rect x="470.0" y="426.0" width="146.7" height="24.0" rx="6" fill="#F9D447" stroke="#083D26" stroke-width="1.25"/>
+<text x="626.7" y="444.0" font-size="15" font-weight="600" fill="#083D26" text-anchor="start">800</text>
+<rect x="60.0" y="470.0" width="64.0" height="40.0" rx="8" fill="#F9D447" stroke="#083D26" stroke-width="1.25"/>
+<text x="92.0" y="496.0" font-size="15" font-weight="700" fill="#083D26" text-anchor="middle">S3b</text>
+<text x="150.0" y="496.0" font-size="17" font-weight="600" fill="#083D26" text-anchor="start">Session goal</text>
+<rect x="470.0" y="478.0" width="11.0" height="24.0" rx="6" fill="#F9D447" stroke="#083D26" stroke-width="1.25"/>
+<text x="491.0" y="496.0" font-size="15" font-weight="600" fill="#083D26" text-anchor="start">60</text>
+<rect x="60.0" y="522.0" width="64.0" height="40.0" rx="8" fill="#A6E3BC" stroke="#083D26" stroke-width="1.25"/>
+<text x="92.0" y="548.0" font-size="15" font-weight="700" fill="#083D26" text-anchor="middle">S4</text>
+<text x="150.0" y="548.0" font-size="17" font-weight="600" fill="#083D26" text-anchor="start">Thread summary</text>
+<rect x="470.0" y="530.0" width="366.7" height="24.0" rx="6" fill="#A6E3BC" stroke="#083D26" stroke-width="1.25"/>
+<text x="846.7" y="548.0" font-size="15" font-weight="600" fill="#083D26" text-anchor="start">2,000</text>
+<rect x="60.0" y="574.0" width="64.0" height="40.0" rx="8" fill="#A6E3BC" stroke="#083D26" stroke-width="1.25"/>
+<text x="92.0" y="600.0" font-size="15" font-weight="700" fill="#083D26" text-anchor="middle">H</text>
+<text x="150.0" y="600.0" font-size="17" font-weight="600" fill="#083D26" text-anchor="start">Recent turns, word for word</text>
+<rect x="470.0" y="582.0" width="440.0" height="24.0" rx="6" fill="#A6E3BC" stroke="#083D26" stroke-width="1.25"/>
+<path d="M880.0 578 l8 32 M890.0 578 l8 32" stroke="#FFFFFF" stroke-width="5"/>
+<text x="920.0" y="600.0" font-size="15" font-weight="600" fill="#083D26" text-anchor="start">≤ 35,000</text>
+<text x="1010.0" y="600.0" font-size="15" font-weight="400" fill="#456358" text-anchor="start">min 4 turns</text>
+<rect x="60.0" y="626.0" width="64.0" height="40.0" rx="8" fill="#D3B9FF" stroke="#083D26" stroke-width="1.25"/>
+<text x="92.0" y="652.0" font-size="15" font-weight="700" fill="#083D26" text-anchor="middle">V</text>
+<text x="150.0" y="652.0" font-size="17" font-weight="600" fill="#083D26" text-anchor="start">Plan · page · focus · app</text>
+<rect x="470.0" y="634.0" width="421.7" height="24.0" rx="6" fill="#D3B9FF" stroke="#083D26" stroke-width="1.25"/>
+<text x="901.7" y="652.0" font-size="15" font-weight="600" fill="#083D26" text-anchor="start">2,300</text>
+<text x="1010.0" y="652.0" font-size="15" font-weight="400" fill="#456358" text-anchor="start">plan, page kept</text>
+<rect x="60.0" y="678.0" width="64.0" height="40.0" rx="8" fill="#D3B9FF" stroke="#083D26" stroke-width="1.25"/>
+<text x="92.0" y="704.0" font-size="15" font-weight="700" fill="#083D26" text-anchor="middle">V</text>
+<text x="150.0" y="704.0" font-size="17" font-weight="600" fill="#083D26" text-anchor="start">Note passages</text>
+<rect x="470.0" y="686.0" width="366.7" height="24.0" rx="6" fill="#D3B9FF" stroke="#083D26" stroke-width="1.25"/>
+<text x="846.7" y="704.0" font-size="15" font-weight="600" fill="#083D26" text-anchor="start">2,000</text>
+<text x="1010.0" y="704.0" font-size="15" font-weight="400" fill="#456358" text-anchor="start">floor 600</text>
+<rect x="60.0" y="730.0" width="64.0" height="40.0" rx="8" fill="#D3B9FF" stroke="#083D26" stroke-width="1.25"/>
+<text x="92.0" y="756.0" font-size="15" font-weight="700" fill="#083D26" text-anchor="middle">V</text>
+<text x="150.0" y="756.0" font-size="17" font-weight="600" fill="#083D26" text-anchor="start">Memory bodies (3 × 400)</text>
+<rect x="470.0" y="738.0" width="220.0" height="24.0" rx="6" fill="#D3B9FF" stroke="#083D26" stroke-width="1.25"/>
+<text x="700.0" y="756.0" font-size="15" font-weight="600" fill="#083D26" text-anchor="start">1,200</text>
+<rect x="60.0" y="782.0" width="64.0" height="40.0" rx="8" fill="#D3B9FF" stroke="#083D26" stroke-width="1.25"/>
+<text x="92.0" y="808.0" font-size="15" font-weight="700" fill="#083D26" text-anchor="middle">V</text>
+<text x="150.0" y="808.0" font-size="17" font-weight="600" fill="#083D26" text-anchor="start">Student message</text>
+<rect x="470.0" y="790.0" width="73.3" height="24.0" rx="6" fill="#D3B9FF" stroke="#083D26" stroke-width="1.25"/>
+<text x="553.3" y="808.0" font-size="15" font-weight="600" fill="#083D26" text-anchor="start">400</text>
+<text x="1010.0" y="808.0" font-size="15" font-weight="400" fill="#456358" text-anchor="start">never cut</text>
+<path d="M1150 212 h14 v148 h-14" fill="none" stroke="#083D26" stroke-width="2"/>
+<text x="1176.0" y="280.0" font-size="14" font-weight="600" fill="#083D26" text-anchor="start">provider prefix</text>
+<text x="1176.0" y="298.0" font-size="14" font-weight="600" fill="#083D26" text-anchor="start">cache ≈ 2,700</text>
+<text x="1176.0" y="316.0" font-size="14" font-weight="400" fill="#456358" text-anchor="start">tokens, ~0.1× price</text>
+<rect x="1330.0" y="205.0" width="536.0" height="134.4" rx="12" fill="#A6E3BC" stroke="#083D26" stroke-width="1.25"/>
+<text x="1344.0" y="238.0" font-size="20" font-weight="600" fill="#083D26" text-anchor="start">Ceiling 50,000 per main call</text>
+<text x="1344.0" y="267.4" font-size="16" font-weight="400" fill="#083D26" text-anchor="start">CHAT_CONTEXT_TARGET. Side question 5,000 with the last 6</text>
+<text x="1344.0" y="288.5" font-size="16" font-weight="400" fill="#083D26" text-anchor="start">turns; role play 6,000. Cost per call stops growing with</text>
+<text x="1344.0" y="309.6" font-size="16" font-weight="400" fill="#083D26" text-anchor="start">chat length.</text>
+<rect x="1812.0" y="185.0" width="40.0" height="40.0" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<g transform="translate(1819.2 192.2) scale(1.067)" fill="none" stroke="#083D26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17a8 8 0 1116 0"/><path d="M12 17l4-6"/></g>
+<a class="jump" href="#memory-schema">
+<rect x="1330.0" y="369.4" width="536.0" height="155.5" rx="12" fill="#F9D447" stroke="#083D26" stroke-width="1.25"/>
+<text x="1344.0" y="402.4" font-size="20" font-weight="600" fill="#083D26" text-anchor="start">Folding after the reply</text>
+<text x="1344.0" y="431.8" font-size="16" font-weight="400" fill="#083D26" text-anchor="start">When 10,000 unsummarised tokens sit outside the recent</text>
+<text x="1344.0" y="452.9" font-size="16" font-weight="400" fill="#083D26" text-anchor="start">window, a job folds them into the summary. Raw turns are</text>
+<text x="1344.0" y="474.0" font-size="16" font-weight="400" fill="#083D26" text-anchor="start">never deleted (summary_upto cursor). Model down: a code</text>
+<text x="1344.0" y="495.1" font-size="16" font-weight="400" fill="#083D26" text-anchor="start">summary stands in.</text>
+<rect x="1834.0" y="492.8" width="22.0" height="22.0" rx="6" fill="none" stroke="#083D26" stroke-width="1.25"/>
+<path d="M1841.0 507.8 L1849.0 499.8 M1842.5 499.8 L1849.0 499.8 L1849.0 506.3" fill="none" stroke="#083D26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1812.0" y="349.4" width="40.0" height="40.0" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<g transform="translate(1819.2 356.6) scale(1.067)" fill="none" stroke="#083D26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 11-2.6-5.9"/><path d="M20 4v5h-5"/></g>
+</a>
+<rect x="1330.0" y="554.8" width="536.0" height="134.4" rx="12" fill="#E8F6EE" stroke="#083D26" stroke-width="1.25"/>
+<text x="1344.0" y="587.8" font-size="20" font-weight="600" fill="#083D26" text-anchor="start">Shrink order when over</text>
+<text x="1344.0" y="617.2" font-size="16" font-weight="400" fill="#083D26" text-anchor="start">1 passages to 600 · 2 session notes · 3 memory bodies,</text>
+<text x="1344.0" y="638.4" font-size="16" font-weight="400" fill="#083D26" text-anchor="start">recalled chat · 4 recent turns to 4 · 5 weakest index lines</text>
+<text x="1344.0" y="659.5" font-size="16" font-weight="400" fill="#083D26" text-anchor="start">· 6 summary to 250 · 7 everything optional</text>
+<rect x="1812.0" y="534.8" width="40.0" height="40.0" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<g transform="translate(1819.2 542.0) scale(1.067)" fill="none" stroke="#083D26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 4.5h17l-6.5 8v6l-4 2v-8z"/></g>
+<rect x="60.0" y="850.0" width="1806.0" height="150.0" rx="14" fill="#E8F6EE" stroke="#A6C7B7" stroke-width="1.25"/>
+<text x="84.0" y="884.0" font-size="14" font-weight="700" fill="#456358" text-anchor="start" letter-spacing="1.3">WHY RECENT TURNS STAY WORD FOR WORD (I-602, ANSWER QUALITY VS INPUT TOKENS)</text>
+<text x="84.0" y="920.0" font-size="16" font-weight="600" fill="#083D26" text-anchor="start">Recent turns + summary</text>
+<rect x="84.0" y="934.0" width="394.8" height="26.0" rx="6" fill="#BAFA15" stroke="#083D26" stroke-width="1.25"/>
+<text x="488.8" y="953.0" font-size="15" font-weight="600" fill="#083D26" text-anchor="start">0.94 at 851 tokens</text>
+<text x="674.0" y="920.0" font-size="16" font-weight="600" fill="#083D26" text-anchor="start">Full history</text>
+<rect x="674.0" y="934.0" width="420.0" height="26.0" rx="6" fill="#83CFEA" stroke="#083D26" stroke-width="1.25"/>
+<text x="1104.0" y="953.0" font-size="15" font-weight="600" fill="#083D26" text-anchor="start">1.00 at 2,120 tokens</text>
+<text x="1264.0" y="920.0" font-size="16" font-weight="600" fill="#083D26" text-anchor="start">Memory card only</text>
+<rect x="1264.0" y="934.0" width="210.0" height="26.0" rx="6" fill="#FF9981" stroke="#083D26" stroke-width="1.25"/>
+<text x="1484.0" y="953.0" font-size="15" font-weight="600" fill="#083D26" text-anchor="start">0.50 (loses changed facts)</text>
+<text x="60.0" y="1040.0" font-size="14" font-weight="400" fill="#456358" text-anchor="start">Source: prototype/api/context.py, plux/agent_context.py, config.py (CHAT_FOLD_TOKENS, CHAT_RECENT_TOKENS) · ops/insights/I-602.</text></svg>

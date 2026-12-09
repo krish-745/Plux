@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" font-family="Allo, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<defs><pattern id="mi" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d9d4ca" stroke-width="0.5" opacity="0.5"/></pattern><pattern id="ma" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M120 0H0V120" fill="none" stroke="#d9d4ca" stroke-width="1"/></pattern></defs>
+<rect width="1920" height="1080" fill="#fbfaf7"/><rect width="1920" height="1080" fill="url(#mi)"/><rect width="1920" height="1080" fill="url(#ma)"/>
+<!-- source: figma.md lines 9-35, 52-56 -->
+<text x="96" y="120" font-size="44" fill="#141414" font-weight="bold" text-anchor="start">Tick or cross: what each one does</text>
+<!-- source: _facts/figma.md competitor table lines 9-35, gaps lines 52-56, SWOT line 71. Blank = not stated, never guessed. -->
+<rect x="384" y="156" width="130" height="784" fill="#f6e3d1" stroke="#c2611a" stroke-width="3"/>
+<text x="449.0" y="218.0" font-size="26" fill="#c2611a" font-weight="bold" text-anchor="middle">Plux</text>
+<text x="579.0" y="206.0" font-size="19" fill="#141414" font-weight="bold" text-anchor="middle">Adobe</text>
+<text x="579.0" y="230.0" font-size="19" fill="#141414" font-weight="bold" text-anchor="middle">(ALM)</text>
+<text x="709.0" y="218.0" font-size="19" fill="#141414" font-weight="bold" text-anchor="middle">StudyFetch</text>
+<text x="839.0" y="218.0" font-size="19" fill="#141414" font-weight="bold" text-anchor="middle">Educative</text>
+<text x="969.0" y="218.0" font-size="19" fill="#141414" font-weight="bold" text-anchor="middle">DataCamp</text>
+<text x="1099.0" y="218.0" font-size="19" fill="#141414" font-weight="bold" text-anchor="middle">StudySmarter</text>
+<text x="1229.0" y="218.0" font-size="19" fill="#141414" font-weight="bold" text-anchor="middle">Wondering</text>
+<text x="1359.0" y="218.0" font-size="19" fill="#141414" font-weight="bold" text-anchor="middle">NotebookLM</text>
+<text x="1489.0" y="218.0" font-size="19" fill="#141414" font-weight="bold" text-anchor="middle">ChatGPT</text>
+<text x="1619.0" y="206.0" font-size="19" fill="#141414" font-weight="bold" text-anchor="middle">Khan</text>
+<text x="1619.0" y="230.0" font-size="19" fill="#141414" font-weight="bold" text-anchor="middle">Academy</text>
+<text x="1749.0" y="206.0" font-size="19" fill="#141414" font-weight="bold" text-anchor="middle">NPTEL +</text>
+<text x="1749.0" y="230.0" font-size="19" fill="#141414" font-weight="bold" text-anchor="middle">SWAYAM</text>
+<line x1="96" y1="268" x2="1814" y2="268" stroke="#d9d4ca" stroke-width="1"/>
+<text x="96" y="324" font-size="24" fill="#141414" font-weight="bold" text-anchor="start">Plans from your goal</text>
+<polyline points="426.5,317.5 441.5,334.0 473.0,296.5" fill="none" stroke="#c2611a" stroke-width="10.5" stroke-linecap="butt"/>
+<polyline points="561.75,317.15 573.25,329.8 597.4,301.05" fill="none" stroke="#141414" stroke-width="8.049999999999999" stroke-linecap="butt"/>
+<polyline points="691.75,317.15 703.25,329.8 727.4,301.05" fill="none" stroke="#141414" stroke-width="8.049999999999999" stroke-linecap="butt"/>
+<polyline points="821.75,317.15 833.25,329.8 857.4,301.05" fill="none" stroke="#141414" stroke-width="8.049999999999999" stroke-linecap="butt"/>
+<polyline points="951.75,317.15 963.25,329.8 987.4,301.05" fill="none" stroke="#141414" stroke-width="8.049999999999999" stroke-linecap="butt"/>
+<line x1="1344.05" y1="301.05" x2="1373.95" y2="330.95" stroke="#b3261e" stroke-width="8.049999999999999"/><line x1="1344.05" y1="330.95" x2="1373.95" y2="301.05" stroke="#b3261e" stroke-width="8.049999999999999"/>
+<line x1="1734.05" y1="301.05" x2="1763.95" y2="330.95" stroke="#b3261e" stroke-width="8.049999999999999"/><line x1="1734.05" y1="330.95" x2="1763.95" y2="301.05" stroke="#b3261e" stroke-width="8.049999999999999"/>
+<line x1="96" y1="364" x2="1814" y2="364" stroke="#d9d4ca" stroke-width="1"/>
+<text x="96" y="420" font-size="24" fill="#141414" font-weight="bold" text-anchor="start">Saves the plan</text>
+<line x1="824.05" y1="397.05" x2="853.95" y2="426.95" stroke="#b3261e" stroke-width="8.049999999999999"/><line x1="824.05" y1="426.95" x2="853.95" y2="397.05" stroke="#b3261e" stroke-width="8.049999999999999"/>
+<line x1="954.05" y1="397.05" x2="983.95" y2="426.95" stroke="#b3261e" stroke-width="8.049999999999999"/><line x1="954.05" y1="426.95" x2="983.95" y2="397.05" stroke="#b3261e" stroke-width="8.049999999999999"/>
+<line x1="96" y1="460" x2="1814" y2="460" stroke="#d9d4ca" stroke-width="1"/>
+<text x="96" y="516" font-size="24" fill="#141414" font-weight="bold" text-anchor="start">Knows your college</text>
+<polyline points="426.5,509.5 441.5,526.0 473.0,488.5" fill="none" stroke="#c2611a" stroke-width="10.5" stroke-linecap="butt"/>
+<line x1="564.05" y1="508" x2="593.95" y2="508" stroke="#5e5b55" stroke-width="6.8999999999999995"/>
+<line x1="954.05" y1="493.05" x2="983.95" y2="522.95" stroke="#b3261e" stroke-width="8.049999999999999"/><line x1="954.05" y1="522.95" x2="983.95" y2="493.05" stroke="#b3261e" stroke-width="8.049999999999999"/>
+<line x1="1214.05" y1="493.05" x2="1243.95" y2="522.95" stroke="#b3261e" stroke-width="8.049999999999999"/><line x1="1214.05" y1="522.95" x2="1243.95" y2="493.05" stroke="#b3261e" stroke-width="8.049999999999999"/>
+<line x1="1344.05" y1="493.05" x2="1373.95" y2="522.95" stroke="#b3261e" stroke-width="8.049999999999999"/><line x1="1344.05" y1="522.95" x2="1373.95" y2="493.05" stroke="#b3261e" stroke-width="8.049999999999999"/>
+<line x1="1474.05" y1="493.05" x2="1503.95" y2="522.95" stroke="#b3261e" stroke-width="8.049999999999999"/><line x1="1474.05" y1="522.95" x2="1503.95" y2="493.05" stroke="#b3261e" stroke-width="8.049999999999999"/>
+<line x1="1604.05" y1="493.05" x2="1633.95" y2="522.95" stroke="#b3261e" stroke-width="8.049999999999999"/><line x1="1604.05" y1="522.95" x2="1633.95" y2="493.05" stroke="#b3261e" stroke-width="8.049999999999999"/>
+<line x1="1734.05" y1="508" x2="1763.95" y2="508" stroke="#5e5b55" stroke-width="6.8999999999999995"/>
+<line x1="96" y1="556" x2="1814" y2="556" stroke="#d9d4ca" stroke-width="1"/>
+<text x="96" y="599" font-size="24" fill="#141414" font-weight="bold" text-anchor="start">Re-plans after a</text>
+<text x="96" y="625" font-size="24" fill="#141414" font-weight="bold" text-anchor="start">miss</text>
+<polyline points="426.5,605.5 441.5,622.0 473.0,584.5" fill="none" stroke="#c2611a" stroke-width="10.5" stroke-linecap="butt"/>
+<line x1="564.05" y1="589.05" x2="593.95" y2="618.95" stroke="#b3261e" stroke-width="8.049999999999999"/><line x1="564.05" y1="618.95" x2="593.95" y2="589.05" stroke="#b3261e" stroke-width="8.049999999999999"/>
+<line x1="954.05" y1="589.05" x2="983.95" y2="618.95" stroke="#b3261e" stroke-width="8.049999999999999"/><line x1="954.05" y1="618.95" x2="983.95" y2="589.05" stroke="#b3261e" stroke-width="8.049999999999999"/>
+<line x1="1214.05" y1="589.05" x2="1243.95" y2="618.95" stroke="#b3261e" stroke-width="8.049999999999999"/><line x1="1214.05" y1="618.95" x2="1243.95" y2="589.05" stroke="#b3261e" stroke-width="8.049999999999999"/>
+<line x1="96" y1="652" x2="1814" y2="652" stroke="#d9d4ca" stroke-width="1"/>
+<text x="96" y="708" font-size="24" fill="#141414" font-weight="bold" text-anchor="start">Proves each skill</text>
+<polyline points="426.5,701.5 441.5,718.0 473.0,680.5" fill="none" stroke="#c2611a" stroke-width="10.5" stroke-linecap="butt"/>
+<polyline points="1601.75,701.15 1613.25,713.8 1637.4,685.05" fill="none" stroke="#141414" stroke-width="8.049999999999999" stroke-linecap="butt"/>
+<line x1="96" y1="748" x2="1814" y2="748" stroke="#d9d4ca" stroke-width="1"/>
+<text x="96" y="804" font-size="24" fill="#141414" font-weight="bold" text-anchor="start">Help is free</text>
+<polyline points="426.5,797.5 441.5,814.0 473.0,776.5" fill="none" stroke="#c2611a" stroke-width="10.5" stroke-linecap="butt"/>
+<line x1="564.05" y1="781.05" x2="593.95" y2="810.95" stroke="#b3261e" stroke-width="8.049999999999999"/><line x1="564.05" y1="810.95" x2="593.95" y2="781.05" stroke="#b3261e" stroke-width="8.049999999999999"/>
+<line x1="694.05" y1="781.05" x2="723.95" y2="810.95" stroke="#b3261e" stroke-width="8.049999999999999"/><line x1="694.05" y1="810.95" x2="723.95" y2="781.05" stroke="#b3261e" stroke-width="8.049999999999999"/>
+<line x1="824.05" y1="781.05" x2="853.95" y2="810.95" stroke="#b3261e" stroke-width="8.049999999999999"/><line x1="824.05" y1="810.95" x2="853.95" y2="781.05" stroke="#b3261e" stroke-width="8.049999999999999"/>
+<line x1="954.05" y1="781.05" x2="983.95" y2="810.95" stroke="#b3261e" stroke-width="8.049999999999999"/><line x1="954.05" y1="810.95" x2="983.95" y2="781.05" stroke="#b3261e" stroke-width="8.049999999999999"/>
+<line x1="1084.05" y1="781.05" x2="1113.95" y2="810.95" stroke="#b3261e" stroke-width="8.049999999999999"/><line x1="1084.05" y1="810.95" x2="1113.95" y2="781.05" stroke="#b3261e" stroke-width="8.049999999999999"/>
+<line x1="1214.05" y1="781.05" x2="1243.95" y2="810.95" stroke="#b3261e" stroke-width="8.049999999999999"/><line x1="1214.05" y1="810.95" x2="1243.95" y2="781.05" stroke="#b3261e" stroke-width="8.049999999999999"/>
+<polyline points="1601.75,797.15 1613.25,809.8 1637.4,781.05" fill="none" stroke="#141414" stroke-width="8.049999999999999" stroke-linecap="butt"/>
+<line x1="96" y1="844" x2="1814" y2="844" stroke="#d9d4ca" stroke-width="1"/>
+<text x="96" y="900" font-size="24" fill="#141414" font-weight="bold" text-anchor="start">Shows sources</text>
+<polyline points="426.5,893.5 441.5,910.0 473.0,872.5" fill="none" stroke="#c2611a" stroke-width="10.5" stroke-linecap="butt"/>
+<polyline points="561.75,893.15 573.25,905.8 597.4,877.05" fill="none" stroke="#141414" stroke-width="8.049999999999999" stroke-linecap="butt"/>
+<polyline points="1341.75,893.15 1353.25,905.8 1377.4,877.05" fill="none" stroke="#141414" stroke-width="8.049999999999999" stroke-linecap="butt"/>
+<line x1="96" y1="940" x2="1814" y2="940" stroke="#d9d4ca" stroke-width="1"/>
+<polyline points="104.0,988.8 112.0,997.6 128.8,977.6" fill="none" stroke="#141414" stroke-width="5.6000000000000005" stroke-linecap="butt"/>
+<text x="140" y="994" font-size="18" fill="#5e5b55" font-weight="normal" text-anchor="start">does it</text>
+<line x1="239.6" y1="988" x2="260.4" y2="988" stroke="#5e5b55" stroke-width="4.800000000000001"/>
+<text x="274" y="994" font-size="18" fill="#5e5b55" font-weight="normal" text-anchor="start">half does it</text>
+<line x1="399.6" y1="977.6" x2="420.4" y2="998.4" stroke="#b3261e" stroke-width="5.6000000000000005"/><line x1="399.6" y1="998.4" x2="420.4" y2="977.6" stroke="#b3261e" stroke-width="5.6000000000000005"/>
+<text x="434" y="994" font-size="18" fill="#5e5b55" font-weight="normal" text-anchor="start">does not</text>
+<text x="550" y="994" font-size="18" fill="#5e5b55" font-weight="normal" text-anchor="start">Empty means we have no note on it.</text>
+</svg>
