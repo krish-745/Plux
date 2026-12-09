@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" font-family="Allo, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<defs><pattern id="g24" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d9d4ca" stroke-width="0.5" opacity="0.5"/></pattern>
+<pattern id="g120" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M120 0H0V120" fill="none" stroke="#d9d4ca" stroke-width="1"/></pattern>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#141414"/></marker>
+<marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c2611a"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b3261e"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3d6db5"/></marker></defs>
+<rect width="1920" height="1080" fill="#fbfaf7"/><rect width="1920" height="1080" fill="url(#g24)"/><rect width="1920" height="1080" fill="url(#g120)"/>
+<text x="96" y="72" font-size="44" font-weight="700" fill="#141414" text-anchor="start" >Plux core loop: signals in, what each step stores</text>
+<text x="96" y="128" font-size="22" font-weight="700" fill="#c2611a" text-anchor="start" >Signals that come in with each answer</text>
+<rect x="96" y="144" width="240" height="48" fill="#ece7de" stroke="#5e5b55" stroke-width="1.5"/>
+<text x="216.0" y="176" font-size="20" font-weight="400" fill="#141414" text-anchor="middle" >Placement result</text>
+<rect x="360" y="144" width="216" height="48" fill="#ece7de" stroke="#5e5b55" stroke-width="1.5"/>
+<text x="468.0" y="176" font-size="20" font-weight="400" fill="#141414" text-anchor="middle" >Right or wrong</text>
+<rect x="600" y="144" width="168" height="48" fill="#ece7de" stroke="#5e5b55" stroke-width="1.5"/>
+<text x="684.0" y="176" font-size="20" font-weight="400" fill="#141414" text-anchor="middle" >Hints used</text>
+<rect x="792" y="144" width="144" height="48" fill="#ece7de" stroke="#5e5b55" stroke-width="1.5"/>
+<text x="864.0" y="176" font-size="20" font-weight="400" fill="#141414" text-anchor="middle" >Retries</text>
+<rect x="960" y="144" width="168" height="48" fill="#ece7de" stroke="#5e5b55" stroke-width="1.5"/>
+<text x="1044.0" y="176" font-size="20" font-weight="400" fill="#141414" text-anchor="middle" >Time taken</text>
+<rect x="1152" y="144" width="240" height="48" fill="#ece7de" stroke="#5e5b55" stroke-width="1.5"/>
+<text x="1272.0" y="176" font-size="20" font-weight="400" fill="#141414" text-anchor="middle" >Resources opened</text>
+<!-- source: coreloop_evidence.md:108 -->
+<rect x="96" y="240" width="216" height="312" fill="#ece7de" stroke="#5e5b55" stroke-width="1.5"/>
+<text x="108" y="276" font-size="22" font-weight="700" fill="#141414" text-anchor="start" >1 Answer in</text>
+<text x="108" y="308" font-size="18" font-weight="400" fill="#141414" text-anchor="start" >App grades it and</text>
+<text x="108" y="330" font-size="18" font-weight="400" fill="#141414" text-anchor="start" >logs hints, retries</text>
+<text x="108" y="352" font-size="18" font-weight="400" fill="#141414" text-anchor="start" >and time</text>
+<rect x="108" y="456" width="192" height="84" fill="#dbe5f3" stroke="#3d6db5" stroke-width="1.5"/>
+<text x="116" y="474" font-size="16" font-weight="700" fill="#3d6db5" text-anchor="start" >STORES</text>
+<text x="116" y="494" font-size="16" font-weight="400" fill="#141414" text-anchor="start" >Every answer, in order</text>
+<polyline points="316,376.0 340,376.0" fill="none" stroke="#141414" stroke-width="2.5" marker-end="url(#ah)"/>
+<!-- source: coreloop_evidence.md:109 -->
+<rect x="344" y="240" width="216" height="312" fill="#ece7de" stroke="#5e5b55" stroke-width="1.5"/>
+<text x="356" y="276" font-size="22" font-weight="700" fill="#141414" text-anchor="start" >2 Guess check</text>
+<text x="356" y="308" font-size="18" font-weight="400" fill="#141414" text-anchor="start" >Very fast and wrong</text>
+<text x="356" y="330" font-size="18" font-weight="400" fill="#141414" text-anchor="start" >or guessable: skip</text>
+<text x="356" y="352" font-size="18" font-weight="400" fill="#141414" text-anchor="start" >step 3</text>
+<rect x="356" y="456" width="192" height="84" fill="#dbe5f3" stroke="#3d6db5" stroke-width="1.5"/>
+<text x="364" y="474" font-size="16" font-weight="700" fill="#3d6db5" text-anchor="start" >STORES</text>
+<text x="364" y="494" font-size="16" font-weight="400" fill="#141414" text-anchor="start" >Still logged for</text>
+<text x="364" y="512" font-size="16" font-weight="400" fill="#141414" text-anchor="start" >mastery and review</text>
+<polyline points="564,376.0 588,376.0" fill="none" stroke="#141414" stroke-width="2.5" marker-end="url(#ah)"/>
+<!-- source: coreloop_evidence.md:110 -->
+<rect x="592" y="240" width="216" height="312" fill="#ece7de" stroke="#5e5b55" stroke-width="1.5"/>
+<text x="604" y="276" font-size="22" font-weight="700" fill="#141414" text-anchor="start" >3 Update ability</text>
+<text x="604" y="308" font-size="18" font-weight="400" fill="#141414" text-anchor="start" >Skill ability and</text>
+<text x="604" y="330" font-size="18" font-weight="400" fill="#141414" text-anchor="start" >doubt move; new skill</text>
+<text x="604" y="352" font-size="18" font-weight="400" fill="#141414" text-anchor="start" >starts from overall</text>
+<rect x="604" y="456" width="192" height="84" fill="#dbe5f3" stroke="#3d6db5" stroke-width="1.5"/>
+<text x="612" y="474" font-size="16" font-weight="700" fill="#3d6db5" text-anchor="start" >STORES</text>
+<text x="612" y="494" font-size="16" font-weight="400" fill="#141414" text-anchor="start" >Ability + doubt per</text>
+<text x="612" y="512" font-size="16" font-weight="400" fill="#141414" text-anchor="start" >skill; question</text>
+<text x="612" y="530" font-size="16" font-weight="400" fill="#141414" text-anchor="start" >difficulty</text>
+<polyline points="812,376.0 836,376.0" fill="none" stroke="#141414" stroke-width="2.5" marker-end="url(#ah)"/>
+<!-- source: coreloop_evidence.md:111 -->
+<rect x="840" y="240" width="216" height="312" fill="#ece7de" stroke="#5e5b55" stroke-width="1.5"/>
+<text x="852" y="276" font-size="22" font-weight="700" fill="#141414" text-anchor="start" >4 Update belief</text>
+<text x="852" y="308" font-size="18" font-weight="400" fill="#141414" text-anchor="start" >Weighted evidence</text>
+<text x="852" y="330" font-size="18" font-weight="400" fill="#141414" text-anchor="start" >moves belief; it fades</text>
+<text x="852" y="352" font-size="18" font-weight="400" fill="#141414" text-anchor="start" >if student stays away</text>
+<rect x="852" y="456" width="192" height="84" fill="#dbe5f3" stroke="#3d6db5" stroke-width="1.5"/>
+<text x="860" y="474" font-size="16" font-weight="700" fill="#3d6db5" text-anchor="start" >STORES</text>
+<text x="860" y="494" font-size="16" font-weight="400" fill="#141414" text-anchor="start" >Mastery belief per</text>
+<text x="860" y="512" font-size="16" font-weight="400" fill="#141414" text-anchor="start" >skill</text>
+<polyline points="1060,376.0 1084,376.0" fill="none" stroke="#141414" stroke-width="2.5" marker-end="url(#ah)"/>
+<!-- source: resolved.md:1 (types.py:34-37) -->
+<rect x="1088" y="240" width="216" height="312" fill="#f6e3d2" stroke="#c2611a" stroke-width="3"/>
+<text x="1100" y="276" font-size="22" font-weight="700" fill="#141414" text-anchor="start" >5 Proof gate</text>
+<text x="1100" y="308" font-size="18" font-weight="400" fill="#141414" text-anchor="start" >Count rule: two strong</text>
+<text x="1100" y="330" font-size="18" font-weight="400" fill="#141414" text-anchor="start" >passes, one unseen</text>
+<text x="1100" y="352" font-size="18" font-weight="400" fill="#141414" text-anchor="start" >item alone</text>
+<rect x="1100" y="456" width="192" height="84" fill="#dbe5f3" stroke="#3d6db5" stroke-width="1.5"/>
+<text x="1108" y="474" font-size="16" font-weight="700" fill="#3d6db5" text-anchor="start" >STORES</text>
+<text x="1108" y="494" font-size="16" font-weight="400" fill="#141414" text-anchor="start" >Skill state: Not</text>
+<text x="1108" y="512" font-size="16" font-weight="400" fill="#141414" text-anchor="start" >started, Practising,</text>
+<text x="1108" y="530" font-size="16" font-weight="400" fill="#141414" text-anchor="start" >Proven, Review due</text>
+<polyline points="1308,376.0 1332,376.0" fill="none" stroke="#141414" stroke-width="2.5" marker-end="url(#ah)"/>
+<!-- source: coreloop_evidence.md:114 -->
+<rect x="1336" y="240" width="216" height="312" fill="#ece7de" stroke="#5e5b55" stroke-width="1.5"/>
+<text x="1348" y="276" font-size="22" font-weight="700" fill="#141414" text-anchor="start" >6 Review</text>
+<text x="1348" y="308" font-size="18" font-weight="400" fill="#141414" text-anchor="start" >Memory model sets</text>
+<text x="1348" y="330" font-size="18" font-weight="400" fill="#141414" text-anchor="start" >the due date of each</text>
+<text x="1348" y="352" font-size="18" font-weight="400" fill="#141414" text-anchor="start" >review</text>
+<rect x="1348" y="456" width="192" height="84" fill="#dbe5f3" stroke="#3d6db5" stroke-width="1.5"/>
+<text x="1356" y="474" font-size="16" font-weight="700" fill="#3d6db5" text-anchor="start" >STORES</text>
+<text x="1356" y="494" font-size="16" font-weight="400" fill="#141414" text-anchor="start" >Due date per skill</text>
+<polyline points="1556,376.0 1580,376.0" fill="none" stroke="#141414" stroke-width="2.5" marker-end="url(#ah)"/>
+<!-- source: coreloop_evidence.md:113 -->
+<rect x="1584" y="240" width="216" height="312" fill="#ece7de" stroke="#5e5b55" stroke-width="1.5"/>
+<text x="1596" y="276" font-size="22" font-weight="700" fill="#141414" text-anchor="start" >7 Next question</text>
+<text x="1596" y="308" font-size="18" font-weight="400" fill="#141414" text-anchor="start" >Review first, then</text>
+<text x="1596" y="330" font-size="18" font-weight="400" fill="#141414" text-anchor="start" >practice</text>
+<rect x="1596" y="456" width="192" height="84" fill="#dbe5f3" stroke="#3d6db5" stroke-width="1.5"/>
+<text x="1604" y="474" font-size="16" font-weight="700" fill="#3d6db5" text-anchor="start" >READS</text>
+<text x="1604" y="494" font-size="16" font-weight="400" fill="#141414" text-anchor="start" >Reads ability, belief,</text>
+<text x="1604" y="512" font-size="16" font-weight="400" fill="#141414" text-anchor="start" >due dates</text>
+<polyline points="1692,556 1692,600 204,600 204,564" fill="none" stroke="#c2611a" stroke-width="2.5" stroke-dasharray="10 8" marker-end="url(#aa)"/>
+<text x="960" y="632" font-size="20" font-weight="400" fill="#c2611a" text-anchor="middle" >Next question goes to the student, who studies and answers: back to step 1</text>
+<rect x="96" y="672" width="696" height="168" fill="none" stroke="#5e5b55" stroke-width="1.5"/>
+<text x="112" y="708" font-size="22" font-weight="700" fill="#c2611a" text-anchor="start" >Proof gate: a count, not a score</text>
+<!-- source: resolved.md:1 (engine/types.py:34-37, cards.py:124-129) -->
+<rect x="112" y="732" width="36" height="36" fill="#141414" stroke="#141414" stroke-width="1.5"/>
+<text x="158" y="748" font-size="18" font-weight="700" fill="#141414" text-anchor="start" >Strong pass</text>
+<text x="158" y="770" font-size="16" font-weight="400" fill="#5e5b55" text-anchor="start" >item A</text>
+<rect x="280" y="732" width="36" height="36" fill="#141414" stroke="#141414" stroke-width="1.5"/>
+<text x="326" y="748" font-size="18" font-weight="700" fill="#141414" text-anchor="start" >Strong pass</text>
+<text x="326" y="770" font-size="16" font-weight="400" fill="#5e5b55" text-anchor="start" >different item</text>
+<rect x="448" y="732" width="36" height="36" fill="#c2611a" stroke="#141414" stroke-width="1.5"/>
+<text x="494" y="748" font-size="18" font-weight="700" fill="#141414" text-anchor="start" >Unseen item</text>
+<text x="494" y="770" font-size="16" font-weight="400" fill="#5e5b55" text-anchor="start" >alone</text>
+<polyline points="112,808 166,808" fill="none" stroke="#c2611a" stroke-width="3" marker-end="url(#aa)"/>
+<text x="180" y="816" font-size="22" font-weight="700" fill="#c2611a" text-anchor="start" >All three: Proven</text>
+<rect x="96" y="864" width="696" height="96" fill="none" stroke="#5e5b55" stroke-width="1.5"/>
+<text x="112" y="896" font-size="20" font-weight="400" fill="#141414" text-anchor="start" >If not Proven yet: back to practice (step 7).</text>
+<text x="112" y="928" font-size="18" font-weight="400" fill="#5e5b55" text-anchor="start" >Skill states: Not started, Practising, Proven, Review due.</text>
+<rect x="816" y="672" width="552" height="288" fill="none" stroke="#5e5b55" stroke-width="1.5" stroke-dasharray="8 6"/>
+<text x="832" y="708" font-size="22" font-weight="700" fill="#c2611a" text-anchor="start" >Every night</text>
+<text x="832" y="744" font-size="20" font-weight="400" fill="#141414" text-anchor="start" >Re-estimate difficulty of new questions</text>
+<text x="832" y="772" font-size="20" font-weight="400" fill="#141414" text-anchor="start" >from fresh answers, bank kept anchored.</text>
+<text x="832" y="824" font-size="20" font-weight="700" fill="#141414" text-anchor="start" >Refit the memory model only if all pass:</text>
+<rect x="840" y="844" width="20" height="20" fill="#ece7de" stroke="#5e5b55" stroke-width="1.5"/>
+<text x="872" y="860" font-size="18" font-weight="400" fill="#141414" text-anchor="start" >at least 1,000 reviews</text>
+<rect x="840" y="880" width="20" height="20" fill="#ece7de" stroke="#5e5b55" stroke-width="1.5"/>
+<text x="872" y="896" font-size="18" font-weight="400" fill="#141414" text-anchor="start" >at least 0.002 better on held-out students</text>
+<rect x="840" y="916" width="20" height="20" fill="#ece7de" stroke="#5e5b55" stroke-width="1.5"/>
+<text x="872" y="932" font-size="18" font-weight="400" fill="#141414" text-anchor="start" >still forgets at least 0.05 in a month</text>
+<!-- source: coreloop_evidence.md:115 -->
+<rect x="1392" y="672" width="432" height="288" fill="none" stroke="#5e5b55" stroke-width="1.5" stroke-dasharray="8 6"/>
+<text x="1408" y="708" font-size="22" font-weight="700" fill="#c2611a" text-anchor="start" >Read by other parts of Plux</text>
+<rect x="1408" y="732" width="144" height="48" fill="#ece7de" stroke="#5e5b55" stroke-width="1.5"/>
+<text x="1480" y="763" font-size="18" font-weight="400" fill="#141414" text-anchor="middle" >Mastery state</text>
+<polyline points="1556,756 1596,756" fill="none" stroke="#141414" stroke-width="2" marker-end="url(#ah)"/>
+<text x="1606" y="763" font-size="18" font-weight="400" fill="#141414" text-anchor="start" >Help and stuck triggers</text>
+<rect x="1408" y="804" width="144" height="48" fill="#ece7de" stroke="#5e5b55" stroke-width="1.5"/>
+<text x="1480" y="835" font-size="18" font-weight="400" fill="#141414" text-anchor="middle" >Review state</text>
+<polyline points="1556,828 1596,828" fill="none" stroke="#141414" stroke-width="2" marker-end="url(#ah)"/>
+<text x="1606" y="835" font-size="18" font-weight="400" fill="#141414" text-anchor="start" >Exam planner</text>
+<rect x="1408" y="876" width="144" height="48" fill="#ece7de" stroke="#5e5b55" stroke-width="1.5"/>
+<text x="1480" y="907" font-size="18" font-weight="400" fill="#141414" text-anchor="middle" >Review state</text>
+<polyline points="1556,900 1596,900" fill="none" stroke="#141414" stroke-width="2" marker-end="url(#ah)"/>
+<text x="1606" y="907" font-size="18" font-weight="400" fill="#141414" text-anchor="start" >Weekly planner</text>
+<text x="96" y="1008" font-size="16" font-weight="400" fill="#5e5b55" text-anchor="start" >Solid line: the loop.  Dashed: side paths.  Blue tag: what a step stores or reads.</text>
+</svg>

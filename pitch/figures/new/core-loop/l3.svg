@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" font-family="Allo, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<defs><pattern id="g24" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d9d4ca" stroke-width="0.5" opacity="0.5"/></pattern>
+<pattern id="g120" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M120 0H0V120" fill="none" stroke="#d9d4ca" stroke-width="1"/></pattern>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#141414"/></marker>
+<marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c2611a"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b3261e"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3d6db5"/></marker></defs>
+<rect width="1920" height="1080" fill="#fbfaf7"/><rect width="1920" height="1080" fill="url(#g24)"/><rect width="1920" height="1080" fill="url(#g120)"/>
+<text x="96" y="72" font-size="44" font-weight="700" fill="#141414" text-anchor="start" >One answer, eight small moves</text>
+<!-- source: coreloop_evidence.md:108-115; resolved.md item 1 for proof -->
+<rect x="96" y="264" width="288" height="144" fill="#ece7de" stroke="#5e5b55" stroke-width="1.5"/>
+<text x="240" y="324" font-size="26" font-weight="700" fill="#141414" text-anchor="middle" >1 Plan</text>
+<text x="240" y="364" font-size="18" font-weight="400" fill="#5e5b55" text-anchor="middle" >pick what to practise</text>
+<rect x="576" y="264" width="288" height="144" fill="#ece7de" stroke="#5e5b55" stroke-width="1.5"/>
+<text x="720" y="324" font-size="26" font-weight="700" fill="#141414" text-anchor="middle" >2 Study</text>
+<text x="720" y="364" font-size="18" font-weight="400" fill="#5e5b55" text-anchor="middle" >student works the question</text>
+<rect x="1056" y="264" width="288" height="144" fill="#ece7de" stroke="#5e5b55" stroke-width="1.5"/>
+<text x="1200" y="324" font-size="26" font-weight="700" fill="#141414" text-anchor="middle" >3 Answer graded</text>
+<text x="1200" y="364" font-size="18" font-weight="400" fill="#5e5b55" text-anchor="middle" >right, wrong, hints, time</text>
+<rect x="1536" y="264" width="288" height="144" fill="#ece7de" stroke="#5e5b55" stroke-width="1.5"/>
+<text x="1680" y="324" font-size="26" font-weight="700" fill="#141414" text-anchor="middle" >4 Guess check</text>
+<text x="1680" y="364" font-size="18" font-weight="400" fill="#5e5b55" text-anchor="middle" >too fast? skip step 5</text>
+<rect x="1536" y="600" width="288" height="144" fill="#ece7de" stroke="#5e5b55" stroke-width="1.5"/>
+<text x="1680" y="660" font-size="26" font-weight="700" fill="#141414" text-anchor="middle" >5 Update ability</text>
+<text x="1680" y="700" font-size="18" font-weight="400" fill="#5e5b55" text-anchor="middle" >skill ability and doubt</text>
+<rect x="1056" y="600" width="288" height="144" fill="#ece7de" stroke="#5e5b55" stroke-width="1.5"/>
+<text x="1200" y="660" font-size="26" font-weight="700" fill="#141414" text-anchor="middle" >6 Update belief</text>
+<text x="1200" y="700" font-size="18" font-weight="400" fill="#5e5b55" text-anchor="middle" >evidence moves belief</text>
+<rect x="576" y="600" width="288" height="144" fill="#f6e3d2" stroke="#c2611a" stroke-width="3"/>
+<text x="720" y="660" font-size="26" font-weight="700" fill="#141414" text-anchor="middle" >7 Proof gate</text>
+<text x="720" y="700" font-size="18" font-weight="400" fill="#5e5b55" text-anchor="middle" >count rule, not a score</text>
+<rect x="96" y="600" width="288" height="144" fill="#ece7de" stroke="#5e5b55" stroke-width="1.5"/>
+<text x="240" y="660" font-size="26" font-weight="700" fill="#141414" text-anchor="middle" >8 Next question</text>
+<text x="240" y="700" font-size="18" font-weight="400" fill="#5e5b55" text-anchor="middle" >review first, then practice</text>
+<polyline points="396,336 564,336" fill="none" stroke="#c2611a" stroke-width="3" marker-end="url(#aa)"/>
+<text x="480.0" y="320" font-size="18" font-weight="400" fill="#5e5b55" text-anchor="middle" >questions</text>
+<polyline points="876,336 1044,336" fill="none" stroke="#c2611a" stroke-width="3" marker-end="url(#aa)"/>
+<text x="960.0" y="320" font-size="18" font-weight="400" fill="#5e5b55" text-anchor="middle" >answer</text>
+<polyline points="1356,336 1524,336" fill="none" stroke="#c2611a" stroke-width="3" marker-end="url(#aa)"/>
+<text x="1440.0" y="320" font-size="18" font-weight="400" fill="#5e5b55" text-anchor="middle" >grade</text>
+<polyline points="1680,420 1680,588" fill="none" stroke="#c2611a" stroke-width="3" marker-end="url(#aa)"/>
+<text x="1668" y="512" font-size="18" font-weight="400" fill="#5e5b55" text-anchor="end" >not a guess</text>
+<polyline points="1524,672 1356,672" fill="none" stroke="#c2611a" stroke-width="3" marker-end="url(#aa)"/>
+<text x="1440.0" y="656" font-size="18" font-weight="400" fill="#5e5b55" text-anchor="middle" >ability</text>
+<polyline points="1044,672 876,672" fill="none" stroke="#c2611a" stroke-width="3" marker-end="url(#aa)"/>
+<text x="960.0" y="656" font-size="18" font-weight="400" fill="#5e5b55" text-anchor="middle" >belief</text>
+<polyline points="564,672 396,672" fill="none" stroke="#c2611a" stroke-width="3" marker-end="url(#aa)"/>
+<text x="480.0" y="656" font-size="18" font-weight="400" fill="#5e5b55" text-anchor="middle" >if proven</text>
+<polyline points="240,588 240,420" fill="none" stroke="#c2611a" stroke-width="3" stroke-dasharray="10 8" marker-end="url(#aa)"/>
+<text x="252" y="512" font-size="18" font-weight="400" fill="#c2611a" text-anchor="start" >replan</text>
+<rect x="96" y="816" width="1728" height="120" fill="none" stroke="#d9d4ca" stroke-width="1.5"/>
+<text x="120" y="864" font-size="24" font-weight="700" fill="#c2611a" text-anchor="start" >Proof gate</text>
+<text x="120" y="904" font-size="18" font-weight="400" fill="#5e5b55" text-anchor="start" >A count, not a percentage.</text>
+<rect x="504" y="840" width="48" height="48" fill="#141414" stroke="#141414" stroke-width="1.5"/>
+<text x="568" y="862" font-size="22" font-weight="700" fill="#141414" text-anchor="start" >Strong pass</text>
+<text x="568" y="886" font-size="18" font-weight="400" fill="#5e5b55" text-anchor="start" >item A</text>
+<text x="804" y="872" font-size="28" font-weight="700" fill="#5e5b55" text-anchor="middle" >+</text>
+<rect x="864" y="840" width="48" height="48" fill="#141414" stroke="#141414" stroke-width="1.5"/>
+<text x="928" y="862" font-size="22" font-weight="700" fill="#141414" text-anchor="start" >Strong pass</text>
+<text x="928" y="886" font-size="18" font-weight="400" fill="#5e5b55" text-anchor="start" >a different item</text>
+<text x="1164" y="872" font-size="28" font-weight="700" fill="#5e5b55" text-anchor="middle" >+</text>
+<rect x="1224" y="840" width="48" height="48" fill="#c2611a" stroke="#141414" stroke-width="1.5"/>
+<text x="1288" y="862" font-size="22" font-weight="700" fill="#141414" text-anchor="start" >Unseen item</text>
+<text x="1288" y="886" font-size="18" font-weight="400" fill="#5e5b55" text-anchor="start" >done alone</text>
+<polyline points="1560,864 1632,864" fill="none" stroke="#c2611a" stroke-width="3" marker-end="url(#aa)"/>
+<text x="1656" y="874" font-size="26" font-weight="700" fill="#c2611a" text-anchor="start" >Proven</text>
+</svg>

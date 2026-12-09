@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" font-family="Allo, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<defs><pattern id="g24" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d9d4ca" stroke-width="0.5" opacity="0.5"/></pattern>
+<pattern id="g120" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M120 0H0V120" fill="none" stroke="#d9d4ca" stroke-width="1"/></pattern>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#141414"/></marker>
+<marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c2611a"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b3261e"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3d6db5"/></marker></defs>
+<rect width="1920" height="1080" fill="#fbfaf7"/><rect width="1920" height="1080" fill="url(#g24)"/><rect width="1920" height="1080" fill="url(#g120)"/>
+<text x="96" y="72" font-size="44" font-weight="700" fill="#141414" text-anchor="start" >Plan, study, check, update, replan</text>
+<!-- source: coreloop_evidence.md:108-115 -->
+<rect x="144" y="264" width="408" height="168" fill="#ece7de" stroke="#5e5b55" stroke-width="1.5"/>
+<text x="348" y="348" font-size="36" font-weight="700" fill="#141414" text-anchor="middle" >Plan</text>
+<text x="348" y="388" font-size="22" font-weight="400" fill="#5e5b55" text-anchor="middle" >what to practise next</text>
+<rect x="756" y="264" width="408" height="168" fill="#ece7de" stroke="#5e5b55" stroke-width="1.5"/>
+<text x="960" y="348" font-size="36" font-weight="700" fill="#141414" text-anchor="middle" >Study</text>
+<text x="960" y="388" font-size="22" font-weight="400" fill="#5e5b55" text-anchor="middle" >work the questions</text>
+<rect x="1368" y="264" width="408" height="168" fill="#ece7de" stroke="#5e5b55" stroke-width="1.5"/>
+<text x="1572" y="348" font-size="36" font-weight="700" fill="#141414" text-anchor="middle" >Check</text>
+<text x="1572" y="388" font-size="22" font-weight="400" fill="#5e5b55" text-anchor="middle" >grade each answer</text>
+<rect x="1368" y="648" width="408" height="168" fill="#ece7de" stroke="#5e5b55" stroke-width="1.5"/>
+<text x="1572" y="732" font-size="36" font-weight="700" fill="#141414" text-anchor="middle" >Update</text>
+<text x="1572" y="772" font-size="22" font-weight="400" fill="#5e5b55" text-anchor="middle" >ability, belief, due dates</text>
+<rect x="756" y="648" width="408" height="168" fill="#ece7de" stroke="#5e5b55" stroke-width="1.5"/>
+<text x="960" y="732" font-size="36" font-weight="700" fill="#141414" text-anchor="middle" >Replan</text>
+<text x="960" y="772" font-size="22" font-weight="400" fill="#5e5b55" text-anchor="middle" >review first, then practice</text>
+<polyline points="564,348 744,348" fill="none" stroke="#c2611a" stroke-width="4" marker-end="url(#aa)"/>
+<polyline points="1176,348 1356,348" fill="none" stroke="#c2611a" stroke-width="4" marker-end="url(#aa)"/>
+<polyline points="1572,444 1572,636" fill="none" stroke="#c2611a" stroke-width="4" marker-end="url(#aa)"/>
+<polyline points="1356,732 1176,732" fill="none" stroke="#c2611a" stroke-width="4" marker-end="url(#aa)"/>
+<polyline points="744,732 348,732 348,444" fill="none" stroke="#c2611a" stroke-width="4" marker-end="url(#aa)"/>
+<text x="960" y="596" font-size="1" font-weight="400" fill="#141414" text-anchor="start" ></text>
+<rect x="96" y="900" width="1728" height="0.01" fill="none" stroke="#d9d4ca" stroke-width="1"/>
+<text x="960" y="960" font-size="28" font-weight="700" fill="#c2611a" text-anchor="middle" >Each answer moves the plan.</text>
+</svg>

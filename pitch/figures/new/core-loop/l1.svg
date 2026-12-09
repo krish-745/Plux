@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" font-family="Allo, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<defs><pattern id="g24" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d9d4ca" stroke-width="0.5" opacity="0.5"/></pattern>
+<pattern id="g120" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M120 0H0V120" fill="none" stroke="#d9d4ca" stroke-width="1"/></pattern>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#141414"/></marker>
+<marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c2611a"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b3261e"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3d6db5"/></marker></defs>
+<rect width="1920" height="1080" fill="#fbfaf7"/><rect width="1920" height="1080" fill="url(#g24)"/><rect width="1920" height="1080" fill="url(#g120)"/>
+<text x="96" y="72" font-size="44" font-weight="700" fill="#141414" text-anchor="start" >Every answer changes the next plan</text>
+<!-- source: pitch/deck/research/coreloop_evidence.md:108-115 (loop); no number shown -->
+<rect x="96" y="336" width="456" height="264" fill="#ece7de" stroke="#5e5b55" stroke-width="1.5"/>
+<text x="324" y="456" font-size="44" font-weight="700" fill="#141414" text-anchor="middle" >Answer</text>
+<text x="324" y="504" font-size="24" font-weight="400" fill="#5e5b55" text-anchor="middle" >one question done</text>
+<polyline points="564,468 708,468" fill="none" stroke="#c2611a" stroke-width="4" marker-end="url(#aa)"/>
+<rect x="720" y="336" width="456" height="264" fill="#f6e3d2" stroke="#c2611a" stroke-width="3"/>
+<text x="948" y="456" font-size="44" font-weight="700" fill="#141414" text-anchor="middle" >Update</text>
+<text x="948" y="504" font-size="24" font-weight="400" fill="#5e5b55" text-anchor="middle" >what Plux knows</text>
+<polyline points="1188,468 1332,468" fill="none" stroke="#c2611a" stroke-width="4" marker-end="url(#aa)"/>
+<rect x="1344" y="336" width="456" height="264" fill="#ece7de" stroke="#5e5b55" stroke-width="1.5"/>
+<text x="1572" y="456" font-size="44" font-weight="700" fill="#141414" text-anchor="middle" >Next plan</text>
+<text x="1572" y="504" font-size="24" font-weight="400" fill="#5e5b55" text-anchor="middle" >the very next question</text>
+<polyline points="1572,612 1572,672 324,672 324,612" fill="none" stroke="#c2611a" stroke-width="3" stroke-dasharray="10 8" marker-end="url(#aa)"/>
+<text x="948" y="656" font-size="24" font-weight="400" fill="#c2611a" text-anchor="middle" >and round again</text>
+</svg>
