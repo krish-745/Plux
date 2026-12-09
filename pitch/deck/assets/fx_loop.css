@@ -33,6 +33,5 @@
 .loop4 .lp-k { display: flex; align-items: center; gap: 10px; font-size: 21px; font-weight: 700; color: var(--c); }
 .loop4 .lp-k.r-paper, .loop4 .r-paper .lp-k { color: #f4f1ec; }
 .loop4 .lp-k i { width: 11px; height: 11px; border-radius: 50%; background: var(--c); flex: none; }
-.loop4 .lp-k span { margin-left: auto; font-size: 17px; font-weight: 640; color: rgb(244 241 236 / 0.42); }
 .loop4 .lp-n { font-size: 66px; font-weight: 800; font-variation-settings: 'opsz' 32, 'ROND' 75; letter-spacing: -0.04em; line-height: 1; margin-top: auto; font-feature-settings: 'tnum'; color: #f4f1ec; }
 .loop4 .lp-c { font-size: 19px; color: rgb(244 241 236 / 0.62); margin-top: 8px; line-height: 1.3; }

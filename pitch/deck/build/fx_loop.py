@@ -8,12 +8,12 @@ W, H = 1696, 760
 CX, CY = 848, 382
 MASCOT = (Path(__file__).resolve().parent.parent / 'assets/brand/mascot.svg').read_text()
 
-# key, label, radius, colour class, timescale, number, caption, leader angle (deg, SVG y-down), callout (x, y, side)
+# key, label, radius, colour class, number, caption, leader angle (deg, SVG y-down), callout (x, y, side)
 RINGS = [
-    ('answer', 'Every answer', 112, 'r-amber', 'seconds', '70%', 'the chance of success the next question aims for', 32, (1242, 448, 'r')),
-    ('proof', 'Every proof', 182, 'r-pis', 'days', '3.3%', 'of badges didn’t hold up on new questions', 212, (34, 140, 'l')),
-    ('week', 'Every week', 252, 'r-paper', 'the calendar', '29 → 21', 'sessions a week when free hours halved', -32, (1242, 118, 'r')),
-    ('sem', 'Every semester', 322, 'r-faint', 'the courses', '169/169', 'plans keep every institute rule', 148, (34, 470, 'l')),
+    ('answer', 'Every answer', 112, 'r-amber', '7 in 10', 'target chance of a right answer', 32, (1242, 448, 'r')),
+    ('proof', 'Every proof', 182, 'r-pis', '9 in 10', 'right on questions they’d never seen', 212, (34, 140, 'l')),
+    ('week', 'Every week', 252, 'r-paper', '40%', 'of normal study time is for the goal', -32, (1242, 118, 'r')),
+    ('sem', 'Every semester', 322, 'r-faint', '100%', 'of 169 plans follow every rule', 148, (34, 470, 'l')),
 ]
 # what each loop hands to the next ring out (drawn at the bottom, between rings)
 FEEDS = ['updates', 'reshapes', 'feeds']
@@ -43,7 +43,7 @@ def _build():
         s.append(f'<line class="feed {cls}" x1="{CX}" y1="{y0}" x2="{CX}" y2="{y1}" marker-end="url(#lp-tip)"/>')
         s.append(f'<text class="feed-t {cls}" x="{CX + 14}" y="{y0 + 24}">{verb}</text>')
     # leaders to callouts
-    for k, lab, r, cls, ts, num, cap, ang, (x, y, side) in RINGS:
+    for k, lab, r, cls, num, cap, ang, (x, y, side) in RINGS:
         px, py = _pt(r, ang)
         ex = x if side == 'r' else x + CALL_W
         ey = y + CALL_H / 2
@@ -56,9 +56,9 @@ def _build():
                  f'<text class="pill-t {cls}" x="{CX}" y="{CY - r + 8}" text-anchor="middle">{lab}</text>')
     s.append('</svg>')
     calls = ''
-    for k, lab, r, cls, ts, num, cap, ang, (x, y, side) in RINGS:
+    for k, lab, r, cls, num, cap, ang, (x, y, side) in RINGS:
         calls += (f'<div class="lp-call {cls}" style="left:{x}px;top:{y}px">'
-                  f'<div class="lp-k"><i></i>{lab}<span>{ts}</span></div>'
+                  f'<div class="lp-k"><i></i>{lab}</div>'
                   f'<div class="lp-n">{num}</div><div class="lp-c">{cap}</div></div>')
     core = f'<div class="lp-core" style="left:{CX}px;top:{CY}px"><img src="assets/brand/mascot.svg" alt=""></div>'
     return f'<div class="loop4">{"".join(s)}{core}{calls}</div>'
