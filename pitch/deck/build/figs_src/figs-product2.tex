@@ -1,0 +1,183 @@
+% Product figures v2: persona storyboard with UI mini-screens, competitor 2x2 (many names), market-sizing frame.
+% Style: figstyle.tex roles (pd* names map onto them). All text normalsize (10pt).
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
+\tikzset{pdchip/.style={rounded rectangle,draw=none,fill=fsDecideSoft,inner xsep=2.6mm,inner ysep=1.3mm,text=fsDecideInk},
+ pdnum/.style={circle,fill=pdNavy,text=white,inner sep=0pt,minimum size=0.52cm,font=\bfseries\normalsize}}
+
+% ---------- A. Persona storyboard: Riya (width 17.4cm). Facts: 1-intro (personas, Q15, Q16), 4-adaptation example. ----------
+% step: x y n text (text width 3.9cm, first line indented past the number)
+\newcommand{\pdStep}[4]{%
+ \node[pdnum,minimum size=0.46cm] at (#1+0.38,#2-0.22) {#3};
+ \node[anchor=north west,text width=3.9cm,align=left,inner sep=0pt,text=pdInk] at (#1+0.15,#2) {\hspace*{0.72cm}#4};}
+% card: x y(top) w h  -- soft raised card, 4pt corners
+\newcommand{\pdCard}[4]{%
+ \fill[white,rounded corners=0.6mm] (#1,#2) rectangle (#1+#3,#2-#4);}
+\newcommand{\pdTitle}[4]{\node[anchor=west,font=\bfseries\normalsize] at (#1+0.2,#2-0.32) {#4};}
+\newcommand{\pdRowL}[4]{% x y(centre) w left-text ; thin rule above
+ \node[anchor=west,inner sep=0pt] at (#1+0.2,#2) {#4};}
+\newcommand{\pdRule}[3]{\draw[fsRule,line width=0.4pt] (#1+0.1,#2) -- (#1+#3-0.1,#2);}
+% status chip: shape colour word  (shape+word, never colour alone)
+\newcommand{\pdOk}[3]{\filldraw[fill=pdPine,draw=pdPine] (#1+0.12,#2) circle (0.1);
+ \node[anchor=west,inner sep=0pt,text=pdPine,font=\bfseries\normalsize] at (#1+0.3,#2) {#3};}
+\newcommand{\pdWarn}[3]{\filldraw[fill=pdRust,draw=pdRust] (#1+0.02,#2-0.09) -- (#1+0.22,#2-0.09) -- (#1+0.12,#2+0.11) -- cycle;
+ \node[anchor=west,inner sep=0pt,text=pdRust,font=\bfseries\normalsize] at (#1+0.3,#2) {#3};}
+\newcommand{\pdStop}[3]{\filldraw[fill=pdRust,draw=pdRust] (#1+0.03,#2-0.09) rectangle (#1+0.21,#2+0.09);
+ \node[anchor=west,inner sep=0pt,text=pdRust,font=\bfseries\normalsize] at (#1+0.3,#2) {#3};}
+\newcommand{\pdHollow}[3]{\draw[draw=fsInk2,line width=0.6pt] (#1+0.12,#2) circle (0.1);
+ \node[anchor=west,inner sep=0pt,text=fsInk2] at (#1+0.3,#2) {#3};}
+\newcommand{\pdBtn}[5]{% x y w text style(fill)  -- navy primary or outline
+ \node[anchor=north west,minimum width=#3 cm,minimum height=0.62cm,rounded corners=3pt,inner sep=0pt,#5] at (#1,#2) {#4};}
+\tikzset{pdPrimary/.style={fill=pdNavy,text=white,font=\bfseries\normalsize},pdSecondary/.style={draw=fsDecide,line width=0.6pt,text=fsDecide,fill=white,font=\bfseries\normalsize}}
+
+\newcommand{\figPersona}{\begin{tikzpicture}[x=1cm,y=1cm,font=\normalsize,text=pdInk]
+% header
+\filldraw[fill=fsPeople!12,draw=fsPeople,line width=0.6pt] (0.55,-0.6) circle (0.5); \node[text=fsInk,font=\bfseries\normalsize] at (0.55,-0.6) {R};
+\node[anchor=west,font=\bfseries\normalsize] at (1.3,-0.35) {Riya \mdseries\color{fsInk2}(fictional)};
+\node[anchor=west,text=fsInk2] at (1.3,-0.85) {Mech., year 2, semester 3};
+\node[pdchip,anchor=west] (c1) at (5.8,-0.6) {Wants software};
+\node[pdchip,anchor=west] (c2) at ($(c1.east)+(0.2,0)$) {8 hours a week};
+\node[pdchip,anchor=west] (c3) at ($(c2.east)+(0.2,0)$) {CGPA 7.4};
+% four columns (pitch 4.4, width 4.2)
+\foreach \i/\t/\fc/\hc/\tc in {0/The picture/fsPaper/fsWash/fsInk,1/The dilemma/fsPaper/fsWash/fsInk,2/The frustration/fsPaper/fsWash/fsInk,3/The solution/fsCheckSoft!45/fsCheck/white}{
+ \pgfmathsetmacro{\x}{\i*4.4}
+ \fill[\fc,rounded corners=0.8mm] (\x,-1.7) rectangle (\x+4.2,-15.4);
+ \fill[\hc,rounded corners=0.8mm] (\x,-1.7) rectangle (\x+4.2,-2.45);\fill[\hc] (\x,-2.1) rectangle (\x+4.2,-2.45);
+ \node[anchor=west,font=\bfseries\normalsize,text=\tc] at (\x+0.18,-2.075) {\t};}
+% ---- column 1: x0 = 0
+\pdStep{0}{-2.65}{1}{Riya studies mechanical engineering and wants to work in software.}
+\begin{scope}[yshift=-0.55cm]\pdStep{0}{-4.55}{2}{She sets a software goal and plans eight hours a week.}\end{scope}\begin{scope}[yshift=-1.1cm]
+\pdCard{0.15}{-5.95}{3.9}{3.35}
+\pdTitle{0.15}{-5.95}{}{Your plan}
+\node[anchor=east,inner sep=0pt,text=fsInk2] at (3.95,-6.27) {v1};
+\pdRule{0.15}{-6.65}{3.9}
+\node[anchor=west,inner sep=0pt] at (0.35,-6.95) {CS201}; \node[anchor=east,inner sep=0pt] at (3.95,-6.95) {Sem 3};
+\pdRule{0.15}{-7.3}{3.9}
+\node[anchor=west,inner sep=0pt] at (0.35,-7.6) {MA204}; \node[anchor=east,inner sep=0pt] at (3.95,-7.6) {Sem 4};
+\pdRule{0.15}{-7.95}{3.9}
+\node[anchor=west,inner sep=0pt,text=fsInk2] at (0.35,-8.25) {Terms 5, 6}; \node[anchor=east,inner sep=0pt,text=fsInk2] at (3.95,-8.25) {none};
+\pdRule{0.15}{-8.6}{3.9}
+\node[anchor=west,inner sep=0pt] at (0.35,-8.9) {Week}; \node[anchor=east,inner sep=0pt] at (3.95,-8.9) {115 of 480 min};
+\end{scope}\begin{scope}[yshift=-0.9cm]\pdStep{0}{-9.7}{3}{She rejects MA204. No course fits, so the slot stays empty.}\end{scope}\begin{scope}[yshift=-1.3cm]
+\pdCard{0.15}{-11.1}{3.9}{1.55}
+\fill[fsStop!8,rounded corners=3pt] (0.15,-11.1) rectangle (4.05,-11.75);\fill[fsStop!8] (0.15,-11.4) rectangle (4.05,-11.75);
+\node[anchor=west,inner sep=0pt] at (0.35,-11.42) {\textcolor{pdRust}{$-$} MA204 \hspace{0.2cm} Sem 4};
+\pdRule{0.15}{-11.75}{3.9}
+\pdWarn{0.3}{-12.15}{Fewer credits}
+\end{scope}
+% ---- column 2: x0 = 4.4
+\pdStep{4.4}{-2.65}{4}{The first week starts with three checks, then a lesson for MA204.}
+\pdCard{4.55}{-4.6}{3.9}{2.6}
+\pdTitle{4.55}{-4.6}{}{This week}
+\pdRule{4.55}{-5.25}{3.9}
+\pdHollow{4.7}{-5.6}{Arrays}
+\pdHollow{4.7}{-6.1}{Pointers}
+\pdHollow{4.7}{-6.6}{Call stack}
+\begin{scope}[yshift=-0.4cm]\pdStep{4.4}{-7.45}{5}{She answers ten recursion questions and scores 0.2.}
+\pdCard{4.55}{-8.95}{3.9}{3.9}
+\node[anchor=west,inner sep=0pt,font=\bfseries\normalsize] at (4.75,-9.27) {Recursion check};
+
+\pdRule{4.55}{-9.65}{3.9}
+\fill[fsWash,rounded corners=1pt] (4.75,-9.95) rectangle (7.95,-10.1);
+\fill[fsWash,rounded corners=1pt] (4.75,-10.22) rectangle (6.9,-10.37);
+\draw[fsRule,line width=0.6pt,rounded corners=3pt] (4.75,-10.65) rectangle (8.25,-11.1);
+\draw[fsRule,line width=0.6pt,rounded corners=3pt] (4.75,-11.22) rectangle (8.25,-11.67);
+\node[anchor=west,inner sep=0pt,font=\bfseries\normalsize] at (4.75,-12.1) {Score 0.2};
+\node[anchor=east,inner sep=0pt,text=fsInk2] at (8.35,-12.1) {goal 0.7};
+\fill[fsWash,rounded corners=1pt] (4.75,-12.45) rectangle (8.35,-12.6);
+\fill[pdRust,rounded corners=2pt] (4.75,-12.45) rectangle (4.75+3.6*0.2,-12.6);
+\draw[fsInk,line width=0.9pt] (4.75+3.6*0.7,-12.35) -- (4.75+3.6*0.7,-12.7);\end{scope}
+% ---- column 3: x0 = 8.8
+\pdStep{8.8}{-2.65}{6}{No three right in a row. She cannot tell whether to push on or change her goal.}
+\pdCard{8.95}{-4.85}{3.9}{1.6}
+\node[anchor=west,inner sep=0pt,font=\bfseries\normalsize] at (9.15,-5.2) {Recursion};
+\pdWarn{9.1}{-5.9}{Stuck: ten tries}
+\pdStep{8.8}{-6.8}{7}{She is not alone: \textbf{64 of 92} students dropped a plan last semester.}
+\pdCard{8.95}{-8.6}{3.9}{2.6}
+\pdTitle{8.95}{-8.6}{}{Plan status}
+\foreach \k in {0,1,2,3,4,5,6}{
+ \ifnum\k<3 \fill[pdPine,rounded corners=2pt] (9.15+\k*0.5,-9.45) rectangle (9.5+\k*0.5,-9.8);
+ \else \draw[fsInk2!70,rounded corners=2pt,dash pattern=on 1.2pt off 1pt] (9.15+\k*0.5,-9.45) rectangle (9.5+\k*0.5,-9.8);\fi}
+\pdStop{9.1}{-10.35}{Plan dropped}
+\node[anchor=east,inner sep=0pt,text=fsInk2] at (12.75,-10.35) {70\%};
+\pdStep{8.8}{-11.5}{8}{And \textbf{58 of 92} took no mock test in three months, so she cannot see where she stands.}
+\pdCard{8.95}{-13.7}{3.9}{1.2}
+\pdHollow{9.1}{-14.3}{No mock, 3 months}
+% ---- column 4: x0 = 13.2
+\pdStep{13.2}{-2.65}{9}{Plux sees the ten misses and offers two options.}
+\pdCard{13.35}{-4.2}{3.9}{5.3}
+\pdTitle{13.35}{-4.2}{}{Two options}
+\pdRule{13.35}{-4.85}{3.9}
+\node[anchor=west,inner sep=0pt,font=\bfseries\normalsize] at (13.55,-5.15) {A  Repair path};
+\node[anchor=west,inner sep=0pt,text=fsInk2] at (13.55,-5.6) {Weekly, aims at 0.75};
+\pdBtn{13.55}{-5.85}{3.5}{Choose A}{pdSecondary}
+\pdRule{13.35}{-6.7}{3.9}
+\node[anchor=west,inner sep=0pt,font=\bfseries\normalsize] at (13.55,-7.0) {B  Data analytics};
+\node[anchor=west,inner sep=0pt,text=fsInk2] at (13.55,-7.45) {No recursion needed};
+\pdBtn{13.55}{-7.7}{3.5}{Choose B}{pdPrimary}
+\pdStep{13.2}{-9.8}{10}{She picks B. Two courses join terms 5 and 6, and the diff shows what changed.}
+\pdCard{13.35}{-11.95}{3.9}{3.2}
+\pdTitle{13.35}{-11.95}{}{Your plan}
+\node[anchor=east,inner sep=0pt,text=fsInk2] at (17.15,-12.27) {v3};
+\fill[fsCheck!10] (13.35,-12.6) rectangle (17.25,-13.25);
+\node[anchor=west,inner sep=0pt] at (13.55,-12.92) {\textcolor{pdPine}{+} MA201 \hspace{0.2cm} Term 5};
+\fill[fsCheck!10] (13.35,-13.25) rectangle (17.25,-13.9);
+\node[anchor=west,inner sep=0pt] at (13.55,-13.57) {\textcolor{pdPine}{+} ST202 \hspace{0.2cm} Term 6};
+\pdOk{13.5}{-14.45}{Plan updated}
+% mood line
+\fill[fsPaper,rounded corners=0.8mm] (0,-15.7) rectangle (17.4,-18.7);
+\node[anchor=north west] at (0.15,-15.75) {\fsKicker{How Riya feels}};
+\draw[fsRule,dash pattern=on 2pt off 2pt] (0,-17.2) -- (17.4,-17.2);
+\node[anchor=south west,text=fsInk2] at (0.25,-18.65) {stuck};
+\node[anchor=north west,text=fsInk2] at (14.0,-16.3) {hopeful};
+\foreach \k/\mx/\my in {1/0.9/-16.9,2/2.7/-16.7,3/4.5/-17.2,4/6.3/-17.6,5/8.1/-18.0,6/9.9/-18.2,7/11.7/-18.3,8/13.5/-18.0,9/15.2/-17.1,10/16.9/-16.5}{\coordinate (m\k) at (\mx,\my);}
+\draw[fsInk2,line width=1.4pt] plot[smooth] coordinates {(m1) (m2) (m3) (m4) (m5) (m6) (m7) (m8)};
+\draw[pdPine,line width=1.4pt] plot[smooth] coordinates {(m8) (m9) (m10)};
+\foreach \k/\fcol in {1/fsInk2,2/fsInk2,3/fsInk2,4/fsInk2,5/fsInk2,6/fsInk2,7/fsInk2,8/fsInk2,9/fsCheck,10/fsCheck}{\node[pdnum,fill=\fcol,draw=fsPaper,line width=1pt] at (m\k) {\k};}
+\end{tikzpicture}}
+
+% ---------- B. Competitor landscape (width 17cm). Names from docs/prd_v2/01 1.3, architecture part8, research 05/05c. ----------
+\newcommand{\pdDotL}[4]{% x y (unused width) name: a name in a white box, no dot
+ \node[anchor=west,fill=white,rounded corners=0.6mm,inner xsep=1.3mm,inner ysep=1mm,font=\fsSmall,text=fsInk] at (#1,#2) {#4};}
+\newcommand{\figLandscape}{\begin{tikzpicture}[x=1mm,y=1mm,fs]
+% one column, 84 mm. Quadrants: left 6..41.5, right 42.5..84; bottom 4..48, top 49..80
+\fill[fsPaper,rounded corners=0.6mm] (4.5,49) rectangle (39.5,80);
+\fill[fsCheck!12,rounded corners=0.6mm] (40.5,49) rectangle (84,80);
+\fill[fsPaper,rounded corners=0.6mm] (4.5,4) rectangle (39.5,48);
+\fill[fsPaper,rounded corners=0.6mm] (40.5,4) rectangle (84,48);
+\draw[fs flow=fsInk2,line width=0.6pt] (4.5,1.4) -- (84,1.4);
+\draw[fs flow=fsInk2,line width=0.6pt] (2.2,4) -- (2.2,80);
+\node[anchor=north west,inner sep=0pt] at (4.5,0) {\fsKicker{Lots of work}};
+\node[anchor=north east,inner sep=0pt] at (84,0) {\fsKicker{Little work}};
+\node[anchor=north,inner sep=0pt,text=fsInk2] at (45,-5.2) {\fsSmall for the student to get a valid plan};
+\node[anchor=south west,inner sep=0pt] at (0.6,82) {\fsKicker{Knows the programme rules}\enspace\fsSmall\color{fsInk2}(up is more)};
+% quadrant names
+\node[anchor=north west,inner sep=0pt] at (7,77) {\fsKicker{Rules on paper}};
+\node[anchor=north west,inner sep=0pt,text=fsCheckInk] at (43,77) {\fsKicker{\color{fsCheckInk}A plan built for you}};
+\node[anchor=north west,inner sep=0pt] at (7,45.5) {\fsKicker{Content, no plan}};
+\node[anchor=north west,inner sep=0pt] at (43,45.5) {\fsKicker{Fast but generic}};
+\node[fill=fsDecide,text=white,rounded corners=0.6mm,inner xsep=6mm,inner ysep=2.6mm,font=\bfseries] at (62.25,62) {Plux};
+\pdDotL{5.8}{68.5}{0}{Stellic}
+\pdDotL{5.8}{62.5}{0}{Programme PDFs}
+\foreach \y/\n in {37/{NPTEL, SWAYAM},31/LeetCode,25/Khan Academy,19/Test-series apps,13/Placement courses,7/interviewing.io}{\pdDotL{5.8}{\y}{0}{\n}}
+\foreach \y/\n in {37/ChatGPT Study Mode,31/Gemini Guided Learning,25/Claude learning mode,19/NotebookLM,13/Khanmigo,7/Coursera Coach}{\pdDotL{41.8}{\y}{0}{\n}}
+\end{tikzpicture}}
+
+% ---------- C. Who could use it: a bottom-up count, each step sourced (width 17.4cm, units mm) ----------
+% facts (6 Dec web scan, search summaries; re-check against the AISHE 2023-24 PDF before shipping):
+% AISHE 2023-24 total ~4.50 cr, UG 76.8%; UG shares E&T 12.9%, science 13.5%, commerce 12.0% (= 38.4%);
+% smartphone access ~90% of students (89-97% in surveys); IIT enrolment 1,49,839 (Lok Sabha AU2359);
+% NIT/IIIT/GFTI ~1.7 lakh assumed (4 cohorts of JoSAA seats). Prices: test-prep batch Rs 3,500/yr, AI tool Rs 399/month.
+% Nested squares, area = students (one column, 84 mm). Values in crore: 4.5, 3.46, 1.33, 0.032 (3.2 lakh).
+% Value = students x Rs 3,500 to 4,788 a year; first reach assumes 1 in 4 pays.
+\newcommand{\figMarket}{\begin{tikzpicture}[x=1mm,y=1mm,fs]
+\fill[fsSeq1!60,rounded corners=0.8mm] (0,0) rectangle (84,84);
+\fill[fsSeq1,rounded corners=0.8mm] (0,0) rectangle (73.7,73.7);
+\fill[fsSeq2,rounded corners=0.8mm] (0,0) rectangle (45.7,45.7);
+\fill[fsS1,rounded corners=0.6mm] (0,0) rectangle (7.1,7.1);
+\node[anchor=north west,inner sep=0pt] at (3.5,81) {\textbf{4.5 crore}\enspace\fsNote{in college}};
+\node[anchor=north west,inner sep=0pt] at (3.5,70.7) {\textbf{3.5 crore}\enspace\fsNote{undergraduates}};
+\node[anchor=north west,inner sep=0pt,text=fsDecideInk,text width=38.7mm,align=left] at (3.5,42.2) {\textbf{1.3 crore}\\[1pt]{\fsSmall in engineering, science or commerce}};
+\node[anchor=north west,inner sep=0pt,text=fsDecideInk,text width=39.7mm,align=left] at (3.5,26.700000000000003) {{\fontsize{14}{16}\selectfont\bfseries\spaceskip=0.3em\relax ₹4,650–6,370 cr}\\[1pt]{\fsSmall a year}};
+\node[anchor=south west,inner sep=0pt,text=fsDecideInk,align=left] at (9.1,0.9) {\textbf{3.2 lakh} first reach\\[-1pt]{\fsSmall ₹28–38 cr at 1 in 4}};
+\fsSource{0}{-3}{84mm}{AISHE 2023-24. Price ₹3,500–4,788 a year, as students pay today.}
+\end{tikzpicture}}

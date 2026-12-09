@@ -1,0 +1,201 @@
+% 6-ux: User Experience (15%), budget 2.8 pages
+\section{Learning experience and conversation}
+\label{sec:ux}
+
+The rubric asks whether the experience is intuitive and whether the buddy
+holds a multi-turn conversation, remembers the student, answers side questions
+and returns to the plan, and asks for clarification when a goal is vague. This
+section describes the learning design, the journey through the product, and how
+each conversational turn is handled.
+
+\subsection{Learning objectives and the learning journey}
+Plux pursues three outcomes for each student: a valid route to the goal with no
+redundant courses; proven skills along that route; and a steady weekly habit
+that fits the hours the student actually has. The journey runs as a single loop,
+\emph{plan, do, prove, adapt}, at three speeds: within a session, across a week
+and across a semester (Figure~\ref{fig:journey}). Onboarding lets the student
+tell their story in their own words; the model turns it into structured claims,
+and the placement of Section~\ref{sec:mastery} checks the claims that matter for
+the goal. \emph{Today} then offers one primary action, which appears without
+waiting on any model call. \emph{Notebook} holds what the student has kept, as
+blocks saved to the server, beside the lessons grounded in course material.
+\emph{Plan} shows the semester,
+the degree route and the skills each course covers, with every change explained.
+\emph{Arena} hosts timed practice and mock tests, where skills are proven.
+\emph{You} shows what Plux believes about each skill, on what evidence, along
+with memory settings and data export. In the integrated front end the five
+screens and onboarding read from the live service, but parts of each still show
+sample content, such as the skill panels on You and some practice rows in Arena;
+approving or declining a change on Today does not yet wait for the server's
+answer.
+The integrated interface currently runs through a development server; the packaged web service serves an older interface.
+
+\begin{figure*}[!t]\centering
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}ccc@{}}
+\includegraphics[width=0.32\textwidth]{img/journey-a-onboarding.png} &
+\includegraphics[width=0.32\textwidth]{img/journey-b-today.png} &
+\includegraphics[width=0.32\textwidth]{img/journey-c-plan.png} \\
+(a) Onboarding & (b) Today & (c) Plan \\[4pt]
+\includegraphics[width=0.32\textwidth]{img/journey-d-arena.png} &
+\includegraphics[width=0.32\textwidth]{img/journey-e-notebook.png} &
+\includegraphics[width=0.32\textwidth]{img/journey-f-you.png} \\
+(d) Arena & (e) Notebook & (f) You \\[4pt]
+& \includegraphics[width=0.32\textwidth]{img/journey-g-talk.png} & \\
+& (g) Talk practice & \\
+\end{tabular}
+\caption{The journey through Plux for the sample persona Riya. (a) Onboarding is
+a conversation that asks for consent before it stores anything. (b) Today offers
+one next step sized to the time the student has, with a \emph{Why this} reason
+attached. (c) Plan places tonight's free slot on the student's trail and marks
+which skills are proven and which are shaky. (d) Arena is where skills are
+proven, through timed practice and mock assessments for the chosen goal.
+(e) Notebook keeps what the student saved, filed by syllabus. (f) You shows the
+student's pass and lets them choose what it reveals. (g) Talk practice rehearses
+a spoken task against a rubric with five criteria.}
+\label{fig:journey}
+\end{figure*}
+
+\subsection{Handling each request in a conversation}
+Each message is a single request whose reply streams back as server-sent
+events (Figure~\ref{fig:request}). A \emph{guard} first matches fixed patterns
+for abuse, distress and questions about whether the buddy is an AI, and answers
+these with fixed, safe replies and no model call. The turn is then routed to a
+\emph{lane} (plan, lesson, practice, side question), each with its own list of
+permitted tools. Code assembles the \emph{context} within a fixed budget,
+marking anything typed by the student or retrieved from documents as data
+rather than instructions. In the \emph{tool loop} the model may look up a
+course, read the plan or propose a change, for at most four rounds within a
+20-second deadline; writes are only staged, and code applies them after checks.
+Finally every sentence is \emph{validated} before it streams: a claims check
+blocks any reply that names a course or prerequisite absent from the graph.
+The shipped configuration routes every typed message to this agent, and the
+older professor endpoint is redirected to it by a default-on switch; the
+integrated front end calls the agent endpoint directly from its talk screen,
+while its sidebar prompts still show sample replies.
+
+\begin{figure}[t]\centering
+\figRequest
+\caption{One conversational turn. Only the tool loop calls the model.}
+\label{fig:request}
+\end{figure}
+
+The guard and the tool loop are bounded by code, not by the model's judgement.
+The guard has three families of fixed patterns, for abuse, for distress such as
+self-harm, and for questions about whether the buddy is a person or an AI. Each
+is answered with a fixed reply, and a distress message also surfaces campus
+contacts such as the counselling service or a helpline, matched from what the
+student asks about; none of these replies calls the model. The tool loop runs at
+most four rounds. A new round may start only within the first 12 seconds of a
+turn, the whole turn has a 20-second deadline, and a failed provider call is
+retried at most twice inside that deadline. The deadline was raised from 12
+seconds after a real two-round turn took between five and thirteen seconds and
+the earlier, tighter cut-off sent that turn to its fallback. If the deadline is
+reached or the model is unavailable, the student receives a fixed reply with no
+staged writes, so a slow turn can never leave half a change behind.
+
+A vague goal (``something in AI'') produces a clarifying question with options
+drawn from the goals in the graph, never a silent guess. A side question is
+answered from the student's notes where possible, or declined when the notes do
+not support an answer, after which the conversation returns to the plan. In a
+scripted evaluation of 20 side questions against the real model, Plux invented
+no answer, wrongly declined none, and returned to the plan every time.
+
+The lane is chosen by code and never by the model. A message goes to the side
+lane when the student marks it as a side question, types a side-question prefix
+or asks while looking at a practice item; it goes to the off-record lane when the
+student has switched recording off; a system event goes to the system lane; and
+everything else goes to the main lane. In a role-play practice only a single tool
+that ends the exercise is offered, and no write tool is. Table~\ref{tab:lanes}
+shows the allowlists. The off-record lane offers no tools at all, so nothing said
+there can change the plan or be remembered. When a turn contains text the student
+did not type, such as a retrieved passage, the tools that write (profile update,
+plan change, forget) are removed for that turn, so a document containing an
+instruction cannot edit the plan. The main lane alone also offers a read-only
+tool that previews the cost of switching to a different plan.
+
+\begin{table}[t]\centering
+\caption{Tools offered per lane. The three write tools (last row) are dropped on
+a turn that carries untrusted text.}
+\label{tab:lanes}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.48\columnwidth}p{0.12\columnwidth}p{0.11\columnwidth}p{0.20\columnwidth}@{}}
+\toprule
+Tool & Main & Side & Off record \\
+\midrule
+Search notes, remember, recall & yes & yes & no \\
+Start a check, ask a choice, open a lesson & yes & no & no \\
+Show cards, start a modality, explain the path & yes & no & no \\
+Update profile, propose change, forget (writes) & yes & no & no \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+An illustrative exchange, written to follow the behaviour above and not copied
+from a recorded session, is shown in Table~\ref{tab:dialogue}. The vague goal
+produces one multiple-choice question rather than a guess. The side question is
+answered from the student's notes, and the next message returns to the plan,
+where the agent proposes a staged change that code applies only after its checks
+pass.
+
+\begin{table}[t]\centering
+\caption{Illustrative dialogue (not a recorded session): vague goal,
+clarifying question, side question, return to the plan.}
+\label{tab:dialogue}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\columnwidth}>{\raggedright\arraybackslash}p{0.70\columnwidth}@{}}
+\toprule
+Turn & Message \\
+\midrule
+Student & I want to do something in AI. \\
+Plux & Which is closest: (a) build machine-learning systems, (b) language and vision, (c) research and a higher degree? \\
+Student & (a). \\
+Student & /btw what does overfitting mean? \\
+Plux & From your notes: a model that fits its training data too closely and fails on new data. Back to your plan, I have staged a route change for you to confirm. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Memory across sessions}
+Plux stores five kinds of record: the profile; the append-only evidence history;
+plan versions with their triggers and diffs; past decisions such as the
+student's rules and rejected courses; and conversational memory, held as short
+notes of four types (about the student, goals, learning, pointers) alongside
+conversation threads, session notes and a rolling summary. Memory is bounded at
+40 live notes, five saves per turn and five inferred notes per thread, and
+sensitive topics are refused before anything is stored. The student can pause
+memory, export it, or forget a note; a forget removes the fact from turns, notes
+and the vector index. A thread closes after inactivity, and the next session
+opens with the memory index, the latest session notes, the summary and the notes
+that match the new message. In evaluation, no bait fact offered in conversation
+was stored (0 of 9), and no forgotten fact remained readable anywhere (0 of 9).
+Durability of staged memory at submission has not been verified.
+
+\subsection{Context management}
+Each prompt is assembled from labelled blocks in a fixed order: rules, the
+student card, the memory index, session notes, the summary, the current plan or
+page, recent turns, retrieved passages and matching memory notes.
+Table~\ref{tab:ctx} gives the context size per LLM call, as the input cap for
+each kind of call. When a call
+exceeds its cap, blocks shrink in a fixed order, starting with passages and
+session notes and ending with the summary. Older turns are folded into a summary
+that the model writes under eight headings; code then caps it at 1,500 words and
+checks that every course code and identifier in it is real.
+
+\begin{table}[t]\centering
+\caption{Context caps per call type (tokens).}
+\label{tab:ctx}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Call & Input cap \\
+\midrule
+Conversational turn & 50,000 \\
+\quad recent turns, verbatim & 35,000 \\
+\quad summary & 2,000 \\
+\quad rules / memory index & 1,200 / 600 \\
+Side question & 5,000 \\
+Role-play practice & 6,000 \\
+Output (low / medium / high effort) & 1.2k / 4k / 8k \\
+\bottomrule
+\end{tabular}
+\end{table}
+Median tokens per call type have not been measured at submission.

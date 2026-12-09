@@ -1,0 +1,44 @@
+% Alpha figures demo: what the current figures don't show yet. Build from report-src/:
+%   tectonic --outdir build/alpha alpha-demo.tex
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{fontspec}
+\setmainfont[Path=fonts/,Extension=.ttf,UprightFont=Allo-Text-14-420-40,BoldFont=Allo-Label-14-640-60,ItalicFont=Allo-Text-14-420-40,ItalicFeatures={FakeSlant=0.2},BoldItalicFont=Allo-Label-14-640-60,BoldItalicFeatures={FakeSlant=0.2}]{Allo-Text-14-420-40}
+\setsansfont[Path=fonts/,Extension=.ttf,UprightFont=Allo-Text-14-420-40,BoldFont=Allo-Label-14-640-60,ItalicFont=Allo-Text-14-420-40,ItalicFeatures={FakeSlant=0.2},BoldItalicFont=Allo-Label-14-640-60,BoldItalicFeatures={FakeSlant=0.2}]{Allo-Text-14-420-40}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\let\small\normalsize \let\footnotesize\normalsize \let\scriptsize\normalsize \let\tiny\normalsize
+\pagestyle{empty}
+\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}
+\hyphenpenalty=10000\exhyphenpenalty=10000
+\input{figstyle}
+\input{figs-alpha}
+% \alfig{macro}{action title}{where it goes}
+\newcommand{\alfig}[3]{\par\noindent\begin{minipage}{\textwidth}#1\par\vspace{6pt}
+ {\noindent\textbf{#2}\par}\vspace{2pt}{\noindent\color{fsInk2}\emph{Where it goes:} #3\par}\end{minipage}\par\vspace{14pt}}
+% two one-column figures side by side
+\newcommand{\alpair}[6]{\par\noindent\begin{minipage}[t]{84mm}#1\par\vspace{6pt}\textbf{#2}\par\vspace{2pt}{\color{fsInk2}\emph{Where it goes:} #3\par}\end{minipage}\hfill
+ \begin{minipage}[t]{84mm}#4\par\vspace{6pt}\textbf{#5}\par\vspace{2pt}{\color{fsInk2}\emph{Where it goes:} #6\par}\end{minipage}\par\vspace{14pt}}
+\begin{document}
+\alfig{\alCases}{Figure A1. Adobe's eight cases on three students: 21 of 24 re-plan, and the 3 impossible edits are refused with the plan unchanged.}{Section 4 (Adaptation), as the evidence table for the eight cases; replaces a text list.}
+\alpair{\alCasesStrip}{Figure A2. The same 24 pairs at a glance.}{Section 4 in one column, or the deck's proof slide.}
+ {\alHoursDumbbell}{Figure B2. Cut the hours and the week shrinks in proportion: 4 of 8 hours keeps 240 of 479 minutes.}{Section 4 (Adaptation), next to case 1.}
+\newpage
+\alfig{\alHoursSlope}{Figure B1. Case 1 as a slope chart: minutes and sessions fall with the hours for all three students.}{Section 4, the full-width variant of B2.}
+\alfig{\alWhoDecides}{Figure E. A model touches 5 of 14 steps, code checks every one of them, and with no model every step still runs.}{Section 7 (Architecture), beside the who-decides figure; answers the judge's "where is the AI, and what if it fails".}
+\newpage
+\alfig{\alHackathon}{Figure F. One sentence moves the week around a hackathon: Saturday is kept free and the total stays at 8 of 8 hours.}{Section 6 (Experience), the live agent moment; also the demo storyboard.}
+\alfig{\alGoalBars}{Figure D1. Each student's goal map is its own: N01 has proved 16 of 67 topics, C011 has 12 claims waiting for a test.}{Section 3 (Personalisation), as the three-students view.}
+\newpage
+\alfig{\alGoalWaffle}{Figure D2. The same maps topic by topic: claims stay orange until a test proves them.}{Section 3, the variant for a slide.}
+\alpair{\alGoalBridge}{Figure D3. N01's map adds up: 45 not started, 5 claims, 1 in practice, 16 proven.}{Section 5 (Mastery), one column.}
+ {\alProveIt}{Figure C. Three live answers move the estimate by 0.09 to 0.13, and never count as proof.}{Section 5 (Mastery) or onboarding in Section 6.}
+\newpage
+\alpair{\alRetrieval}{Figure G. Retrieval finds the right note in the top 3 for 69 of 86 questions, 3 short of its bar.}{Section 8 (Evaluation), with the limits.}
+ {\alOcr}{Figure H. Transcript photos read cleanly until heavy blur or tiny files.}{Section 2 (Data, onboarding from a transcript) or Section 8.}
+\end{document}

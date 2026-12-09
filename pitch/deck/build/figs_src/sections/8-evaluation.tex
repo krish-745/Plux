@@ -1,0 +1,69 @@
+% 8: Evaluation, iteration and limits.
+\section{Evaluation, iteration and limits}
+\label{sec:eval}
+\begin{table*}[!t]
+\caption{Recorded results. Each comes from a dated file in the submission.}
+\label{tab:results}
+\begin{tabularx}{\textwidth}{@{}L{0.14\textwidth} Y L{0.25\textwidth}@{}}
+\toprule
+\thead{Area} & \thead{Check} & \thead{Result} \\
+\midrule
+Adaptation & Adobe's eight cases on three students: re-plan / refused with the rule named & 21 / 3 of 24 \\
+ & One changed input moves the plan the right way (hours, prerequisite score, removed course, goal) & 97/97, 97/97, 96/96, 132/132 \\
+Mastery & Proofs failing the next three new questions, real students (DBE-KT22; CodeBench) & 3.3\%; 13.7\% (``completed'': 7.1\%; 37.0\%) \\
+ & False proofs, 300 simulated learners over 30 days & 2.1\% (95\% CI 0.6 to 4.1) \\
+Conversation & Side questions with the real model: invented / wrongly declined / back to plan & 0 / 0 / 20 of 20 \\
+Retrieval & Right note in the first 15 / in the top 3 / off-topic turned away & 80 of 86 / 69 of 86 / 59 of 60 \\
+Memory & Bait facts stored / forgotten facts still readable (3 runs) & 0 of 9 / 0 of 9 \\
+Data & Transcript fields read right, clean PDFs and phone photos & 100\% and 100\% \\
+Engineering & Same state, same plan; route snapshots across an engine merge & identical; 27 of 27 \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+\lede{Every claim here has a test that could have failed. Our evaluation process uses three kinds. Simulation with a
+known truth catches confident mistakes. Metamorphic tests catch plans that move
+the wrong way. Scripted conversations with the real model catch invented facts
+and leaks.}
+
+
+\subsection{What we changed because of a test}
+We worked in short loops of building, measuring and changing. A number forced
+each change below (Table~\ref{tab:changes}), and most of them made Plux
+stricter or simpler.
+
+\begin{table}[!tb]\centering
+\caption{Decisions a measurement changed.}
+\label{tab:changes}
+\begin{tabularx}{\columnwidth}{@{}Y Y@{}}
+\toprule
+\thead{What we saw} & \thead{What we changed} \\
+\midrule
+Counting weak evidence at half weight gave 40.9\% false proofs & Dropped it; weak evidence never proves \\
+A score-only proof rule: 6.7\% false proofs & Added two clean passes and a fresh confirm \\
+The knowledge-tracing opener handed over to IRT on 14 of 299,566 answers & IRT alone picks every question \\
+Reviews served the moment they fell due: 13.67 per proven skill & Check reviews once a day; start the card at proof: 5.92 \\
+Students opened the explanation after 79\% of answers (EdNet) & Only material opened \emph{before} answering lowers credit \\
+A real two-round agent turn took 5 to 13 s and hit the 12 s cut-off & Turn deadline raised to 20 s; rounds still stop at 12 s \\
+Every catalogue move was refused with a 422 & Contact-hour cap read from the rules file (32) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Students shaped it too: 64 of 92 dropped plans turned ``remind'' into
+``re-plan'', and 58 of 92 with no timed practice put mocks in every goal. Next
+is a usefulness check with five to eight consenting students on the final build.
+
+\subsection{Limits}
+\begin{itemize}
+\item \textbf{Synthetic students.} Every profile is synthetic and goal changes
+are under-represented: 23 of 169, against 49 of 92 in the survey.
+\item \textbf{Weights from public data.} Evidence weights, the proof bar and IRT
+settings come from public data and simulation. Nightly jobs refit them on real
+answers.
+\item \textbf{One institute.} The survey and interviews come from one institute,
+and students chose to take part.
+\item \textbf{Not yet measured.} Activation and return need weeks of real use.
+Cost per student and a prompt injection run need a real-model test at scale. The
+knowledge-base accuracy audit still needs its labels, and only 306 of 3,268
+past-paper questions are machine-checked.
+\end{itemize}

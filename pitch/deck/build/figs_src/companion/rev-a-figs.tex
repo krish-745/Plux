@@ -1,0 +1,92 @@
+\newcommand{\moscowN}{%
+\begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize]
+\fill[gray!6] (0,0) rectangle (170,104); \draw[gray!40] (0,0) rectangle (170,104);
+\node[anchor=west,font=\bfseries] at (3,99) {Requirements by priority}; \node[anchor=east,text=black!60] at (167,99) {priority = what breaks the promise to the student if it is missing};
+\draw[gray!40] (0,93) -- (170,93);
+\fill[maroonc!14] (2,3) rectangle (42,90); \fill[maroonc!45] (2,81) rectangle (42,90); \node[font=\bfseries] at (22,85.5) {Must have}; \node[anchor=east,font=\bfseries,text=black!55] at (41,85.5) {6};
+\node[fill=white,draw=maroonc!70,line width=.5pt,minimum width=37mm,minimum height=11.5mm,rotate=-0.8,drop shadow={shadow xshift=.4mm,shadow yshift=-.4mm,opacity=.25},align=left,text width=33mm,inner sep=1mm] at (22,73.0) {\textbf{Valid plans}\\ \scriptsize every plan verified};
+\node[fill=white,draw=maroonc!70,line width=.5pt,minimum width=37mm,minimum height=11.5mm,rotate=0.8,drop shadow={shadow xshift=.4mm,shadow yshift=-.4mm,opacity=.25},align=left,text width=33mm,inner sep=1mm] at (22,60.4) {\textbf{Real courses only}\\ \scriptsize cited from graph};
+\node[fill=white,draw=maroonc!70,line width=.5pt,minimum width=37mm,minimum height=11.5mm,rotate=-0.8,drop shadow={shadow xshift=.4mm,shadow yshift=-.4mm,opacity=.25},align=left,text width=33mm,inner sep=1mm] at (22,47.8) {\textbf{Adapts to change}\\ \scriptsize 422 of 422 cases};
+\node[fill=white,draw=maroonc!70,line width=.5pt,minimum width=37mm,minimum height=11.5mm,rotate=0.8,drop shadow={shadow xshift=.4mm,shadow yshift=-.4mm,opacity=.25},align=left,text width=33mm,inner sep=1mm] at (22,35.2) {\textbf{Honest refusals}\\ \scriptsize blocking rule shown};
+\node[fill=white,draw=maroonc!70,line width=.5pt,minimum width=37mm,minimum height=11.5mm,rotate=-0.8,drop shadow={shadow xshift=.4mm,shadow yshift=-.4mm,opacity=.25},align=left,text width=33mm,inner sep=1mm] at (22,22.6) {\textbf{Tested mastery}\\ \scriptsize no self-report proof};
+\node[fill=white,draw=maroonc!70,line width=.5pt,minimum width=37mm,minimum height=11.5mm,rotate=0.8,drop shadow={shadow xshift=.4mm,shadow yshift=-.4mm,opacity=.25},align=left,text width=33mm,inner sep=1mm] at (22,10.0) {\textbf{Session memory}\\ \scriptsize 0 of 9 leaks};
+\fill[codeline!14] (44,3) rectangle (84,90); \fill[codeline!45] (44,81) rectangle (84,90); \node[font=\bfseries] at (64,85.5) {Should have}; \node[anchor=east,font=\bfseries,text=black!55] at (83,85.5) {5};
+\node[fill=white,draw=codeline!70,line width=.5pt,minimum width=37mm,minimum height=11.5mm,rotate=-0.8,drop shadow={shadow xshift=.4mm,shadow yshift=-.4mm,opacity=.25},align=left,text width=33mm,inner sep=1mm] at (64,73.0) {\textbf{Short placement}\\ \scriptsize 12 questions max};
+\node[fill=white,draw=codeline!70,line width=.5pt,minimum width=37mm,minimum height=11.5mm,rotate=0.8,drop shadow={shadow xshift=.4mm,shadow yshift=-.4mm,opacity=.25},align=left,text width=33mm,inner sep=1mm] at (64,60.4) {\textbf{Side questions}\\ \scriptsize 0 invented answers};
+\node[fill=white,draw=codeline!70,line width=.5pt,minimum width=37mm,minimum height=11.5mm,rotate=-0.8,drop shadow={shadow xshift=.4mm,shadow yshift=-.4mm,opacity=.25},align=left,text width=33mm,inner sep=1mm] at (64,47.8) {\textbf{Fast first proof}\\ \scriptsize within 10 minutes};
+\node[fill=white,draw=codeline!70,line width=.5pt,minimum width=37mm,minimum height=11.5mm,rotate=0.8,drop shadow={shadow xshift=.4mm,shadow yshift=-.4mm,opacity=.25},align=left,text width=33mm,inner sep=1mm] at (64,35.2) {\textbf{Graceful failure}\\ \scriptsize template reply};
+\node[fill=white,draw=codeline!70,line width=.5pt,minimum width=37mm,minimum height=11.5mm,rotate=-0.8,drop shadow={shadow xshift=.4mm,shadow yshift=-.4mm,opacity=.25},align=left,text width=33mm,inner sep=1mm] at (64,22.6) {\textbf{Same plan twice}\\ \scriptsize identical hash};
+\fill[llmline!14] (86,3) rectangle (126,90); \fill[llmline!45] (86,81) rectangle (126,90); \node[font=\bfseries] at (106,85.5) {Could have}; \node[anchor=east,font=\bfseries,text=black!55] at (125,85.5) {1};
+\node[fill=white,draw=llmline!70,line width=.5pt,minimum width=37mm,minimum height=11.5mm,rotate=-0.8,drop shadow={shadow xshift=.4mm,shadow yshift=-.4mm,opacity=.25},align=left,text width=33mm,inner sep=1mm] at (106,73.0) {\textbf{Fast response}\\ \scriptsize first lesson in 3 s};
+\fill[greyline!14] (128,3) rectangle (168,90); \fill[greyline!45] (128,81) rectangle (168,90); \node[font=\bfseries] at (148,85.5) {Won't have now}; \node[anchor=east,font=\bfseries,text=black!55] at (167,85.5) {1};
+\node[fill=white,draw=greyline!70,line width=.5pt,minimum width=37mm,minimum height=11.5mm,rotate=-0.8,drop shadow={shadow xshift=.4mm,shadow yshift=-.4mm,opacity=.25},align=left,text width=33mm,inner sep=1mm] at (148,73.0) {\textbf{Exam-near reorder}\\ \scriptsize not implemented};
+\end{tikzpicture}}
+
+\newcommand{\kanoN}{%
+\begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize]
+\fill[gray!7] (0,0) rectangle (170,82);
+\fill[codeline!12] (0,72) rectangle (170,82);
+\node[anchor=west,text=black!75,font=\normalsize\bfseries] at (4,77) {Kano model: feature hypotheses};
+\fill[codeline!5] (14,37) rectangle (57,68); \fill[llmline!7] (57,37) rectangle (100,68);
+\fill[maroonc!5] (14,6) rectangle (57,37); \fill[gray!12] (57,6) rectangle (100,37);
+\draw[-{Latex},wirec,thick] (14,37)--(102,37); \draw[-{Latex},wirec,thick] (57,6)--(57,70);
+\node[anchor=west] at (15,40) {Poorly delivered}; \node[anchor=east] at (100,40) {Well delivered};
+\node[anchor=west] at (59,67) {Satisfied}; \node[anchor=west] at (59,9) {Dissatisfied};
+\draw[maroonc,very thick] (17,12) .. controls (28,31) and (55,32) .. (94,32);
+\draw[codeline,very thick] (18,10)--(96,65);
+\draw[llmline,very thick] (18,42) .. controls (52,42) and (76,47) .. (94,65);
+\node[text=maroonc,anchor=west,fill=white,inner sep=1pt] at (17,20) {Must-be};
+\node[text=codeline,anchor=west,fill=white,inner sep=1pt] at (67,55) {Performance};
+\node[text=llmline!80!black,anchor=west,fill=white,inner sep=1pt] at (18,50) {Attractive};
+\foreach \xx/\yy/\num/\col in {36/29/1/maroonc,72/32/2/maroonc,42/27/3/codeline,69/46/4/codeline,48/43/5/llmline,88/50/6/llmline}{\node[circle,fill=\col,text=white,inner sep=1pt,minimum size=5mm,font=\normalsize\bfseries] at (\xx,\yy) {\num};}
+\node[anchor=north west,align=left,font=\normalsize] at (106,69) {\textbf{Feature key}\\[2mm] 1\quad Valid plans\\[1mm] 2\quad Real courses\\[1mm] 3\quad Adapts to change\\[1mm] 4\quad Short placement\\[1mm] 5\quad Fast first proof\\[1mm] 6\quad Side questions};
+\node[anchor=west,text=greyline] at (106,12) {Placements are hypotheses};
+\end{tikzpicture}}
+
+\newcommand{\depsN}{%
+\begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize]
+\fill[gray!7] (0,0) rectangle (170,78);
+\fill[codeline!12] (0,68) rectangle (170,78);
+\node[anchor=west,text=black!75,font=\normalsize\bfseries] at (4,73) {How the modules work together};
+\node[card=codeline,fill=white,minimum width=53mm] (agent) at (63,59) {\textbf{Conversation agent}};
+\node[card=codeline,fill=codec,minimum width=49mm] (planner) at (33,40) {\textbf{Planner and verifier}};
+\node[card=codeline,fill=codec,minimum width=45mm] (learn) at (93,40) {\textbf{Learning engine}};
+\node[card=llmline,fill=llmc,minimum width=38mm] (door) at (145,40) {\hspace{4mm}\textbf{Model door}};
+\draw[llmline,line width=.8pt,rounded corners=.6mm] (127,38.5) rectangle (130.5,41.5); \draw[llmline,line width=.8pt] (127.7,41.5) arc (180:0:1.05mm);
+\draw[arr] (agent.south) -- ++(0,-3) -| (planner.north); \draw[arr] (agent.south) -- ++(0,-3) -| (learn.north);
+\draw[arr] (agent.east) -| node[pos=.24,above,fill=gray!7,inner sep=1pt] {model requests} (door.north);
+\draw[storeline,fill=storec] (13,11) rectangle (70,23); \draw[storeline,fill=storec] (41.5,23) ellipse (28.5 and 2); \draw[storeline] (13,11) arc (180:360:28.5 and 2);
+\node[align=center] at (41.5,17) {\textbf{Stored state}\\ courses, questions, plans, memory};
+\draw[arr] (planner.south) -- node[left,fill=gray!7,inner sep=1pt] {reads and writes} (33,25);
+\draw[arr] (learn.south) |- (70,18);
+\node[card=llmline,fill=white,minimum width=42mm,align=center] (provider) at (145,14) {\textbf{Language model}\\ provider};
+\draw[arr] (door.south) -- node[right,fill=gray!7,inner sep=1pt] {only model call} (provider.north);
+\end{tikzpicture}}
+
+\newcommand{\bankN}{%
+\begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize]
+\fill[gray!7] (0,0) rectangle (86,39);
+\fill[codeline!12] (0,31) rectangle (86,39);
+\node[anchor=west,text=black!75,font=\normalsize\bfseries] at (3,35) {Question bank: 17,147 items};
+\node[anchor=west,font=\normalsize\bfseries] at (2,27) {Bank composition};
+\fill[codeline!12] (2,21) rectangle (63,25); \fill[gray!45] (63,21) rectangle (84,25);
+\node[anchor=west] at (2,17) {12,772 machine-checked}; \node[anchor=east] at (84,13) {4,375 proposed};
+\node[anchor=west,font=\normalsize\bfseries] at (2,9) {G1 release checks};
+\fill[codeline!12] (2,5) rectangle (76.3,7); \fill[gray!55] (76.3,5) rectangle (84,7);
+\node[anchor=west] at (2,1.5) {15,544 pass}; \node[anchor=east] at (84,1.5) {1,603 fail: not served};
+\end{tikzpicture}}
+
+\newcommand{\bridgeN}{%
+\begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize]
+\fill[gray!7] (0,0) rectangle (86,54);
+\fill[maroonc!10] (0,45) rectangle (86,54);
+\node[anchor=west,text=black!75,font=\normalsize\bfseries] at (3,49.5) {64 of 92 dropped a plan};
+\foreach \start/\count/\col in {3/27/greyline,30/34/codeline,59/30/maroonc}{%
+ \foreach \idx in {1,...,\count}{\pgfmathsetmacro{\px}{\start+mod(\idx-1,7)*3.4}\pgfmathsetmacro{\py}{37-floor((\idx-1)/7)*3.2}
+ \fill[\col] (\px,\py+1) circle (.65mm); \fill[\col,rounded corners=.4mm] (\px-.65,\py-1) rectangle (\px+.65,\py+.2);}}
+\node[anchor=north west,align=left] at (2,20) {\textbf{27} never\\ dropped};
+\node[anchor=north west,align=left] at (30,20) {\textbf{34} once};
+\node[anchor=north west,align=left] at (58,20) {\textbf{30} twice\\ or more};
+\fill[gray!45] (4,5) circle (.65mm); \fill[gray!45,rounded corners=.4mm] (3.35,3) rectangle (4.65,4.2);
+\node[anchor=west] at (7,4) {1 unanswered \quad | \quad Survey: 92 respondents};
+\end{tikzpicture}}

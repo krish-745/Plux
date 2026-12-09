@@ -1,0 +1,78 @@
+\definecolor{tealc}{HTML}{1F9A94}\definecolor{maroonc}{HTML}{7A1F2B}
+\definecolor{tealk}{HTML}{0F5F5B}\definecolor{greyk}{HTML}{4B5563}\definecolor{maroonk}{HTML}{6B1722}
+\tikzset{halo/.style={fill=white,fill opacity=0.92,text opacity=1,inner sep=1.5pt,rounded corners=1pt}}
+% ---------- Fig 1a v2: reference-style forgetting curve with joined resets, ghosts and a key ----------
+\newcommand{\retN}{%
+\begin{tikzpicture}[x=1.15mm,y=62mm]
+ \fill[tealc!10](0,0.9)rectangle(121,1.0);
+ \foreach \y in {0,0.25,0.5,0.75,1}{\draw[gray!25](0,\y)--(121,\y);\node[left,font=\normalsize]at(0,\y){\pgfmathprint{int(\y*100)}\%};}
+ \foreach \x in {0,30,60,90,120}{\node[below,font=\normalsize]at(\x,0){\x};}
+ \begin{scope}
+ \clip(0,-0.01)rectangle(121,1.14);
+ \draw[gray!65,line width=1.3pt]plot coordinates{\dataNoReview};
+ \draw[dashed,tealk,line width=0.7pt](0,0.9)--(121,0.9);
+ \foreach \e/\g in {1/1,4/3,11/7,25/14,55/30,115/60}{%
+   \draw[gray!60,dashed,line width=0.7pt]plot[domain=\e:\e+\g*1.0,samples=12](\x,{(1+0.2346*(\x-\e+\g)/\g)^(-0.5)});
+   \draw[tealc,dashed,line width=1.3pt](\e,0.9)--(\e,1.0);}
+ \foreach \s in {A,B,C,D,E,F,G}{\draw[tealc,line width=1.7pt]plot coordinates{\csname dataSaw\s\endcsname};}
+ \end{scope}
+ \foreach \x in {0,1,4,11,25,55,115}{\fill[tealc](\x,1)circle(0.9mm);\draw[maroonc,-{Latex}](\x,1.1)--(\x,1.03);}
+ \node[maroonk,font=\normalsize\bfseries,anchor=south east,halo]at(0.5,1.115){First learned};
+ \draw[maroonc](1,1.1)--(115,1.1);
+ \node[maroonk,font=\normalsize\bfseries,anchor=south,halo]at(58,1.115){Reviewed at days 1, 4, 11, 25, 55, 115};
+ \draw[<->,gray!70!black](9,0.55)--(9,0.31)node[midway,right,font=\normalsize,text=greyk,halo]{recall lost without review};
+ % key box in the empty middle-right area
+ \begin{scope}[shift={(52,0.30)}]
+  \fill[white,draw=gray!40](0,0)rectangle(66,0.36);
+  \draw[tealc,line width=1.7pt](2,0.30)--(10,0.30);\node[anchor=west,font=\normalsize,text=tealk]at(11,0.30){recall after each review};
+  \draw[tealc,dashed,line width=1.3pt](2,0.22)--(10,0.22);\node[anchor=west,font=\normalsize,text=tealk]at(11,0.22){review: back to 100\%};
+  \draw[gray!60,dashed,line width=0.7pt](2,0.14)--(10,0.14);\node[anchor=west,font=\normalsize,text=greyk]at(11,0.14){what would have decayed};
+  \draw[gray!65,line width=1.3pt](2,0.06)--(10,0.06);\node[anchor=west,font=\normalsize,text=greyk]at(11,0.06){never reviewed};
+ \end{scope}
+ \node[tealk,font=\normalsize\bfseries,anchor=west,halo,align=left]at(13,0.74){Each review resets recall;\\ the next gap is longer};
+ \node[tealk,font=\normalsize,anchor=north west,halo]at(1.5,0.885){due at 90\% recall};
+ \node[rotate=90,font=\normalsize]at(-12,0.5){Expected recall};
+ \node[font=\normalsize]at(60,-0.17){Days since first learning};
+\end{tikzpicture}}
+% ---------- Fig 11c v2: one row per area, unit squares = checks ----------
+\newcommand{\sq}[3]{\fill[#3](#1,#2)rectangle(#1+5,#2+5);}
+\newcommand{\sqe}[2]{\draw[greyk,dashed,line width=0.7pt](#1,#2)rectangle(#1+5,#2+5);}
+\newcommand{\sqr}[2]{\fill[maroonc!25](#1,#2)rectangle(#1+5,#2+5);\draw[maroonc,line width=0.8pt](#1,#2)rectangle(#1+5,#2+5);}
+\newcommand{\resD}{%
+\begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize]
+ \node[anchor=west,font=\normalsize\bfseries]at(0,76){17 checks};
+ \node[anchor=west]at(22,76){13 pass in every counted run \quad 1 is a rate \quad 3 not measured yet};
+ \foreach \nm/\yy/\col in {Adaptation/60/codeline,Conversation/46/llmline,Memory/32/storeline,Mastery/18/maroonc,Engineering/4/codeline}{%
+   \node[anchor=west,text=\col!80!black,font=\normalsize\bfseries]at(0,\yy+2.5){\nm};\draw[gray!25](0,\yy-2.5)--(168,\yy-2.5);}
+ % squares
+ \foreach \i in {30,36.5,43,49.5}{\sq{\i}{60}{codeline}} \sqe{56}{60}
+ \foreach \i in {30,36.5,43}{\sq{\i}{46}{llmline}}
+ \foreach \i in {30,36.5}{\sq{\i}{32}{storeline}}
+ \sqr{30}{18}
+ \foreach \i in {30,36.5,43,49.5}{\sq{\i}{4}{codeline}} \sqe{56}{4}\sqe{62.5}{4}
+ % notes
+ \node[anchor=west,align=left]at(72,62.5){\textbf{422 of 422} runs pass (97, 97, 96, 132)\\ 1 check not implemented: nearer exam};
+ \node[anchor=west,align=left]at(72,48.5){\textbf{60 of 60} runs: no invented answer, no wrong refusal,\\ returned to plan (20 each, real model)};
+ \node[anchor=west,align=left]at(72,34.5){\textbf{18 of 18} runs: bait facts not stored (9),\\ forgotten facts unreadable (9)};
+ \node[anchor=west,align=left,text=maroonk]at(72,20.5){\textbf{6.7\%} false proofs, previous rule (sd 0.7)\\ rate over 63 students and 3 seeds};
+ \node[anchor=west,align=left]at(72,6.5){plan hash identical, route p95 \textbf{184 ms} (bar 400 ms),\\ transcripts 100\% of fields; \textbf{2 not measured}: real-model\\ latency and cost, knowledge-base audit};
+ % key
+ \draw[gray!40](0,-9)--(168,-9);
+ \sq{0}{-17}{greyk!55}\node[anchor=west]at(6.5,-14.5){passes in every counted run};
+ \sqr{62}{-17}\node[anchor=west]at(68.5,-14.5){reported as a rate};
+ \sqe{106}{-17}\node[anchor=west]at(112.5,-14.5){not measured yet};
+\end{tikzpicture}}
+% ---------- Fig 26 v2: tools by group, compact ----------
+\newcommand{\toolsN}{%
+\begin{tikzpicture}[x=0.85mm,y=1mm,font=\normalsize]
+ \foreach \p in {0,25,50,75,100}{\draw[gray!25](82+\p,-2)--(82+\p,58);\node[below,text=greyk]at(82+\p,-2){\p\%};}
+ % groups
+ \fill[tealc!8](0,38)rectangle(188,58);\fill[llmline!8](0,20)rectangle(188,38);\fill[gray!10](0,0)rectangle(188,20);
+ \node[anchor=north west,text=tealk,font=\normalsize\bfseries]at(1,57){Digital};
+ \node[anchor=north west,text=llmline!70!black,font=\normalsize\bfseries]at(1,37){Print and peers};
+ \node[anchor=north west,text=greyk,font=\normalsize\bfseries]at(1,19){Other};
+ \foreach \nm/\v/\yy/\c in {AI chat tools/78/50/tealc,YouTube/68/44/tealc,Coding or practice platforms/42/38.5/tealc,Textbooks/39/32/llmline,Seniors' notes/22/26/llmline,Nothing regular/8/13/greyk!70,Coaching/8/6.5/greyk!70}{%
+   \node[anchor=east]at(80,\yy){\nm};\fill[\c](82,\yy-2)rectangle(82+\v,\yy+2);\node[anchor=west,font=\normalsize\bfseries]at(84+\v,\yy){\v\%};}
+ \draw[maroonc,<->](183,50)--(183,6.5);\node[maroonk,anchor=east,halo,align=right]at(181,28){70-point gap\\ AI chat vs coaching};
+ \node[anchor=north west,text=greyk,align=left]at(0,-8){Shares add to 265\%: students use several tools. Groups are ours. Source: survey Q21, 92 responses.};
+\end{tikzpicture}}

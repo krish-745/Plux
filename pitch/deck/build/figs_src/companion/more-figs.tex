@@ -1,0 +1,43 @@
+% horizontal bar helper: \hbars{scale mm per unit}{label/value/colour list}
+\newcommand{\surveyBars}{%
+\begin{tikzpicture}[y=-9mm,x=0.7mm]
+\foreach \i/\l/\v in {0/Dropped a study plan last semester/70,1/Study with AI chat tools/78,2/Never completed an online course/78,3/No mock or timed set in 3 months/63,4/Changed main goal at least once/53,5/Pushed to a strength outside interests/52,6/Nothing done towards goal in 3 months/36,7/Last elective chosen for easy grading/36,8/Unsure of the minor rules/28,9/Study 0 to 2 hours a week/27}{
+ \node[anchor=east,font=\normalsize]at(-1,\i){\l};
+ \fill[codeline!85](0,\i-0.32)rectangle(\v,\i+0.32);
+ \node[anchor=west,font=\normalsize\bfseries]at(\v+1,\i){\v\%};}
+\draw[gray](0,-0.6)--(0,9.6);
+\end{tikzpicture}}
+\newcommand{\bankBar}{%
+\begin{tikzpicture}[x=0.0105mm,y=1mm]
+\fill[storeline!80](0,0)rectangle(12280,14);\fill[greyline!45](12280,0)rectangle(16648,14);
+\node[white,font=\normalsize\bfseries]at(6140,7){12,280 machine-checked (74\%)};
+\node[font=\normalsize\bfseries]at(14464,7){4,368};
+\draw[|-|,thick](0,19)--(16648,19)node[midway,above,font=\normalsize]{16,648 items in bank v59};
+\node[anchor=north west,font=\normalsize,text width=150mm]at(0,-3){Machine-checked: an answer key computed or verified by code. Remainder: items not machine-checked (derived: 16,648 minus 12,280).};
+\end{tikzpicture}}
+\newcommand{\painBars}{%
+\begin{tikzpicture}[y=-9mm,x=1.5mm]
+\foreach \i/\l/\v/\n in {0/Goals moved since joining (P3)/10/of 30 interviews,1/Dropped something started (round two) (P11)/9/of 10,2/Work no course or app records (P8)/23/described,3/AI as first tutor (round two) (P9)/7/of 10,4/Branch switchers (P10 context)/9/of 30,5/Took a dedicated mock test (round one) (P6)/0/of 7 asked}{
+ \node[anchor=east,font=\normalsize]at(-0.3,\i){\l};
+ \fill[llmline!85](0,\i-0.32)rectangle(\v,\i+0.32);
+ \node[anchor=west,font=\normalsize\bfseries]at(\v+0.3,\i){\v\ \n};}
+\draw[gray](0,-0.6)--(0,5.6);
+\end{tikzpicture}}
+\newcommand{\diamondFig}{%
+\begin{tikzpicture}[x=1.6mm,y=1mm]
+\foreach \ox in {0,52}{
+ \draw[codeline,fill=codec,line width=0.8pt](\ox,20)--(\ox+26,38)--(\ox+52,20)--(\ox+26,2)--cycle;}
+\draw[codeline,line width=0.8pt](26,20)--(26,20);
+\node[font=\normalsize\bfseries]at(13,20){Discover};\node[font=\normalsize\bfseries]at(39,20){Define};
+\node[font=\normalsize\bfseries]at(65,20){Develop};\node[font=\normalsize\bfseries]at(91,20){Deliver};
+\node[font=\normalsize,align=center]at(13,-6){30 interviews};\node[font=\normalsize,align=center]at(39,-6){19 pains,\ ICP};
+\node[font=\normalsize,align=center]at(65,-6){scope, loop,\ 169 profiles};\node[font=\normalsize,align=center]at(91,-6){usefulness\ check, evals};
+\draw[arr,dashed,llmline](91,-16)--(91,-20)--(13,-20)--(13,-14)node[midway,above,lbl]{what we learn sends us back};
+\end{tikzpicture}}
+\newcommand{\treeFig}{%
+\begin{tikzpicture}[x=1mm,y=1mm]
+\node[code,text width=70mm](n)at(60,40){\textbf{North star}\ proofs that survive their first review, per active student-week};
+\foreach \x/\tx in {15/Practice done\ on planned skills,60/Proofs passed\ (gate met),105/Reviews done\ when due}{
+ \node[box,text width=36mm](c\x)at(\x,10){\tx};\draw[arr](n.south)--(c\x.north);}
+\node[lbl]at(60,-8){Links are hypotheses until tested on real students.};
+\end{tikzpicture}}

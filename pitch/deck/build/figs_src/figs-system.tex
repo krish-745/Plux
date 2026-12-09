@@ -1,0 +1,16 @@
+% figs-system.tex: base for figs-system2.tex (\figSysVone, \figSysVtwo, \figSysVthree).
+% The first version of this file was never committed; this one maps every sy* name onto figstyle.tex roles,
+% so load figstyle.tex first. Zones: client = paper, app tier = decide (Plux's code), data tier = check
+% (stored state that the verifier reads), model gateway = model (lavender), human review = people (marigold).
+\colorlet{syNavy}{fsDecide}\colorlet{syPine}{fsCheck}\colorlet{syInk}{fsInk}
+\colorlet{syAmber}{fsPeople}\colorlet{syPaper}{fsPaper}
+\newcommand{\syfont}{\fontsize{10}{12}\selectfont}
+\tikzset{
+ sylb/.style={inner sep=0pt,font=\syfont,text=fsInk,align=left},
+ sylz/.style={anchor=north west,inner sep=0pt,font=\syfont\bfseries,text=fsInk2},
+ syzc/.style={fill=fsPaper,rounded corners=0.8mm},
+ syza/.style={fill=fsDecideSoft!45,rounded corners=0.8mm},
+ syzd/.style={fill=fsCheckSoft!45,rounded corners=0.8mm},
+ syzg/.style={fill=fsModelSoft!55,rounded corners=0.8mm},
+ syzh/.style={fill=fsPeopleSoft!70,rounded corners=0.8mm},
+}

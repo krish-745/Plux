@@ -1,0 +1,281 @@
+% System figures, round 2. Three variants of the big diagram: \figSysVone (Blueprint), \figSysVtwo (Zones), \figSysVthree (Layers).
+% Needs figstyle.tex, then figs-system.tex (sy* names mapped onto figstyle roles). All new macros here start with sx / ico.
+% Each figure is 174 mm wide, text is 10 pt. Coordinates are millimetres, y up. All icons are drawn here (no logos).
+% Facts (repo only): prototype/compose.yaml (services web 3000, api 8000 -> 8001, db 5432 -> 5433, adminer 8080),
+% sections/1-intro.tex (p95 184 ms, 422/422), sections/2-data.tex (bank v60, 17,147 questions), sections/8-evaluation.tex (1,143 reviewed).
+% Left out because the repo does not decide them: host provider, region, GPU, RAM.
+\usetikzlibrary{arrows.meta,calc,shapes.geometric,shapes.symbols}
+\newcommand{\sxtt}{\ttfamily\fontsize{10}{11.5}\selectfont}
+\tikzset{
+ sxn/.style={circle,fill=syNavy,draw=white,line width=0.8pt,text=white,inner sep=0pt,minimum size=5mm,font=\fontsize{10}{11}\selectfont\bfseries},
+ sxar/.style={-{Stealth[length=5pt,width=4.4pt,round]},line width=0.9pt,draw=fsInk2,line cap=round},
+ sxad/.style={-{Stealth[length=5pt,width=4.4pt,round]},line width=0.8pt,draw=fsInk2,dash pattern=on 2.4pt off 2pt,line cap=round},
+ sxhl/.style={-{Stealth[length=4pt,round]},line width=0.5pt,draw=syNavy},
+}
+
+% ------------------------------------------------------------------ ORIGINAL ICONS (x y colour scale; centre-based, about 10 mm at scale 1)
+\newcommand{\icoDb}[4]{\begin{scope}[shift={(#1,#2)},scale=#4,draw=#3,line width=0.7pt]
+ \foreach \d in {-4.6,-1.3,2.0}{\draw[fill=white] (-4.5,\d) arc(180:360:4.5 and 1.4) -- (4.5,\d+2.2) arc(0:180:4.5 and 1.4) -- cycle;
+  \draw[fill=#3!14] (0,\d+2.2) ellipse (4.5 and 1.4);}
+ \end{scope}}
+\newcommand{\icoDrum}[4]{\begin{scope}[shift={(#1,#2)},scale=#4,draw=#3,line width=0.7pt]
+ \draw[fill=white] (-4.5,-3) arc(180:360:4.5 and 1.3) -- (4.5,2.4) arc(0:180:4.5 and 1.3) -- cycle;
+ \draw[fill=#3!14] (0,2.4) ellipse (4.5 and 1.3);
+ \draw (-4.5,-0.3) arc(180:360:4.5 and 1.3);
+ \draw[line width=0.9pt] (-2.2,-1.5) circle (0.8) (-1.4,-1.5)--(2.6,-1.5) (1.4,-1.5)--(1.4,-2.5) (2.4,-1.5)--(2.4,-2.5);
+ \end{scope}}
+\newcommand{\icoQueue}[4]{\begin{scope}[shift={(#1,#2)},scale=#4,draw=#3,line width=0.7pt]
+ \draw[fill=white,rounded corners=0.6mm] (-7,-2.6) rectangle (7,2.6);
+ \foreach \i in {-4.2,-0.6,3.0}{\draw[line width=1pt] (\i,-1.6)--(\i+1.8,0)--(\i,1.6);}
+ \draw[fill=white] (-5,-3.7) circle (0.8) (0,-3.7) circle (0.8) (5,-3.7) circle (0.8);
+ \end{scope}}
+\newcommand{\icoGear}[4]{\begin{scope}[shift={(#1,#2)},scale=#4,draw=#3,line width=0.7pt]
+ \foreach \a in {0,45,...,315}{\fill[#3,rotate=\a] (-0.95,3.0) rectangle (0.95,4.5);}
+ \draw[fill=white] (0,0) circle (3.5); \draw[fill=#3!18] (0,0) circle (1.3);
+ \end{scope}}
+\newcommand{\icoShield}[4]{\begin{scope}[shift={(#1,#2)},scale=#4,draw=#3,line width=0.7pt]
+ \draw[fill=white] (-3.6,3.6)--(0,4.8)--(3.6,3.6)--(3.6,0) .. controls (3.6,-2.8) and (1.6,-4) .. (0,-4.8) .. controls (-1.6,-4) and (-3.6,-2.8) .. (-3.6,0)--cycle;
+ \draw[line width=1.3pt] (-1.8,-0.1)--(-0.6,-1.5)--(1.9,1.5);
+ \end{scope}}
+\newcommand{\icoFunnel}[4]{\begin{scope}[shift={(#1,#2)},scale=#4,draw=#3,line width=0.7pt]
+ \draw[fill=white] (-4.6,4)--(4.6,4)--(0.9,-0.6)--(0.9,-4.4)--(-0.9,-4.4)--(-0.9,-0.6)--cycle;
+ \draw[fill=#3!14] (-4.6,4)--(4.6,4)--(3.4,2.4)--(-3.4,2.4)--cycle;
+ \end{scope}}
+\newcommand{\icoCloud}[4]{\begin{scope}[shift={(#1,#2)},scale=#4,draw=#3,line width=0.7pt]
+ \draw[fill=white] (-4.6,-2.6) arc(270:90:2.1) arc(180:30:2.6) arc(120:-60:2.8 and 2.4) arc(60:-90:2.1) -- cycle;
+ \end{scope}}
+\newcommand{\icoDocs}[4]{\begin{scope}[shift={(#1,#2)},scale=#4,draw=#3,line width=0.7pt]
+ \foreach \o in {2,1,0}{\draw[fill=white] (-3.4+\o*0.9,-4.2+\o*0.9) rectangle (2.6+\o*0.9,3.2+\o*0.9);}
+ \draw (-2,1.6)--(1.2,1.6) (-2,0.2)--(1.2,0.2) (-2,-1.2)--(1.2,-1.2) (-2,-2.6)--(0,-2.6);
+ \end{scope}}
+\newcommand{\icoMag}[4]{\begin{scope}[shift={(#1,#2)},scale=#4,draw=#3,line width=0.7pt]
+ \draw[line width=1.7pt] (1.3,-1.3)--(4.3,-4.3);
+ \draw[fill=white,line width=1pt] (-0.8,0.8) circle (3.3); \draw[line width=0.5pt] (-2.4,1.6) arc(150:100:3);
+ \end{scope}}
+\newcommand{\icoPerson}[4]{\begin{scope}[shift={(#1,#2)},scale=#4,draw=#3,line width=0.7pt]
+ \draw[fill=white] (0,0) circle (4.8);
+ \begin{scope}\clip (0,0) circle (4.8); \fill[#3!30] (0,-4.2) ellipse (3.4 and 2.8);\draw (0,-4.2) ellipse (3.4 and 2.8);\end{scope}
+ \draw[fill=#3!30] (0,1.3) circle (1.6);
+ \draw (0,0) circle (4.8);
+ \end{scope}}
+\newcommand{\icoWatch}[4]{\begin{scope}[shift={(#1,#2)},scale=#4,draw=#3,line width=0.7pt]
+ \draw[fill=white] (-0.8,3.0) rectangle (0.8,4.5); \draw[line width=1pt] (2.5,3.0)--(3.3,3.8);
+ \draw[fill=white] (0,-0.6) circle (3.7);
+ \foreach \a in {0,90,180,270}{\draw[line width=0.5pt] (0,-0.6)+(\a:3.0)--+(\a:3.5);}
+ \draw[line width=1pt] (0,-0.6)--(0,2.0) (0,-0.6)--(1.8,-1.5);
+ \end{scope}}
+\newcommand{\icoLock}[4]{\begin{scope}[shift={(#1,#2)},scale=#4,draw=#3,line width=0.8pt]
+ \draw[line width=1.3pt] (-1.9,0.4)--(-1.9,1.8) arc(180:0:1.9) -- (1.9,0.4);
+ \draw[fill=#3!22,rounded corners=0.6mm] (-3.1,-4) rectangle (3.1,0.6);
+ \fill[#3] (0,-1.5) circle (0.75); \draw[line width=0.7pt] (0,-1.5)--(0,-2.9);
+ \end{scope}}
+\newcommand{\icoTable}[4]{\begin{scope}[shift={(#1,#2)},scale=#4,draw=#3,line width=0.7pt]
+ \draw[fill=white,rounded corners=0.6mm] (-4.5,-3.5) rectangle (4.5,3.5); \fill[#3!18] (-4.5,1.4) rectangle (4.5,3.5);
+ \draw (-4.5,1.4)--(4.5,1.4) (-4.5,-0.5)--(4.5,-0.5) (-4.5,-2.2)--(4.5,-2.2) (-1.5,3.5)--(-1.5,-3.5);
+ \draw[rounded corners=0.6mm] (-4.5,-3.5) rectangle (4.5,3.5);
+ \end{scope}}
+\newcommand{\sxEgress}[4]{% x1 x2 y colour: thick arrow with a padlock on it
+ \pgfmathsetmacro{\sxmid}{(#1+#2)/2}\pgfmathsetmacro{\sxly}{#3-0.4}
+ \draw[-{Stealth[length=6pt,width=5.5pt,round]},line width=1.6pt,draw=#4,line cap=round] (#1,#3)--(#2,#3);
+ \fill[white,rounded corners=0.6mm] (\sxmid-2.6,#3-2.8) rectangle (\sxmid+2.6,#3+2.8);
+ \icoLock{\sxmid}{\sxly}{#4}{0.55}}
+
+% ------------------------------------------------------------------ SMALL PARTS
+\newcommand{\sxPill}[4]{\node[rounded rectangle,fill=#4!22!white,text=#4!55!black,inner xsep=1.8mm,inner ysep=0.9mm,font=\sxtt] at (#1,#2) {#3};}
+\newcommand{\sxPort}[4]{\node[rounded rectangle,draw=#4!45!white,fill=white,line width=0.6pt,inner xsep=1.6mm,inner ysep=0.8mm,font=\sxtt,text=fsInk] at (#1,#2) {#3};}
+\newcommand{\sxChip}[4]{\node[anchor=west,rounded rectangle,draw=none,fill=#4!20!white,inner xsep=2.4mm,inner ysep=1.2mm,font=\syfont,text=fsInk] at (#1,#2) {#3};}
+\newcommand{\sxRack}[6]{% x y(bottom-left) w h name colour
+ \begin{scope}\clip[rounded corners=0.6mm] (#1,#2) rectangle (#1+#3,#2+#4); \fill[white] (#1,#2) rectangle (#1+#3,#2+#4); \fill[#6!22!white] (#1,#2+#4-5.4) rectangle (#1+#3,#2+#4);\end{scope}
+ \fill[#6] (#1+#3-2.8,#2+#4-2.7) circle (0.7); \fill[#6!35!white] (#1+#3-5.2,#2+#4-2.7) circle (0.7);
+ \node[anchor=west,inner sep=0,font=\syfont\bfseries] at (#1+1.8,#2+#4-2.7) {#5};}
+\newcommand{\sxCap}[4]{\node[align=center,inner sep=0,font=\syfont\bfseries,text=syInk,text width=#4mm] at (#1,#2) {#3};}
+
+% ------------------------------------------------------------------ BROWSER WINDOW around a desktop capture (1440 x 900 px)
+% x y = top-left, w = width; the callout macro \sxcall maps pixels of the capture onto the window.
+\newcommand{\sxBrowser}[4]{% x y w colour
+ \pgfmathsetmacro{\sxk}{#3/1440}\pgfmathsetmacro{\sxbx}{#1}\pgfmathsetmacro{\sxby}{#2-11}\pgfmathsetmacro{\sxih}{#3*0.625}
+ \begin{scope}\clip[rounded corners=0.8mm] (#1,#2) rectangle (#1+#3,#2-11-\sxih);
+  \fill[fsPaper] (#1,#2) rectangle (#1+#3,#2-11);
+  % the real Today screen (screenshot from the v2-final demo); callouts sit on its parts
+  \def\sxR(##1,##2,##3,##4){(\sxbx+\sxk*##1,\sxby-\sxk*##2) rectangle (\sxbx+\sxk*##3,\sxby-\sxk*##4)}
+  \node[anchor=north west,inner sep=0] at (#1,#2-11) {\includegraphics[width=#3mm]{img/journey-b-today.png}};
+ \end{scope}
+ \draw[draw=fsRule,line width=0.6pt,rounded corners=0.8mm] (#1,#2) rectangle (#1+#3,#2-11-\sxih);
+ 
+ \fill[fsWash] (#1+3.6,#2-3) circle (0.95); \fill[fsWash] (#1+6.6,#2-3) circle (0.95); \fill[fsWash] (#1+9.6,#2-3) circle (0.95);
+ \fill[white,rounded corners=0.6mm] (#1+13,#2-0.9) rectangle (#1+45,#2-6);
+ \node[anchor=west,inner sep=0,font=\syfont] at (#1+15,#2-3.3) {Today};
+ \node[anchor=west,inner sep=0,font=\syfont\bfseries,text=#4] at (#1+39.5,#2-3.3) {+};
+ \node[inner sep=0,font=\syfont,text=#4] at (#1+3.5,#2-8.5) {$\leftarrow$}; \node[inner sep=0,font=\syfont,text=#4] at (#1+8.3,#2-8.5) {$\rightarrow$};
+ \fill[white,rounded corners=0.6mm] (#1+13,#2-6.9) rectangle (#1+#3-4,#2-10.1);
+ \node[anchor=west,inner sep=0,font=\syfont,text=syInk] at (#1+15.5,#2-8.5) {plux.app/today};}
+\newcommand{\sxcall}[3]{\node[sxn] at ({\sxbx+\sxk*#2},{\sxby-\sxk*#3}) {#1};}
+\newcommand{\sxcalls}{\sxcall{1}{576}{40}\sxcall{2}{905}{520}\sxcall{3}{633}{520}\sxcall{4}{668}{660}\sxcall{5}{1010}{441}\sxcall{6}{560}{150}}
+% numbered key: x y(top) text-width offsets  (offsets list "1/0,2/5.6,...")
+\newcommand{\sxKey}[4]{\foreach \n/\o in {#4}{\node[sxn] at (#1+2.5,#2-\o-2.2) {\n};
+  \node[sylb,anchor=north west,text width=#3mm] at (#1+6,#2-\o+0.2) {\ifcase\n\or Next.js draws the screen\or Start sends one request to the API\or The 10 min chip is the planner's budget\or The verifier checks the plan fits the slot\or Model words it; a template if it fails\or Ticks come from evidence in Postgres\fi};}}
+\newcommand{\sxLegend}[3]{% x y colour: 174 mm strip
+ \fill[fsPaper,rounded corners=0.8mm] (#1,#2) rectangle (#1+174,#2+8);
+ \node[sylb,anchor=west] at (#1+2,#2+4) {\textbf{Legend}};
+ \draw[sxar] (#1+22,#2+4)--(#1+32,#2+4); \node[sylb,anchor=west] at (#1+33,#2+4) {call};
+ \draw[sxad] (#1+47,#2+4)--(#1+57,#2+4); \node[sylb,anchor=west] at (#1+58,#2+4) {optional};
+ \sxPill{#1+84}{#2+4}{HTTP}{#3}; \node[sylb,anchor=west] at (#1+93,#2+4) {protocol};
+ \node[sxn] at (#1+119,#2+4) {n}; \node[sylb,anchor=west] at (#1+122,#2+4) {step};
+ \fill[fsPeopleSoft,rounded corners=0.6mm] (#1+139,#2+2) rectangle (#1+147,#2+6); \node[sylb,anchor=west] at (#1+148,#2+4) {human review};}
+\newcommand{\sxTitle}[2]{\node[anchor=north west,font=\syfont\bfseries,inner sep=0] at (0,205) {#1};
+ \node[anchor=north west,font=\syfont,text=fsInk2,inner sep=0] at (0,199.8) {#2};}
+
+% =================================================================== V2: ZONES
+% facts: prototype/compose.yaml on origin/v2-final-demo (6 Dec): db (pgvector pg16, 5433:5432), api (FastAPI, 8001:8000),
+% voice (:8010) and tts (:8020) inside the network, web (Next.js, 3000:3000), adminer (8080). The only outbound call is the
+% model through LiteLLM (PS section 5). TO RE-CHECK AT REPORT LOCK: services, ports, p95 (184 vs 237 ms), see FIGURE-NOTES.md.
+\newcommand{\figSysVtwo}{\begin{tikzpicture}[x=1mm,y=1mm,font=\syfont,text=syInk]
+ \fill[syzc] (0,119.5) rectangle (174,193); \node[sylz] at (3,190.3) {Client: a desktop browser tab};
+ \fill[syza] (0,67) rectangle (82,111); \node[sylz] at (19,108.3) {App: Compose services};
+ \fill[syzd] (0,6) rectangle (82,61); \node[sylz] at (3,58.3) {Data};
+ \fill[syzg] (90,67) rectangle (174,111); \node[sylz] at (93,108.3) {Model gateway: the only way out};
+ \fill[syzh] (90,6) rectangle (174,61); \node[sylz] at (93,58.3) {People};
+ % client
+ \sxBrowser{4}{184.8}{84}{syNavy}\sxcalls
+ \sxKey{94}{184}{72}{1/0,2/6.4,3/12.8,4/19.2,5/25.6,6/32}
+ \icoWatch{98}{138}{syNavy}{1.0}
+ \node[sylb,anchor=west,text width=66mm] at (104.5,138) {Server p95: 184 ms before the model};
+ % app
+ \sxRack{3}{78}{22}{26}{web}{syNavy}\node[sylb,align=center,text width=20mm] at (14,89.5) {Next.js};\sxPort{14}{78}{3000}{syNavy}
+ \sxRack{31}{78}{48}{26}{api: FastAPI}{syNavy}
+ \icoGear{41}{92.5}{syNavy}{0.95}\sxCap{41}{85.2}{Planner}{18}
+ \icoShield{63}{92.5}{syPine}{0.95}\sxCap{63}{85.2}{Verifier}{18}
+ \draw[sxar] (46,92.5)--(57,92.5); \sxPort{65}{78}{8001:8000}{syNavy}
+ \sxRack{3}{68.5}{37}{6.5}{voice\enspace\fsNote{speech in}}{syNavy}\sxRack{42}{68.5}{37}{6.5}{tts\enspace\fsNote{voice out}}{syNavy}
+ % data
+ \sxRack{3}{36}{76}{18}{db: PostgreSQL 16}{syPine}\icoDb{11}{43}{syPine}{0.78}
+ \sxPill{26}{43}{pgvector}{syPine}\node[sylb,anchor=west,text width=38mm] at (38,43) {graph, student state, plans, call log};\sxPort{66}{36}{5433:5432}{syPine}
+ \icoDocs{11}{28.5}{syPine}{0.8}\sxCap{11}{20.5}{Questions}{24}
+ \icoMag{31.5}{28.5}{syPine}{0.85}\sxCap{31.5}{20.5}{Retrieval}{20}
+ \icoDrum{52}{28.5}{syPine}{0.85}\sxCap{52}{20.5}{Call cache}{22}
+ \icoTable{72.5}{28.5}{syPine}{0.8}\sxCap{72.5}{20.5}{Adminer}{20}
+ \sxPort{72.5}{13.5}{8080}{syPine}
+ % gateway
+ \icoFunnel{102}{94}{syInk}{1.0}\sxCap{102}{85}{Model door}{22}
+ \draw[draw=fsInk2,fill=white,line width=0.7pt,rounded corners=0.6mm] (117,88.5) rectangle (139,99.5); \node[font=\syfont\bfseries] at (128,94) {LiteLLM};
+ \sxEgress{140}{154}{94}{syInk}\sxPill{147}{101}{HTTPS}{syInk}
+ \icoCloud{162}{94}{syInk}{1.0}\sxCap{162}{85}{LLM provider}{24}
+ \icoLock{95.2}{74.3}{syInk}{0.75}\node[sylb,anchor=west,text width=72mm] at (100,74.3) {Redact, retry twice, 30 s breaker. No key: template words.};
+ % people
+ \icoPerson{101}{44}{syAmber!80!black}{0.95}\node[sylb,anchor=west,text width=60mm] at (109,44) {\textbf{Review page}\\people check questions before students see them};
+ \icoQueue{102}{24}{syAmber!80!black}{0.9}\node[sylb,anchor=west,text width=58mm] at (111.5,24) {\textbf{Review queue}\\flagged items wait here};
+ % arrows
+ \draw[sxar] (14,124.5)--(14,104); \sxPill{14}{116}{HTTP}{syNavy}
+ \draw[sxar] (65,104)--(65,124.5); \sxPill{65}{116}{SSE}{syNavy}
+ \draw[sxar] (25,91)--(31,91);
+ \draw[sxar] (79,94)--(96.5,94);
+ \draw[sxar] (107,94)--(117,94);
+ \draw[sxar,<->] (40,78)--(40,54); \sxPill{40}{64.5}{SQL}{syPine}
+ \draw[sxad] (90,40)--(79,40);
+ \fsSource{0}{1.5}{174mm}{One Compose project, host ports on 127.0.0.1. Dashed: optional. Numbers follow one Today request.}
+\end{tikzpicture}}
+
+% =================================================================== V1: BLUEPRINT
+\newcommand{\sxbl}{syNavy}
+\newcommand{\sxTT}[1]{{\sxtt\MakeUppercase{#1}}}
+\newcommand{\figSysVone}{\begin{tikzpicture}[x=1mm,y=1mm,font=\syfont,text=syInk,line width=0.4pt]
+ \draw[syNavy,line width=0.5pt] (0,-1) rectangle (174,205); \draw[syNavy,line width=0.3pt] (1.6,0.6) rectangle (172.4,203.4);
+ \foreach \i in {1,...,5}{\draw[syNavy,line width=0.3pt] ({\i*29},203.4)--({\i*29},205) ({\i*29},-1)--({\i*29},0.6);}
+ \node[anchor=north west,inner sep=0,text=syNavy] at (6,201.5) {\sxTT{Plux: one Today request, section view}};
+ \node[anchor=north east,inner sep=0,text=syNavy] at (168,201.5) {\sxTT{web app, 1 compose project}};
+ \draw[syNavy,line width=0.3pt] (4,195.4)--(170,195.4);
+ \sxBrowser{8}{193}{84}{syNavy}\sxcalls
+ \draw[sxhl,<->] (8,126.2)--(92,126.2); \node[fill=white,inner sep=0.6mm,font=\sxtt,text=syNavy] at (50,126.2) {1440 PX CAPTURE};
+ % key as bill of parts
+ \node[anchor=north west,inner sep=0,text=syNavy] at (100,192.6) {\sxTT{Item / what runs}}; \draw[syNavy,line width=0.3pt] (100,188.2)--(168,188.2);
+ \sxKey{100}{187}{58}{1/0,2/5.6,3/11.2,4/21,5/30.8,6/40.6}
+ \foreach \yy in {182,176.5,166.6,156.8,147}{\draw[syNavy!50,line width=0.25pt] (100,\yy)--(168,\yy);}
+ % pipeline row
+ \draw[syNavy,line width=0.3pt,dash pattern=on 2pt off 1.5pt] (4,121)--(170,121);
+ \node[anchor=south east,inner sep=0,text=syNavy] at (168,121.8) {\sxTT{A: request path}};
+ \sxRack{8}{86}{22}{28}{web}{syNavy}\node[sylb,align=center,text width=20mm] at (19,98) {Next.js};\sxPort{19}{86}{3000}{syNavy}
+ \sxRack{38}{84}{66}{30}{api: FastAPI}{syNavy}
+ \icoGear{50}{102.5}{syNavy}{0.95}\sxCap{50}{94.5}{Planner}{18}
+ \icoShield{72}{102.5}{syNavy}{0.95}\sxCap{72}{94.5}{Verifier}{18}
+ \icoWatch{94}{102.5}{syNavy}{0.95}\sxCap{94}{94.2}{p95 184 ms}{20}
+ \draw[sxhl] (57,102.5)--(66,102.5); \sxPort{80}{84}{8000$\to$8001}{syNavy}
+ \draw[draw=syNavy,line width=0.5pt] (112,74) rectangle (168,118); \node[anchor=south west,inner sep=0.2mm,text=syNavy,fill=white] at (114,117) {\sxTT{Gateway}};
+ \icoFunnel{123}{111}{syNavy}{0.9}\node[anchor=west,font=\syfont\bfseries,inner sep=0] at (130,111) {Model door};
+ \draw[draw=syNavy,fill=white,line width=0.5pt] (116,95) rectangle (164,102); \node[font=\syfont\bfseries] at (140,98.5) {LiteLLM};
+ \icoCloud{125}{81.5}{syNavy}{0.95}\node[anchor=west,font=\syfont\bfseries,inner sep=0] at (134,81.5) {LLM provider};
+ \draw[sxhl] (123,106.2)--(123,102); \draw[-{Latex[length=2.4mm]},line width=1.4pt,draw=syNavy] (150,95)--(150,86);
+ \fill[white] (147.6,88)  rectangle (152.4,93.6); \icoLock{150}{90.6}{syNavy}{0.5}\sxPill{158}{90.5}{HTTPS}{syNavy}
+ \sxPill{19}{121}{HTTP}{syNavy}\draw[sxar] (19,125.8)--(19,114);
+ \draw[sxar] (30,100)--(38,100);
+ \draw[sxar] (104,108)--(118,108);
+ \draw[sxar] (87,114)--(87,119.5)--(70,119.5)--(70,126.2) ; \sxPill{87}{119}{SSE}{syNavy}
+ % data row
+ \draw[syNavy,line width=0.3pt,dash pattern=on 2pt off 1.5pt] (4,72)--(170,72);
+ \node[anchor=south west,inner sep=0,text=syNavy] at (6,72.8) {\sxTT{B: stores and checks}};
+ \draw[draw=syNavy,line width=0.5pt] (8,22) rectangle (84,69.5);
+ \sxRack{10}{46}{72}{19}{db: PostgreSQL 16}{syNavy}\icoDb{18}{53}{syNavy}{0.78}
+ \sxPill{33}{53}{pgvector}{syNavy}\node[sylb,anchor=west,text width=36mm] at (45,53) {graph, student state, plans, call log};\sxPort{70}{46}{5432$\to$5433}{syNavy}
+ \icoDocs{19}{34.5}{syNavy}{0.8}\sxCap{19}{27.2}{Bank v60}{20}
+ \icoMag{38}{34.5}{syNavy}{0.85}\sxCap{38}{27.2}{Retrieval}{20}
+ \icoDrum{57}{34.5}{syNavy}{0.85}\sxCap{57}{27.2}{Call cache}{22}
+ \icoTable{75}{34.5}{syNavy}{0.8}\sxCap{75}{27.2}{Adminer}{20}
+ \draw[draw=syAmber!90!black,line width=0.6pt] (90,22) rectangle (168,69.5);
+ \icoPerson{99}{58}{syAmber!80!black}{0.9}\node[sylb,anchor=west,text width=56mm] at (106,58) {\textbf{Review page}\\1,143 items checked};
+ \icoQueue{100}{42}{syAmber!80!black}{0.85}\node[sylb,anchor=west,text width=52mm] at (109,42) {\textbf{Review queue}\\429 of the 1,143};
+ \sxChip{93}{27}{714 gated}{syAmber!80!black}\sxChip{127}{27}{1,143 reviewed}{syAmber!80!black}
+ \draw[sxar,<->] (50,84)--(50,69.5); \sxPill{50}{76.5}{SQL}{syNavy}
+ \draw[sxad] (90,58)--(84,58);
+ % annotation row and title block
+ \sxChip{8}{15}{bank v60: 17,147 questions}{syNavy}\sxChip{62}{15}{422/422 cases}{syNavy}
+ \node[sylb,anchor=west,text width=100mm] at (8,7) {Not decided: host provider, region, GPU, RAM.};
+ \draw[syNavy,line width=0.5pt] (116,2.5) rectangle (168,19); \draw[syNavy,line width=0.3pt] (116,11)--(168,11);
+ \node[anchor=west,inner sep=0,text=syNavy] at (118,15) {\sxTT{Plux today path}}; \node[anchor=west,inner sep=0,text=syNavy] at (118,6.7) {\sxTT{Sheet 1 of 1, v1}};
+\end{tikzpicture}}
+
+% =================================================================== V3: LAYERS
+\newcommand{\sxBand}[6]{% y-bottom y-top fill draw label textcolour
+ \fill[#4!13!white,rounded corners=0.8mm] (0,#1) rectangle (174,#2);
+ \node[rotate=90,text=#4!60!black,font=\syfont\bfseries,inner sep=0] at (6.5,{(#1+#2)/2}) {#5};}
+\newcommand{\figSysVthree}{\begin{tikzpicture}[x=1mm,y=1mm,font=\syfont,text=syInk]
+ \sxTitle{Plux, one Today request: layers}{The request goes down five layers and the answer comes back up. Trust and checks sit under all of them.}
+ \sxBand{129}{193}{syNavy!8}{syNavy}{Experience}{white}
+ \sxBand{96}{123}{syPine!10}{syPine}{Application}{white}
+ \sxBand{63}{90}{fsModel}{fsModel}{Intelligence}{white}
+ \sxBand{30}{57}{syNavy!4}{syNavy!80!black}{Data}{white}
+ \sxBand{0}{24}{syAmber!22}{syAmber!80!black}{Trust}{white}
+ % experience
+ \sxBrowser{20}{190}{74}{syNavy}\sxcalls
+ \sxKey{99}{190}{67}{1/0,2/5.6,3/11.2,4/21,5/30.8,6/40.6}
+ \draw[sxar] (31,131.8)--(31,120) ; \sxPill{31}{126}{HTTP}{syNavy}
+ \draw[sxar] (84,120)--(84,132.5); \sxPill{84}{126}{SSE}{syNavy}
+ % application
+ \sxRack{20}{99}{24}{21}{web}{syPine}\node[sylb,align=center,text width=22mm] at (32,108) {Next.js};\sxPort{32}{99}{3000}{syPine}
+ \sxRack{50}{99}{94}{21}{api: FastAPI}{syPine}
+ \icoGear{60}{108.5}{syPine}{0.85}\node[sylb,anchor=west] at (66,108.5) {\textbf{Planner}};
+ \icoShield{91}{108.5}{syPine}{0.85}\node[sylb,anchor=west] at (97,108.5) {\textbf{Verifier}};
+ \draw[sxar] (80,108.5)--(86.5,108.5); \sxPort{125}{99}{8000$\to$8001}{syPine}
+ \draw[sxar] (44,109.5)--(50,109.5);
+ \icoWatch{152}{112}{syPine}{0.8}\node[sylb,anchor=west,text width=16mm] at (157,110) {\textbf{p95}\\184 ms\\no model};
+ % intelligence
+ \icoMag{28}{81}{syInk}{0.85}\sxCap{28}{73}{Retrieval}{22}
+ \icoFunnel{58}{81}{syInk}{0.9}\sxCap{58}{73}{Model door}{22}
+ \draw[draw=fsInk2,fill=white,line width=0.7pt,rounded corners=0.6mm] (74,77) rectangle (96,85); \node[font=\syfont\bfseries] at (85,81) {LiteLLM};
+ \sxEgress{97}{112}{81}{syInk}\sxPill{104.5}{87.5}{HTTPS}{syInk}
+ \icoCloud{121}{81}{syInk}{0.95}\sxCap{121}{73}{LLM provider}{26}
+ \icoDrum{158}{81}{syInk}{0.85}\sxCap{158}{73}{Call cache}{22}
+ \node[sylb,anchor=west,text width=120mm] at (18,66.6) {Redact, retry twice, breaker 30 s; no key: template wording.};
+ \draw[sxar] (58,99)--(58,86);
+ % data
+ \icoDocs{24}{49}{syNavy}{0.7}\sxCap{24}{41}{Bank v60}{22}\node[sylb,anchor=west,text width=22mm] at (31,49) {17,147\\questions};
+ \icoTable{66}{49}{syNavy}{0.7}\sxCap{66}{41}{Adminer}{22}\sxPort{66}{35.5}{8080}{syNavy}
+ \sxRack{86}{33}{84}{21}{db: PostgreSQL 16}{syNavy}\icoDb{94}{42}{syNavy}{0.72}
+ \sxPill{108}{42}{pgvector}{syNavy}\node[sylb,anchor=west,text width=40mm] at (120,42) {graph, state, plans, call log};\sxPort{150}{33}{5432$\to$5433}{syNavy}
+ \draw[sxar,<->] (140,99)--(140,54); \sxPill{140}{60}{SQL}{syNavy}
+ % trust
+ \icoPerson{22}{12}{syAmber!80!black}{0.85}\node[sylb,anchor=west,text width=46mm] at (28.5,12) {\textbf{Human review}\\1,143 items checked};
+ \icoQueue{80}{12}{syAmber!80!black}{0.85}\node[sylb,anchor=west,text width=34mm] at (89,12) {\textbf{Review queue}\\429 of them};
+ \icoLock{132}{12}{syInk}{0.9}\node[sylb,anchor=west,text width=34mm] at (138.5,12) {\textbf{Privacy}\\one way out};
+ \draw[sxad] (100,24)--(100,30.4);
+ \sxChip{4}{-6.5}{422/422 cases}{syPine}\sxChip{44}{-6.5}{p95 184 ms}{syPine}\sxChip{80}{-6.5}{bank v60}{syNavy}\sxChip{108}{-6.5}{1,143 reviewed}{syAmber!80!black}
+ \node[sylb,anchor=west,text=fsInk2] at (4,-13.5) {Not decided: host provider, region, GPU, RAM.};
+\end{tikzpicture}}

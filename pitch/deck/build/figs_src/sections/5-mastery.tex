@@ -1,0 +1,148 @@
+% 5: Mastery evaluation (15%).
+\section{Mastery}
+\label{sec:mastery}
+\weight{15\%}{mastery evaluation}
+\lede{Finishing a module is not knowing it. A skill is proven only when tested
+answers make it likely, two clean passes agree and one fresh question is right,
+first try, unaided. Then it returns for review before it fades.}
+
+\begin{figure*}[!t]\centering
+\screen{85mm}{walkthrough-s037-05a-arena}{Arena: timed practice and mocks, where proof happens}\hfill
+\screen{85mm}{walkthrough-s037-03f-plan-every-card}{Every card: proven, in progress, shaky, not started}
+\caption{Where students earn proof, and where they see it.}
+\label{fig:arenashots}
+\end{figure*}
+
+\subsection{A short placement}
+A new student takes a short diagnostic: at most eight placement questions across at most four
+subjects. For each subject Plux keeps a posterior over ability on an 81-point
+grid and models a right answer as
+\begin{equation}
+\Pr(\text{right}\mid\theta)=c_f+(1-c_f)\,\sigma\bigl(a(\theta-b)\bigr),
+\end{equation}
+with a guessing floor $c_f$ set by the format. Each step asks the most
+informative question on a new topic. A subject stops after two agreeing answers
+or three that disagree. A student can also \emph{prove} a named strength with
+three live questions (Figure~\ref{fig:proveit}). These move the estimate, but on
+their own they never count as proof.
+
+\begin{figure}[!tb]
+\fig{\alProveIt}
+\caption{Three onboarding answers lift the estimate by 0.09 to 0.13, and re-plan.}
+\label{fig:proveit}
+\end{figure}
+
+\subsection{Mastery criteria: when is a skill proven?}
+Every question has a difficulty $b$ on one IRT scale, and the student has an
+ability $\theta$ on each skill. Plux keeps a Bayesian posterior over $\theta$
+(B1PL: a one-parameter IRT model on a 221-point grid, prior $\mathcal N(0,1.5^2)$).
+Each answer enters as graded credit $y\in[0,1]$ with weight $w$, so the update is
+\begin{equation}
+p(\theta)\;\propto\;p(\theta)\,\sigma(\theta-b)^{w y}\,\bigl(1-\sigma(\theta-b)\bigr)^{w(1-y)} .
+\end{equation}
+Help lowers credit, never points. A hint multiplies it by 0.7, an extra attempt
+by 0.5 and a changed answer by 0.85. A reveal gives $y=0$ at half weight; very fast
+right answers and repeats count half. The posterior relaxes to the prior with a
+30-day half-life. A skill is \emph{proven} when
+\begin{equation}
+\Pr\!\bigl[\sigma(\theta-\bar b)\ge 0.70\bigr]\ge 0.80,
+\end{equation}
+(80\% sure of at least 70\% right on a typical question), \emph{and} two clean
+first-try passes from two question families, \emph{and} one fresh held-out
+question right first try, unaided (Figure~\ref{fig:mastery}). \emph{Advanced
+proven} asks the same at the hard band with 90\% certainty, plus two hard
+questions unaided, one timed or in a mock.
+
+\begin{figure*}[!t]
+\fig{\crMastery}
+\caption{Proof needs a likely ability, two clean passes and one fresh unaided answer.}
+\label{fig:mastery}
+\end{figure*}
+
+\paragraph{Why this rule} We replayed rules on four public datasets, scoring a
+proof by the next three new questions. On DBE-KT22 \cite{dbekt22} (1,261
+students), B1PL proofs failed 3.3\% of the time, against 7.1\% for
+``completed'' and 7.5\% for the old score rule. On CodeBench (748 students) it was
+13.7\% against 37.0\%.
+
+\subsection{The next question}
+Every question is picked by IRT's chance of a first-try right answer. Practice
+aims at 70\%. Among questions near that, the least-answered one goes first,
+which helps calibration. Difficulties start from the authored 1 to 10 and recalibrate
+nightly. On DBE-KT22 the tuned model scores log loss 0.4291 against 0.4402 for
+our earlier opener (Figure~\ref{fig:logloss}).
+
+\begin{figure}[!tb]
+\fig{\stLogloss}
+\caption{Lower is better: the shipped models against the alternatives, on real answers.}
+\label{fig:logloss}
+\end{figure}
+
+\subsection{Reviews before it fades}
+Each proven skill gets a review card under FSRS-7, a line-for-line port of
+fsrs-rs v7 \cite{fsrs7} matching its reference to $10^{-11}$, due when predicted
+recall reaches 90\% (Figure~\ref{fig:forget}). Spacing is one of the
+best-supported results in learning research \cite{cepeda2006}. A missed review is
+settled by one fresh question: a pass keeps the skill, a second miss returns it
+to practice.
+
+\begin{figure*}[!t]
+\fig{\figFsrsSaw}
+\caption{One card under the shipped FSRS-7 code; every point is computed, none typed.}
+\label{fig:forget}
+\end{figure*}
+
+A nightly refit of the FSRS weights runs only with 1,000 reviews or more, and
+keeps new weights only if they beat the current ones on held-out students
+(Table~\ref{tab:loop}). On DBE-KT22, where students forget little, a
+flat guess scores 0.5442 and FSRS-7 0.5508, which is why the refit has a guard.
+
+\subsection{The core loop, step by step}
+Every answer runs through the same fixed order, all in code
+(Table~\ref{tab:loop}).
+
+\textbf{Rapid guesses are set aside.} A first try under 15\% of the expected
+time (2-second floor) counts as a guess if wrong, or right where guessing is
+plausible, and moves nothing. Flagged code-practice answers were right 17.0\%
+of the time, against 70.2\% for the rest.
+
+\textbf{Ability starts from the learner.} A new skill starts at the student's
+other skills, then updates in up to three damped steps capped at 0.6.
+
+\textbf{Stuck skills get flagged.} Five practice answers with at most one
+first-try right in the last four and a gain under 0.05 flag a skill stuck. Plux
+offers 8 to 15 minutes of material, weak prerequisite first; moving on cost
+proofs in simulation.
+
+\begin{table}[!tb]
+\caption{Core-loop settings, as shipped.}
+\label{tab:loop}
+\begin{tabularx}{\columnwidth}{@{}Y r@{}}
+\toprule
+\thead{Setting} & \thead{Value} \\
+\midrule
+Practice target, first-try chance & 70\% \\
+Proof: chance above 70\% & 0.80 or more \\
+Review target recall & 90\% \\
+Hint, reveal weight on evidence & 0.7, 0.5 \\
+Refit: reviews, held out, margin & 1,000, 25\%, 0.002 \\
+Nightly batch & after 03:00 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Question generation and grading}
+Question generation is offline, beside past papers and tutorials. A generated
+item passes code checks first (one valid key, spans matching the note, a numeric
+key that recomputes, no leak, no personal data, an allowed licence, no near
+duplicate). Then a model answers it blind, a judge reviews it, and code counts
+the votes. Only verified or reviewed items go live. Grading is done in code, against a key
+that neither the client nor the model sees before the student answers.
+
+\paragraph{In simulation} On 300 simulated learners over 30 days, the loop
+falsely proved 2.1\% of skills (95\% interval 0.6 to 4.1) and caught 90.3\% of
+real masters in a median of 7 questions. A score-only rule falsely proved
+6.7\%.
+
+\open{False proofs on our own students' answers, and agreement of the question
+judge with human labels, need real use. Both are wired to be logged.}

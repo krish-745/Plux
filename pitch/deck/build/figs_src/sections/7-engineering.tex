@@ -1,0 +1,94 @@
+% 7: Engineering (10%).
+\section{Engineering}
+\label{sec:eng}
+\weight{10\%}{engineering}
+\lede{One command starts everything, one database holds everything, and one
+door is the only way out to a model. When that door is shut, Plux still plans,
+grades and shows the next step. Only the wording is lost.}
+
+\subsection{Architecture and core models}
+\texttt{docker compose up} starts everything on linux/amd64 with no GPU
+(Figure~\ref{fig:system}). PostgreSQL 16 with pgvector is the only store. A
+FastAPI service holds the planner and verifier, the learning engine, the agent
+and the \emph{model door}, the one module allowed to call a model. The Next.js
+app serves the student, and Adminer and an admin page handle data control. Text
+to speech runs on CPU inside the network. Seed data ships as plain files with
+precomputed embeddings, and a reset restores it.
+
+\paragraph{Datastores} One database, about 115 tables in eight groups
+(Figure~\ref{fig:agent}): graph and notes, vectors, the bank, the learner
+engine, agent memory, conversations and tool calls, plans and calendar, and
+every model call with its cache.
+
+\paragraph{Data flow} Sources are parsed into the graph, and each fact keeps
+its source. Answers, grades and claims become evidence that recomputes each
+skill. The planner builds and verifies the plan from the profile, the goal and
+the graph, and the agent explains it. An admin or database edit triggers re-processing, which is
+how Adobe's eight cases run (Section~\ref{sec:adapt}).
+
+\subsection{The LLM versus deterministic split}
+Anything that must be right every time, or identical on a re-run, is
+deterministic code. Anything that needs language goes to the model (Figure~\ref{fig:whodecides},
+Table~\ref{tab:split}). Rules are exact, mastery must be auditable, and grading
+must not be persuadable. A free-text plan request makes three model calls, each
+checked. With no model it makes none and gives the same plan.
+
+
+\begin{table}[!tb]
+\caption{What the model does and what code decides.}
+\label{tab:split}
+\begin{tabularx}{\columnwidth}{@{}Y Y@{}}
+\toprule
+\thead{Model} & \thead{Code} \\
+\midrule
+Conversation, lessons, hints & Credits, prerequisites, eligibility, hours \\
+Free text to schema fields & Field checks, one retry, a clarifying question \\
+Proposing a change & Staged writes; the student's Approve \\
+Offline question drafts & Item checks; vote counting \\
+Summaries, memory suggestions & Summary caps; the memory gate \\
+& Placement, grading, mastery, reviews \\
+& Planning, verification, conflict repair \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{When things fail}
+The door retries rate limits, timeouts and provider errors at most twice,
+honouring \texttt{Retry-After}, within 12 seconds for a waited-on call and 60
+for background work. A breaker opens for 30 seconds after five provider
+failures in a minute, sending calls straight to the code fallback. Templates
+answer while planning and grading carry on. Embeddings past 2.5 seconds fall
+back to word matching. Writes apply only after checks, so a slow turn never
+leaves half a change.
+
+\subsection{Safety, privacy and prompt injection}
+Against prompt injection, student and retrieved text is treated as data, tools
+are allow-listed per lane, and turns with untyped text lose their write tools. Before any
+provider call, redaction replaces emails, phones, roll numbers, keys and a
+stated name with placeholders. The only outbound call is the model provider,
+through LiteLLM; the one paid service is that API, an OpenAI chat model and
+embeddings via OpenRouter, configured from the environment.
+
+\subsection{Speed, cost and re-runs}
+The same state gives the same plan. The plan hash is identical on every re-run, and 27
+route snapshots were unchanged across the last engine merge. Cost is bounded by
+low reasoning effort, per-call token caps, a daily ceiling of 500 model and
+5,000 embedding calls, and precomputed embeddings. Latency on the latest smoke
+run: professor p95 237 ms, agent p95 417 ms to first event.
+
+\open{Cost per student, latency at scale and a prompt injection run against the
+real model are not measured. A per-student token budget is designed but not yet
+enforced.}
+
+\subsection{Scalability}
+The API is stateless beyond rebuildable caches, so workers can share one
+database. The planner, the heaviest step, solves one student under a time limit
+and reports a timeout, never a partial plan. Nightly jobs take a lock, so they
+run once however many workers start.
+
+\subsection{Design decisions and trade-offs}
+A stricter proof rule costs more questions, but a false ``proven'' costs
+more than that. Stacking credits would reach goals sooner, but
+overloaded plans get dropped. Skill-level mastery is precise and counts across
+courses, at the price of many more items. Code gives up flexible wording and the
+model gives up certainty, so we put each where its cost hurts least.

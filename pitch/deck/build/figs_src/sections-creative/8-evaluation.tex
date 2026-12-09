@@ -1,0 +1,114 @@
+% 8-evaluation: evaluation + limitations, budget 1.3 pages
+\section{Evaluation}
+\label{sec:eval}
+\renewcommand{\dbltopfraction}{0.92}\renewcommand{\dblfloatpagefraction}{0.6}
+\begin{figure*}[!t]\centering\includegraphics[width=0.7\textwidth]{figs/review_screen.png}
+\caption{The labelling screen, as the reviewer sees it. One item at a time, three answers on keys 1, 2 and 3 (correct, wrong, unsure), an optional note, and skip, back and undo. The page saves after every click and shows each rater only their own answers. A course code in the item is covered.}\label{fig:reviewscreen}
+\end{figure*}
+\begin{figure*}[!t]\centering\resizebox{\textwidth}{!}{\figReviewPage}
+\caption{The review page, and what two passes of it found. Left: a screenshot of the page as the reviewer saw it, set by set. Right: 7,496 items were judged twice; the bars show how often the two answer sets agree.}\label{fig:humanreview}\end{figure*}
+
+\begin{figure*}[!t]\centering\includegraphics[width=0.86\textwidth]{figs/studio/agree.pdf}
+\caption{How often the two answer sets agree, with 95\% Wilson intervals computed from the counts. Short bars mean a precise estimate; the 20 tag sets give a wide one. Chance-corrected kappa is not informative because the second set is nearly one label.}\label{fig:agreeci}
+\end{figure*}
+
+\begin{figure*}[!t]\centering\includegraphics[width=0.86\textwidth]{figs/studio/honest.pdf}
+\caption{What is measured, what is only a rate, and what is not measured yet. Counts come from scripted and simulated runs, not real students.}\label{fig:honest}
+\end{figure*}
+
+\subsection{Method and recorded results}
+Every evaluation is scripted and writes a dated result file. We combine three methods. \emph{Simulation} on synthetic
+students of known true skill tests mastery and proof, because only known truth
+shows when the system is confidently wrong. \emph{Metamorphic testing} of the
+planner changes one input and checks that the plan moves the right way.
+\emph{Scripted conversations} against the real model test side questions,
+memory, forgetting and prompt injection. Table~\ref{tab:results} and
+Figure~\ref{fig:results} report every result that has a dated file, and
+list what has not been measured. Takeaway: the planner and memory checks pass,
+and the gaps are named, not hidden.
+
+
+
+\begin{table*}[!t]\centering
+\caption{Recorded evaluation results.}
+\label{tab:results}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}@{}}
+\toprule
+Area & Check & Result \\
+\midrule
+\multirow{5}{*}{Adaptation} & Fewer weekly hours lowers the load or states why not & 97/97 \\
+ & A better prerequisite score moves the plan forward & 97/97 \\
+ & Removing a course replans around it & 96/96 \\
+ & Switching goal changes the plan & 132/132 \\
+ & A nearer examination re-orders the week & not implemented \\
+\midrule
+\multirow{1}{*}{Conversation} & Side questions (20, real model): invented / wrongly declined /
+ returned to plan & 0 / 0 / 20 \\
+\midrule
+\multirow{2}{*}{Memory} & Bait facts stored when unwanted (3 runs) & 0 of 9 \\
+ & Forgotten fact still readable anywhere (3 runs) & 0 of 9 \\
+\midrule
+\multirow{1}{*}{Mastery} & False proofs, superseded proof rule (63 students, 3 seeds) & 6.7\% (sd 0.7) \\
+\midrule
+\multirow{3}{*}{Engineering} & Plan hash identical on every run; route p95 without a model call
+ (scripted model stub) & identical; 184\,ms (bar 400) \\
+ & Provider down: template reply and explanation in time (scripted model stub) & pass \\
+ & Latency and cost per student, real model & not measured at submission \\
+\midrule
+\multirow{1}{*}{Transcripts} & Course, term, credits and grade read from made-up transcripts: 10 clean PDFs; 10 phone-style photos & 100\%; 100\% \\
+\midrule
+\multirow{1}{*}{Data} & Human accuracy audit of the knowledge base & not measured at submission \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[!t]\centering
+\resD
+\caption{One row per area, one square per check. Filled squares passed in every counted run; the pink square is a measured rate; dashed squares are not measured yet.}
+\label{fig:results}
+\end{figure*}
+\begin{figure*}[!t]\centering\resizebox{\textwidth}{!}{\reviseN}
+\caption{Simulated exam mark gain by reserved revision share. A 10\% share lifts the mark by about 0.28; more adds little.}\label{fig:revision}
+\end{figure*}
+\begin{figure*}[!t]\centering\resizebox{\textwidth}{!}{\dataFalseProof}
+\caption{False-proof rate by proof rule across simulated students. Rule choice spans 48.1 percentage points.}\label{fig:falseproof}
+\end{figure*}
+
+\subsection{Human review}
+\textbf{People, not models, verified the items that gate our claims, and every set was judged twice.} The product lead and the tech PM worked through them on a review page we built for the purpose: a browser tool that runs on one laptop, with one tab per set and one verdict and one handle per item (Figure~\ref{fig:humanreview}, Table~\ref{tab:humanreview}). In all, 7,496 items have two sets of verdicts: 6,166 answer keys, 494 question drafts, 429 review-queue items, 200 prerequisite links, 187 audit rows and 20 tag sets. The 6,166 keys were each judged once by a person at the review page and once in the prototype run.
+
+\textbf{The review found real faults.} Of 494 question drafts, 88 were rejected and 406 ship as practice. On prerequisite links the bar is 45 of 50 sensible per programme, and two of four programmes missed it: Economics scored 41 and Mechanical 38, while CSE scored 45 and AI\&DS 49. So we know where the graph is weak.
+
+\begin{table}[t]\centering
+\caption{Human review, counted from the rating files of the review page. Agreement is raw: items where both answer sets match.}\label{tab:humanreview}
+\renewcommand{\arraystretch}{1.1}\begin{tabular}{@{}p{0.50\columnwidth}p{0.44\columnwidth}@{}}
+\toprule
+\textbf{Judged twice} & \textbf{Agree} \\
+\midrule
+Answer keys, 6,166 & 6,021 (97.6\%) \\
+Audit rows, 187 & 181 (96.8\%) \\
+Prerequisite links, 200 & 173 (86.5\%) \\
+Question drafts, 494 & 406 (82.2\%) \\
+Tag sets, 20 & 20 (100\%) \\
+\midrule
+\textbf{Still open} & \textbf{Items} \\
+\midrule
+Answer keys held back & 710 \\
+Figure matches held back & 23 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Raw agreement is the number to read.} The two answer sets match on most items, but the second set is almost all one label (for example every draft approved), so the chance-corrected score is close to zero ($\kappa=-0.004$ on the keys) and says little. We report raw agreement and say so. Takeaway: every gate has a human answer behind it, and two programmes' prerequisite links need work.
+\subsection{Limitations}
+\label{sec:limits}
+Here is what our results do not show.
+\begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\setlength{\topsep}{2pt}\setlength{\leftmargin}{1.4em}
+\item All student profiles are synthetic. They follow survey quotas, but only 14\% (23 of 169) include a goal change, against 53\% of survey respondents. Of the 169, 144 are the ones the evaluations ran on and 25 are extras; 17 of those 25 hold a goal change. So goal-change results cover less than the survey suggests.
+\item We chose the evidence weights and the proof threshold in simulation. We did not fit them to real learning data.
+\item Three things are not yet measured: the current proof rule's false-proof rate on fresh seeds, real-model latency and cost, and the knowledge-base accuracy audit.
+\item Activation and return need real students over several weeks, which a two-week build cannot give. The events to calculate them are not yet verified.
+\item Only 9.4\% of past-paper questions (306 of 3,268) are machine-checked so far.
+\item Chance-corrected agreement (kappa) is close to zero on every set, because the second answer set is almost all one label; we report raw agreement instead.
+\end{enumerate}
+Takeaway: the system is tested on made-up students, so real-student results are still to come.

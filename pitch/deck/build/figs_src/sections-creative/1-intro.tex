@@ -1,0 +1,198 @@
+% 1-intro: Product Thinking (15%), budget 2.8 pages
+\section{Introduction}
+\label{sec:intro}
+
+The strongest result first: on 132 synthetic students, Plux's planner adapted
+correctly in all 422 test cases, and every plan it shows has passed an
+independent rule check. The need is clear: in our survey, 64 of 92
+students (70\%) dropped a study plan last semester, and 78\% already study with
+AI chat tools that know nothing of their programme's rules. An engineering
+undergraduate makes dozens of consequential choices with little support, such as
+which electives to take and whether a minor is worth its credits. Advice comes
+from seniors, usually late, and self-study tends to stop when examinations
+begin. Table~\ref{tab:glance} shows what Plux delivers at a glance.
+
+\begin{inl}\captionof{table}{What Plux delivers, with the evidence for each claim (details in Sections 3 to 8).}\label{tab:glance}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.42\columnwidth}>{\raggedright\arraybackslash}p{0.51\columnwidth}@{}}\toprule
+Advantage over a chat assistant & Evidence \\ \midrule
+Plans obey every rule; a failing plan is never shown & independent verifier; 422 of 422 adaptation cases pass \\
+Only real courses and facts & hashed sources; 0 of 20 side questions invented \\
+Mastery proved by tests & two-family proof rule; false proofs 6.7\% in simulation \\
+Remembers, and forgets on request & 0 of 9 unwanted facts stored or leaked \\
+Works when the model is down & route p95 184 ms without a model call; template fallback tested \\\bottomrule
+\end{tabular}
+\end{inl}
+
+We present \textbf{Plux}, a personalised learning buddy built on one idea:
+\emph{learn anywhere, prove here}. Plux does not compete with external courses.
+It keeps one semester plan that is valid for the student's programme, teaches the
+next useful skill, measures what the student can demonstrably do, and revises the
+plan when the evidence or the goal changes (Figure~\ref{fig:teaser}). The central
+design decision is a strict division of labour: \emph{the language model
+proposes and deterministic code decides}. Plans, eligibility, grading, mastery
+and memory updates give the same answer on every run; the model reads free
+text, explains decisions and holds the conversation. We contribute (1) a
+reliability-weighted evidence model, where self-reports and grades only set
+priors and tested answers drive a Beta belief per skill
+(Section~\ref{sec:pers}); (2) a solve-then-verify planner that states every
+academic rule as a named constraint group, re-checks each plan independently and
+answers impossible requests with the nearest valid alternative
+(Sections~\ref{sec:pers} and~\ref{sec:adapt}); (3) a conservative mastery rule,
+with clean passes from two question families and then one fresh unaided answer,
+and review scheduling tested in simulation against students whose true skill is
+known (Section~\ref{sec:mastery}); and (4) a knowledge base of four programmes
+whose every fact traces to a hashed source (Section~\ref{sec:data}).
+
+\subsection{Users and survey findings}
+Our users are undergraduate engineering students from the first to the final
+year who want a goal-directed plan and evidence of skill, not another content
+library. The survey that sized their needs is described in
+Section~\ref{sec:research}: 97 responses, 92 with consent, anonymous and
+opt-in. Five findings shaped the product (counts in Table~\ref{tab:survey}).
+
+\begin{inl}\lnDrop
+\captionof{figure}{Seven in ten students dropped a study plan last semester: 64 of 92, 34 once and 30 twice or more.}\label{fig:bridge}
+\end{inl}
+
+\emph{Goals move.} 53\% had changed their main goal at least once (27 once, 22
+twice or more), so Plux treats the goal as a revisable input. \emph{Plans are
+abandoned.} 70\% dropped a plan, so a plan must survive a bad week and Plux
+replans rather than reminds. \emph{Students rarely practise under test
+conditions.} 63\% had taken no mock test or timed set in three months and 36\%
+had done nothing towards their goal, so Plux turns each goal into small, timed
+proofs. \emph{AI tools are already the default.} 78\% study with chat assistants
+and 68\% with video (Figure~\ref{fig:tools}), while 78\% have never completed an
+online course; the buddy must beat a chatbot on what a chatbot cannot know, the
+programme's rules and the student's proven skills. \emph{Interest and strength
+diverge.} 52\% had been pushed towards a strength outside their interests, so
+Plux weighs stated interest against tested evidence explicitly
+(Section~\ref{sec:adapt}). The most common goals were software (29 of 92), AI
+and data (19) and undecided (10).
+
+\begin{inl}\lnTools
+\captionof{figure}{AI chat tools lead coaching by 70 points. Tools students use to study (survey Q21, 92 responses, several answers allowed; groups are ours).}\label{fig:tools}
+\end{inl}
+
+\begin{inl}
+\captionof{table}{Survey findings used in design (92 consenting responses).}
+\label{tab:survey}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.64\columnwidth}p{0.09\columnwidth}rr@{}}
+\toprule
+Finding & Q & $n$ & \% \\
+\midrule
+Changed main goal at least once & Q9 & 49 & 53 \\
+Dropped a plan last semester & Q15 & 64 & 70 \\
+No mock test in 3 months & Q16 & 58 & 63 \\
+Nothing done for goal in 3 months & Q10 & 33 & 36 \\
+Study with AI chat tools & Q21 & 72 & 78 \\
+Never finished an online course & Q20 & 72 & 78 \\
+Pushed off their own interests & Q13 & 48 & 52 \\
+Elective chosen for easy grading & Q19 & 33 & 36 \\
+Unsure of the minor rules & Q18 & 26 & 28 \\
+Study 0 to 2 hours a week & Q14 & 25 & 27 \\
+\bottomrule
+\end{tabular}
+\end{inl}
+
+Only 11\% gave interest as the reason for their last open elective, against 36\%
+for easy grading, so Plux shows what an elective leads to before the choice.
+With 28\% unsure of the minor rules and 16\% not eligible, eligibility is
+computed and explained. With 27\% studying zero to two hours a week outside
+class, a weekly plan may not ask for much. These shares describe our sample (one
+institute, self-selected, 36\% second and 39\% third year); we do not generalise
+them.
+
+Three fictional personas from the survey and interviews anchor every design
+review (Table~\ref{tab:personas}); the 169 synthetic profiles of
+Section~\ref{sec:data} extend them to 13 goal types and edge cases.
+
+\begin{inl}
+\captionof{table}{Personas (fictional).}
+\label{tab:personas}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.19\columnwidth}>{\raggedright\arraybackslash}p{0.33\columnwidth}>{\raggedright\arraybackslash}p{0.40\columnwidth}@{}}
+\toprule
+Persona & Situation & What Plux must do \\
+\midrule
+Riya, Mech., yr 2 & Wants software; grades are in another field & Weigh interest against tested skill; route via electives and a minor \\
+Kabir, CS, yr 3 & Clear goal, little time & Skip what he knows; fit his weekly hours \\
+Meher, CS, yr 1 & Undecided; explores & Ask questions; keep options open; avoid wasted credits \\
+\bottomrule
+\end{tabular}
+\end{inl}
+
+\textbf{Takeaway.} Students change goals, drop plans and turn to chatbots, so
+Plux must replan, prove skill and know the programme.
+
+\subsection{Requirements and acceptance criteria}
+We ranked each requirement by two questions: would a failure cost the student's
+trust, and does the problem statement require it? \emph{Must}
+requirements break the product or the brief when they fail; \emph{should}
+requirements make Plux better than a general assistant; \emph{could}
+requirements are refinements (Figure~\ref{fig:moscow}). Each has one acceptance
+criterion that an automated test or evaluation can check, and
+Table~\ref{tab:req} reports its status without rounding untested items up.
+On the Kano scale we expect valid plans and real courses to be basic
+expectations, which dissatisfy when missing, adapting to change and a short
+placement to be performance features, and a fast first proof and side questions
+to delight (Figure~\ref{fig:kano}); these placements are hypotheses we still have to test with
+learners.
+
+\begin{figure*}[!t]\centering\resizebox{\textwidth}{!}{\kanoN}
+\caption{Kano view of the planned features: basic expectations, performance features and delighters. Placements are hypotheses to test with learners.}\label{fig:kano}
+\end{figure*}
+
+\begin{figure*}[!t]\centering\resizebox{\textwidth}{!}{\moscowN}
+\caption{Six requirements are musts: each breaks the promise to the student if it is missing. Requirements by priority (Must, Should, Could); details in Table~\ref{tab:req}.}\label{fig:moscow}
+\end{figure*}
+
+\begin{table*}[!t]\centering
+\caption{Prioritised requirements, acceptance criteria, the evidence that motivates them and status at
+submission. Q numbers refer to the survey (Table~\ref{tab:survey}).}
+\label{tab:req}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.065\textwidth}>{\raggedright\arraybackslash}p{0.135\textwidth}>{\raggedright\arraybackslash}p{0.35\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}@{}}
+\toprule
+Pri. & Requirement & Acceptance criterion & Basis & Status \\
+\midrule
+Must & Valid plans & 100\% of plans pass the independent verifier; a rejected plan is never stored & Brief; 28\% unsure of minor rules (Q18) & Enforced \\
+Must & Only real courses & Every course in a plan or reply exists in the knowledge base and is cited by code & Brief; 36\% chose electives for easy grading (Q19) & Reply checks \\
+Must & Plans adapt & Fewer hours, a better prerequisite score, a removed course or a new goal each move the plan as expected & 53\% changed goal (Q9); 70\% dropped a plan (Q15) & 422/422 (Sec.~\ref{sec:eval}) \\
+Must & Honest refusals & An infeasible request returns the blocking rule and a verified nearest alternative & Brief; 52\% pushed off their interests (Q13) & Enforced \\
+Must & Mastery from tests & No self-report or practice tap alone can prove a skill & 63\% no timed practice (Q16) & Enforced \\
+Must & Memory & Facts persist; unwanted facts are not stored; a forget leaves no trace & Brief; 70\% dropped a plan (Q15) & 0/9 stored, 0/9 leaks \\
+Should & Short placement & At most 12 questions & 27\% study 0 to 2 hours a week (Q14) & Capped at 8 \\
+Should & Side questions & Answered from notes or declined, then back to the plan & 78\% use AI chat tools (Q21) & 0 invented; 20/20 returned \\
+Should & Fast first proof & First proven skill within 10 minutes & 36\% did nothing towards goal (Q10) & Untested \\
+Should & Graceful failure & A model timeout never surfaces as an error & Brief & Fallbacks \\
+Should & Same plan twice & Same state yields the same plan & Brief & Same hash, model off \\
+Could & Speed & First lesson in $\approx$3\,s; a plan in $\approx$10\,s & Brief & p95 184\,ms, no model; real model unmeasured \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\textbf{Takeaway.} Six musts guard trust; two of the twelve criteria are
+untested or unmeasured and we say so in the table.
+
+\subsection{Success metrics}
+We measure whether students reach their goals with proven skills, not time spent
+in the app. Four metrics lead. \emph{Activation} is the share of new students
+whose first proven skill is logged within ten minutes of sign-up; the target is
+every student, checked by a scripted run of the placement questions and one
+proof. \emph{Plan validity} is the share of displayed plans that the
+independent verifier passes, with a threshold of 100\%, because one invalid plan
+costs trust; the verifier result is stored with each plan, so the metric is a
+count. \emph{Honest mastery} is the false proof rate, the share of skills marked
+proven that a simulated student of known true skill does not hold, with a
+ceiling of 5\%. Our simulated baseline is 6.7\% (0.0666, standard deviation
+0.0071 over three seeds, 63 students), above the ceiling, so we report the metric
+as not yet met and the proof rule as the lever to tune
+(Section~\ref{sec:mastery}). \emph{Return} is a student who comes back the
+following week and is remembered, tested by replaying a second session against
+stored memory. A fifth check, grading agreement between the code grader and a
+reference grading (10 of 10 required), is untested. Engineering metrics sit
+beneath these (Section~\ref{sec:eng}); the protocol is in
+Section~\ref{sec:eval}. The events needed to calculate activation and return
+have not been verified.
+
+\textbf{Takeaway.} Plan validity is a simple count over stored plans; honest
+mastery is the metric we have not yet met.

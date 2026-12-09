@@ -1,0 +1,87 @@
+% 1b-research: research methods and product frameworks (Product Thinking), budget 1.5 pages
+\section{Research methods and product frameworks}
+\label{sec:research}
+
+We used a mixed-methods design: qualitative interviews to find what hurts,
+a survey to size it, and a task-based usefulness check to test the build
+(Figure~\ref{fig:research}). Each stage follows the Double Diamond
+(discover, define, develop, deliver), and each hands the next stage counts, never
+raw answers; no transcript or individual response is included.
+
+\begin{figure*}[t]\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\normalsize,
+ box/.style={draw=black!60,rounded corners=2pt,fill=black!4,align=center,minimum height=1.05cm,text width=3.1cm},
+ arr/.style={-{Stealth},thick,black!60}]
+\node[box] (a) at (0,0) {\textbf{Discover}\\ 30 interviews, 2 rounds};
+\node[box] (b) at (3.9,0) {\textbf{Define}\\ 19 coded pains, ICP, personas};
+\node[box] (c) at (7.8,0) {\textbf{Size}\\ survey, 92 consents};
+\node[box] (d) at (11.7,0) {\textbf{Develop}\\ scope, loop, 169 profiles};
+\node[box] (e) at (15.6,0) {\textbf{Deliver and test}\\ usefulness check, evals};
+\foreach \p/\q in {a/b,b/c,c/d,d/e}{\draw[arr](\p)--(\q);}
+\draw[arr,dashed] (e.south) -- ++(0,-0.7) -| node[pos=0.25,above]{findings revise scope and requirements} (b.south);
+\end{tikzpicture}
+\caption{Research design. Dashed arrow: results of testing feed back into the problem definition.}
+\label{fig:research}
+\end{figure*}
+
+\subsection{Pre-product interviews}
+\begin{figure*}[!t]\centering\resizebox{\textwidth}{!}{\painBars}
+\caption{Pain patterns from 30 interviews in two rounds. Bars count students who raised a topic, not prevalence.}\label{fig:pain}
+\end{figure*}
+
+Thirty semi-structured interviews in two rounds (20 and 10), run before any
+design was fixed, asked students what they had done towards their goal,
+what they did when stuck, and how they checked they had learned something.
+We coded them thematically into 19 pain patterns (P1 to P19) and counted
+students per pattern, keeping only counts. The patterns with most
+design weight were: goals move (10 changed goal since joining, P3); practice
+stops when the week fills (P1); almost nobody takes a mock test (0 of 7 asked in
+round one, P6); AI is the first tutor and it disappoints (7 of 10 in round two,
+P9); and real progress happens off-system (23 described work no course or app
+records, P8). Nine of thirty were branch switchers, which is why switching
+branch is a persona and not an edge case. The interviews also set the goal
+families we build deeply: software (12 of 30), quant (8) and founder (4).
+Counts are of students who raised a topic, not of everyone asked, so we read
+them as signals of what exists, not as prevalence.
+
+\subsection{Survey}
+The survey (Section~\ref{sec:intro}, Table~\ref{tab:survey}) tested whether the
+interview patterns held at larger scale. It did for the main ones: 53\% had
+changed goal and 70\% had dropped a plan, against 10 of 30 interviewees who changed goal and 9 of 10 in round two who had
+dropped something they started. We also used its marginals as the targets that
+the synthetic profile set must match (Section~\ref{sec:data}), a check that
+ties research to the test data.
+
+\subsection{Frameworks and how they shaped the design}
+Table~\ref{tab:frameworks} maps each framework to the decision it informed. We
+treat them as lenses for argument, not as proof; each decision also
+rests on the evidence above.
+
+\begin{table}[t]\centering
+\caption{Frameworks and the design decision each informed.}
+\label{tab:frameworks}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\columnwidth}>{\raggedright\arraybackslash}p{0.65\columnwidth}@{}}
+\toprule
+Framework & Decision \\
+\midrule
+Jobs to be done & Job: ``help me reach a goal that may change, with proof I can do it''; sets goal-first plans over course catalogues \\
+Ideal customer profile & Core-branch and switcher students aiming at tech first, then other goals \\
+Personas and journeys & Three fixed personas anchor every design review \\
+Self-determination theory & Student override and interest weighting (autonomy); small timed proofs (competence) \\
+Behaviour change (capability, opportunity, motivation) & Replan instead of remind: the barrier is opportunity (a full week), not knowledge \\
+Spaced retrieval & Review schedule in Section~\ref{sec:mastery} \\
+Nielsen heuristics & Visibility and explanation: every recommendation shows its reason \\
+North-star metric & Proofs that survive their first review, per active student-week \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Post-product testing and feedback}
+A 20-minute, four-task usefulness check with five to eight consenting adults
+tests the build: choose a goal and find a first plan; find why a recommendation
+fits; finish a practice check and find the next action; cut the time budget and
+find the revised plan. Each task is scored as done without help, with help or
+not done, and five statements are rated from 1 to 5. Only batch totals are
+kept, and totals under five are not shown. Task success and ratings have not been measured at submission.
+We chose this over a single satisfaction score because tasks show whether
+the plan, reason, practice and replan steps work, which is what the rubric asks.

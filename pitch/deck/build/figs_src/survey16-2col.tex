@@ -1,0 +1,735 @@
+% Student evidence summary v11: editorial redesign on the Plux palette. Build from report-src:
+%   tectonic --outdir build/survey11 survey11-2col.tex
+% Survey counts: ops/insights/I-508-student-survey-counts.md (92 included answers).
+% Interview counts: docs/prd_v2/research/01_users_psychology.md section 1 (P1 to P19).
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[margin=18mm,columnsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{fontspec}
+%FONTBLOCK
+\setmainfont[Path=fonts/,Extension=.ttf,UprightFont=Allo-Text-14-420-40,BoldFont=Allo-Label-14-640-60,ItalicFont=Allo-Text-14-420-40,ItalicFeatures={FakeSlant=0.2},BoldItalicFont=Allo-Label-14-640-60,BoldItalicFeatures={FakeSlant=0.2},LetterSpace=1.5,WordSpace=1.08]{Allo-Text-14-420-40}
+\setsansfont[Path=fonts/,Extension=.ttf,UprightFont=Allo-Text-14-420-40,BoldFont=Allo-Label-14-640-60,ItalicFont=Allo-Text-14-420-40,ItalicFeatures={FakeSlant=0.2},BoldItalicFont=Allo-Label-14-640-60,BoldItalicFeatures={FakeSlant=0.2},LetterSpace=1.5,WordSpace=1.08]{Allo-Text-14-420-40}
+\newfontfamily\hfam[Path=fonts/,Extension=.ttf]{Allo-Label-14-640-60}
+\newcommand{\bodystretch}{1.0}
+\makeatletter\renewcommand\normalsize{\@setfontsize\normalsize{9.6pt}{12pt}}\makeatother\AtBeginDocument{\normalsize}
+%ENDFONTBLOCK
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{fancyhdr}
+\usepackage[skins]{tcolorbox}
+\usepackage[font=normalsize,labelfont=bf,skip=4pt]{caption}
+\usepackage[hidelinks]{hyperref}
+\let\small\normalsize \let\footnotesize\normalsize
+\let\scriptsize\normalsize \let\tiny\normalsize
+
+% Plux system palette (frontend design tokens): navy accent, pine secondary, ink, warm paper.
+\definecolor{lnAcc}{HTML}{254B84}\definecolor{lnSec}{HTML}{457958}
+\definecolor{lnInk}{HTML}{1E1E1E}\definecolor{lnPaper}{HTML}{F4F1EC}\definecolor{lnAmb}{HTML}{D8A25E}
+\usetikzlibrary{patterns}
+\color{lnInk}
+\linespread{\bodystretch}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt minus 0.5pt}
+
+\newenvironment{inl}{\par\addvspace{6pt}\noindent\begin{minipage}{\columnwidth}\centering}{\end{minipage}\par\addvspace{6pt}}
+% Run-in lead: first sentence of a block, navy.
+\newcommand{\lead}[1]{\textbf{#1}}
+\newcommand{\rsc}[1]{\resizebox{\columnwidth}{!}{#1}}
+\newcommand{\rsw}[1]{\resizebox{\textwidth}{!}{#1}}
+% Pull-quote: thin navy bar, paper fill, one key number per section.
+\newcommand{\pull}[2]{\par\addvspace{4pt}{\color{lnInk!35}\hrule height 0.4pt}\vspace{4pt}\noindent{\hfam\LARGE\color{lnInk}\mbox{#1}}\hspace{0.6em}#2\par\vspace{3pt}{\color{lnInk!35}\hrule height 0.4pt}\par\addvspace{5pt}}
+% Key-stat strip: \stats{n1}{l1}{n2}{l2}{n3}{l3}
+\newcommand{\stat}[2]{\begin{minipage}[t]{0.31\columnwidth}\raggedright{\hfam\Large\color{lnInk}#1}\par\vspace{-2pt}{\color{lnInk!75}#2}\end{minipage}}
+\newcommand{\stats}[6]{\par\addvspace{2pt}{\color{lnInk!18}\hrule height 0.4pt}\vspace{4pt}\noindent\stat{#1}{#2}\hfill\stat{#3}{#4}\hfill\stat{#5}{#6}\par\vspace{2pt}{\color{lnInk!18}\hrule height 0.4pt}\par\addvspace{4pt}}
+
+\titleformat{\section}{\hfam\large}{\color{lnInk!55}\normalsize\ifnum\value{section}<10 0\fi\thesection}{0.7em}{}[\vspace{-3pt}{\color{lnInk!25}\titlerule[0.4pt]}]
+\titlespacing*{\section}{0pt}{12pt plus 2pt}{6pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{3pt}
+
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\color{lnInk!60}\addfontfeature{LetterSpace=6}Plux \textperiodcentered\ Student evidence summary}
+\fancyfoot[C]{\color{lnInk!60}\thepage}
+\setlength{\headheight}{12pt}
+
+
+% ---------- Figures. One emphasis colour (navy) per figure, quiet ink tints for the rest, grooves for tracks. ----------
+
+% Waffle, compact: one square per form, 17 per row. 97 forms, 92 used (navy), 5 excluded (outlined). Numbers sit beside it, centred.
+% Evidence base: three source blocks proportional to counts (0.74 mm per unit), year split of the 92 beneath.
+\newcommand{\figWaffle}{\rsw{\begin{tikzpicture}[font=\normalsize,text=lnInk]
+% block 1: Google Form, 97 forms
+\fill[lnInk] (0,0) rectangle (68.08mm,12mm);
+\fill[lnInk!25] (68.08mm,0) rectangle (71.78mm,12mm);
+\node[white,anchor=center] at (34mm,6mm) {{\hfam\Large 92} included};
+\node[anchor=south west,align=left] at (0,14mm) {{\hfam Google Form:} 97 forms};
+\draw[lnInk!60,line width=0.4pt] (69.9mm,0)--(69.9mm,-1.5mm);
+\node[anchor=north east] at (71.8mm,-1.8mm) {5 excluded};
+% block 2: interviews 20 + 10
+\fill[lnInk!55] (74.78mm,0) rectangle (89.58mm,12mm);
+\fill[lnInk!30] (89.58mm,0) rectangle (96.98mm,12mm);
+\draw[white,line width=0.8pt] (89.58mm,0)--(89.58mm,12mm);
+\node[white,anchor=center] at (82.2mm,6mm) {20};\node[anchor=center] at (93.3mm,6mm) {10};
+\node[anchor=south west] at (74.78mm,14mm) {{\hfam Interviews:} 30};
+\node[anchor=north,align=center] at (82.2mm,-1mm) {R1};\node[anchor=north,align=center] at (93.3mm,-1mm) {R2};
+% block 3: earlier survey, pending
+\draw[lnInk!70,line width=0.6pt,pattern=north east lines,pattern color=lnInk!45] (99.98mm,0) rectangle (170.28mm,12mm);
+\node[anchor=south east] at (170.28mm,14mm) {{\hfam Earlier survey:} pending};
+\node[anchor=center,fill=white,inner sep=2pt] at (135mm,6mm) {95 interim responses, data not in repo};
+% year split of the 92 (Q1), width = included block
+\node[anchor=south west,font=\hfam] at (0,-12mm) {Year of study (Q1), 90 who answered};
+\foreach \nm/\a/\b/\c/\t in {3rd/0/36/lnAcc/white,2nd/36/69/lnAcc!55/white,1st/69/84/lnInk!30/lnInk,4th/84/90/lnInk!12/lnInk}{%
+ \pgfmathsetmacro{\xa}{\a*68.08/90}\pgfmathsetmacro{\xb}{\b*68.08/90}\pgfmathsetmacro{\xm}{(\xa+\xb)/2}\pgfmathtruncatemacro{\vv}{\b-\a}
+ \fill[\c] (\xa mm,-23mm) rectangle (\xb mm,-16mm);
+ \draw[white,line width=0.8pt] (\xb mm,-23mm)--(\xb mm,-16mm);
+ \node[\t,anchor=center] at (\xm mm,-19.5mm) {\vv};
+ \node[anchor=north] at (\xm mm,-23.5mm) {\nm};}
+\node[anchor=west,text width=95mm] at (74.78mm,-18.5mm) {Three in four of the 92 are second or third year, so the survey speaks loudest for the middle of a degree.};
+\end{tikzpicture}}}
+
+% Stacked 100% bar: \sbar{y mm}{width mm}{total}{name/value/fill/textcolour,...}
+\newcommand{\sbar}[4]{%
+ \xdef\run{0}%
+ \foreach \nm/\val/\c/\t in {#4}{%
+  \pgfmathsetmacro{\xa}{\run*#2/#3}\pgfmathsetmacro{\xb}{(\run+\val)*#2/#3}\pgfmathsetmacro{\xm}{(\run+\val/2)*#2/#3}%
+  \fill[\c] (\xa mm,#1 mm) rectangle (\xb mm,#1 mm+7mm);
+  \draw[white,line width=0.8pt] (\xb mm,#1 mm) -- (\xb mm,#1 mm+7mm);
+  \node[\t,anchor=center] at (\xm mm,#1 mm+3.5mm) {\val};
+  \node[anchor=north] at (\xm mm,#1 mm-0.5mm) {\nm};
+  \pgfmathtruncatemacro{\nr}{\run+\val}\xdef\run{\nr}}}
+
+% Vertical columns: \cols{mm per unit}{name/value/colour,...} with rotated names.
+\newcommand{\cols}[2]{%
+ \foreach \nm/\val/\c [count=\i] in {#2}{%
+  \fill[\c] (\i*11.6mm-5mm,0) rectangle (\i*11.6mm+2.6mm,\val*#1 mm);
+  \node[anchor=south] at (\i*11.6mm-1.2mm,\val*#1 mm+0.5mm) {\val};
+  \node[anchor=north east,rotate=40] at (\i*11.6mm+1mm,-0.5mm) {\nm};}
+ \draw[lnInk!50] (0,0) -- (83mm,0);}
+
+% Lollipop rows on a sunk groove: \lol{max}{name/value/colour,...}
+\newcommand{\lol}[2]{\rsc{\begin{tikzpicture}[font=\normalsize,text=lnInk]
+\foreach \nm/\val/\c [count=\i] in {#2}{%
+ \pgfmathsetmacro{\yy}{-5.2*\i}\pgfmathsetmacro{\xe}{34+\val/#1*34}
+ \node[anchor=east] at (33mm,\yy mm){\nm};
+ \draw[lnInk!10,line width=2.2pt,line cap=round](34mm,\yy mm)--(68mm,\yy mm);
+ \draw[lnInk!35,line width=0.8pt](34mm,\yy mm)--(\xe mm,\yy mm);
+ \fill[\c](\xe mm,\yy mm) circle(1.8mm);
+ \node[anchor=west] at (\xe mm+2.4mm,\yy mm){\val};}
+\end{tikzpicture}}}
+
+% Diverging row: \dv{y}{title}{left}{neutral}{right}; centre x = 32, 0.7 per student. Picture needs x=1mm,y=1mm.
+\newcommand{\dv}[5]{%
+ \node[anchor=south west] at (0,#1+6) {#2};
+ \pgfmathsetmacro{\xl}{32-(#4/2+#3)*0.7}\pgfmathsetmacro{\xn}{32-#4/2*0.7}
+ \pgfmathsetmacro{\xo}{32+#4/2*0.7}\pgfmathsetmacro{\xr}{32+(#4/2+#5)*0.7}
+ \pgfmathsetmacro{\xlm}{(\xl+\xn)/2}\pgfmathsetmacro{\xrm}{(\xo+\xr)/2}
+ \fill[lnInk!45] (\xl,#1) rectangle (\xn,#1+5.5);
+ \fill[lnInk!15] (\xn,#1) rectangle (\xo,#1+5.5);
+ \fill[lnSec] (\xo,#1) rectangle (\xr,#1+5.5);
+ \node[white,anchor=center] at (\xlm,#1+2.75) {#3};
+ \ifnum#4>14 \node[anchor=center] at (32,#1+2.75) {#4};\fi
+ \node[white,anchor=center] at (\xrm,#1+2.75) {#5};
+ \draw[lnInk,line width=0.5pt] (32,#1-1) -- (32,#1+6.5);}
+
+% Dumbbell row: \db{y mm}{label}{survey %}{interview %}, axis 4 to 76 mm.
+\newcommand{\db}[4]{%
+ \node[anchor=south west] at (0,#1 mm+1.5mm) {#2};
+ \draw[lnInk!10,line width=2.2pt,line cap=round] (4mm,#1 mm) -- (76mm,#1 mm);
+ \pgfmathsetmacro{\xs}{4+#3*0.72}\pgfmathsetmacro{\xi}{4+#4*0.72}
+ \draw[lnInk!45,line width=1.4pt] (\xs mm,#1 mm) -- (\xi mm,#1 mm);
+ \fill[lnAcc] (\xs mm,#1 mm) circle(1.7mm);\draw[lnInk,line width=0.9pt,fill=white] (\xi mm,#1 mm) circle(1.6mm);
+ \ifnum#3<#4
+  \node[anchor=east] at (\xs mm-2.2mm,#1 mm) {#3};\node[anchor=west] at (\xi mm+2.2mm,#1 mm) {#4};
+ \else
+  \node[anchor=west] at (\xs mm+2.2mm,#1 mm) {#3};\node[anchor=east] at (\xi mm-2.2mm,#1 mm) {#4};\fi}
+
+% Funnel panel (picture needs x=1mm,y=1mm): \fun{x}{title}{v1}{l1}{v2}{l2}; panel 54 = 92 students. v2 = 0 skips the second step.
+\newcommand{\fun}[6]{%
+ \node[anchor=south west,text width=56mm] at (#1,0) {#2};
+ \pgfmathsetmacro{\wc}{#3*54/92}\pgfmathsetmacro{\wdd}{#5*54/92}
+ \pgfmathsetmacro{\cx}{#1+27}
+ \fill[lnInk!10] (\cx-27,-1) rectangle (\cx+27,-8);
+ \node[anchor=center] at (\cx,-4.5) {92 students};
+ \fill[lnInk!10] (\cx-27,-8) -- (\cx+27,-8) -- (\cx+\wc/2,-10) -- (\cx-\wc/2,-10) -- cycle;
+ \fill[lnSec] (\cx-\wc/2,-10) rectangle (\cx+\wc/2,-17);
+ \node[anchor=center,white] at (\cx,-13.5) {#3};
+ \node[anchor=north] at (\cx,-17.5) {#4};
+ \ifnum#5>0
+  \fill[lnInk!10] (\cx-\wc/2,-24) -- (\cx+\wc/2,-24) -- (\cx+\wdd/2,-26) -- (\cx-\wdd/2,-26) -- cycle;
+  \fill[lnAmb] (\cx-\wdd/2,-26) rectangle (\cx+\wdd/2,-33);
+  \node[anchor=center] at (\cx,-29.5) {#5};
+  \node[anchor=north] at (\cx,-33.5) {#6};
+ \fi}
+
+\usetikzlibrary{arrows.meta}
+\input{figs-creative-survey.tex}
+\begin{document}
+\fancypagestyle{first}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\color{lnInk!60}\thepage}}
+\thispagestyle{first}
+
+% ======================= PAGE 1: title block, wide waffle, text =======================
+\twocolumn[{%
+\begin{minipage}{\textwidth}
+\raggedright
+{\color{lnInk!60}\hfam\addfontfeature{LetterSpace=14}\MakeUppercase{Plux \textperiodcentered\ Student evidence \textperiodcentered\ December 2026}\par}
+\vspace{5pt}
+{\hfam\fontsize{27}{29}\selectfont\color{lnInk}Student evidence summary\par}
+\vspace{3pt}
+{\large\color{lnInk!80}What 92 survey answers and 30 interviews say about student goals and habits.\par}
+\vspace{6pt}
+{\color{lnInk}\hrule height 0.8pt}
+\vspace{8pt}
+\centering
+\figWaffle
+\captionof{figure}{The evidence base. Block widths follow counts: 97 forms came in and 92 are in every count below (I-508); 30 students were interviewed, 20 in round one (R1) and 10 in round two (R2); an earlier survey is pending. Bar: year of study.}\label{fig:waffle}
+\end{minipage}
+\vspace{2pt}}]
+
+\section{Evidence at a glance}
+\lead{Seven in ten students dropped a study plan last semester, and half changed their main goal.}
+A plan that cannot survive a bad week gets dropped, so Plux replans in seconds. The
+rest of this summary gives the numbers behind that and the choice each one led to.
+
+\stats{70\%}{dropped a plan (Q15)}{63\%}{did no timed practice (Q16)}{78\%}{study with AI chat (Q21)}
+
+\lead{Interviews first, then counts.} We talked to 30 students in two rounds, 20 and
+then 10, and coded what they said into 19 pain patterns. The survey then asked how many
+students share each pain. Where the two agree we trust the finding. Where they differ,
+we say so.
+
+\lead{How it was run.} The survey was an anonymous Google Form for students aged 18 or
+over at one institute, and people chose to join. 97 forms arrived, 5 lacked consent and
+92 are counted. Some students skipped questions, so a few totals fall short of 92. We
+keep counts only, never a transcript or one person's answer.
+
+\section{Who we heard from}
+\lead{Second and third years dominate, and CSE is the largest programme.} 36 answers
+come from third year and 33 from second. CSE has 31 students (34\%), Chemical 17. Together, second and third year make 75\% of answers, so the survey speaks loudest for the middle of a degree.
+
+\lead{Grades are mid to high.} 36 students (39\%) sit in the 8 to 9 CGPA band and 12
+(13\%) at 9 or above. Only 8 (9\%) have a backlog. First and final years are quiet
+here, so Plux asks every new student for year and programme first and assumes no profile.
+
+\section{How to read this summary}
+\lead{Survey counts are out of 92.} Interview counts are out of 30, or out of the
+smaller group asked, and the base sits next to each count. Shares are rounded to whole
+percents, so some rows differ from 100 by one.
+
+\lead{Each block gives a count, then what it means in a student's week, then the Plux
+choice that follows.} A block with no choice says it is background.
+
+\lead{The figure changes with the question.} A proportional bar shows the sample, narrowing bars
+show steps, diverging bars show agreement, a dot plot ranks interview patterns and a
+dumbbell sets survey against interviews. One navy mark carries each caption's point.
+
+\lead{Treat a count as a question.} Students chose to answer, and the interviews were
+not a random draw. A large count asks what Plux should change. A small one asks whether
+the gap is in the product or in who replied. Section~\ref{sec:means} sets each choice
+beside its evidence, and Section~\ref{sec:limits} lists the limits.
+
+\lead{Three numbers carry the argument.} 70\% dropped a plan, 63\% did no timed
+practice and 78\% already study with an AI chat tool. Plans break, proof is missing and
+a chatbot is the rival. Every choice in Section~\ref{sec:means} traces back to one of
+them.
+
+\lead{Pain patterns are labelled P1 to P19.} They appear in brackets, so a reader can
+trace each interview claim to its note. Presence matters more than rate, since not every student
+was asked every question.
+
+\lead{Two cautions apply to every count.} The sample leans toward people who like
+surveys, and the interviews were not a random draw. Each number is a size for this group; the next test rechecks it.
+
+\clearpage
+% ======================= PAGE 2: staggered: left text then figure; right figure then text =======================
+\lead{The interviews reached a different mix.} The 30 students sat in four branch
+families: 13 in core engineering, 7 in computing, 6 in economics and 4 in maths and
+computing. None was a first-year, though 15 of the 92 survey answers (16\%) are. None
+had a backlog.
+
+\lead{Switchers are what the survey cannot see.} Nine of the 30 study a core branch but
+aim at software, machine learning, robotics or product work. Reading the two sources
+together is how we reach them.
+
+\lead{The figure shows where the survey leans.} Third and second year make three in
+four answers, and CSE leads five smaller programmes of 5 to 17 students. We do not
+weight these shares. They are the mix of people who chose to answer.
+
+\lead{Grades spread across the middle.} 27 of 92 (29\%) sit in the 7 to 8 band, 36
+(39\%) in 8 to 9 and 12 (13\%) at 9 or above. 6 (7\%) are under 6, and 6 more would not
+say. Plux assumes neither a top scorer nor a struggling one. It reads the student's own
+results.
+
+\lead{Most have no backlog.} 82 of 92 (89\%) have none. For them the worry is pace and
+focus, not recovery. The 8 (9\%) with a backlog get the backlog paper first and a lighter
+rest of the week.
+
+\lead{Final years are scarce.} Only 6 of 92 (7\%) are in fourth year. Placement season
+and the first semester are told by few voices, so Plux treats both groups as unknown
+until they say more.
+
+\lead{Only the survey can see the edges.} It has 15 first-years, 8 students with a
+backlog and 5 with a civil-services goal, all groups the interviews missed. The
+interviews have the switchers. Neither source covers the whole student body alone.
+
+\begin{inl}
+\rsc{\begin{tikzpicture}[font=\normalsize,text=lnInk,x=1mm,y=1mm]
+\node[anchor=south west,font=\hfam] at (0,12mm) {Year of study (Q1)};
+\sbar{3}{83}{90}{3rd/36/lnAcc/white,2nd/33/lnAmb/lnInk,1st/15/lnSec/white,4th/6/lnInk!15/lnInk}
+\end{tikzpicture}}\\[10pt]
+\rsc{\begin{tikzpicture}[font=\normalsize,text=lnInk,x=1mm,y=1mm]
+\node[anchor=south west,font=\hfam] at (0,36mm) {Programme (Q2)};
+\cols{0.95}{CSE/31/lnAcc,Chemical/17/lnInk!30,AI and DS/10/lnInk!30,Other/9/lnInk!30,Electronics/9/lnInk!30,Electrical/5/lnInk!30}
+\end{tikzpicture}}\\[6pt]
+\captionof{figure}{Third and second year are 75\% of the sample. Top: 100\% bar, year (Q1), 36 + 33 = 69 of 92. Bottom: programme (Q2), CSE 31.}\label{fig:who}
+\end{inl}
+
+\newpage
+\begin{inl}
+\lol{29}{Software or IT/29/lnAcc,AI ML or data/19/lnSec,Undecided/10/lnInk!35,Quant or finance/7/lnInk!35,Product or MBA/7/lnInk!35,Civil services/5/lnInk!35,Core engineering/5/lnInk!35}
+\captionof{figure}{Software and AI are 52\% of main goals. Main goal (Q5), students out of 92. ``Product or MBA'' includes consulting; civil services includes government.}\label{fig:goal}
+\end{inl}
+
+\lead{Over half aim at software or AI, and one in nine has not decided.} 29 of 92
+(32\%) name software or IT as the main goal and 19 (21\%) name AI, ML or data. Ten
+(11\%) are undecided. Quant or finance and product or MBA have 7 each (8\%), and civil
+services and core engineering 5 each (5\%).
+
+A student with a tech goal is the main user. The undecided one in nine and the one in
+twenty looking beyond tech start with exploring, not a roadmap.
+
+\lead{Interviewees named more than one goal.} Software or tech came up for 12 of 30,
+quant or finance for 8, higher studies for 7 and AI for 6. Counts overlap, so we compare
+direction only, in Section~\ref{sec:tri}.
+
+\lead{Goals move even when students feel sure.} 61 of 92 (66\%) rate their confidence
+in the goal at 4 or 5 out of 5 (Q8). Yet 26 (28\%) have held it under three months, and
+45 (49\%) more than a year (Q7). Plux lets the goal be edited at any time and keeps the
+progress already made.
+
+\stats{52\%}{aim at software or AI (Q5)}{66\%}{rate goal confidence 4 or 5 (Q8)}{28\%}{held the goal under 3 months (Q7)}
+
+\lead{Most students are not in CSE.} 31 of 92 (34\%) are, 17 (18\%) are in Chemical,
+10 (11\%) in AI and data science, 9 each (10\%) in Electronics and Other, and 5 (5\%) in
+Electrical. A student outside CSE is in the majority, so Plux never writes examples only
+for coders, and each journey names the branch it fits.
+
+\lead{Electives are picked with little to go on.} 21 of 92 (23\%) have not chosen one,
+10 (11\%) picked by interest and 6 each (7\%) took the only option or followed friends
+(Q19). A student choosing on so little needs a fit score, not a guess. Plux shows how
+each elective moves them toward the goal.
+
+\lead{Few have a minor in sight.} 6 of 92 (7\%) plan a minor, 5 (5\%) are doing one
+and 15 (16\%) are not eligible (Q18). Many do not know where they stand. Plux says in plain
+words whether a minor is open and what it would cost in time.
+
+\clearpage
+% ======================= PAGE 3: wide figure on top, text below =======================
+\twocolumn[{%
+\begin{minipage}{\textwidth}\centering
+\rsw{\figJourney}
+\captionof{figure}{Plans break at three points between first year and last, and each break is large. Counts cover all 92 students (Q9, Q15, Q16); the placement of the three stages along the years is illustrative.}\label{fig:funnel}
+\end{minipage}
+\vspace{2pt}}]
+
+\section{What the survey says}
+\lead{Half the students changed their goal, and nearly three in four dropped a plan.} 49
+of 92 changed their main goal at least once, 27 once and 22 twice or more (Q9). 64
+dropped a study plan last semester, 34 once and 30 twice or more (Q15).
+
+A fixed term plan is a plan that fails, and that is no lapse of will. Plux replans from
+where the student is, keeps each unit small and does not nag. A restart costs one tap.
+
+\lead{Timed practice is the widest gap between wish and habit.} 58 of 92 (63\%) did no
+mock or timed set in three months (Q16). 33 (36\%) did nothing at all toward their goal
+(Q10), though 36 did practice problems, 35 a project and 28 an online course.
+
+\pull{63\%}{did no mock or timed set in three months. Plux puts a timed proof in every journey and asks for one before a skill moves up.}
+
+\lead{Students say they want practice.} It is the top format (Q17), picked by 39 of 92
+(42\%), ahead of notes or books (36) and full lectures (31). They work a lot and never
+learn how they would score under a clock.
+
+\lead{Time is short.} 75 of 92 (82\%) study under 10 hours a week outside class (Q14),
+with 25 in each of the three lowest bands. Only 9 (10\%) do 15 hours or more. A plan
+that assumes ten spare hours was written for another student, so Plux sizes each unit
+to the hours a student has said they have and shrinks the plan in a busy week, not the
+student's confidence.
+
+\stats{82\%}{under 10 h a week of study (Q14)}{36\%}{did nothing toward a goal (Q10)}{36\%}{easy-grade electives (Q19)}
+
+\lead{Choices follow ease more than goals.} 33 of 92 (36\%) picked their last open
+elective because grading was easy, and only 9 (10\%) because it fits their goal (Q19).
+26 (28\%) are unsure of the minor rules, and 39 (42\%) have no interest in a minor
+(Q18). The rules are hard to read, and a moving goal is hard to plan courses around.
+Plux reads the institute's rules, scores how well a branch or elective fits a goal and
+explains the minor rules before the student picks.
+
+\lead{Students are not careless.} The rules are hard to read, and a goal that keeps
+moving is hard to plan courses around. A plan breaks long before willpower does. Nothing
+here says these students do too little. They do a lot, in pieces that never add up to one
+timed, checked result.
+
+\lead{Taken together, this is a busy student whose plans keep breaking.} The goal is
+there and feels certain, and still moves. The week fills, the plan is dropped, no timed
+practice happens and a chatbot fills the gap. None of that is a flaw of character.
+
+\lead{Each break gets one rule.} A moving goal stays an editable input. A broken plan
+is rebuilt in seconds from where the student stands. Practice is short and timed by
+default. A chatbot that knows nothing of the institute meets a buddy that does. Each
+rule is small, because a big rule is the first thing a busy week drops.
+
+\lead{The numbers also set what to measure next.} 30 of 92 dropped a plan twice or more
+and 58 did no timed practice. Those two figures are the baseline for the four-week
+follow-up in Section~\ref{sec:limits}.
+
+\lead{A gap we cannot see into.} 6 of 92 (7\%) have a CGPA under 6 and 8 have a
+backlog. They are few here, yet a plan needs them most, so the facilitated session
+should include them on purpose.
+
+\lead{Confidence is high but not universal.} 37 of 92 (40\%) rate it 4 and 24 (26\%)
+rate it 5, while 18 (20\%) say 3 and 9 (10\%) say 1 (Q8). Students at the low end get a
+smaller first step, with no talk about discipline. The sure ones get the same honest feedback.
+
+\lead{Pressure toward a strength is common.} 48 of 92 (52\%) were pushed toward a
+strength outside their interests, and 42 (46\%) were not (Q13). Plux names that pull and
+lets the student weigh interest against marks.
+
+\lead{A weak grade does not end interest.} 33 of 92 (36\%) would follow their interest
+at the top rating and only 13 (14\%) rate it 1 or 2 (Q12). Plux does not steer a student
+off a subject over one low grade.
+
+Only 13 of 92 (14\%) rate their interest at 1 or 2, so a weak mark is rarely a weak wish. Plux reads one low grade as a prompt to look again, not as a verdict on the goal.
+
+% ======================= PAGE 4: staggered =======================
+\lead{Interest and grades often point to different places.} 38 of 92 (41\%) score best
+in the subject they care about most. 39 (42\%) do not: 22 score better elsewhere and
+17 score well in nothing yet. 13 are unsure (Q11).
+
+\lead{Interest still wins.} 57 of 92 (62\%) would follow their interest despite weak
+grades (Q12), and 48 (52\%) say they were pushed toward a strength outside their
+interests (Q13).
+
+\lead{One student, two pulls.} Someone who loves a subject and scores best in another
+is pulled two ways, and a ranking by marks alone would choose for them. Plux shows both,
+what the student likes and what the tests show, and lets the student choose.
+
+\lead{Confidence is high, so the product must not scold.} The students who change goals
+and drop plans are mostly sure of themselves (Q8). Telling them they lack discipline
+would be wrong, and it would lose them. Plux gives honest feedback on work done and
+treats the plan, not the student, as the thing that failed. Honest is not the same as harsh.
+
+The students are not asking for praise. They ask for a plan that still works after a bad week, and Plux answers with a smaller next step.
+
+\begin{inl}
+\rsc{\begin{tikzpicture}[font=\normalsize,text=lnInk,x=1mm,y=1mm]
+\dv{26}{Q11: interest matches best subject}{39}{13}{38}
+\dv{12}{Q12: follow interest despite weak grades}{13}{20}{57}
+\dv{-2}{Q13: pushed to an outside strength}{42}{2}{48}
+\node[anchor=north west,align=left] at (0,-8) {Dark grey: no or disagree. Light: neutral or unsure.\\\textcolor{lnSec}{Green}: yes or agree.};
+\end{tikzpicture}}
+\captionof{figure}{Students would follow interest, though grades often point elsewhere. Diverging bars, students out of 92. Q11: 39 mismatch, 38 match. Q12: 57 agree. Q13: 48 yes.}\label{fig:div}
+\end{inl}
+
+\lead{A second goal sits behind the first.} 23 of 92 (25\%) name software or IT as a
+second goal, and 17 (18\%) name AI, ML or data (Q6). Another 12 (13\%) want higher
+studies abroad and 9 (10\%) look at civil services. Few students have one aim. Plux keeps
+the second goal beside the first and shows where the two paths share skills.
+
+\lead{Plans break even for those with time to make them.} 26 of 92 (28\%) have held their
+main goal for 1 to 2 years and 19 (21\%) for more than two. They still drop plans, so
+Plux keeps the first step small for them too.
+
+\lead{Marks and interest need two columns.} Only 38 of 92 (41\%) have the two match. For
+the other 52, one number cannot stand for both. Plux keeps both on the screen and lets
+the student decide which to follow this term. One score would hide the split.
+
+\begin{inl}
+\rsc{\begin{tikzpicture}[font=\normalsize,text=lnInk,x=1mm,y=1mm]
+\cols{0.42}{AI chat/72/lnAcc,YouTube/63/lnInk!30,Coding sites/39/lnInk!30,Textbooks/36/lnInk!30,Seniors' notes/20/lnInk!30,Nothing regular/7/lnInk!30,Coaching/7/lnInk!30}
+\end{tikzpicture}}\\[6pt]
+\captionof{figure}{AI chat tools lead what students study with. Tools used (Q21, several allowed), students out of 92: AI chat 72, YouTube 63.}\label{fig:tools}
+\end{inl}
+
+\lead{AI chat is already the default study aid.} 72 of 92 students (78\%) use it, and 63
+(68\%) use YouTube. Coding sites reach 39 (42\%) and textbooks 36 (39\%). Only 7 (8\%) use
+coaching, and 7 more use nothing regular.
+
+\lead{A chatbot is free, patient and always open.} What it lacks is the institute's
+rules, minor eligibility, last year's papers and the student's own history. Plux does not
+try to out-chat it. It wins where the chatbot is blind, and gives hints before answers
+so the student still does the thinking.
+
+\lead{Few students use a structured course.} 72 of 92 (78\%) have never taken an online
+course (Q20). 12 (13\%) took one without credit and 5 (5\%) for credit. The habit is to
+pick pieces from many places, and Plux counts a student's notes, videos and project work
+as evidence once they are checked. It never asks them to start a course first.
+
+\lead{Short videos and projects matter too.} 25 of 92 (27\%) prefer short videos and 24
+(26\%) prefer projects (Q17). A student who learns by building wants a task that ends
+in something real, so each Plux unit ends with a small thing to make or solve.
+
+\lead{Talking a problem through is the least chosen format.} Only 12 of 92 (13\%) name
+it (Q17). That fits a group that mostly studies alone, and it means the buddy should
+open with a short task, not a long chat.
+
+\lead{Seniors' notes reach one in five.} 20 of 92 (22\%) use them (Q21). They hold what
+past students found hard. Plux can use the same signal as a hint, without naming anyone.
+
+\lead{Lectures still hold a third.} 31 of 92 (34\%) prefer full lectures and 36 (39\%)
+notes or books (Q17). These students want a way in, not less. Plux links each unit to the
+lecture or note they already have and adds one timed task. Nobody is asked to give up the lecture.
+
+No Q17 format passes 40\%: notes or books 36, lectures 31, short videos 25, projects 24. Plux offers each unit in more than one form.
+
+
+\section{What the 30 interviews say}
+\begin{figure*}[t]
+\centering
+\rsw{\begin{tikzpicture}[font=\normalsize,text=lnInk]
+\foreach \p in {0,25,50,75,100}{\pgfmathsetmacro{\gx}{52+\p*0.88}\draw[lnInk!12] (\gx mm,-1mm)--(\gx mm,-61mm);\node[anchor=north,lnInk!70] at (\gx mm,-61mm){\p\%};}
+\foreach \nm/\val/\n/\c [count=\i] in {Dropped something they started/9/10/lnAcc,Home-made way to check learning/9/10/lnInk!45,Off-system work/23/30/lnInk!45,AI as a main learning tool/7/10/lnInk!45,Goal changed since joining/10/30/lnInk!45,Branch switchers/9/30/lnInk!45,Grades dipped or block them/3/10/lnInk!45,Big topics avoided/3/10/lnInk!45,Courses help little/6/30/lnInk!45,Exams stack up/6/30/lnInk!45,Professor quality by luck/6/30/lnInk!45,Money limits choices/2/30/lnInk!45}{%
+ \pgfmathsetmacro{\yy}{-4.8*\i+3.4}\pgfmathsetmacro{\xp}{52+\val/\n*100*0.88}
+ \node[anchor=east] at (50mm,\yy mm){\nm};
+ \draw[lnInk!25,line width=0.6pt](52mm,\yy mm)--(\xp mm,\yy mm);
+ \fill[\c](\xp mm,\yy mm) circle(1.7mm);
+ \node[anchor=west] at (143mm,\yy mm){\val\ of \n};}
+\end{tikzpicture}}
+\captionof{figure}{Learning starts and stops: 9 of 10 round-two students dropped something. Dot plot of the share of students who raised each pattern; each row names its base (``of 10'' or ``of 30''). A pattern's presence matters, its rate is only a clue.}\label{fig:pain}
+\end{figure*}
+\lead{The interviews explain why the survey habits exist.} We coded each interview into
+19 pain patterns, P1 to P19, and counted the students who raised each one. Read the dots
+as clues. A count shows that a pattern is real, not how common it is.
+
+\lead{Learning starts and stops (P11).} 9 of the 10 students asked in round two had
+dropped something they began: a course, a topic, coding practice or exam prep. Several
+restarted the same thing two or three times.
+
+\pull{9 of 10}{round-two students dropped something they began. For Plux a restart must be cheap, and a lapse never counts against the student.}
+
+The survey says the same at scale, with 64 of 92 dropping a plan. To the student it feels
+like personal failure. To Plux it is the design brief.
+
+\lead{Real progress happens off-system (P8).} 23 of 30 described work that no course or
+app records: live products, side projects, papers and contest ratings. A student may be
+strong and still look empty on paper. Plux brings that work in as evidence, but only when
+it can be checked, such as a repository, a rating page or a published paper.
+
+\lead{Goals move (P3).} 10 of 30 had changed their goal since joining, and 2 more had
+shifted within a field. Nine are branch switchers (P10). Their college route and their
+goal point different ways, so Plux measures the distance between the two and shows the
+first steps across.
+
+\lead{Students check themselves in home-made ways (P16).} 9 of 10 in round two used a
+project, a test site or an AI quiz. None had an outside check that tells them where they
+stand.
+
+\lead{AI is a main tool (P9).} 7 of 10 use it that way, though 2 said its questions are
+too basic or miss their course. Plux's practice follows the course's own pattern.
+
+\lead{Grades and time squeeze practice (P7, P17, P1).} 3 of the 10 in round two said
+their grades had dipped or now block them. Another 3 said a big topic makes them put work
+off, and 2 said clubs ate the time. In round one, 4 of 5 asked had done no practice
+problems last week. Practice goes first when marks, clubs and a heavy topic compete, so
+Plux splits a big topic into units that fit one evening.
+
+\lead{The two rounds asked for different things.} Round one was a goal screen and found
+gaps in basic skills and mocks. Round two asked about habits and found dropped work and
+home-made checks. Read together: a student starts with a goal, drops the plan, and then
+has no outside way to tell how far along they are.
+
+\lead{Language matters (P15).} Most of round two ran in Hinglish or Hindi, and that is how they think. A buddy that
+answers only in formal English makes students translate their own thinking, so Plux
+accepts Hinglish and answers in the register the student uses.
+
+\lead{The survey did not ask about language, off-system work or home-made checks.} These
+are interview findings only. Plux acts on them because being wrong costs little, and we
+mark them as hypotheses for the usefulness check.
+
+\lead{Small counts are watch items.} Money limiting choices came up for 2 of 30 and
+professor quality by luck for 6 of 30. These are too few to build on. Plux lists them as
+risks to watch and not as features. A student who raised one still counts.
+
+\lead{9 of 10 and 9 of 30 are different facts.} Each student was asked a different mix of
+questions. The first says nearly everyone asked raised it. The second says it is real but
+reached a minority.
+
+Read each interview count as a reason and each survey count as a size. The two never stand in for each other, and a count with a base under 10 is a clue only.
+
+% ======================= PAGE 6: staggered =======================
+\lead{Round one was a goal screen, so its counts have small bases.} 4 of the 5 asked had
+done zero practice problems last week (P1). Of the 7 who answered about mocks, none had
+taken a dedicated mock test (P6). Of 8 asked what they do when stuck, 5 named AI first
+(P9).
+
+\lead{Skills checks found gaps.} Of 4 given a quick technical check, 2 could not answer
+a basic question their goal needs (P5). 6 named a CGPA target above their current one
+(P7). Those counts are the right size to find a problem and too small to size it.
+
+\lead{Round two went deeper on habits.} It asked about formats, self-checks and dropped
+work. 3 students said their grades had dipped or now block them (P7), and 3 more said a big
+topic makes them put work off (P17). Most of it ran in Hinglish or Hindi (P15).
+
+\lead{Round two also said what students want.} A plan that bends around meetings, daily
+feedback that is honest and even harsh, and practice that follows their own course. They
+wanted a check of their plan against what seniors did. Three doubted that any tool can fix
+consistency. That doubt is the bar Plux has to clear.
+
+\begin{inl}
+\rsc{\begin{tikzpicture}[font=\normalsize,text=lnInk]
+\node[anchor=south west,font=\hfam] at (0,0) {Survey};\node[anchor=south east,font=\hfam] at (83mm,0) {Interviews};
+\foreach \sv/\iv/\c in {32/40/lnInk!40,21/20/lnInk!40,5/7/lnInk!40,8/27/lnAcc}{%
+ \pgfmathsetmacro{\ys}{-\sv*0.95-4}\pgfmathsetmacro{\yi}{-\iv*0.95-4}
+ \draw[\c,line width=1.1pt] (24mm,\ys mm)--(58mm,\yi mm);
+ \fill[\c](24mm,\ys mm)circle(1.6mm);\fill[\c](58mm,\yi mm)circle(1.6mm);}
+\node[anchor=east] at (22mm,-34.4mm){32\% Software};
+\node[anchor=east] at (22mm,-23.9mm){21\% AI ML};
+\node[anchor=east] at (22mm,-12.6mm){8\% Quant};
+\node[anchor=east] at (22mm,-7.4mm){5\% Civil};
+\node[anchor=west] at (60mm,-42mm){40\% Software};
+\node[anchor=west] at (60mm,-31.2mm){27\% Quant};
+\node[anchor=west] at (60mm,-23mm){20\% AI ML};
+\node[anchor=west] at (60mm,-10.6mm){7\% Civil};
+\end{tikzpicture}}
+\captionof{figure}{Quant or finance is the one goal where the two sources differ. Slope chart, share of students: survey main goal (out of 92) against interview mentions (out of 30, several allowed).}\label{fig:slope}
+\end{inl}
+
+\lead{What students did in three months.} 36 of 92 (39\%) worked practice problems, 35
+(38\%) built a project and 25 (27\%) joined a club or contest (Q10). 18 (20\%) did an
+internship or research, and 23 (25\%) took a credit course. That is a lot of effort
+spread thin, so Plux counts all of it as evidence and points it at one goal at a time. It is effort, not apathy.
+
+\lead{Read the slope by its steepness.} Each line joins one goal's share in the survey to
+its share in the interviews. Three lines run nearly flat. Quant or finance climbs from
+8\% to 27\%.
+
+\lead{Mocks need a push.} 21 of 92 (23\%) did one or two mocks and only 7 (8\%) did six or
+more (Q16). A mock is a habit to start, not a skill, so Plux makes the first timed set
+short enough to feel like a step and not an exam.
+
+\begin{inl}
+\rsc{\begin{tikzpicture}[font=\normalsize,text=lnInk]
+\db{44}{Goal changed: 49 of 92 vs 10 of 30}{53}{33}
+\db{33}{Plan or start dropped: 64 of 92 vs 9 of 10}{70}{90}
+\db{22}{No timed practice: 58 of 92 vs 0 of 7 took a mock}{63}{100}
+\db{11}{AI first: 72 of 92 vs 7 of 10 main tool}{78}{70}
+\db{0}{Work outside courses: 35 of 92 vs 23 of 30}{38}{77}
+\foreach \p in {0,50,100}{\pgfmathsetmacro{\gx}{4+\p*0.72}\node[anchor=north,lnInk!70] at (\gx mm,-3mm){\p\%};}
+\fill[lnAcc](6mm,-11mm)circle(1.5mm);\node[anchor=west] at (8.5mm,-11mm){survey};
+\draw[lnInk,line width=0.9pt,fill=white](32mm,-11mm)circle(1.4mm);\node[anchor=west] at (34.5mm,-11mm){interviews};
+\end{tikzpicture}}
+\captionof{figure}{Five findings agree in direction between the survey and the interviews. Dumbbell chart, share of students. The interview base is 30, 10, 7, 10 and 30. The gaps are clues, not estimates.}\label{fig:dumb}
+\end{inl}
+
+\section{Where survey and interviews agree}\label{sec:tri}
+\lead{Most findings agree in direction.} The dumbbells above show five. The survey gives
+the size and the interviews give the reason. Goals move in both: 53\% in the survey
+against 33\% in the interviews, plus 2 more who shifted. Plans and starts are dropped in
+both, at 70\% and 9 of 10. Timed practice is rare in both: 63\% did none, and none of 7
+interviewees took a mock. AI is the first tutor in both. Work outside courses is wider in
+the interviews, since we asked about any work and not only the last three months.
+
+\lead{Quant or finance is the one real difference.} It is 8\% of survey main goals and
+27\% of interview mentions. The survey asked for one goal and interviewees could name
+several, and the interviews reached more economics and maths students.
+
+\pull{8\% vs 27\%}{quant or finance, survey against interviews. We cannot say which effect is larger, so Plux gives the quant path enough depth to serve those who choose it.}
+
+\lead{Each source fills a gap the other leaves.} The interviews had no first-years, no
+backlog and a thin base for civil services. The survey has 15 first years (16\%), 8
+students with a backlog (9\%) and 5 with a civil-services goal (5\%). Together they cover more of the student body than
+either does alone.
+
+\lead{Agreement is not proof.} Two small, local sources that agree are still two small,
+local sources. We use the match to decide what to build first, not to claim the same holds
+at other institutes. Disagreement is useful too. It shows where one source misleads, and a
+student who wants a finance path should find it in Plux whether or not the form had room
+to say so.
+
+In short, five findings point the same way and one differs. Plux builds first for what both sources show: the plan that breaks, the practice that never starts and the AI chat that fills the gap.
+
+\section{What this means for Plux}\label{sec:means}
+\begin{table*}[t]
+\centering
+\captionof{table}{Each Plux decision rests on a survey size and an interview reason. Survey counts are out of 92. Interview counts use the base shown.}\label{tab:dec}
+\renewcommand{\arraystretch}{1.1}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.43\textwidth}@{}}
+\toprule
+\hfam Plux decision & \hfam Survey (n = 92) & \hfam Interview reason \\
+\midrule
+Treat the goal as an input you can revise & 49 changed goal (53\%) & 10 of 30 changed goal, P3 \\
+Make restarts cheap; replan, do not remind & 64 dropped a plan (70\%) & 9 of 10 dropped something, P11 \\
+Small units that fit a full week & 75 study under 10 hours (82\%) & Clubs and big topics push practice out, P1, P17 \\
+Timed proofs and mocks in every journey & 58 did no timed practice (63\%) & 0 of 7 took a mock; self-checks are home-made, P6, P16 \\
+Practice in the course's own pattern & 72 use AI chat (78\%); 39 prefer practice (42\%) & 7 of 10 use AI as a main tool; 2 found it too basic, P9 \\
+Show interest next to tested evidence & 39 not best in their subject (42\%) & 2 of 4 missed a basic their goal needs, P5 \\
+Compute branch-to-goal fit; explain minors & 26 unsure of minor rules (28\%) & 9 of 30 switchers; 6 said courses help little, P10 \\
+Bring outside work in as checked evidence & 35 did a project (38\%) & 23 of 30 described off-system work, P8 \\
+Talk in Hinglish & not asked & Most of round two in Hinglish or Hindi, P15 \\
+\bottomrule
+\end{tabular}\vspace{4pt}
+\end{table*}
+\lead{First, the plan must survive a bad week.} Goals move, plans break and practice stops
+when the week fills. A plan that cannot be redone in seconds will be dropped. So Plux
+replans, keeps each unit small and lets a lapse cost nothing.
+
+\lead{Second, proof beats claims.} Students rarely test themselves, and the quick checks in
+round one found gaps they may not see. Plux asks for timed, checked proof before it moves
+a skill up, and brings in outside work only when someone can verify it.
+
+\lead{Third, Plux has to beat a chatbot where a chatbot is blind.} Students already reach
+for AI chat first. A chatbot does not know the institute's rules, minor eligibility or past
+papers. Those are the places Plux earns its use.
+
+\section{Method and limits}\label{sec:limits}
+\lead{Survey.} A Google Form, anonymous, for students aged 18 or over at one institute.
+Taking part was a choice. 97 forms arrived and 5 lacked consent, so 92 are counted. Q10,
+Q17 and Q21 allowed several choices. Options with fewer than 5 answers are hidden. Counts
+come from note I-508.
+
+\lead{Interviews.} 30 semi-structured interviews in two rounds, coded to patterns P1 to
+P19. Round one used a goal-screening script and did not probe pain, so some pain points
+are our reading of behaviour. Round two was mostly in Hinglish or Hindi.
+
+\lead{What the evidence cannot show.} Both sources come from one institute, and the survey
+is self-selected. They show what exists in this group, not how common it is across
+students. Neither shows how well the product works. Bases differ, so we compare direction,
+not size.
+
+{\color{lnInk!35}\hrule height 0.4pt}\vspace{4pt}
+\lead{Pending: earlier survey, data not in repo.} The only trace is an
+interim count of 95 responses, 90 usable. To use it we need its date and reach, the
+number of responses and consent rule, the questions, and counts per question with no
+personal data.
+\par\vspace{2pt}{\color{lnInk!35}\hrule height 0.4pt}\par
+
+\lead{Four checks come next.} Compare the profile mix with Q1, Q2 and Q5 (DQ-16). Review
+how much depth the quant path needs. Test goal changes and restarts after a lapse, using
+Q9 and Q15 as target rates.
+
+\lead{Then a session with students.} Run a facilitated session and follow up for four
+weeks to measure plan use. A third interview round with first-years and civil-services
+students is an open question.
+
+\lead{Baselines to beat.} 22 of 92 (24\%) changed their goal twice or more, 30 (33\%)
+dropped a plan twice or more, and 58 (63\%) did no timed practice. Plux should lower the
+second number and the third. If they do not move, the replanning is not working.
+
+\lead{Who should be in the room.} 8 of 92 (9\%) have a backlog and 6 (7\%) sit under a CGPA
+of 6. A session with only high scorers would miss them, so we invite them and ask what a
+plan would have to do to still work for them.
+
+\lead{A student's week in numbers.} 75 of 92 study under 10 hours outside class, 33 (36\%)
+did nothing toward a goal in three months, and 72 (78\%) lean on an AI chat. A buddy that
+fits that week is short, honest and quick to restart.
+
+\lead{In short.} Students have a goal, a busy week and a chatbot. They lack a plan that
+survives the week and a check that shows what they know. That gap is where Plux works.
+A student who skips a few days does not fail, and Plux shows the next small step.
+
+\end{document}

@@ -1,0 +1,46 @@
+\newcommand{\flowBank}{%
+\begin{tikzpicture}[font=\normalsize]
+\def\sb{8.2}\def\cb{8.2}\def\pb{3.55}
+\foreach \lab/\chk/\prop/\col in {Generated/4650/14/codeline,Derived/1482/153/tealc,Past papers/278/2990/maroonc,Tutorials/21/486/llmline,Assignments/3/753/storeline}{
+\pgfmathsetmacro{\hch}{\chk*.0007}\pgfmathsetmacro{\hpr}{\prop*.0007}
+\pgfmathsetmacro{\sm}{\sb-\hch}\pgfmathsetmacro{\se}{\sm-\hpr}\pgfmathsetmacro{\ce}{\cb-\hch}\pgfmathsetmacro{\pe}{\pb-\hpr}
+\fill[\col,opacity=.7] (0,\sb) .. controls (3,\sb) and (4,\cb) .. (7,\cb) -- (7,\ce) .. controls (4,\ce) and (3,\sm) .. (0,\sm) -- cycle;
+\fill[\col,opacity=.35] (0,\sm) .. controls (3,\sm) and (4,\pb) .. (7,\pb) -- (7,\pe) .. controls (4,\pe) and (3,\se) .. (0,\se) -- cycle;
+\node[anchor=east,align=right] at (-.15,{(\sb+\se)/2}) {\lab\\ \chk{} checked; \prop{} proposed};
+\xdef\sb{\se}\xdef\cb{\ce}\xdef\pb{\pe}}
+\node[anchor=west,align=left] at (7.15,6){Machine-checked\\ 6,434};
+\node[anchor=west,align=left] at (7.15,2){Proposed\\ 4,396};
+\end{tikzpicture}}
+\newcommand{\flowJourney}{%
+\begin{tikzpicture}[font=\normalsize,line cap=round]
+\draw[codeline,line width=4pt] (0,4)--(10,4);
+\draw[tealc,line width=4pt] (0,3.86)--(10,3.86);
+\draw[maroonc,line width=4pt] (0,3.72)--(10,3.72);
+\foreach \pos/\lab in {0/Programming,2/Data structures,4/Databases,6/Operating systems,8/Projects,10/Proof}{\fill[white] (\pos,3.86) circle(3.5mm); \draw[black] (\pos,3.86) circle(3.5mm); \node[align=center,anchor=north,text width=22mm] at (\pos,3.35){\lab};}
+\node[anchor=west,text=codeline] at (0,2){\rule{10mm}{2pt} Switcher};
+\node[anchor=west,text=tealc] at (4,2){\rule{10mm}{2pt} Builder};
+\node[anchor=west,text=maroonc] at (8,2){\rule{10mm}{2pt} Explorer};
+\node[anchor=west] at (0,1){Illustrative shared stations; routes are conceptual.};
+\end{tikzpicture}}
+\newcommand{\flowSwitch}{%
+\begin{tikzpicture}[font=\normalsize,line cap=round,line join=round]
+\draw[greyline,line width=5pt] (0,3)--(5,3);
+\draw[codeline,line width=5pt] (5,3)--(7,4.5)--(10,4.5);
+\draw[maroonc,line width=5pt] (5,3)--(7,1.5)--(10,1.5);
+\foreach \xx/\yy in {0/3,2.5/3,5/3,7/4.5,10/4.5,7/1.5,10/1.5}{\fill[white] (\xx,\yy) circle(2.6mm); \draw[black] (\xx,\yy) circle(2.6mm);}
+\node[below=5mm] at (0,3){Programming}; \node[below=5mm,align=center] at (2.5,3){Data\\ structures};
+\node[above=5mm] at (5,3){Goal switches}; \node[above=5mm] at (7,4.5){Databases}; \node[above=5mm] at (10,4.5){Proof};
+\node[below=5mm] at (7,1.5){Projects}; \node[below=5mm] at (10,1.5){Proof};
+\node[anchor=west,text=codeline] at (7,5.4){New goal route}; \node[anchor=west,text=maroonc] at (7,.4){Alternative route};
+\node[anchor=west] at (0,-.5){Illustrative fork; no transition counts are implied.};
+\end{tikzpicture}}
+\newcommand{\flowGoals}{%
+\begin{tikzpicture}[x=1cm,y=.9cm,font=\normalsize]
+\node[anchor=west] at (0,8){Ranked main goals}; \node[anchor=west] at (6,8){Share of respondents};
+\foreach \value/\row/\lab in {32/7/Software or IT,21/6/AI ML or data,11/5/Undecided,8/4/Quant or finance,8/3/Product consulting or MBA,5/2/Civil services or government,5/1/Core engineering}{
+\pgfmathsetmacro{\dest}{.18*\value+1}
+\node[anchor=east] at (-.2,\row){\lab};
+\draw[codeline,line width=1.5pt,opacity=.8] (0,\row)--(6,\dest);
+\fill[tealc] (0,\row) circle(1.5mm) (6,\dest) circle(1.5mm);}
+\foreach \value in {5,8,11,21,32}{\pgfmathsetmacro{\dest}{.18*\value+1}\node[anchor=west] at (6.15,\dest){\value\%};}
+\end{tikzpicture}}

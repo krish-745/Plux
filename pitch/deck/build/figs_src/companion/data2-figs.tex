@@ -1,0 +1,60 @@
+% Engineering and evaluation figures: values transcribed from facts/differences.md.
+\newcommand{\dataRevision}{%
+\begin{tikzpicture}[x=3mm,y=100mm,font=\normalsize]
+\draw[->] (0,0)--(43,0) node[right]{Revision share};
+\draw[->] (0,0)--(0,0.36) node[above]{Exam mark effect};
+\draw[gray!30] (0,0.28)--(41,0.28);
+\draw[tealc,line width=2pt] (0,0)--(10,0.28);
+\fill[tealc] (0,0) circle(1mm) (10,0.28) circle(1.2mm);
+\draw[maroonc,very thick] (20,0.29)--(20,0.30) (40,0.29)--(40,0.30);
+\fill[maroonc] (20,0.295) circle(1mm) (40,0.295) circle(1mm);
+\node[below] at (0,0){0\%}; \node[below] at (10,0){10\%}; \node[below] at (20,0){20\%}; \node[below] at (40,0){40\%};
+\node[anchor=west,tealc!60!black] at (11,0.22){about +0.28};
+\node[anchor=west,maroonc,align=left] at (21,0.34){20\% and 40\%: only\\ +0.01 to +0.02 more};
+\draw[->,maroonc,thick] (16,0.12)--(10.4,0.26) node[midway,right]{largest gain: about 0.28};
+\end{tikzpicture}}
+\newcommand{\dataSchedule}{%
+\begin{tikzpicture}[x=2mm,y=8mm,font=\normalsize]
+\node[anchor=west] at (0,5.4){Card-days above 0.85 recall, 10\% budget};
+\foreach \val/\pos/\lab in {34/4/Ladder,32.1/3/One-rung,30/2/Guarded mix,28.3/1/FSRS fitted,26.9/0/FSRS defaults}{
+\node[anchor=east] at (0,\pos){\lab}; \draw[gray!25,line width=6pt] (0,\pos)--(35,\pos); \fill[tealc] (\val,\pos) circle(1.6mm); \node[anchor=west] at (\val+1,\pos){\val\%};}
+\draw[<->,maroonc,thick] (26.9,-0.8)--(34,-0.8) node[midway,below]{7.1 percentage points};
+\node[anchor=west] at (0,-2){Ladder: 9.6 reviews/week; FSRS defaults: 8.9};
+\end{tikzpicture}}
+\newcommand{\dataFalseProof}{%
+\begin{tikzpicture}[x=2mm,y=9mm,font=\normalsize]
+\node[anchor=west] at (0,4.8){False Proven crossings, percent of proofs};
+\foreach \val/\pos/\lab in {48.1/3/Grade prior only,45.8/2/Corrected prototype rule,3.2/1/Fast-K bar + Elo,0/0/Plain bar + Elo}{
+\node[anchor=east] at (0,\pos){\lab}; \fill[maroonc!75] (0,\pos-0.25) rectangle (\val,\pos+0.25); \node[anchor=west] at (\val+1,\pos){\val\%};}
+\draw[<->,tealc,thick] (0,-0.8)--(48.1,-0.8) node[midway,below]{48.1 percentage-point spread};
+\end{tikzpicture}}
+\newcommand{\dataBeginner}{%
+\begin{tikzpicture}[x=0.007mm,y=13mm,font=\normalsize]
+\node[anchor=west] at (0,3.8){Topics reaching Beginner};
+\draw[gray!40] (0,0)--(13000,0);
+\foreach \val/\pos/\lab/\checks in {12419/3/1 pass/1.6,6940/2/2 passes/3.1,5672/1/3 passes/4.7}{
+\node[anchor=east] at (0,\pos){\lab}; \draw[tealc,very thick] (0,\pos)--(\val,\pos); \fill[tealc] (\val,\pos) circle(1.5mm); \node[anchor=west] at (\val+300,\pos){\val{} topics; \checks{} checks};}
+\draw[<->,maroonc,thick] (5672,0.4)--(12419,0.4) node[midway,above,fill=white]{6,747 fewer topics};
+\end{tikzpicture}}
+\newcommand{\dataPlan}{%
+\begin{tikzpicture}[x=0.065mm,y=8mm,font=\normalsize]
+\node[anchor=west] at (0,8.1){p50 to p95 wall-clock latency (ms)};
+\foreach \low/\high/\pos/\lab/\sample in {1393/1523/7/Goal switch/3,548/638/6/Student override/3,394/501/5/Interest divergence/177,386/464/4/Fast-forward skip/15,362/460/3/Micro struggle/39,291/300/2/INIT/3,245/413/1/No trigger/911}{
+\node[anchor=east] at (0,\pos){\lab{} (n=\sample)}; \draw[greyline,line width=3pt] (\low,\pos)--(\high,\pos); \fill[tealc] (\low,\pos) circle(1.2mm); \fill[maroonc] (\high,\pos) circle(1.2mm); \node[anchor=west] at (\high+30,\pos){\low--\high};}
+\draw[<->,maroonc,thick] (245,0.2)--(1393,0.2) node[midway,below]{p50 gap: 1,148 ms};
+\end{tikzpicture}}
+\newcommand{\dataRoute}{%
+\begin{tikzpicture}[x=0.07mm,y=11mm,font=\normalsize]
+\node[anchor=west] at (0,4.9){Client p95 latency in fake mode (ms)};
+\draw[maroonc,dashed,thick] (400,0.2)--(400,4.2) node[above]{400 ms bar};
+\foreach \val/\pos/\lab/\sample in {1010.1/4/Professor turn/6,183.82/3/Submit answer/12,133.33/2/Today/3,5.26/1/Advance clock/3}{
+\node[anchor=east] at (0,\pos){\lab{} (n=\sample)}; \draw[tealc,line width=2pt] (0,\pos)--(\val,\pos); \fill[tealc] (\val,\pos) circle(1.4mm); \node[anchor=west] at (\val+15,\pos){\val};}
+\draw[<->,maroonc,thick] (400,3.4)--(1010.1,3.4) node[midway,below,fill=white]{610.1 ms above bar};
+\end{tikzpicture}}
+\newcommand{\dataBank}{%
+\begin{tikzpicture}[x=0.8mm,y=10mm,font=\normalsize]
+\node[anchor=west] at (0,6){Machine-checked share by item source};
+\foreach \val/\pos/\lab/\checked/\total in {99.7/5/Generated/4650/4664,90.6/4/Derived/1482/1635,8.5/3/Past papers/278/3268,4.1/2/Tutorials/21/507,0.4/1/Assignments/3/756}{
+\node[anchor=east] at (0,\pos){\lab}; \fill[gray!15] (0,\pos-0.25) rectangle (100,\pos+0.25); \fill[tealc] (0,\pos-0.25) rectangle (\val,\pos+0.25); \node[anchor=west] at (102,\pos){\val\% (\checked/\total)};}
+\draw[<->,maroonc,thick] (0.4,0.2)--(99.7,0.2) node[midway,below]{99.3 percentage-point spread};
+\end{tikzpicture}}

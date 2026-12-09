@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plux Deck Review</title>
+<style>
+@font-face { font-family: 'Allo'; src: url('../deck/assets/AlloVariable.woff2') format('woff2'); font-weight: 100 900; }
+:root {
+  --ground: #15110d; --deep: #0f0c09; --row: #221d18; --row-up: #2c2620; --line: rgb(244 241 236 / .10);
+  --paper: #f4f1ec; --soft: rgb(244 241 236 / .72); --faint: rgb(244 241 236 / .48);
+  --amber: #d8a25e; --pis: #bed599; --danger: #f0a08c; --blue: #8fb8ec;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Allo', ui-sans-serif, system-ui, sans-serif; background: var(--ground); color: var(--paper); height: 100vh; overflow: hidden; display: grid; grid-template-rows: 56px 1fr; font-size: 14px; }
+button, select, input, textarea { font: inherit; color: inherit; }
+header { display: flex; align-items: center; gap: 12px; padding: 0 16px; border-bottom: 1px solid var(--line); background: var(--deep); }
+header .brand { font-weight: 700; font-size: 17px; margin-right: 8px; }
+header .brand b { color: var(--amber); }
+header .sp { flex: 1; }
+.btn { background: var(--row-up); border: 1px solid var(--line); border-radius: 10px; padding: 7px 12px; cursor: pointer; white-space: nowrap; }
+.btn:hover { border-color: var(--faint); }
+.btn.pri { background: var(--amber); color: #2a1c0c; border-color: var(--amber); font-weight: 650; }
+input.name { background: var(--row); border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; width: 150px; }
+main { display: grid; grid-template-columns: 220px 1fr 380px; min-height: 0; }
+nav { overflow-y: auto; border-right: 1px solid var(--line); padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+nav .filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+nav .filters button { font-size: 12px; padding: 4px 8px; border-radius: 999px; background: var(--row); border: 1px solid var(--line); cursor: pointer; }
+nav .filters button.on { border-color: var(--amber); color: var(--amber); }
+.th { position: relative; border-radius: 8px; overflow: hidden; border: 2px solid transparent; cursor: pointer; flex: none; }
+.th.cur { border-color: var(--amber); }
+.th img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; background: var(--row); }
+.th .lab { position: absolute; left: 6px; top: 6px; background: rgb(0 0 0 / .65); border-radius: 6px; padding: 1px 6px; font-size: 11px; }
+.th .cnt { position: absolute; right: 6px; top: 6px; background: var(--amber); color: #2a1c0c; border-radius: 999px; padding: 0 7px; font-size: 11px; font-weight: 700; }
+.th .vd { position: absolute; right: 6px; bottom: 6px; width: 10px; height: 10px; border-radius: 50%; }
+.stage { display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: 14px; gap: 10px; }
+.stage .meta { display: flex; align-items: baseline; gap: 10px; color: var(--soft); }
+.stage .meta b { color: var(--paper); font-size: 16px; }
+.frame { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.canvas { position: relative; max-width: 100%; max-height: 100%; aspect-ratio: 16/9; width: 100%; cursor: crosshair; }
+.canvas img { width: 100%; height: 100%; display: block; border-radius: 6px; box-shadow: 0 10px 40px rgb(0 0 0 / .5); user-select: none; -webkit-user-drag: none; }
+.pin { position: absolute; transform: translate(-50%, -50%); width: 28px; height: 28px; border-radius: 50%; background: var(--amber); color: #2a1c0c; font-weight: 800; font-size: 13px; display: grid; place-items: center; border: 2px solid #2a1c0c; cursor: pointer; box-shadow: 0 2px 10px rgb(0 0 0 / .6); }
+.pin.other { background: var(--blue); }
+.pin.sel { outline: 3px solid var(--paper); }
+.hint { color: var(--faint); font-size: 12px; text-align: center; }
+aside { border-left: 1px solid var(--line); overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+aside h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--faint); font-weight: 650; }
+.verdict { display: flex; gap: 6px; }
+.verdict button { flex: 1; padding: 8px 0; border-radius: 10px; border: 1px solid var(--line); background: var(--row); cursor: pointer; }
+.verdict button.on[data-v=keep] { background: var(--pis); color: #1d2610; }
+.verdict button.on[data-v=rework] { background: var(--amber); color: #2a1c0c; }
+.verdict button.on[data-v=cut] { background: var(--danger); color: #3a160d; }
+textarea, .field { width: 100%; background: var(--row); border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px; resize: vertical; line-height: 1.4; }
+textarea:focus, .field:focus, select:focus { outline: none; border-color: var(--amber); }
+.cur-title { background: var(--deep); border-radius: 10px; padding: 10px; color: var(--soft); line-height: 1.4; }
+.cmt { background: var(--row); border: 1px solid var(--line); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.cmt.sel { border-color: var(--amber); }
+.cmt .top { display: flex; align-items: center; gap: 8px; }
+.cmt .num { width: 22px; height: 22px; border-radius: 50%; background: var(--amber); color: #2a1c0c; font-weight: 800; font-size: 12px; display: grid; place-items: center; flex: none; }
+.cmt.ro .num { background: var(--blue); }
+.cmt select { background: var(--row-up); border: 1px solid var(--line); border-radius: 8px; padding: 3px 6px; }
+.cmt .who { color: var(--faint); font-size: 12px; margin-left: auto; }
+.cmt .del { background: none; border: none; color: var(--faint); cursor: pointer; font-size: 16px; }
+.cmt .ro-text { color: var(--soft); white-space: pre-wrap; }
+.empty { color: var(--faint); font-size: 13px; line-height: 1.5; }
+.toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--paper); color: var(--ground); padding: 9px 16px; border-radius: 10px; font-weight: 600; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.toast.on { opacity: 1; }
+dialog { margin: auto; background: var(--row); color: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 22px; max-width: 560px; line-height: 1.55; }
+dialog::backdrop { background: rgb(0 0 0 / .6); }
+dialog h2 { margin-bottom: 10px; }
+dialog li { margin-left: 18px; }
+kbd { background: var(--row-up); border-radius: 5px; padding: 0 5px; border: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">{<b>plux</b>} deck review</div>
+  <input class="name" id="name" placeholder="Your name" aria-label="Your name">
+  <span class="sp"></span>
+  <span class="build" id="build" style="color:var(--faint);font-size:12px">deck build 12aac21bf</span>
+  <button class="btn" id="clear">Start fresh</button>
+  <button class="btn" id="help">How to</button>
+  <label class="btn" for="imp">Import feedback</label><input type="file" id="imp" accept=".json" multiple hidden>
+  <button class="btn" id="expjson">Export JSON</button>
+  <button class="btn pri" id="expmd">Export for Claude (.md)</button>
+</header>
+<main>
+  <nav id="nav">
+    <div class="filters" id="filters">
+      <button data-f="all" class="on">All</button><button data-f="main">Main</button><button data-f="appx">Appendix</button><button data-f="noted">Has notes</button>
+    </div>
+  </nav>
+  <section class="stage">
+    <div class="meta"><b id="slab"></b><span id="spos"></span></div>
+    <div class="frame"><div class="canvas" id="canvas"><img id="simg" alt=""></div></div>
+    <div class="hint">Click anywhere on the slide to pin a comment · <kbd>←</kbd> <kbd>→</kbd> to move between slides · pins from imported feedback are blue</div>
+  </section>
+  <aside id="side"></aside>
+</main>
+<dialog id="dlg">
+  <h2>How to review</h2>
+  <ol>
+    <li>Type your name at the top.</li>
+    <li>For each slide, pick <b>Keep</b>, <b>Rework</b> or <b>Cut</b>.</li>
+    <li>Click on the slide to pin a comment where it applies. Tag it (copy, design, data, story…).</li>
+    <li>Suggest a better title if you have one, and write overall thoughts in the slide note.</li>
+    <li>When done, click <b>Export JSON</b> and send the file to the team. <b>Export for Claude</b> gives a Markdown file to hand straight to Claude.</li>
+    <li>Teammates’ feedback that is already in the repo shows in blue. <b>Import feedback</b> loads extra JSON files.</li>
+    <li>To submit: save your JSON into <code>pitch/feedback/</code> on the <code>presentation</code> branch and push, or send it to whoever runs Claude.</li>
+  </ol>
+  <p style="margin-top:10px;color:var(--soft)">Your notes save in this browser automatically, but export before you clear your browser or switch machines.</p>
+  <p style="margin-top:14px"><button class="btn pri" onclick="this.closest('dialog').close()">Got it</button></p>
+</dialog>
+<div class="toast" id="toast"></div>
+<script>
+const SLIDES = [{"n": "1", "title": "", "appx": false, "img": "slides/s-01.jpg"}, {"n": "2", "title": "Then", "appx": false, "img": "slides/s-02.jpg"}, {"n": "3", "title": "Each of these students wants something their branch doesn’t teach.", "appx": false, "img": "slides/s-03.jpg"}, {"n": "4", "title": "Two in three students dropped a study plan.", "appx": false, "img": "slides/s-04.jpg"}, {"n": "5", "title": "Students patch plans together from AI chat, YouTube and seniors’ notes; none of it knows the institute.", "appx": false, "img": "slides/s-05.jpg"}, {"n": "6", "title": "Marksheets show what students studied, but nobody checks what they know.", "appx": false, "img": "slides/s-06.jpg"}, {"n": "7", "title": "Now", "appx": false, "img": "slides/s-07.jpg"}, {"n": "8", "title": "Plux updates one plan at four speeds, from every answer to every semester.", "appx": false, "img": "slides/s-08.jpg"}, {"n": "9", "title": "The Today page shows one next step and how it fits into tonight’s free time.", "appx": false, "img": "slides/s-09.jpg"}, {"n": "10", "title": "A skill card stays chalk until the student proves the skill, then it turns to colour.", "appx": false, "img": "slides/s-10.jpg"}, {"n": "11", "title": "Plux starts from the student’s real transcript, and the student confirms it.", "appx": false, "img": "slides/s-11.jpg"}, {"n": "12", "title": "Every recommendation traces back to the institute’s own courses.", "appx": false, "img": "slides/s-12.jpg"}, {"n": "13", "title": "99% of answer keys pass an independent check.", "appx": false, "img": "slides/s-13.jpg"}, {"n": "14", "title": "A skill counts as proven only after a fresh, unaided check.", "appx": false, "img": "slides/s-14.jpg"}, {"n": "15", "title": "We replaced our own first ideas after testing them on real students.", "appx": false, "img": "slides/s-15.jpg"}, {"n": "16", "title": "Every plan follows every institute rule, then splits the week’s remaining time between coursework and the student’s goal.", "appx": false, "img": "slides/s-16.jpg"}, {"n": "17", "title": "Across Adobe’s 8 test cases, the plan changed 21 times and refused the 3 it should have.", "appx": false, "img": "slides/s-17.jpg"}, {"n": "18", "title": "The agent proposes, code checks, and the student decides.", "appx": false, "img": "slides/s-18.jpg"}, {"n": "19", "title": "Plux runs on one laptop, costs half a cent a turn, and gives the same plan every time.", "appx": false, "img": "slides/s-19.jpg"}, {"n": "20", "title": "Next", "appx": false, "img": "slides/s-20.jpg"}, {"n": "21", "title": "Three things Plux still gets wrong, and what we do about each.", "appx": false, "img": "slides/s-21.jpg"}, {"n": "22", "title": "Every student knows their next step and can prove they’re getting there.", "appx": false, "img": "slides/s-22.jpg"}, {"n": "23", "title": "", "appx": false, "img": "slides/s-23.jpg"}, {"n": "A1", "title": "Interviews: 27 of 30 made a plan. 21 dropped it, 17 restarted.", "appx": true, "img": "slides/s-24.jpg"}, {"n": "A2", "title": "Survey: who answered.", "appx": true, "img": "slides/s-25.jpg"}, {"n": "A3", "title": "Goals move: 49 of 92 changed their main goal, 22 of them twice or more.", "appx": true, "img": "slides/s-26.jpg"}, {"n": "A4", "title": "Electives are picked for easy grading, not for goals.", "appx": true, "img": "slides/s-27.jpg"}, {"n": "A5", "title": "Most students study less than ten hours a week.", "appx": true, "img": "slides/s-28.jpg"}, {"n": "A6", "title": "In their words.", "appx": true, "img": "slides/s-29.jpg"}, {"n": "A7", "title": "The 169 synthetic profiles span thirteen goals.", "appx": true, "img": "slides/s-30.jpg"}, {"n": "A8", "title": "One north star, three measures under it.", "appx": true, "img": "slides/s-31.jpg"}, {"n": "A9", "title": "The graph has three levels and six kinds of link.", "appx": true, "img": "slides/s-32.jpg"}, {"n": "A10", "title": "Seven graphs, one per world a student might aim for.", "appx": true, "img": "slides/s-33.jpg"}, {"n": "A11", "title": "Three gates every question passes before a student sees it.", "appx": true, "img": "slides/s-34.jpg"}, {"n": "A12", "title": "Generated questions are almost all checked. Past papers are the gap.", "appx": true, "img": "slides/s-35.jpg"}, {"n": "A13", "title": "Data quality, test by test.", "appx": true, "img": "slides/s-36.jpg"}, {"n": "A14", "title": "Sources: 321 collections, every licence recorded.", "appx": true, "img": "slides/s-37.jpg"}, {"n": "A15", "title": "Transcript reading holds up until the photo is badly blurred.", "appx": true, "img": "slides/s-38.jpg"}, {"n": "A16", "title": "FSRS-7 beats FSRS-6 by 0.031 log loss, and our old ladder by 0.094.", "appx": true, "img": "slides/s-39.jpg"}, {"n": "A17", "title": "One lapse, and the reviews start short again.", "appx": true, "img": "slides/s-40.jpg"}, {"n": "A18", "title": "The nightly refit only ships weights that beat the current ones on held-out reviews.", "appx": true, "img": "slides/s-41.jpg"}, {"n": "A19", "title": "The IRT picker against eight alternatives.", "appx": true, "img": "slides/s-42.jpg"}, {"n": "A20", "title": "Two bugs we found by measuring, not by reading code.", "appx": true, "img": "slides/s-43.jpg"}, {"n": "A21", "title": "Calibrating difficulty: anchor the whole bank, not just tonight’s questions.", "appx": true, "img": "slides/s-44.jpg"}, {"n": "A22", "title": "The proof rule: 80% sure of 70% success, two clean passes, then one unseen question.", "appx": true, "img": "slides/s-45.jpg"}, {"n": "A23", "title": "In some practice rounds, Plux gives a wrong answer and the student has to catch the mistake.", "appx": true, "img": "slides/s-46.jpg"}, {"n": "A24", "title": "Simulated: the proof rule catches more masters, but costs more questions and more wrong badges than the old rule.", "appx": true, "img": "slides/s-47.jpg"}, {"n": "A25", "title": "A new question is a guess for about ten answers, then close to its true difficulty.", "appx": true, "img": "slides/s-48.jpg"}, {"n": "A26", "title": "Answers too fast to be real don’t move ability or difficulty.", "appx": true, "img": "slides/s-49.jpg"}, {"n": "A27", "title": "What we can’t claim yet: prediction, not learning.", "appx": true, "img": "slides/s-50.jpg"}, {"n": "A28", "title": "Every decision a measurement changed.", "appx": true, "img": "slides/s-51.jpg"}, {"n": "A29", "title": "The planner’s rulebook, objective and fallback.", "appx": true, "img": "slides/s-52.jpg"}, {"n": "A30", "title": "The semester view shows every course, its topics and what is proven, on one timeline.", "appx": true, "img": "slides/s-53.jpg"}, {"n": "A31", "title": "Adobe’s 8 cases, before and after.", "appx": true, "img": "slides/s-54.jpg"}, {"n": "A32", "title": "Change one input and the plan changes the right way, every time.", "appx": true, "img": "slides/s-55.jpg"}, {"n": "A33", "title": "One agent turn, step by step.", "appx": true, "img": "slides/s-56.jpg"}, {"n": "A34", "title": "What the model may do, and what only code may do.", "appx": true, "img": "slides/s-57.jpg"}, {"n": "A35", "title": "Retrieval: large embeddings cut to 768 dimensions, plus word search.", "appx": true, "img": "slides/s-58.jpg"}, {"n": "A36", "title": "We tested a graph database and kept plain SQL.", "appx": true, "img": "slides/s-59.jpg"}, {"n": "A37", "title": "When the model is slow or down, the product keeps going.", "appx": true, "img": "slides/s-60.jpg"}, {"n": "A38", "title": "Real agent turns: 3.7 s on average, 15.2 s at worst.", "appx": true, "img": "slides/s-61.jpg"}, {"n": "A39", "title": "What it costs, measured and estimated.", "appx": true, "img": "slides/s-62.jpg"}, {"n": "A40", "title": "Safety rules that matter most are written in code, not left to the model.", "appx": true, "img": "slides/s-63.jpg"}, {"n": "A41", "title": "The whole system runs from one compose file.", "appx": true, "img": "slides/s-64.jpg"}, {"n": "A42", "title": "Every known limit, with its number.", "appx": true, "img": "slides/s-65.jpg"}, {"n": "A43", "title": "Rollout: our own institute first.", "appx": true, "img": "slides/s-66.jpg"}, {"n": "A44", "title": "The split changes with the student’s week.", "appx": true, "img": "slides/s-67.jpg"}, {"n": "A45", "title": "Here’s where the minutes go.", "appx": true, "img": "slides/s-68.jpg"}, {"n": "A46", "title": "A proof can get stronger. It can also lapse.", "appx": true, "img": "slides/s-69.jpg"}, {"n": "A47", "title": "Plux has 15 tools. Each one asks code to act; none writes a plan.", "appx": true, "img": "slides/s-70.jpg"}, {"n": "A48", "title": "Plux remembers across sessions, and the student can see, edit or erase any of it.", "appx": true, "img": "slides/s-71.jpg"}, {"n": "A49", "title": "Plux speaks the student’s language in chat. Voice understands Hinglish commands.", "appx": true, "img": "slides/s-72.jpg"}, {"n": "A50", "title": "Personal details never reach the model provider.", "appx": true, "img": "slides/s-73.jpg"}, {"n": "A51", "title": "An admin edit re-plans the affected students at once, and every edit is logged.", "appx": true, "img": "slides/s-74.jpg"}, {"n": "A52", "title": "The time machine runs a student 60 days ahead on a copy, with no model calls.", "appx": true, "img": "slides/s-75.jpg"}, {"n": "A53", "title": "Goals are proven with mocks, interviews and projects, not only quizzes.", "appx": true, "img": "slides/s-76.jpg"}, {"n": "A54", "title": "The rooms page picks interviews, pitches and vivas for the student’s goal.", "appx": true, "img": "slides/s-77.jpg"}, {"n": "A55", "title": "How we worked: measure, write it down, then decide.", "appx": true, "img": "slides/s-78.jpg"}, {"n": "A56", "title": "Students did better after longer gaps, so the guard refused weights that switch forgetting off.", "appx": true, "img": "slides/s-79.jpg"}, {"n": "A57", "title": "Starting from what a student already knows beats every cold start.", "appx": true, "img": "slides/s-80.jpg"}, {"n": "A58", "title": "On a second dataset, the memory model again beats fixed review steps.", "appx": true, "img": "slides/s-81.jpg"}, {"n": "A59", "title": "How a student answers, not just whether, halves bad badges.", "appx": true, "img": "slides/s-82.jpg"}];
+const TYPES = ['Copy', 'Design', 'Data', 'Story', 'Mascot', 'Screens', 'Cut', 'Other'];
+const KEY = 'plux-deck-review-v1';
+let st = { name: '', slides: {} };
+try { const raw = localStorage.getItem(KEY); if (raw) st = Object.assign(st, JSON.parse(raw)); } catch (e) {}
+let others = []; // feedback/*.json committed in the repo, embedded at build time
+let cur = 0, sel = null, filter = 'all';
+const $ = id => document.getElementById(id);
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+const toast = m => { const t = $('toast'); t.textContent = m; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 1600); };
+const S = n => (st.slides[n] ||= { verdict: '', title: '', note: '', pins: [] });
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const otherFor = n => others.flatMap(o => { const s = o.slides?.[n]; return s ? [{ who: o.name || 'teammate', s }] : []; });
+const count = n => (st.slides[n]?.pins.length || 0) + (st.slides[n]?.note ? 1 : 0) + otherFor(n).reduce((a, o) => a + o.s.pins.length + (o.s.note ? 1 : 0), 0);
+const VC = { keep: 'var(--pis)', rework: 'var(--amber)', cut: 'var(--danger)' };
+
+$('name').value = st.name || '';
+$('name').oninput = e => { st.name = e.target.value; save(); };
+
+function visible() {
+  return SLIDES.map((s, i) => ({ s, i })).filter(({ s }) =>
+    filter === 'all' || (filter === 'main' && !s.appx) || (filter === 'appx' && s.appx) || (filter === 'noted' && count(s.n) > 0));
+}
+function renderNav() {
+  const nav = $('nav'); nav.querySelectorAll('.th').forEach(e => e.remove());
+  for (const { s, i } of visible()) {
+    const d = document.createElement('div'); d.className = 'th' + (i === cur ? ' cur' : '');
+    const c = count(s.n), v = st.slides[s.n]?.verdict;
+    d.innerHTML = `<img loading="lazy" src="${s.img}" alt=""><span class="lab">${esc(s.n)}</span>` + (c ? `<span class="cnt">${c}</span>` : '') + (v ? `<span class="vd" style="background:${VC[v]}"></span>` : '');
+    d.onclick = () => go(i); nav.appendChild(d);
+  }
+  nav.querySelector('.th.cur')?.scrollIntoView({ block: 'nearest' });
+}
+function renderStage() {
+  const s = SLIDES[cur];
+  $('simg').src = s.img; $('slab').textContent = (s.appx ? 'Appendix ' : 'Slide ') + s.n; $('spos').textContent = `${cur + 1} of ${SLIDES.length}`;
+  const cv = $('canvas'); cv.querySelectorAll('.pin').forEach(e => e.remove());
+  S(s.n).pins.forEach((p, k) => addPin(cv, p, k + 1, false, p.id));
+  otherFor(s.n).forEach(o => o.s.pins.forEach((p, k) => addPin(cv, p, k + 1, true, null)));
+}
+function addPin(cv, p, label, other, id) {
+  const d = document.createElement('div'); d.className = 'pin' + (other ? ' other' : '') + (id && id === sel ? ' sel' : '');
+  d.style.left = p.x + '%'; d.style.top = p.y + '%'; d.textContent = label; d.title = (p.type || '') + ': ' + (p.text || '');
+  d.onclick = e => { e.stopPropagation(); if (id) { sel = id; render(); document.querySelector(`[data-id="${id}"] textarea`)?.focus(); } };
+  cv.appendChild(d);
+}
+function renderSide() {
+  const s = SLIDES[cur], d = S(s.n), side = $('side');
+  side.innerHTML = `
+    <div><h3>Current title</h3><div class="cur-title" style="margin-top:6px">${esc(s.title) || '<i>No title on this slide</i>'}</div></div>
+    <div><h3>Verdict</h3><div class="verdict" style="margin-top:6px">${['keep', 'rework', 'cut'].map(v => `<button data-v="${v}" class="${d.verdict === v ? 'on' : ''}">${v[0].toUpperCase() + v.slice(1)}</button>`).join('')}</div></div>
+    <div><h3>Better title</h3><input class="field" id="ptitle" style="margin-top:6px" placeholder="Suggest a title (optional)" value="${esc(d.title)}"></div>
+    <div><h3>Slide note</h3><textarea id="pnote" rows="4" style="margin-top:6px" placeholder="What should this slide say or show instead? What would make it great?">${esc(d.note)}</textarea></div>
+    <div><h3>Pinned comments</h3></div>
+    <div id="pins" style="display:flex;flex-direction:column;gap:10px;margin-top:-6px"></div>`;
+  side.querySelectorAll('.verdict button').forEach(b => b.onclick = () => { d.verdict = d.verdict === b.dataset.v ? '' : b.dataset.v; save(); render(); });
+  $('ptitle').oninput = e => { d.title = e.target.value; save(); };
+  $('pnote').oninput = e => { d.note = e.target.value; save(); renderNavSoon(); };
+  const box = $('pins');
+  if (!d.pins.length && !otherFor(s.n).length) box.innerHTML = '<div class="empty">Click on the slide to pin a comment to a spot.</div>';
+  d.pins.forEach((p, k) => {
+    const c = document.createElement('div'); c.className = 'cmt' + (p.id === sel ? ' sel' : ''); c.dataset.id = p.id;
+    c.innerHTML = `<div class="top"><span class="num">${k + 1}</span><select>${TYPES.map(t => `<option ${t === p.type ? 'selected' : ''}>${t}</option>`).join('')}</select><span class="who">${esc(st.name || 'you')}</span><button class="del" title="Delete">×</button></div><textarea rows="3" placeholder="What’s wrong here, and what would be better?">${esc(p.text)}</textarea>`;
+    c.querySelector('select').onchange = e => { p.type = e.target.value; save(); };
+    c.querySelector('textarea').oninput = e => { p.text = e.target.value; save(); };
+    c.querySelector('textarea').onfocus = () => { if (sel !== p.id) { sel = p.id; renderStage(); box.querySelectorAll('.cmt').forEach(x => x.classList.toggle('sel', x.dataset.id === p.id)); } };
+    c.querySelector('.del').onclick = () => { d.pins = d.pins.filter(x => x !== p); save(); render(); };
+    box.appendChild(c);
+  });
+  otherFor(s.n).forEach(o => {
+    const head = [o.s.verdict && `Verdict: ${o.s.verdict}`, o.s.title && `Title: “${o.s.title}”`, o.s.note].filter(Boolean).join('\n');
+    if (head) { const c = document.createElement('div'); c.className = 'cmt ro'; c.innerHTML = `<div class="top"><span class="who" style="margin-left:0">${esc(o.who)} · slide note</span></div><div class="ro-text">${esc(head)}</div>`; box.appendChild(c); }
+    o.s.pins.forEach((p, k) => { const c = document.createElement('div'); c.className = 'cmt ro'; c.innerHTML = `<div class="top"><span class="num">${k + 1}</span><span>${esc(p.type)}</span><span class="who">${esc(o.who)}</span></div><div class="ro-text">${esc(p.text)}</div>`; box.appendChild(c); });
+  });
+}
+let navT; const renderNavSoon = () => { clearTimeout(navT); navT = setTimeout(renderNav, 400); };
+function render() { renderNav(); renderStage(); renderSide(); }
+function go(i) { cur = Math.max(0, Math.min(SLIDES.length - 1, i)); sel = null; render(); }
+
+$('canvas').onclick = e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  const p = { id: Math.random().toString(36).slice(2, 9), x: +((e.clientX - r.left) / r.width * 100).toFixed(1), y: +((e.clientY - r.top) / r.height * 100).toFixed(1), type: 'Design', text: '' };
+  S(SLIDES[cur].n).pins.push(p); sel = p.id; save(); render();
+  document.querySelector(`[data-id="${p.id}"] textarea`)?.focus();
+};
+document.addEventListener('keydown', e => {
+  if (['TEXTAREA', 'INPUT', 'SELECT'].includes(document.activeElement.tagName)) return;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); const v = visible(); const k = v.findIndex(x => x.i > cur); if (k >= 0) go(v[k].i); }
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); const v = visible().filter(x => x.i < cur); if (v.length) go(v[v.length - 1].i); }
+});
+$('filters').onclick = e => { const b = e.target.closest('button'); if (!b) return; filter = b.dataset.f; $('filters').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); renderNav(); };
+
+function download(name, text, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); }
+const slug = () => (st.name || 'reviewer').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'reviewer';
+$('expjson').onclick = () => { download(`plux-feedback-${slug()}.json`, JSON.stringify({ tool: 'plux-deck-review', name: st.name, slides: st.slides }, null, 2), 'application/json'); toast('Feedback exported'); };
+$('expmd').onclick = () => {
+  const all = [{ name: st.name || 'me', slides: st.slides }, ...others];
+  let md = `# Plux deck feedback\n\nReviewers: ${all.map(a => a.name || 'teammate').join(', ')}\n\nEach slide lists every reviewer's verdict (keep / rework / cut), suggested title, note, and pinned comments. Pin positions are % of slide width and height, from the top-left.\n`;
+  for (const s of SLIDES) {
+    const parts = all.map(a => ({ who: a.name || 'teammate', d: a.slides?.[s.n] })).filter(x => x.d && (x.d.verdict || x.d.title || x.d.note || x.d.pins?.length));
+    if (!parts.length) continue;
+    md += `\n## ${s.appx ? 'Appendix ' : 'Slide '}${s.n}: ${s.title || '(no title)'}\n`;
+    for (const { who, d } of parts) {
+      md += `\n**${who}**${d.verdict ? ` · verdict: ${d.verdict}` : ''}\n`;
+      if (d.title) md += `- Suggested title: “${d.title}”\n`;
+      if (d.note) md += `- Note: ${d.note.replace(/\n+/g, ' ')}\n`;
+      (d.pins || []).forEach((p, k) => { if (p.text) md += `- Pin ${k + 1} [${p.type}] at (${p.x}%, ${p.y}%): ${p.text.replace(/\n+/g, ' ')}\n`; });
+    }
+  }
+  download(`plux-feedback-${slug()}.md`, md, 'text/markdown'); toast('Markdown exported');
+};
+$('imp').onchange = async e => {
+  for (const f of e.target.files) {
+    try { const o = JSON.parse(await f.text()); if (o.tool === 'plux-deck-review' && o.slides) { others = others.filter(x => x.name !== o.name); others.push(o); } } catch (err) { toast('Could not read ' + f.name); }
+  }
+  e.target.value = ''; render(); toast(`${others.length} reviewer file(s) loaded`);
+};
+$('help').onclick = () => $('dlg').showModal();
+let clearArm = 0;
+$('clear').onclick = () => {
+  if (Date.now() - clearArm > 3000) { clearArm = Date.now(); toast('Click again within 3 s to clear your notes on this device'); return; }
+  st.slides = {}; save(); render(); toast('Your notes are cleared');
+};
+if (!st.name) setTimeout(() => $('dlg').showModal(), 300);
+render();
+</script>
+</body>
+</html>

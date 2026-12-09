@@ -1,0 +1,134 @@
+% 2: Data and knowledge base (15%).
+\section{Data and knowledge base}
+\label{sec:data}
+\weight{15\%}{data and knowledge base}
+\lede{Everything Plux recommends exists, is dated and traces back to a hashed
+source file. The graph is built to answer three questions fast: what does this
+need, who may take it, and which skills does it teach.}
+
+\subsection{Sources and coverage}
+We used primary sources only: the institute's catalogue and ordinance, its course
+material and openly licensed resources. Four programmes are covered in depth
+(Table~\ref{tab:coverage}): 4,987 notes and 17,147 questions (bank v62), all
+retrieved 9 November to 3 December, so current as of 3 December 2026.
+
+\begin{table}[!tb]
+\caption{Coverage by programme. Programmes share courses, and the catalogue includes electives.}
+\label{tab:coverage}
+\begin{tabularx}{\columnwidth}{@{}Y rrr@{}}
+\toprule
+\thead{Programme} & \thead{Catalogue} & \thead{With notes} & \thead{With papers} \\
+\midrule
+Computer Science & 129 & 30 & 29 \\
+AI and Data Science & 126 & 30 & 30 \\
+Mechanical & 111 & 29 & 27 \\
+Economics & 108 & 24 & 21 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{One graph, three levels}
+A \emph{course} holds ordered \emph{topics}; a topic holds \emph{skills}, the
+smallest thing one short question can test and where mastery lives. A skill is
+defined once, where first taught, so proof earned once counts in every course
+that uses it (Figure~\ref{fig:schema}).
+
+\begin{figure}[!tb]\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize,
+  nd/.style={fs card=#1,minimum width=21mm,minimum height=8.5mm,align=center,inner xsep=1.2mm,inner ysep=1mm},
+  ed/.style={fs flow},lab/.style={font=\plxNote,text=fsInk2,fill=plxPage,inner sep=1pt}]
+\node[nd=fsDecide] (r) at (0,34) {\textbf{Rules}\\CGPA, slots};
+\node[nd=fsDecide] (c) at (31,34) {\textbf{Course}\\code, credits};
+\node[nd=fsDecide] (t) at (31,17) {\textbf{Topic}};
+\node[nd=fsCheck]  (s) at (31,0)  {\textbf{Skill}\\mastery here};
+\node[nd=fsPeople] (q) at (0,8) {\textbf{Question}};
+\node[nd=fsModel]  (n) at (0,-8) {\textbf{Note}};
+\node[nd=fsCheck] (h) at (0,-24) {\textbf{Source}\\SHA-256, date};
+\draw[ed] (r) -- node[lab,above]{limit} (c);
+\draw[ed] (c) -- node[lab,right]{part of} (t);
+\draw[ed] (t) -- node[lab,right]{part of} (s);
+\draw[ed] (s.20) to[out=0,in=0,looseness=2.2] node[lab,right]{requires} (s.-20);
+\draw[ed] (q) -- node[lab,above,sloped]{tests} (s);
+\draw[ed] (n) -- node[lab,below,sloped]{covers} (s);
+\draw[ed,dashed] (q.west) -- ++(-4,0) |- (h.west);
+\draw[ed,dashed] (n) -- node[lab,right]{from} (h);
+\end{tikzpicture}
+\caption{Mastery lives on skills; every question and note names its source file.}
+\label{fig:schema}
+\end{figure}
+
+It all sits in PostgreSQL: items are nodes, relations are typed edges
+(\texttt{part\_of}, \texttt{requires}, \texttt{tests}, \texttt{covers}).
+``All prerequisites of this skill'' is one recursive query, so there's no
+second database to keep in sync. The build rejects a \texttt{requires} cycle, a
+prerequisite taught later, and an optional elective used as a prerequisite.
+
+\aside{One fact, traced}{Course CSX06, Algorithms, is core for Computer Science
+and AI and Data Science: semester 3, 4.5 credits. The catalogue doesn't publish
+its prerequisites, so the build \emph{derives} them. It follows the
+\texttt{requires} edges of the 61 skills CSX06 teaches back to the courses that
+teach those skills first: CSX02 and CSX03. The planner trusts a derived
+prerequisite only once reviewed. Its notes cite source \texttt{src\_06cb0dd871ed},
+the first twelve characters of the file's SHA-256, so the id can't drift.}
+
+\subsection{How we check it}
+A broken link, unknown reference or duplicate id stops the graph load. When
+the bank is packaged, release gates check each item (Table~\ref{tab:gates}). In
+G3, two solvers that never see the key answer each item; if both disagree with
+it, a person looks. Twelve did.
+
+\begin{table}[!tb]
+\caption{Release gates for question bank v62. Failed items are never served.}
+\label{tab:gates}
+\begin{tabularx}{\columnwidth}{@{}l Y rr@{}}
+\toprule
+\thead{Gate} & \thead{Checks} & \thead{Pass} & \thead{Fail} \\
+\midrule
+G1 & shape: options, key, no missing figure, no key leak & 15,544 & 1,603 \\
+G3 & two blind solvers agree with the key & 2,449 & 12 \\
+G4 & a generated item's answer is recomputed by its code & 10,334 & 647$^\ast$ \\
+\bottomrule
+\multicolumn{4}{@{}l}{\plxNote\color{fsInk2}$^\ast$ no matching receipt. G2 and G5 to G9 are not built.}
+\end{tabularx}
+\end{table}
+
+So 12,772 of 17,147 questions (74\%) carry a machine-checked key: nearly all
+generated items, but only 306 of 3,268 past-paper items. People check what
+gates can't: two blind reviewers judge a sample, and disagreements go to a
+third pass (Figure~\ref{fig:review}).
+
+\begin{figure*}[!t]
+\fig{\crReview}
+\caption{1,330 questions carry a human verdict from two blind passes; our claims rest on the 714 gated.}
+\label{fig:review}
+\end{figure*}
+
+\open{The accuracy audit of the knowledge base, with its stratified sample, has a
+plan but no labels. We make no accuracy claim for the base beyond the gates.
+Licences: we can show where every fact came from, but many institute sources
+are marked proprietary, so redistribution needs clearance.}
+
+\subsection{Reading a transcript}
+At onboarding Plux reads a transcript, PDF or phone photo, into course code,
+term, credits and grade; the student confirms each row (Figure~\ref{fig:ocr}).
+On made-up transcripts it read every field right. Heavy blur and tiny images
+break it. Those rows wait for the student to confirm.
+
+\begin{figure}[!tb]
+\fig{\alOcr}
+\caption{Transcripts read 100\% right from PDFs and phone photos.}
+\label{fig:ocr}
+\end{figure}
+
+\subsection{Synthetic students}
+\label{sec:profiles}
+No real student's data is in the submission. The 169 synthetic profiles are
+built \emph{truth first}: a hidden mastery per skill, with grades, CGPA, claims
+and placement answers sampled from it, so the tests in Section~\ref{sec:eval}
+can catch Plux being confidently wrong. The survey set the quotas.
+
+The set covers 13 goals, led by software (48), AI (21) and higher studies (19).
+It holds twin pairs that differ in one lever (a score, hours, a course, the goal,
+a backlog, a CGPA across a cut-off) and edge cases: 31 whose claims beat their
+tested level, 19 near a CGPA cut-off, 11 with backlogs and 23 with a goal
+change. Every course code validates against the knowledge base.

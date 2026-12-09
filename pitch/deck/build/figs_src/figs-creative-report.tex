@@ -1,0 +1,267 @@
+% Creative report figures (editorial style). Standalone macros: \crArch \crPlanner \crMastery \crUX \crReview \crEvidence.
+% Every number is quoted from sections/*.tex. Drawn 1:1 at 17.4 cm wide; all text is 10 pt (\normalsize), never scaled.
+% Style: figstyle.tex and FIGSTYLE.md.
+% Colours, line weights and type come from figstyle.tex (load it first). Roles: decide = navy (code that decides,
+% the one emphasis), check = pine (a verifier or proof), people = marigold, model = grey dashed, stop = rust.
+% Cards are pastel fills with no outline (fs card); the legacy cr* names get Soft/Ink partners here.
+\colorlet{crNavySoft}{fsDecideSoft}\colorlet{crNavyInk}{fsDecideInk}
+\colorlet{crPineSoft}{fsCheckSoft}\colorlet{crPineInk}{fsCheckInk}
+\colorlet{crGreySoft}{fsWash}\colorlet{crGreyInk}{fsInk}
+\colorlet{crAmberSoft}{fsPeopleSoft}\colorlet{crAmberInk}{fsPeopleInk}
+\colorlet{fsInk2Soft}{fsWash}\colorlet{fsInk2Ink}{fsInk}
+\tikzset{
+ crb/.style={fs card=#1,anchor=south west,inner xsep=1.6mm,inner ysep=1.5mm},
+ crbf/.style={fs card=#1,anchor=south west,inner xsep=1.6mm,inner ysep=1.5mm},
+ crbm/.style={fs card=fsModel,anchor=south west,inner xsep=1.6mm,inner ysep=1.5mm},
+ crbo/.style={fs plain,dash pattern=on 1.2pt off 1.8pt,anchor=south west,inner xsep=1.6mm,inner ysep=1.5mm},
+ crar/.style={fs flow=#1},
+ crleader/.style={fs leader},
+ crnum/.style={fs badge},
+}
+% \crn{name}{x}{y}{w}{h}{style}{text}: box with lower-left corner (x,y), text width w-0.3 cm.
+\newcommand{\crn}[7]{\node[#6,minimum width=#4 cm,minimum height=#5 cm,text width={#4cm-0.32cm}](#1) at (#2,#3){#7};}
+\newcommand{\crnum}[3]{\node[crnum] at (#1,#2){#3};}
+% direct label with a white halo
+\newcommand{\crlab}[4]{\node[fill=white,inner sep=1.5pt,font=\normalsize,anchor=#3] at (#1,#2){#4};}
+
+% ============ 1. Who decides: layered architecture ============
+\newcommand{\crArch}{\begin{tikzpicture}[x=1cm,y=1cm,fs]\hyphenpenalty=10000 \exhyphenpenalty=10000
+% bands: each has a kicker row on top, then one row of equal cards with equal padding
+\fill[fsModelSoft!30,rounded corners=0.8mm] (1.0,7.75) rectangle (13.9,10.75);
+\fill[fsDecideSoft!35,rounded corners=0.8mm] (1.0,4.6) rectangle (13.9,7.6);
+\fill[fsCheckSoft!35,rounded corners=0.8mm] (1.0,1.45) rectangle (13.9,4.45);
+\node[anchor=north west,text=fsInk2] at (1.2,10.7) {\fsKicker{Model proposes}};
+\node[anchor=north west] at (1.2,7.55) {\fsKicker{Code decides}};
+\node[anchor=north west] at (1.2,4.4) {\fsKicker{Verifier checks}};
+% model band
+\crn{m1}{1.25}{7.95}{3.83}{2.2}{crbm}{\textbf{Reads the request}\\free text into schema fields}
+\crn{m2}{5.53}{7.95}{3.83}{2.2}{crbm}{\textbf{Tool loop}\\look up, read the plan, propose a change}
+\crn{m3}{9.81}{7.95}{3.84}{2.2}{crbm}{\textbf{Words the reply}\\explanations, hints}
+% code band
+\crn{c1}{1.25}{4.8}{2.8}{2.2}{crbf=crNavy}{\textbf{Guard}\\fixed replies, no model call}
+\crn{c2}{4.45}{4.8}{2.8}{2.2}{crbf=crNavy}{\textbf{Lane}\\tools per lane, capped prompt}
+\crn{c3}{7.65}{4.8}{2.8}{2.2}{crbf=crNavy}{\textbf{Planner}\\CP-SAT solves every rule}
+\crn{c4}{10.85}{4.8}{2.8}{2.2}{crbf=crNavy}{\textbf{Core loop}\\grades, belief, proof}
+% verifier band
+\crn{v1}{1.25}{1.65}{3.83}{2.2}{crb=crPine}{\textbf{Item checks}\\nine code checks on generated questions}
+\crn{v2}{5.53}{1.65}{3.83}{2.2}{crb=crPine}{\textbf{Plan verifier}\\re-checks every rule from scratch}
+\crn{v3}{9.81}{1.65}{3.84}{2.2}{crb=crPine}{\textbf{Claims check}\\blocks a course absent from the graph}
+% state
+\crn{st}{1.25}{-0.45}{12.4}{0.95}{crb=crGrey}{\textbf{PostgreSQL 16 with pgvector}, the only store: graph, questions, student state, plans, memory, call log}
+% student
+\node[crbf=fsPeople,minimum width=5.0cm,minimum height=0.7cm,rotate=90,anchor=center,align=center] at (0.35,4.7) {\textbf{Student}};
+% arrows: vertical ones run through the gaps between cards
+\draw[crar=crNavy] (0.7,5.9) -- (1.25,5.9);
+\draw[crar=crNavy] (4.05,5.9) -- (4.45,5.9);
+\draw[crar=crNavy] (6.3,7.0) -- (6.3,7.95);
+\draw[crar=crGrey] (5.08,9.05) -- (5.53,9.05);
+\draw[crar=crGrey] (9.36,9.05) -- (9.81,9.05);
+\draw[crar=crNavy] (8.5,7.95) -- (8.5,7.0);
+\draw[crar=crNavy] (8.5,4.8) -- (8.5,3.85);
+\draw[crar=crNavy] (10.65,7.95) -- (10.65,3.85);
+\draw[crar=fsCheck] (11.8,1.65) -- (11.8,1.2) -- (0.35,1.2) -- (0.35,2.2);
+% badges on each card's top-right corner
+\crnum{4.05}{7.0}{1}\crnum{7.25}{7.0}{2}\crnum{9.36}{10.15}{3}\crnum{10.45}{7.0}{4}\crnum{9.36}{3.85}{5}\crnum{13.65}{3.85}{6}
+\crnum{6.0}{1.2}{7}
+\node[fill=white,inner sep=1.5pt,anchor=west,text=fsInk,rounded corners=0.6mm] at (6.35,1.2) {reply streams back to the student};
+% callouts
+\node[anchor=north west,text width=3.2cm,align=left] at (14.2,10.7) {Only the model door reaches the provider, through LiteLLM.};
+\node[anchor=north west,text width=3.2cm,align=left] at (14.2,7.55) {\textbf{Code picks the lane and the tools.} Writes are staged, then applied after checks.};
+\node[anchor=north west,text width=3.2cm,align=left] at (14.2,4.4) {A turn ends at 20~s with a fixed reply. If the model fails, only the wording is lost.};
+\draw[crleader] (13.9,9.6) -- (14.15,9.6);\draw[crleader] (13.9,6.45) -- (14.15,6.45);\draw[crleader] (13.9,3.3) -- (14.15,3.3);
+
+\end{tikzpicture}}
+
+% ============ 2. Solve, then verify: swim-lane ============
+\newcommand{\crPlanner}{\begin{tikzpicture}[x=1cm,y=1cm,fs]\hyphenpenalty=10000 \exhyphenpenalty=10000
+% lanes (bottom-up: verifier, solver, model, student)
+\fill[fsPeopleSoft!45,rounded corners=0.8mm] (0,8.7) rectangle (17.4,10.6);
+\fill[fsModelSoft!30,rounded corners=0.8mm] (0,7.1) rectangle (17.4,8.6);
+\fill[fsDecideSoft!35,rounded corners=0.8mm] (0,1.9) rectangle (17.4,7.0);
+\fill[fsCheckSoft!35,rounded corners=0.8mm] (0,0) rectangle (17.4,1.8);
+\node[anchor=west] at (0.15,9.65) {\fsKicker{Student}};
+\node[anchor=west,text=fsInk2] at (0.15,7.85) {\fsKicker{Model}};
+\node[anchor=west,align=left] at (0.15,5.7) {\fsKicker{Solver}\\\fsNote{code}};
+\node[anchor=west] at (0.15,0.9) {\fsKicker{Verifier}};
+% student and model
+\crn{s1}{2.0}{8.85}{5.0}{1.6}{crb=fsPeople}{\textbf{Asks in plain words}\\``a lighter load, nothing before nine''}
+\crn{s2}{7.4}{8.85}{9.4}{1.6}{crb=fsPeople}{\textbf{Sees the plan with its diff,} or, if no term passes, the blocking rule and a keep-goal suggestion}
+\crn{m1}{2.0}{7.25}{4.2}{1.2}{crbm}{\textbf{Model:} words into schema fields}
+% solver: one row of equal cards, then the fallback below
+\crn{k1}{2.0}{4.7}{3.1}{2.0}{crb=crNavy}{\textbf{Code checks}\\ids in the graph; retry once, then ask}
+\crn{bm}{5.5}{4.7}{2.7}{2.0}{crb=crNavy}{\textbf{Builds model}\\one named group per rule}
+\crn{sv}{8.6}{4.7}{2.6}{2.0}{crb=crNavy}{\textbf{Solves}\\CP-SAT, one worker, fixed seed}
+\fill[fsDecideSoft,rounded corners=0.6mm] (11.6,5.7)--(12.75,6.55)--(13.9,5.7)--(12.75,4.85)--cycle;
+\node[font=\bfseries\normalsize,text=fsDecideInk] at (12.75,5.7) {Feasible?};
+\crn{r1}{14.4}{4.7}{2.4}{2.0}{crb=crNavy}{\textbf{Relaxes}\\student rules first}
+\crn{na}{13.2}{2.1}{3.6}{2.0}{crbf=crNavy}{\textbf{Nearest option}\\pins the course to the nearest other term and re-solves}
+\node[anchor=north west,text width=8.6cm,align=left] (kb) at (2.0,4.35) {Every rule is a named group, so a minimal conflicting set can be found. Institute rules always hold.};
+% verifier
+\crn{v1}{11.2}{0.2}{4.4}{1.4}{crbf=crPine}{\textbf{Verifies}\\from scratch, every rule}
+\crn{v3}{6.6}{0.2}{3.9}{1.4}{crb=fsStop}{\textbf{Rejected plan}\\never shown to the student}
+\node[anchor=west,text width=4.1cm,align=left] (kc) at (2.0,0.9) {The verifier re-checks the plan, not the solver's word.};
+% arrows: all orthogonal, none through text
+\draw[crar=crGrey] (4.1,8.85)--(4.1,8.45);
+\draw[crar=crNavy] (4.1,7.25)--(4.1,6.7);
+\draw[crar=crNavy] (5.1,5.7)--(5.5,5.7);
+\draw[crar=crNavy] (8.2,5.7)--(8.6,5.7);
+\draw[crar=crNavy] (11.2,5.7)--(11.6,5.7);
+\draw[crar=crNavy] (13.9,5.7)--(14.4,5.7);
+\draw[crar=crNavy] (15.6,4.7)--(15.6,4.1);
+\draw[crar=crNavy] (12.75,4.85)--(12.75,1.6);
+\draw[crar=crNavy] (14.3,2.1)--(14.3,1.6);
+\draw[crar=crNavy,dash pattern=on 3pt off 2pt] (14.8,1.6)--(14.8,2.1);
+\draw[crar=fsStop] (11.2,0.9)--(10.5,0.9);
+\draw[crar=fsCheck] (15.6,0.9)--(17.1,0.9)--(17.1,9.65)--(16.8,9.65);
+\draw[crleader] (6.2,7.85)--(6.55,7.85);
+\draw[crleader] (6.25,0.9)--(6.6,0.9);
+% direct labels, each beside its own arrow
+\node[fs label,anchor=east] at (12.65,3.3) {yes};
+\node[fs label,anchor=south] at (14.15,5.75) {no};
+\node[fs label,anchor=west,inner sep=0.8pt] at (14.9,1.85) {next term};
+\node[fs label,anchor=south,text=fsStop] at (10.85,0.95) {\textbf{fail}};
+\node[anchor=east,text width=3.4cm,align=right] at (16.95,7.85) {pass: stored as a new version, with a diff};
+\node[anchor=west,text width=5.6cm,align=left] (ka) at (6.6,7.85) {The model only turns words into fields. Code does the rest.};
+
+\end{tikzpicture}}
+
+% ============ 3. Mastery: the state machine with its numbers ============
+% Facts: sections/5-mastery.tex (Eq. elo, Eq. proof, ladder 1-3-7-14-30-60-120, due at R = 0.9); false proofs
+% B1PL belief and gate (core loop 1.2, v2-final 12873af0); proofs failing the next 3 new questions: B1PL 3.3% vs completed 7.1% on DBE-KT22 (experiments/mastery_bench/results/SUMMARY.md, wbs/5.1-research). Needs figs-studio.tex (\stbox).
+\newcommand{\crMastery}{\begin{tikzpicture}[x=1cm,y=1cm,fs]\hyphenpenalty=10000 \exhyphenpenalty=10000
+% states
+\stbox{0}{3.6}{2.4}{4.9}{fs card=stGrey}{\textbf{New}\\prior from placement}
+\stbox{3.1}{3.6}{6.6}{4.9}{fs card=fsDecide}{\textbf{Practising}\\aims at $P=0.70$}
+\node[fill=fsDecide,diamond,minimum size=0.55cm,inner sep=0pt] (gate) at (8.9,4.25) {};
+\stbox{10.4}{3.6}{14.0}{4.9}{fs loud=fsDecide}{\textbf{Proven}\\first review: Good}
+\stbox{14.9}{3.6}{17.4}{4.9}{fs card=fsCheck}{\textbf{At risk}\\fresh item}
+\draw[fs flow] (2.4,4.25)--(3.1,4.25);
+\draw[fs flow=fsDecide] (6.6,4.25)--(gate.west);\draw[fs flow=fsDecide] (gate.east)--(10.4,4.25);
+\draw[fs flow=fsCheck] (14.0,4.55)--(14.9,4.55);\node[anchor=south,inner sep=1.5pt] at (14.45,4.6) {miss};
+\draw[fs flow=fsCheck] (14.9,3.95)--(14.0,3.95);\node[anchor=north,inner sep=1.5pt] at (14.45,3.9) {pass};
+% the two ways back, above the row
+\draw[fs back] (gate.north)--(8.9,5.45)--(5.6,5.45)--(5.6,4.9);\node[anchor=south,inner sep=2pt,text=fsInk2] at (7.25,5.47) {miss};
+\draw[fs back] (16.15,4.9)--(16.15,6.0)--(4.2,6.0)--(4.2,4.9);\node[anchor=south,inner sep=2pt,text=fsInk2] at (10.2,6.02) {second miss: the score resets, the card is kept};
+% the numbers under each part
+\node[fs card=stGrey,anchor=north west,text width=5.3cm,align=left] at (0,3.0) {\textbf{Belief (B1PL)}\\posterior over ability $\theta$\\per answer: credit $y$, weight $w$};
+\node[fs card=fsDecide,anchor=north,text width=4.6cm,align=left] (gc) at (8.9,3.0) {\textbf{Gate, all three}\\$\Pr[\sigma(\theta-\bar b)\ge0.7]\ge0.8$\\$C\ge2$ clean passes, $|F|\ge2$\\fresh item, first try, no hint};
+\draw[fs leader] (gc.north)--(gate.south);
+% the review ladder hangs off Proven (log scale)
+\draw[fs flow=fsCheck] (11.8,3.6)--(11.8,1.3);
+\node[anchor=north west,inner sep=0] at (12.05,3.0) {\fsKicker{Review ladder}};
+\node[anchor=north west,inner sep=0,text=fsInk2] at (12.05,2.5) {due when $R=0.9$; days, log scale};
+\draw[fsCheck,line width=0.9pt] (11.8,1.05)--(17.2,1.05);
+\foreach \d in {1,3,7,14,30,60,120}{\pgfmathsetmacro{\lx}{11.8+5.4*ln(\d)/ln(120)}
+ \node[fs dot=fsCheck] at (\lx,1.05) {};\node[anchor=north,inner sep=2pt] at (\lx,0.88) {\fsNum{\d}};}
+% the one number
+\node[anchor=north west,inner sep=0] at (0,0.62) {\fsKicker{Didn't hold up}\enspace 1,261 real students: \textbf{3.3\%}, ``finished the work'' \textbf{7.1\%}};
+\end{tikzpicture}}
+
+% ============ 4. UX: the five places as the real screens, and how a student moves between them ============
+% Screens: img/demo/walkthrough-s037-*.jpg (the demo build). Needs figs-cards.tex (\plIcon).
+\newcommand{\crShot}[2]{\begin{scope}\clip[rounded corners=0.6mm] (#1,2.6) rectangle (#1+3.2,4.65);
+ \node[anchor=south west,inner sep=0] at (#1,2.6) {\includegraphics[trim=140 160 140 0,clip,width=3.2cm]{img/demo/walkthrough-s037-#2.jpg}};\end{scope}}
+\newcommand{\crUX}{\begin{tikzpicture}[x=1cm,y=1cm,fs]\hyphenpenalty=10000 \exhyphenpenalty=10000
+\foreach \i/\f in {0/02-today,1/03b-plan-week,2/05a-arena,3/05b-notebook,4/05c-you}{\crShot{\i*3.55}{\f}}
+% moves between places: Start opens Arena; a proof in Arena changes the plan
+\draw[fs flow=fsDecide] (1.6,4.65)--(1.6,5.55)--(9.6,5.55)--(9.6,4.65);
+\node[fill=white,inner sep=2pt] at (3.9,5.55) {Start opens the step};
+\draw[fs flow=fsCheck] (8.4,4.65)--(8.4,5.1)--(4.4,5.1)--(4.4,4.65);
+\node[fill=white,inner sep=2pt] at (6.4,5.1) {a proof updates the plan};
+\draw[fs flow] (10.3,3.62)--(10.65,3.62);
+% name, purpose, and what the student decides there
+\foreach \i/\ic/\n/\h/\d in {0/home/Today/{One next step}/{approve it},1/route/Plan/{Today to degree}/{reject or restore},2/bolt/Arena/{Proof by practice}/{answer it},3/book/Notebook/{What you kept}/{save a block},4/user/You/{What Plux believes}/{pause or forget}}{
+ \node[anchor=north west,inner sep=0,text width=3.2cm,align=left] at ({\i*3.55},2.42) {\plIcon{\ic}{3.6}\enspace\textbf{\n}\\[1pt]\h\\[1pt]{\color{fsPeopleInk}\plIcon[fsPeople]{user}{3}\,\d}};}
+\end{tikzpicture}}
+
+% ============ 5. Human review: one bar, every detail hangs off its segment ============
+\newcommand{\crReview}{\stReviewBody{0}}
+
+% ============ 6. Evidence weighting (one column) ============
+% Bar length = weight in the Beta belief: priors are pseudo-counts, answers are per-answer weights.
+\newcommand{\crEvidence}{\begin{tikzpicture}[x=1cm,y=1cm,fs]\hyphenpenalty=10000 \exhyphenpenalty=10000
+\stEvBars{3.45}{3.6}{0.8}
+\node[anchor=west,inner sep=2pt,text=fsInk2] at (4.8,4.55) {never proves};
+\node[anchor=west,inner sep=2pt,text=fsInk2] at (4.0,2.05) {never proves};
+\fsSource{0}{1.05}{8.4cm}{No weight proves a skill alone. Only a fresh, unaided pass does.}
+\end{tikzpicture}}
+
+% ============ Review page: the human review page, in the design system ============
+% Counts are the real set sizes from the review page's rating files; answer keys show the open 710.
+\newcommand{\figReviewPage}{\begin{tikzpicture}[x=1cm,y=1cm,fs]\hyphenpenalty=10000 \exhyphenpenalty=10000
+\path[fs zone] (0,0) rectangle (8.4,8.75);
+\node[anchor=west,inner sep=0] at (0.3,8.3) {\plIcon{checked-doc}{4}\enspace\textbf{Human review}};
+\node[anchor=east,inner sep=0,text=fsInk2] at (8.1,8.3) {\fsNum{1,330} verdicts};
+\foreach \n/\a/\b/\w [count=\i] in {{Question drafts}/494/494/1,{Prerequisite links}/200/200/1,{Tag sets}/20/20/1,{Audit sheet}/187/187/1,{Skill summaries}/30/30/1,{Goal weights}/25/25/1,{Review queue}/429/429/1,{Answer keys}/{5,456}/{6,166}/0.885}{
+ \pgfmathsetmacro{\yy}{7.95-\i*0.5}
+ \node[anchor=west,inner sep=0] at (0.3,\yy) {\n};
+ \fill[fsWash,rounded corners=0.8mm] (3.75,\yy-0.07) rectangle (6.05,\yy+0.07);
+ \ifdim\w pt<1pt \fill[fsDecide,rounded corners=0.8mm] (3.75,\yy-0.07) rectangle ({3.75+2.3*\w},\yy+0.07);
+ \else \fill[fsCheck,rounded corners=0.8mm] (3.75,\yy-0.07) rectangle (6.05,\yy+0.07);\fi
+ \node[anchor=east,inner sep=0,text=fsInk2] at (8.1,\yy) {\fsNum{\a\,/\,\b}};}
+% the item being labelled
+\path[fs plain,draw=none] (0.2,0.2) rectangle (8.2,3.25);
+\node[anchor=north west,inner sep=0] at (0.45,3.0) {\fsKicker{Answer keys}\enspace\fsNote{item 5,457 of 6,166}};
+\node[anchor=north west,inner sep=0,text width=7.4cm,align=left] at (0.45,2.45) {Convert 101101 from binary to decimal.\\Stored answer: \textbf{45}. Is it right?};
+\foreach \k/\l/\c [count=\i] in {1/Approve/fsCheck,2/Reject/fsStop,0/Unsure/stGrey}{
+ \node[anchor=west,fs pill=\c,inner xsep=1.6mm] at ({0.45+(\i-1)*2.55},0.75) {\fbox{\fsNum{\k}}\,\l};}
+\end{tikzpicture}}
+
+% ============ FSRS-7 and IRT: the log-loss panels from figs-studio.tex, alone ============
+\newcommand{\figFsrsEval}{\begin{tikzpicture}[x=1cm,y=1cm,fs]\hyphenpenalty=10000 \exhyphenpenalty=10000
+\stLLreview{4.4}
+\fsSource{0}{0.05}{8.4cm}{Log loss, five-fold, by student; lower is better. Same day: answers on the learning day also count.}
+\end{tikzpicture}}
+\newcommand{\figIrtEval}{\begin{tikzpicture}[x=1cm,y=1cm,fs]\hyphenpenalty=10000 \exhyphenpenalty=10000
+\stLLquestion{4.4}
+\fsSource{0}{0.05}{8.4cm}{Log loss, five-fold, on 299,566 answers; lower is better.}
+\end{tikzpicture}}
+
+% ============ FSRS nightly weight learning (one column): a timeline with one branch ============
+\newcommand{\figFsrsNightly}{\begin{tikzpicture}[x=1cm,y=1cm,fs]\hyphenpenalty=10000 \exhyphenpenalty=10000
+\draw[fsRule,line width=1.2pt] (0.3,7.2)--(0.3,1.75);
+\foreach \t/\n/\c [count=\i] in {{Answer graded}/{Again, Hard or Good}/fsInk2,{Nightly batch}/{after 03:00 India time}/fsInk2,{1,000 reviews or more}/{else stop}/fsDecide,{Split by id hash}/{75\% fit, 25\% held out}/fsDecide,{Fit 31 of 34 weights}/{inside the official bounds}/fsDecide,{Check on the held-out 25\%}/{beats the live weights; still forgets by day 30}/fsCheck}{
+ \pgfmathsetmacro{\yy}{7.2-(\i-1)*0.95}
+ \node[fs badge=\c] at (0.3,\yy) {\i};
+ \node[anchor=north west,inner sep=0,text width=7.5cm,align=left] at (0.75,\yy+0.2) {\textbf{\t}\\{\color{fsInk2}\n}};}
+\draw[fs flow=fsCheck] (0.3,1.75)--(0.3,0.85);
+\stbox{0}{-0.5}{4.05}{0.85}{fs loud=fsCheck}{\textbf{All pass}\\new version, new due dates}
+\draw[fs back] (0.3,1.4)--(6.25,1.4)--(6.25,0.85);\node[anchor=north east,inner sep=1.5pt,text=fsInk2] at (6.15,1.36) {any fails};
+\stbox{4.35}{-0.5}{8.4}{0.85}{fs plain,dash pattern=on 1.2pt off 1.8pt}{\textbf{Nothing changes}\\retry tomorrow}
+\fsSource{0}{-0.75}{8.4cm}{On public data, tuned weights forgot only 0.023 in a month, so the check refused them.}
+\end{tikzpicture}}
+% Mock of the labelling screen: keys 1 approve, 2 reject, 0 unsure. Illustrative item, wireframe text.
+\newcommand{\figReviewScreen}{\begin{tikzpicture}[x=1cm,y=1cm,fs]\hyphenpenalty=10000 \exhyphenpenalty=10000
+\fill[fsPaper,rounded corners=0.8mm] (0,0) rectangle (17.4,8.2);
+\foreach \i in {0,1,2}{\fill[fsRule] (0.35+\i*0.38,7.85) circle(0.11);}
+\node[anchor=west,font=\ttfamily\normalsize,text=fsInk2] at (1.7,7.85) {review page, labelling as one rater, answers saved after every click};
+\draw[fs hair] (0,7.4)--(17.4,7.4);
+% sidebar
+\draw[fs hair] (4.3,0)--(4.3,7.4);
+\node[anchor=north west,font=\bfseries\normalsize] at (0.3,7.2) {Human labels};
+\foreach \i/\n/\d/\w in {0/{Question drafts}/{212 of 494}/0.43,1/{Prerequisite links}/{200 of 200}/1.0,2/{Tag sets}/{20 of 20}/1.0,3/{Audit sheet}/{187 of 187}/1.0}{
+ \pgfmathsetmacro{\yy}{6.25-\i*1.15}
+ \node[anchor=west,font=\bfseries\normalsize] at (0.3,\yy) {\n};
+ \node[anchor=west,text=fsInk2] at (0.3,\yy-0.42) {\d};
+ \fill[fsWash,rounded corners=0.5pt] (0.3,\yy-0.78) rectangle (3.9,\yy-0.66);
+ \fill[fsCheck,rounded corners=0.5pt] (0.3,\yy-0.78) rectangle ({0.3+3.6*\w},\yy-0.66);}
+% main: heading
+\node[anchor=north west,font=\bfseries\normalsize] at (4.7,7.2) {Question drafts (494)};
+\node[anchor=north east,text=fsInk2] at (17.1,7.15) {item 213 of 494 \,\textperiodcentered\, 212 done};
+% item card, wireframe text
+\fill[white,rounded corners=0.8mm] (4.7,2.55) rectangle (13.1,6.5);
+\node[anchor=north west,text=fsInk2] at (4.95,6.35) {Does this question test the skill it is tagged with?};
+\foreach \i/\w in {0/7.4,1/6.9,2/4.2}{\fill[fsWash,rounded corners=0.6mm] (4.95,5.5-\i*0.45) rectangle (4.95+\w,5.5-\i*0.45+0.2);}
+\foreach \i/\w in {0/2.8,1/3.1,2/2.4,3/3.4}{\draw[crRule,rounded corners=1.5pt] (4.95,4.05-\i*0.38) circle(0.1);\fill[fsWash,rounded corners=0.6mm] (5.3,3.97-\i*0.38) rectangle (5.3+\w,4.13-\i*0.38);}
+% answer buttons, outlined, light tints
+\foreach \i/\k/\l/\c in {0/1/Approve/fsCheck,1/2/Reject/fsStop,2/0/Unsure/fsInk2}{
+ \path[fs card=\c] ({4.7+\i*2.9},1.1) rectangle ({4.7+\i*2.9+2.7},2.15);
+ \node[fill=white,rounded corners=0.6mm,inner sep=2pt,minimum width=0.55cm,font=\ttfamily\bfseries\normalsize] at ({4.7+\i*2.9+0.55},1.62) {\k};
+ \node[anchor=west,font=\bfseries\normalsize] at ({4.7+\i*2.9+1.0},1.62) {\l};}
+\node[anchor=west,text=fsInk2,font=\ttfamily\normalsize] at (4.7,0.55) {D skip \,\textperiodcentered\, left arrow back \,\textperiodcentered\, U undo \,\textperiodcentered\, N note};
+% right-hand notes
+\node[anchor=north west,text width=3.7cm,align=left,font=\bfseries\normalsize] at (13.4,6.45) {One key, one verdict};
+\node[anchor=north west,text width=3.7cm,align=left] at (13.4,5.85) {Pressing 1, 2 or 0 saves the answer and moves to the next item.};
+\node[anchor=north west,text width=3.7cm,align=left] at (13.4,4.15) {Each rater sees only their own answers, so the second pass is independent.};
+\node[anchor=north west,text width=3.7cm,align=left,text=fsInk2] at (13.4,2.2) {Illustrative item: the page is mocked, the counts are from our files.};
+\end{tikzpicture}}

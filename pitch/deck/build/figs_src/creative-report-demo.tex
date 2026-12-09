@@ -1,0 +1,33 @@
+% Standalone demo of the creative report figures. Build from report-src/:
+%   tectonic --outdir build/crd creative-report-demo.tex ; copy build/crd/creative-report-demo.pdf ../report/creative_report_figs.pdf
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{fontspec}
+\setmainfont[Path=fonts/,Extension=.ttf,UprightFont=Allo-Text-14-420-40,BoldFont=Allo-Label-14-640-60,ItalicFont=Allo-Text-14-420-40,ItalicFeatures={FakeSlant=0.2},BoldItalicFont=Allo-Label-14-640-60,BoldItalicFeatures={FakeSlant=0.2}]{Allo-Text-14-420-40}
+\setsansfont[Path=fonts/,Extension=.ttf,UprightFont=Allo-Text-14-420-40,BoldFont=Allo-Label-14-640-60,ItalicFont=Allo-Text-14-420-40,ItalicFeatures={FakeSlant=0.2},BoldItalicFont=Allo-Label-14-640-60,BoldItalicFeatures={FakeSlant=0.2}]{Allo-Text-14-420-40}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage[font=small,labelfont=bf,justification=centering,skip=4pt]{caption}
+\let\small\normalsize \let\footnotesize\normalsize \let\scriptsize\normalsize \let\tiny\normalsize
+\pagestyle{empty}
+\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}
+\input{figstyle}\input{figs-creative-report}
+% \crfig{macro}{caption}{where it goes}: one figure per half page.
+\newcommand{\crfig}[3]{\vbox to 0.485\textheight{\vspace{0pt}\noindent\hspace*{-0pt}#1\par\vspace{5pt}
+ {\noindent\textbf{#2}\par}\vspace{3pt}{\noindent\color{crGrey}\emph{Where it goes:} #3\par}\vss}}
+\begin{document}
+\crfig{\crArch}{Figure 1. The model proposes, code decides and a verifier checks: three layers, one store, one door to the provider.}{Section 7 (Architecture), replacing the swim-lane figure; Section 3 points to it.}
+\crfig{\crPlanner}{Figure 2. A plan is solved, then re-checked by an independent verifier, and a plan that fails is never shown.}{Section 3 (Plan generation, next to Algorithm 1) and Section 4 (Impossible requests).}
+\newpage
+\crfig{\crMastery}{Figure 3. A skill counts as known only after a fresh, unaided pass, and review brings it back before it fades.}{Section 5 (Review schedule), replacing the core-loop figure.}
+\crfig{\crUX}{Figure 4. Five screens, one next step: each screen answers a single question for the student.}{Section 6 (Learning journey), beside or replacing the journey figure.}
+\newpage
+\crfig{\crReview}{Figure 5. People reviewed 1,143 items: 714 gate our claims and 429 came through the review queue.}{Section 8 (Evaluation), replacing the human-review bar figure.}
+\crfig{\crEvidence}{Figure 6. Claims and grades only set the starting belief; tested answers carry the weight and decide proof.}{Section 3 (Evidence and reliability weighting), beside Table 1.}
+\end{document}

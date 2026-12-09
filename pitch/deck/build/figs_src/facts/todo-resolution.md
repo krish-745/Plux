@@ -1,0 +1,22 @@
+# Resolution of draft markers
+
+- **1-intro.tex** ? measure: not measured in this build
+- **1-intro.tex** ? name the logged events that compute activation and return: The events needed to calculate activation and return have not been verified.
+- **1b-research.tex** ? post-product sessions: counts of task success and ratings, and what changed in the build as a result; run the sessions on the final build and report totals only: Task success and ratings have not been measured in this build.
+- **2-data.tex** ? confirm which programmes the demo and the README claim: Coverage of the listed programmes in the student interface has not been verified.
+- **2-data.tex** ? state licence clearance plan for institute material: Redistribution requires licence clearance.
+- **2-data.tex** ? state whether student evidence tables are part of the exported schema: Whether student evidence tables are included in the exported schema has not been verified.
+- **2-data.tex** ? run the audit sample, or state the plan and its size: The audit sample and its size have not been established.
+- **4-adaptation.tex** ? rerun the metamorphic suite on the submitted build, with the core loop live and the exam-date relation: The current build and examination-date relation have not been evaluated by the metamorphic suite.
+- **5-mastery.tex** ? which scheduler sets student-facing due dates (ticket T304): The scheduler for student-facing due dates has not been verified.
+- **5-mastery.tex** ? whether the nightly refit has adopted fitted weights on real student reviews: Use of fitted weights from real student reviews has not been verified.
+- **5-mastery.tex** ? judge agreement with human labels (kappa): Agreement with human labels has not been measured in this build.
+- **5-mastery.tex** ? false-proof rate of the core loop on fresh seeds and on real students' answers: The false-proof rate on fresh seeds and real student answers has not been measured in this build.
+- **6-ux.tex** ? the submitted compose still builds the older web app; the integrated front end has no container build, so the screens above run only from its dev server unless compose is switched: The integrated interface currently runs through a development server; the packaged web service serves an older interface.
+- **6-ux.tex** ? confirm the agent's staged memory is durable on the submitted build: Durability of staged memory in this build has not been verified.
+- **6-ux.tex** ? median tokens per call type from the call log: Median tokens per call type have not been measured in this build.
+- **7-engineering.tex** ? the root compose file includes the prototype compose, whose web service still builds the older web application; the integrated front end has no Dockerfile, so switch the build context or state this limit; one line on why this model, from the model comparison: The packaged web service serves an older interface; the integrated interface has no container build.
+- **7-engineering.tex** ? latency p50/p95 and cost per student from a real-model run; injection result; re-run check: Real-model latency, cost per student and prompt-injection resistance have not been measured in this build.
+- **7-engineering.tex** ? load test: Capacity under load has not been measured in this build.
+- **8-evaluation.tex** ? measure: not measured in this build
+- **8-evaluation.tex** ? measure: not measured in this build

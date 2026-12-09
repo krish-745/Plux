@@ -1,0 +1,71 @@
+% Product dashboards. All measures are transcribed from the cited sources.
+\newcommand{\dashpanel}[4]{\draw[greyline!45,rounded corners=2pt,fill=white] (#1,#2) rectangle (#3,#4);}
+\newcommand{\dashnote}[3]{\node[draw=maroonc,fill=maroonc!5,rounded corners=2pt,align=left,text width=#1,anchor=north west,inner sep=3pt] at #2 {#3};}
+\newcommand{\dashSurvey}{%
+\begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize]
+\dashpanel{0}{84}{50}{112}\dashpanel{54}{84}{104}{112}\dashpanel{108}{84}{158}{112}
+\node[anchor=north west] at (3,110){AI chat tools}; \node[anchor=west,font=\Large\bfseries,text=codeline] at (3,96){78\%}; \node[anchor=west] at (3,88){+10 pp vs YouTube};
+\node[anchor=north west] at (57,110){No timed sets}; \node[anchor=west,font=\Large\bfseries,text=maroonc] at (57,96){63\%}; \node[anchor=west] at (57,88){Q16, last 3 months};
+\node[anchor=north west] at (111,110){Nothing towards goal}; \node[anchor=west,font=\Large\bfseries,text=llmline] at (111,96){36\%}; \node[anchor=west] at (111,88){Q10, last 3 months};
+\dashpanel{0}{22}{100}{80}\node[anchor=north west,font=\bfseries] at (3,78){Study tools \quad share of respondents};
+\foreach \val/\pos/\lab in {78/65/AI chat,68/54/YouTube,42/43/Practice platforms,39/32/Textbooks}{\node[anchor=west] at (3,\pos){\lab}; \fill[codeline!75] (42,\pos-2) rectangle ({42+\val*0.55},\pos+2); \node[anchor=west] at ({43+\val*0.55},\pos){\val\%};}
+\dashpanel{104}{22}{158}{80}\node[anchor=north west,font=\bfseries] at (107,78){01 / Opportunity};
+\node[anchor=north west,align=left,text width=47mm] at (107,68){Existing AI use is high;\ timed practice is sparse.\ Design a short practice\ entry point.};
+\node[anchor=north west,align=left,text width=47mm,text=greyline] at (107,42){Multiple selections allowed\ for tools and actions.};
+\fill[codec] (0,5) rectangle (158,18); \node[anchor=west] at (3,11){KEY: survey shares / 92 included / skipped answers possible};
+\node[anchor=west,text=greyline] at (0,0){Source: report-src/facts/differences.md, Q10, Q16, Q21};
+\end{tikzpicture}}
+\newcommand{\dashInterview}{%
+\begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize]
+\dashpanel{0}{71}{75}{111}\dashpanel{79}{71}{158}{111}
+\node[anchor=north west] at (3,108){Work no course or app records}; \node[anchor=west,font=\Large\bfseries,text=llmline] at (3,94){23 described};
+\node[anchor=west] at (3,79){Interview theme, not prevalence};
+\node[anchor=north west] at (82,108){Goals moved since joining}; \node[anchor=west,font=\Large\bfseries,text=codeline] at (82,94){10 of 30};
+\node[anchor=west] at (82,79){Context: both interview rounds};
+\dashpanel{0}{19}{158}{67}\node[anchor=north west,font=\bfseries] at (3,64){Evidence lanes \quad different interview denominators};
+\draw[greyline!45] (3,53)--(155,53) (3,39)--(155,39);
+\node[anchor=west] at (3,57){Round two: dropped something started}; \node[anchor=east,font=\bfseries] at (153,57){9 of 10};
+\node[anchor=west] at (3,45){Round two: AI as first tutor}; \node[anchor=east,font=\bfseries] at (153,45){7 of 10};
+\node[anchor=west] at (3,31){Round one: dedicated mock test}; \node[anchor=east,font=\bfseries] at (153,31){0 of 7 asked};
+\fill[llmc] (0,3) rectangle (158,15); \node[anchor=west] at (3,9){02 / Capture informal work and make practice visible.};
+\node[anchor=west,text=greyline] at (0,-2){Source: report-src/companion/more-figs.tex, painBars};
+\end{tikzpicture}}
+\newcommand{\dashBank}{%
+\begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize]
+\dashpanel{0}{75}{77}{111}\dashpanel{81}{75}{158}{111}
+\node[anchor=north west] at (3,108){Generated checked}; \node[anchor=west,font=\Large\bfseries,text=storeline] at (3,94){99.7\%}; \node[anchor=west] at (3,82){4,650 / 4,664};
+\node[anchor=north west] at (84,108){Assignments checked}; \node[anchor=west,font=\Large\bfseries,text=maroonc] at (84,94){0.4\%}; \node[anchor=west] at (84,82){3 / 756};
+\dashpanel{0}{20}{105}{71}\node[anchor=north west,font=\bfseries] at (3,68){Checked share by source};
+\foreach \val/\pos/\lab in {99.7/57/Generated,90.6/48/Derived,8.5/39/Past papers,4.1/30/Tutorials,0.4/21/Assignments}{\node[anchor=west] at (3,\pos){\lab}; \fill[greyline!15] (37,\pos-1.5) rectangle (87,\pos+1.5); \fill[storeline] (37,\pos-1.5) rectangle ({37+\val*0.5},\pos+1.5); \node[anchor=west] at (89,\pos){\val\%};}
+\dashpanel{109}{20}{158}{71}\node[anchor=north west,font=\bfseries] at (112,68){03 / Gap};
+\node[anchor=north west,align=left,text width=41mm] at (112,58){99.3 pp spread\ across sources.\ Prioritise checking\ imported material.};
+\fill[storec] (0,5) rectangle (158,16); \node[anchor=west] at (3,10.5){KEY: coloured = machine-checked / remainder = proposed / v35};
+\node[anchor=west,text=greyline] at (0,0){Source: report-src/facts/differences.md, bank source and verification};
+\end{tikzpicture}}
+\newcommand{\dashReview}{%
+\begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize]
+\dashpanel{0}{75}{50}{111}\dashpanel{54}{75}{104}{111}\dashpanel{108}{75}{158}{111}
+\node[anchor=north west] at (3,108){Ladder}; \node[anchor=west,font=\Large\bfseries,text=tealc] at (3,95){34.0\%}; \node[anchor=west] at (3,82){9.6 reviews/week};
+\node[anchor=north west] at (57,108){FSRS defaults}; \node[anchor=west,font=\Large\bfseries,text=greyline] at (57,95){26.9\%}; \node[anchor=west] at (57,82){8.9 reviews/week};
+\node[anchor=north west] at (111,108){Recall gap}; \node[anchor=west,font=\Large\bfseries,text=maroonc] at (111,95){+7.1 pp}; \node[anchor=west] at (111,82){Ladder vs defaults};
+\dashpanel{0}{21}{158}{71}\node[anchor=north west,font=\bfseries] at (3,68){Card-days above 0.85 recall \quad 10\% budget};
+\draw[greyline!50] (45,31)--(145,31); \node[below] at (45,31){25\%}; \node[below] at (145,31){35\%};
+\foreach \val/\pos/\lab in {34/59/Ladder,32.1/52/One-rung,30/45/Guarded mix,28.3/38/FSRS fitted,26.9/31/FSRS defaults}{\node[anchor=east] at (42,\pos){\lab}; \fill[tealc] ({45+(\val-25)*10},\pos) circle (1.3mm); \node[anchor=west] at ({47+(\val-25)*10},\pos){\val\%};}
+\draw[<->,maroonc,thick] (64,61)--(135,61) node[midway,above,fill=white]{7.1 pp};
+\fill[tealc!10] (0,5) rectangle (158,17); \node[anchor=west] at (3,11){04 / Higher simulated recall comes with slightly more reviews.};
+\node[anchor=west,text=greyline] at (0,0){Source: report-src/facts/differences.md, review scheduling};
+\end{tikzpicture}}
+\newcommand{\dashLatency}{%
+\begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize]
+\dashpanel{0}{68}{48}{111}\dashpanel{52}{68}{100}{111}\dashpanel{104}{68}{158}{111}
+\node[anchor=north west] at (3,108){Goal switch p50}; \node[anchor=west,font=\Large\bfseries,text=maroonc] at (3,94){1,393 ms}; \node[anchor=west] at (3,76){n = 3};
+\node[anchor=north west] at (55,108){No trigger p50}; \node[anchor=west,font=\Large\bfseries,text=tealc] at (55,94){245 ms}; \node[anchor=west] at (55,76){n = 911};
+\node[anchor=north west] at (107,108){p50 difference}; \node[anchor=west,font=\Large\bfseries,text=maroonc] at (107,94){1,148 ms}; \node[anchor=west] at (107,76){switch minus none};
+\dashpanel{0}{17}{102}{64}\node[anchor=north west,font=\bfseries] at (3,61){p50 to p95 (ms)};
+\foreach \low/\high/\pos/\lab in {1393/1523/50/Goal switch,548/638/41/Override,394/501/32/Interest,245/413/23/No trigger}{\node[anchor=west] at (3,\pos){\lab}; \draw[codeline,line width=2pt] ({30+\low*0.043},\pos)--({30+\high*0.043},\pos); \fill[maroonc] ({30+\high*0.043},\pos) circle (1mm);}
+\node[anchor=west] at (30,19){0}; \node[anchor=east] at (98,19){1,523};
+\dashpanel{106}{17}{158}{64}\node[anchor=north west,font=\bfseries] at (109,61){05 / Interpret};
+\node[anchor=north west,align=left,text width=44mm] at (109,52){Switch estimate has\ only 3 observations.\ Simulation on one\ machine; no LLM.};
+\node[anchor=west] at (0,9){KEY: segment = p50 to p95 \quad dot = p95 \quad units = ms};
+\node[anchor=west,text=greyline] at (0,1){Source: report-src/facts/differences.md, plan-change latency};
+\end{tikzpicture}}

@@ -1,0 +1,16 @@
+﻿\input{companion/blue-figs}
+\clearpage\fighead{Five services keep the learning stack on one host}{Fig. 48. Layered service architecture. Source: report-src/sections/7-engineering.tex. Placement: Section 7, architecture.}
+\noindent\blueStack\par
+\noindent\textbf{How to read it.} Read from the student interface down to stored state.\\ Numbered callouts explain the architectural consequences; the layout is illustrative.
+\clearpage\fighead{A Today request has a 28.43 ms fake-mode p50}{Fig. 49. Illustrative request sequence and route latency. Source: report-src/facts/differences.md. Placement: Section 7, data flow.}
+\noindent\blueSequence\par
+\noindent\textbf{How to read it.} Follow the arrows down the lifelines from request to response.\\ The timings are end-to-end route measurements in fake mode, not per-hop measurements.
+\clearpage\fighead{One model door connects application modules to the provider}{Fig. 50. Illustrative module dependencies. Source: report-src/sections/7-engineering.tex. Placement: Section 7, LLM--deterministic split.}
+\noindent\blueDependencies\par
+\noindent\textbf{How to read it.} Arrows indicate conceptual dependencies, not a complete import graph.\\ Colours distinguish stored state, code and provider access.
+\clearpage\fighead{Five core services share a single host}{Fig. 51. Illustrative deployment map. Source: report-src/sections/7-engineering.tex. Placement: Section 7, architecture.}
+\noindent\blueDeployment\par
+\noindent\textbf{How to read it.} The blue enclosure is the Compose host; the provider sits outside it.\\ The outbound arrow represents model calls through the model door and LiteLLM.
+\clearpage\fighead{Three failure modes preserve a usable next step}{Fig. 52. Illustrative failure-mode matrix. Source: report-src/sections/7-engineering.tex. Placement: Section 7, robustness.}
+\noindent\blueFailures\par
+\noindent\textbf{How to read it.} Read each row across from failure to visible fallback and recovery.\\ Recovery describes a capability returning, not a measured recovery time.

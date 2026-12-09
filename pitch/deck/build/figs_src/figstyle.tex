@@ -1,0 +1,132 @@
+% figstyle.tex: the one figure style for the report, the survey summary and every figure sheet.
+% Load AFTER xcolor and tikz, BEFORE any figs-*.tex. Rules live in report-src/FIGSTYLE.md; this file holds the values.
+%
+% Look: the Plux design system, printed. Friendly and soft, lightly rounded: pastel cards from the app's own colour
+% tokens (frontend/src/base/base.css: --c-blue, --c-lav, --c-mar, --c-pis, --note, --paper, --sky-2 and the
+% matching inks), small corners (cards 1.6 mm, zones 2.2 mm; the lead: "don't round too much"), pill chips only for true chips, no hard outlines.
+% Data-series colours are the strong steps of the same tokens and pass the dataviz validator on white:
+%   node scripts/validate_palette.js "#2F66B8,#C9742A,#9A6FB0,#5E9440" --mode light   (all six checks PASS)
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.geometric,shapes.misc}
+
+% ---------- primitives: the report system's warm palette (report/cover/DESIGN.md s2) ----------
+% Series pass the dataviz validator on white:
+%   node validate_palette.js "#D9874A,#5A82BD,#B0568C,#3F9B74" --mode light   (all checks pass; s1 is
+%   under 3:1 on white, so s1 marks always carry a direct label)
+\definecolor{fsInkP}{HTML}{16171A}    % --ink
+\definecolor{fsInk2P}{HTML}{5A5D63}   % --ink2
+\definecolor{fsPaperP}{HTML}{F4EDE3}  % --callout: zones and soft ground
+\definecolor{fsWashP}{HTML}{ECE6DC}   % --wash: the empty share of a track
+\definecolor{fsRuleP}{HTML}{E2DDD3}   % --rule
+\definecolor{fsS1P}{HTML}{D9874A}     % --s1: data, "after", Plux's code
+\definecolor{fsS1InkP}{HTML}{5A3110}
+\definecolor{fsS2P}{HTML}{5A82BD}     % --s2: data, "before", the model
+\definecolor{fsS2InkP}{HTML}{10264A}
+\definecolor{fsS3P}{HTML}{B0568C}
+\definecolor{fsS4P}{HTML}{3F9B74}     % a pass, a proof
+\definecolor{fsS4InkP}{HTML}{1F4A38}
+\definecolor{fsPeopleP}{HTML}{8A8378} % people: warm neutral
+\definecolor{fsAccP}{HTML}{C2611A}    % --acc
+\definecolor{fsNoteP}{HTML}{F9F2AE}   % a sticky note
+\definecolor{fsRedP}{HTML}{C04A2C}    % --stop: refused / failed (reserved, never a series)
+% older primitive names, kept so every sheet still compiles
+\colorlet{fsBlueP}{fsS2P}\colorlet{fsBlueInkP}{fsS2InkP}\colorlet{fsSkyP}{fsS2P}
+\colorlet{fsMarP}{fsS1P}\colorlet{fsMarInkP}{fsS1InkP}\colorlet{fsLavP}{fsS3P}\colorlet{fsLavDeepP}{fsS3P}
+\definecolor{fsLavInkP}{HTML}{4A1F3A}\colorlet{fsPisP}{fsS4P}\colorlet{fsPisDeepP}{fsS4P}\colorlet{fsPisInkP}{fsS4InkP}
+
+% ---------- roles ----------
+\colorlet{fsInk}{fsInkP}\colorlet{fsInk2}{fsInk2P}\colorlet{fsRule}{fsRuleP}
+\colorlet{fsWash}{fsWashP}\colorlet{fsPaper}{fsPaperP}\colorlet{fsNote}{fsNoteP}
+% Diagram grammar: one meaning per colour, the same in every figure.
+%   decide = Plux's own code that decides     (s1 orange, the report's data colour)
+%   model  = the language model and context   (s2 blue)
+%   check  = a verifier, a proof, a pass      (green)
+%   people = a student, reviewer or rater     (warm neutral)
+%   stop   = refused, failed, dropped         (red, always with a word or a cross)
+\colorlet{fsDecide}{fsS1P}\colorlet{fsDecideSoft}{fsS1P!22}\colorlet{fsDecideInk}{fsS1InkP}
+\colorlet{fsModel}{fsS2P}\colorlet{fsModelSoft}{fsS2P!22}\colorlet{fsModelInk}{fsS2InkP}
+\colorlet{fsCheck}{fsS4P}\colorlet{fsCheckSoft}{fsS4P!20}\colorlet{fsCheckInk}{fsS4InkP}
+\colorlet{fsPeople}{fsPeopleP}\colorlet{fsPeopleSoft}{fsWashP}\colorlet{fsPeopleInk}{fsInkP}
+\colorlet{fsStop}{fsRedP}\colorlet{fsStopSoft}{fsRedP!14}\colorlet{fsStopInk}{fsRedP!80!black}
+% Data series, fixed order, never cycled: after/primary s1, before/secondary s2.
+\colorlet{fsS1}{fsS1P}\colorlet{fsS2}{fsS2P}\colorlet{fsS3}{fsS3P}\colorlet{fsS4}{fsS4P}
+\colorlet{fsMute}{fsInkP!22}
+% Sequential (one hue, light to dark) for darker-is-more cells.
+\colorlet{fsSeq1}{fsS1P!22}\colorlet{fsSeq2}{fsS1P!50}\colorlet{fsSeq3}{fsS1P!80}\colorlet{fsSeq4}{fsAccP}
+
+% ---------- legacy names, mapped onto the roles so every older sheet follows ----------
+\colorlet{crNavy}{fsDecide}\colorlet{crPine}{fsCheck}\colorlet{crInk}{fsInk}\colorlet{crPaper}{fsPaper}
+\colorlet{crGrey}{fsInk2}\colorlet{crRule}{fsRule}\colorlet{crAmber}{fsPeople}
+\colorlet{lnAcc}{fsS1}\colorlet{lnSec}{fsCheck}\colorlet{lnInk}{fsInk}\colorlet{lnPaper}{fsPaper}
+\colorlet{pdNavy}{fsDecide}\colorlet{pdPine}{fsCheck}\colorlet{pdInk}{fsInk}\colorlet{pdPaper}{fsPaper}\colorlet{pdRust}{fsStop}
+
+% ---------- type ----------
+% House rule: nothing below 10 pt, in figures as in text. Hierarchy comes from weight, ink and the Allo cuts,
+% not from size:
+%   1. the one display number (\fsBig, 20 pt, Allo Display 720) -- at most one per figure
+%   2. headings and names: 10 pt bold, ink (\fsKicker, \fsLabel)
+%   3. content: 10 pt regular, ink (the default)
+%   4. support: 10 pt Allo Note (lighter, 360), ink2, for notes, pills, tags and the centred source line
+% Cuts are static instances of the Allo variable font (opsz-wght-ROND in the file name), in fonts/.
+\providecommand{\fsFontPath}{fonts/}
+\newfontface\fsNoteFace[Path=\fsFontPath,Extension=.ttf]{Allo-Note-12-360-40}
+\newfontface\fsDisplayFace[Path=\fsFontPath,Extension=.ttf]{Allo-Display-28-720-60}
+\newcommand{\fsSmall}{\fontsize{10}{12}\selectfont\fsNoteFace}
+\newcommand{\fsTiny}{\fontsize{10}{12}\selectfont\fsNoteFace}
+\newcommand{\fsLabel}[1]{{\bfseries #1}}
+\newcommand{\fsNote}[1]{{\fsSmall\color{fsInk2}#1}}
+\newcommand{\fsKicker}[1]{{\bfseries\color{fsInk}#1}}             % zone heading: sentence case
+\newcommand{\fsBig}[1]{{\fontsize{20}{22}\selectfont\fsDisplayFace\spaceskip=0.3em\relax #1}}
+\newcommand{\fsNum}[1]{{\addfontfeatures{Numbers=Monospaced}#1}}
+
+% ---------- shape ----------
+% Corners: cards 0.5 mm, zones 0.7 mm, bars square (a small radius, never a round cap). Full pills only for true chips.
+% Cards are filled, not outlined: a pastel fill in the role colour with ink text. One card per figure may be
+% "loud" (strong fill, white text). Lines are soft: round caps and joins, 0.9 pt arrows, 0.5 pt leaders.
+% No shadows, gradients, glow or gloss (matte, like the app); no thick left stripes.
+\tikzset{
+ fs/.style={font=\normalsize,text=fsInk,line cap=round,line join=round},
+ fs r/.style={rounded corners=0.5mm},
+ fs hair/.style={draw=fsRule,line width=0.5pt},
+ fs leader/.style={draw=fsInk2!70,line width=0.5pt},
+ % cards: fs card=<role> uses <role>Soft fill and <role>Ink text
+ fs card/.style={fill=#1Soft,text=#1Ink,draw=none,rounded corners=0.5mm,inner xsep=3.2mm,inner ysep=2.4mm,align=left},
+ fs card/.default=fsDecide,
+ fs loud/.style={fill=#1,text=white,draw=none,rounded corners=0.5mm,inner xsep=3.2mm,inner ysep=2.4mm,align=left},
+ fs loud/.default=fsDecide,
+ fs plain/.style={fill=white,text=fsInk,draw=fsRule,line width=0.6pt,rounded corners=0.5mm,inner xsep=3.2mm,inner ysep=2.4mm,align=left},
+ fs zone/.style={fill=fsPaper,draw=none,rounded corners=0.7mm},
+ % compatibility with the first pass of this file
+ fs box/.style={fs card=#1},
+ fs box/.default=fsDecide,
+ fs solid/.style={fs loud=#1},
+ fs solid/.default=fsDecide,
+ fs ghost/.style={fs plain},
+ fs model/.style={fs card=fsModel},
+ % pills
+ fs pill/.style={rounded rectangle,fill=#1Soft,text=#1Ink,draw=none,inner xsep=2.4mm,inner ysep=1.2mm,font=\fsSmall},
+ fs pill/.default=fsDecide,
+ fs pill plain/.style={rounded rectangle,fill=white,text=fsInk,draw=fsRule,line width=0.6pt,inner xsep=2.4mm,inner ysep=1.2mm,font=\fsSmall},
+ % arrows
+ fs flow/.style={draw=#1,line width=0.9pt,-{Stealth[length=5pt,width=4.4pt,round]}},
+ fs flow/.default=fsInk2,
+ fs arrow/.style={draw=#1,line width=0.9pt,{Circle[length=2.4pt]}-{Stealth[length=5pt,width=4.4pt,round]}},
+ fs arrow/.default=fsInk2,
+ fs back/.style={draw=#1,line width=0.7pt,dash pattern=on 2.4pt off 2pt,-{Stealth[length=4.5pt,width=4pt,round]}},
+ fs back/.default=fsInk2,
+ fs badge/.style={circle,fill=#1,text=white,inner sep=0pt,minimum size=4.4mm,font=\bfseries\normalsize},
+ fs badge/.default=fsDecide,
+ % data
+ fs bar/.style={fill=#1,draw=none,rounded corners=0.6mm},
+ fs bar/.default=fsS1,
+ fs track/.style={fill=fsWash,draw=none,rounded corners=0.6mm},
+ fs line/.style={draw=#1,line width=1.6pt},
+ fs line/.default=fsS1,
+ fs dot/.style={circle,fill=#1,draw=white,line width=1pt,inner sep=0pt,minimum size=2.8mm},
+ fs dot/.default=fsS1,
+ fs grid/.style={draw=fsRule,line width=0.5pt},
+ fs axis/.style={draw=fsInk2!60,line width=0.6pt},
+ fs label/.style={fill=white,inner sep=1.2pt,text=fsInk,rounded corners=0.6mm},
+}
+% \fsSource{x}{y}{width}{text}: the source line, inside the figure so it travels with it. Centred under the
+% figure across the given width, the smallest and quietest text in it.
+\newcommand{\fsSource}[4]{\node[anchor=north west,text=fsInk2,inner sep=0pt,text width=#3,align=center,font=\fsTiny] at (#1,#2) {#4};}

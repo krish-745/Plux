@@ -1,0 +1,89 @@
+% 3: Personalisation (15%).
+\section{Personalisation}
+\label{sec:pers}
+\weight{15\%}{personalisation}
+\lede{Our personalisation strategy: a plan is personal when it starts from what this student has
+shown, aims at their goal and fits their rules and their week. Plux plans the
+degree, the semester and the week, and a verifier checks every plan before the
+student sees it.}
+
+\begin{figure*}[!t]\centering
+\screen{56mm}{walkthrough-s037-03d-plan-degree}{Degree: eight semesters to the goal}\hfill
+\screen{56mm}{walkthrough-s037-03c-plan-semester}{Semester: real course codes, credits}\hfill
+\screen{56mm}{walkthrough-s037-03b-plan-week}{Week: 8 h of 8 h, day by day}
+\caption{One student's plan at three scales (S037, Computer Science, semester 3, founder goal).}
+\label{fig:planscreens}
+\end{figure*}
+
+\subsection{The student profile}
+The \emph{record} is what the student and institute say: programme, semester,
+CGPA, grades, backlogs, hours, goal, interests and rules like ``nothing before
+nine''. The \emph{belief} is what Plux measured: per skill, an estimate and its
+certainty, recomputed from an append-only evidence log, so every number traces
+to the answers behind it.
+
+\paragraph{Evidence is weighed by its reliability} Claims and grades set only
+the start; tested answers move it (Figure~\ref{fig:evidence}). A claimed topic
+shows as \emph{you said so}, never as proven.
+
+\begin{figure}[!tb]
+\fig{\crEvidence}
+\caption{Tested answers carry the weight; claims and grades only set the start.}
+\label{fig:evidence}
+\end{figure}
+
+S037 claims ``framing a problem'' and tests at 78\%, but ``getting users''
+tests at 32\%. The plan follows the evidence and schedules the weak skills.
+
+\subsection{Each student's own goal map}
+A goal is a set of topics with target levels, and Plux lays the student's evidence over it
+(Figure~\ref{fig:goalmap}). N01's software goal has 67 topics, 16 already proven
+from their record; C011's quant goal has 46, with 12 only claimed.
+
+\begin{figure}[!tb]
+\fig{\alGoalWaffle}
+\caption{Three goal maps, one square per topic: proven, claimed, still to do.}
+\label{fig:goalmap}
+\end{figure}
+
+\subsection{Building the semester plan}
+The model turns a request like ``a lighter load, nothing before nine'' into
+schema fields; code checks each value and retries a bad parse once. If
+that fails too, it asks a clarifying question. Then code plans the remaining semesters with CP-SAT. With
+$x_{c,t}\in\{0,1\}$ for course $c$ in term $t$, every academic rule is a named
+group of constraints, for example
+\begin{align*}
+\textstyle\sum_c \mathrm{cr}_c\,x_{c,t} &\le C_t &&\text{credit cap}\\
+x_{c,t} &\le \textstyle\sum_{t'<t} x_{p,t'} &&\text{prerequisite } p\to c\\
+x_{c,t} &= 0 &&\text{not offered or not eligible}
+\end{align*}
+plus core courses, elective slots, contact hours, online credits, the minor and
+extra credits near a CGPA cut-off. A course is worth the unproven goal skills
+it teaches,
+\begin{equation}
+v_c=\textstyle\sum_{k\in U} w_k\,d_{c,k},
+\end{equation}
+with $w_k$ the skill's weight in the goal and $d_{c,k}$ the share of skill $k$
+that $c$ teaches. Coverage, then earlier terms, then course code break ties, so
+the same state gives the same plan (one worker, fixed seed and budget).
+
+\begin{figure*}[!t]
+\fig{\crPlanner}
+\caption{The solver proposes; an independent verifier re-checks from scratch; only a passing plan is shown.}
+\label{fig:planner}
+\end{figure*}
+
+\subsection{Fitting the week}
+The week fills the student's own hours: due reviews and checks first, then
+repairs, then lessons. Courses get up to 60\% by default, the goal the rest,
+sharing spare time. Every topic left out shows why: a pending check, a weak
+prerequisite, no time or no material. The week rebuilds after every event
+without the solver.
+
+\subsection{Checked before it is shown}
+The verifier doesn't trust the solver. It re-checks every plan from stored
+facts: unknown or passed courses, offerings, CGPA and year eligibility, credit
+caps, contact hours, prerequisites, slots and weekly minutes
+(Figure~\ref{fig:planner}). A failing plan is never stored or shown, and a
+reply sentence naming a course not in the knowledge base is blocked before it
+streams (Section~\ref{sec:ux}).

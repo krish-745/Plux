@@ -1,0 +1,282 @@
+% Survey summary: build with `tectonic survey-summary.tex` from report-src/.
+% Survey counts: ops/insights/I-508-student-survey-counts.md (92 consenting responses).
+% Interview counts: ops/insights/interviews-coded-30.json (30 coded interviews, coded fields only).
+% No quotes, names or institute details; counts under five are written as "fewer than 5".
+% Layout: DESIGN.md claim rows. Two sections, each opening a page under its dark head;
+% two-column body, column-width charts inline, the two wide items between column blocks.
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=17mm,top=19mm,bottom=19mm,columnsep=7mm,headsep=6mm]{geometry}
+\usepackage{plux-doc}
+\usepackage{pdfpages}\usepackage{multicol,float}
+\setlength{\columnsep}{7mm}\setlength{\multicolsep}{0pt}\raggedcolumns
+\setlength{\parskip}{3.6pt plus 0.6pt}
+\captionsetup[figure]{skip=3pt}
+\captionsetup{justification=raggedright,singlelinecheck=false}
+% Callout titles sit below the h2s: 11 pt / 640 ink (three emphasis levels).
+\renewcommand{\finding}[2]{\begin{plxfinding}{\plxLabel\fontsize{11}{13.5}\selectfont\color{plxInk}#1}\par\vspace{1pt}#2\end{plxfinding}}
+% Sources move into the captions, so the in-figure centred source lines go.
+\AtBeginDocument{\renewcommand{\fsSource}[4]{}}
+% Warm data tokens (DESIGN.md s2).
+\definecolor{svS1}{HTML}{D9874A}\definecolor{svS2}{HTML}{5A82BD}\definecolor{svWash}{HTML}{ECE6DC}
+\definecolor{svStop}{HTML}{C04A2C}
+\newcommand{\svrow}{\\\noalign{{\color{plxRule}\hrule height 0.3pt}}}
+% Section heads (DESIGN.md s6): panel art and the one-line lede.
+\secimg{Who answered and how they study}{survey}
+\secimg{Where Plux has to earn its place}{eval}
+\AtBeginDocument{%
+\sechead{Who answered and how they study}{92 students and 30 interviews: \hl{64 of 92} dropped a plan.}
+\sechead{Where Plux has to earn its place}{Interest and grades pull apart, and \hl{eight decisions} follow.}
+% Claim rows: the key number on each subsection's heading row.
+\claim{Who answered}{92}{consented}
+\claim{Goals move}{49 of 92}{changed goal}
+\claim{What the interviews raised}{21 of 30}{plan disrupted}
+\claim{Plans break}{64 of 92}{dropped a plan}
+\claim{Time is thin}{75 of 92}{under 10 h/week}
+\claim{Few test themselves}{58 of 92}{no timed tests}
+\claim{AI chat is already the tutor}{72 of 92}{use AI chat}
+\claim{Interest and grades pull apart}{38 of 92}{best at interest}
+\claim{What each finding changed}{8}{decisions}}
+\plxdoc{Survey summary}
+\input{figs-creative-survey}
+
+% ---------- two interview charts, drawn here in figstyle ----------
+% \svBar{y}{label}{n}{fill}: one bar out of 30 on an 84 mm row.
+\newcommand{\svBar}[4]{%
+  \node[anchor=west,inner sep=0pt] at (0,#1+4.2) {#2};
+  \node[anchor=east,inner sep=0pt] at (84,#1+4.2) {\textbf{\fsNum{#3}}\,{\plxNote\color{fsInk2}of 30}};
+  \draw[plxRule,line width=0.2mm] (0,#1) -- (84,#1);
+  \pgfmathsetmacro{\svw}{84*#3/30}
+  \fill[#4,rounded corners=0.6mm] (0,#1) rectangle (\svw,#1+2.6);}
+\newcommand{\svPlans}{\begin{tikzpicture}[x=1mm,y=1mm,fs]
+  \svBar{30}{Made a study plan}{27}{svWash}
+  \svBar{20}{Dropped it, or cut part of it}{21}{svS1}
+  \svBar{10}{Started it again}{17}{svWash}
+  \svBar{0}{Had already abandoned a planner app}{12}{svWash}
+\end{tikzpicture}}
+\newcommand{\svThemes}{\begin{tikzpicture}[x=1mm,y=1mm,fs]
+  \svBar{60}{Plan disrupted}{21}{svS1}
+  \svBar{50}{Timed practice}{17}{svWash}
+  \svBar{40}{Competing goals}{13}{svWash}
+  \svBar{30}{Active recall}{13}{svWash}
+  \svBar{20}{Avoiding practice}{9}{svWash}
+  \svBar{10}{Started late}{8}{svWash}
+  \svBar{0}{Gap in foundations}{7}{svWash}
+\end{tikzpicture}}
+% Figure 3 in system colours: the "with Plux" lane in the callout tint, the exam column in wash,
+% the dropped week marked in stop, the proof check in s1.
+\newcommand{\svSemester}{\begin{tikzpicture}[x=1mm,y=1mm,fs]
+\draw[plxRule,line width=0.2mm,rounded corners=0.6mm] (0,36) rectangle (174,55);
+\fill[plxCallout,rounded corners=0.6mm] (0,13) rectangle (174,32);
+\node[anchor=west,text width=20mm] at (2.5,45.5) {\fsKicker{On paper}};
+\node[anchor=west,text width=20mm] at (2.5,22.5) {\fsKicker{With Plux}};
+\fill[plxInk,opacity=0.07,rounded corners=0.6mm] (74.6,10.5) rectangle (83.4,57.5);
+\fill[svWash,rounded corners=0.6mm] (164.6,10.5) rectangle (173.4,57.5);
+\foreach \w in {1,...,14}{\node[anchor=north,inner sep=0pt,text=plxInk2] at ({24+\w*10-5},8.6) {\fsNum{\w}};}
+\node[anchor=north,inner sep=0pt,text=plxInk] at (169,8.6) {\textbf{Exam}};
+\foreach \w in {1,...,5}{\cfSess{\w}{39.5}{3}{1}{svWash!70!plxInk2}}
+\draw[svStop,line width=1.3pt] (76.6,42.5)--(81.4,48.5) (76.6,48.5)--(81.4,42.5);
+\foreach \w in {7,...,14}{\cfSess{\w}{39.5}{3}{2}{}}
+\draw[plxInk2!50,line width=0.8pt,dash pattern=on 1.2pt off 1.2pt] (169,45.5) circle (3);
+\foreach \w in {1,...,5}{\cfSess{\w}{16.5}{3}{1}{svS1}}
+\cfSess{6}{16.5}{1}{1}{svS1}
+\foreach \w in {7,...,14}{\cfSess{\w}{16.5}{2}{1}{svS1}}
+\node[rounded corners=1.2mm,fill=plxInk,text=white,font=\fsSmall,inner xsep=2.2mm,inner ysep=0.9mm] at (79,27.6) {1 tap};
+\foreach \w/\l in {9/timed set,13/mock}{%
+ \fill[svS1] ({24+\w*10-5},27.4) circle (1.6);
+ \node[anchor=west,inner sep=0pt,text=plxInk] at ({24+\w*10-2.6},27.4) {\fsSmall\l};}
+\fill[svS1] (169,22.5) circle (3.4);
+\draw[white,line width=1.2pt] (167.4,22.6)--(168.6,21.3)--(170.8,24);
+\end{tikzpicture}}
+% A column-width chart in the flow, its caption right under it.
+\newcommand{\colfig}[3]{\par\vspace{6pt}\noindent\begin{minipage}{\linewidth}{\centering #1\par}
+  \captionof{figure}{#2}\label{#3}\end{minipage}\par\vspace{3mm}}
+
+\begin{document}
+\includepdf[pages=1,pagecommand={\thispagestyle{empty}}]{../report/cover/r7/cover-survey.pdf}
+\pagenumbering{arabic}
+
+% ======================================================================
+\section{Who answered and how they study}
+
+{\fontsize{11}{14.5}\selectfont\color{plxInk}Before we built Plux we asked students how
+their last semester went. Most had made a study plan and dropped it. Most study with an
+AI chat tool that knows nothing about their degree, and few test themselves under time.
+This summary gives the counts behind those sentences and the design choice each one led to.\par}
+\keyrow{64 of 92}{dropped a study plan last semester}{72 of 92}{study with an AI chat tool}{21 of 30}{interviewees dropped or cut their plan}
+
+\begin{multicols}{2}
+\subsection{Who answered}
+\paragraph{Survey} An anonymous online form for students aged 18 or over at one
+institute, open in early December 2026. 97 responses came in and 92 gave consent;
+every survey count here is out of those 92. Students could skip questions and pick
+several answers on three of them, so shares need not add up to 100\%. Counts under
+five are written as ``fewer than 5''.
+
+Most answers came from second and third year (33 and 36), with 15 first years and
+6 fourth years. Computer Science was the largest programme (31), then Chemical
+(17), AI and Data Science (10) and Electronics (9). Two in three have a CGPA between
+7 and 9, and 8 have a backlog.
+
+\paragraph{Interviews} Thirty students from first to fourth year: 20 in
+engineering, 6 in science and 4 in other programmes. We coded each conversation on
+fixed fields (plan made, dropped and restarted; timed practice; tools used and
+dropped; money spent) and a set of themes. We kept no quotes and no names. A survey
+count tells us how many; an interview count tells us why. We never use one as the other.
+
+\paragraph{Method} Survey counts are rebuilt from the private response file by a
+script kept in the repository; the file itself never enters it. The interview file
+holds coded fields only. Every number here traces to one of the two. Nothing was
+copied into the synthetic student profiles; the survey set only their quotas.
+
+\aside{Limits}{Both sources come from one institute and are self-selected, so the
+shares describe our sample, not all students. The survey leans towards second and
+third year. Interview counts depend on coding: what counts as a ``partial'' drop,
+one student's days of preparation and one follow-up are judgement calls.}
+
+\subsection{Goals move}
+Half aim at software or AI (48 of 92), and half have changed their main goal at
+least once: 27 once and 22 twice or more (Figure~\ref{fig:goals}). For 26 of them
+the current goal is less than three months old. Most have a second goal behind the
+first, led by software (23), AI (17) and higher studies abroad (12).
+
+
+Confidence runs high but not for everyone: 61 rate their goal 4 or 5 out of 5, and
+9 rate it 1. In the interviews, competing goals came up for 13 of 30.
+
+\finding{Goal as input}{A goal that changes this often can't be a sign-up label. In
+Plux it's an input: change it and the plan re-solves.}
+
+\colfig{\figGoals}{Half aim at software or AI; half have changed their goal. Source: Q5, Q9; options with 5 or more answers.}{fig:goals}
+
+\columnbreak
+\subsection{What the interviews raised}
+The most common themes were a disrupted plan (21 of 30), timed practice (17),
+competing goals (13) and active recall (13) (Figure~\ref{fig:themes}). Engineering
+students raised plan disruption most (12 of 20); science students raised active
+recall most (5 of 6).
+
+\colfig{\svThemes}{A disrupted plan is the most common theme, for 21 of 30. Source: coded interviews.}{fig:themes}
+
+\end{multicols}
+
+\vspace{4pt}{\centering\svSemester\par}
+\captionof{figure}{When midterms hit, the plan should bend in one tap instead of breaking. One illustrative student's term; 64 of 92 dropped a plan last term (Q15).}\label{fig:semester}
+\vspace{3mm}
+
+\begin{multicols}{2}
+\subsection{Plans break}
+64 of 92 dropped a study plan last semester, and 30 of them dropped one twice or more
+(Figure~\ref{fig:journey}). The interviews tell the same story from the inside: 27
+of 30 had made a plan, 21 dropped it or cut part of it, and 17 of those started
+again (Figure~\ref{fig:plans}). 12 had already given up on a planner app, Notion
+most often. Making a plan is the easy part; keeping it through a bad week is where
+students fall off.
+
+\colfig{\figJourney}{Plans break at three points in a semester. Source: Q9, Q15, Q16; one square is one student.}{fig:journey}
+
+The break isn't spread evenly. It came up for 5 of 6 first years, 6 of 8 second
+years and 7 of 9 third years, but for under half of the 7 fourth years, who more
+often had a routine that worked.
+
+\colfig{\svPlans}{21 of 30 interviewees dropped or cut their plan; 17 started again. Source: coded interviews.}{fig:plans}
+
+\finding{Re-plan, don't remind}{A restart has to be cheap, and a lapse should cost
+nothing. Plux re-plans around the bad week instead of sending a reminder about the
+plan that broke (Figure~\ref{fig:semester}).}
+
+\subsection{Time is thin}
+75 of 92 study under ten hours a week outside class, and 25 study two hours or
+less. A plan that asks for more time than that gets dropped, so Plux sizes each
+week to the hours the student has, in short units.
+
+
+\subsection{Few test themselves}
+58 of 92 took no mock or timed set in the last three months, and 33 did nothing
+towards their goal in that time. Practice problems are still the format students
+want most (39), ahead of notes or books (36) and full lectures (31).
+
+The interviewees practise more than the survey suggests: 18 of 30 did some timed
+practice and 11 did none. They also start late. Half began real revision seven days
+or fewer before the exam (16 of 30; the median is 7 days), and 9 described avoiding
+practice altogether.
+
+\finding{Timed proof}{Plux turns each goal into short timed checks and mocks, and
+calls a skill proven only from tested answers.}
+
+\subsection{AI chat is already the tutor}
+72 of 92 study with an AI chat tool and 63 with YouTube; coaching reaches 7
+(Figure~\ref{fig:tools}). Online courses barely land: 72 have never taken one,
+for credit or otherwise.
+
+\colfig{\figWaffles}{Eight in ten already study with an AI chat tool. Source: Q21; one square is one student, several picks allowed.}{fig:tools}
+
+Interviewees named YouTube (9 of 30) and Anki (7) most often. Tools come and go:
+22 of 30 had dropped at least one, and fewer than 5 had dropped an AI tool they
+used for answers or explanations.
+
+\finding{Where chat is blind}{A chat tool doesn't know the programme's rules, minor
+eligibility or past papers, and it can't tell what this student has shown they can
+do. Plux has to win there.}
+
+\end{multicols}
+
+% ======================================================================
+\section{Where Plux has to earn its place}
+
+\begin{multicols}{2}
+\subsection{Interest and grades pull apart}
+Only 38 of 92 score best in the subject they care about most; 22 score better
+elsewhere, and 17 don't yet score well in anything. 48 have been pushed towards a
+strength outside their interests, and 57 would follow their interest even with
+weak grades (4 or 5 out of 5). In the interviews, a gap in foundations came up for 7 of 30.
+
+Electives are rarely chosen for the goal. The last open elective was picked for easy
+grading by 33 of 92, for interest by 10 and to fit a goal by 9. Minors are poorly
+understood: 26 are unsure of the rules and 15 aren't eligible.
+
+\paragraph{Money} 16 of 30 had paid for study material or a course. Among them the
+median spend was ₹475 and the highest ₹2,500; fewer than 5 spent over ₹1,000.
+
+\paragraph{Commitment} After the conversation, 18 of 30 offered to introduce a
+friend or to give more of their own time (9 each), and 11 offered nothing further.
+
+\paragraph{Also heard, not counted} Students who think in Hinglish or Hindi, real
+work that no course records (side projects, contest ratings), and home-made ways to
+check progress. The coding doesn't count these, so we treat them as hypotheses for
+the usefulness check, not findings.
+
+\finding{Interest beside proof}{Plux keeps what a student says and what they have
+shown side by side, works out eligibility instead of assuming it, and shows where an
+elective leads before the student picks it.}
+
+\end{multicols}
+
+\subsection{What each finding changed}
+Read together, the two sources describe one student. They start with a goal, make a
+plan, lose it in a bad week, and have no outside way to tell how far along they are.
+So they turn to a chat tool that doesn't know their degree. Plux is built for that
+student: a plan that survives the week, proof from tested answers, and a buddy that
+knows the programme's rules. Table~\ref{tab:decisions} pairs each decision with its
+survey count and its interview reason.
+
+\begin{table}[H]
+\caption{Each decision rests on a survey count (of 92) and an interview reason (of 30).}
+\label{tab:decisions}
+\renewcommand{\arraystretch}{1.25}\begin{tabularx}{\textwidth}{@{}L{0.36\textwidth} L{0.3\textwidth} Y@{}}
+\toprule
+\thead{Plux decision} & \thead{Survey (of 92)} & \thead{Interviews (of 30)} \\
+\midrule
+The goal is an input the student can revise & 49 changed goal & competing goals for 13 \svrow
+Make restarts cheap; re-plan, don't remind & 64 dropped a plan & 21 dropped or cut a plan; 17 restarted \svrow
+Small units that fit the student's week & 75 under 10 h; 25 under 2 h & 16 revised in the last 7 days \svrow
+Timed checks and mocks in every goal & 58 no timed practice & 11 no timed practice; 9 avoid practice \svrow
+Win where chat is blind: rules, proof & 72 use AI chat & fewer than 5 dropped an AI tool \svrow
+Show interest beside tested evidence & 48 pushed towards a strength & a gap in foundations for 7 \svrow
+Work out eligibility; explain minors & 26 unsure of the minor rules & not asked \svrow
+Accept Hinglish & not asked & heard, not counted \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\end{document}

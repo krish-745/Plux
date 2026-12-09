@@ -1,0 +1,59 @@
+\newcommand{\learnSuite}{%
+\begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize]
+\draw[gray!30] (10,10) rectangle (155,87);
+\node[anchor=west,font=\bfseries] at (13,82){01 / RECALL OVER TIME};
+\foreach \yy/\lab in {0/0,0.5/50,1/100}{\draw[gray!25] (20,20+50*\yy)--(145,20+50*\yy); \node[left] at (20,20+50*\yy){\lab\%};}
+\begin{scope}[shift={(20,20)},x=1mm,y=50mm]
+\draw[greyline,thick] plot coordinates{\dataNoReview};
+\foreach \seg in {A,B,C,D,E,F,G}{\draw[tealc,very thick] plot coordinates{\csname dataSaw\seg\endcsname};}
+\draw[tealc,dashed] (0,0.9)--(120,0.9);
+\end{scope}
+\foreach \xx in {0,30,60,90,120}{\node[below] at (20+\xx,20){\xx};}
+\node at (80,9){Days since learning};
+\fill[white] (65,34) rectangle (143,53);
+\node[anchor=west,align=left] at (67,44){\textcolor{tealc}{\rule{7mm}{1pt}} Ladder: reset at review\\ \textcolor{greyline}{\rule{7mm}{1pt}} No review: fixed stability\\ Dashed: 90\% recall guide};
+\node[anchor=west,align=left,fill=tealc!10,rounded corners] at (12,-3){\textbf{1} / Reviews restore recall in this model; gaps then widen.};
+\draw[gray!40] (10,-13)--(155,-13);
+\node[anchor=west] at (10,-18){Source: companion/ret-figs.tex};
+\end{tikzpicture}}
+\newcommand{\learnStairs}{%
+\begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize]
+\node[anchor=west,font=\bfseries] at (0,85){02 / STABILITY BY LADDER RUNG};
+\draw[->] (14,12)--(145,12) node[below left]{Review number};
+\draw[->] (14,12)--(14,77) node[above right]{Stability / next interval (days)};
+\draw[tealc,very thick] (14,14)--(31,14)--(31,16)--(48,16)--(48,20)--(65,20)--(65,27)--(82,27)--(82,39)--(99,39)--(99,54)--(116,54)--(116,72)--(133,72);
+\foreach \xx/\val in {22/1,39/3,56/7,73/14,90/30,107/60,124/120}{\fill[tealc] (\xx,12) circle (1mm); \node[below] at (\xx,10){\val};}
+\node[anchor=west,align=left,fill=tealc!10,rounded corners] at (21,61){\textbf{1} / The next interval grows\\ after each successful review.};
+\node[anchor=west,align=left] at (21,42){Step height: qualitative\\ Labels: exact interval in days\\ Model: 90\% recall at the interval};
+\draw[gray!40] (0,0)--(150,0); \node[anchor=west] at (0,-5){Source: companion/ret-figs.tex};
+\end{tikzpicture}}
+\newcommand{\learnCalendar}{%
+\begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize]
+\node[anchor=west,font=\bfseries] at (0,58){03 / ONE CARD ACROSS 120 DAYS};
+\foreach \day in {1,...,120}{\pgfmathtruncatemacro{\col}{mod(\day-1,30)} \pgfmathtruncatemacro{\row}{int((\day-1)/30)} \fill[gray!12] (22+4*\col,43-9*\row) rectangle ++(3.4,6);}
+\foreach \day in {1,4,11,25,55,115}{\pgfmathtruncatemacro{\col}{mod(\day-1,30)} \pgfmathtruncatemacro{\row}{int((\day-1)/30)} \fill[tealc] (22+4*\col,43-9*\row) rectangle ++(3.4,6);}
+\foreach \yy/\lab in {46/1--30,37/31--60,28/61--90,19/91--120}{\node[anchor=east] at (20,\yy){\lab};}
+\node[anchor=west,align=left] at (0,2){\textcolor{tealc}{\rule{7mm}{3pt}} Review day: 1 / 4 / 11 / 25 / 55 / 115\\ \textcolor{gray}{\rule{7mm}{3pt}} Other day \quad \textbf{1} / Spacing expands across the calendar.};
+\draw[gray!40] (0,-12)--(150,-12); \node[anchor=west] at (0,-17){Source: companion/ret-figs.tex};
+\end{tikzpicture}}
+\newcommand{\learnCompare}{%
+\begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize]
+\node[anchor=west,font=\bfseries] at (0,83){04 / SPACING STRATEGIES: DIFFERENT EVIDENCE};
+\draw[gray!30] (0,48) rectangle (150,76);
+\node[anchor=west,align=left] at (4,62){\textbf{No review} \quad Model curve only\\ 55\% recall at day 10; 31\% at day 40};
+\node[anchor=west] at (0,41){Simulated card-days above 0.85 recall, 10\% budget};
+\node[anchor=east] at (31,30){Ladder}; \fill[tealc] (33,27) rectangle (101,33); \node[anchor=west] at (103,30){34.0\%};
+\node[anchor=east] at (31,18){FSRS defaults}; \fill[maroonc] (33,15) rectangle (86.8,21); \node[anchor=west] at (89,18){26.9\%};
+\draw[<->,maroonc,thick] (86.8,9)--(101,9) node[midway,below,fill=white]{7.1 pp};
+\node[anchor=west,align=left] at (0,-8){\textbf{1} / Ladder leads defaults in this simulation.\\ Reviews per student per week: 9.6 versus 8.9.};
+\draw[gray!40] (0,-21)--(150,-21); \node[anchor=west] at (0,-26){Source: facts/differences.md; companion/ret-figs.tex};
+\end{tikzpicture}}
+\newcommand{\learnTriangle}{%
+\begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize]
+\node[anchor=west,font=\bfseries] at (0,86){05 / COHORT RETENTION TRIANGLE};
+\node[anchor=west,maroonc] at (0,79){ILLUSTRATIVE / no observed cohort values};
+\foreach \row/\lab in {0/Earliest,1/Next,2/Later,3/Latest}{\node[anchor=east] at (32,62-12*\row){\lab}; \foreach \col in {0,...,3}{\ifnum\col<\numexpr4-\row\relax \fill[tealc!25] (35+20*\col,57-12*\row) rectangle ++(18,9); \node at (44+20*\col,61.5-12*\row){--}; \fi}}
+\node[anchor=west] at (35,72){Elapsed time after joining $\longrightarrow$};
+\node[anchor=west,align=left,fill=tealc!10,rounded corners] at (0,4){\textbf{1} / Later cohorts have less follow-up time.\\ Empty cells mean not yet observable; dashes are placeholders.};
+\draw[gray!40] (0,-10)--(150,-10); \node[anchor=west] at (0,-15){Source: illustrative layout};
+\end{tikzpicture}}

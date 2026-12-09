@@ -1,0 +1,45 @@
+% Creative survey figures demo. Build from report-src:
+%   tectonic --outdir build/csd creative-survey-demo.tex  (copy PDF to ../evals/survey/creative_survey_figs.pdf)
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm,columnsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{fontspec}
+\setmainfont[Path=fonts/,Extension=.ttf,UprightFont=Allo-Text-14-420-40,BoldFont=Allo-Label-14-640-60,ItalicFont=Allo-Text-14-420-40,ItalicFeatures={FakeSlant=0.2},BoldItalicFont=Allo-Label-14-640-60,BoldItalicFeatures={FakeSlant=0.2}]{Allo-Text-14-420-40}
+\setsansfont[Path=fonts/,Extension=.ttf,UprightFont=Allo-Text-14-420-40,BoldFont=Allo-Label-14-640-60,ItalicFont=Allo-Text-14-420-40,ItalicFeatures={FakeSlant=0.2},BoldItalicFont=Allo-Label-14-640-60,BoldItalicFeatures={FakeSlant=0.2}]{Allo-Text-14-420-40}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage[font=small,labelfont=bf,justification=centering,skip=4pt]{caption}
+\usepackage[hidelinks]{hyperref}
+\let\small\normalsize \let\footnotesize\normalsize
+\let\scriptsize\normalsize \let\tiny\normalsize
+
+% Plux system palette (frontend design tokens): navy accent, pine secondary, ink, paper.
+\definecolor{lnAcc}{HTML}{254B84}\definecolor{lnSec}{HTML}{457958}
+\definecolor{lnInk}{HTML}{1E1E1E}
+\color{lnInk}
+
+\usetikzlibrary{arrows.meta}
+\definecolor{lnAcc}{HTML}{254B84}\definecolor{lnSec}{HTML}{457958}
+\definecolor{lnInk}{HTML}{1E1E1E}\definecolor{lnPaper}{HTML}{F4F1EC}
+\color{lnInk}
+\setlength{\parindent}{0pt}\hyphenpenalty=10000\exhyphenpenalty=10000\pagestyle{empty}
+\input{figs-creative-survey.tex}
+\newcommand{\panel}[3]{\par\noindent\begin{minipage}[t][0.485\textheight][t]{\textwidth}\centering #1\par\vspace{4pt}%
+ \captionof{figure}{#2}\raggedright\textbf{Where to use it.} #3\end{minipage}\par}
+\begin{document}
+\panel{\figJourney}{Plans break at three points between first year and last, and each break is large. Counts cover all 92 students (Q9, Q15, Q16); the placement of the three stages along the years is illustrative.}{Report introduction or the survey summary opener, to show the problem before any table.\ Also the first slide of the evidence section in the deck.}
+\panel{\figFlow}{Five survey findings lead to four Plux decisions. Band height is the survey count out of 92; two findings merge into one decision.}{Survey summary, section on what it means for Plux; replaces a long decision table.\ Also the one-page evidence-to-product slide.}
+\clearpage
+\panel{\figMatrix}{Four findings agree across survey and interviews; the quant goal differs and two come from one source. Survey is 92 students, interviews 30 (bases differ, so read direction only).}{Survey summary, triangulation section, instead of the dumbbell chart.\ Also the limits slide, to show where evidence is thin.}
+\panel{\figSemester}{A dropped plan costs one tap, not the term. Illustrative composite student; no counts are claimed. The base rate is from the survey (Q15).}{Report UX or adaptation section, to show the replan loop in one picture.\ Also the demo script storyboard.}
+\clearpage
+\panel{\figWaffles}{Nearly eight in ten students already study with an AI chat tool. Tools used (Q21), students out of 92.}{Survey summary, section on rivals and habits; shows the chatbot is the default tool.\ Also the competitor slide.}
+\panel{\figGoals}{Half the students aim at software or AI, and half have changed goal. Q5 and Q9, students out of 92.}{Survey summary, who we heard from, and the personalisation section on editable goals.\ Also the persona-mix slide.}
+\end{document}
