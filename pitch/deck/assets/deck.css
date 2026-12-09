@@ -343,3 +343,9 @@ table.t tr.us td:first-child { box-shadow: inset 3px 0 0 var(--amber); padding-l
 .win.full .pane.full { position: relative; height: 100%; width: auto; flex: none; overflow: hidden; border-radius: 15px; background: #0f0c09; }
 .win.full .pane.full .shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transform: none; }
 .row.prod { justify-content: center; }
+
+/* Algorithms appendix: maths blocks and step lists */
+.math { font-family: ui-monospace, 'SF Mono', Menlo, 'DejaVu Sans Mono', 'Liberation Mono', monospace; font-size: 22px; line-height: 1.5; color: var(--paper); white-space: pre; overflow: hidden; font-feature-settings: 'tnum'; }
+ol.algo-steps { margin: 0; padding-left: 1.2em; font-size: 23px; line-height: 1.4; color: var(--soft); }
+ol.algo-steps li + li { margin-top: 10px; }
+.tile.dense table.t td { padding-top: 7px; padding-bottom: 7px; }

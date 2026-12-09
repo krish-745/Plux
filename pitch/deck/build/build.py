@@ -496,6 +496,10 @@ ap('On a second dataset, the memory model again beats fixed review steps.', stat
 ap('How a student answers, not just whether, halves bad badges.', statrow([('10.3%', 'badges that didn’t hold up, right/wrong only (algebra tutor)'), ('4.8%', 'with every answer signal the tutor records')], hero=1))
 
 
+# Algorithms: every core-loop algorithm shipped and tried, with its maths (build/algo_slides.py)
+import algo_slides
+algo_slides.build(ap, tile, table, statrow)
+
 doc = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Plux · Team 5709</title>
 <meta name="viewport" content="width=1920"><link rel="stylesheet" href="assets/deck.css"></head>
 <body>{''.join(slides)}<script src="assets/charts.js"></script></body></html>'''
