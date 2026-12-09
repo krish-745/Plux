@@ -90,7 +90,7 @@ Rule from the team: slides must **sound natural, like Apple slides**. McKinsey s
 |---|---|---|
 | 1 | (lockup only) | mascot + `{plux}` |
 | 2 | Three students. Three lives their branch wasn't built for. | 3 chalk cards with branch → goal |
-| 3 | Two in three students dropped their study plan. | waffle 64 / 92 + one quote |
+| 3 | 64 of 92 survey respondents dropped a study plan. | waffle 64 / 92 + one quote |
 | 4 | They get by on AI chat, YouTube and seniors' notes. | bars + "None of it knows your institute." with the struck list |
 | 5 | Your marksheet says what you studied. Nobody checks what you know. | (the slide is the line) + mascot |
 | 6 | One plan. It moves when you prove something. | chalk loop around the mascot + card chalk → colour |
@@ -111,7 +111,7 @@ Read in order: three students → two in three dropped their plan → they get b
 Appendix titles may stay a little longer (they're read, not presented), but use the same voice: "Goals move. Half of students changed theirs." beats "49 of 92 changed their main goal, 22 of them twice or more."
 
 The older v1 titles below are kept only as the precise claim each slide must support (use them for the speaker's sentence and the source line, not on the slide):
-1. (title) · 2. A Mechanical student wants software… · 3. Two in three students dropped a study plan last semester. · 4. They patch it together… none of it knows the institute. · 5. Your marksheet says what you studied. Nobody checks what you know. · 6. Plux keeps one plan, and changes it only when you prove something. · 7. Onboarding starts from your real transcript… · 8. Every recommendation traces back to the institute's own courses… · 9. We took machine-checked answer keys from 14% to 75% in five days. · 10. A skill counts as proven only after a fresh, unaided check… · 11. We replaced three of our own first ideas after testing them on real students. · 12. Every plan obeys every institute rule… · 13. Across Adobe's 8 test cases, the plan changed 21 times and refused the 3 it should have. · 14. The agent proposes, code checks, and the student decides. · 15. It runs on one laptop, costs half a cent a turn… · 16. Three things Plux still gets wrong… · 17. (snapshot + north star)
+1. (title) · 2. A Mechanical student wants software… · 3. 64 of 92 survey respondents dropped a study plan. · 4. They patch it together… none of it knows the institute. · 5. Your marksheet says what you studied. Nobody checks what you know. · 6. Plux keeps one plan, and changes it only when you prove something. · 7. Onboarding starts from your real transcript… · 8. Every recommendation traces back to the institute's own courses… · 9. We took machine-checked answer keys from 14% to 75% in five days. · 10. A skill counts as proven only after a fresh, unaided check… · 11. We replaced three of our own first ideas after testing them on real students. · 12. Every plan obeys every institute rule… · 13. Across Adobe's 8 test cases, the plan changed 21 times and refused the 3 it should have. · 14. The agent proposes, code checks, and the student decides. · 15. It runs on one laptop, costs half a cent a turn… · 16. Three things Plux still gets wrong… · 17. (snapshot + north star)
 
 ---
 
@@ -137,7 +137,7 @@ Speakers: **S1** = Speaker 1, **S2** = Speaker 2. Times are cumulative. "Stage" 
 - **Q&A → A7.**
 
 #### 3 · The evidence · 0:32–0:58
-- **Title:** Two in three students dropped a study plan last semester.
+- **Title:** 64 of 92 survey respondents dropped a study plan.
 - **Stage:** waffle of 92 squares (23 × 4), 64 lit amber; under it the hero "64" with "of 92 students dropped a study plan last semester. 30 of them, twice or more." On the right, one quote: "I'm hoping for the best." with "Third-year student, on placement prep" under it, and a faint line: "Of the 30 we interviewed, 27 had made a plan. 21 dropped it."
 - **Say:** "We spoke to 30 students and surveyed 92. Twenty-seven had made a plan. Twenty-one dropped it." Then read the one quote and pause. Don't read the 64 aloud; the waffle says it.
 - **Pocket numbers:** 49 of 92 changed their main goal; 58 had no timed practice in three months; 75 study under 10 h a week.

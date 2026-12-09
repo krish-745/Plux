@@ -1,0 +1,18 @@
+{
+  "tool": "plux-deck-review",
+  "name": "Codex",
+  "slides": {
+    "1": {
+      "verdict": "",
+      "title": "",
+      "note": "",
+      "pins": []
+    },
+    "4": {
+      "verdict": "rework",
+      "title": "64 of 92 survey respondents dropped a study plan.",
+      "note": "Specify the survey and its denominator in the headline. The 21 of 30 interview figure is separate evidence, and the current headline leaves the audience guessing which group it describes.",
+      "pins": []
+    }
+  }
+}

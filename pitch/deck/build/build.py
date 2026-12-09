@@ -108,7 +108,7 @@ slide(f'''<div class="row grow" style="gap:80px;align-items:center">
   <div class="col" style="flex:1;gap:40px">
     <div class="quote">I’m hoping for the best.</div><div class="who">Third-year student, on placement prep</div>
     <div class="note faint" style="margin-top:20px">Of the 30 we interviewed, 27 had made a plan. 21 dropped it.</div></div>
-</div>''', title='Two in three students dropped a study plan.', src=SURVEY + ' · coded interview records')
+</div>''', title='64 of 92 survey respondents dropped a study plan.', src=SURVEY + ' · coded interview records')
 
 slide(f'''<div class="row grow" style="gap:90px">
   <div style="flex:1.6">{tile(fig('figWaffles', 'width:720px'), '', 'padding:24px')}</div>
