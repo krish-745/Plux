@@ -25,6 +25,8 @@ def index_sheet(sheets):
 
 def overview(sheets):
     S = Sheet()
+    _route = S.route
+    S.route = lambda pts, **k: _route(pts, **{x: v for x, v in k.items() if x not in ("label", "lpos")})  # plain arrows, no label boxes
     # ---- title block
     S.rect(54, 40, 112, 112, LIME, INK, rx=56, sw=2)
     S.text(110, 118, "P", 64, 800, INK, "middle")
@@ -52,7 +54,7 @@ def overview(sheets):
     # ---- section pills
     pills = [("Student & Voice", BLUE, 0, 1, "voice"), ("Guardrails & Context", GREEN, 1, 2, "turn-flow"),
              ("Agent, Model & Tools", PURPLE, 3, 2, "tools"), ("Knowledge & Memory", YELLOW, 5, 1, "kg-schema"),
-             ("Checks & Grounding", GREEN, 6, 1, "citations"), ("Reply & Scale", ORANGE, 7, 1, "scale")]
+             ("Checks & Grounding", GREEN, 6, 1, "citations"), ("Reply", BLUE, 7, 1, "turn-flow")]
     for name, col, c0, span, link in pills:
         x, w = cx(c0) - 8, span * P - 22
         S.add(f'<a class="jump" href="#{link}">')
@@ -67,7 +69,7 @@ def overview(sheets):
     S.zone(cx(3) - 16, ZY, 2 * P - 4, ZH, PURPLE)
     S.zone(cx(5) - 16, ZY, P - 4, ZH, YELLOW)
     S.zone(cx(6) - 16, ZY, P - 4, ZH, GREEN)
-    S.zone(cx(7) - 16, ZY, P - 4, ZH, ORANGE)
+    S.zone(cx(7) - 16, ZY, P - 4, ZH, BLUE)
     R1, R2, R3, R4 = 270, 455, 640, 825
     mx = lambda i: cx(i) + CWO  # noqa: E731
     # ---- core loop band (below the turn path)
@@ -84,10 +86,8 @@ def overview(sheets):
     S.route([(mx(4), R3 + 64), (cx(5) - 3, R3 + 64)], sw=2.2)
     S.route([(mx(4), R4 + 64), (cx(5) - 19, R4 + 64), (cx(5) - 19, R3 + 104), (cx(5) - 3, R3 + 104)], sw=2.2, dash=True)
     S.route([(cx(2) + 131, R3), (cx(2) + 131, R2 + CH + 3)], sw=2.2, dash=True, label="re-read", lpos=(cx(2) + 131, R2 + CH + 26))
-    S.route([(cx(6) + 131, R2), (cx(6) + 131, R1 + CH + 3)], sw=2.2, dash=True, label="no cite", lpos=(cx(6) + 131, R1 + CH + 26))
     S.route([(cx(7) + 131, R2), (cx(7) + 131, R1 + CH + 3)], sw=2.2, label="voice", lpos=(cx(7) + 131, R1 + CH + 26))
-    S.route([(cx(6) + 131, R2 + CH), (cx(6) + 131, R3 - 3)], sw=2.2, label="staged writes", lpos=(cx(6) + 131, R2 + CH + 26))
-    S.route([(cx(6) + 131, R3 + CH), (cx(6) + 131, R4 - 3)], sw=2.2)
+    S.route([(cx(6) + 131, R2 + CH), (cx(6) + 131, R4 - 3)], sw=2.2)
     # ---- arrows into the core loop
     S.route([(cx(0) + 131, R2 + CH), (cx(0) + 131, RA - 3)], sw=2.4, label="answers a check", lpos=(cx(0) + 131, 900))
     S.route([(cx(2) + 131, R3 + CH), (cx(2) + 131, RA - 3)], sw=2.4, dash=True, label="sync_student", lpos=(cx(2) + 131, 900))
@@ -116,15 +116,14 @@ def overview(sheets):
     c(4, R3, "Recursive SQL Traversal", "Postgres WITH RECURSIVE walks requires / part_of edges, cycle-safe", PURPLE, "graph", "graph-sql")
     c(4, R4, "Content Pipeline", "PDF pages read by gpt-5.6-terra vision; code checks tags", PURPLE, "scan", "content-pipeline")
     c(5, R3, "Knowledge Graph", "L1 course → L2 topic → L3 skill → notes, questions", YELLOW, "postgresql", "kg-schema")
-    c(5, R4, "Memory & Chat", "p1_memory · threads · turns · llm log", YELLOW, "db", "memory-schema")
-    c(5, R2, "Memory Tools", "remember · recall · forget, one gate", YELLOW, "brain", "memory-schema")
-    c(6, R1, "Deeper Pass", "No note cited: search again, read-only tools", GREEN2, "refresh", "citations")
-    c(6, R2, "Validators & Cites", "Only retrieved ids survive; claims checked", GREEN, "quote", "citations")
-    c(6, R3, "Ledger Commit", "Saved only if the turn did not fall back", GREEN, "db", "memory-schema")
+    c(5, R2, "Memory & Chat", "remember · recall · forget through one gate; memory, threads, turns", YELLOW, "brain", "memory-schema")
+    c(6, R2, "Checks & Citations", "Every sentence checked; only retrieved notes cited; no cite: one deeper search", GREEN, "quote", "citations")
     c(6, R4, "Plan Proposals", "Dry run → decide → student approves", LIME, "calendar", "core-loop")
     c(7, R1, "Speech Out", "Supertonic 3, sentence by sentence; barge-in trims", BLUE, "speaker", "voice")
-    c(7, R2, "Reply + Sources", "SSE text, say refs, cites, sources", LIME, "chat", "citations")
-    c(7, R3, "Scale & Caching", "Slots in Postgres, six caches, measured cost", ORANGE, "gauge", "scale")
+    c(7, R2, "Reply Stream", "Text streams to the screen; voice speaks it sentence by sentence", LIME, "chat", "turn-flow")
+    # scale & caching: a wrapper around the whole turn path, not a step in it
+    S.rect(cx(0) - 26, ZY - 10, 8 * P + 16, ZH + 20, "none", "#C2410C", rx=20, sw=2, dash="9 7")
+    S.card(cx(7), R3, CWO, "Scale & Caching", "The dashed frame: Postgres slots, six caches and measured cost wrap every call above", "#FFFFFF", CH + 20, "gauge", "scale", tsize=19, bsize=14.5, dash="9 7")
     A = [("Student Answers", "A check, a review or a rapid-fire question", BLUE, "user", None, None),
          ("Grade Answer", "grading.py vs kg_answers; hint, retry, speed noted", GREEN, "check", "core-loop", "MASTERY"),
          ("Update Scores", "Skill score per student (B1PL) and next review (FSRS-7)", LIME, "target", "mastery", "MASTERY"),

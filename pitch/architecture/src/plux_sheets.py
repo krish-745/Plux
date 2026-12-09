@@ -423,22 +423,30 @@ def s_pipe(S, n):
 def s_mem(S, n):
     S.header(n, "Memory & Chat Schema", "db", "Plain Postgres rows with dates and status. One write gate in code, one delete path that reaches everything.")
     band(S, 196, "AGENT MEMORY", YELLOW)
-    S.entity(60, 212, 420, "p1_memory", [("id", "uuid", "PK"), ("student_id", "text", "FK"), ("type", "about|learning|goals|pointers", ""),
+    S.entity(60, 212, 420, "p1_memory", [("id", "bigint", "PK"), ("student_id", "text", "FK"), ("type", "about|learning|goals|pointers", ""),
              ("name", "text", "UQ"), ("description", "text", ""), ("body", "text", ""), ("status", "active|proposed|superseded…", ""),
-             ("origin", "stated|inferred", ""), ("superseded_by", "uuid", "FK"), ("pinned", "bool", ""), ("learned_day · expires_day", "date", ""),
+             ("origin", "stated|inferred", ""), ("superseded_by", "bigint", "FK"), ("pinned", "bool", ""), ("learned_day · expires_day", "day #", ""),
              ("use_count", "int", ""), ("fts", "tsvector 'english'", "GEN")], YELLOW, "UNIQUE (student_id, name) WHERE active · ≤ 40 per student")
-    S.entity(510, 212, 380, "p1_memory_log", [("memory_id", "uuid", "FK"), ("op", "text", ""), ("actor", "text", ""), ("before · after", "jsonb", "")], YELLOW, "NULL bodies after forget")
-    S.entity(510, 400, 380, "p1_memory_tombstones", [("student_id", "text", "FK"), ("name_sha256", "text", "PK")], SALMON, "a forgotten name stays forgotten")
-    S.entity(510, 548, 380, "p1_vectors", [("owner_kind · owner_id", "text", "PK"), ("model · text_sha", "text", ""), ("emb", "halfvec", "")], PURPLE, "no ANN index: ≤ 40 rows, exact scan")
+    S.entity(510, 212, 380, "p1_memory_log", [("memory_id", "bigint", "FK"), ("op", "text", ""), ("actor", "text", ""), ("before · after", "jsonb", "")], YELLOW, "NULL bodies after forget")
+    S.entity(510, 400, 380, "p1_memory_tombstones", [("student_id", "text", "FK"), ("name (sha256)", "text", "PK")], SALMON, "a forgotten name stays forgotten")
+    S.entity(510, 548, 380, "p1_vectors", [("owner_kind · owner_id", "text", "PK"), ("model · text_sha", "text", ""), ("embedding", "halfvec", "")], PURPLE, "no ANN index: ≤ 40 rows, exact scan")
     band(S, 196 + 0, "", YELLOW)
     S.text(960, 188, "CHAT SESSIONS", 13, 700, MUTED, ls=1.3)
-    S.entity(960, 212, 290, "p1_threads", [("id", "uuid", "PK"), ("student_id", "text", "FK"), ("kind", "dock|board|onboard", ""), ("summary", "text", ""), ("summary_upto", "turn ref", ""), ("frozen", "bool", "")], GREEN, "one open per surface; idle 2 h closes")
-    S.entity(1270, 212, 300, "p1_turns", [("id", "uuid", "PK"), ("thread_id", "uuid", "FK"), ("client_turn_id", "text", "UQ"), ("kind", "main|aside|note", ""), ("text", "text", ""), ("redacted", "bool", "")], GREEN, "never deleted by folding")
+    S.entity(960, 212, 290, "p1_threads", [("id", "uuid", "PK"), ("student_id", "text", "FK"), ("kind", "dock|board|onboard", ""), ("summary", "text", ""), ("summary_upto", "turn ref", ""), ("frozen", "jsonb", "")], GREEN, "one open per surface; idle 2 h closes")
+    S.entity(1270, 212, 300, "p1_turns", [("id", "bigint", "PK"), ("thread_id", "uuid", "FK"), ("role", "student|professor", ""), ("client_turn_id", "text", "UQ"), ("kind", "main|aside|note", ""), ("text", "text", ""), ("redacted", "bool", "")], GREEN, "never deleted by folding")
     S.route([(1270, 260), (1253, 260)], sw=2)
-    S.entity(1590, 212, 276, "p1_tool_calls", [("turn_id", "uuid", "FK"), ("tool", "text", ""), ("args · result", "jsonb", "")], GREEN)
+    S.text(972, 433, "frozen = memory snapshot", 12, 400, MUTED, italic=True)
+    S.text(972, 449, "taken when the chat opens", 12, 400, MUTED, italic=True)
+    S.route([(510, 280), (483, 280)], sw=2)                                      # memory_log -> memory
+    S.route([(510, 455), (483, 455)], sw=2)                                      # tombstones -> memory
+    S.route([(510, 625), (496, 625), (496, 552), (483, 552)], sw=2, r=6)         # vectors -> memory
+    S.route([(890, 600), (957, 600)], sw=2)                                      # vectors -> session_notes
+    S.route([(1590, 275), (1573, 275)], sw=2)                                    # tool_calls -> turns
+    S.route([(1235, 470), (1235, 418)], sw=2)                                    # session_notes -> threads
+    S.entity(1590, 212, 276, "p1_tool_calls", [("turn_id", "bigint", "FK"), ("name", "text", ""), ("args · result", "jsonb", "")], GREEN)
     S.entity(1590, 380, 276, "p1_voice_pending", [("student_id", "text", "PK"), ("action", "jsonb", ""), ("expires", "20 s", "")], BLUE, "one pending per student")
-    S.entity(960, 470, 290, "p1_session_notes", [("student_id", "text", "FK"), ("note", "text", ""), ("from_thread", "uuid", "FK")], GREEN, "the \"last time\" note")
-    S.entity(1270, 470, 300, "retrieval_events", [("query_sha", "text", ""), ("fallback", "text", ""), ("at", "timestamptz", "")], PURPLE, "no student, no question text")
+    S.entity(960, 470, 290, "p1_session_notes", [("student_id", "text", "FK"), ("note", "text", ""), ("thread_id", "uuid", "FK")], GREEN, "the \"last time\" note")
+    S.entity(1270, 470, 300, "retrieval_events", [("query_sha", "text", ""), ("reason", "text", ""), ("at", "timestamptz", "")], PURPLE, "no student, no question text")
     S.card(1590, 548, 276, "Off the record", "RAM only, ≤ 20 messages, 2 h. No row anywhere.", SALMON, 130, "lock", tsize=18, bsize=15)
     # why not mem0 table
     ty = 730
@@ -453,7 +461,7 @@ def s_mem(S, n):
         S.text(80, y + 33, a, 17, 700)
         S.para(290, y + 23, b, 760, 14.5)
         S.para(1080, y + 23, "→ " + c, 760, 14.5, 600)
-    S.footnote("Evals (evals/memory): privacy 0 stored · poisoning 0 active · forget 0 left. English stemming 0.74 vs simple 0.51 on recall.")
+    S.footnote("Evals (evals/memory): privacy 0 stored · poisoning 0 active · forget 0 left. English stemming 0.74 vs simple 0.51 · meaning + word match 0.975 on recall.")
 
 
 # ------------------------------------------------------------------ 11 profile schema
