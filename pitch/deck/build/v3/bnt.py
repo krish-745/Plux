@@ -356,22 +356,98 @@ def design():
     return grid(*t, cls='bn-des')
 
 
-# ── Plux ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+# ── Plux: everything at once. 8 × 5 grid of small tiles, each one picture from the bentos before it ──────────────
 def plux():
-    _n[0] = 0
-    t = []
-    side = [('1 / 1 / 2 / 3', 'Personalisation', '40%', 'of a normal study day goes to the goal'),
-            ('2 / 1 / 3 / 3', 'Mastery', '0.636', 'best predictor of a later graded test'),
-            ('3 / 1 / 4 / 3', 'Data', '99.0%', 'of answer keys checked by a second solver'),
-            ('1 / 5 / 2 / 7', 'Engineering', '0.52¢', 'a turn, on one laptop'),
-            ('2 / 5 / 3 / 7', 'Product', '21 of 24', 'Adobe case plans changed, 3 refused by rule'),
-            ('3 / 5 / 4 / 7', 'Design', '1 tap', 'to approve a change, and 1 to undo it')]
-    t.append(tile('1 / 3 / 4 / 5',
-        f'<div class="px-hero"><img class="px-mascot" src="assets/brand/mascot.svg" alt=""><p class="px-mark">{{<b>plux</b>}}</p>'
-        '<p class="px-line">Every student knows their next step and can prove they’re getting there.</p></div>', 'bn-hero px'))
-    for area, lab, n, c in side:
-        t.append(tile(area, f'<p class="lbl-eyebrow">{lab}</p><p class="px-n">{n}</p><p class="lbl-caption">{c}</p>', 'px-s'))
-    return grid(*t, cls='bn-plx')
+    t, k = [], [0]
+
+    def mt(area, label, fig, capt='', cls=''):
+        d = min(k[0] * 36, 640); k[0] += 1
+        c = f'<p class="mx-c">{capt}</p>' if capt else ''
+        return f'<div class="bn-t mx {cls}" style="grid-area:{area}"{M("rise", d)}><p class="mx-e">{label}</p><div class="mx-f">{fig}</div>{c}</div>'
+
+    def ring(pct, label, cls='rg-go', r=26):
+        return svg(f'0 0 {2 * r + 16} {2 * r + 16}', f'<circle class="mx-rbg" cx="{r + 8}" cy="{r + 8}" r="{r}"/>'
+                   f'<path class="mx-r {cls}"{M("draw", 500)} d="{arc(r + 8, r + 8, r, 0, pct)}"/>'
+                   f'<text class="mx-rn" x="{r + 8}" y="{r + 14}" text-anchor="middle">{label}</text>', 'mx-ring')
+
+    # left: personalisation, data, mastery
+    t.append(mt('1 / 1 / 3 / 2', 'Tonight', img('assets/v3/bnt/tonight@2x.png', 164), 'One step, sized to tonight'))
+    t.append(mt('1 / 2 / 2 / 3', 'The week', '<div class="mx-row">' + ring(0.4, '40%') + '<p class="mx-s">for the goal</p></div>'))
+    hb = (f'<text class="mx-l" x="0" y="15">8 h</text><rect class="mb-mute"{M("grow", 520)} x="34" y="3" width="124" height="14" rx="5"/>'
+          f'<text class="mx-l" x="0" y="41">4 h</text><rect class="mb-acc"{M("grow", 580)} x="34" y="29" width="62" height="14" rx="5"/>'
+          f'<text class="mx-l" x="104" y="41">21 steps</text>')
+    t.append(mt('1 / 3 / 2 / 4', 'Hours halved', svg('0 0 164 46', hb), 'Plan re-made'))
+    ch = ''.join(f'<p{M("place", 520 + i * 70)}>{ic("check", 18)}<span>{lab}</span><b>{n}/{n}</b></p>'
+                 for i, (lab, n) in enumerate([('Fewer hours', 97), ('Prerequisite', 97), ('Drop a course', 96), ('New goal', 132)]))
+    t.append(mt('2 / 2 / 3 / 4', 'Change one thing', f'<div class="mx-ch">{ch}</div>', 'The plan moves the right way, every time'))
+    t.append(mt('3 / 1 / 4 / 3', 'The content', '<div class="mx-big"><b' + M('count', 520) + '>17,147</b><span>questions</span></div>',
+                '4,577 skills across 7 goal worlds'))
+    t.append(mt('3 / 3 / 4 / 4', 'Answer keys', '<div class="mx-row">' + ring(16973 / 17147, '99%', 'rg-good') + '<p class="mx-s">checked twice</p></div>'))
+    t.append(mt('4 / 1 / 5 / 2', 'Notes', '<div class="mx-big sm"><b>&gt;99.9%</b></div>', 'cite a real page'))
+    sq = ''.join(f'<rect class="sv-s" x="{(i % 23) * 15}" y="{(i // 23) * 13}" width="10" height="9" rx="2"/>' for i in range(92))
+    sq += ''.join(f'<rect class="sv-i" x="{(i % 15) * 15}" y="{58 + (i // 15) * 13}" width="10" height="9" rx="4.5"/>' for i in range(30))
+    sq += '<text class="mx-l" x="236" y="76">30 interviewed</text>'
+    t.append(mt('4 / 2 / 5 / 4', '92 surveyed, 30 interviewed', f'<div{M("place", 540)} class="mx-w">' + svg('0 0 378 82', sq) + '</div>'))
+    sc = lambda v: 14 + (v - 0.50) / 0.16 * 340
+    ax = '<line class="ax" x1="14" y1="34" x2="354" y2="34"/>'
+    for i, (v, cls) in enumerate([(0.554, 'mute'), (0.571, 'mute'), (0.636, 'acc')]):
+        ax += f'<circle{M("place", 560 + i * 80)} class="dt-{cls}" cx="{sc(v):.1f}" cy="34" r="{10 if cls == "acc" else 7}"/>'
+    ax += f'<text class="mx-n acc" x="{sc(0.636):.1f}" y="14" text-anchor="middle">0.636</text>'
+    ax += f'<text class="mx-l" x="{(sc(0.554) + sc(0.571)) / 2:.1f}" y="62" text-anchor="middle">other rules</text>'
+    t.append(mt('5 / 1 / 6 / 3', 'Prediction', svg('0 0 378 66', ax), 'Plux’s proof predicts a later test best'))
+    pr = ''
+    for i, cls in enumerate(['ok', 'ok', 'gold']):
+        x = 22 + i * 54
+        pr += (f'<g{M("place", 560 + i * 90)}><circle class="pm-{cls}" cx="{x}" cy="24" r="20"/>'
+               + (f'<path class="pm-tick sm" d="M{x - 9} {24} l6 6 l12 -13"/>' if cls == 'ok'
+                  else f'<path class="pm-star" d="M{x} 12 l3.6 8 l8.6 .6 l-6.6 5.6 l2.2 8.6 l-7.8 -5 l-7.8 5 l2.2 -8.6 l-6.6 -5.6 l8.6 -.6 z"/>') + '</g>')
+    t.append(mt('5 / 3 / 6 / 4', 'Proof rule', svg('0 0 164 48', pr), '2 passes, 1 unseen'))
+
+    # centre: Plux, and the card it gives every skill
+    t.append(mt('1 / 4 / 4 / 6', '', '<div class="mx-hero"><img class="mx-mascot" src="assets/brand/mascot-tight.svg" alt="">'
+                '<img class="mx-word" src="assets/brand/wordmark-tight.svg" alt="plux">'
+                '<p class="mx-line">Every student knows their next step and can prove they’re getting there.</p></div>', '', 'bn-hero mx-c0'))
+    fan = ''.join(f'<img class="mx-card {st}"{M("rise", 600 + i * 60)} src="assets/ui/cards/recursion-{st}@2x.png" alt="">'
+                  for i, st in enumerate(['new', 'progress', 'shaky', 'proven', 'advanced']))
+    t.append(mt('4 / 4 / 6 / 6', 'One card per skill', f'<div class="mx-fan">{fan}</div>', 'Not started to Advanced. Proven is rare.'))
+
+    # right: engineering, product, design
+    coin = lambda cx, cy, r: (f'<circle class="cn-rim" cx="{cx}" cy="{cy}" r="{r}"/>'
+                              f'<path class="cn-half" d="M{cx} {cy - r} A{r} {r} 0 0 0 {cx} {cy + r} Z"/>')
+    cs = coin(24, 30, 22) + '<text class="mx-op" x="64" y="40" text-anchor="middle">×</text>'
+    cs += f'<g{M("place", 560)}>' + ''.join(coin(88 + (i % 11) * 10.5, 4 + (i // 11) * 7.4, 3.3) for i in range(88)) + '</g>'
+    cs += '<text class="mx-op" x="222" y="40" text-anchor="middle">=</text>'
+    cs += f'<text class="mx-sum" x="246" y="45">$0.46</text>'
+    t.append(mt('1 / 6 / 2 / 8', 'Half a cent a turn', svg('0 0 378 60', cs), '0.52¢ × 88 real turns'))
+    rnd = random.Random(5709)
+    ws = [rnd.choice((2, 2, 3, 4, 6)) for _ in range(54)]; gs = [rnd.choice((2, 3, 4)) for _ in range(54)]
+    bc = ''
+    for r in range(3):
+        x, y = 0, r * 18
+        bc += f'<g{M("fade", 560 + r * 160)}>'
+        for w_, g in zip(ws, gs):
+            bc += f'<rect class="bc-b" x="{x}" y="{y}" width="{w_}" height="13"/>'; x += w_ + g
+        bc += '</g>'
+    t.append(mt('2 / 6 / 3 / 8', 'The same plan', svg(f'0 0 {sum(ws) + sum(gs)} 49', bc), 'Byte for byte, on every re-run'))
+    lap = ('<rect class="lt-lid" x="18" y="2" width="128" height="86" rx="8"/><rect class="lt-scr" x="24" y="8" width="116" height="74" rx="3"/>'
+           '<path class="lt-base" d="M2 94 H162 L156 102 Q154 104 150 104 H14 Q10 104 8 102 Z"/>')
+    for i in range(4):
+        lap += f'<g{M("fade", 560 + i * 70)}><path class="lt-ok" d="M32 {22 + i * 15} l3 3 l6 -6"/><rect class="pg-ln" x="46" y="{19 + i * 15}" width="{(62, 76, 70, 52)[i]}" height="6" rx="3"/></g>'
+    logos = ''.join(logo(f, 22) for f in ('postgresql', 'fastapi', 'nextdotjs', 'docker'))
+    t.append(mt('1 / 8 / 3 / 9', 'One laptop', '<div class="mx-col">' + svg('0 0 164 106', lap) + f'<div class="mx-logos">{logos}</div></div>', 'One command. No GPU.'))
+    t.append(mt('3 / 6 / 4 / 7', 'A real turn', '<div class="mx-big sm"><b' + M('count', 560) + '>3.7</b><span>s</span></div>', '95% under 7.1 s'))
+    t.append(mt('3 / 7 / 5 / 9', 'Arena', img('assets/ui/arena_ring@2x.png', 378), 'Mocks, interviews and pitches test the goal'))
+    dots = ''
+    for i in range(24):
+        x, y = (i % 8) * 20 + 8, (i // 8) * 18 + 8
+        dots += f'<circle class="{"dt-good" if i < 21 else "dt-bad"}" cx="{x}" cy="{y}" r="7"/>'
+    t.append(mt('4 / 6 / 5 / 7', 'Adobe’s cases', f'<div{M("place", 560)} class="mx-w">' + svg('0 0 160 52', dots) + '</div>', '21 changed, 3 refused'))
+    ap = ('<div class="mx-ap"><b>Plan for 5 hours a week</b><span class="mx-ok">Approve</span><span class="mx-no">Not now</span></div>')
+    t.append(mt('5 / 6 / 6 / 8', 'The student decides', ap, 'Nothing moves until they tap. One tap undoes it.'))
+    wv = ''.join(f'<rect class="{"mb-acc" if 6 <= i <= 13 else "mb-mute"}" x="{i * 8}" y="{24 - h}" width="5" height="{2 * h}" rx="2.5"/>'
+                 for i, h in enumerate([3, 5, 8, 6, 11, 7, 14, 19, 12, 22, 16, 20, 10, 15, 8, 6, 9, 4, 6, 3]))
+    t.append(mt('5 / 8 / 6 / 9', 'Voice', f'<div{M("place", 600)} class="mx-w">' + svg('0 0 160 48', wv) + '</div>', 'Asks, then answers, out loud'))
+    return grid(*t, cls='bn-plx mx-grid')
 
 
 def _a(title, body, track):

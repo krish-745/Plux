@@ -201,3 +201,37 @@ html.present .sysa .sheaf3 .hq3.m-shown { animation: sysa-write 800ms cubic-bezi
 .sysa .a8-feed { height: 176px; min-height: 0; padding-top: 0; }
 .sysa .a8-feedl { bottom: 186px; }
 .sysa .a8-ft { font-size: 23px; }
+
+/* closing slide: the north star on the left, its three measures on the right, Plux hands over to the demo */
+.sysa.s21b { align-items: stretch; }
+.sysa .cl { position: relative; width: 1696px; height: 100%; display: grid; grid-template-columns: 700px 96px 1fr; align-items: stretch; }
+.sysa .cl-l { display: flex; flex-direction: column; justify-content: center; gap: 22px; padding-bottom: 150px; position: relative; }
+.sysa .cl-k { display: flex; align-items: center; gap: 14px; }
+.sysa .cl-star { width: 44px; height: 44px; overflow: visible; } .sysa .cl-star .star { fill: var(--accent); }
+.sysa .cl-k .lbl-eyebrow { color: var(--accent); }
+.sysa .cl-ns { margin: 0; font-size: 72px; font-weight: 790; letter-spacing: -0.035em; line-height: 1.02; color: var(--ink); text-wrap: balance; }
+.sysa .cl-m { margin: 0; font-size: 24px; font-weight: 560; color: var(--ink-3); }
+.sysa .cl-demo { position: absolute; left: 0; bottom: 0; display: flex; align-items: center; gap: 26px; }
+.sysa .cl-demo img { height: 104px; width: auto; display: block; }
+.sysa .cl-demo span { font-size: 60px; font-weight: 790; letter-spacing: -0.03em; color: var(--ink); }
+.sysa .cl-br { width: 96px; height: 70%; align-self: center; overflow: visible; }
+.sysa .cl-br path { fill: none; stroke: var(--ink-3); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.sysa .cl-rs { display: flex; flex-direction: column; justify-content: center; gap: 0; }
+.sysa .cl-r { display: grid; grid-template-columns: 250px 1fr; align-items: center; gap: 36px; padding: 26px 0; border-top: 1px solid var(--hair); }
+.sysa .cl-r:first-child { border-top: 0; }
+.sysa .cl-o { display: flex; align-items: center; justify-content: center; min-height: 150px; }
+.sysa .cl-card { height: 168px; width: auto; display: block; filter: drop-shadow(0 12px 22px rgb(0 0 0 / .45)); rotate: -3deg; }
+.sysa .cl-today { width: 250px; height: auto; display: block; opacity: .55; }
+.sysa .cl-n { margin: 0; font-size: 28px; font-weight: 720; color: var(--ink-2); }
+.sysa .cl-v { display: flex; align-items: center; gap: 26px; margin: 2px 0 6px; }
+.sysa .cl-v b { font-size: 68px; font-weight: 790; letter-spacing: -0.035em; line-height: 1; color: var(--ink); font-feature-settings: 'tnum'; min-width: 230px; }
+.sysa .cl-r.dev .cl-v b { color: var(--ink-3); }
+.sysa .cl-v .a8-dots { margin: 0; } .sysa .cl-v .a8-bar { width: 300px; }
+.sysa .cl-c { margin: 0; font-size: 21px; color: var(--ink-2); max-width: 600px; text-wrap: pretty; }
+.sysa .cl-rs { display: grid; grid-template-rows: repeat(3, 1fr); height: 660px; align-self: center; }
+.sysa .cl-br { height: 660px; }
+.sysa .cl-r { padding: 0; }
+.sysa .cl-n { letter-spacing: 0; font-weight: 700; }
+.sysa .cl-card { height: 196px; }
+.sysa .cl-today { width: 290px; opacity: .7; }
+.sysa .cl-c { max-width: 540px; }

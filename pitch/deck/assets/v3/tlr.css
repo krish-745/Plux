@@ -1,0 +1,50 @@
+/* v3 lane tlr: main slides 10 and 11 (the data). Token colours only (assets/v3/tokens.css). */
+.tlr .tl-st { position: relative; width: 1696px; height: 750px; flex: none; margin: auto 0; }
+.tlr .tl-svg { position: absolute; inset: 0; overflow: visible; font-family: 'Allo', sans-serif; }
+
+/* 10 · goal → skill */
+.tlr .tl-fd { fill: none; stroke-linecap: round; }
+.tlr .tl-fd.sk { stroke: var(--ink-3); stroke-width: 3.2; }
+.tlr .tl-fd.tp { stroke: var(--ink-3); stroke-width: 6.4; }
+.tlr .tl-fd.ar { stroke: var(--ink-3); stroke-width: 15; }
+.tlr .tl-cnt { fill: var(--ink-2); font-size: 26px; font-weight: 560; }
+.tlr .tl-cnt .n { fill: var(--ink); font-size: 34px; font-weight: 760; font-feature-settings: 'tnum'; }
+.tlr .tl-goal { fill: none; stroke: var(--ink); stroke-width: 3; }
+.tlr .tl-gt { fill: var(--ink); font-size: 27px; font-weight: 720; letter-spacing: -0.01em; }
+.tlr .tl-need { fill: none; stroke: var(--mute); stroke-linecap: round; }
+.tlr .tl-need.lit { stroke: var(--accent); }
+.tlr .tl-node { fill: var(--ink-2); stroke: var(--ground); stroke-width: 3; }
+.tlr .tl-node.lit { fill: var(--accent); }
+.tlr .tl-nm { fill: var(--ink); font-size: 26px; font-weight: 680; }
+.tlr .tl-nm.lit { fill: var(--accent); }
+.tlr .tl-sub { fill: var(--ink-3); font-size: 19px; font-weight: 560; }
+.tlr .tl-w { fill: var(--ink-2); font-weight: 760; font-feature-settings: 'tnum'; }
+.tlr .tl-w.lit { fill: var(--accent); }
+.tlr .tl-tie { fill: none; stroke: var(--ink-3); stroke-width: 1.5; stroke-dasharray: 2 5; stroke-linecap: round; }
+.tlr .tl-home { fill: var(--ink); stroke: var(--ground); stroke-width: 2.5; }
+.tlr .tl-home.lit { fill: var(--accent); }
+.tlr .tl-trace { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
+.tlr .tl-lit { fill: var(--accent); stroke: var(--ground); stroke-width: 3; }
+.tlr .tl-lead { stroke: var(--accent); stroke-width: 1.5; }
+.tlr .tl-tn { fill: var(--accent); font-size: 26px; font-weight: 720; }
+
+/* 11 · every key and every note */
+.tlr .tl-pat { fill: url(#tl-dot); }
+.tlr .tl-pd { fill: var(--ink-3); }
+.tlr .tl-bad { fill: none; stroke: var(--bad); stroke-width: 4.6; stroke-linecap: round; }
+.tlr .tl-ring { fill: none; stroke: var(--bad); stroke-width: 2.4; }
+.tlr .tl-pg rect { fill: var(--ink); opacity: .88; }
+.tlr .tl-pg path { stroke: var(--ground); stroke-width: 1.6; opacity: .45; }
+.tlr .tl-q { fill: var(--ink-3); }
+.tlr .tl-qm { fill: var(--bad); }
+.tlr .tl-eb { position: absolute; }
+.tlr .tl-cap { position: absolute; width: 760px; }
+.tlr .tl-cap p { margin: 0; font-size: 24px; font-weight: 560; color: var(--ink-2); line-height: 1.3; }
+.tlr .tl-cap p b { color: var(--ink); font-size: 32px; font-weight: 760; font-feature-settings: 'tnum'; margin-right: 6px; }
+.tlr .tl-cap p.tl-of { margin-top: 6px; font-size: 20px; color: var(--ink-3); font-feature-settings: 'tnum'; }
+.tlr .tl-cap .bad { color: var(--bad); font-weight: 760; }
+.tlr .tl-foot { position: absolute; color: var(--ink-3); }
+
+/* the check sweeps each field left to right as it lands (present mode only; print = final frame) */
+@keyframes tl-sweep { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+html.present .tlr .tl-fld.m-shown:not(.m-done) { animation: tl-sweep 900ms cubic-bezier(.65, 0, .35, 1) calc(var(--d, 0ms) + 220ms) both; }

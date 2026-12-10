@@ -97,3 +97,8 @@ html.present .opn .cv-lift.m-shown .kc-shot:not(.kc-chalk) { animation: opn-dev-
 .opn .cv-lock { gap: 22px; align-items: center; }
 .opn .cv-mascot { height: 104px; }
 .opn .cv-word { height: 88px; }
+
+/* thank you: the appendix opener's frame, with every colour card home and lit */
+.opn-thx .cv-wall { -webkit-mask-image: radial-gradient(75% 100% at 72% 42%, black 40%, rgb(0 0 0 / .6) 70%, rgb(0 0 0 / .2) 100%); mask-image: radial-gradient(75% 100% at 72% 42%, black 40%, rgb(0 0 0 / .6) 70%, rgb(0 0 0 / .2) 100%); }
+.opn-thx .cv-h { font-size: 150px; }
+.opn-thx .cv-s { margin: 26px 0 0; font-size: 34px; font-weight: 600; color: var(--ink-2); }

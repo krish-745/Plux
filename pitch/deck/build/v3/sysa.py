@@ -292,8 +292,33 @@ def _rollup(deep=False):
     return f'<div class="rollw{" deep" if deep else ""}">{svg}{m}</div>'
 
 
-CLOSE_BODY = ('<div class="sysa s21">' + _rollup() + '</div>'
+def _close():
+    """Closing slide, left to right: the north star in words (left), splitting into its three measures (right), each
+    with its number today and the real part of Plux behind it. Last beat, bottom-left: Plux hands over to the demo."""
+    dots = ''.join(f'<i class="{"on" if k < 9 else ""}"></i>' for k in range(10))
+    chk = '<span class="a8-chk">' + ''.join(f'<em>{t}</em>' for t in ('Credits', 'Prerequisites', 'Slots', 'Free hours')) + '</span>'
+    rows = [('Proofs that hold', '9 in 10', f'<div class="a8-dots">{dots}</div>', 'proven skills still right on questions they’d never seen',
+             '<img class="cl-card" src="assets/ui/cards/recursion-proven@2x.png" alt="">', True),
+            ('Plans that fit', '100%', '<div class="a8-bar"><b></b></div>', 'of 169 plans follow every rule and the student’s hours', chk, True),
+            ('Plans kept', 'Next', '<div class="a8-bar dev"><b></b></div>', 'weeks a student finishes their next step. Measured once Plux is in use.',
+             '<img class="cl-today" src="assets/ui/today_time@2x.png" alt="">', False)]
+    rr = ''.join(f'<div class="cl-r{"" if b else " dev"}" data-m="in-l" data-d="{520 + i * 110}"><div class="cl-o">{o}</div>'
+                 f'<div class="cl-t"><p class="cl-n">{n}</p><div class="cl-v"><b>{v}</b>{vis}</div><p class="cl-c">{c}</p></div></div>'
+                 for i, (n, v, vis, c, o, b) in enumerate(rows))
+    br = ('<svg class="cl-br" viewBox="0 0 120 600" preserveAspectRatio="none" data-m="draw" data-d="380">'
+          '<path d="M0 300 H60 M60 100 V500 M60 100 H120 M60 300 H120 M60 500 H120"/></svg>')
+    left = ('<div class="cl-l"><div class="cl-k" data-m="fade"><svg class="cl-star" viewBox="-40 -40 80 80">' + star(0, 0, 34) + '</svg>'
+            '<span class="lbl-eyebrow">Our north star</span></div>'
+            '<h2 class="cl-ns" data-m="words" data-d="120">Every student knows their next step and can prove they’re getting there.</h2>'
+            '<p class="cl-m" data-m="fade" data-d="700">Measured as readiness gained per student, per week.</p>'
+            '<div class="cl-demo" data-step="1" data-m="place" data-d="400"><img src="assets/brand/mascot-tight.svg" alt=""><span>Now, the demo.</span></div></div>')
+    return f'<div class="cl">{left}{br}<div class="cl-rs">{rr}</div></div>'
+
+
+CLOSE_BODY = ('<div class="sysa s21 s21b">' + _close() + '</div>'
               '<script>document.currentScript.closest("section").classList.add("seam-up")</script>')
+
+
 def _north():
     """A8, the measurement tree. Top: the north star, in words, and how it is measured. A bracket splits it into
     three measures, each with its number today and a picture of it. Under a rule: the part of Plux that moves each

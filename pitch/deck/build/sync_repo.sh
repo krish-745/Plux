@@ -19,6 +19,7 @@ rsync -a --delete --exclude '__pycache__' --exclude '.DS_Store' --exclude 'deck_
   --exclude 'build/figs_src/**/*.pdf' --exclude 'build/figs_src/*.pdf' --exclude '*.log' --exclude 'Plux_5709.pdf' --exclude 'HANDOFF.md' --exclude 'deck_v2.html' --exclude '_*.html' --exclude 'node_modules' \
   "$DECK/" pitch/deck/
 cp "$DECK/build/package_src/CLAUDE.md" pitch/CLAUDE.md
+[[ -f "$DECK/Plux_5709.pdf" ]] && cp "$DECK/Plux_5709.pdf" pitch/Plux_5709.pdf   # the shareable PDF (compressed by export.sh)
 cp "$DECK/build/package_src/README_repo.md" pitch/README.md
 rsync -a --delete "$DECK/build/package_src/skills/plux-deck/" .claude/skills/plux-deck/
 rsync -a --delete "$HOME/.claude/skills/slide-copy/" .claude/skills/slide-copy/

@@ -13,3 +13,10 @@ URL="file://$HERE/deck.html"; [[ "$HERE" == [A-Za-z]:* ]] && URL="file:///$HERE/
   --virtual-time-budget=8000 --run-all-compositor-stages-before-draw \
   --print-to-pdf="$HERE/Plux_5709.pdf" "$URL" 2>/dev/null
 pdfinfo Plux_5709.pdf | grep -E "Pages|Page size"
+# Shrink for sharing (GitHub caps files at 100 MB): images to 160 dpi JPEG q88, text and vectors untouched.
+if command -v gs >/dev/null; then
+  gs -q -dNOPAUSE -dBATCH -dSAFER -sDEVICE=pdfwrite -dCompatibilityLevel=1.6 -dDownsampleColorImages=true -dColorImageResolution=160 \
+    -dColorImageDownsampleType=/Bicubic -dAutoFilterColorImages=false -dColorImageFilter=/DCTEncode -dJPEGQ=88 \
+    -dDownsampleGrayImages=true -dGrayImageResolution=160 -sOutputFile=Plux_5709.small.pdf Plux_5709.pdf && mv Plux_5709.small.pdf Plux_5709.pdf
+fi
+ls -lh Plux_5709.pdf | awk '{print "size", $5}'
