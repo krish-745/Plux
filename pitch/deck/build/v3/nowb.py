@@ -7,7 +7,7 @@ html.present … .m-shown). The final frame of every build is the static design,
   6   arrive: the key is set down, the answer ring writes itself round · → proof ring · → week ring · → semester ring
   12  arrive: Practising card set down · → a token of it walks through gate 1, the check lands · → gate 2 · → gate 3,
       a pause, the token walks into the Proven card, which is set down
-  13  arrive: the four rules rise one by one · → the three subject rows rise
+  13-15  arrive: rules or steps rise one by one · → results rise
   20  arrive: tiles cascade; the 88 half-cents fill in as $0.46 counts up; runs 2 and 3 print, identical to run 1"""
 import math, random, re
 from pathlib import Path
@@ -157,33 +157,65 @@ def proof():
     return stage(''.join(s), html, 'nb-proof')
 
 
-# ── 13 · Predicts. Two questions in plain words: which rule picks the student who passes, and how often a "done" was wrong.
-def predict():
-    rules = [('Plux proof', 'Weighs how hard each question was, tries taken and time spent', 64, True),
-             ('Our first version', 'A running score that moves up or down with each answer', 57, False),
-             ('The 70% rule', 'At least 70% of answers right, after 3 or more', 56, False),
-             ('Textbook method', 'Knowledge Tracing: the standard estimate of “has learned it”', 55, False)]
-    left = ''
-    for i, (name, what, v, us) in enumerate(rules):
-        left += (f'<div class="pd-rule{" us" if us else ""}"{M("rise", 1, 80 + i * 80)}>'
-                 f'<div class="pd-name"><b>{name}</b><span>{what}</span></div>'
-                 f'<div class="pd-bar"><i style="width:{v}%"></i><em></em></div>'
-                 f'<div class="pd-val">{v}</div></div>')
-    rows = [('Databases', 'DBE-KT22 dataset<br>1,261 students', '7', '3'), ('Algebra', 'KDD Cup 2010 dataset<br>342 students', '14', '5'),
-            ('Programming', 'CodeBench dataset<br>748 students', '37', '23')]
-    right = ('<div class="pd-row pd-th"><span></span><span>Just finished<br>the work</span><span class="us">Plux proof</span></div>')
-    for i, (name, n, old, us) in enumerate(rows):
-        right += (f'<div class="pd-row"{M("rise", 2, 80 + i * 90)}><div class="pd-name"><b>{name}</b><span>{n}</span></div>'
-                  f'<div class="pd-n">{old}</div><div class="pd-n us">{us}</div></div>')
-    html = ('<div class="pd-col left"><div class="pd-q">Who can tell who will pass the next test?</div>'
-            '<div class="pd-how">Take one student who passed and one who failed. Out of 100 such pairs, '
-            'how often did the rule score the passer higher?</div>'
-            f'{left}<div class="pd-foot">Marker at 50 = a coin toss. Higher is better. Data: CodeBench, 748 students.</div></div>'
-            '<div class="pd-col right"><div class="pd-q">When we said “done”, how often were we wrong?</div>'
-            '<div class="pd-how">Out of 100 skills marked done, how many times did the student then miss '
-            '2 or more of the next 3 new questions?</div>'
-            f'{right}<div class="pd-foot">Lower is better. “Finished the work” = answered as many questions as a typical student.</div></div>')
-    return stage('', html, 'nb-pred')
+# ── 13 to 15 · Mastery evidence: the rules, then how each test was run and what it found.
+def rules():
+    rows = [('Just finished the work', '', 'Only counts answers. Right or wrong does not matter.',
+             'As many questions answered as the typical student on that topic.', False),
+            ('The 70% rule', '', 'Works out the share of answers right on the first try.',
+             '70% or more, after at least 3 answers.', False),
+            ('Textbook method', 'Bayesian Knowledge Tracing', 'Keeps the chance that the skill is learned. A right answer raises it, a wrong one lowers it, allowing for lucky guesses and slips.',
+             'That chance reaches 95%.', False),
+            ('Our first version', 'a running score', 'One score, like a chess rating. A hard question answered right lifts it more. Retries, hints and very slow answers earn less.',
+             'The score reaches 75%, then passes the two checks.', False),
+            ('Plux proof', 'our model today', 'Estimates the student’s level from how hard each question was. Retries, hints and help earn less. Old answers fade.',
+             '80% sure a typical question would be right 7 times in 10, then passes the two checks.', True)]
+    h = '<div class="mr-row mr-th"><span>Rule</span><span>What it does with each answer</span><span>When it says “done”</span></div>'
+    for i, (name, tag, how, done, us) in enumerate(rows):
+        sub = f'<span>{tag}</span>' if tag else ''
+        h += (f'<div class="mr-row{" us" if us else ""}"{M("rise", 1, 80 + i * 70)}><div class="mr-name"><b>{name}</b>{sub}</div>'
+              f'<p>{how}</p><p>{done}</p></div>')
+    h += ('<div class="mr-foot"><b>The two checks</b> (last two rules): first, 2 different questions right on the first try with no help. '
+          'Then the next question, also right on the first try with no help.</div>')
+    return stage('', f'<div class="mr">{h}</div>', 'nb-pred')
+
+
+def steps(items):
+    return '<div class="ms-steps">' + ''.join(
+        f'<div class="ms-step"{M("rise", 1, 80 + i * 90)}><i>{i + 1}</i><b>{h}</b><p>{d}</p></div>'
+        for i, (h, d) in enumerate(items)) + '</div>'
+
+
+def test_pass():
+    h = steps([('The data', 'CodeBench: 748 students learning Python. 3,491 cases of one student on one topic.'),
+               ('The rule reads homework', 'Only that student’s homework on the topic, one answer at a time. It ends with a score.'),
+               ('A later test', 'The student then sat a test on that topic. 70% or more is a pass.'),
+               ('Compare pairs', 'Take one who passed and one who failed. Did the rule score the passer higher?')])
+    h += '<div class="ms-q">Out of 100 such pairs, how many did each rule get in the right order?</div>'
+    for i, (name, v, us) in enumerate([('Plux proof', 64, True), ('Our first version', 57, False),
+                                       ('The 70% rule', 56, False), ('Textbook method', 55, False)]):
+        h += (f'<div class="ms-bar{" us" if us else ""}"{M("rise", 2, 80 + i * 80)}><b>{name}</b>'
+              f'<div class="ms-track"><u style="width:{v}%"></u><em></em></div><span>{v}</span></div>')
+    h += ('<div class="ms-foot">White line at 50 = tossing a coin. Question difficulty and the textbook method’s settings are '
+          'learned from other students, never the ones being scored.</div>')
+    return stage('', f'<div class="ms">{h}</div>', 'nb-pred')
+
+
+def test_done():
+    h = steps([('Replay old records', 'Give each rule a student’s real answers, one at a time, in the order they happened.'),
+               ('Wait for “done”', 'Note the first moment the rule says the student has learned the skill.'),
+               ('Look ahead', 'Take the next 2 or 3 questions the student had not seen before.'),
+               ('Was “done” wrong?', 'It was wrong if the student got fewer than half of them right on the first try.')])
+    h += ('<div class="md-row md-th"><span>Dataset</span><span>Out of 100 “done”, wrong:<br>just finished the work</span>'
+          '<span class="us">Out of 100 “done”, wrong:<br>Plux proof</span>'
+          '<span>Skills marked “done”<br>finished work / Plux</span></div>')
+    rows = [('Databases', 'DBE-KT22 · 1,261 students', '7', '3', '88% / 34%'),
+            ('Algebra', 'KDD Cup 2010 · 342 students', '14', '5', '64% / 59%'),
+            ('Programming', 'CodeBench · 748 students', '37', '23', '61% / 58%')]
+    for i, (name, ds, old, us, cov) in enumerate(rows):
+        h += (f'<div class="md-row"{M("rise", 2, 80 + i * 90)}><div class="md-name"><b>{name}</b><span>{ds}</span></div>'
+              f'<div class="md-n">{old}</div><div class="md-n us">{us}</div><div class="md-c">{cov}</div></div>')
+    h += '<div class="ms-foot">Lower is better. Plux is stricter, so it marks fewer skills “done”, mostly in databases.</div>'
+    return stage('', f'<div class="ms">{h}</div>', 'nb-pred')
 
 
 # ── Bento recap: every tile is one claim, drawn.
@@ -302,7 +334,10 @@ def lapse():
     return stage(''.join(s), html, 'nb-lapse')
 
 
-BODIES = {T_LOOP: loop(), T_LAPSE: lapse(), T_PROOF: proof(), T_PRED: predict()}   # T_ENG (slide 20) moved to lane bnt
-TITLES = {T_PRED: 'Plux’s proof predicts a later test better than three other rules.'}
+BODIES = {T_LOOP: loop(), T_LAPSE: lapse(), T_PROOF: proof(), T_PRED: rules()}   # T_ENG (slide 20) moved to lane bnt
+TITLES = {T_PRED: 'We tested five ways to decide “this student has learned it”.'}
+AFTER = {T_PRED: [
+    {'title': 'Test 1: Plux is best at picking who passes a later test.', 'body': test_pass(), 'track': 'Mastery', 'cls': 'nowb'},
+    {'title': 'Test 2: Plux’s “done” is wrong less often than finishing the work.', 'body': test_done(), 'track': 'Mastery', 'cls': 'nowb'}]}
 CLS = {t: 'nowb' for t in BODIES}
 TRACK = {T_LOOP: 'Adaptation'}

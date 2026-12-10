@@ -162,12 +162,12 @@ The rules behind it are in PRESENTING.md.
 
 **Do:** Let the card reach Proven before your last word.
 
-### 13 · Plux’s proof predicts a later test better than three other rules.
+### 13 · We tested five ways to decide “this student has learned it”.
 **S2**
 
-**On screen:** Four rules, each explained, scored out of 100 on picking who passes; a table of how often "done" was wrong, subject by subject.
+**On screen:** Three slides: the five rules; test 1, who passes a later test; test 2, how often “done” was wrong.
 
-**Say:** And being strict pays off. Pick one student who passed a later test and one who failed. Plux ranks them the right way 64 times in 100; the other three rules, 57 at best. And when Plux says done, in databases it is wrong less than half as often.
+**Say:** And being strict pays off. We compared Plux with simpler ways of saying done. On a later test, Plux ranks a passer above a failer 64 times in 100; the others, 57 at best. And when Plux says done, in databases it is wrong less than half as often as just finishing the work.
 
 **Land:** less than half as often
 

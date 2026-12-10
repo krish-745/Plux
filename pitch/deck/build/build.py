@@ -59,8 +59,8 @@ def slide(body, title=None, kicker=None, src='', cls='', track=None, sub=None, a
     nav = '' if 'opener' in cls else SMP.topnav(track)
     foot = f'<footer class="foot">{nav}<span class="mark"><span class="lk"><img src="assets/brand/mascot-tight.svg" alt=""><img src="assets/brand/wordmark-tight.svg" alt="plux"></span><small>{pg}</small></span></footer>'
     slides.append(f'<section class="slide era-{era} {cls}" data-n="{pg}" data-era="{era}" __PULL__>{head}<div class="body">{body}</div>{foot}</section>')
-    if after: slide(after['body'], title=after['title'], track=after.get('track'))
     for a in v3after: slide(a['body'], title=a['title'], track=a.get('track'), cls=a.get('cls', ''), appx=(next(A) if a.get('appx') else None))
+    if after: slide(after['body'], title=after['title'], track=after.get('track'))
 
 def tile(inner, cls='', style=''): return f'<div class="tile {cls}" style="{style}">{inner}</div>'
 def stat(num, cap, cls='mid', unit=''):
@@ -528,6 +528,39 @@ ap('How a student answers, not just whether, halves bad badges.', statrow([('10.
 # one ground that drifts: each main slide gets its own palette, interpolated across the deck (build/tone.py)
 import tone, pet
 main = [i for i, h in enumerate(slides) if 'data-n="A' not in h]
+# ── Appendix, last: the mastery rules and both tests in full (backs the three mastery evidence slides) ──
+def _rt(head, rows, cols):
+    g = f'grid-template-columns:{cols}'
+    h = f'<div class="rd-row rd-th" style="{g}">' + ''.join(f'<span>{c}</span>' for c in head) + '</div>'
+    for r in rows:
+        h += f'<div class="rd-row" style="{g}"><b>{r[0]}</b>' + ''.join(f'<span>{c}</span>' for c in r[1:]) + '</div>'
+    return h
+
+ap('The five rules, with their exact numbers.', '<div class="rd">' + _rt(['Rule', 'What it keeps', 'How an answer changes it', '“Done” when'], [
+    ['Finished the work', 'n = answers given', 'n goes up by 1, right or wrong', 'n ≥ the median student’s count on that topic'],
+    ['70% rule', 'share = first-try right ÷ answers', 'Recounted after every answer', 'share ≥ 0.70 and at least 3 answers'],
+    ['Textbook (Knowledge Tracing)', 'K = chance the skill is learned', 'Chance of right = K(1 − slip) + (1 − K) guess. Update K by Bayes, then add (1 − K) × learn. Start, learn, slip and guess are fitted on other students.', 'K ≥ 0.95'],
+    ['Our first version', 'θ = level, starts at 0. Score = σ(θ)', 'θ + k × w × (credit − σ(θ − b)), with k = 2 ÷ (1 + 0.1 × total weight of past answers) and b = 0.5 × (difficulty out of 10 − 5.5)', 'Score ≥ 0.75 after 3 answers, then the two checks'],
+    ['Plux proof', 'A belief over level θ, starts as a bell curve (mean 0, spread 1.5)', 'Each level is multiplied by P^(w × credit) × (1 − P)^(w × (1 − credit)), with P = guess floor + (1 − floor) × σ(θ − difficulty)', 'Belief that a typical question is right ≥ 70% of the time is at least 0.80, then the two checks'],
+], '300px 360px 1fr 360px') + '<div class="rd-note">σ(x) = 1 ÷ (1 + e^−x). The two checks: first-try right with no help on 2 different questions, then the next question also first-try right with no help.</div></div>')
+
+ap('How each answer is counted, and how the two tests are scored.', '<div class="rd two"><div>' + _rt(['The answer', 'Our first version', 'Plux proof'], [
+    ['Right, first try, no help', 'credit 1', 'credit 1'],
+    ['Used a hint', '0.5 (a worked step: 0.25)', '× 0.7 per hint (worked step counts twice)'],
+    ['Right only on a later try', 'credit 0.5', '× 0.5 per extra try (code: × 0.85)'],
+    ['Read a lesson just before', 'not counted', '× 0.8'],
+    ['Changed the choice', 'not counted', '× 0.85'],
+    ['Over twice the usual time', '× 0.7', '× 0.85 (not for code)'],
+    ['Wrong', 'credit 0', 'credit 0'],
+    ['Answer revealed', 'credit 0, weight 0.5', 'credit 0, weight 0.5'],
+    ['Same question again', 'weight × 0.5', 'weight × 0.5'],
+    ['2 or more misses in a row', 'weight × 1.25', 'weight × 1.25'],
+    ['Time since last answer', 'half fades every 30 days', 'half fades every 30 days'],
+], '1fr 270px 300px') + '</div><div class="rd-tests"><h3>Both tests</h3><p>Students are split into 5 groups. Question difficulty and textbook settings are learned on 4 groups and used on the fifth.</p>'
+   '<h3>Test 1: who passes later</h3><p>Score at the end of homework against a test on the same topic (pass: 70% or more). Over all passer and failer pairs within a topic, the share where the passer scored higher. A tie counts half.</p>'
+   '<h3>Test 2: was “done” wrong</h3><p>After the first “done”, take up to 3 new questions. With at least 2 of them, it was wrong if under half were right first try.</p>'
+   '<h3>Skills marked “done”</h3><p>Share of student and topic cases with 4 or more answers that got a “done”.</p></div></div>')
+
 for k, i in enumerate(main):
     slides[i] = slides[i].replace('__PULL__', tone.attrs(k + 1) + f' data-mood="{pet.mood(slides[i], k + 1)}"')
 slides = [h.replace(' __PULL__', '') for h in slides]
