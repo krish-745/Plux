@@ -175,9 +175,7 @@ slide(f'''<div class="row grow" style="gap:90px">
   </div></div>''', title='Students patch plans together from AI chat, YouTube and seniors’ notes; none of it knows the institute.',
       src=SURVEY + ' · students using each tool, of 92')
 
-slide(f'''<div class="col grow" style="justify-content:center">
-  <div class="display" style="font-size:112px;line-height:1.02;letter-spacing:-0.035em;max-width:1350px">Marksheets show what students studied,<br><span class="amber-t">but nobody checks what they know.</span></div>
-  {mascot(380, 'host')}</div>''', cls='deep', key='@thesis')
+# the marksheet thesis slide ('@thesis', build/v3/opn.py) is out of the talk: the rivals slide leads into the four speeds
 
 # ───────────────────────────────── NOW ─────────────────────────────────
 ERA = 'now'
