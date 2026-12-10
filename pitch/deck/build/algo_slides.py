@@ -430,3 +430,64 @@ def build(ap, tile, table, statrow):
             'Policy questions real logs can’t answer: what if we had picked a different question?',
             'Every number from them is labelled simulated.',
             'They don’t show learning or mastery; only real students with an independent test can.']), 'flex:1')))
+
+    # ── coursework / goal split ─────────────────────────────────────────────
+    ap('How a week is split between coursework and the goal.', two(
+        box('The rule, for each day', M(
+            'share = start + standing + CPI gap + SPI drop',
+            '        + weak course skills + your preset',
+            '',
+            'start     60%   (25% in the mid-semester break)',
+            'exams    +20    pre-exam or project week +10',
+            'standing +17 in recovery, +6 protected growth',
+            'CPI gap  +10 per point below target, at most 15',
+            'SPI drop  +5 per point below CPI, at most 8',
+            'weak     0.40 × mean( fresh × max(0, 0.75 − mastery) )',
+            '         × skills seen / skills mapped',
+            'fresh    = max(0, 1 − days old / 56)',
+            'preset   Protect CPI +15, Goal Sprint −15',
+            'then keep the share between 15% and 95%'), 'flex:1'),
+        box('The guards', steps([
+            'The week’s coursework minutes are the day-weighted average of the daily shares.',
+            'A day with no courses gives all its time to the goal.',
+            'A minor with academic focus keeps at least 65% on coursework.',
+            'Goal Sprint is locked in exam or revision weeks, with a backlog, with CPI unknown, under 5.5 or under target, or with that minor focus.',
+            'Recovery: CPI under 5, a first-year backlog or two active ones. These weights are our design choice, not fitted to data.']), 'flex:1')))
+
+    # ── four real datasets ──────────────────────────────────────────────────
+    ap('Our proof rule against “finished the work”, on four public datasets.', tile(
+        '<div class="label">Proofs that look false · then the share of students’ skills the rule could prove</div>' + table(
+            ['Dataset', 'Our rule', 'Finished the work', '3 right in a row', 'BKT at 0.95'], [
+                ['Databases course, 1,261 students', '3.3% · 34%', '7.1% · 88%', '7.9% · 76%', '6.8% · 24%'],
+                ['School algebra tutor, 342', '4.8% · 59%', '14.1% · 64%', '8.1% · 93%', '3.8% · 54%'],
+                ['First programming course, 748', '23.4% · 58%', '37.0% · 61%', '28.9% · 75%', '17.9% · 35%'],
+                ['English test prep, 509', '10.4% · 7%', '21.9% · 85%', '19.1% · 71%', '10.7% · 10%']], right=(1, 2, 3, 4))
+        + '<div class="note" style="margin-top:22px">“Looks false”: after the proof, the student got under half of the next 3 new questions right. '
+          'We beat “finished the work” on all four. BKT had fewer of these on two. Replayed logs, not our students.</div>', 'glass', 'flex:1;padding:28px 34px'))
+
+    # ── old loop against new, simulated ─────────────────────────────────────
+    ap('Old loop against the new one: proofs as safe, with fewer questions.', tile(
+        '<div class="label">Simulated: 200 scored learners, 30 days</div>' + table(['Measure', 'Old loop', 'New loop'], [
+            ['False proofs (lower is better)', '2.0%', '2.1%'],
+            ['Real masters it caught', '89.8%', '90.3%'],
+            ['Questions to a proof, mean', '11.2', '10.7'],
+            ['Skills proven per learner', '2.44', '2.56'],
+            ['Questions per learner', '155.9', '135.5'],
+            ['Reviews per proven skill', '3.94', '5.26'],
+            ['Proofs lost again', '74', '35'],
+        ], right=(1, 2))
+        + '<div class="note" style="margin-top:22px">The false-proof ranges overlap, so that row is a tie. The new loop asks for more reviews and loses fewer proofs. A simulator can’t show that real students learn.</div>',
+        'glass', 'flex:1;padding:28px 34px'))
+
+    # ── provenance ──────────────────────────────────────────────────────────
+    ap('Where our algorithm numbers come from, and what each can show.', tile(table(
+        ['Source', 'What it measured', 'What it can’t show'], [
+            ['DBE-KT22, one databases course', 'Predictor, review timing and proof rule, replayed', 'Long gaps: there was little forgetting'],
+            ['CodeBench, a first programming course', 'Whether a proof matches a later course test', 'Anything outside programming'],
+            ['KDD Cup 2010 algebra', 'Proofs on tutor logs with hints', 'Stops early for strong students'],
+            ['EdNet, TOEIC English', 'Proofs on test-prep logs', 'STEM subjects; no separate test'],
+            ['ASSISTments 2012-13', 'The fast-guess filter', 'Whether filtering helps anyone learn'],
+            ['FORGET-SE, 186 students', 'A forgetting check', 'Its exam check was unusable'],
+            ['Our simulator', 'Old loop against new, choices real logs can’t answer', 'Learning in real people'],
+            ['Adobe’s 8 cases on 3 students', 'That a changed input changes the plan', 'Real students; all three are made up'],
+        ], us=None), 'glass', 'flex:1;padding:28px 34px'))

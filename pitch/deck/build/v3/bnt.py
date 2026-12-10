@@ -114,7 +114,7 @@ def personal():
         head('flag', 'The week') + '<div class="bn-row">' + svg('0 0 180 180', ring, 'ring')
         + '<div class="bn-legend"><p><i class="k-go"></i>for the goal</p><p><i class="k-co"></i>for coursework</p></div></div>'
         + cap('On a normal study day. Exam weeks shift it.')))
-    rows = [('Fewer hours', 97), ('A better prerequisite', 97), ('A course removed', 96), ('A new goal', 132)]
+    rows = [('Fewer hours', 3), ('A course moved', 3), ('A new goal', 3), ('A topic answered right', 3)]
     bars = ''
     for i, (lab, n) in enumerate(rows):
         y = i * 46
@@ -124,7 +124,7 @@ def personal():
                  f'<text class="mb-n" x="500" y="{y + 23}">{n} of {n}</text>')
     t.append(tile('3 / 5 / 5 / 7',
         head('cycle', 'Change one thing') + '<div class="bn-fig">' + svg('0 0 600 180', bars) + '</div>'
-        + cap('Change one input and the plan moves the right way, every time.')))
+        + cap('Change one input for 3 students, and the plan responds.')))
     return grid(*t, cls='bn-per')
 
 
@@ -335,12 +335,12 @@ def product():
     dots = ''
     for i in range(24):
         x, y = (i % 8) * 46 + 24, (i // 8) * 46 + 24
-        ok = i < 21
+        ok = i < 18
         dots += (f'<circle class="{"dt-good" if ok else "dt-bad"}" cx="{x}" cy="{y}" r="16"/>'
                  + (f'<path class="pm-tick sm" d="M{x - 7} {y} l5 5 l10 -11"/>' if ok else f'<path class="pm-x" d="M{x - 6} {y - 6} l12 12 m0 -12 l-12 12"/>'))
     t.append(tile('3 / 5 / 5 / 7',
         head('route', 'The plan answers back') + '<div class="bn-fig"' + M('place', 380) + '>' + svg('0 0 370 140', dots) + '</div>'
-        + cap('Adobe’s 8 cases on 3 students: 21 plans changed, 3 refused with the rule named.')))
+        + cap('Adobe’s 8 cases on 3 students: 18 edits applied, 6 refused with the rule named.')))
     return grid(*t, cls='bn-pro')
 
 
@@ -448,8 +448,8 @@ def plux():
     dots = ''
     for i in range(24):
         x, y = (i % 8) * 20 + 8, (i // 8) * 18 + 8
-        dots += f'<circle class="{"dt-good" if i < 21 else "dt-bad"}" cx="{x}" cy="{y}" r="7"/>'
-    t.append(mt('4 / 6 / 5 / 7', 'Adobe’s cases', f'<div{M("place", 560)} class="mx-w">' + svg('0 0 160 52', dots) + '</div>', 'Adobe’s cases: 21 re-planned, 3 refused'))
+        dots += f'<circle class="{"dt-good" if i < 18 else "dt-bad"}" cx="{x}" cy="{y}" r="7"/>'
+    t.append(mt('4 / 6 / 5 / 7', 'Adobe’s cases', f'<div{M("place", 560)} class="mx-w">' + svg('0 0 160 52', dots) + '</div>', 'Adobe’s cases: 18 applied, 6 refused'))
     ap = ('<div class="mx-ap"><b>Plan for 5 hours a week</b><span class="mx-ok">Approve</span><span class="mx-no">Not now</span></div>')
     t.append(mt('5 / 6 / 6 / 8', 'The student decides', ap, 'Nothing moves until they tap. One tap undoes it.'))
     wv = ''.join(f'<rect class="{"mb-acc" if 6 <= i <= 13 else "mb-mute"}" x="{i * 8}" y="{24 - h}" width="5" height="{2 * h}" rx="2.5"/>'

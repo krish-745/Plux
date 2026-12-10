@@ -552,7 +552,7 @@ algo_slides.build(ap, tile, table, statrow)
 
 # appendix chapters: students, north star, data, mastery, planner, engineering, algorithms. Lanes insert slides near
 # their old neighbours; these moves put the planner's time-split pair back with the planner. Matched by h1 text.
-MOVES = [('Tonight’s 240 minutes: 198 for coursework, 42 for the goal.', 'Change one input, and the plan changes the right way.'),
+MOVES = [('Tonight’s 240 minutes: 198 for coursework, 42 for the goal.', 'Adobe’s 8 cases on 3 students, case by case.'),
          ('Keep Saturday free, and the week still adds up.', 'Tonight’s 240 minutes: 198 for coursework, 42 for the goal.')]
 def _h1(sl):
     m = re.search(r'<h1>(.*?)</h1>', sl, re.S); return m.group(1) if m else None

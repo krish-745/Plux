@@ -705,11 +705,7 @@ def graphsql():
           mx(520, 250, 340, 80, tex(r'\text{weight} = \frac{1}{\text{steps out}}', True), 28, '', 'start'),
           t(520, 190, 'needs first, 2 steps out,', 'ax-s'), t(520, 216, 'never looping back', 'ax-s')]
     o.append(g(W1, step=1))
-    B = [t(520, 470, 'SAME 30 QUESTIONS, BOTH 30 OF 30 RIGHT · TIME PER WALK', 'lbl-eyebrow')]
-    for k, (lab, ms, c) in enumerate((('Plain SQL in Postgres', 0.7, 'ax-bar-acc'), ('A graph database', 23.8, 'ax-bar'))):
-        y = 510 + k * 80
-        B += [t(520, y + 26, lab, 'ax-h4'), r(840, y + 4, max(700 * ms / 23.8, 8), 32, c, 6, FBL + ' data-m="grow"'), t(840 + max(700 * ms / 23.8, 8) + 14, y + 30, f'{ms:g} ms', 'ax-num-s' + (' ax-acc' if k == 0 else ''))]
-    B.append(t(520, 700, 'One store means one backup, one transaction to forget a student, and one place for vectors.', 'lbl-caption'))
+    B = [t(520, 700, 'One store means one backup, one transaction to forget a student, and one place for vectors.', 'lbl-caption')]
     o.append(g(B, step=2))
     return stage(''.join(o))
 
@@ -946,9 +942,9 @@ T_A42 = 'Every known limit, with its number.'
 
 
 def limits():
-    cols = [('PLANNER', [('0 of 132', 'plans that change|as an exam gets close'), ('5', 'kinds of plan change|accepted, not yet wired')]),
+    cols = [('PLANNER', [('3', 'students in the run of|Adobe’s cases, all synthetic'), ('0', 'real students taught|and then tested')]),
             ('DATA', [('306 of 3,268', 'past-paper keys checked'), ('1,141', 'past papers with no exam year'), ('205 of 321', 'sources proprietary|or of unknown licence')]),
-            ('ENGINE', [('0.539 vs 0.540', 'day-one picker vs chance'), ('0.551 vs 0.544', 'memory model vs a flat|guess, on public data'), ('1', 'public dataset behind|every engine choice')]),
+            ('ENGINE', [('0.539 vs 0.540', 'day-one picker vs chance'), ('0.551 vs 0.544', 'memory model vs a flat|guess, on public data'), ('1', 'public dataset behind the|predictor and review timing')]),
             ('RUNTIME', [('15.2 s', 'slowest real turn,|past the 12 s cut-off'), ('73%', 'of bad claims caught;|the target is 95%'), ('0', 'load tests run'), ('~2 s', 'of quiet before a spoken reply')])]
     o, CW = [], 424
     for c, (name, items) in enumerate(cols):
@@ -1050,5 +1046,5 @@ _new = lambda title, body: {'title': title, 'body': body, 'cls': 'appx apxa', 'a
 AFTER = {T_A15: [_new(N_PIPE, pipe())],
          T_A33: [_new(N_TURN, turn()), _new(N_CTX, context()), _new(N_TOOLS, tools())],
          T_A35: [_new(N_CITE, cites())],
-         T_A37: [_new(N_SCALE, scale())]}
+         }
 SKIP = {T_A39, 'The whole system runs from one compose file.', T_A46}

@@ -12,7 +12,7 @@ MOODS = [
     ('predicts a later test', 'fier'),
     ('Arena tests the goal', 'excite'),
     ('replaced all three', 'confus'),
-    ('3 refused', 'fier'),
+    ('6 refused', 'fier'),
     ('Only one call ever leaves', 'curieux'),
     ('still gets wrong', 'timide'),
     ('Every student knows their next', 'fier'),

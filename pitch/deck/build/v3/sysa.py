@@ -118,11 +118,11 @@ def _sheaf():
         for _ in range(rng.randint(2, 4)):
             dust.append(f'<circle cx="{ex + rng.uniform(-16, 12):.1f}" cy="{ey + rng.uniform(22, 50):.1f}" r="{rng.uniform(.9, 1.9):.1f}"/>')
     sheaf = f'<g class="sheaf" data-m="fade"><g class="st">{"".join(strands)}</g><g class="du">{"".join(dust)}</g></g>'
-    lab = (f'<text class="hn" data-m="fade" data-d="500" x="0" y="{CY - 104}">92 students, 92 plans</text>'
+    lab = (f'<text class="hn" data-m="fade" data-d="500" x="0" y="{CY - 104}">92 students</text>'
            f'<g class="run" data-step="1" data-m="fade"></g>'
            f'<text class="hn big" data-step="1" data-m="rise" data-d="1700" x="0" y="{CY + 196}">64</text>'
            f'<text class="hn big" data-step="1" data-m="rise" data-d="1760" x="0" y="{CY + 254}">dropped it</text>'
-           f'<text class="hn" data-step="1" data-m="rise" data-d="1950" x="{XE + 40}" y="{CY + 14}">28 kept going</text>'
+           f'<text class="hn" data-step="1" data-m="rise" data-d="1950" x="{XE + 40}" y="{CY + 14}">28 didn’t report one</text>'
            f'<text class="hq3" data-step="2" data-m="fade" style="--t:2950ms" x="1696" y="{CY + 250}" text-anchor="end">“I’m hoping</text>'
            f'<text class="hq3" data-step="2" data-m="fade" style="--t:3550ms" x="1696" y="{CY + 316}" text-anchor="end">for the best.”</text>'
            f'<text class="hw3" data-step="2" data-m="fade" data-d="3200" x="1696" y="{CY + 362}" text-anchor="end">a third-year student, on placement prep</text>')

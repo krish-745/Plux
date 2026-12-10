@@ -306,7 +306,6 @@ Each answers one judge question. Same system, denser; titles are still findings.
 | A25 | Planner rulebook | constraint groups, objective, MUS relaxation, 35 relaxed → OK | ✓ |
 | A26 | Planner performance | fold into A25 or show 169/169, median 0.0 s, max 1.6 s | (in A25) |
 | A27 | Adobe cases in full | 8 × 3 table with values | ✓ |
-| A28 | Metamorphic tests | 97 / 97 / 96 / 132; exam lever 0 of 132 (not wired) | ✓ |
 | A29 | One agent turn | guard → context → tools → validator → reply (draw in chalk) | ✓ (restyle chalk) |
 | A30 | The 15 tools | in 4 groups (read `api/plux/tools.py` L37–88) | to build |
 | A31 | Model vs code | two columns | ✓ |
@@ -379,7 +378,7 @@ Speaker-script updates (teammate integration guide):
 - Slide 8 (one plan): "Plux gives you one next step. Your answers tell it what you're ready for. If you change your goal or lose study time, it works out what fits now."
 - Slide 13 (engine): "In practice, Plux aims for a question you have about a seven-in-ten chance of getting right first time. Your answers change the next pick."
 - Slide 14 (planner): "The semester solver makes sure your courses fit the institute's rules. Then Plux splits the time left in your week between coursework and your own goal. Around exams, more goes to coursework. When there's room, Goal Sprint gives more time to your goal." Q&A → A42, A43.
-- Slide 15 (Adobe cases), notes only: S037 hours 8 → 4 = 480 → 240 planned minutes, 29 → 21 sessions (recorded synthetic demo result).
+- Slide 15 (Adobe cases), notes only: S037 hours 8 → 4 = 480 → 240 planned minutes, 93 → 45 items (run on the core loop, synthetic students; see research/adobe_cases_coreloop.md).
 - Q&A short answer: "The semester planner decides which courses fit the rules. The weekly planner gives those courses and your personal goal time on the calendar. It starts with a daily split, adjusts for academic standing and what you've shown in practice, then fits actual study blocks into the hours you have."
 
 Appendix changes: stat-only slides use glass `statrow()` (goals move, <10 h, nightly refit, two bugs, too-fast answers, graph DB, model down (adds 34/88 turns with no model), real turns, cost). Transcript-reading slide now carries the pipeline facts (formats, 15 MB, local PDF text, confirm, never stored). Proof-gate slide now leads with the current rule (80% confidence of 70% success at reference difficulty + two first-try unaided passes from distinct families + one unseen unaided confirm; confirm source: held-back → fresh practice → wait); old evidence-weight chart dropped. Metamorphic slide carries: "The exam-timetable API builds a separate revision plan. The exam-date lever was exercised in 0 of 132 end-to-end cases." Model-vs-code slide redrawn in chalk (mascot behind a chalk wall). "Every decision" table uses old → new swaps.
@@ -397,7 +396,7 @@ New appendix: A42 split by week type (60/40, Protect CPI 75/25, Goal Sprint 45/5
 - Mastery: five real card states. The proof rule is two clean passes plus one unseen question done alone. Plux's proof ranks who passes a later test right 64 times in 100; the three other rules shown, 55 to 57. Broken badges fall from 7.1% to 3.3% (databases). Reviews are timed by the memory model.
 - Data: 17,147 questions across seven graphs and 4,577 skills. 99.0% of keys (16,973) agree with an independent solver. Notes cite a real page in more than 99.9% of cases (7,051 of 7,052). We asked 92 students in the survey and 30 in interviews. Weak spots are shown openly: learning objectives 0 of 132, reworded copies 7 of 10, edge cases across 2+ profiles 60%.
 - Engineering: one laptop and one command, no GPU. ₹0.49 × 88 real turns = ₹43 (measured $0.462, at ₹92.5 to the dollar). The same plan comes out byte for byte. A real turn averages 3.7 s (95% under 7.1 s, slowest 15.2 s).
-- Product: Today, Arena, the notebook, and the plan answering Adobe's 8 cases (21 plans changed, 3 refused with the rule named).
+- Product: Today, Arena, the notebook, and the plan answering Adobe's 8 cases (18 edits applied, 6 refused with the rule named).
 - Design: the student approves every change, and one tap undoes it. Voice. One card per skill. Replies say "Not from your notes" when that's true. Distress gets a fixed reply and a helpline, with no model in the loop.
 - Plux: one number per area, and the north star in the middle.
 - If judges ask: 40% is the normal-day split; 9 in 10 comes from past course data, not Plux users; the 169 plans are synthetic students; 0.636 is a prediction score (chance is 0.50).

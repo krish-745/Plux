@@ -339,12 +339,9 @@ def ledger():
         ('A hand-over rule helps the picker', '14 of 299,566', 'answers it ever fired on', 'The ability model alone'),
         ('Re-guess difficulty every night', '0.475 vs 0.440', 'the reset erased the day’s learning', 'Anchor the whole bank'),
         ('The old picker predicts better', '0.4402 vs 0.4291', 'once a leak in two-skill questions was fixed', 'Ours, and a test pins the fix'),
-        ('Our first belief model is fine', '0.189 vs 0.081', 'belief error over 8 weeks', 'The belief model we ship'),
-        ('A graph needs a graph database', '23.8 ms vs 0.7 ms', 'both answered 30 of 30', 'Recursive SQL in Postgres'),
-        ('Store full-size embeddings', '¼ the storage', 'same note recall at 768 dims as at 3,072', '768 dimensions'),
     ]
     bx, mx, sx = 0, 560, 1290
-    y0, dy = 128, 86
+    y0, dy = 150, 140
     s = [txt(bx, 40, 'WE BELIEVED', 'ec-caps'), txt(mx, 40, 'WE MEASURED', 'ec-caps'), txt(sx, 40, 'WE SHIP', 'ec-caps')]
     lines = []
     for i, (bel, num, what, ship) in enumerate(rows):
@@ -372,11 +369,11 @@ T17 = 'Adobe’s 8 cases on 3 students: 21 plans changed, 3 refused.'
 
 
 def adobe():
-    who = [('search_trees', (603, 640), 'Mechanical student', '8 → 4 h a week', 42, 24, 479, 240),
-           ('probability', (640, 426), 'Economics student', '5 → 2 h a week', 27, 18, 300, 119),
-           ('pitching', (602, 640), 'CS student', '8 → 4 h a week', 29, 21, 480, 240)]
-    tx, pitch, tw, th = 420, 25, 19, 44
-    o = [txt(0, 20, 'CASE 1 · THE STUDENT CUTS WEEKLY HOURS · EACH TILE IS ONE PLANNED SESSION', 'ec-caps')]
+    who = [('search_trees', (603, 640), 'Mechanical student', '8 → 4 h a week', 62, 38, 390, 240),
+           ('probability', (640, 426), 'Economics student', '5 → 2 h a week', 56, 22, 295, 120),
+           ('pitching', (602, 640), 'CS student', '8 → 4 h a week', 93, 45, 480, 240)]
+    tx, pitch, tw, th = 420, 11, 8, 44
+    o = [txt(0, 20, 'CASE 1 · THE STUDENT CUTS WEEKLY HOURS · EACH TILE IS ONE PLANNED ITEM', 'ec-caps')]
     cut = []
     for i, (img, (iw, ih), name, hrs, s0, s1, m0, m1) in enumerate(who):
         y = 110 + i * 112
@@ -388,14 +385,14 @@ def adobe():
         gone = ''.join(f'<rect class="ec-gone" x="{tx + j * pitch}" y="{y - th / 2 - 6}" width="{tw}" height="{th}" rx="4"/>' for j in range(s1, s0))
         cut += [g(gone, step=1, m='fade', d=str(160 * i)), g(kept, step=1, m='fade', d=str(160 * i + 250)),
                 txt(1500, y - 4, f'{m1} min', 'ec-num ec-acc', 'start', f'data-step="1" data-m="count" data-from="{m0}" data-d="{160 * i + 300}"'),
-                g(txt(1500, y + 24, f'{s1} of {s0} sessions kept', 'ec-s'), step=1, m='fade', d=str(160 * i + 700))]
+                g(txt(1500, y + 24, f'{s1} of {s0} items kept', 'ec-s'), step=1, m='fade', d=str(160 * i + 700))]
     cut.append(g(txt(1500, 60, 'after', 'ec-caps'), step=1, m='fade'))
     # all eight cases: what happens, and what Plux did about it (true for all three students)
-    cases = [('Study hours are cut', 'Plans fewer sessions to fit'), ('No elective slots left', 'Takes out electives that no longer fit'),
-             ('CGPA crosses the minor cutoff', 'Rechecks if a minor is allowed'), ('A course changes semester', 'Places it in its new semester'),
-             ('A quiz goes badly', 'Goes back over the topic this week'), ('A quiz goes well', 'Swaps proven topics for new work'),
-             ('The goal changes', 'Swaps courses and weekly sessions'), ('A request breaks a rule', 'Refuses, says why, keeps the plan')]
-    L = [txt(0, 436, 'ALL 8 CASES, TESTED ON THE SAME 3 STUDENTS', 'ec-caps')]
+    cases = [('Study hours are cut', 'Plans less study to fit'), ('No elective slots left', 'Refuses: required slots stay'),
+             ('CGPA crosses the minor cutoff', 'Rechecks if a minor is allowed'), ('A course changes semester', 'Moves it and picks a replacement'),
+             ('A quiz goes badly', 'Keeps the topic in practice'), ('A quiz goes well', 'Proves the topic, brings the next'),
+             ('The goal changes', 'Swaps courses or weekly topics'), ('A request breaks a rule', 'Refuses, says why, keeps the plan')]
+    L = [txt(0, 436, 'ALL 8 CASES, RUN ON THE NEW CORE LOOP WITH THE SAME 3 STUDENTS', 'ec-caps')]
     L += [txt(x, 482, s, 'ec-s') for c in (0, 860) for x, s in ((c + 30, 'What happens'), (c + 380, 'What Plux does'))]
     for k, (name, what) in enumerate(cases):
         x, y = (0, 860)[k // 4], 528 + (k % 4) * 54
@@ -408,6 +405,7 @@ def adobe():
 
 BODIES = {T18: turn(), T16: planner(), T15: dropped(), A34: boundary(), A28: ledger(), T17: adobe()}
 CLS = {k: 'engc' for k in BODIES}
+TITLES = {T17: 'Adobe’s 8 cases on 3 students: 18 edits applied, 6 refused.'}
 # ── 19 · The whole system on one machine. Three lanes like 18 (agent, database, core loop) inside one dashed
 # machine; its only exit is the amber model door on the right edge. Beats (all play on arrival, in step order):
 # (0) the machine and the turn's thread · (1) the database rail and the agent's reads · (2) the student's amber

@@ -273,7 +273,8 @@ def s_week():
 
 
 put('Electives are picked for easy grading, not for goals.', s_week(), title='Most study under 10 hours a week and pick easy electives.')
-SKIP |= {'Most students study less than ten hours a week.', 'In their words.'}
+SKIP |= {'Most students study less than ten hours a week.', 'In their words.',
+         'Change one input, and the plan changes the right way.'}
 
 
 def s_synthetic():
@@ -586,14 +587,14 @@ put('The planner’s rulebook, objective and fallback.', s_rules(), title='Every
 def s_cases():
     """Adobe's 8 cases × 3 students, as a ledger: what changed in each plan; the refusals name the rule."""
     studs = ['Mechanical → software', 'Economics → quant', 'Computer science → founder']
-    cases = [('Weekly hours cut', ['8 → 4 h a week, 42 → 24 sessions', '5 → 2 h, 27 → 18 sessions', '8 → 4 h, 29 → 21 sessions']),
-             ('No elective headroom', ['Electives leave semesters 4, 5, 7', 'Semester 7: two out, one in', 'Electives leave semesters 4, 5, 7']),
-             ('CGPA crosses 7.5', ['7.4 → 7.6: a minor course joins sem 4', '7.91 → 7.3: semesters 6 to 8 change', '6.94 → 7.6: standing only']),
-             ('A course moves semester', ['Moves to sem 8; sem 7 re-plans', 'Sem 7 → 8', 'Moves to sem 7; sem 6 re-plans']),
-             ('Quiz answered wrong', ['1 wrong: the week changes', '1 wrong: the week changes', '8 wrong: the week and a card change']),
-             ('Quiz answered right', ['15 of 15: the week changes', '14 of 14: the week changes', '26 of 26: the week changes']),
-             ('Goal changed', ['Software → AI: sems 4 and 7 swap', 'Quant → finance: 27 → 25 sessions', 'Founder → software: sems 6 to 8 swap']),
-             ('An edit that breaks a rule', ['Refused: it’s a compulsory course', 'Refused, rule named', 'Refused, rule named'])]
+    cases = [('Weekly hours cut', ['390 → 240 min, 62 → 38 items', '295 → 120 min, 56 → 22 items', '480 → 240 min, 93 → 45 items']),
+             ('No elective headroom', ['Refused: 3 required slots stay', 'Refused: 1 required slot stays', 'Refused: 3 required slots stay']),
+             ('CGPA crosses 7.5', ['7.4 → 7.6: courses unchanged', '7.91 → 7.3: standing updated', '6.94 → 7.6: standing only']),
+             ('A course moves semester', ['MEX39 moves; MEX40 replaces it', 'HSX25 moves; HSX26 replaces it', 'CSX29 moves; CSX30 replaces it']),
+             ('Quiz answered wrong', ['12 wrong: stays in practice'] * 3),
+             ('Quiz answered right', ['3 of 3 right: proven, next topic', '6 of 6 right: proven, next topic', '1 of 1 right: proven, next topic']),
+             ('Goal changed', ['Software → AI: weekly topics swap', 'Quant → finance: sem 7 courses swap', 'Founder → software: sems 7, 8 swap']),
+             ('An edit that breaks a rule', ['Refused: it’s a compulsory course'] * 3)]
     o, html = '', ''
     cx0, cw, y0, rh = 400, 430, 70, 78
     for j, s in enumerate(studs):
@@ -610,25 +611,6 @@ def s_cases():
 
 
 put('Adobe’s 8 cases, before and after.', s_cases(), title='Adobe’s 8 cases on 3 students, case by case.')
-
-
-def s_mono():
-    """One mark per student: change one input, and the plan should move the right way."""
-    rows = [('Fewer hours', 97), ('A prerequisite proven', 97), ('A course removed', 96), ('Goal switched', 132), ('Exam moved nearer', 0)]
-    o, html = '', ''
-    x0, y0, gap = 380, 60, 120
-    for i, (lab, n) in enumerate(rows):
-        y = y0 + i * gap
-        o += t(x0 - 30, y + 36, lab, 'a-lab' if n else 'a-sm', 'end')
-        ticks = ''.join(f'<rect x="{x0 + k * 8.4}" y="{y + 10}" width="5" height="44" rx="1" class="{"f-good" if k < n else "f-hair"}"/>' for k in range(132))
-        o += g(ticks, M('grow', d=80 * i))
-        note = f'{n} of 132 passed' if n else '0 of 132: built in the API, not wired end to end'
-        o += t(x0, y + 86, note, 'a-xs2 a-num ' + ('' if n else 'a-bad'))
-    html += box(x0, 640, 1100, 'Each mark is one of 132 test students. Every case that applied passed. A case only applies when the change touches that student’s plan.', 'ab-cap')
-    return stage(o, html)
-
-
-put('Change one input, and the plan changes the right way.', s_mono())
 
 
 def s_minutes():
