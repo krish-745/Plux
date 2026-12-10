@@ -129,7 +129,6 @@ c+=(h(gl_FragCoord.xy)-.5)*G;gl_FragColor=vec4(c,1.);}`;
     const frame = (ms) => {
       requestAnimationFrame(frame);
       const dt = last ? Math.min((ms - last) / 1000, 0.05) : 0; last = ms;
-      if (document.documentElement.classList.contains('hold')) return;   // the cover waits, still
       t += dt * BASE_DIAL.speed; acc += dt;
       if (acc < 1 / 30) return; acc = 0;
       if (window.__plxSeam) return;   // a seam is moving the content: give it the frame budget

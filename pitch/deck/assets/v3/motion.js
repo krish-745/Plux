@@ -15,8 +15,7 @@
    Bespoke CSS keyframes: gate them on .m-shown:not(.m-done) (m-done = shown without motion, e.g. going back).
    Never idle loops. Print, PDF, ?only and scroll view always show the final frame. Keys: Q present from the slide in view ·
    →/space/click next · ← back · Home/End · type A12 or 7 then ⏎ to jump · F fullscreen · Esc or Q leave ·
-   appendix chapters: S students · D data · M mastery · P planning · E engineering · A algorithms (CHAPTERS below).
-   HOLD. Presenting from the cover starts on its finished frame, fully still (html.hold also stops sky.js and pet.js); the first → plays it.
+   appendix chapters: S students · D data · M mastery · P planning · E engineering · A algorithms (data-key, set by title in build.py).
    APPENDIX. The divider and every A slide are still: no seam, no builds, no drifting ground, no moving Plux (window.__plxStill, sky.js). */
 (() => {
   const Q = new URLSearchParams(location.search);
@@ -27,7 +26,6 @@
   const root = document.documentElement;
   const slides = [...document.querySelectorAll('section.slide')];
   let cur = -1, step = 0, live = [], cutTimer = null, cutFn = null, buf = '', typedAt = 0;
-  const CHAPTERS = { s: 'A1', d: 'A9', m: 'A17', p: 'A21', e: 'A25', a: 'A45' };   // first slide of each appendix chapter: update if slides move
 
   /* Entries fill BACKWARDS only: hidden during their delay, and gone once finished, so the element returns to its own CSS.
      (A finished translate:0 left behind turns the element into a containing block and re-anchors absolute children.) */
@@ -200,7 +198,7 @@
   function show(i) { slides.forEach((s, k) => s.classList.toggle('is-cur', k === i)); try { window.__plxSky && window.__plxSky(slides[i]); } catch (e) {} }
   function go(n, opt = {}) {
     n = Math.max(0, Math.min(slides.length - 1, n)); if (n === cur) return;
-    root.classList.remove('hold'); flush();
+    flush();
     const from = cur, dir = n > cur ? 1 : -1, still = window.__plxStill, kind = from < 0 || still(slides[n]) ? 'none' : seamKind(from, n, dir, opt.jump);
     const inS = slides[n], outP = from >= 0 && !still(slides[from]) ? parts(slides[from]) : [];   // inP is measured after show(): hidden slides have no offsetParent
     const complete = dir < 0 || opt.complete || still(inS);
@@ -242,7 +240,6 @@
   function next() {
     if (cut_pending()) { flush(); return; }
     const s = slides[cur];
-    if (root.classList.contains('hold')) { root.classList.remove('hold'); settle(s, -1); void s.offsetWidth; reveal(s, 0, 0); return; }   // the reflow lets CSS keyframes start over
     if (step < maxStep(s)) { step++; reveal(s, step, 0); } else go(cur + 1);
   }
   const cut_pending = () => !!cutTimer;
@@ -259,18 +256,17 @@
     const seen = here === true ? inView() : -1;   // measured before present mode hides the page
     root.classList.add('present'); fit();
     const h = decodeURIComponent(location.hash.slice(1)), at = seen >= 0 ? seen : slides.findIndex((s) => s.dataset.n === h);
-    const start = Math.max(at, 0), hold = start === 0 && !RM;
-    cur = -1; go(start, { complete: hold }); root.classList.toggle('hold', hold);
+    cur = -1; go(Math.max(at, 0));
   }
   function leavePresent() {
-    flush(); root.classList.remove('present', 'hold');
+    flush(); root.classList.remove('present');
     slides.forEach((s) => { s.classList.remove('is-cur'); settle(s, 1e9); });
     if (cur >= 0) slides[cur].scrollIntoView();
   }
   addEventListener('resize', fit);
   addEventListener('keydown', (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey || /input|textarea/i.test(e.target.tagName)) return;
-    const k = e.key, P = root.classList.contains('present'), chap = slides.findIndex((s) => s.dataset.n === CHAPTERS[k.toLowerCase()]);
+    const k = e.key, P = root.classList.contains('present'), chap = slides.findIndex((s) => s.dataset.key === k.toLowerCase());
     if (chap >= 0) {   // A opens its chapter at once and may also start a number (A36 ⏎)
       buf = k.toLowerCase() === 'a' ? 'A' : ''; typedAt = e.timeStamp;
       if (P) go(chap, { jump: true }); else slides[chap].scrollIntoView();

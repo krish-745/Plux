@@ -540,9 +540,9 @@ CHALKY = '''<svg width="0" height="0" style="position:absolute"><filter id="chal
 <script>/* chalk boil: a new grain every 125 ms on screen (stop motion), still in print */
 if (!matchMedia('print').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   let k = 0; const a = document.getElementById('chalk-grain'), b = document.getElementById('chalk-wob');
-  setInterval(() => { if (window.__plxSeam || document.documentElement.classList.contains('hold')) return;
+  setInterval(() => { if (window.__plxSeam) return;
     const s = document.querySelector('section.is-cur') || document.elementFromPoint(innerWidth / 2, innerHeight / 2)?.closest('section.slide');
-    if (s && window.__plxStill?.(s)) return;   // the waiting cover and the appendix stay still
+    if (s && window.__plxStill?.(s)) return;   // the appendix stays still
     k = (k + 1) % 4; a.setAttribute('seed', 3 + k); b.setAttribute('seed', 7 + k * 2); }, 125);
 }</script>'''
 
@@ -574,6 +574,13 @@ slides[:] = [_renum(x) for x in slides]
 # the sponsor's logo, top right on every slide; outside .head and .body, so it stays put when slides change
 slides[:] = [x.replace('<footer class="foot">', '<img class="adobe" src="assets/brand/adobe.png" alt="Adobe"><footer class="foot">', 1) for x in slides]
 assert all('class="adobe"' in x for x in slides)
+# shortcut keys (motion.js): each opens the first slide of an appendix chapter, found by its title, so the keys follow when slides move
+for k, t in {'s': '27 of 30 made a plan. 21 dropped it, and 17 started again.', 'd': 'One skill, and the six kinds of link around it.',
+             'm': 'One lapse, and the reviews start short again.', 'p': 'Every rule narrows the plan. Only the student’s picks can bend.',
+             'e': 'Plux runs as one app, one API and one database, with a single call out.', 'a': 'Eight jobs in the core loop: what ships, and what we tried.'}.items():
+    at = [i for i, x in enumerate(slides) if f'>{t}</h1>' in x and 'data-n="A' in x]
+    assert len(at) == 1, f'shortcut key {k.upper()}: no single appendix slide is titled "{t}". Update the title here.'
+    slides[at[0]] = slides[at[0]].replace('<section ', f'<section data-key="{k}" ', 1)
 slides[0] = slides[0].replace('<img class="adobe"', '<img class="adobe" data-m="rise" data-d="1900"', 1)   # on the cover it rises in with the event logo (opn.py)
 doc = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Plux · Team 5709</title>
 <meta name="viewport" content="width=1920"><link rel="stylesheet" href="assets/deck.css"><link rel="stylesheet" href="assets/eras.css"><link rel="stylesheet" href="assets/fx_loop.css"><link rel="stylesheet" href="assets/fx_next.css"><link rel="stylesheet" href="assets/v3/tokens.css">{V3.CSS}</head>
