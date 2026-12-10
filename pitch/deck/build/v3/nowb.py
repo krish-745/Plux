@@ -102,7 +102,7 @@ def loop():
     s.append(f'<g{M("place", d=0)}><foreignObject x="{cx - 74}" y="{cy - 57}" width="148" height="110"><img class="lp-pet" src="assets/brand/mascot-tight.svg" alt=""></foreignObject></g>')   # pet.js brings it to life
     calls = [  # ring, side, leader y, ring class, name, pace, what it changes, the evidence
         ('answer', 'l', 300, 'c-ans', 'Every answer', '', 'Picks the next question.', '<b>70%</b> target chance of a right answer'),
-        ('proof', 'l', 500, 'c-proof', 'Every proof', '', 'Marks a skill proven, or lets it lapse.', '<b>About 90%</b> right on questions they’d never seen,<br>a public course’s data, 1,261&nbsp;students'),
+        ('proof', 'l', 500, 'c-proof', 'Every proof', '', 'Marks a skill proven, or lets it lapse.', '<b>About 90%</b> right on questions they’d never seen'),
         ('week', 'r', 214, 'c-week', 'Every week', '', 'Re-splits the week’s free time.', 'Starts at <b>40%</b> for the goal on a normal day'),
         ('sem', 'r', 528, 'c-sem', 'Every semester', '', 'Picks courses within every rule.', '<b>100%</b> of 169 synthetic test plans follow every rule'),
     ]
