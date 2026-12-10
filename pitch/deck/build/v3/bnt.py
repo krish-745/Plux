@@ -458,4 +458,6 @@ BODIES = {T_ENG: engineering()}
 CLS = {T_ENG: 'bnt'}
 TRACK = {T_ENG: 'Engineering'}
 AFTER = {T_SYS: [_a(T_PER, personal(), 'Personalisation'), _a(T_MAS, mastery(), 'Mastery'), _a(T_DAT, data(), 'Data')],
-         T_ENG: [_a(T_PRO, product(), 'Product'), _a(T_DES, design(), 'Experience'), _a(T_PLX, plux(), None)]}
+         T_ENG: [_a(T_PRO, product(), 'Product'), _a(T_DES, design(), 'Experience')]}
+BODIES[T_PLX] = plux()
+CLS[T_PLX] = 'bnt'

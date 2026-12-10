@@ -106,7 +106,7 @@ def _tile_thx(i, cid):
 THANKS = (f'<div class="cv">'
           f'<div class="cv-wall" data-cascade="rise">{"".join(_tile_thx(i, c) for i, c in enumerate(WALL))}</div>'
           f'<div class="cv-title" data-m="rise" data-d="500">'
-          f'<p class="cv-h">Thank you.</p><p class="cv-s">We’d love your questions.</p></div>'
+          f'<p class="cv-h">Thank you.</p><p class="cv-s">We’d love to show you the demo.</p></div>'
           f'<img class="cv-event" data-m="rise" data-d="900" src="assets/brand/interiit-techmeet.png" alt="Inter IIT Tech Meet 15.0">'
           f'<div class="cv-lock" data-m="rise" data-d="800"><img class="cv-mascot" src="assets/brand/mascot-tight.svg" alt="">'
           f'<img class="cv-word" src="assets/brand/wordmark-tight.svg" alt="plux"></div>'

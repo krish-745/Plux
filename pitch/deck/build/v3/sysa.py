@@ -302,13 +302,12 @@ def _close():
             ('Plans that fit', '100%', '<div class="a8-bar"><b></b></div>', 'of 169 plans follow every rule and the student’s hours', chk, True),
             ('Plans kept', 'Next', '<div class="a8-bar dev"><b></b></div>', 'weeks a student finishes their next step. Measured once Plux is in use.',
              '<img class="cl-today" src="assets/ui/today_time@2x.png" alt="">', False)]
-    rr = ''.join(f'<div class="cl-r{"" if b else " dev"}" data-m="in-l" data-d="{520 + i * 110}"><div class="cl-o">{o}</div>'
+    rr = ''.join(f'<div class="cl-r{"" if b else " dev"}" data-m="rise" data-d="{620 + i * 110}"><div class="cl-o">{o}</div>'
                  f'<div class="cl-t"><p class="cl-n">{n}</p><div class="cl-v"><b>{v}</b>{vis}</div><p class="cl-c">{c}</p></div></div>'
                  for i, (n, v, vis, c, o, b) in enumerate(rows))
-    br = ('<svg class="cl-br" viewBox="0 0 120 600" preserveAspectRatio="none" data-m="draw" data-d="380">'
+    br = ('<svg class="cl-br" viewBox="0 0 120 600" preserveAspectRatio="none" data-m="fade" data-d="480">'
           '<path d="M0 300 H60 M60 100 V500 M60 100 H120 M60 300 H120 M60 500 H120"/></svg>')
-    left = ('<div class="cl-l"><div class="cl-k" data-m="fade"><svg class="cl-star" viewBox="-40 -40 80 80">' + star(0, 0, 34) + '</svg>'
-            '<span class="lbl-eyebrow">Our north star</span></div>'
+    left = ('<div class="cl-l"><div class="cl-k" data-m="rise"><span class="cl-pill">' + SMP.icon('plux', 30, 2.2) + '<b>Plux’s north star</b></span></div>'
             '<h2 class="cl-ns" data-m="words" data-d="120">Every student knows their next step and can prove they’re getting there.</h2>'
             '<p class="cl-m" data-m="fade" data-d="700">Measured as readiness gained per student, per week.</p>'
             '<div class="cl-demo" data-step="1" data-m="place" data-d="400"><img src="assets/brand/mascot-tight.svg" alt=""><span>Now, the demo.</span></div></div>')

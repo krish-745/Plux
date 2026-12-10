@@ -271,6 +271,7 @@ snap = f'''<div class="bento" style="grid-template-columns:repeat(4,1fr);grid-te
   {tile(f'<div class="row" style="gap:16px;flex:1;align-items:center;justify-content:center;flex-wrap:nowrap">{card("search_trees", False, 170)}{card("probability", False, 170)}{card("pitching", False, 170)}</div>', style='grid-column:span 2;padding:14px 20px')}
 </div>'''
 slide(FX.CLOSE, src='Every figure on this page appears earlier in the deck, with its source')
+slide('<div></div>', title='Plux plans the week, proves each skill and explains every change.')   # body: build/v3/bnt.py
 slide('<div></div>', key='@thanks')   # body: build/v3/opn.py
 
 # ─────────────────────────────── APPENDIX ───────────────────────────────

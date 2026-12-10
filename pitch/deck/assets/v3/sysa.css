@@ -235,3 +235,8 @@ html.present .sysa .sheaf3 .hq3.m-shown { animation: sysa-write 800ms cubic-bezi
 .sysa .cl-card { height: 196px; }
 .sysa .cl-today { width: 290px; opacity: .7; }
 .sysa .cl-c { max-width: 540px; }
+
+.sysa .cl-pill { display: inline-flex; align-items: center; gap: 12px; height: 56px; padding: 0 24px 0 18px; border-radius: 18px; border: 1px solid transparent;
+  background: linear-gradient(var(--stock-up, var(--stock)), var(--stock)) padding-box, var(--rim, var(--stock-rim)) border-box; box-shadow: var(--raised, var(--shadow)); }
+.sysa .cl-pill .ic { color: var(--accent); }
+.sysa .cl-pill b { font-size: 24px; font-weight: 720; color: var(--ink); letter-spacing: -0.005em; }
