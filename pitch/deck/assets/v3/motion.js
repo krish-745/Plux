@@ -222,7 +222,7 @@
     };
     if (kind === 'none' || RM || !outP.length) { enter(); return; }
     // exits hold their last frame until the cut (fill forwards), and the fade ends just before the cut: no dead air
-    let cut = 250; seamOn(outP);
+    let cut = 250; seamOn(outP); slides[from].classList.add('is-leaving');
     const OUT = { fill: 'forwards' };
     outP.forEach((p) => {
       if (kind === 'pull' || kind === 'push') { cut = 200;
@@ -234,7 +234,7 @@
         A(p, [{ opacity: 1 }, { opacity: 0 }], { duration: 235, easing: EZ.in3, ...OUT });
       }
     });
-    cutFn = () => { outP.forEach((p) => p.getAnimations().forEach((a) => a.cancel())); seamOff(outP); enter(); };
+    cutFn = () => { slides[from].classList.remove('is-leaving'); outP.forEach((p) => p.getAnimations().forEach((a) => a.cancel())); seamOff(outP); enter(); };
     cutTimer = setTimeout(cutFn, cut);
   }
   function next() {

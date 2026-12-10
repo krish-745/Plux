@@ -14,7 +14,7 @@ T_SYS = 'One machine runs it all. Only one call ever leaves it.'
 T_ENG = 'One laptop, half a rupee a turn, the same plan every time.'
 T_PER = 'Every plan starts from the student’s own record, goal and week.'
 T_MAS = 'A skill is proven by a fresh check, and the proof is kept fresh.'
-T_DAT = '17,147 questions, and 99% of their answer keys checked twice.'
+T_DAT = '17,147 questions, with 99% of answer keys confirmed by machine or person.'
 T_PRO = 'Four places to work: Today, the plan, Arena and the notebook.'
 T_DES = 'Plux teaches out loud, asks before changes, and points to a person when it matters.'
 T_PLX = 'Plux plans the week, proves each skill and explains every change.'
@@ -96,10 +96,10 @@ def personal():
         + say('Tonight’s step is sized to tonight’s free time.'), 'bn-hero'))
     hb = (f'<text class="mb-l" x="0" y="24">8 hours</text>'
           f'<rect class="mb-mute"{M("grow", 420)} x="110" y="4" width="300" height="26" rx="8"/>'
-          f'<text class="mb-n" x="424" y="25">480 min, 29 sessions</text>'
+          f'<text class="mb-n" x="424" y="25">480 min, 93 items</text>'
           f'<text class="mb-l" x="0" y="70">4 hours</text>'
           f'<rect class="mb-acc"{M("grow", 500)} x="110" y="50" width="150" height="26" rx="8"/>'
-          f'<text class="mb-n" x="274" y="71">240 min, 21 sessions</text>')
+          f'<text class="mb-n" x="274" y="71">240 min, 45 items</text>')
     t.append(tile('4 / 1 / 5 / 3', '<p class="lbl-eyebrow">Hours cut in half, plan re-made</p><div class="bn-fig">'
                   + svg('0 0 660 80', hb) + '</div>', 'flat'))
     t.append(tile('1 / 3 / 5 / 5',
@@ -239,7 +239,7 @@ def data():
                    f'<text class="rg-n sm" x="75" y="86" text-anchor="middle">{label}</text>', 'meter')
     t.append(tile('1 / 4 / 3 / 7',
         head('check', 'Answer keys') + '<div class="bn-row">' + meter(16973 / 17147, '99.0%', '', 320)
-        + '<div class="bn-stack"><p class="bn-say">A second, independent solver agrees with the key.</p>'
+        + '<div class="bn-stack"><p class="bn-say">A machine check or a person confirmed the key.</p>'
         + '<p class="lbl-caption">16,973 of 17,147 questions</p></div></div>'))
     t.append(tile('3 / 1 / 5 / 3',
         head('notes', 'Notes') + '<div class="bn-big"><b>&gt;99.9%</b></div>'
@@ -389,14 +389,14 @@ def plux():
     t.append(mt('1 / 2 / 2 / 3', 'The week', ring(0.4, '40%'), 'of a study day goes to the goal'))
     hb = (f'<text class="mx-l" x="0" y="15">8 h</text><rect class="mb-mute"{M("grow", 520)} x="34" y="3" width="124" height="14" rx="5"/>'
           f'<text class="mx-l" x="0" y="41">4 h</text><rect class="mb-acc"{M("grow", 580)} x="34" y="29" width="62" height="14" rx="5"/>'
-          f'<text class="mx-l" x="104" y="41">21 steps</text>')
+          f'<text class="mx-l" x="104" y="41">45 items</text>')
     t.append(mt('1 / 3 / 2 / 4', 'Hours halved', svg('0 0 164 46', hb), 'Hours halved, plan re-made'))
     ch = ''.join(f'<p{M("place", 520 + i * 70)}>{ic("check", 18)}<span>{lab}</span><b>{n}/{n}</b></p>'
-                 for i, (lab, n) in enumerate([('Fewer hours', 97), ('Prerequisite', 97), ('Drop a course', 96), ('New goal', 132)]))
-    t.append(mt('2 / 2 / 3 / 4', 'Change one thing', f'<div class="mx-ch">{ch}</div>', 'The plan moves the right way, every time'))
+                 for i, (lab, n) in enumerate([('Fewer hours', 3), ('Course moved', 3), ('New goal', 3), ('Right answers', 3)]))
+    t.append(mt('2 / 2 / 3 / 4', 'Change one thing', f'<div class="mx-ch">{ch}</div>', 'Change one input for 3 students, and the plan responds'))
     t.append(mt('3 / 1 / 4 / 3', 'The content', '<div class="mx-big"><b' + M('count', 520) + '>17,147</b><span>questions</span></div>',
                 '4,577 skills across 7 goal worlds'))
-    t.append(mt('3 / 3 / 4 / 4', 'Answer keys', ring(16973 / 17147, '99%', 'rg-good'), 'of answer keys checked twice'))
+    t.append(mt('3 / 3 / 4 / 4', 'Answer keys', ring(16973 / 17147, '99%', 'rg-good'), 'of answer keys confirmed'))
     t.append(mt('4 / 1 / 5 / 2', 'Notes', '<div class="mx-big sm"><b>&gt;99.9%</b></div>', 'of notes cite a real page'))
     sq = ''.join(f'<rect class="sv-s" x="{(i % 23) * 15}" y="{(i // 23) * 13}" width="10" height="9" rx="2"/>' for i in range(92))
     sq += ''.join(f'<rect class="sv-i" x="{(i % 15) * 15}" y="{58 + (i // 15) * 13}" width="10" height="9" rx="4.5"/>' for i in range(30))

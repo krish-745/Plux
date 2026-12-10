@@ -525,6 +525,19 @@ ap('On a second dataset, the memory model again beats fixed review steps.', stat
 ap('How a student answers, not just whether, halves bad badges.', statrow([('10.3%', 'badges that didn’t hold up, right/wrong only (algebra tutor)'), ('4.8%', 'with every answer signal the tutor records')], hero=1))
 
 
+# appendix slides the team moved into the main run: (title, the slide it follows, era, section). They keep their lane's drawing.
+MAIN = [('We checked ten rivals and found none that plans from the college’s rules.', 'nobody checks what they know', 'then', 'Problem'),
+        ('One lapse, and the reviews start short again.', 'We tested our first ideas on real students’ answers', 'now', 'Mastery'),
+        ('Keep Saturday free, and the week still adds up.', 'Plux plans within every rule, then splits the free time.', 'now', 'Personalisation')]
+for _t, _after, _era, _track in MAIN:
+    _x = slides.pop(next(i for i, x in enumerate(slides) if f'<h1>{_t}</h1>' in x))
+    _x = _x.replace(' appx', '', 1).replace('data-era="now"', f'data-era="{_era}"', 1).replace(SMP.topnav('Appendix'), SMP.topnav(_track), 1)
+    slides.insert(next(i for i, x in enumerate(slides) if _after in x and 'data-n="A' not in x) + 1, _x)
+_mk = iter(range(1, 1000))
+def _remain(sl):   # the main run is numbered in order, after the moves
+    if 'appx' in re.search(r'class="([^"]*)"', sl)[1].split(): return sl
+    k = next(_mk); return re.sub(r'<small>A?\d+</small>', f'<small>{k}</small>', re.sub(r'data-n="A?\d+"', f'data-n="{k}"', sl, count=1), count=1)
+slides[:] = [_remain(x) for x in slides]
 # one ground that drifts: each main slide gets its own palette, interpolated across the deck (build/tone.py)
 import tone, pet
 main = [i for i, h in enumerate(slides) if 'data-n="A' not in h]
@@ -551,9 +564,8 @@ import algo_slides
 algo_slides.build(ap, tile, table, statrow)
 
 # appendix chapters: students, north star, data, mastery, planner, engineering, algorithms. Lanes insert slides near
-# their old neighbours; these moves put the planner's time-split pair back with the planner. Matched by h1 text.
-MOVES = [('Tonight’s 240 minutes: 198 for coursework, 42 for the goal.', 'Adobe’s 8 cases, case by case, and why 6 were refused.'),
-         ('Keep Saturday free, and the week still adds up.', 'Tonight’s 240 minutes: 198 for coursework, 42 for the goal.')]
+# their old neighbours; this move puts the planner's time split back with the planner. Matched by h1 text.
+MOVES = [('Tonight’s 240 minutes: 198 for coursework, 42 for the goal.', 'Adobe’s 8 cases, case by case, and why 6 were refused.')]
 def _h1(sl):
     m = re.search(r'<h1>(.*?)</h1>', sl, re.S); return m.group(1) if m else None
 for _t, _after in MOVES:
@@ -571,16 +583,22 @@ def _renum(sl):
     sl = re.sub(r'data-n="A\d+"', f'data-n="A{k}"', sl, 1)
     return re.sub(r'<small>A\d+</small>', f'<small>A{k}</small>', sl, 1)
 slides[:] = [_renum(x) for x in slides]
+# a lane's slides share their arrowhead ids; presenting hides every other slide, and a hidden marker draws nothing, so each slide gets its own
+def _own(sl):
+    n = re.search(r'data-n="(A?\d+)"', sl)[1]
+    for i in re.findall(r'<marker id="([^"]+)"', sl): sl = sl.replace(f'id="{i}"', f'id="{i}-{n}"').replace(f'url(#{i})', f'url(#{i}-{n})')
+    return sl
+slides[:] = [_own(x) for x in slides]
 # the sponsor's logo, top right on every slide; outside .head and .body, so it stays put when slides change
 slides[:] = [x.replace('<footer class="foot">', '<img class="adobe" src="assets/brand/adobe.png" alt="Adobe"><footer class="foot">', 1) for x in slides]
 assert all('class="adobe"' in x for x in slides)
 # shortcut keys (motion.js): each opens the first slide of an appendix chapter, found by its title, so the keys follow when slides move
 for k, t in {'s': '27 of 30 made a plan. 21 dropped it, and 17 started again.', 'd': 'One skill, and the six kinds of link around it.',
-             'm': 'One lapse, and the reviews start short again.', 'p': 'Every rule narrows the plan. Only the student’s picks can bend.',
+             'm': 'Sometimes Plux answers wrong, and the student must catch it.', 'p': 'Every rule narrows the plan. Only the student’s picks can bend.',
              'e': 'Plux runs as one app, one API and one database, with a single call out.', 'a': 'Eight jobs in the core loop: what ships, and what we tried.'}.items():
     at = [i for i, x in enumerate(slides) if f'>{t}</h1>' in x and 'data-n="A' in x]
     assert len(at) == 1, f'shortcut key {k.upper()}: no single appendix slide is titled "{t}". Update the title here.'
-    slides[at[0]] = slides[at[0]].replace('<section ', f'<section data-key="{k}" ', 1)
+    slides[at[0]] = slides[at[0]].replace(' data-era=', f' data-key="{k}" data-era=', 1)
 slides[0] = slides[0].replace('<img class="adobe"', '<img class="adobe" data-m="rise" data-d="1900"', 1)   # on the cover it rises in with the event logo (opn.py)
 doc = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Plux · Team 5709</title>
 <meta name="viewport" content="width=1920"><link rel="stylesheet" href="assets/deck.css"><link rel="stylesheet" href="assets/eras.css"><link rel="stylesheet" href="assets/fx_loop.css"><link rel="stylesheet" href="assets/fx_next.css"><link rel="stylesheet" href="assets/v3/tokens.css">{V3.CSS}</head>

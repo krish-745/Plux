@@ -198,7 +198,7 @@ def _limits():
 
 BODIES['Three things Plux still gets wrong, and our fix for each.'] = '<div class="s20">' + _limits() + '</div>'
 CLS['Three things Plux still gets wrong, and our fix for each.'] = 'sysa'
-SKIP = {'Three things Plux still gets wrong, and our fix for each.'}   # out of the main deck (team's call); A37 lists every limit. Delete this line to bring it back
+SKIP = {'Three things Plux still gets wrong, and our fix for each.'}   # out of the main deck (team's call); A34 lists every limit. Delete this line to bring it back
 
 
 # ─────────────────────────── North star roll-up (closing slide 21, and A8 deeper) ───────────────────────────
@@ -271,7 +271,7 @@ def _rollup(deep=False):
     o += blocks
     mb = max(lines_y)
     if deep:
-        FEED = [('The proof rule', 'two clean passes, one of them unseen and alone'),
+        FEED = [('The proof rule', 'two clean passes, then one unseen question, alone'),
                 ('The planner and its checker', 'every institute rule, then the student’s free hours'),
                 ('Today', 'one next step that fits tonight’s free time')]
         fy = mb + 150
@@ -337,7 +337,7 @@ def _north():
     feed_img = ['<img src="assets/ui/cards/recursion-proven@2x.png" alt="" style="height:132px">',
                 '<span class="a8-chk">' + ''.join(f'<em>{t}</em>' for t in ('Credits', 'Prerequisites', 'Slots', 'Free hours')) + '</span>',
                 '<img src="assets/ui/today_time@2x.png" alt="" style="width:330px">']
-    feed = [('The proof rule', 'Two clean passes, one of them unseen and alone.'),
+    feed = [('The proof rule', 'Two clean passes, then one unseen question, alone.'),
             ('The planner and its checker', 'Every institute rule first, then the free hours.'),
             ('Today', 'One next step that fits tonight’s free time.')]
     cols = ''

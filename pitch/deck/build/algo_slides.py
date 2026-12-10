@@ -466,7 +466,7 @@ def build(ap, tile, table, statrow):
           'We beat “finished the work” on all four. BKT had fewer of these on two. Replayed logs, not our students.</div>', 'glass', 'flex:1;padding:28px 34px'))
 
     # ── old loop against new, simulated ─────────────────────────────────────
-    ap('Old loop against the new one: proofs as safe, with fewer questions.', tile(
+    ap('Old loop against the new one, both on the old score rule: as safe, with fewer questions.', tile(
         '<div class="label">Simulated: 200 scored learners, 30 days</div>' + table(['Measure', 'Old loop', 'New loop'], [
             ['False proofs (lower is better)', '2.0%', '2.1%'],
             ['Real masters it caught', '89.8%', '90.3%'],
@@ -476,7 +476,7 @@ def build(ap, tile, table, statrow):
             ['Reviews per proven skill', '3.94', '5.26'],
             ['Proofs lost again', '74', '35'],
         ], right=(1, 2))
-        + '<div class="note" style="margin-top:22px">The false-proof ranges overlap, so that row is a tie. The new loop asks for more reviews and loses fewer proofs. A simulator can’t show that real students learn.</div>',
+        + '<div class="note" style="margin-top:22px">The false-proof ranges overlap, so that row is a tie. The new loop asks for more reviews and loses fewer proofs. Both ran the old score rule. The proof rule that ships made more false proofs in simulation (6.0%), but fewer on real students’ answers (3.3% against 7.6%).</div>',
         'glass', 'flex:1;padding:28px 34px'))
 
     # ── provenance ──────────────────────────────────────────────────────────

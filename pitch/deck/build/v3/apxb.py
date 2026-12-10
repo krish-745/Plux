@@ -226,7 +226,7 @@ def s_goals():
     return stage(o + side, quote + note)
 
 
-put('49 of 92 students changed their main goal.', s_goals(), title='49 of 92 students changed their main goal, 22 of them twice.')
+put('49 of 92 students changed their main goal.', s_goals(), title='49 of 92 students changed their main goal, 22 of them twice or more.')
 
 
 def s_week():
@@ -309,7 +309,7 @@ put('The 169 synthetic profiles span thirteen goals.', s_synthetic(), title='Our
 # ═════════════════════════════════════════════════════════════════════════════
 COMP_COLS = ['Plans from your goal', 'Saves the plan', 'Knows your college', 'Re-plans after a miss', 'Proves each skill', 'Help is free', 'Shows sources']
 COMP = [  # Y yes · P partly · N no · '' = no note
-    ('Adobe Learning Manager', 'Y', '', 'P', 'N', '', 'N', 'Y'), ('StudyFetch', 'Y', '', '', '', '', 'N', ''),
+    ('Adobe Learning Manager', 'Y', 'Y', 'P', 'N', '', 'N', 'Y'), ('StudyFetch', 'Y', '', '', '', '', 'N', ''),
     ('Educative', 'Y', 'N', '', '', '', 'N', ''), ('DataCamp', 'Y', 'N', 'N', 'N', '', 'N', ''),
     ('StudySmarter', '', '', '', '', '', 'N', ''), ('Wondering', '', '', 'N', 'N', '', 'N', ''),
     ('NotebookLM', 'N', '', 'N', '', '', '', 'Y'), ('ChatGPT', '', '', 'N', '', '', '', ''),
@@ -321,11 +321,11 @@ def _mark(v, x, y, us=False):
     if v == 'Y': return dot(x, y, 11, 'f-ink')
     if v == 'P': return dot(x, y, 11, 'f-ink-o') + f'<path d="M{x} {y - 11} a11 11 0 0 1 0 22 z" class="f-ink"/>'
     if v == 'N': return f'<circle cx="{x}" cy="{y}" r="10" class="s-bad" style="stroke-width:3"/>'
-    return ln(x - 6, y, x + 6, y, 's-guide')
+    return ln(x - 6, y, x + 6, y, 's-axis')
 
 
 def s_rivals():
-    cx0, cw, y0, rh = 340, 96, 120, 48
+    cx0, cw, y0, rh = 340, 96, 148, 46   # room above for the slanted heads, clear of the title
     o, html = '', ''
     for j, c in enumerate(COMP_COLS):   # column heads at an angle, so they stay large
         x = cx0 + j * cw
@@ -342,14 +342,14 @@ def s_rivals():
     ly = yp + 64
     o += g(dot(60, ly, 9, 'f-ink') + t(78, ly + 7, 'yes', 'a-xs') + dot(150, ly, 9, 'f-ink-o') + f'<path d="M150 {ly - 9} a9 9 0 0 1 0 18 z" class="f-ink"/>'
            + t(168, ly + 7, 'partly', 'a-xs') + f'<circle cx="260" cy="{ly}" r="8" class="s-bad" style="stroke-width:3"/>' + t(278, ly + 7, 'no', 'a-xs')
-           + ln(338, ly, 350, ly, 's-guide') + t(362, ly + 7, 'no note, so no guess', 'a-xs'), M('fade'))
-    ins = ('<p class="hot"><strong>None of them re-plans after a miss and tells you why.</strong></p>'
-           '<p class="hot"><strong>None of them plans from your college’s own rules:</strong> its courses, prerequisites and credit caps.</p>'
+           + ln(338, ly, 350, ly, 's-axis') + t(362, ly + 7, 'no note, so no guess', 'a-xs'), M('fade'))
+    ins = ('<p class="hot"><strong>We found none that re-plans after a miss and tells you why.</strong></p>'
+           '<p class="hot"><strong>We found none that plans from your college’s own rules:</strong> its courses, prerequisites and credit caps.</p>'
            '<p><strong>Six of the ten</strong> put help behind a paywall or charge points for it.</p>'
-           '<p>Where there is a plan, it is often <strong>a chat reply that isn’t saved.</strong></p>'
-           '<p><strong>Only Khan Academy</strong> proves skills one by one, and it isn’t tied to a degree.</p>')
+           '<p>In Educative and DataCamp, the plan is <strong>a chat reply that isn’t saved.</strong></p>'
+           '<p><strong>Khan Academy</strong> does prove skills one by one, but it isn’t tied to a degree.</p>')
     html += box(1080, 40, 590, '<div class="lbl-eyebrow" style="margin-bottom:22px">What the grid says</div>' + ins, 'ab-insight', '', M('rise', step=2))
-    html += box(1080, 650, 590, 'From our own hands-on notes on each product. Plux is a prototype on one college’s data.', 'ab-cap', '', M('fade', step=2))
+    html += box(1080, 650, 590, 'From our own notes on each product. Plux is a prototype on one college’s data.', 'ab-cap', '', M('fade', step=2))
     return stage(o, html)
 
 
@@ -391,7 +391,7 @@ def s_axes():
     return stage(o, html)
 
 
-add_after('The 169 synthetic profiles span thirteen goals.', 'We checked ten rivals. None plans from the college’s rules.', s_rivals())
+add_after('The 169 synthetic profiles span thirteen goals.', 'We checked ten rivals and found none that plans from the college’s rules.', s_rivals())
 add_after('The 169 synthetic profiles span thirteen goals.', 'The closest rival plans for employees. Plux plans a degree.', s_axes())
 
 
@@ -444,7 +444,7 @@ def s_lapse():
                 I = max(b - a, (days[k] - days[k - 1]) * 2.6)
             pts = [(a + i * (b - a) / 60) for i in range(61)]
             seg = ' L'.join(f'{sx(d):.1f} {sy(_recall(d - a, I)):.1f}' for d in pts)
-            path += f' M{sx(a):.1f} {sy(1):.1f} L{seg}'
+            path += f'{" L" if k else "M"}{sx(a):.1f} {sy(1):.1f} L{seg}'   # one joined line: each review lifts it back to 100%
         o += g(f'<path d="{path}" class="s-acc" style="stroke-width:3.5"/>', M('draw', step=step))
         for r in reviews:
             cls = 'f-bad' if again is not None and r == again else 'f-ink'
@@ -930,7 +930,7 @@ def s_memory():
                   r"D' = 0.01\,D_0 + 0.99\,\big(D - w_6\,(g-3)(10-D)/9\big)"], 930, 0, 766, 22)
     html += words(['FSRS-7: 34 weights, checked line by line against the reference. The card starts when the skill is proven.', 'Every answer updates the card, same-day ones too. Wrong is Again, right with a hint or slow is Hard, else Good.'], 930, 470, 766, 'sm')
     sx2 = scale(.53, .66, 300, 1600)
-    yy = 640
+    yy = 668
     o += g(ln(300, yy, 1600, yy, 's-axis') + t(280, yy + 7, 'Log loss, 12,345 real reviews', 'a-xs', 'end')
            + ''.join(dot(sx2(v), yy, 11 if k == 0 else 8, c) + t(sx2(v), yy - 22 if k != 1 else yy + 38, f'{lab} {v:.4f}', 'a-xs2 a-num ' + ('a-acc' if k == 0 else ''), 'middle')
                      for k, (lab, v, c) in enumerate([('ours', .5508, 'f-acc'), ('flat guess', .5442, 'f-ref'), ('FSRS-6', .5996, 'f-mute'), ('old fixed steps', .6450, 'f-mute')])), M('rise', step=2))
@@ -1013,8 +1013,8 @@ def s_warm():
     o += g(ln(x0, yb, x1, yb, 's-axis') + t(x1, yb + 34, 'the student’s starting level on the new skill', 'a-xs', 'end'), M('fade'))
     srcs = [(0.9, 0.87, 'a grade of 85%'), (0.3, 1.0, 'a passed core course'), (-0.2, 1.2, 'a tested prerequisite')]
     for k, (m, sd, lab) in enumerate(srcs):
-        o += g(bump(m, sd, 's-dash') + t(sx(m), yb - 130 - k * 26, lab, 'a-xs2', 'middle'), M('draw', d=150 * k))
-    o += g(bump(0.45, 0.6, 's-acc', 1.25) + t(sx(0.45), yb - 230, 'combined: surer, never below the 0.35 floor', 'a-lab a-acc', 'middle'), M('draw', step=1))
+        o += g(bump(m, sd, 's-dash') + t(sx(m), yb - 168 - k * 26, lab, 'a-xs2', 'middle'), M('draw', d=150 * k))
+    o += g(bump(0.45, 0.6, 's-acc', 1.25) + t(sx(0.45), yb - 264, 'combined: surer, never below the 0.35 floor', 'a-lab a-acc', 'middle'), M('draw', step=1))
     html += texm(['#each source gives a pull and a strength',
                   r'r = \theta - b_{\text{ref}}, \qquad \text{population } \mathcal{N}(0,1)',
                   r'\text{grade: } z = \operatorname{clip}\!\big((g - 0.70)/0.15,\ \pm 2.5\big), \quad m = 0.5\,z',
@@ -1140,7 +1140,7 @@ def s_anchor():
             ('No anchor', .4342, 'ink'), ('True difficulty, for reference', .4292, 'ref')]
     o = t(40, 24, 'Error on new questions, lower is better', 'lbl-eyebrow')
     o += dotplot(rows, .42, .55, 560, 1100, 84, 70, fmt='{:.4f}', ticks=(.42, .46, .50, .54))
-    html = words(['<strong>No anchor scores a little better, but the scale can drift</strong> as the bank grows. Anchoring keeps it fixed. With tuned settings: 0.4239 anchored, 0.4190 not.',
+    html = words(['<strong>No anchor scores a little better, but the scale can drift</strong> as the bank grows. Anchoring keeps it fixed. With tuned settings: 0.4239 anchored, 0.4190 not. The finished code re-ran at 0.4398.',
                   'The old code anchored only tonight’s questions, which erased what each question had learned.'], 1200, 70, 480, 'sm')
     tried = [('Shrunk pass rate', 'Brier 0.2024'), ('Joint 1PL fit, anchored', '0.2019'), ('3PL fit', '0.2085'), ('Feature prior for new questions', '0.1426 vs 0.1669'), ('Background re-fit, simulated', 'RMSE 0.839 → 0.281')]
     o += t(1200, 420, 'Also tried', 'lbl-eyebrow')

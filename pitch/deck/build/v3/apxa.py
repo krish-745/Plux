@@ -164,7 +164,7 @@ def a9():
     b2.append(ic('notes', NX + 24, NY + 24, 28))
     b2.append(t(NX + 66, NY + 47, 'Class notes, page 14', 'ax-h4'))
     b2.append(t(NX + 66, NY + 82, 'cited to the page', 'ax-s'))
-    b2.append(p(f'M{NX + 230} {NY - 40} C {NX + 230} 520, {SX + SW - 50} 500, {SX + SW - 60} {SY + SH + 4}', 'ax-wire ax-w8', 'marker-end="url(#ax-tip)"'))
+    b2.append(p(f'M{NX + 230} {NY} C {NX + 230} 520, {SX + SW - 50} 500, {SX + SW - 60} {SY + SH + 4}', 'ax-wire ax-w8', 'marker-end="url(#ax-tip)"'))
     b2.append(t(NX + 250, 534, 'covers', 'ax-edge'))
     b2.append(t(NX + 330, 534, '0.8', 'ax-wt'))
     # the two weight rules, under the goal
@@ -176,12 +176,12 @@ def a9():
 
 # A10 · seven graphs: a bar table, one scale per column, so the sizes read at a glance.
 T_A10 = 'Seven graphs, one per world a student might aim for.'
-GRAPHS = [('Computer Science', 1820, 10165, 2069, 59484), ('Economics', 1091, 1290, 596, 5170), ('Mechanical', 1019, 1580, 2706, 8832),
+GRAPHS = [('Computer Science', 1820, 10165, 2069, 59596), ('Economics', 1091, 1290, 596, 5170), ('Mechanical', 1019, 1580, 2706, 8832),
           ('Common', 412, 3316, 1785, 8216), ('Design', 83, 620, 5, 2789), ('Civil services', 80, 221, 37, 1970), ('Founder', 72, 542, 0, 2005)]
 
 
 def a10():
-    cols = [('SKILLS', 1, 1820), ('QUESTIONS', 2, 10165), ('NOTES', 3, 2706), ('LINKS', 4, 59484)]
+    cols = [('SKILLS', 1, 1820), ('QUESTIONS', 2, 10165), ('NOTES', 3, 2706), ('LINKS', 4, 59596)]
     X0, CW, Y0, RH = 300, 330, 70, 82
     o = [t(X0 + i * (CW + 20), 30, c[0], 'lbl-eyebrow') for i, c in enumerate(cols)]
     rows = []
@@ -204,7 +204,7 @@ def a10():
 
 # A11 · three gates. Each gate checks a different slice of the bank; the stream is drawn through all three.
 T_A11 = 'Three gates every question passes before a student sees it.'
-N_A11 = 'Three gates check every question before a student sees it.'
+N_A11 = 'Three gates check our questions before a student sees them.'
 
 
 def a11():
@@ -243,7 +243,7 @@ def a11():
 
 
 # A12 · checked share by where a question came from: square area = how many, fill = how many are checked.
-T_A12 = 'Generated questions are almost all checked; past papers lag.'
+T_A12 = 'Machines check generated keys; past papers need a person.'
 
 
 def a12():
@@ -265,8 +265,8 @@ def a12():
         o.append(g(blk))
         x += max(s, 200) + 60
     o.append(g([p('M658 296 C 658 220, 760 170, 980 170', 'ax-wire ax-acc-w', 'marker-start="url(#ax-tip-a)"'),
-                tl(996, 160, ['Past papers are the gap:', 'about 1 in 10 keys checked.', 'They are next.'], 'ax-callout', 'start', 34)], step=1))
-    o.append(t(0, 30, 'SQUARE SIZE = HOW MANY QUESTIONS · FILLED = KEY CHECKED', 'lbl-eyebrow'))
+                tl(996, 160, ['Machines checked only 1 in 10', 'past-paper keys. A person then read', 'all 6,166 keys still unchecked.'], 'ax-callout', 'start', 34)], step=1))
+    o.append(t(0, 30, 'SQUARE SIZE = HOW MANY QUESTIONS · FILLED = KEY CHECKED BY A MACHINE', 'lbl-eyebrow'))
     return stage(''.join(o))
 
 
@@ -285,7 +285,7 @@ def a13():
                        ('Past-paper keys verified', 96.9, '1,218 of 1,257'), ('No exact duplicate', 99.6, '17,081 of 17,147'),
                        ('Reworded copies caught', 70, '7 of 10', 1), ('Have a hint', 99.1, '16,994 of 17,147'),
                        ('Stored answer present', 86.6, '14,851 of 17,147'), ('Goal skills with practice', 98.1, '1,727 of 1,760'),
-                       ('Keys a person read', 34.9, '5,992 of 17,147')]),
+                       ('Keys a person confirmed', 34.9, '5,992 of 17,147')]),
     ]
     o = []
     def col(x, y, items, w):
@@ -749,10 +749,10 @@ N_SCALE = 'On paper, 8 model slots serve about 700 active students. We haven’t
 
 def scale():
     o = []
-    rows = [(r'1{,}000\ \text{students} \times 20\ \text{turns a day} \times 3\ \text{model calls} = 60{,}000\ \text{calls a day}', 'MEASURED INPUTS'),
+    rows = [(r'1{,}000\ \text{students} \times 20\ \text{turns a day} \times 3\ \text{model calls} = 60{,}000\ \text{calls a day}', 'ASSUMED USE'),
             (r'\frac{60{,}000\ \text{calls}}{\text{a 3-hour peak}} \approx 5.6\ \text{calls a second}', 'THE BUSIEST HOURS'),
             (r'5.6\ \text{a second} \times {\sim}2\ \text{s a call} \approx 11\ \text{calls in flight}', 'THE 2 S IS ASSUMED'),
-            (r'1{,}000\ \text{students} \times \frac{8\ \text{slots}}{11\ \text{in flight}} \approx 700\ \text{active students at once}', 'SO 8 SLOTS COVER')]
+            (r'1{,}000\ \text{students} \times \frac{8\ \text{slots}}{11\ \text{in flight}} \approx 700\ \text{active students a day}', 'SO 8 SLOTS COVER')]
     for k, (src, lab) in enumerate(rows):
         y = 10 + k * 168
         o.append(g([t(0, y + 22, lab, 'lbl-eyebrow'), mx(0, y + 40, 1180, 110, tex(src, True), 34, 'ax-acc' if k == 3 else '')], step=k if k else None))
@@ -763,7 +763,7 @@ def scale():
         C += [ic(icn, 1260, y, 26), t(1302, y + 21, lab, 'ax-l')]
     C += [t(1260, 470, 'All state is in Postgres,', 'ax-l'), t(1260, 500, 'so any API process can', 'ax-l'), t(1260, 530, 'serve any turn.', 'ax-l')]
     o.append(g(C))
-    o.append(g([t(1260, 620, 'NEXT LEVERS', 'lbl-eyebrow'), tl(1260, 656, ['more slots, a second provider,', 'an index when it’s needed'], 'ax-s', 'start', 26)], step=3))
+    o.append(g([t(1260, 620, 'NEXT LEVERS', 'lbl-eyebrow'), tl(1260, 656, ['a higher daily call cap, more slots,', 'a second provider'], 'ax-s', 'start', 26)], step=3))
     return stage(''.join(o))
 
 
@@ -947,7 +947,7 @@ T_A42 = 'Every known limit, with its number.'
 
 def limits():
     cols = [('PLANNER', [('3', 'students in the run of|Adobe’s cases, all synthetic'), ('0', 'real students taught|and then tested')]),
-            ('DATA', [('306 of 3,268', 'past-paper keys checked'), ('1,141', 'past papers with no exam year'), ('205 of 321', 'sources proprietary|or of unknown licence')]),
+            ('DATA', [('306 of 3,268', 'past-paper keys|checked by a machine'), ('1,141', 'past papers with no exam year'), ('205 of 321', 'sources proprietary|or of unknown licence')]),
             ('ENGINE', [('0.539 vs 0.540', 'day-one picker vs chance'), ('0.551 vs 0.544', 'memory model vs a flat|guess, on public data'), ('1', 'public dataset behind the|predictor and review timing')]),
             ('RUNTIME', [('15.2 s', 'slowest real turn,|past the 12 s cut-off'), ('27 of 117', 'false claims caught when the|wording varies; target 95%'), ('0', 'load tests run'), ('~2 s', 'of quiet before a spoken reply')])]
     o, CW = [], 424
@@ -996,7 +996,7 @@ T_A50 = 'An admin edit re-plans affected students at once, logged.'
 def admin():
     o = [t(0, 22, 'REAL PRODUCT · ONE OF ADOBE’S EIGHT CASES, SAVED', 'lbl-eyebrow'),
          g(f'<image href="assets/v3/apxa/admin_case@2x.png" x="-12" y="40" width="984" height="504.5"/>', m='place')]
-    N = [t(1060, 22, 'MEASURED', 'lbl-eyebrow'),
+    N = [t(1060, 22, 'MEASURED ON AN EARLIER BUILD', 'lbl-eyebrow'),
          t(1060, 110, '343 ms', 'ax-big ax-acc'), t(1060, 148, 'median week re-plan', 'ax-l'), t(1060, 176, '436 ms for 95 in 100 · 1,142 re-plans', 'ax-s'),
          t(1060, 290, '1.39 s', 'ax-big'), t(1060, 328, 'median goal switch', 'ax-l'),
          t(1060, 450, '1 row', 'ax-big'), t(1060, 488, 'in the edit log for every change', 'ax-l'), t(1060, 516, 'A bad value is refused and put back.', 'ax-s')]

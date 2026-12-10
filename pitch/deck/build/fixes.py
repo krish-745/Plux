@@ -20,7 +20,7 @@ TITLES = {
     'Three things Plux still gets wrong, and what we do about each.': 'Three things Plux still gets wrong, and our fix for each.',
     'Interviews: 27 of 30 made a plan. 21 dropped it, 17 restarted.': '27 of 30 made a plan. 21 dropped it, 17 restarted.',
     'Goals move: 49 of 92 changed their main goal, 22 of them twice or more.': '49 of 92 students changed their main goal.',
-    'Generated questions are almost all checked. Past papers are the gap.': 'Generated questions are almost all checked; past papers lag.',
+    'Generated questions are almost all checked. Past papers are the gap.': 'Machines check generated keys; past papers need a person.',
     'Transcript reading holds up until the photo is badly blurred.': 'Transcript reading holds up until a photo is badly blurred.',
     'FSRS-7 beats FSRS-6 by 0.031 log loss, and our old ladder by 0.094.': 'FSRS-7 beats FSRS-6 by 0.031, and our old ladder by 0.094.',
     'The nightly refit only ships weights that beat the current ones on held-out reviews.': 'Nightly refits ship only if they beat the current weights.',

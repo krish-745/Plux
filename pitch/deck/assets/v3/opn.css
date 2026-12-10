@@ -1,7 +1,8 @@
 /* v3 Lane D (opn): the cover and the thesis. Colours from tokens only (cards are the product's own captures). */
 
 /* ───────── cover: the wall of chalk cards, one proven card lifted out of its slot ───────── */
-.opn.opn-cover::after { display: none; }
+.opn.opn-cover::after { opacity: 0; }
+.opn.opn-cover.is-leaving::after { opacity: 1; transition: opacity 120ms linear; }   /* the cover's own shade leaves with its content: the usual one takes over, so the sky never flashes bright */
 .opn.opn-cover .foot { display: none; }
 .opn .cv { position: absolute; inset: 0; overflow: hidden; }
 .opn .cv::before { content: ''; position: absolute; inset: 0; pointer-events: none;
