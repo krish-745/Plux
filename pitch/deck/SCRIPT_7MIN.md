@@ -20,8 +20,8 @@ The rules behind it are in PRESENTING.md.
 | 2 | Each of these students wants what their branch doesn’t teach. | 0:33–0:47 | S1 |  |
 | 3 | 64 of 92 survey respondents dropped a study plan. | 0:47–1:04 | S1 | two out of three |
 | 4 | AI chat, YouTube and textbooks don’t know the institute. | 1:04–1:19 | S1 |  |
-| 5 | Marksheets show what students studied, but nobody checks what they know. | 1:19–1:34 | S1 |  |
-| 6 | We checked ten rivals and found none that plans from the college’s rules. | 1:34–1:42 | S1 |  |
+| 5 | We checked ten rivals and found none that plans from the college’s rules. | 1:19–1:27 | S1 |  |
+| 6 | Marksheets show what students studied, but nobody checks what they know. | 1:27–1:42 | S1 |  |
 | 7 | Plux updates one plan at four speeds. | 1:42–1:53 | S2 |  |
 | 8 | Today shows one next step that fits tonight’s free time. | 1:53–2:09 | S2 | one step |
 | 9 | A proof can get stronger. It can also lapse. | 2:09–2:24 | S2 |  |
@@ -90,21 +90,23 @@ The rules behind it are in PRESENTING.md.
 
 **Do:** One sweep across the tool circles, then rest your hand on the nested circles.
 
-### 5 · Marksheets show what students studied, but nobody checks what they know.
-**S1**
-
-**On screen:** A grade sheet, and a question mark beside every skill.
-
-**Say:** That’s the real gap. A marksheet says you got an AA in data structures. It can’t say if you can still build a search tree tonight. Every plan a student makes sits on that guess.
-
-### 6 · We checked ten rivals and found none that plans from the college’s rules.
+### 5 · We checked ten rivals and found none that plans from the college’s rules.
 **S1**
 
 **On screen:** Ten products against seven things a student needs; Plux on the last row.
 
-**Say:** We checked ten rivals and found none that plans from a college’s own rules. So we built one.
+**Say:** We checked ten rivals and found none that plans from a college’s own rules.
 
-**Do:** One sweep down to the Plux row. Turn to S2 on the last line.
+**Do:** One sweep down to the Plux row.
+
+### 6 · Marksheets show what students studied, but nobody checks what they know.
+**S1**
+
+**On screen:** A grade sheet, and a question mark beside every skill.
+
+**Say:** That’s the real gap. A marksheet says you got an AA in data structures. It can’t say if you can still build a search tree tonight. Every plan a student makes sits on that guess. So we built one.
+
+**Do:** Turn to S2 on the last line.
 
 ### 7 · Plux updates one plan at four speeds.
 **S2**
