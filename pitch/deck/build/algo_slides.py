@@ -322,9 +322,9 @@ def build(ap, tile, table, statrow):
             ['Finished the work', '0.711', '7.1%', '87.9%'],
         ], us=0, right=(1, 2, 3)), 'glass dense', 'flex:1;padding:18px 32px'))
 
-    # ── how "about 90%" (slides 7 and 29) is calculated ─────────────────────
+    # ── how "about 90%" (slides [[S:Plux updates one plan]] and [[S:Plux’s north star]]) is calculated ─────────────────────
     ap('How “about 90%” is calculated: share right on the next three new questions after a badge.', tile(
-        '<div class="label">Slides 7 and 29 say “about 90% right on questions they’d never seen”. It is 0.899 [0.895, 0.904] here.</div>' + table(
+        '<div class="label">Slides [[S:Plux updates one plan]] and [[S:Plux’s north star]] say “about 90% right on questions they’d never seen”. It is 0.899 [0.895, 0.904] here.</div>' + table(
             ['Step', 'What we did'], [
                 ['1 · Data', 'One public databases course (DBE-KT22): 1,261 students, 212 questions, first tries only. Logs replayed answer by answer; not our users'],
                 ['2 · Badge', 'Plux’s rule replayed on every (student, skill) stream: belief 0.80 or more, two clean passes on two questions, then one fresh question alone. 9,839 badges'],
@@ -478,12 +478,12 @@ def build(ap, tile, table, statrow):
                 ['English test prep, 509', '10.4% · 7%', '21.9% · 85%', '19.1% · 71%', '10.7% · 10%']], right=(1, 2, 3, 4))
         + '<div class="note" style="margin-top:22px">“Looks false”: after the proof, the student got under half of the next 3 new questions right. '
           'We beat “finished the work” on all four. BKT had fewer of these on two. Replayed logs, not our students. '
-          'Slide 14 calls these “badges that broke”. “Finished the work” means answering as many questions as the median student did.</div>', 'glass', 'flex:1;padding:28px 34px'))
+          'Slide [[S:Plux’s proof predicts]] calls these “badges that broke”. “Finished the work” means answering as many questions as the median student did.</div>', 'glass', 'flex:1;padding:28px 34px'))
 
-    # ── the later graded test (slide 14, top chart) ─────────────────────────
+    # ── the later graded test (slide [[S:Plux’s proof predicts]], top chart) ─────────────────────────
     ap('On the programming course’s own topic tests, our score ranks students best of four rules.', tile(
         '<div class="label">First programming course · 748 students · 3,491 student-topic pairs · pass = 70% or more on the class’s topic test</div>' + table(
-            ['Name on slide 14', 'What the rule is', 'Ranks who passes', 'False proofs on the test', 'Pairs proven'], [
+            ['Name on slide [[S:Plux’s proof predicts]]', 'What the rule is', 'Ranks who passes', 'False proofs on the test', 'Pairs proven'], [
                 ['Textbook rule', 'BKT, proven at P(known) 0.95 or more', '0.554', '17.1%', '33.5%'],
                 ['70% right after 3 answers', 'The brief’s example bar: 70% right, at least 3 answers', '0.558', '18.4%', '51.4%'],
                 ['Our first rule', 'The old score rule (Elo, bar 0.75)', '0.571', '17.8%', '49.5%'],
@@ -496,8 +496,8 @@ def build(ap, tile, table, statrow):
           'On pass or fail, “finished the work” made fewer false proofs on this test (14.9% against 16.5%). Our win here is ranking, not pass or fail. Replayed logs from a public course, four semesters.</div>',
         'glass', 'flex:1;padding:28px 34px'))
 
-    # ── how slide 14's numbers are calculated ───────────────────────────────
-    ap('How slide 14’s numbers are calculated: ROC AUC within each topic, and badges that broke.', tile(
+    # ── how slide [[S:Plux’s proof predicts]]'s numbers are calculated ───────────────────────────────
+    ap('How slide [[S:Plux’s proof predicts]]’s numbers are calculated: ROC AUC within each topic, and badges that broke.', tile(
         '<div class="label">Top chart: ROC AUC of each rule’s score against the later test (0.554, 0.558, 0.571, 0.636)</div>' + table(
             ['Step', 'What we did'], [
                 ['1 · Data', 'First programming course, 4 semesters, 30 classes. 748 students who practised and sat a topic test: 3,491 (student, topic) pairs'],

@@ -270,6 +270,68 @@ def a12():
     return stage(''.join(o))
 
 
+# A12b · where the 17,147 questions come from: five sources, each a row with its count, its method and a bar to scale.
+N_MADE = 'Code writes 64% of the questions; the rest come from the institute’s papers and notes.'
+
+
+def made():
+    rows = [('Written by our code', 10981, ['A generator per question family writes each question in our own words,',
+                                            'computes its key, and makes easy, medium and hard versions of each skill.']),
+            ('Past exam papers', 3268, ['Scanned papers are read by OCR, cleaned of personal details and split into',
+                                        'questions. An AI model tags each to its skills and writes a worked solution.']),
+            ('From our notes', 1635, ['An AI model writes one objective question per note, linked to that note,',
+                                      'and solves its own key twice before it is kept.']),
+            ('Assignments', 756, ['Course assignment sheets, through the same steps as past papers.']),
+            ('Tutorials', 507, ['Course tutorial sheets, through the same steps as past papers.'])]
+    o = [t(0, 26, 'WHERE EACH QUESTION COMES FROM', 'lbl-eyebrow'), t(W, 26, 'BAR = HOW MANY QUESTIONS', 'lbl-eyebrow', 'end')]
+    y, BX, BW = 56, 1330, 366
+    for i, (lab, n, how) in enumerate(rows):
+        h = 104 if len(how) > 1 else 74
+        blk = [t(0, y + 38, f'{n:,}', 'ax-num' + (' ax-acc' if i == 0 else '')), t(0, y + 72, lab, 'ax-h4'),
+               tl(300, y + 34, how, 'ax-l', 'start', 32),
+               r(BX, y + 22, max(BW * n / 10981, 6), 26, 'ax-bar' + (' ax-bar-acc' if i == 0 else ''), 6, FBL + ' data-m="grow"')]
+        o.append(g(blk))
+        y += h + 14
+        o.append(ln(0, y - 7, W, y - 7))
+    o.append(g([t(0, y + 44, 'EVERY QUESTION CARRIES', 'lbl-eyebrow'),
+                t(0, y + 84, 'the skills it tests, with weights · a difficulty from 4 to 16 on a four-part rubric · where it came from', 'ax-l'),
+                t(0, y + 118, 'Almost all also carry a hint (99.1%), and most a stored worked answer (86.6%).', 'ax-l'),
+                t(W, y + 84, '17,147', 'ax-big-s ax-acc', 'end')], m='fade'))
+    return stage(''.join(o))
+
+
+# A12c · how the keys are checked: four checks down the left, what they add up to on the right.
+N_CHECKED = 'Each key faces up to four checks; 99% are confirmed by a machine or a person.'
+
+
+def checked():
+    checks = [('1', 'Is it a proper question?', 'Its shape, four different options, one right answer.', '15,544', 'pass', '1,603', 'sent back'),
+              ('2', 'Does code get the same answer twice?', 'Generated keys are worked out a second, separate way.', '10,334', 'recomputed', '647', 'no receipt'),
+              ('3', 'Do two blind AI solvers agree?', 'Two models solve it without seeing the key.', '2,449', 'agree', '12', 'to a person'),
+              ('4', 'Has a person read the key?', 'A team member read the key and confirmed it.', '5,992', 'read', '', '')]
+    o = [t(0, 26, 'THE CHECKS', 'lbl-eyebrow')]
+    y = 52
+    for k, q, how, n, nl, f, fl in checks:
+        blk = [ci(26, y + 50, 26, 'ax-ghost'), t(26, y + 59, k, 'ax-h3', 'middle'),
+               t(76, y + 44, q, 'ax-h3'), t(76, y + 80, how, 'ax-l'),
+               t(940, y + 50, n, 'ax-num', 'end'), t(952, y + 50, nl, 'ax-l')]
+        if f:
+            blk += [t(940, y + 86, f, 'ax-num-s ax-bad', 'end'), t(952, y + 86, fl, 'ax-s')]
+        o.append(g(blk))
+        y += 132
+        o.append(ln(0, y - 14, 1080, y - 14))
+    X = 1160
+    res = [r(X, 52, W - X, 528, 'ax-stock', 18),
+           t(X + 36, 104, 'WHAT IT ADDS UP TO', 'lbl-eyebrow'),
+           t(X + 36, 184, '12,772', 'ax-big-s'), t(X + 36, 218, 'keys checked by a machine', 'ax-l'),
+           t(X + 36, 312, '16,973', 'ax-big-s ax-acc'), tl(X + 36, 346, ['of 17,147 (99.0%) confirmed by', 'a machine or a person'], 'ax-l', 'start', 30),
+           t(X + 36, 472, '174', 'ax-big-s ax-bad'), t(X + 36, 506, 'not yet confirmed', 'ax-l')]
+    o.append(g(res, step=1))
+    o.append(g([t(0, 640, 'ALSO TESTED', 'lbl-eyebrow'),
+                t(0, 680, '99.6% have no exact duplicate · 7 of 10 reworded copies caught in a test · 99.1% have a hint', 'ax-l')], m='fade'))
+    return stage(''.join(o))
+
+
 # A13 · all 21 data tests, grouped by what they test, each one a meter. Weak spots in brick.
 T_A13 = 'Data quality, test by test.'
 N_A13 = 'All 21 data tests, with the three weak spots named.'
@@ -1080,7 +1142,8 @@ TITLES = {T_A9: N_A9, T_A11: N_A11, T_A13: N_A13, T_A33: N_SYS, T_A35: N_RET, T_
 CLS = {k: 'apxa' for k in BODIES}
 TRACK = {}
 _new = lambda title, body: {'title': title, 'body': body, 'cls': 'appx apxa', 'appx': True}
-AFTER = {T_A15: [_new(N_PIPE, pipe())],
+AFTER = {T_A12: [_new(N_MADE, made()), _new(N_CHECKED, checked())],
+         T_A15: [_new(N_PIPE, pipe())],
          T_A33: [_new(N_TURN, turn()), _new(N_CTX, context()), _new(N_TOOLS, tools())],
          T_A35: [_new(N_CITE, cites())],
          T_A37: [_new(N_SCALE, scale())],

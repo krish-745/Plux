@@ -175,9 +175,7 @@ slide(f'''<div class="row grow" style="gap:90px">
   </div></div>''', title='Students patch plans together from AI chat, YouTube and seniors’ notes; none of it knows the institute.',
       src=SURVEY + ' · students using each tool, of 92')
 
-slide(f'''<div class="col grow" style="justify-content:center">
-  <div class="display" style="font-size:112px;line-height:1.02;letter-spacing:-0.035em;max-width:1350px">Marksheets show what students studied,<br><span class="amber-t">but nobody checks what they know.</span></div>
-  {mascot(380, 'host')}</div>''', cls='deep', key='@thesis')
+# the marksheet thesis slide ('@thesis', build/v3/opn.py) is out of the talk: the rivals slide leads into the four speeds
 
 # ───────────────────────────────── NOW ─────────────────────────────────
 ERA = 'now'
@@ -397,9 +395,9 @@ ap('Every decision a measurement changed.', tile(table(['What we believed → wh
     [swap('A graph database for the graph', 'Recursive SQL'), '23.8 ms vs 0.7 ms in plain SQL, both 30 / 30'],
     [swap('Full-size embeddings', '768 dims, a quarter of the storage'), 'Same note recall at 768 dims as 3,072']]), style='flex:1'))
 
-# slide 16, panel by panel: every number on it, where it comes from, and the slide with the detail
-ap('Slide 16, panel by panel: each number, its data and its detail slide.', tile(table(
-    ['Question on slide 16', 'First idea → now', 'Error, first → now', 'Change', 'Detail'], [
+# slide [[S:We tested our first ideas]], panel by panel: every number on it, where it comes from, and the slide with the detail
+ap('Slide [[S:We tested our first ideas]], panel by panel: each number, its data and its detail slide.', tile(table(
+    ['Question on slide [[S:We tested our first ideas]]', 'First idea → now', 'Error, first → now', 'Change', 'Detail'], [
     ['When should a student revise?', 'Same gaps for everyone: a fixed ladder of 1, 3, 7, 14, 30, 60, 120 days → gaps that fit each student’s memory (FSRS-7, every answer)',
      '0.6450 → 0.5508', '14.6% less (shown as 15%). The ladder came last of 8 schedulers', '12,345 later-day reviews · [[A:Review schedulers we tried]]'],
     ['Which question comes next?', 'Swap models midway: an LKT opener that hands over to the ability model when unsure → the ability model from the first answer',
@@ -413,7 +411,7 @@ ap('Slide 16, panel by panel: each number, its data and its detail slide.', tile
       'With no anchor at all, difficulty scores 0.4342, a little better; we anchor so the scale can’t drift as the bank grows ([[A:Anchoring the whole question bank]]). That slide’s chart shows 0.4378 for the offline test; 0.4398 is the finished code’s re-run.</div>',
     'glass', 'flex:1;padding:28px 34px'))
 
-ap('How slide 16’s numbers are calculated: log loss, the data, the splits and the intervals.', tile(
+ap('How slide [[S:We tested our first ideas]]’s numbers are calculated: log loss, the data, the splits and the intervals.', tile(
     '<div class="label">Log loss = −(1/N) Σ [ y·ln p + (1 − y)·ln(1 − p) ] · p = predicted chance of a right answer, y = 1 if right · 0 is perfect, lower is better</div>' + table(
     ['Panel', 'What is predicted, and on what', 'How it is held out', 'How sure'], [
     ['Revise · 0.6450 → 0.5508', 'Chance the student remembers, at each review on a later day. 1,261 students, 158,389 answers, 10,498 cards seen on 2+ days: 12,345 review predictions',
@@ -601,7 +599,7 @@ def _steps(label, rows, notes):
                 + ''.join(f'<div class="note" style="margin-top:{18 if i == 0 else 12}px">{n}</div>' for i, n in enumerate(notes)),
                 'glass', 'flex:1;padding:26px 34px')
 
-ap('The card’s states and the proof words on slides 9, 13 and 24, defined.', _steps(
+ap('The card’s states and the proof words on slides [[S:A proof can get stronger]], [[S:A skill counts as proven]] and [[S:A skill is proven by a fresh]], defined.', _steps(
     'Each skill has one card. These are the rules in the code, word for word in meaning', [
     ['Not started · In progress', 'No answers yet · answers recorded but not proven (also where a lapsed skill goes back to)'],
     ['Clean pass', 'A practice question right on the first try: one attempt, no hint, answer not revealed, no notes opened first, and the first time the student sees it'],
@@ -611,9 +609,9 @@ ap('The card’s states and the proof words on slides 9, 13 and 24, defined.', _
     ['Advanced (“gets stronger”)', 'Once proven: belief of 0.90 or more at the skill’s hard band (top third of question difficulty), two different hard questions right unaided, one of them in a timed, mock or mixed set'],
     ['Shaky', 'The card’s word for “at risk”: a proven skill that failed a review when it was due'],
     ['Re-check', 'One fresh question aimed at a 90% chance. Pass: Proven again. Fail: lapsed, back to In progress; belief restarts, Advanced lost, card kept']],
-    ['<b>“Proven is the rare state”</b> (slide 24): on the databases course the rule proved 34.1% of skill streams; “finished the work”, 87.9%. Formula: [[A:Proven means two clean passes]].']))
+    ['<b>“Proven is the rare state”</b> (slide [[S:A skill is proven by a fresh]]): on the databases course the rule proved 34.1% of skill streams; “finished the work”, 87.9%. Formula: [[A:Proven means two clean passes]].']))
 
-ap('How slide 17’s card is drawn: one simulated card, reviewed when recall falls to 90%.', _steps(
+ap('How slide [[S:One lapse]]’s card is drawn: one simulated card, reviewed when recall falls to 90%.', _steps(
     'One simulated card under the shipped memory model (FSRS-7, standard weights). Not real students', [
     ['When a review comes', 'When the model says recall is due to fall to 90% (desired retention 0.90)'],
     ['Top line: right every time', 'Reviews at day 4.8 and day 30.9, both right. The next one falls after day 120: two reviews in 120 days'],
@@ -623,8 +621,8 @@ ap('How slide 17’s card is drawn: one simulated card, reviewed when recall fal
     ['How the lines are drawn: recall = (1 + a·t)<sup>−0.0705</sup>, with a set so each gap ends at 90%. That is the shape of the shipped model; the review days are the model’s own. '
      'Memory model, weights and its real-data test: [[A:A fast and a slow memory]], [[A:Review schedulers we tried]].']))
 
-ap('How slide 18’s numbers are calculated: the rule check, the timing and the split.', _steps(
-    'Slide 18 says: the institute’s rules always hold, 169 of 169 plans pass, each solved in 1.6 s or less; a normal week is 60 / 40', [
+ap('How slide [[S:Plux plans within every rule]]’s numbers are calculated: the rule check, the timing and the split.', _steps(
+    'Slide [[S:Plux plans within every rule]] says: the institute’s rules always hold, 169 of 169 plans pass, each solved in 1.6 s or less; a normal week is 60 / 40', [
     ['The rules', 'Credits at most 28 a semester and contact hours at most 32 a week (rulebook); prerequisites first and offered this term (catalogue); one course per slot, core courses, electives in their slots (programme); no clashes (timetable)'],
     ['“Your asks bend first”', 'If no plan fits, the planner drops the fewest of the student’s own picks. It never bends an institute rule'],
     ['The 169 plans', 'One plan for each of the 169 seeded students, all synthetic ([[A:Our 169 test students]]). Real students’ plans are not in this number'],
@@ -634,18 +632,18 @@ ap('How slide 18’s numbers are calculated: the rule check, the timing and the 
     ['<b>What it doesn’t show.</b> The check comes from the same package as the planner. The earlier planner’s check, with its older rules, rejects 41 of these 169 plans; '
      'we haven’t broken down why. 35 of the students had no fully valid plan under the earlier planner.']))
 
-ap('How a kept-free day works: slide 19’s week, and the rule behind it.', _steps(
-    'Slide 19 is an illustrative week. The rule is real code', [
+ap('How a kept-free day works: slide [[S:Keep Saturday free]]’s week, and the rule behind it.', _steps(
+    'Slide [[S:Keep Saturday free]] is an illustrative week. The rule is real code', [
     ['How a day is kept free', 'The student marks it (“I have a hackathon on Saturday”) or approves Plux’s proposal. Only days in the next 8 weeks; past days are refused'],
     ['What happens to its minutes', 'The day keeps 0 minutes (or what the student says). Its minutes go to the two nearest days of that week still ahead, split evenly, the later day first on a tie'],
     ['“The week still adds up”', 'The week’s total study time is unchanged'],
-    ['In slide 19’s example', '60 minutes a day. Saturday’s 60 go to Friday and Sunday, 30 each, so both reach 90 minutes'],
+    ['In slide [[S:Keep Saturday free]]’s example', '60 minutes a day. Saturday’s 60 go to Friday and Sunday, 30 each, so both reach 90 minutes'],
     ['“90 min cap”', 'This example’s daily limit, not a fixed rule. Real day targets come from weekly minutes and the day’s weight ([[A:Each day gets a target]])'],
     ['“A review stays where memory needs it”', 'Due reviews are placed before other work each day ([[A:Minutes fill in a fixed order]]). In this example no review fell on Saturday']],
     []))
 
-ap('How the transcript is read, matched and checked (slide 10).', _steps(
-    'Slide 10: “read and matched code, credits and grade”, “Not sure? Plux asks”, “nothing is saved until the student confirms”', [
+ap('How the transcript is read, matched and checked (slide [[S:Plux reads the real transcript]]).', _steps(
+    'Slide [[S:Plux reads the real transcript]]: “read and matched code, credits and grade”, “Not sure? Plux asks”, “nothing is saved until the student confirms”', [
     ['Read', 'The model reads the page images through the one gateway. The call is off the record: the log keeps counts and cost, never the grades'],
     ['Matched', 'Each row is checked against the planner’s own course list: by code when the code is ours, else by the exact title, else one close title (90% similar); credits tell apart two courses with one title'],
     ['“Not sure? Plux asks”', 'A close-title match, a credit mismatch, a grade we can’t map, or no match at all: the row is flagged for the student. The printed code always stays on the row'],
@@ -656,17 +654,17 @@ ap('How the transcript is read, matched and checked (slide 10).', _steps(
 # appendix chapters: students, north star, data, mastery, planner, engineering, algorithms. Lanes insert slides near
 # their old neighbours; this move puts the planner's time split back with the planner. Matched by h1 text.
 _W = week_slides.TITLES   # the weekly plan, one run: overview → split rule → split example → topics → packing → days
-MOVES = [('The card’s states and the proof words on slides 9, 13 and 24, defined.', 'Proven means two clean passes, then a fresh check alone.'),
-         ('How slide 17’s card is drawn: one simulated card, reviewed when recall falls to 90%.', 'Two strikes before a lapse, three gates before new weights.'),
-         ('How slide 18’s numbers are calculated: the rule check, the timing and the split.', 'Every rule narrows the plan. Only the student’s picks can bend.'),
-         ('How the transcript is read, matched and checked (slide 10).', 'Transcript reading holds up until a photo is badly blurred.'),
+MOVES = [('The card’s states and the proof words on slides [[S:A proof can get stronger]], [[S:A skill counts as proven]] and [[S:A skill is proven by a fresh]], defined.', 'Proven means two clean passes, then a fresh check alone.'),
+         ('How slide [[S:One lapse]]’s card is drawn: one simulated card, reviewed when recall falls to 90%.', 'Two strikes before a lapse, three gates before new weights.'),
+         ('How slide [[S:Plux plans within every rule]]’s numbers are calculated: the rule check, the timing and the split.', 'Every rule narrows the plan. Only the student’s picks can bend.'),
+         ('How the transcript is read, matched and checked (slide [[S:Plux reads the real transcript]]).', 'Transcript reading holds up until a photo is badly blurred.'),
          (_W[0], 'Adobe’s 8 cases, case by case, and why 6 were refused.'),
          ('How a week is split between coursework and the goal.', _W[0]),
          ('Tonight’s 240 minutes: 198 for coursework, 42 for the goal.', 'How a week is split between coursework and the goal.'),
          (_W[1], 'Tonight’s 240 minutes: 198 for coursework, 42 for the goal.'),
          (_W[2], _W[1]),
          (_W[3], _W[2]),
-         ('How a kept-free day works: slide 19’s week, and the rule behind it.', 'Each day gets a target, and blocks go into free windows in order.')]
+         ('How a kept-free day works: slide [[S:Keep Saturday free]]’s week, and the rule behind it.', 'Each day gets a target, and blocks go into free windows in order.')]
 def _h1(sl):
     m = re.search(r'<h1>(.*?)</h1>', sl, re.S); return m.group(1) if m else None
 for _t, _after in MOVES:
@@ -689,6 +687,14 @@ def _aref(m):
     hit = [re.search(r'data-n="(A\d+)"', x)[1] for x in slides if 'data-n="A' in x and (_h1(x) or '').startswith(m[1])]
     assert len(hit) == 1, f'[[A:{m[1]}]] matches {len(hit)} appendix slides'
     return hit[0]
+# [[S:title start]] becomes that main slide's number (its title, or failing that a phrase only it shows), so references follow when slides move
+def _main_txt(x): return re.sub(r'<[^>]+>', ' ', x)
+def _sref(m):
+    mains = [x for x in slides if 'data-n="A' not in x and re.search(r'data-n="\d+"', x)]
+    hit = [x for x in mains if (_h1(x) or '').startswith(m[1])] or [x for x in mains if m[1] in _main_txt(x)]
+    assert len(hit) == 1, f'[[S:{m[1]}]] matches {len(hit)} main slides'
+    return re.search(r'data-n="(\d+)"', hit[0])[1]
+slides[:] = [re.sub(r'\[\[S:([^\]]+)\]\]', _sref, x) for x in slides]
 slides[:] = [re.sub(r'\[\[A:([^\]]+)\]\]', _aref, x) for x in slides]
 # a lane's slides share their arrowhead ids; presenting hides every other slide, and a hidden marker draws nothing, so each slide gets its own
 def _own(sl):
