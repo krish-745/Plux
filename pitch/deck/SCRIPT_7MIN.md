@@ -1,12 +1,12 @@
 # Plux · the 7-minute presentation
 
-Main deck, slides 1 to 29. 923 spoken words: about 6:50 at 135 words a minute, about 7:00 with the pauses marked below. That leaves a few seconds of slack, which you will need. Every slide is one click and its builds play on arrival, so talk over them. S1 opens and closes; S2 takes the product and the recap.
+Main deck, slides 1 to 28. 895 spoken words: about 6:35 at 135 words a minute, about 6:45 with the pauses marked below. That leaves about 15 seconds of slack. Every slide is one click and its builds play on arrival, so talk over them. S1 opens and closes; S2 takes the product and the recap.
 
 **The throughline:** every student knows their next step and can prove they’re getting there. It is said three times: on the cover, as an echo in the middle (“that’s their next step”, “now, the proving part”), and on the north star.
 
 **How to read this script.** Each slide has:
 - **On screen:** what the audience already sees. Never read it out. Point at it at most.
-- **Say:** the spoken words. Learn slide 1 and slides 27 to 29 by heart; speak the rest from memory of the point, not the words.
+- **Say:** the spoken words. Learn slide 1 and slides 26 to 28 by heart; speak the rest from memory of the point, not the words.
 - **Land:** the one number or phrase to say slowly. Most slides have no number at all. If a number is on the slide and not under Land, don’t say it.
 - **Do:** what to do with your body and the room.
 
@@ -41,10 +41,9 @@ The rules behind it are in PRESENTING.md.
 | 23 | One laptop, half a cent a turn, the same plan every time. | 5:39–5:46 | S2 | half a cent |
 | 24 | Four places to work: Today, the plan, Arena and the notebook. | 5:46–5:50 | S2 |  |
 | 25 | One next step, plain words, and the student always decides. | 5:50–5:56 | S2 |  |
-| 26 | Three things Plux still gets wrong, and our fix for each. | 5:56–6:16 | S1 | day one is a guess |
-| 27 | Every student knows their next step and can prove they’re getting there. | 6:16–6:40 | S1 | nine in ten |
-| 28 | Plux plans the week, proves each skill and explains every change. | 6:40–6:55 | S1 |  |
-| 29 | Thank you. | 6:55–7:00 | S1 |  |
+| 26 | Every student knows their next step and can prove they’re getting there. | 5:56–6:20 | S1 | nine in ten |
+| 27 | Plux plans the week, proves each skill and explains every change. | 6:20–6:35 | S1 |  |
+| 28 | Thank you. | 6:35–6:40 | S1 |  |
 
 ## Script
 
@@ -269,16 +268,7 @@ The rules behind it are in PRESENTING.md.
 
 **Say:** And it never moves anything on its own. Back to my teammate.
 
-### 26 · Three things Plux still gets wrong, and our fix for each.
-**S1**
-
-**On screen:** Three limits, each with its chart and its fix.
-
-**Say:** It isn’t perfect, and we’d rather tell you than have you find out. The big one: on day one, Plux is guessing, no better than the average. So before the first plan, a short placement check. The other two are on screen, each with its fix.
-
-**Land:** day one is a guess
-
-### 27 · Every student knows their next step and can prove they’re getting there.
+### 26 · Every student knows their next step and can prove they’re getting there.
 **S1**
 
 **On screen:** The north star, and its three measures.
@@ -289,7 +279,7 @@ The rules behind it are in PRESENTING.md.
 
 **Do:** Say the north star slowly. It’s the third time; it should sound like the first.
 
-### 28 · Plux plans the week, proves each skill and explains every change.
+### 27 · Plux plans the week, proves each skill and explains every change.
 **S1**
 
 **On screen:** Everything at once: the mega-bento.
@@ -298,7 +288,7 @@ The rules behind it are in PRESENTING.md.
 
 **Do:** Don’t narrate the tiles. Say the last line, then stop and let them look.
 
-### 29 · Thank you.
+### 28 · Thank you.
 **S1**
 
 **On screen:** “Thank you. We’d love to show you the demo.”
@@ -311,7 +301,7 @@ The rules behind it are in PRESENTING.md.
 
 Suggestions only. The script works on the current slides, but these would make the slides match how we now talk.
 
-1. **Slides 20 to 25 (six bentos) repeat slides 6 to 19, and slide 28 repeats them again.** In this script each gets a few seconds, which is less than it takes to read one. Move 20 to 25 to the appendix and let slide 28 be the single “everything at once” moment. That frees about 45 seconds for the story. *(Winston: always too many slides.)*
+1. **Slides 20 to 25 (six bentos) repeat slides 6 to 19, and slide 27 repeats them again.** In this script each gets a few seconds, which is less than it takes to read one. Move 20 to 25 to the appendix and let slide 27 be the single “everything at once” moment. That frees about 45 seconds for the story. *(Winston: always too many slides.)*
 2. **Slide 3 title:** “64 of 92 survey respondents dropped a study plan” → “Two in three students drop their study plan.” Keep 64 and 92 in the chalk lines. A ratio is read in one glance.
 3. **Slide 6:** each speed carries a number (7 in 10, 9 in 10, 40%, 100% of 169). This slide is the idea, not the proof. Drop the four numbers; they all come back later.
 4. **Slide 11:** five blocks, each with a percentage and a count (“174 of 17,147 don’t”). The dots already say it. Keep the dots and one number per block at most, or only the answer-key one.
@@ -322,13 +312,12 @@ Suggestions only. The script works on the current slides, but these would make t
 9. **Slide 18:** many small labels (2 tools, ≤ 4 calls, 20 s, 419 → 300 min, 141 of 145, 3.7 s). The three columns are the point. Keep “caught 141 of 145 planted false claims” and Approve; drop the rest.
 10. **Slide 19:** about 40 labels. For this talk the picture is one dashed box and one arrow out. The detailed version belongs in the appendix.
 11. **Slide 23:** 3.7 s, 95% under 7.1 s and 15.2 s in one tile. Keep “3.7 s a turn”; drop the tail numbers.
-12. **Slide 26:** three charts with log-loss decimals; only the first limit is spoken. Consider one picture per limit and no decimals.
-13. **Slide 28 works** as long as nobody narrates the tiles. It is the contributions slide: leave it up while people take it in. *(Winston)*
-14. **Slide 29:** the slide already says “Thank you”, so the speaker doesn’t need to.
+12. **Slide 27 works** as long as nobody narrates the tiles. It is the contributions slide: leave it up while people take it in. *(Winston)*
+13. **Slide 28:** the slide already says “Thank you”, so the speaker doesn’t need to.
 
 ## What changed from the last draft
 
 - It opens on one student’s Sunday-night plan breaking, and closes by going back to it.
 - About five data numbers are spoken in seven minutes, each made human (“two out of three”, “less than half as many”, “half a cent”, “nine in ten”, “three times, Plux said no”). The rest stay on the slides.
-- No list the slide already shows is read out. Titles are not read either, except the last line on slide 28, which is said on purpose as the contribution.
+- No list the slide already shows is read out. Titles are not read either, except the last line on slide 27, which is said on purpose as the contribution.
 - The demo is not walked through. The close only invites it.

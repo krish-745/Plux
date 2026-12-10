@@ -10,7 +10,7 @@
   --amber: #d8a25e;  --amber-ink: #2a1c0c;  --blue: #5a9be6;  --pis: #bed599;  --danger: #f0a08c; --note: #f9f2ae;
   --g1: #8a8784; --g2: #5f5d5a; --g3: #3f3e3c;   /* baselines: warm greys, light → dark */
   --r: 28px; --gap: 18px;
-  --mx: 112px; --mt: 84px; --mb: 64px;
+  --mx: 112px; --mt: 103px; --mb: 45px;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { background: #0a0806; }

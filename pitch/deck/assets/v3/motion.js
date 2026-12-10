@@ -27,7 +27,7 @@
   const root = document.documentElement;
   const slides = [...document.querySelectorAll('section.slide')];
   let cur = -1, step = 0, live = [], cutTimer = null, cutFn = null, buf = '', typedAt = 0;
-  const CHAPTERS = { s: 'A1', d: 'A9', m: 'A17', p: 'A21', e: 'A26', a: 'A45' };   // first slide of each appendix chapter: update if slides move
+  const CHAPTERS = { s: 'A1', d: 'A9', m: 'A17', p: 'A21', e: 'A25', a: 'A46' };   // first slide of each appendix chapter: update if slides move
 
   /* Entries fill BACKWARDS only: hidden during their delay, and gone once finished, so the element returns to its own CSS.
      (A finished translate:0 left behind turns the element into a containing block and re-anchors absolute children.) */
@@ -103,17 +103,47 @@
     });
     el.querySelectorAll('text, .lbl').forEach((t, i) => A(t, ON(260), { duration: 260, delay: delay + 380 + i * Math.min(40, 400 / (i + 1)) }));
   }
-  function count(el, delay) {   // sequenced UI life: the number ticks to its value, formatting kept
-    const fin = el.dataset.fin || (el.dataset.fin = el.textContent);
-    const m = fin.match(/^([^\d-]*?)(-?[\d,]*\.?\d+)(.*)$/s); if (!m || RM) return;
-    const [, pre, num, post] = m, dec = (num.split('.')[1] || '').length, comma = num.includes(','), to = parseFloat(num.replace(/,/g, ''));
-    const from = parseFloat(el.dataset.from || '0'), dur = 900, t0 = performance.now() + delay;
-    const fmt = (v) => { let s = v.toFixed(dec); if (comma) { const [a, b] = s.split('.'); s = a.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (b ? '.' + b : ''); } return pre + s + post; };
-    el.textContent = fmt(from); A(el, ON(300), { duration: 300, delay });   // the number arrives when it starts to count
-    const tick = (now) => { if (el.dataset.fin !== fin) return; const p = Math.min(Math.max((now - t0) / dur, 0), 1), e = 1 - Math.pow(2, -10 * p);
-      el.textContent = p >= 1 ? fin : fmt(from + (to - from) * e); if (p < 1) requestAnimationFrame(tick); };
-    requestAnimationFrame(tick);
-    live.push({ finish: () => { el.textContent = fin; } });
+  /* The product's RollingNumber (frontend/src/base/motion/RollingNumber.tsx): every digit is a reel of 0–9, three times
+     over, that turns the right way round to its place, each a beat behind the one to its right. Signs and units stay put.
+     Same reel, easing and mask; ROLL slows it for a projector. The reels lie over the real text and leave when they land. */
+  const ROLL = 2.4, SPRING = 'linear(0, 0.012, 0.047 2.6%, 0.184 5.3%, 0.394 8.6%, 0.689 13.4%, 0.876 17.7%, 0.99 22.1%, 1.046 26.4%, 1.064 30.6%, 1.06 35.4%, 1.026 45.6%, 1.003 58.2%, 0.998 71%, 1)';
+  const STRIP = Array.from({ length: 30 }, (_, i) => `<rn-d>${i % 10}</rn-d>`).join('');   // own tag names: the tiles style every span, b and i inside them
+  function count(el, delay) {
+    el.rnOff?.();
+    const text = el.textContent, num = text.match(/[\d,]*\.?\d+/); if (!num || RM) return;
+    const dec = (num[0].split('.')[1] || '').length, to = parseFloat(num[0].replace(/,/g, '')), from = parseFloat(el.dataset.from || '0');
+    const isD = (c) => c >= '0' && c <= '9', n = [...num[0]].filter(isD).length;
+    const was = from.toFixed(dec).replace('.', '').padStart(n, '0').slice(-n), up = to >= from;
+    const svg = el instanceof SVGElement, cs = getComputedStyle(el), ls = parseFloat(cs.letterSpacing) || 0, o = el.getBoundingClientRect(), k = svg ? 1 : o.width / el.offsetWidth || 1;
+    const at = (i) => { if (svg) return el.getExtentOfChar(i);
+      const r = document.createRange(); r.setStart(el.firstChild, i); r.setEnd(el.firstChild, i + 1); const b = r.getBoundingClientRect();
+      return { x: (b.x - o.x) / k, y: (b.y - o.y) / k, width: b.width / k, height: b.height / k }; };
+    const box = document.createElement('rn-box'); box.className = 'rn'; box.setAttribute('aria-hidden', 'true');
+    for (const p of ['fontFamily', 'fontSize', 'fontWeight', 'fontFeatureSettings', 'fontVariationSettings', 'fontVariantNumeric']) box.style[p] = cs[p];
+    box.style.color = svg ? cs.fill : cs.color;
+    const dur = 520 * ROLL, beat = 28 * ROLL, turns = []; let d = 0;
+    [...text].forEach((c, i) => {
+      const b = at(i), s = document.createElement('rn-c'), reel = isD(c) && i >= num.index && i < num.index + num[0].length;
+      s.style.cssText = `left:${b.x}px;top:${b.y}px;width:${b.width - ls}px;height:${b.height}px;line-height:${b.height}px`;
+      if (!reel) s.textContent = c;
+      else {
+        const a = +was[d], z = +c, end = 10 + a + (up ? (z - a + 10) % 10 : -((a - z + 10) % 10)); d++;
+        s.className = 'rn-reel'; s.innerHTML = `<rn-strip>${STRIP}</rn-strip>`; turns.push([s.firstChild, -(10 + a) * b.height, -end * b.height, (n - d) * beat]);
+      }
+      box.append(s);
+    });
+    let host = box;
+    if (svg) { const t = el.closest('text'); host = document.createElementNS('http://www.w3.org/2000/svg', 'foreignObject');
+      host.setAttribute('width', 1); host.setAttribute('height', 1); host.style.overflow = 'visible';
+      if (t.hasAttribute('transform')) host.setAttribute('transform', t.getAttribute('transform'));
+      host.append(box); t.after(host); }
+    else { el.style.position = 'relative'; el.append(box); }
+    el.rnOff = () => { host.remove(); if (!svg) el.style.position = ''; el.rnOff = null; };
+    const off = el.rnOff, total = delay + dur + n * beat, hide = A(el, [{ visibility: 'hidden' }, { visibility: 'hidden' }], { duration: total });
+    hide.onfinish = hide.oncancel = () => { if (el.rnOff === off) off(); };
+    A(box, ON(300), { duration: 300, delay });
+    turns.forEach(([strip, y0, y1, lag]) => { strip.style.transform = `translateY(${y1}px)`;
+      A(strip, [{ transform: `translateY(${y0}px)` }, { transform: `translateY(${y1}px)` }], { duration: dur, delay: delay + lag, easing: SPRING }); });
   }
 
   /* ---------- builds ---------- */

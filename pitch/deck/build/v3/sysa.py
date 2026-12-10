@@ -198,6 +198,7 @@ def _limits():
 
 BODIES['Three things Plux still gets wrong, and our fix for each.'] = '<div class="s20">' + _limits() + '</div>'
 CLS['Three things Plux still gets wrong, and our fix for each.'] = 'sysa'
+SKIP = {'Three things Plux still gets wrong, and our fix for each.'}   # out of the main deck (team's call); A37 lists every limit. Delete this line to bring it back
 
 
 # ─────────────────────────── North star roll-up (closing slide 21, and A8 deeper) ───────────────────────────

@@ -167,6 +167,7 @@
 .bnt .mx-mascot { height: 132px; width: auto; display: block; }
 .bnt .mx-word { height: 62px; width: auto; display: block; }
 .bnt .mx-line { margin: 6px 0 0; max-width: 340px; font-size: 25px; font-weight: 700; line-height: 1.22; color: var(--ink); text-wrap: balance; }
+.bnt .mx:has(.mx-fan) > .mx-c { text-align: center; margin-bottom: 24px; }
 .bnt .mx-fan { display: flex; align-items: flex-end; justify-content: center; height: 100%; }
 .bnt .mx-card { height: 100%; max-height: 176px; width: auto; display: block; margin: 0 -14px; filter: drop-shadow(0 6px 14px rgb(0 0 0 / .35)); }
 .bnt .mx-card.proven { max-height: 196px; z-index: 2; }

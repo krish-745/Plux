@@ -37,13 +37,6 @@ def ic(name, x, y, size, cls=''):
     return s.replace('<svg ', f'<svg x="{x}" y="{y}" ', 1)
 
 
-def mascot(x, y, size):
-    """The product mascot, recoloured from tokens (body = ground ink on a paper key, cap tassel = accent)."""
-    s = re.sub(r'<title>.*?</title>', '', (D / 'assets/brand/mascot.svg').read_text())
-    s = s.replace('fill="#d8a25e"', 'class="m-a"').replace('fill="#f6f0e4"', 'class="m-b"')
-    return re.sub(r'<svg [^>]*?viewBox', f'<svg x="{x}" y="{y}" width="{size}" height="{size}" class="nb-mascot" viewBox', s, 1)
-
-
 def stage(svg, html='', cls=''):
     return (f'<div class="nb-st {cls}"><svg class="nb-svg" viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMid meet">'
             f'<defs><marker id="nb-tip" viewBox="0 0 12 12" refX="8" refY="6" markerWidth="12" markerHeight="12" '
@@ -104,9 +97,8 @@ def loop():
         st, body, d = rings[k]
         s.append(f'<g class="lp-ring"{M("draw", st or None, d)}>{body}</g>')
     s.append(f'<circle class="lp-sem-k"{M("mark", 3, 820)} cx="{cx}" cy="{cy - R["sem"]}" r="10"/>')
-    # the plan at the centre: the app key with the mascot, set down first
-    s.append(f'<g{M("place", d=0)}><rect class="lp-key" x="{cx - 70}" y="{cy - 70}" width="140" height="140" rx="32"/>'
-             f'{mascot(cx - 50, cy - 52, 100)}</g>')
+    # the plan at the centre: Plux itself, set down first
+    s.append(f'<g{M("place", d=0)}><foreignObject x="{cx - 74}" y="{cy - 57}" width="148" height="110"><img class="lp-pet" src="assets/brand/mascot-tight.svg" alt=""></foreignObject></g>')   # pet.js brings it to life
     calls = [  # ring, side, leader y, ring class, name, pace, what it changes, the evidence
         ('answer', 'l', 300, 'c-ans', 'Every answer', '', 'Picks the next question.', '<b>7 in 10</b> target chance of a right answer'),
         ('proof', 'l', 500, 'c-proof', 'Every proof', '', 'Marks a skill proven, or lets it lapse.', '<b>9 in 10</b> right on questions they’d never seen'),

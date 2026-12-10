@@ -607,6 +607,7 @@ slides[:] = [_renum(x) for x in slides]
 # the sponsor's logo, top right on every slide; outside .head and .body, so it stays put when slides change
 slides[:] = [x.replace('<footer class="foot">', '<img class="adobe" src="assets/brand/adobe.png" alt="Adobe"><footer class="foot">', 1) for x in slides]
 assert all('class="adobe"' in x for x in slides)
+slides[0] = slides[0].replace('<img class="adobe"', '<img class="adobe" data-m="rise" data-d="1900"', 1)   # on the cover it rises in with the event logo (opn.py)
 doc = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Plux · Team 5709</title>
 <meta name="viewport" content="width=1920"><link rel="stylesheet" href="assets/deck.css"><link rel="stylesheet" href="assets/eras.css"><link rel="stylesheet" href="assets/fx_loop.css"><link rel="stylesheet" href="assets/fx_next.css"><link rel="stylesheet" href="assets/v3/tokens.css">{V3.CSS}</head>
 <body>{CHALKY}{''.join(slides)}<script src="assets/charts.js"></script><script src="assets/sky.js"></script><script src="assets/v3/motion.js"></script><script src="assets/v3/plux-engine.js"></script><script src="assets/v3/pet.js"></script>{V3.ONLY}</body></html>'''

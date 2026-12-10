@@ -5,7 +5,7 @@
    A slide near the end of its era carries the next era's sky in from the right edge (--pull 0..1).
    Live in the browser (only the slide on screen moves); one still frame per slide when printed. */
 (function () {
-  window.__plxStill = (s) => s.classList.contains('appx') || s.dataset.n === '30';   // the appendix and its divider never move
+  window.__plxStill = (s) => s.matches('.appx, .opn-appx:not(.opn-thx)');   // the appendix and its divider never move
   const RAMP = ' .·:-=+*#%';
   const TILE_W = 24, TILE_H = 36;
   const PAL = {

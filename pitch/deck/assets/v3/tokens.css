@@ -34,4 +34,4 @@
 .slide.era-then .hand, .slide.era-then .sheaf3, .slide.era-then .th-b { filter: url(#chalky) drop-shadow(0 0 0 #eef2e8); }
 @media print { .slide.era-then .hand, .slide.era-then .sheaf3, .slide.era-then .th-b { filter: url(#chalky) drop-shadow(0 0 0 #eef2e8) !important; } }
 /* Adobe's logo: above the title line, because the longest titles run under it */
-.slide > .adobe { position: absolute; right: 112px; top: 34px; height: 36px; width: auto; z-index: 4; pointer-events: none; }
+.slide > .adobe { position: absolute; right: 112px; top: 53px; height: 36px; width: auto; z-index: 4; pointer-events: none; }

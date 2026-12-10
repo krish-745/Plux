@@ -258,6 +258,7 @@ Speakers: **S1** = Speaker 1, **S2** = Speaker 2. Times are cumulative. "Stage" 
 ### NEXT · 5:55–7:00
 
 #### 16 · Where it still breaks · 5:55–6:28 · S1
+- **Removed from the main deck.** The limits are in the appendix (A37).
 - **Title:** Three things Plux still gets wrong, and what we do about each.
 - **Stage:** three tiles, each: a label, a one-line fact in display type, a mid numeral with its anchor, then "Fix ·" in amber at the bottom.
   1. Cold start · "Day one is a guess." · **0.539** picker log loss before any answer, vs 0.540 for chance · Fix: a short placement check before the first plan.

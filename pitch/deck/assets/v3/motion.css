@@ -17,3 +17,9 @@ html.present :is(.m-done, .m-done *), html.present :is(.m-done, .m-done *)::befo
 .foot .tn.on.tn-morph { background: none; box-shadow: none; }
 
 html.present .foot .topnav li { cursor: pointer; }
+
+/* rolling numbers (motion.js count): a one-digit window on a reel, faded at its edges */
+.rn { position: absolute; left: 0; top: 0; visibility: visible; letter-spacing: 0; white-space: pre; pointer-events: none; }
+.rn > rn-c { position: absolute; display: block; }
+.rn .rn-reel { overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); }
+.rn rn-strip, .rn rn-d { display: block; }

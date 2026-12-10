@@ -52,7 +52,7 @@ def turn():
         base.append(ic(icn, 0, top + 22, 30, 'ec-ic'))
         base.append(f'<text x="44" y="{top + 47}" class="ec-lane">{who} <tspan class="ec-verb">{verb}</tspan></text>')
     msg = [f'<path class="ec-bubble" d="M0 {SY - 36} a26 26 0 0 1 26 -26 h238 a26 26 0 0 1 26 26 v48 a26 26 0 0 1 -26 26 h-238 a26 26 0 0 1 -26 -26z"/>',
-           txt(24, SY - 7, 'Plan my week around', 'ec-msg'), txt(24, SY + 25, '5 hours instead.', 'ec-msg')]
+           txt(145, SY - 19, 'Plan my week around', 'ec-msg', 'middle'), txt(145, SY + 13, '5 hours instead.', 'ec-msg', 'middle')]
 
     # beat 1: code first (guard, lane, context), then two tool calls the model asks for and code runs
     b1.append(at(500, f'<path class="ec-thread" d="M290 {SY} C 314 {SY}, 306 {CY}, 330 {CY} L 520 {CY}"/>', 'draw'))

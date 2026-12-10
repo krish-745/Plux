@@ -2,8 +2,6 @@
 .nowb .nb-st { position: relative; width: 1696px; height: 750px; flex: none; margin: auto 0; }
 .nowb .nb-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; font-family: 'Allo', sans-serif; }
 .nowb .nb-tip { fill: none; stroke: context-stroke; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.nowb .nb-mascot .m-a { fill: var(--accent); }
-.nowb .nb-mascot .m-b { fill: var(--ground); }
 
 /* ── 6 · four speeds ── */
 .nowb .c-ans { --c: var(--accent); } .nowb .c-proof { --c: var(--good); }
@@ -13,7 +11,7 @@
 .nowb .lp-week { stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
 .nowb .lp-proof { fill: var(--good); }
 .nowb .lp-ans { stroke: var(--accent); stroke-width: 2.2; stroke-linecap: round; }
-.nowb .lp-key { fill: var(--ink); filter: drop-shadow(0 18px 22px var(--ground)); }
+.nowb .lp-pet { height: 110px; width: auto; display: block; }
 .nowb .lp-lead { stroke: var(--c); stroke-width: 2; stroke-dasharray: 1 8; stroke-linecap: round; opacity: .9; }
 .nowb .lp-knot { fill: var(--c); stroke: var(--ground); stroke-width: 5; }
 .nowb .lp-c { position: absolute; width: 400px; }

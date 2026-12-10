@@ -30,11 +30,11 @@
     linear-gradient(to top, var(--ground) 0, color-mix(in srgb, var(--ground) 78%, transparent) 170px, transparent 440px); }
 
 /* the frame: event top-left on the Adobe logo's centre line, Plux bottom-left, team code bottom-right; 112 side margins, 84 top and bottom */
-.opn .cv-event { position: absolute; left: 112px; top: 24px; height: 56px; width: auto; z-index: 3; }
-.opn .cv-lock { position: absolute; left: 112px; bottom: 84px; display: flex; align-items: center; gap: 28px; z-index: 3; }
+.opn .cv-event { position: absolute; left: 112px; top: 43px; height: 56px; width: auto; z-index: 3; }
+.opn .cv-lock { position: absolute; left: 112px; bottom: 50px; display: flex; align-items: center; gap: 28px; z-index: 3; }
 .opn .cv-mascot { height: 150px; width: auto; display: block; }
 .opn .cv-word { height: 125px; width: auto; display: block; }
-.opn .cv-team { position: absolute; right: 112px; bottom: 84px; z-index: 3; display: grid; justify-items: end; }
+.opn .cv-team { position: absolute; right: 112px; bottom: 50px; z-index: 3; display: grid; justify-items: end; }
 .opn .cv-team span { font-size: 20px; font-weight: 640; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2); line-height: 1; }
 .opn .cv-team b { font-size: 104px; font-weight: 800; letter-spacing: -.04em; line-height: .8; color: var(--accent); margin-top: 18px;
   font-variant-numeric: tabular-nums; font-feature-settings: 'tnum'; font-variation-settings: 'opsz' 32, 'ROND' 75; }
