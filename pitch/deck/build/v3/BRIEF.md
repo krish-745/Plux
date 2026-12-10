@@ -61,7 +61,7 @@ nodes, real objects). Pick the level that fits 3-second reading (usually l1–l3
 Title dump: `python3 -c "import re;s=open('_<lane>.html').read();[print(m.group(1),'|',m.group(2)) for m in re.finditer(r'data-n=\"([^\"]+)\"[^>]*>.*?<h1>(.*?)</h1>',s)]"`
 
 ## Motion (the user wants it now: tasteful, thoughtful, from the house motion doctrine)
-Runtime: `assets/v3/motion.js` (read its header). Press **P** in the deck (or open `deck.html?present`) to present.
+Runtime: `assets/v3/motion.js` (read its header). Press **Q** in the deck (or open `deck.html?present`) to present.
 Seams between slides are handled for you (cut-the-curve LEFT; inverse zoom at era changes; add class `seam-up` via `CLS`
 for an elevation beat, `seam-pull` for an arrival). Inside a slide you only add attributes:
 - `data-step="N"` = held back until the presenter's Nth click (staged reveals are the default route: the speaker

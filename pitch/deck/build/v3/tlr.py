@@ -43,6 +43,7 @@ def dots(pts, skip=()):
 
 
 def graph():
+    # one clock, left to right: goal, what it needs, skills, topics, areas, then the trace runs across them
     s, html = [], ''
     CY = 300
     SK, TP, AR = (830, CY, 250), (1300, CY, 150), (1576, CY, 80)
@@ -56,41 +57,41 @@ def graph():
     hx = near(tp, 1262, 184)
     ax = near(ar, 1556, 266)
     # fields: every node is a dot; the four needed skills and the traced nodes are drawn on top
-    s.append(f'<g{M("fade", 0, 0)}><path class="tl-fd sk" d="{dots(sk, set(homes))}"/></g>')
-    s.append(f'<g{M("fade", 0, 140)}><path class="tl-fd tp" d="{dots(tp, {hx})}"/></g>')
-    s.append(f'<g{M("fade", 0, 260)}><path class="tl-fd ar" d="{dots(ar, {ax})}"/></g>')
-    for (cx, cy, R), n, word, d in [(SK, '4,577', 'skills', 0), (TP, '473', 'topics', 140), (AR, '29', 'areas', 260)]:
+    s.append(f'<g{M("fade", 0, 1200)}><path class="tl-fd sk" d="{dots(sk, set(homes))}"/></g>')
+    s.append(f'<g{M("fade", 0, 1750)}><path class="tl-fd tp" d="{dots(tp, {hx})}"/></g>')
+    s.append(f'<g{M("fade", 0, 2150)}><path class="tl-fd ar" d="{dots(ar, {ax})}"/></g>')
+    for (cx, cy, R), n, word, d in [(SK, '4,577', 'skills', 1200), (TP, '473', 'topics', 1750), (AR, '29', 'areas', 2150)]:
         s.append(f'<text class="tl-cnt" x="{cx}" y="{CY + 250 + 66}" text-anchor="middle"{M("fade", 0, d + 200)}>'
                  f'<tspan class="n"{M("count", 0, d + 200)}>{n}</tspan> {word}</text>')
     # goal
-    s.append(f'<g{M("fade", 0, 380)}><circle class="tl-goal" cx="{GX}" cy="{CY}" r="{GR}"/>'
+    s.append(f'<g{M("fade", 0, 0)}><circle class="tl-goal" cx="{GX}" cy="{CY}" r="{GR}"/>'
              f'<text class="tl-gt" x="{GX}" y="{CY - 6}" text-anchor="middle">Software</text>'
              f'<text class="tl-gt" x="{GX}" y="{CY + 26}" text-anchor="middle">engineer</text>'
              f'<text class="lbl-eyebrow" x="{GX}" y="{CY - GR - 26}" text-anchor="middle">A goal</text></g>')
-    s.append(f'<text class="lbl-eyebrow" x="{NX - 10}" y="{needs[0][3] - 52}"{M("fade", 1, 0)}>What it needs</text>')
+    s.append(f'<text class="lbl-eyebrow" x="{NX - 10}" y="{needs[0][3] - 52}"{M("fade", 0, 380)}>What it needs</text>')
     for k, (name, course, w, y) in enumerate(needs):
         lit = k == 0
         a = math.atan2(y - CY, NX - GX)
         x0, y0 = GX + (GR + 6) * math.cos(a), CY + (GR + 6) * math.sin(a)
         hxp, hyp = sk[homes[k]]
-        s.append(f'<g{M("draw", 2 if lit else 1, 0 if lit else k * 90)}><path class="tl-need{" lit" if lit else ""}" '
+        s.append(f'<g{M("draw", 0, 380 + k * 90)}><path class="tl-need{" lit" if lit else ""}" '
                  f'd="M{x0:.1f} {y0:.1f} L{NX} {y}" style="stroke-width:{1.6 + w * 8:.1f}px"/></g>')
-        s.append(f'<g{M("rise", 1, 120 + k * 90)}><circle class="tl-node{" lit" if lit else ""}" cx="{NX}" cy="{y}" r="7"/>'
+        s.append(f'<g{M("rise", 0, 640 + k * 90)}><circle class="tl-node{" lit" if lit else ""}" cx="{NX}" cy="{y}" r="7"/>'
                  f'<text class="tl-nm{" lit" if lit else ""}" x="{NX + 20}" y="{y + 8}">{name}</text>'
                  f'<text class="tl-sub" x="{NX + 20}" y="{y + 36}">{course} · <tspan class="tl-w{" lit" if lit else ""}">{w:.1f}</tspan></text></g>')
         # the named skill is one dot in the field: a quiet tie from its label to its own dot
         tx = NX + 20 + len(name) * 13.2 + 14
-        s.append(f'<g{M("fade", 1, 260 + k * 90)}><path class="tl-tie" d="M{tx:.0f} {y} L{hxp - 9:.1f} {hyp:.1f}"/>'
+        s.append(f'<g{M("fade", 0, 1350 + k * 60)}><path class="tl-tie" d="M{tx:.0f} {y} L{hxp - 9:.1f} {hyp:.1f}"/>'
                  f'<circle class="tl-home{" lit" if lit else ""}" cx="{hxp:.1f}" cy="{hyp:.1f}" r="{5.5 if lit else 4.5}"/></g>')
     # the trace: skill → its topic → its area, in amber
     (x1, y1), (x2, y2), (x3, y3) = sk[homes[0]], tp[hx], ar[ax]
-    s.append(f'<g{M("draw", 2, 260)}><path class="tl-trace" d="M{x1:.1f} {y1:.1f} C {x1 + 260:.1f} {y1 - 110:.1f}, {x2 - 220:.1f} {y2 - 90:.1f}, {x2:.1f} {y2:.1f}'
+    s.append(f'<g{M("draw", 0, 2550)}><path class="tl-trace" d="M{x1:.1f} {y1:.1f} C {x1 + 260:.1f} {y1 - 110:.1f}, {x2 - 220:.1f} {y2 - 90:.1f}, {x2:.1f} {y2:.1f}'
              f' C {x2 + 110:.1f} {y2 - 50:.1f}, {x3 - 90:.1f} {y3 - 50:.1f}, {x3:.1f} {y3:.1f}"/></g>')
-    for (x, y, r, lab, ly, d) in [(x2, y2, 7, 'Hashing', TP[1] - TP[2] - 34, 700), (x3, y3, 10, 'DSA', AR[1] - AR[2] - 34, 1000)]:
-        s.append(f'<g{M("mark", 2, d)}><circle class="tl-lit" cx="{x:.1f}" cy="{y:.1f}" r="{r}"/></g>')
-        s.append(f'<g{M("fade", 2, d + 80)}><path class="tl-lead" d="M{x:.1f} {y - r - 6:.1f} L{x:.1f} {ly + 12}"/>'
+    for (x, y, r, lab, ly, d) in [(x2, y2, 7, 'Hashing', TP[1] - TP[2] - 34, 2880), (x3, y3, 10, 'DSA', AR[1] - AR[2] - 34, 3220)]:
+        s.append(f'<g{M("mark", 0, d)}><circle class="tl-lit" cx="{x:.1f}" cy="{y:.1f}" r="{r}"/></g>')
+        s.append(f'<g{M("fade", 0, d + 80)}><path class="tl-lead" d="M{x:.1f} {y - r - 6:.1f} L{x:.1f} {ly + 12}"/>'
                  f'<text class="tl-tn" x="{x:.1f}" y="{ly}" text-anchor="middle">{lab}</text></g>')
-    s.append(f'<text class="lbl-caption" x="{NX - 10}" y="{needs[-1][3] + 104}"{M("fade", 1, 600)}>The thicker the line, the bigger the need.</text>')
+    s.append(f'<text class="lbl-caption" x="{NX - 10}" y="{needs[-1][3] + 104}"{M("fade", 0, 1000)}>The thicker the line, the bigger the need.</text>')
     return stage(''.join(s), html, 'tl10')
 
 

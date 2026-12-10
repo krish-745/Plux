@@ -39,11 +39,13 @@ def g(inner, step=None, m=None, d=None, extra=''):
 
 
 # ── 18 · One turn, three lanes. The title's three verbs are the three lanes; the turn is one thread.
-# Beats: (arrive) the lanes and the student's message · (1) code first, two tool calls, the model's dashed proposal ·
-# (2) the thread drops into code, three checks tick · (3) amber: the proposal reaches the student, Approve is ringed.
+# Order: the lanes and the student's message · code first, two tool calls, the model's dashed proposal ·
+# the thread drops into code, three checks tick · amber: the proposal reaches the student, Approve is ringed.
 def turn():
     MY, CY, SY = 128, 378, 628          # lane centre lines: model, code, student
     base, b1, b1b, b2, b2b, b3, b3b = [], [], [], [], [], [], []
+    # one clock, left to right: no steps, only delays. Each part lands as the thread reaches it.
+    def at(d, inner, m='fade', extra=''): return g(inner, step=0, m=m, d=str(d), extra=extra)
     for y in (252, 502):
         base.append(f'<line class="ec-hair" x1="0" y1="{y}" x2="{W}" y2="{y}"/>')
     for top, icn, who, verb in ((0, 'spark', 'Model', 'proposes'), (252, 'code', 'Code', 'checks'), (502, 'user', 'Student', 'decides')):
@@ -53,18 +55,17 @@ def turn():
            txt(24, SY - 7, 'Plan my week around', 'ec-msg'), txt(24, SY + 25, '5 hours instead.', 'ec-msg')]
 
     # beat 1: code first (guard, lane, context), then two tool calls the model asks for and code runs
-    th = (f'M290 {SY} C 314 {SY}, 306 {CY}, 330 {CY} L 520 {CY} C 556 {CY}, 548 {MY}, 584 {MY} '
+    b1.append(at(500, f'<path class="ec-thread" d="M290 {SY} C 314 {SY}, 306 {CY}, 330 {CY} L 520 {CY}"/>', 'draw'))
+    th = (f'M520 {CY} C 556 {CY}, 548 {MY}, 584 {MY} '
           f'C 606 {MY}, 602 {CY}, 624 {CY} C 646 {CY}, 642 {MY}, 664 {MY} '
           f'C 686 {MY}, 682 {CY}, 704 {CY} C 726 {CY}, 722 {MY}, 744 {MY} L 770 {MY}')
-    b1.append(f'<path class="ec-thread" d="{th}"/>')
-    for x, lab in ((356, 'guard'), (420, 'lane'), (488, 'context')):
-        b1.append(f'<circle class="ec-code" cx="{x}" cy="{CY}" r="8"/>')
-        b1.append(txt(x, CY + 40, lab, 'ec-l3', 'middle'))
-    b1.append(txt(422, CY + 72, 'before any model call', 'ec-l3 ec-dim', 'middle'))
-    for x in (624, 704):
-        b1.append(f'<circle class="ec-code" cx="{x}" cy="{CY}" r="8"/>')
-    b1.append(txt(664, CY + 40, 'runs 2 tools', 'ec-l3', 'middle'))
-    b1.append(txt(664, MY - 38, '≤ 4 calls · 20 s', 'ec-l3', 'middle'))
+    b1.append(at(1150, f'<path class="ec-thread" d="{th}"/>', 'draw'))
+    for x, lab, d in ((356, 'guard', 780), (420, 'lane', 880), (488, 'context', 1000)):
+        b1.append(at(d, [f'<circle class="ec-code" cx="{x}" cy="{CY}" r="8"/>', txt(x, CY + 40, lab, 'ec-l3', 'middle')]))
+    b1.append(at(1080, txt(422, CY + 72, 'before any model call', 'ec-l3 ec-dim', 'middle')))
+    for x, d in ((624, 1400), (704, 1660)):
+        b1.append(at(d, f'<circle class="ec-code" cx="{x}" cy="{CY}" r="8"/>'))
+    b1.append(at(1720, [txt(664, CY + 40, 'runs 2 tools', 'ec-l3', 'middle'), txt(664, MY - 38, '≤ 4 calls · 20 s', 'ec-l3', 'middle')]))
     # the model's proposal: a draft, dashed (not saved, not true yet)
     b1b += [f'<rect class="ec-draft" x="770" y="{MY - 74}" width="316" height="148" rx="18"/>',
             txt(796, MY - 30, 'plan for 5 hours a week', 'ec-card-t ec-sm'),
@@ -79,9 +80,9 @@ def turn():
         ticks.append(g([f'<circle class="ec-ok" cx="{x}" cy="{CY}" r="15"/>',
                         f'<path class="ec-tick" d="M{x - 7} {CY} l5 5 l9 -10"/>',
                         txt(x, CY - 32, lab, 'ec-l3', 'middle')], m='mark', extra=FB))
-    b2b += [g(ticks, step=2, extra='data-cascade="mark" data-d="520"'),
+    b2b += [g(ticks, step=0, extra='data-cascade="mark" data-d="2960"'),
            g([txt(1316, CY + 50, '141 of 145 planted false claims caught', 'ec-l3', 'end'),
-              txt(1316, CY + 80, 'on a copy, before anything is saved', 'ec-l3 ec-dim', 'end')], step=2, m='fade', d='900')]
+              txt(1316, CY + 80, 'on a copy, before anything is saved', 'ec-l3 ec-dim', 'end')], step=0, m='fade', d='3240')]
 
     # beat 3: the student decides. The proposal arrives as the product's own card; Approve is ringed after a pause
     b3.append(f'<path class="ec-thread ec-mine" d="M1330 {CY} C 1366 {CY}, 1346 {SY}, 1374 {SY}" marker-end="url(#ec-tip-a)"/>')
@@ -93,16 +94,16 @@ def turn():
             txt(cx0 + 91, SY + 48, 'Approve', 'ec-approve-t', 'middle'),
             f'<rect class="ec-notnow" x="{cx0 + 168}" y="{SY + 18}" width="112" height="46" rx="23"/>',
             txt(cx0 + 224, SY + 48, 'Not now', 'ec-l2b', 'middle')]
-    b3b.append(g(card, step=3, m='place', d='420', extra=FB))
-    b3b.append(g(f'<rect class="ec-ring" x="{cx0 + 21}" y="{SY + 11}" width="140" height="60" rx="30"/>', step=3, m='mark', d='1300', extra=FB))
-    b3b.append(g([ic('undo', cx0 + 2, SY + 103, 22, 'ec-ic3'), txt(cx0 + 32, SY + 121, 'One tap undoes it.', 'ec-l3')], step=3, m='fade', d='1700'))
+    b3b.append(g(card, step=0, m='place', d='3900', extra=FB))
+    b3b.append(g(f'<rect class="ec-ring" x="{cx0 + 21}" y="{SY + 11}" width="140" height="60" rx="30"/>', step=0, m='mark', d='4700', extra=FB))
+    b3b.append(g([ic('undo', cx0 + 2, SY + 103, 22, 'ec-ic3'), txt(cx0 + 32, SY + 121, 'One tap undoes it.', 'ec-l3')], step=0, m='fade', d='4950'))
     b3b.append(g([f'<path class="ec-ruler" d="M300 {SY + 104} v-10 M300 {SY + 99} H 1330 M1330 {SY + 104} v-10"/>',
-                  txt(815, SY + 84, 'one turn · 3.7 s on average', 'ec-l3', 'middle')], step=3, m='fade', d='1900'))
+                  txt(815, SY + 84, 'one turn · 3.7 s on average', 'ec-l3', 'middle')], step=0, m='fade', d='5150'))
 
     svg = (g(base, m='fade') + g(msg, m='rise', d='120')
-           + g(b1, step=1, m='draw') + g(b1b, step=1, m='place', d='650', extra=FB)
-           + g(b2, step=2, m='draw') + ''.join(b2b)
-           + g(b3, step=3, m='draw') + ''.join(b3b))
+           + ''.join(b1) + at(2060, b1b, 'place', FB)
+           + at(2520, b2, 'draw') + ''.join(b2b)
+           + at(3520, b3, 'draw') + ''.join(b3b))
     return stage(svg, 'ec-turn')
 
 
@@ -167,11 +168,10 @@ def planner():
     band_top = cy - (hc + hg) / 2
     top_c, top_g = 196, 532
     fork.append(g(f'<path class="ec-band-c" d="M{x0} {band_top} L {xf} {band_top} C {x1} {band_top}, {x1} {top_c}, {x2} {top_c} L {xe} {top_c} '
-                  f'L {xe} {top_c + hc} L {x2} {top_c + hc} C {x1} {top_c + hc}, {x1} {band_top + hc}, {xf} {band_top + hc} L {x0} {band_top + hc} Z"/>',
-                  step=2, m='grow', extra=FB_L))
-    fork.append(g(f'<path class="ec-band-g" d="M{x0} {band_top + hc} L {xf} {band_top + hc} C {x1} {band_top + hc}, {x1} {top_g}, {x2} {top_g} L {xe} {top_g} '
+                  f'L {xe} {top_c + hc} L {x2} {top_c + hc} C {x1} {top_c + hc}, {x1} {band_top + hc}, {xf} {band_top + hc} L {x0} {band_top + hc} Z"/>'
+                  f'<path class="ec-band-g" d="M{x0} {band_top + hc} L {xf} {band_top + hc} C {x1} {band_top + hc}, {x1} {top_g}, {x2} {top_g} L {xe} {top_g} '
                   f'L {xe} {top_g + hg} L {x2} {top_g + hg} C {x1} {top_g + hg}, {x1} {band_top + hc + hg}, {xf} {band_top + hc + hg} L {x0} {band_top + hc + hg} Z"/>',
-                  step=2, m='grow', d='120', extra=FB_L))
+                  step=2, m='grow', extra=FB_L))   # one actor, so both bands run left to right together
     fork.append(g([txt(x0 + 6, band_top - 16, 'free time', 'ec-l3'),
                    txt(xe + 22, top_c + 42, 'Courses', 'ec-split'), txt(xe + 22, top_c + 76, '60%', 'ec-split-n'),
                    txt(xe + 22, top_g + 30, 'Goal', 'ec-split ec-acc'), txt(xe + 22, top_g + 64, '40%', 'ec-split-n ec-acc'),

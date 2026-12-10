@@ -101,20 +101,6 @@
    present mode once their step is shown; their last frame is the static design. ── */
 .nowb svg [data-m] { transform-box: fill-box; transform-origin: 50% 50%; }
 .nowb { --ez-walk: cubic-bezier(.65, 0, .35, 1); --ez-expo: cubic-bezier(.16, 1, .3, 1); }
-/* 12 · the token of the card walks the gates; only the newest token shows */
-.nowb .pg-chip { display: none; }
-html.present .nowb .pg-chip.m-shown { display: inline; filter: drop-shadow(0 8px 10px var(--ground)); }
-html.present .nowb .pg-chip.k1.m-shown { animation: nb-k1 760ms var(--ez-walk) both; }
-html.present .nowb .pg-chip.k2.m-shown { animation: nb-k2 760ms var(--ez-walk) both; }
-html.present .nowb .pg-chip.k3.m-shown { animation: nb-k3 2100ms linear both; }
-html.present .nowb .nb-proof:has(.pg-chip.k2.m-shown) .pg-chip.k1,
-html.present .nowb .nb-proof:has(.pg-chip.k3.m-shown) .pg-chip.k2 { display: none; }
-@keyframes nb-k1 { from { translate: 0 0; } to { translate: 290px 0; } }
-@keyframes nb-k2 { from { translate: 290px 0; } to { translate: 620px 0; } }
-@keyframes nb-k3 { 0% { translate: 620px 0; animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
-  36% { translate: 950px 0; } 68% { translate: 950px 0; animation-timing-function: cubic-bezier(.55, 0, .7, .4); }
-  88% { filter: drop-shadow(0 8px 10px var(--ground)) opacity(1); }
-  100% { translate: 1225px 0; filter: drop-shadow(0 8px 10px var(--ground)) opacity(0); } }
 /* 13 · the Plux dot travels from the coin flip; badge lines are pulled left with the amber dot on their head */
 html.present .nowb .pd-plux.m-shown { animation: nb-from 1100ms var(--ez-expo) 420ms both; }
 html.present .nowb .pd-head.m-shown { animation: nb-from 900ms var(--ez-expo) var(--dl) both; }

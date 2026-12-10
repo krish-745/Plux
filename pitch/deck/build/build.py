@@ -540,7 +540,10 @@ CHALKY = '''<svg width="0" height="0" style="position:absolute"><filter id="chal
 <script>/* chalk boil: a new grain every 125 ms on screen (stop motion), still in print */
 if (!matchMedia('print').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   let k = 0; const a = document.getElementById('chalk-grain'), b = document.getElementById('chalk-wob');
-  setInterval(() => { if (window.__plxSeam) return; k = (k + 1) % 4; a.setAttribute('seed', 3 + k); b.setAttribute('seed', 7 + k * 2); }, 125);
+  setInterval(() => { if (window.__plxSeam || document.documentElement.classList.contains('hold')) return;
+    const s = document.querySelector('section.is-cur') || document.elementFromPoint(innerWidth / 2, innerHeight / 2)?.closest('section.slide');
+    if (s && window.__plxStill?.(s)) return;   // the waiting cover and the appendix stay still
+    k = (k + 1) % 4; a.setAttribute('seed', 3 + k); b.setAttribute('seed', 7 + k * 2); }, 125);
 }</script>'''
 
 # Algorithms: every core-loop algorithm shipped and tried, with its maths (build/algo_slides.py)
@@ -568,6 +571,9 @@ def _renum(sl):
     sl = re.sub(r'data-n="A\d+"', f'data-n="A{k}"', sl, 1)
     return re.sub(r'<small>A\d+</small>', f'<small>A{k}</small>', sl, 1)
 slides[:] = [_renum(x) for x in slides]
+# the sponsor's logo, top right on every slide; outside .head and .body, so it stays put when slides change
+slides[:] = [x.replace('<footer class="foot">', '<img class="adobe" src="assets/brand/adobe.png" alt="Adobe"><footer class="foot">', 1) for x in slides]
+assert all('class="adobe"' in x for x in slides)
 doc = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Plux · Team 5709</title>
 <meta name="viewport" content="width=1920"><link rel="stylesheet" href="assets/deck.css"><link rel="stylesheet" href="assets/eras.css"><link rel="stylesheet" href="assets/fx_loop.css"><link rel="stylesheet" href="assets/fx_next.css"><link rel="stylesheet" href="assets/v3/tokens.css">{V3.CSS}</head>
 <body>{CHALKY}{''.join(slides)}<script src="assets/charts.js"></script><script src="assets/sky.js"></script><script src="assets/v3/motion.js"></script><script src="assets/v3/plux-engine.js"></script><script src="assets/v3/pet.js"></script>{V3.ONLY}</body></html>'''

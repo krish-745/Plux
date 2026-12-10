@@ -131,7 +131,7 @@ def loop():
     return stage(''.join(s), html, 'nb-loop')
 
 
-# ── 12 · The proof gate. One real card walks through three gates and comes out proven.
+# ── 12 · The proof gate. Three gates tick left to right, then the card comes out proven.
 def proof():
     y = 330
     s = []
@@ -150,14 +150,11 @@ def proof():
         s.append(f'<g class="pg-check"{M("mark", k, 560)}><circle class="pg-pass" cx="{x}" cy="{y}" r="17"/>'
                  f'<path class="pg-pass-t" d="M{x - 7} {y} l5 5 l10 -10"/></g>')
         html += f'<div class="pg-lab" style="left:{x - 155}px;top:{bot + 30}px"><b>{head}</b><span>{sub}</span></div>'
-    # a token of the card that walks the gates (present mode only; never in print)
-    for k in (1, 2, 3):
-        s.append(card('recursion', 'progress', 300, y, 56, M('pop', k, 0), f'pg-chip k{k}'))
     # the card, before and after
     s.append(card('recursion', 'progress', 133, y, 246, M('place', d=0), 'pg-card'))
-    s.append(card('recursion', 'proven', 1525, y, 330, M('place', 3, 1560), 'pg-card'))
+    s.append(card('recursion', 'proven', 1525, y, 330, M('place', 3, 1000), 'pg-card'))
     html += ('<div class="pg-state" style="left:10px;width:246px;top:518px">In progress</div>'
-             f'<div class="pg-state on"{M("mark", 3, 1900)} style="left:1360px;width:330px;top:578px">Proven</div>')
+             f'<div class="pg-state on"{M("mark", 3, 1340)} style="left:1360px;width:330px;top:578px">Proven</div>')
     return stage(''.join(s), html, 'nb-proof')
 
 
@@ -283,11 +280,12 @@ def lapse():
     W8 = 196                                   # card body width
     BH = 1006 / 720 * W8
     sy = lambda st: 470 - (st - 0.4) * 350     # proof strength → height on the desk (the product's own weights)
+    # one clock, left to right: everything is on step 1 and only the delays order it
     path = [  # x, strength, real state, product label, step, delay
         (120, 0.4, 'progress', 'In progress', None, 0),
         (455, 1.0, 'proven', 'Proven', 1, 560),
-        (795, 1.2, 'advanced', 'Advanced', 1, 1560),
-        (1120, 0.7, 'shaky', 'Shaky', 2, 560),
+        (795, 1.2, 'advanced', 'Advanced', 1, 1360),
+        (1120, 0.7, 'shaky', 'Shaky', 1, 2160),
     ]
     events = [  # what moved the card: head, detail, rising?
         ('Passes the proof check', 'two passes, then a fresh one', True),
@@ -321,18 +319,18 @@ def lapse():
     WF, XF = 172, 1608
     x0, y0, xb = path[3][0] + W8 / 2 + 10, sy(path[3][1]), XF - WF / 2 - 10
     fx = x0 + 32                                # where the path splits
-    s.append(f'<g{M("fade", 2, 1360)}><path class="lc-trace fork" d="M{x0:.0f} {y0:.0f}H{fx:.0f}"/>'
+    s.append(f'<g{M("fade", 1, 2660)}><path class="lc-trace fork" d="M{x0:.0f} {y0:.0f}H{fx:.0f}"/>'
              f'<line class="lc-pin" x1="{fx:.0f}" y1="{y0 + 12:.0f}" x2="{fx:.0f}" y2="{AX}"/>'
              f'<circle class="lc-foot" cx="{fx:.0f}" cy="{AX}" r="4"/></g>')
-    html += (f'<div class="lc-ev"{M("rise", 2, 1400)} style="left:{fx - 160:.0f}px;top:{AX + 16}px">'
+    html += (f'<div class="lc-ev"{M("rise", 1, 2700)} style="left:{fx - 160:.0f}px;top:{AX + 16}px">'
              '<b>One fresh re-check</b><span>pass keeps it, fail means practice</span></div>')
-    for y, way, state, lab, d in [(200, 'up', 'proven', 'Passed: Proven', 1860), (482, 'down', 'progress', 'Failed: In progress', 2460)]:
-        s.append(f'<path class="lc-trace {way}"{M("draw", 2, d - 400)} '
+    for y, way, state, lab, d in [(200, 'up', 'proven', 'Passed: Proven', 3300), (482, 'down', 'progress', 'Failed: In progress', 3300)]:
+        s.append(f'<path class="lc-trace {way}"{M("draw", 1, d - 400)} '
                  f'd="M{fx:.0f} {y0:.0f} C{fx + 40:.0f} {y0:.0f} {fx + 24:.0f} {y} {fx + 72:.0f} {y} H{xb:.0f}"/>')
-        s.append(card('recursion', state, XF, y, WF, M('place', 2, d)))
-        s.append(f'<text class="lc-way {way}"{M("fade", 2, d - 200)} x="{xb:.0f}" y="{y - 16 if way == "up" else y + 32}" '
+        s.append(card('recursion', state, XF, y, WF, M('place', 1, d)))
+        s.append(f'<text class="lc-way {way}"{M("fade", 1, d - 200)} x="{xb:.0f}" y="{y - 16 if way == "up" else y + 32}" '
                  f'text-anchor="end">{lab}</text>')  # on its arrow, on the side the curve doesn't come from
-    s.append(f'<circle class="lc-knot fork"{M("fade", 2, 1360)} cx="{fx:.0f}" cy="{y0:.0f}" r="7"/>')
+    s.append(f'<circle class="lc-knot fork"{M("fade", 1, 2660)} cx="{fx:.0f}" cy="{y0:.0f}" r="7"/>')
     return stage(''.join(s), html, 'nb-lapse')
 
 

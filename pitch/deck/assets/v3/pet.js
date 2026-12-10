@@ -45,7 +45,7 @@
   if (STILL || !pets.length) return;
 
   const bySlide = new Map();
-  pets.forEach((p) => { if (!p.sl) return; if (!bySlide.has(p.sl)) bySlide.set(p.sl, []); bySlide.get(p.sl).push(p); });
+  pets.forEach((p) => { if (!p.sl || window.__plxStill(p.sl)) return; if (!bySlide.has(p.sl)) bySlide.set(p.sl, []); bySlide.get(p.sl).push(p); });
   const on = new Set();
   const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting ? on.add(e.target) : on.delete(e.target)), { threshold: 0.3 });
   bySlide.forEach((_, sl) => io.observe(sl));
@@ -89,11 +89,13 @@
     p.engine.setLook({ ...look, yaw: nx * P.YAW_MAX, spin: 0 }, p.clock); p.aiming = true;
   }
 
-  let last = 0, lastCur = null;
+  let last = 0, lastCur = null, held = false;
   function tick(ms) {
     requestAnimationFrame(tick);
     const dt = last ? Math.min((ms - last) / 1000, 0.064) : 0; last = ms;
     if (window.__plxSeam || document.hidden || matchMedia('print').matches) return;
+    if (document.documentElement.classList.contains('hold')) { if (!held) { held = true; lastCur = null; rest(); } return; }   // the cover waits, still
+    held = false;
     const cur = document.querySelector('section.slide.is-cur');
     if (cur && cur !== lastCur) { lastCur = cur; arrive(cur); }
     for (const sl of live()) for (const p of bySlide.get(sl) || []) {

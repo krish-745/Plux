@@ -48,3 +48,4 @@
 /* the check sweeps each field left to right as it lands (present mode only; print = final frame) */
 @keyframes tl-sweep { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 html.present .tlr .tl-fld.m-shown:not(.m-done) { animation: tl-sweep 900ms cubic-bezier(.65, 0, .35, 1) calc(var(--d, 0ms) + 220ms) both; }
+.tlr svg [data-m="mark"] { transform-box: fill-box; transform-origin: 50% 50%; }   /* marks pop in place instead of flying in from the corner */

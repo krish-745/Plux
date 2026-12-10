@@ -5,6 +5,7 @@
    A slide near the end of its era carries the next era's sky in from the right edge (--pull 0..1).
    Live in the browser (only the slide on screen moves); one still frame per slide when printed. */
 (function () {
+  window.__plxStill = (s) => s.classList.contains('appx') || s.dataset.n === '30';   // the appendix and its divider never move
   const RAMP = ' .·:-=+*#%';
   const TILE_W = 24, TILE_H = 36;
   const PAL = {
@@ -127,11 +128,13 @@ c+=(h(gl_FragCoord.xy)-.5)*G;gl_FragColor=vec4(c,1.);}`;
     window.__plxSky = (sl) => paint(sl, t, performance.now() / 1000);   // motion.js: paint the incoming slide at the cut, on the shared clock
     const frame = (ms) => {
       requestAnimationFrame(frame);
-      const dt = last ? Math.min((ms - last) / 1000, 0.05) : 0; last = ms; t += dt * BASE_DIAL.speed; acc += dt;
+      const dt = last ? Math.min((ms - last) / 1000, 0.05) : 0; last = ms;
+      if (document.documentElement.classList.contains('hold')) return;   // the cover waits, still
+      t += dt * BASE_DIAL.speed; acc += dt;
       if (acc < 1 / 30) return; acc = 0;
       if (window.__plxSeam) return;   // a seam is moving the content: give it the frame budget
       const P = document.documentElement.classList.contains('present');   // presenting: one shared clock, so the ground never jumps at a cut
-      on.forEach((s) => paint(s, t + (P ? 0 : all.indexOf(s) * 0.7), ms / 1000));
+      on.forEach((s) => window.__plxStill(s) || paint(s, t + (P ? 0 : all.indexOf(s) * 0.7), ms / 1000));
     };
     requestAnimationFrame(frame);
   }

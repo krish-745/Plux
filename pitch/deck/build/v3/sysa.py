@@ -123,19 +123,19 @@ def _sheaf():
            f'<text class="hn big" data-step="1" data-m="rise" data-d="1700" x="0" y="{CY + 196}">64</text>'
            f'<text class="hn big" data-step="1" data-m="rise" data-d="1760" x="0" y="{CY + 254}">dropped it</text>'
            f'<text class="hn" data-step="1" data-m="rise" data-d="1950" x="{XE + 40}" y="{CY + 14}">28 kept going</text>'
-           f'<text class="hq3" data-step="2" data-m="fade" x="1696" y="{CY + 250}" text-anchor="end">“I’m hoping</text>'
-           f'<text class="hq3" data-step="2" data-m="fade" style="--t:700ms" x="1696" y="{CY + 316}" text-anchor="end">for the best.”</text>'
-           f'<text class="hw3" data-step="2" data-m="fade" data-d="1500" x="1696" y="{CY + 362}" text-anchor="end">a third-year student, on placement prep</text>')
+           f'<text class="hq3" data-step="2" data-m="fade" style="--t:2950ms" x="1696" y="{CY + 250}" text-anchor="end">“I’m hoping</text>'
+           f'<text class="hq3" data-step="2" data-m="fade" style="--t:3550ms" x="1696" y="{CY + 316}" text-anchor="end">for the best.”</text>'
+           f'<text class="hw3" data-step="2" data-m="fade" data-d="3200" x="1696" y="{CY + 362}" text-anchor="end">a third-year student, on placement prep</text>')
     return f'<svg class="sheaf3 chalk" viewBox="0 0 1696 560" width="1696" height="560">{sheaf}{lab}</svg>'
 
 
 S3_DOC = """Beats. Arrival: 92 strands set off together, one tight sheaf, and stop short of the first break.
 Click 1: the sheaf runs on; 64 strands snap and hang, 28 reach the right edge; the counts land.
-Click 2: one student's words, and the interview echo."""
+Then, once both counts have landed: one student's words, and the interview echo."""
 BODIES['64 of 92 survey respondents dropped a study plan.'] = (
     '<div class="s3">' + _sheaf() +
     '<div class="s3-foot">'
-    '<div class="s3-int" data-step="2" data-m="rise" data-d="1900"><span class="lab">And in 30 interviews</span>'
+    '<div class="s3-int" data-step="2" data-m="rise" data-d="3600"><span class="lab">And in 30 interviews</span>'
     '<div class="hand s3-seq"><b>27</b> made a plan <i>→</i> <b>21</b> dropped it <i>→</i> <b>17</b> started over</div></div>'
     '</div></div>')
 CLS['64 of 92 survey respondents dropped a study plan.'] = 'sysa'

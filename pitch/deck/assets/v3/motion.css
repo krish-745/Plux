@@ -8,7 +8,7 @@ html.present section.slide [data-step]:not([data-step="0"]):not(.m-shown) { visi
 @media print { html.present section.slide { display: flex !important; position: relative; transform: none; left: auto; top: auto; }
   html.present [data-step] { visibility: visible !important; } }
 /* m-done = shown without motion (going back, jumping in complete): no CSS keyframes may replay under it */
-html.present .m-done, html.present .m-done * { animation-duration: 0s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; animation-fill-mode: both !important; }   /* jump to the end state, never back to the start frame */
+html.present :is(.m-done, .m-done *), html.present :is(.m-done, .m-done *)::before, html.present :is(.m-done, .m-done *)::after { animation-duration: 0s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; animation-fill-mode: both !important; }   /* jump to the end state, never back to the start frame */
 /* nav pill morph: a ghost pill glides between items while the real one waits */
 .foot .topnav ul { position: relative; }
 .foot .topnav li { position: relative; z-index: 1; }

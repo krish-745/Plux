@@ -4,17 +4,20 @@
      default   cut-the-curve LEFT (the current): exit x 0→-230 power4.in 300ms, opacity gone by ~180ms;
                entry x +230→0 power4.out 380ms, igniting at .35 opacity mid-path.
      back      the presenter's key is the force: the same cut, mirrored RIGHT.
-     era       Then→Now, Now→Next: inverse zoom (Z back, ARRIVAL): exit 1→.8 + 10px blur, entry 1.25→1.
+     covers    (opn-cover) the wall and its shade are in place at the cut, never slid in: no bright flash behind them.
      seam-up   (class on the incoming slide) elevation, for a conclusion: the same cut on Y, upward.
-     seam-pull (class) the inverse zoom on demand.   jump (type A12 ⏎ in Q&A): zoom-through (Z forward).
+     seam-pull (class) an inverse zoom on demand: exit 1→.9, entry 1.12→1, with blur.   jump (type A12 ⏎ in Q&A): zoom-through (Z forward).
    BUILDS (inside a slide). Mark elements; no JS needed in lanes.
      data-step="N"  hidden until the Nth advance (→ / space / click). No data-step = plays on arrival.
      data-m="kind"  rise (default) · words · draw · grow · grow-y · count · place · in-l · mark · fade
      data-d="ms"    extra delay (use 300–750 for the pause before a payoff)
      data-cascade="kind" on a parent: its children arrive as a wave, gaps shrinking ×0.84.
    Bespoke CSS keyframes: gate them on .m-shown:not(.m-done) (m-done = shown without motion, e.g. going back).
-   Never idle loops. Print, PDF, ?only and scroll view always show the final frame. Keys: P present ·
-   →/space/click next · ← back · Home/End · type A12 or 7 then ⏎ to jump · F fullscreen · Esc leave. */
+   Never idle loops. Print, PDF, ?only and scroll view always show the final frame. Keys: Q present from the slide in view ·
+   →/space/click next · ← back · Home/End · type A12 or 7 then ⏎ to jump · F fullscreen · Esc or Q leave ·
+   appendix chapters: S students · D data · M mastery · P planning · E engineering · A algorithms (CHAPTERS below).
+   HOLD. Presenting from the cover starts on its finished frame, fully still (html.hold also stops sky.js and pet.js); the first → plays it.
+   APPENDIX. The divider and every A slide are still: no seam, no builds, no drifting ground, no moving Plux (window.__plxStill, sky.js). */
 (() => {
   const Q = new URLSearchParams(location.search);
   if (Q.has('only') || matchMedia('print').matches) return;
@@ -23,7 +26,8 @@
     expo: 'cubic-bezier(.16,1,.3,1)', out2: 'cubic-bezier(.33,1,.68,1)', back: 'cubic-bezier(.34,1.5,.64,1)', lin: 'linear' };
   const root = document.documentElement;
   const slides = [...document.querySelectorAll('section.slide')];
-  let cur = -1, step = 0, live = [], cutTimer = null, cutFn = null, buf = '';
+  let cur = -1, step = 0, live = [], cutTimer = null, cutFn = null, buf = '', typedAt = 0;
+  const CHAPTERS = { s: 'A1', d: 'A9', m: 'A17', p: 'A21', e: 'A26', a: 'A45' };   // first slide of each appendix chapter: update if slides move
 
   /* Entries fill BACKWARDS only: hidden during their delay, and gone once finished, so the element returns to its own CSS.
      (A finished translate:0 left behind turns the element into a containing block and re-anchors absolute children.) */
@@ -94,7 +98,8 @@
       try { L = p.getTotalLength(); } catch (e) {}
       const d = 520 + Math.min(L, 1200) * 0.35;
       if (!L || cs.stroke === 'none' || (cs.strokeDasharray && cs.strokeDasharray !== 'none')) { A(p, [{ opacity: 0 }, { opacity: 1 }], { duration: 320, delay: delay + i * per, easing: EZ.out2 }); return; }
-      A(p, [{ strokeDasharray: `${L} ${L}`, strokeDashoffset: L }, { strokeDasharray: `${L} ${L}`, strokeDashoffset: 0 }], { duration: d, delay: delay + i * per, easing: EZ.out2 });
+      A(p, ON(d), { duration: d, delay: delay + i * per });   // out of sight until its turn: fills and round caps would show as stray dots
+      A(p, [{ strokeDasharray: `${L} ${L + 2}`, strokeDashoffset: L + 1 }, { strokeDasharray: `${L} ${L + 2}`, strokeDashoffset: 0 }], { duration: d, delay: delay + i * per, easing: EZ.out2 });   // the 1px slack keeps the next dash off the far end
     });
     el.querySelectorAll('text, .lbl').forEach((t, i) => A(t, ON(260), { duration: 260, delay: delay + 380 + i * Math.min(40, 400 / (i + 1)) }));
   }
@@ -104,7 +109,7 @@
     const [, pre, num, post] = m, dec = (num.split('.')[1] || '').length, comma = num.includes(','), to = parseFloat(num.replace(/,/g, ''));
     const from = parseFloat(el.dataset.from || '0'), dur = 900, t0 = performance.now() + delay;
     const fmt = (v) => { let s = v.toFixed(dec); if (comma) { const [a, b] = s.split('.'); s = a.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (b ? '.' + b : ''); } return pre + s + post; };
-    el.textContent = fmt(from);
+    el.textContent = fmt(from); A(el, ON(300), { duration: 300, delay });   // the number arrives when it starts to count
     const tick = (now) => { if (el.dataset.fin !== fin) return; const p = Math.min(Math.max((now - t0) / dur, 0), 1), e = 1 - Math.pow(2, -10 * p);
       el.textContent = p >= 1 ? fin : fmt(from + (to - from) * e); if (p < 1) requestAnimationFrame(tick); };
     requestAnimationFrame(tick);
@@ -141,7 +146,6 @@
     const t = slides[to];
     if (t.classList.contains('seam-up')) return 'up';
     if (t.classList.contains('seam-pull')) return 'pull';
-    if (from >= 0 && slides[from].dataset.era && t.dataset.era && slides[from].dataset.era !== t.dataset.era) return 'pull';
     return 'left';
   }
   /* The footer nav stays put across a seam; when the section changes, its pill glides from the old item to the new one
@@ -166,10 +170,10 @@
   function show(i) { slides.forEach((s, k) => s.classList.toggle('is-cur', k === i)); try { window.__plxSky && window.__plxSky(slides[i]); } catch (e) {} }
   function go(n, opt = {}) {
     n = Math.max(0, Math.min(slides.length - 1, n)); if (n === cur) return;
-    flush();
-    const from = cur, dir = n > cur ? 1 : -1, kind = from < 0 ? 'none' : seamKind(from, n, dir, opt.jump);
-    const inS = slides[n], outP = from >= 0 ? parts(slides[from]) : [];   // inP is measured after show(): hidden slides have no offsetParent
-    const complete = dir < 0 || opt.complete;
+    root.classList.remove('hold'); flush();
+    const from = cur, dir = n > cur ? 1 : -1, still = window.__plxStill, kind = from < 0 || still(slides[n]) ? 'none' : seamKind(from, n, dir, opt.jump);
+    const inS = slides[n], outP = from >= 0 && !still(slides[from]) ? parts(slides[from]) : [];   // inP is measured after show(): hidden slides have no offsetParent
+    const complete = dir < 0 || opt.complete || still(inS);
     settle(inS, complete ? maxStep(inS) : -1);
     cur = n; step = complete ? maxStep(inS) : 0;
     history.replaceState(null, '', '#' + inS.dataset.n);
@@ -177,7 +181,7 @@
       show(n); cutTimer = null; cutFn = null;
       if (kind !== 'none') navMorph(from, n);
       const inP = parts(inS);
-      const X = { left: ['230px 0', '0 0'], right: ['-230px 0', '0 0'], up: ['0 230px', '0 0'] }[kind];
+      const X = inS.classList.contains('opn-cover') ? null : { left: ['230px 0', '0 0'], right: ['-230px 0', '0 0'], up: ['0 230px', '0 0'] }[kind];
       if (kind !== 'none' && !RM) seamOn(inP);
       let last = null;
       inP.forEach((p) => {   // entry ≈ 127% of exit (cut-the-curve), igniting mid-path at .35 opacity
@@ -208,36 +212,49 @@
   function next() {
     if (cut_pending()) { flush(); return; }
     const s = slides[cur];
+    if (root.classList.contains('hold')) { root.classList.remove('hold'); settle(s, -1); void s.offsetWidth; reveal(s, 0, 0); return; }   // the reflow lets CSS keyframes start over
     if (step < maxStep(s)) { step++; reveal(s, step, 0); } else go(cur + 1);
   }
   const cut_pending = () => !!cutTimer;
   function prev() { go(cur - 1); }
 
   /* ---------- present mode ---------- */
-  function enterPresent() {
+  function inView() {   // the slide showing most on the page; the upper one if two show equally
+    let best = 0, most = 0;
+    slides.forEach((s, i) => { const r = s.getBoundingClientRect(), v = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0); if (v > most + 1) { most = v; best = i; } });
+    return best;
+  }
+  function enterPresent(here) {   // Q starts from the slide in view; ?present#N starts from N
     if (root.classList.contains('present')) return;
+    const seen = here === true ? inView() : -1;   // measured before present mode hides the page
     root.classList.add('present'); fit();
-    const h = decodeURIComponent(location.hash.slice(1)), at = slides.findIndex((s) => s.dataset.n === h);
-    cur = -1; go(at >= 0 ? at : 0);
+    const h = decodeURIComponent(location.hash.slice(1)), at = seen >= 0 ? seen : slides.findIndex((s) => s.dataset.n === h);
+    const start = Math.max(at, 0), hold = start === 0 && !RM;
+    cur = -1; go(start, { complete: hold }); root.classList.toggle('hold', hold);
   }
   function leavePresent() {
-    flush(); root.classList.remove('present');
+    flush(); root.classList.remove('present', 'hold');
     slides.forEach((s) => { s.classList.remove('is-cur'); settle(s, 1e9); });
     if (cur >= 0) slides[cur].scrollIntoView();
   }
   addEventListener('resize', fit);
   addEventListener('keydown', (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey || /input|textarea/i.test(e.target.tagName)) return;
-    const k = e.key, P = root.classList.contains('present');
-    if (!P) { if (k === 'p' || k === 'P') { e.preventDefault(); enterPresent(); } return; }
-    if (/^[0-9aA]$/.test(k)) { buf += k.toUpperCase(); return; }
-    if (k === 'Enter' && buf) { const i = slides.findIndex((s) => s.dataset.n === buf); buf = ''; if (i >= 0) go(i, { jump: true, complete: false }); e.preventDefault(); return; }
+    const k = e.key, P = root.classList.contains('present'), chap = slides.findIndex((s) => s.dataset.n === CHAPTERS[k.toLowerCase()]);
+    if (chap >= 0) {   // A opens its chapter at once and may also start a number (A36 ⏎)
+      buf = k.toLowerCase() === 'a' ? 'A' : ''; typedAt = e.timeStamp;
+      if (P) go(chap, { jump: true }); else slides[chap].scrollIntoView();
+      return;
+    }
+    if (!P) { if (k === 'q' || k === 'Q') { e.preventDefault(); enterPresent(true); } return; }
+    if (/^[0-9]$/.test(k)) { if (e.timeStamp - typedAt > 2000) buf = ''; buf += k; typedAt = e.timeStamp; return; }   // a pause starts a new number
+    if (k === 'Enter' && /\d/.test(buf)) { const i = slides.findIndex((s) => s.dataset.n === buf); buf = ''; if (i >= 0) go(i, { jump: true, complete: false }); e.preventDefault(); return; }
     buf = '';
     if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); next(); }
     else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); prev(); }
     else if (k === 'Home') go(0, { complete: true }); else if (k === 'End') go(slides.length - 1, { complete: true });
     else if (k === 'f' || k === 'F') { document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen(); }
-    else if (k === 'Escape' || k === 'p' || k === 'P') leavePresent();
+    else if (k === 'Escape' || k === 'q' || k === 'Q') leavePresent();
   });
   addEventListener('click', (e) => {
     if (!root.classList.contains('present') || e.target.closest('a,button,video')) return;
