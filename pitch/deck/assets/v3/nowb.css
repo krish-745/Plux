@@ -38,41 +38,26 @@
 .nowb .pg-state { position: absolute; text-align: center; font-size: 24px; font-weight: 640; color: var(--ink-3); }
 .nowb .pg-state.on { color: var(--ink); font-size: 28px; font-weight: 720; }
 
-/* ── 13 to 15 · mastery evidence ── */
-.nowb .mr, .nowb .ms { position: absolute; inset: 0; display: flex; flex-direction: column; }
-.nowb .mr p, .nowb .ms p { margin: 0; }
-.nowb .mr-row { display: grid; grid-template-columns: 340px 1fr 520px; column-gap: 40px; align-items: center; height: 118px; border-top: 2px solid var(--hair); }
-.nowb .mr-row p { font-size: 24px; line-height: 1.35; font-weight: 520; color: var(--ink-2); }
-.nowb .mr-th { height: 46px; border-top: 0; font-size: 22px; font-weight: 700; color: var(--ink-3); }
-.nowb .mr-name b { display: block; font-size: 28px; font-weight: 720; color: var(--ink); }
-.nowb .mr-name span { display: block; font-size: 22px; color: var(--ink-3); margin-top: 4px; }
-.nowb .mr-row.us .mr-name b { color: var(--accent); }
-.nowb .mr-row.us p { color: var(--ink); }
-.nowb .mr-foot { margin-top: auto; font-size: 24px; line-height: 1.4; color: var(--ink-2); }
-.nowb .mr-foot b { color: var(--ink); }
-.nowb .ms-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-.nowb .ms-step { background: var(--stock); border: 1px solid var(--stock-rim); border-radius: 22px; padding: 20px 24px; height: 192px; }
-.nowb .ms-step i { font-style: normal; font-size: 22px; font-weight: 800; color: var(--accent); margin-right: 10px; }
-.nowb .ms-step b { font-size: 25px; font-weight: 720; color: var(--ink); }
-.nowb .ms-step p { font-size: 22px; line-height: 1.38; color: var(--ink-2); margin-top: 10px; }
-.nowb .ms-q { font-size: 30px; font-weight: 700; color: var(--ink); margin: 34px 0 12px; }
-.nowb .ms-bar { display: grid; grid-template-columns: 340px 1fr 90px; column-gap: 32px; align-items: center; height: 91px; border-top: 2px solid var(--hair); }
-.nowb .ms-bar b { font-size: 28px; font-weight: 700; color: var(--ink); }
-.nowb .ms-track { position: relative; height: 24px; background: var(--hair); border-radius: 12px; }
-.nowb .ms-track u { position: absolute; inset: 0 auto 0 0; background: var(--mute); border-radius: 12px; }
-.nowb .ms-track em { position: absolute; left: 50%; top: -9px; bottom: -9px; width: 3px; background: var(--ink); }
-.nowb .ms-bar span { font-size: 42px; font-weight: 800; color: var(--ink-2); text-align: right; font-feature-settings: 'tnum'; }
-.nowb .ms-bar.us b, .nowb .ms-bar.us span { color: var(--accent); }
-.nowb .ms-bar.us u { background: var(--accent); }
-.nowb .ms-foot { margin-top: auto; font-size: 22px; line-height: 1.35; color: var(--ink-3); }
-.nowb .md-row { display: grid; grid-template-columns: 500px 1fr 1fr 360px; align-items: center; height: 129px; border-top: 2px solid var(--hair); text-align: center; }
-.nowb .md-th { height: 92px; margin-top: 22px; border-top: 0; font-size: 22px; font-weight: 700; line-height: 1.3; color: var(--ink-2); }
-.nowb .md-th span:first-child, .nowb .md-name { text-align: left; }
-.nowb .md-name b { display: block; font-size: 30px; font-weight: 720; color: var(--ink); }
-.nowb .md-name span { display: block; font-size: 22px; color: var(--ink-2); margin-top: 4px; }
-.nowb .md-n { font-size: 64px; font-weight: 800; color: var(--ink-2); font-feature-settings: 'tnum'; }
-.nowb .md-c { font-size: 30px; font-weight: 700; color: var(--ink-2); font-feature-settings: 'tnum'; }
-.nowb .md-row .us { color: var(--accent); }
+/* ── 13 · predicts: two questions side by side ── */
+.nowb .pd-col { position: absolute; top: 0; bottom: 0; display: flex; flex-direction: column; }
+.nowb .pd-col.left { left: 0; width: 950px; }
+.nowb .pd-col.right { right: 0; width: 660px; }
+.nowb .pd-q { font-size: 32px; font-weight: 720; color: var(--ink); letter-spacing: -0.01em; }
+.nowb .pd-how { font-size: 24px; font-weight: 520; line-height: 1.4; color: var(--ink-2); margin: 12px 0 24px; min-height: 68px; }
+.nowb .pd-rule { display: grid; grid-template-columns: 440px 1fr 80px; column-gap: 24px; align-items: center; height: 122px; border-top: 2px solid var(--hair); }
+.nowb .pd-name b { display: block; font-size: 28px; font-weight: 700; color: var(--ink); }
+.nowb .pd-name span { display: block; font-size: 22px; font-weight: 520; line-height: 1.3; color: var(--ink-2); margin-top: 4px; }
+.nowb .pd-bar { position: relative; height: 22px; background: var(--hair); border-radius: 11px; }
+.nowb .pd-bar i { position: absolute; inset: 0 auto 0 0; background: var(--mute); border-radius: 11px; }
+.nowb .pd-bar em { position: absolute; left: 50%; top: -9px; bottom: -9px; width: 3px; background: var(--ink); }
+.nowb .pd-val { font-size: 42px; font-weight: 800; color: var(--ink-2); text-align: right; font-feature-settings: 'tnum'; }
+.nowb .pd-rule.us .pd-name b, .nowb .pd-rule.us .pd-val { color: var(--accent); }
+.nowb .pd-rule.us .pd-bar i { background: var(--accent); }
+.nowb .pd-row { display: grid; grid-template-columns: 1fr 200px 180px; align-items: center; height: 142px; border-top: 2px solid var(--hair); }
+.nowb .pd-row.pd-th { height: 80px; border-top: 0; font-size: 22px; font-weight: 680; line-height: 1.25; color: var(--ink-2); text-align: center; }
+.nowb .pd-n { font-size: 64px; font-weight: 800; color: var(--ink-2); text-align: center; font-feature-settings: 'tnum'; }
+.nowb .pd-row .us { color: var(--accent); }
+.nowb .pd-foot { margin-top: auto; font-size: 22px; font-weight: 520; line-height: 1.35; color: var(--ink-3); }
 
 /* ── 19 · bento: tiles are the product's matte card stock, each holding one drawn claim ── */
 .nowb .nb-bento { flex: 1; display: grid; gap: 18px; grid-template-columns: 540px 1fr 1fr; grid-template-rows: 1fr 1fr; min-height: 0; }
@@ -174,14 +159,3 @@ html.present .nowb .bc-run.m-shown { animation: nb-print 700ms cubic-bezier(.33,
 .nowb .rq-shot img { position: absolute; max-width: none; }
 .nowb .rq-side { flex: 1; min-width: 0; padding-top: 8px; }
 .nowb .rq-rule { font-size: 28px; line-height: 1.3; color: var(--ink); font-weight: 600; margin: 0 0 34px; text-wrap: balance; }
-
-/* appendix · the rules in full */
-.rd { width: 100%; align-self: stretch; }
-.rd.two { display: grid; grid-template-columns: 1030px 1fr; column-gap: 48px; }
-.rd-row { display: grid; column-gap: 28px; align-items: center; padding: 15px 0; border-top: 2px solid var(--hair); font-size: 22px; line-height: 1.35; color: var(--ink-2); }
-.rd-row b { color: var(--ink); font-weight: 700; }
-.rd-th { border-top: 0; padding: 0 0 10px; font-weight: 700; color: var(--ink-3); }
-.rd.two .rd-row { padding: 12px 0; }
-.rd-note { border-top: 2px solid var(--hair); padding-top: 18px; font-size: 22px; line-height: 1.4; color: var(--ink-2); }
-.rd-tests h3 { margin: 0 0 6px; font-size: 24px; color: var(--ink); }
-.rd-tests p { margin: 0 0 22px; font-size: 22px; line-height: 1.4; color: var(--ink-2); }
