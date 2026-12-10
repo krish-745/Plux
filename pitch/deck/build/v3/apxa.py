@@ -880,7 +880,7 @@ T_A47 = 'Plux remembers, and the student can see, edit or erase it.'
 def memory():
     o = [t(0, 22, 'WHAT PLUX KEEPS · THE STUDENT’S VIEW · ILLUSTRATIVE', 'lbl-eyebrow')]
     rows = [('clock', 'STUDIES BEST', 'After 9 pm', 'you said, in chat'), ('flag', 'GOING FOR', 'Product or founder', 'you said, onboarding'),
-            ('bulb', 'LIKES', 'Short practice rounds', 'Plux noticed')]
+            ('bulb', 'LIKES', 'Worked examples first', 'you mentioned, in chat')]
     for k, (icn, lab, val, src) in enumerate(rows):
         y = 50 + k * 128
         gone = k == 2
