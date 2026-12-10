@@ -397,6 +397,22 @@ ap('Every decision a measurement changed.', tile(table(['What we believed → wh
     [swap('A graph database for the graph', 'Recursive SQL'), '23.8 ms vs 0.7 ms in plain SQL, both 30 / 30'],
     [swap('Full-size embeddings', '768 dims, a quarter of the storage'), 'Same note recall at 768 dims as 3,072']]), style='flex:1'))
 
+# slide 16, panel by panel: every number on it, where it comes from, and the slide with the detail
+ap('Slide 16, panel by panel: each number, its data and its detail slide.', tile(table(
+    ['Question on slide 16', 'First idea → now', 'Error, first → now', 'Change', 'Detail'], [
+    ['When should a student revise?', 'Same gaps for everyone: a fixed ladder of 1, 3, 7, 14, 30, 60, 120 days → gaps that fit each student’s memory (FSRS-7, every answer)',
+     '0.6450 → 0.5508', '14.6% less (shown as 15%). The ladder came last of 8 schedulers', '12,345 later-day reviews · [[A:Review schedulers we tried]]'],
+    ['Which question comes next?', 'Swap models midway: an LKT opener that hands over to the ability model when unsure → the ability model from the first answer',
+     '0.4402 → 0.4291', '2.5% less, so “just as accurate” undersells it. As shipped, the swap fired on 14 of 299,566 answers; looser swaps (1.9% to 16.5% handed over) still lost',
+     '299,566 answer-skill predictions, 5-fold by student · [[A:Thirteen predictors]], [[A:Switching models midway]]'],
+    ['How hard is a new question?', 'Use only that day’s questions: the old code re-anchored only tonight’s updates → anchor the whole question bank',
+     '0.4747 → 0.4398', '7.4% less (shown as 7%). The old anchor wiped what each question had learned that day', 'New questions, replayed live · [[A:Anchoring the whole question bank]]']])
+    + '<div class="note" style="margin-top:22px"><b>“How far off”</b> is log loss: each predicted chance is scored against what the student actually did. 0 is perfect, lower is better. '
+      '<b>Real students’ answers</b> means one public databases course (DBE-KT22), 1,261 students, their logs replayed. They are not our users.</div>'
+    + '<div class="note" style="margin-top:14px"><b>What it doesn’t show.</b> On reviews, a flat guess at the average (0.5442) still edges FSRS-7, because these students barely forget ([[A:Review schedulers we tried]]). '
+      'With no anchor at all, difficulty scores 0.4342, a little better; we anchor so the scale can’t drift as the bank grows ([[A:Anchoring the whole question bank]]). That slide’s chart shows 0.4378 for the offline test; 0.4398 is the finished code’s re-run.</div>',
+    'glass', 'flex:1;padding:28px 34px'))
+
 ap('The planner’s rulebook, objective and fallback.', f'''<div class="row grow" style="gap:var(--gap)">
   {tile(table(['Constraint group', 'From'], [['OFFERED', 'catalogue'], ['PREREQ_before', 'catalogue'], ['CREDIT_CAP, TOTAL ≤ 28', 'ordinance 8.4(b)'], ['CONTACT_HOURS ≤ 32', 'ordinance 8.4(b)'], ['OPEN_ELECTIVE_SLOTS', 'programme'], ['ONE_PER_SLOT, MUTEX', 'timetable'], ['PROGRAMME_CORE, SLOT', 'programme'], ['USER_PLACE', 'the student']]), style='flex:1.1')}
   <div class="col" style="flex:1;gap:var(--gap)">{tile('<div class="label">Objective</div><div class="note">Maximise goal coverage Σ w·d, then earlier semesters, then course code, so ties break the same way every run.</div>')}{tile('<div class="label">When it’s impossible</div><div class="note">Relax the student’s requests through a minimal unsatisfiable set. Never an institute rule.</div>')}{tile(stat('35', 'students went from relaxed to fully valid with the new planner'))}</div></div>''',
@@ -592,6 +608,12 @@ def _renum(sl):
     sl = re.sub(r'data-n="A\d+"', f'data-n="A{k}"', sl, 1)
     return re.sub(r'<small>A\d+</small>', f'<small>A{k}</small>', sl, 1)
 slides[:] = [_renum(x) for x in slides]
+# [[A:title start]] in an appendix slide becomes that slide's A-number, so cross-references follow when slides move
+def _aref(m):
+    hit = [re.search(r'data-n="(A\d+)"', x)[1] for x in slides if 'data-n="A' in x and (_h1(x) or '').startswith(m[1])]
+    assert len(hit) == 1, f'[[A:{m[1]}]] matches {len(hit)} appendix slides'
+    return hit[0]
+slides[:] = [re.sub(r'\[\[A:([^\]]+)\]\]', _aref, x) for x in slides]
 # a lane's slides share their arrowhead ids; presenting hides every other slide, and a hidden marker draws nothing, so each slide gets its own
 def _own(sl):
     n = re.search(r'data-n="(A?\d+)"', sl)[1]
