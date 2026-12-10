@@ -25,8 +25,20 @@
   const slides = [...document.querySelectorAll('section.slide')];
   let cur = -1, step = 0, live = [], cutTimer = null, cutFn = null, buf = '';
 
-  const A = (el, kf, o) => { if (RM || !el) return null; const a = el.animate(kf, { fill: 'both', ...o }); live.push(a); return a; };
-  const flush = () => { if (cutTimer) { clearTimeout(cutTimer); cutTimer = null; cutFn && cutFn(); } live.forEach((a) => { try { a.finish(); } catch (e) {} }); live = []; };
+  /* Entries fill BACKWARDS only: hidden during their delay, and gone once finished, so the element returns to its own CSS.
+     (A finished translate:0 left behind turns the element into a containing block and re-anchors absolute children.) */
+  const anchorsOutside = (el) => el instanceof HTMLElement && getComputedStyle(el).position === 'static' &&
+    [...el.querySelectorAll('*')].some((d) => { const p = getComputedStyle(d).position; return (p === 'absolute' || p === 'fixed') && d.offsetParent && !el.contains(d.offsetParent); });
+  const MOVE = ['translate', 'scale', 'rotate', 'transform', 'filter'];
+  const A = (el, kf, o) => {
+    if (RM || !el) return null;
+    if (MOVE.some((k) => kf.some((f) => k in f)) && anchorsOutside(el)) {   // moving it would re-anchor its children: keep opacity only
+      kf = kf.map((f) => Object.fromEntries(Object.entries(f).filter(([k]) => !MOVE.includes(k))));
+      if (!kf.some((f) => Object.keys(f).some((k) => k !== 'offset'))) return null;
+    }
+    const a = el.animate(kf, { fill: 'backwards', ...o }); live.push(a); return a; };
+  const flush = () => { if (cutTimer) { clearTimeout(cutTimer); cutTimer = null; cutFn && cutFn(); }
+    live.forEach((a) => { try { if (a.playState !== 'idle') a.finish(); } catch (e) {} }); live = []; };   // never finish() a cancelled exit: it would re-apply its last frame
   const fit = () => root.style.setProperty('--k', Math.min(innerWidth / 1920, innerHeight / 1080));
   const stepOf = (el) => parseInt(el.dataset.step || '0', 10);
   const actors = (s) => [...s.querySelectorAll('[data-m],[data-step],[data-cascade]')];
@@ -114,7 +126,13 @@
   }
 
   /* ---------- seams ---------- */
-  const parts = (s) => [...s.querySelectorAll(':scope > .head, :scope > .body')];
+  const parts = (s) => [...s.querySelectorAll(':scope > .head, :scope > .body')].flatMap(movers);
+  function movers(p) {   // the layers a seam may move without re-anchoring anything: a part, or its children if it anchors outside
+    if (!anchorsOutside(p)) return [p];
+    return [...p.children].flatMap((c) => { const cs = getComputedStyle(c).position; return (cs === 'absolute' || cs === 'fixed') ? [c] : movers(c); });
+  }
+  const seamOn = (els) => { window.__plxSeam = true; els.forEach((e) => { e.style.willChange = 'translate, scale, opacity, filter'; }); };
+  const seamOff = (els) => { els.forEach((e) => { e.style.willChange = ''; }); window.__plxSeam = false; };
   function seamKind(from, to, dir, jump) {
     if (jump) return 'push';
     if (dir < 0) return 'right';
@@ -124,40 +142,65 @@
     if (from >= 0 && slides[from].dataset.era && t.dataset.era && slides[from].dataset.era !== t.dataset.era) return 'pull';
     return 'left';
   }
-  function show(i) { slides.forEach((s, k) => s.classList.toggle('is-cur', k === i)); }
+  /* The footer nav stays put across a seam; when the section changes, its pill glides from the old item to the new one
+     (expo out, like the entry), and the new label slides in behind it. Same section: nothing moves. */
+  const navOn = (s) => { const li = s ? [...s.querySelectorAll('.foot .topnav li')] : []; return [li, li.findIndex((l) => l.querySelector('.tn.on'))]; };
+  function navMorph(a, b) {
+    if (RM || a < 0) return;
+    const [items, ti] = navOn(slides[b]), [, si] = navOn(slides[a]);
+    if (ti < 0 || si === ti) return;
+    const ul = items[ti].parentElement, on = items[ti].querySelector('.tn');
+    ul.querySelectorAll('.tn-ghost').forEach((g) => g.remove());
+    const g = document.createElement('i'); g.className = 'tn-ghost'; ul.prepend(g);
+    const to = { left: items[ti].offsetLeft + 'px', width: on.offsetWidth + 'px' };
+    const from = si >= 0 && items[si] ? { left: items[si].offsetLeft + 'px', width: items[si].querySelector('.tn').offsetWidth + 'px' } : { ...to, opacity: 0, scale: '.85' };
+    on.classList.add('tn-morph');
+    const m = g.animate([{ opacity: 1, scale: '1', ...from }, { opacity: 1, scale: '1', ...to }], { duration: 460, easing: EZ.expo, fill: 'forwards' });
+    const lab = on.querySelector('b');
+    if (lab) lab.animate([{ opacity: 0, translate: (si > ti ? '10px' : '-10px') + ' 0' }, { opacity: 1, translate: '0 0' }], { duration: 300, delay: 140, easing: EZ.out2, fill: 'backwards' });
+    const done = () => { on.classList.remove('tn-morph'); g.remove(); };
+    m.finished.then(done, done);
+  }
+  function show(i) { slides.forEach((s, k) => s.classList.toggle('is-cur', k === i)); try { window.__plxSky && window.__plxSky(slides[i]); } catch (e) {} }
   function go(n, opt = {}) {
     n = Math.max(0, Math.min(slides.length - 1, n)); if (n === cur) return;
     flush();
     const from = cur, dir = n > cur ? 1 : -1, kind = from < 0 ? 'none' : seamKind(from, n, dir, opt.jump);
-    const inS = slides[n], outP = from >= 0 ? parts(slides[from]) : [], inP = parts(inS);
+    const inS = slides[n], outP = from >= 0 ? parts(slides[from]) : [];   // inP is measured after show(): hidden slides have no offsetParent
     const complete = dir < 0 || opt.complete;
     settle(inS, complete ? maxStep(inS) : -1);
     cur = n; step = complete ? maxStep(inS) : 0;
     history.replaceState(null, '', '#' + inS.dataset.n);
     const enter = () => {
       show(n); cutTimer = null; cutFn = null;
+      if (kind !== 'none') navMorph(from, n);
+      const inP = parts(inS);
       const X = { left: ['230px 0', '0 0'], right: ['-230px 0', '0 0'], up: ['0 230px', '0 0'] }[kind];
-      inP.forEach((p) => {
-        if (X) { A(p, [{ translate: X[0] }, { translate: X[1] }], { duration: 380, easing: EZ.out4 }); A(p, [{ opacity: 0.35 }, { opacity: 1 }], { duration: 380, easing: EZ.out4 }); }
-        else if (kind === 'pull' || kind === 'push') { const s0 = kind === 'pull' ? '1.25' : '.75';
-          A(p, [{ scale: s0, filter: 'blur(10px)', opacity: 0.15 }, { scale: '1', filter: 'blur(0px)', opacity: 1 }], { duration: 520, easing: EZ.expo }); }
+      if (kind !== 'none' && !RM) seamOn(inP);
+      let last = null;
+      inP.forEach((p) => {   // entry ≈ 127% of exit (cut-the-curve), igniting mid-path at .35 opacity
+        if (X) { last = A(p, [{ translate: X[0] }, { translate: X[1] }], { duration: 400, easing: EZ.out4 }); A(p, [{ opacity: 0.35 }, { opacity: 1 }], { duration: 260, easing: EZ.out2 }); }
+        else if (kind === 'pull' || kind === 'push') { const s0 = kind === 'pull' ? '1.12' : '.9';
+          last = A(p, [{ scale: s0, filter: 'blur(6px)', opacity: 0.15 }, { scale: '1', filter: 'blur(0px)', opacity: 1 }], { duration: 520, easing: EZ.expo }); }
       });
+      if (last) last.finished.then(() => seamOff(inP), () => seamOff(inP)); else seamOff(inP);
       if (!complete) reveal(inS, 0, kind === 'pull' || kind === 'push' ? 520 : kind === 'none' ? 0 : 220);
     };
     if (kind === 'none' || RM || !outP.length) { enter(); return; }
-    let cut = 300;
+    // exits hold their last frame until the cut (fill forwards), and the fade ends just before the cut: no dead air
+    let cut = 250; seamOn(outP);
+    const OUT = { fill: 'forwards' };
     outP.forEach((p) => {
-      if (kind === 'pull' || kind === 'push') { cut = 220;
-        A(p, [{ scale: '1', filter: 'blur(0px)' }, { scale: kind === 'pull' ? '.8' : '1.2', filter: 'blur(10px)' }], { duration: 220, easing: EZ.in3 });
-        A(p, [{ opacity: 1 }, { opacity: 0.15 }], { duration: 220, easing: 'linear' });
+      if (kind === 'pull' || kind === 'push') { cut = 200;
+        A(p, [{ scale: '1', filter: 'blur(0px)' }, { scale: kind === 'pull' ? '.9' : '1.1', filter: 'blur(6px)' }], { duration: 200, easing: EZ.in3, ...OUT });
+        A(p, [{ opacity: 1 }, { opacity: 0 }], { duration: 190, easing: 'linear', ...OUT });
       } else {
         const to = { left: '-230px 0', right: '230px 0', up: '0 -230px' }[kind];
-        A(p, [{ translate: '0 0' }, { translate: to }], { duration: 300, easing: EZ.in4 });
-        A(p, [{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: 'linear' });
+        A(p, [{ translate: '0 0' }, { translate: to }], { duration: 250, easing: EZ.in4, ...OUT });
+        A(p, [{ opacity: 1 }, { opacity: 0 }], { duration: 235, easing: EZ.in3, ...OUT });
       }
     });
-    const out = slides[from];
-    cutFn = () => { out.querySelectorAll(':scope > .head, :scope > .body').forEach((p) => p.getAnimations().forEach((a) => a.cancel())); enter(); };
+    cutFn = () => { outP.forEach((p) => p.getAnimations().forEach((a) => a.cancel())); seamOff(outP); enter(); };
     cutTimer = setTimeout(cutFn, cut);
   }
   function next() {

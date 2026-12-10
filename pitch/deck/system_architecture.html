@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plux System Architecture</title>
+<style>
+:root{--bg:#f6f4ee;--ink:#1d1d1f;--mute:#6b6b70;--line:#c9c5b8;--card:#fffdf8;--accent:#d98a1c;--ok:#2f7d5b;--warn:#b5483a;--zone:#ece8dc}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1d1c;--ink:#eceae3;--mute:#9a9a94;--line:#45463f;--card:#242624;--accent:#f0a83a;--ok:#5fbf8f;--warn:#e07a6b;--zone:#202220}}
+:root[data-theme="dark"]{--bg:#1b1d1c;--ink:#eceae3;--mute:#9a9a94;--line:#45463f;--card:#242624;--accent:#f0a83a;--ok:#5fbf8f;--warn:#e07a6b;--zone:#202220}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,"SF Pro Text",Inter,system-ui,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:40px 16px 64px}
+h1{font-size:34px;letter-spacing:-.02em;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 32px;max-width:720px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--mute);margin:40px 0 12px}
+.arch{display:grid;grid-template-columns:200px 1fr 220px;gap:18px;align-items:stretch}
+.zone{border:1.5px dashed var(--line);border-radius:14px;padding:14px;background:var(--zone);position:relative}
+.zone>.tag{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--mute);margin-bottom:10px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.box b{display:block;font-size:14px}
+.box small{color:var(--mute);font-size:12.5px;display:block}
+.box.hot{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.box.db{border-radius:10px 10px 18px 18px}
+.api{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.api .box{margin:0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.arrow{color:var(--accent);font-weight:600;font-size:12px;margin:2px 0 8px}
+.out{border-color:var(--warn)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;color:var(--mute);font-size:13px;margin-top:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+.pipe{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;position:relative}
+.step:before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;font-weight:700;margin-bottom:6px}
+.step b{display:block;font-size:13.5px}.step small{color:var(--mute);font-size:12px}
+.paths{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.note{border-left:3px solid var(--ok);padding:8px 12px;background:var(--card);border-radius:0 8px 8px 0;margin-top:12px;font-size:14px}
+@media (max-width:900px){.arch{grid-template-columns:1fr}.api{grid-template-columns:1fr 1fr}.pipe{grid-template-columns:1fr 1fr}.paths{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body><main>
+<h1>System architecture</h1>
+<p class="sub">Derived from the tech lead's engineering-flow figures and the prototype README. Everything runs in Docker on one host. The only call that leaves the machine goes from the API to the model provider, through LiteLLM.</p>
+
+<div class="arch">
+  <div class="zone"><div class="tag">Client</div>
+    <div class="box"><b>Browser</b><small>Student app + admin console</small></div>
+    <div class="box"><b>Voice input</b><small>Listens on the device</small></div>
+    <div class="arrow">→ HTTPS to web</div>
+  </div>
+
+  <div class="zone"><div class="tag">Docker host · docker-compose</div>
+    <div class="row">
+      <div class="box"><b>web</b><small>Next.js · :3000</small></div>
+      <div class="box"><b>tts</b><small>Supertonic 3 · voice on CPU</small></div>
+    </div>
+    <div class="arrow">↓ web → api</div>
+    <div class="box hot" style="padding-bottom:12px"><b>api · FastAPI :8001</b><small style="margin-bottom:8px">The rules live here. The model proposes; code checks and saves.</small>
+      <div class="api">
+        <div class="box"><b>Guard</b><small>Code, not AI. 1,500-char cap, attack and off-topic rules</small></div>
+        <div class="box"><b>Router</b><small>5 paths, first match wins</small></div>
+        <div class="box"><b>Core loop</b><small>IRT + S2 + FSRS-7: next item, grading, proven, review</small></div>
+        <div class="box"><b>Planner</b><small>Semester and week plans, re-plans on evidence</small></div>
+        <div class="box"><b>Context builder</b><small>Brief, skill map, memory, chat, up to 5 notes</small></div>
+        <div class="box"><b>Search</b><small>Words + vectors, RRF fusion</small></div>
+        <div class="box"><b>Checks</b><small>Every sentence against the facts</small></div>
+        <div class="box"><b>Save</b><small>One transaction, or none</small></div>
+      </div>
+    </div>
+    <div class="arrow">↓ reads / writes</div>
+    <div class="row">
+      <div class="box db"><b>db · PostgreSQL 16 + pgvector</b><small>Knowledge graphs (7), notes, memory, chat, model-call log · volume <code>pgdata</code></small></div>
+      <div class="box db"><b>Engine state</b><small>Attempts, item difficulty, FSRS cards · volume <code>engine</code></small></div>
+    </div>
+    <div class="box"><b>adminer</b><small>:8080 · DB inspection</small></div>
+  </div>
+
+  <div class="zone"><div class="tag">Outbound · only exit</div>
+    <div class="box hot"><b>Model door · LiteLLM</b><small>Strips personal details. Token cap per call, cache, 500/day cap, 8 slots, retry ×2, cost logged</small></div>
+    <div class="arrow">→ provider</div>
+    <div class="box out"><b>OpenRouter</b><small>or OpenAI; switched by settings only</small></div>
+    <div class="box"><b>Embeddings</b><small>text-embedding-3-large · 768-d</small></div>
+  </div>
+</div>
+<div class="legend"><span><i style="background:var(--accent)"></i>Control point</span><span><i style="background:var(--warn)"></i>Leaves the machine</span><span><i style="border:1.5px dashed var(--line)"></i>Trust zone</span></div>
+
+<h2>One message through the backend</h2>
+<div class="pipe">
+  <div class="step"><b>You type</b><small>or speak</small></div>
+  <div class="step"><b>Safety check</b><small>code, not AI</small></div>
+  <div class="step"><b>Load context</b><small>notes and memory</small></div>
+  <div class="step"><b>Ask the model</b><small>one door out</small></div>
+  <div class="step"><b>Check answer</b><small>every sentence</small></div>
+  <div class="step"><b>Save</b><small>one write</small></div>
+  <div class="step"><b>You see it</b><small>reply and change card</small></div>
+</div>
+<div class="note"><b>If the AI is slow or down:</b> Plux skips the model and sends a plain template or one question back. The student never sees an error.</div>
+
+<h2>Router · five paths</h2>
+<div class="paths">
+  <div class="box"><b>A · Tap</b><small>0 AI calls</small></div>
+  <div class="box"><b>B · Fixed question</b><small>0–1 call, wording only</small></div>
+  <div class="box"><b>C · Learn</b><small>1 call + 1 embedding</small></div>
+  <div class="box"><b>D · Change / unclear</b><small>1–4 calls (tool rounds)</small></div>
+  <div class="box"><b>E · Side question</b><small>1 call</small></div>
+</div>
+</main></body>
+</html>

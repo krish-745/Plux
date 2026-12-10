@@ -160,3 +160,44 @@ html.present .sysa .trk3 .veer.m-shown { animation: sysa-sweep 900ms cubic-bezie
 .sysa .sheaf3 .hq3 { font-family: 'Virgil', 'Allo', sans-serif; font-size: 52px; fill: var(--ink); }
 .sysa .sheaf3 .hw3 { font-family: 'Virgil', 'Allo', sans-serif; font-size: 24px; fill: var(--ink-3); }
 html.present .sysa .sheaf3 .hq3.m-shown { animation: sysa-write 800ms cubic-bezier(.45, 0, .55, 1) both; animation-delay: var(--t, 0ms); }
+
+/* ── hill-climb 1 ── */
+.sysa .lim .end { font-size: 18px; }
+.sysa .lim .gapbad { stroke: var(--bad); stroke-width: 5; stroke-linecap: round; }
+.sysa .ns-demo { position: absolute; left: calc(50% + 104px); font-size: 52px; font-weight: 760; letter-spacing: -0.02em; color: var(--ink);
+  white-space: nowrap; font-variation-settings: 'opsz' 32, 'ROND' 75; }
+/* A8 · the measurement tree */
+.sysa .a8n { flex: 1; min-height: 0; display: flex; flex-direction: column; position: relative; }
+.sysa .a8-top { display: flex; align-items: center; justify-content: center; gap: 30px; }
+.sysa .a8-top .lbl-eyebrow { margin: 0 0 6px; }
+.sysa .a8-star { width: 92px; height: 92px; flex: none; overflow: visible; }
+.sysa .a8-star .star { fill: var(--accent); }
+.sysa .a8-ns { margin: 0; font-size: 44px; font-weight: 760; letter-spacing: -0.02em; line-height: 1.1; color: var(--ink); max-width: 1180px; text-wrap: balance; }
+.sysa .a8-m { margin: 10px 0 0; font-size: 22px; font-weight: 600; color: var(--ink-2); }
+.sysa .a8-brs { width: 100%; height: 70px; margin: 18px 0 6px; overflow: visible; }
+.sysa .a8-br { fill: none; stroke: var(--ink-3); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.sysa .a8-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 68px; flex: 1; min-height: 0; }
+.sysa .a8-c { display: flex; flex-direction: column; align-items: center; text-align: center; min-height: 0; }
+.sysa .a8-mn { margin: 0; font-size: 30px; font-weight: 720; color: var(--ink); }
+.sysa .a8-big { margin: 6px 0 4px; font-size: 92px; font-weight: 790; letter-spacing: -0.04em; line-height: 1; color: var(--ink); font-feature-settings: 'tnum'; }
+.sysa .a8-c.dev .a8-big { color: var(--ink-3); }
+.sysa .a8-cap { margin: 0; font-size: 21px; color: var(--ink-2); max-width: 430px; line-height: 1.3; min-height: 56px; text-wrap: balance; }
+.sysa .a8-dots { display: flex; gap: 10px; margin: 18px 0 0; }
+.sysa .a8-dots i { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--mute); }
+.sysa .a8-dots i.on { background: var(--good); border-color: var(--good); }
+.sysa .a8-bar { width: 300px; height: 22px; border-radius: 11px; background: var(--hair); margin: 18px 0 0; overflow: hidden; transform-origin: 0 50%; }
+.sysa .a8-bar b { display: block; height: 100%; width: 100%; background: var(--good); border-radius: 11px; }
+.sysa .a8-bar.dev { background: none; border: 2px dashed var(--mute); }
+.sysa .a8-bar.dev b { display: none; }
+.sysa .a8-feed { margin-top: auto; width: 100%; display: flex; align-items: center; gap: 20px; text-align: left; padding-top: 22px; border-top: 1px solid var(--hair); min-height: 150px; }
+.sysa .a8-fi { flex: none; display: flex; align-items: center; }
+.sysa .a8-fi img { display: block; }
+.sysa .a8-ft { margin: 0; font-size: 24px; font-weight: 720; color: var(--accent); }
+.sysa .a8-fd { margin: 6px 0 0; font-size: 20px; color: var(--ink-2); line-height: 1.3; }
+.sysa .a8-chk { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sysa .a8-chk em { font-style: normal; font-size: 17px; font-weight: 640; color: var(--ink); padding: 6px 10px 6px 26px; border-radius: 999px; border: 1px solid var(--hair); position: relative; }
+.sysa .a8-chk em::before { content: ''; position: absolute; left: 10px; top: 50%; width: 9px; height: 5px; margin-top: -4px; border-left: 2px solid var(--good); border-bottom: 2px solid var(--good); transform: rotate(-45deg); }
+.sysa .a8-feedl { position: absolute; left: 0; bottom: 172px; margin: 0; }
+.sysa .a8-feed { height: 176px; min-height: 0; padding-top: 0; }
+.sysa .a8-feedl { bottom: 186px; }
+.sysa .a8-ft { font-size: 23px; }

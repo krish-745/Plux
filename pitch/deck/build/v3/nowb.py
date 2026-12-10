@@ -138,9 +138,9 @@ def proof():
     s = []
     s.append(f'<line class="pg-walk" x1="300" y1="{y}" x2="1330" y2="{y}" marker-end="url(#nb-tip)"/>')
     gates = [
-        (490, 'check', 'A clean pass', 'Right, with no hints.'),
+        (490, 'pen', 'A clean pass', 'Right, with no hints.'),
         (820, 'card-pair', 'Another clean pass', 'On another kind of question.'),
-        (1150, 'mute', 'A fresh question', 'One it has never seen, alone.'),
+        (1150, 'spark', 'A fresh question', 'One it has never seen, alone.'),
     ]
     html = ''
     for k, (x, icon, head, sub) in enumerate(gates, 1):
@@ -173,8 +173,8 @@ def predict():
         s.append(f'<line class="pd-tick" x1="{ax(v):.1f}" y1="{ay - 7}" x2="{ax(v):.1f}" y2="{ay + 7}"/>')
         if v != 0.55:
             s.append(f'<text class="pd-tl" x="{ax(v):.1f}" y="{ay + 40}" text-anchor="middle">{v:.2f}</text>')
-    s.append(f'<text class="pd-tl" x="{X0}" y="{ay + 68}" text-anchor="middle">coin flip</text>')
-    s.append(f'<text class="pd-tl" x="{X1}" y="{ay + 68}" text-anchor="end">1.0 would be perfect →</text>')
+    s.append(f'<text class="pd-tl" x="{X0}" y="{ay + 68}" text-anchor="middle">chance</text>')
+    s.append(f'<text class="pd-tl" x="{X1}" y="{ay + 68}" text-anchor="end">higher is better →</text>')
     rules = [(0.554, 'Textbook rule', 'up', 'end'), (0.558, '70% right after 3 answers', 'down', 'start'),
              (0.571, 'Our first rule', 'up', 'start')]
     for i, (v, lab, way, anc) in enumerate(rules):
@@ -195,7 +195,7 @@ def predict():
              f'<text class="pd-us" x="{px:.1f}" y="{ay - 118}" text-anchor="middle">Plux proof '
              f'<tspan class="pd-usv"{M("count", 1, 420, **{"from": "0.500"})}>0.636</tspan></text>'
              f'<circle class="pd-dot acc" cx="{px:.1f}" cy="{ay}" r="16"/></g>')
-    html += '<div class="pd-k" style="top:0">Which rule best predicts a later graded test<span> · 748 students</span></div>'
+    html += '<div class="pd-k" style="top:0">Which rule best predicts a later graded test<span> · chance = 0.50, higher is better · 748 students</span></div>'
     # B: badges that broke on the next three new questions (lower is better)
     by0 = 506
     bx = lambda v: X0 + v / 40 * (X1 - X0)
@@ -225,7 +225,7 @@ def predict():
 # ── Bento recap: every tile is one claim, drawn.
 def bento():
     rnd = random.Random(5709)
-    # A · one laptop: one command brings the whole stack up; a real turn on it, on a line of seconds
+    # A · one laptop: one command brings the whole stack up
     lap_ = ('<svg viewBox="0 0 456 318" class="bt-svg lap">'
             '<rect class="lt-lid" x="40" y="6" width="376" height="252" rx="18"/>'
             '<rect class="lt-scr" x="56" y="22" width="344" height="220" rx="6"/>'
@@ -236,33 +236,24 @@ def bento():
         lap_ += (f'<g{M("fade", d=520 + i * 90)}><path class="lt-ok" d="M80 {y} l5 5 l10 -10"/>'
                  f'<text class="lt-line" x="106" y="{y + 6}">{lab}</text></g>')
     lap_ += '</svg>'
-    sx = lambda v: 8 + v / 16 * 440
-    lat = ('<svg viewBox="0 0 456 118" class="bt-svg">'
-           f'<line class="lt-ax" x1="8" y1="66" x2="448" y2="66"/>')
-    for v in (0, 4, 8, 12, 16):
-        lat += f'<text class="lt-tk" x="{sx(v):.1f}" y="108" text-anchor="middle">{v} s</text>'
-    lat += (f'<line class="lt-mk" x1="{sx(7.1):.1f}" y1="52" x2="{sx(7.1):.1f}" y2="80"/>'
-            f'<text class="lt-ml" x="{sx(7.1):.1f}" y="36" text-anchor="middle">95 in 100</text>'
-            f'<line class="lt-mk dim" x1="{sx(15.2):.1f}" y1="52" x2="{sx(15.2):.1f}" y2="80"/>'
-            f'<text class="lt-ml dim" x="{sx(15.2):.1f}" y="36" text-anchor="middle">worst</text>'
-            f'<circle class="lt-avg" cx="{sx(3.7):.1f}" cy="66" r="11"/>'
-            f'<text class="lt-avgl" x="{sx(3.7):.1f}" y="38" text-anchor="middle">3.7 s</text></svg>')
     A = (f'<div class="bt bt-a"{M("rise", d=0)}><div class="bt-h">{SMP.icon("servers", 26, 2.2)}<span>One laptop</span></div>'
          f'<div class="bt-lap">{lap_}</div>'
-         f'<div class="bt-sub">One real turn, on average</div><div class="bt-lat">{lat}</div>'
          f'<div class="bt-c">One command starts it all. No GPU.</div></div>')
     # B · half a cent a turn: one half-cent, times 88 real turns, makes 46 cents
+    t = 0.0357                                   # chord offset: the left part holds 52.3 % of the coin's area
+    h = math.sqrt(1 - t * t)
     coin = lambda cx, cy, r, cls='': (f'<circle class="cn-rim {cls}" cx="{cx}" cy="{cy}" r="{r}"/>'
-                                      f'<path class="cn-half {cls}" d="M{cx} {cy - r} A{r} {r} 0 0 0 {cx} {cy + r} Z"/>')
+                                      f'<path class="cn-half {cls}" d="M{cx + t * r:.2f} {cy - h * r:.2f} '
+                                      f'A{r} {r} 0 1 0 {cx + t * r:.2f} {cy + h * r:.2f} Z"/>')
     cost = '<svg viewBox="0 0 1000 250" class="bt-svg">' + coin(104, 104, 96, 'big')
-    cost += '<text class="cn-l" x="104" y="244" text-anchor="middle">one turn</text>'
+    cost += '<text class="cn-l" x="104" y="244" text-anchor="middle">0.52¢ a turn</text>'
     cost += '<text class="cn-op" x="268" y="124" text-anchor="middle">×</text>'
     cost += f'<g{M("draw", d=560)}>' + ''.join(coin(336 + (i % 11) * 26, 18 + (i // 11) * 24.5, 9.5) for i in range(88)) + '</g>'
     cost += '<text class="cn-l" x="466" y="244" text-anchor="middle">88 real turns</text>'
     cost += '<text class="cn-op" x="686" y="124" text-anchor="middle">=</text>'
     cost += f'<text class="cn-sum"{M("count", d=560)} x="868" y="134" text-anchor="middle">$0.46</text>'
     cost += '<text class="cn-l" x="868" y="244" text-anchor="middle">in all</text></svg>'
-    B = (f'<div class="bt bt-b"{M("rise", d=70)}><div class="bt-h">{SMP.icon("tag", 26, 2.2)}<span>Half a cent a turn</span></div>'
+    B = (f'<div class="bt bt-b"{M("rise", d=70)}><div class="bt-h">{SMP.icon("tag", 26, 2.2)}<span>About half a cent a turn</span></div>'
          f'<div class="bt-v">{cost}</div></div>')
     # C · same plan every time: run 1 is there; runs 2 and 3 print beneath it, mark for mark
     widths = [rnd.choice((2, 2, 3, 5, 7)) for _ in range(96)]
@@ -334,6 +325,6 @@ def lapse():
     return stage(''.join(s), html, 'nb-lapse')
 
 
-BODIES = {T_LOOP: loop(), T_LAPSE: lapse(), T_PROOF: proof(), T_PRED: predict(), T_ENG: bento()}
+BODIES = {T_LOOP: loop(), T_LAPSE: lapse(), T_PROOF: proof(), T_PRED: predict()}   # T_ENG (slide 20) moved to lane bnt
 CLS = {t: 'nowb' for t in BODIES}
 TRACK = {T_LOOP: 'Adaptation'}

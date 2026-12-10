@@ -187,40 +187,43 @@ def planner():
 # Beats: (arrive) the scale and the three first ideas, in chalk · (1–3) one row per click: the first idea is struck
 # through, the arrow runs to what ships, and its number counts down from the old one.
 def dropped():
-    x0, x1, v0, v1 = 600, 1480, 0.42, 0.66
-    X = lambda v: x0 + (v - v0) / (v1 - v0) * (x1 - x0)
-    rows = [  # question, old idea, old value, new idea, new value, what the data showed
-        ('When to review', 'Fixed ladder', 0.645, 'Memory model', 0.551, 'Best in our simulator. Last on real data.'),
-        ('Which question next', 'Old opener', 0.440, 'Ability model', 0.429, 'Its hand-over fired on 14 of 299,566 answers.'),
-        ('How hard a new question is', 'Nightly reset', 0.475, 'Whole-bank anchor', 0.440, 'The reset erased what each question had learned.'),
+    """Three columns, one per first idea. Top: the idea in chalk (the past). Then two bars on one zero-based scale:
+    how wrong each model was about real students' next answers. Each click strikes the chalk, the shipped bar
+    grows beside it, and the reason lands underneath."""
+    rows = [  # question, first idea, what we believed, old value, what ships, new value, delta line, why
+        ('When to review', 'A fixed review ladder', 'It won in our own simulator.', 0.645, 'Memory model', 0.551,
+         '15% lower error', 'On real students, it came last.'),
+        ('Which question next', 'An opener, then a hand-over', 'Two models, switching midway.', 0.440, 'Ability model', 0.429,
+         'As good, with one model', 'The hand-over fired on 14 of 299,566 answers.'),
+        ('How hard a new question is', 'Reset difficulty nightly', 'Fresh numbers every night.', 0.475, 'Whole-bank anchor', 0.440,
+         '7% lower error', 'The reset erased what each question had learned.'),
     ]
-    ys = [96, 312, 528]
-    axis_y = 668
-    axis = [txt(0, axis_y + 40, 'Each row is its own test: how wrong a model’s guesses are about real students’ next answers.', 'ec-l3 ec-ko'),
-            txt(0, axis_y + 72, 'Lower is better. Arrows point to what ships.', 'ec-l3 ec-ko')]
-    out = [g(axis, m='fade')]
-    for step, ((q, old, ov, new, nv, why), y) in enumerate(zip(rows, ys), 1):
-        xo, xn = X(ov), X(nv)
-        words = q.split(' ')
-        if len(q) > 20:
-            ql = txt(0, y - 8, ' '.join(words[:3]), 'ec-q') + txt(0, y + 32, ' '.join(words[3:]), 'ec-q')
-        else:
-            ql = txt(0, y + 12, q, 'ec-q')
-        # what we tried first: chalk, on its own track
-        out.append(g([ql, f'<path class="ec-track" d="M{xn - 64:.1f} {y - 9} v18 M{xn - 64:.1f} {y} H {xo + 48:.1f} M{xo + 48:.1f} {y - 9} v18"/>',
-                      f'<g class="ec-chalk"><circle class="ec-old" cx="{xo:.1f}" cy="{y}" r="13"/>'
-                      f'<text x="{xo + 30:.1f}" y="{y - 4}" class="ec-oldt">{old}</text></g>',
-                      txt(f'{xo + 30:.1f}', y + 30, f'{ov:.3f}', 'ec-oldv')], m='rise', d=str(80 * (step - 1))))
-        # the click: struck through, then the arrow runs to what ships, and its number counts down from the old one
-        beat = [g(f'<line class="ec-strike ec-chalk" x1="{xo + 26:.1f}" y1="{y - 13}" x2="{xo + 34 + len(old) * 15.5:.1f}" y2="{y - 11}"/>', step=step, m='draw')]
-        if xo - xn > 70:
-            beat.append(g(f'<line class="ec-move" x1="{xo - 18:.1f}" y1="{y}" x2="{xn + 24:.1f}" y2="{y}" marker-end="url(#ec-tip-a)"/>', step=step, m='draw', d='380'))
-        beat.append(g(f'<circle class="ec-new" cx="{xn:.1f}" cy="{y}" r="14"/>', step=step, m='mark', d='820', extra=FB))
-        beat.append(g(txt(f'{xn - 28:.1f}', y - 4, new, 'ec-newt', 'end'), step=step, m='rise', d='880'))
-        beat.append(txt(f'{xn - 28:.1f}', y + 30, f'{nv:.3f}', 'ec-newv', 'end', f'data-step="{step}" data-m="count" data-from="{ov}" data-d="880"'))
-        beat.append(g(txt(f'{xn - 64:.1f}', y + 84, why, 'ec-why'), step=step, m='fade', d='1500'))
+    base, top_v, hmax = 560, 0.70, 300
+    hh = lambda v: v / top_v * hmax
+    out = [g(txt(0, 26, 'Bars show how wrong each model was about real students’ next answers. Shorter is better.', 'ec-l2'), m='fade')]
+    for i in (1, 2):
+        out.append(f'<line class="ec-col" x1="{i * 584 - 26}" y1="70" x2="{i * 584 - 26}" y2="730"/>')
+    for step, (q, old, claim, ov, new, nv, delta, why) in enumerate(rows, 1):
+        x = (step - 1) * 584
+        bo, bn = x + 60, x + 280
+        ho, hn = hh(ov), hh(nv)
+        out.append(g([txt(x, 100, q.upper(), 'ec-qq'),
+                      f'<g class="ec-chalk"><text x="{x}" y="156" class="ec-oldt big">{old}</text>'
+                      f'<text x="{x}" y="196" class="ec-claim">{claim}</text></g>',
+                      f'<rect class="ec-ob ec-chalk" x="{bo}" y="{base - ho:.1f}" width="150" height="{ho:.1f}" rx="6"/>',
+                      txt(bo + 75, f'{base - ho - 16:.1f}', f'{ov:.3f}', 'ec-oldv big', 'middle'),
+                      f'<line class="ec-base" x1="{x}" y1="{base}" x2="{x + 500}" y2="{base}"/>',
+                      txt(bo + 75, base + 38, 'first idea', 'ec-bl', 'middle')], m='rise', d=str(90 * (step - 1))))
+        w = len(old) * 17.5
+        beat = [g(f'<line class="ec-strike ec-chalk" x1="{x - 4}" y1="145" x2="{x + w:.0f}" y2="147"/>', step=step, m='draw'),
+                g(f'<rect class="ec-nb" x="{bn}" y="{base - hn:.1f}" width="150" height="{hn:.1f}" rx="6"/>', step=step, m='grow-y', d='320'),
+                txt(bn + 75, f'{base - hn - 16:.1f}', f'{nv:.3f}', 'ec-newv big', 'middle',
+                    f'data-step="{step}" data-m="count" data-from="{ov}" data-d="320"'),
+                g(txt(bn + 75, base + 38, new, 'ec-bn', 'middle'), step=step, m='rise', d='520'),
+                g(txt(x, 650, delta, 'ec-delta'), step=step, m='rise', d='760'),
+                g(txt(x, 694, why, 'ec-why'), step=step, m='fade', d='900')]
         out += beat
-    return stage(''.join(out), 'ec-drop')
+    return stage(''.join(out), 'ec-drop3')
 
 
 # ── new, after 18 · The whole system on one page: where the model lives. Everything is code on one machine;
@@ -228,26 +231,28 @@ def dropped():
 # Beats: (arrive) the machine and its five parts, all code · (1) one database under them · (2) the four model calls
 # run into one door, and one line leaves the machine.
 def system():
-    bx, by, bw, bh = 0, 20, 1352, 660
+    bx, by, bw, bh = 0, 20, 1352, 548
     door_y = 304
     cols = [  # header, items (label, calls the model?)
-        ('Student', [('Voice in', 0), ('Chat and taps', 0), ('Voice out', 0), ('Today view', 0)]),
-        ('Core loop', [('Grade', 0), ('Mastery', 0), ('Planner', 0), ('Verifier', 0)]),
-        ('Knowledge', [('Skill graph', 0), ('Notes by page', 0), ('Memory', 0), ('Profile', 0)]),
-        ('Checks', [('Guard and lane', 0), ('Context', 0), ('Sentence check', 0), ('Ledger commit', 0)]),
-        ('Agent', [('Agent loop', 1), ('15 tools', 0), ('Notes search', 1), ('Deeper pass', 1), ('PDF reader', 1)]),
+        ('Student', [('Voice and chat', 0), ('Taps', 0), ('Today view', 0)]),
+        ('Core loop', [('Grade', 0), ('Mastery', 0), ('Planner', 0)]),
+        ('Knowledge', [('Skill graph', 0), ('Notes', 0), ('Memory', 0)]),
+        ('Checks', [('Guard', 0), ('Sentence check', 0), ('Ledger commit', 0)]),
+        ('Agent', [('Agent loop', 1), ('Notes search', 1), ('Deeper pass', 1), ('PDF reader', 1)]),
     ]
     xs = [36, 296, 556, 816, 1076]
-    y0, dy = 160, 72
-    rail_y = 540
+    y0, dy = 196, 68
+    rail_y = 476
     machine = [f'<path class="ec-machine" d="M{bx + bw} {door_y - 46} V {by + 28} a28 28 0 0 0 -28 -28 H {bx + 28} a28 28 0 0 0 -28 28 '
                f'V {by + bh - 28} a28 28 0 0 0 28 28 H {bx + bw - 28} a28 28 0 0 0 28 -28 V {door_y + 46}"/>',
-               txt(36, by + bh - 28, 'Everything inside runs on one machine.', 'ec-l3 ec-ko')]
+               txt(36, by + 46, 'EVERYTHING INSIDE RUNS ON ONE MACHINE', 'ec-caps'),
+               f'<circle class="ec-calls" cx="{bw - 420}" cy="{by + 40}" r="7"/>', txt(bw - 402, by + 47, 'calls the model', 'ec-s'),
+               f'<circle class="ec-code" cx="{bw - 220}" cy="{by + 40}" r="6"/>', txt(bw - 202, by + 47, 'plain code', 'ec-s')]
     colg, drops, wires = [], [], []
     for ci, ((head, items), x) in enumerate(zip(cols, xs)):
-        c = [txt(x, 92, head, 'ec-colh')]
+        c = [txt(x, 126, head, 'ec-colh')]
         if head == 'Core loop':
-            c.append(txt(x + 136, 92, 'no model', 'ec-l3'))
+            c.append(txt(x + 136, 126, 'no model', 'ec-l3'))
         for i, (lab, calls) in enumerate(items):
             y = y0 + i * dy
             c.append(f'<circle class="{"ec-calls" if calls else "ec-code"}" cx="{x + 6}" cy="{y - 8}" r="{7 if calls else 6}"/>')
@@ -264,13 +269,13 @@ def system():
     db += [ic('database', xs[1], rail_y + 22, 26, 'ec-ic'),
            txt(xs[1] + 38, rail_y + 44, 'Postgres: graph, notes, memory, plans, logs. The only store.', 'ec-l2')]
     px = 1590
-    door = [f'<rect class="ec-door" x="{bw - 9}" y="{door_y - 40}" width="18" height="80" rx="9"/>']
-    outl = [f'<line class="ec-out" x1="{bw + 9}" y1="{door_y}" x2="{px - 56}" y2="{door_y}" marker-end="url(#ec-tip)"/>']
+    door = [f'<rect class="ec-door" x="{bw - 13}" y="{door_y - 64}" width="26" height="128" rx="13"/>']
+    outl = [f'<line class="ec-out" x1="{bw + 13}" y1="{door_y}" x2="{px - 56}" y2="{door_y}" marker-end="url(#ec-tip)"/>']
     prov = [f'<circle class="ec-provider" cx="{px}" cy="{door_y}" r="48"/>', ic('spark', px - 16, door_y - 16, 32, 'ec-ic'),
             txt(px, door_y + 88, 'Model provider', 'ec-colh', 'middle'), txt(px, door_y + 120, 'the only call out', 'ec-l3', 'middle'),
-            txt(bw + 30, door_y - 122, 'Model door', 'ec-colh ec-acc'),
-            txt(bw + 30, door_y - 90, 'strips personal details,', 'ec-l3'),
-            txt(bw + 30, door_y - 62, 'caches, 8 calls at once', 'ec-l3')]
+            txt(bw + 34, door_y - 122, 'Model door', 'ec-colh ec-acc'),
+            txt(bw + 34, door_y - 90, 'strips personal details,', 'ec-l3'),
+            txt(bw + 34, door_y - 62, 'caches, 8 calls at once', 'ec-l3')]
     svg = (g(machine, m='fade') + g(colg, extra='data-cascade="rise"')
            + g(db, step=1, m='draw')
            + g(wires, step=2, m='draw') + g(door, step=2, m='mark', d='650', extra=FB)
@@ -360,62 +365,49 @@ def nd(x, y, cls='ec-code', r=6):
     return f'<circle class="{cls}" cx="{x}" cy="{y}" r="{r}"/>'
 
 
-# ── 17 · Adobe's eight cases on three students. Every run touches only the layer of the plan it should; the
-# impossible edit is refused at a gate. Beats: (1) seven cases land: 21 changes, each named by the layer it moved ·
-# (2) the impossible edit hits three gates: 3 refusals · (3) case 1 in minutes: the week shrinks for all three.
+# ── 17 · Adobe's eight cases on three students. One picture carries it: case 1, the week as planned sessions, cut
+# from 8 to 4 hours; the other seven cases sit quietly under it, each with the one part of the plan it moved.
+# Beats: (arrive) three full weeks · (1) the cut: sessions drop out, minutes count down · (2) all eight cases.
 T17 = 'Adobe’s 8 cases on 3 students: 21 plans changed, 3 refused.'
 
 
 def adobe():
-    P = [('search_trees', 'Mechanical student', 'aiming for software', (603, 640)),
-         ('probability', 'Economics student', 'aiming for quant', (640, 426)),
-         ('pitching', 'CS student', 'aiming for a startup', (602, 640))]
-    cases = [('Weekly hours cut', 'the week', 'the week', 'the week'), ('No room for electives', 'semesters', 'semesters', 'semesters'),
-             ('CGPA crosses the minor line', 'the minor', 'semesters', 'standing only'), ('A course moves semester', 'semesters', 'semesters', 'semesters'),
-             ('A quiz goes badly', 'the week', 'the week', 'the week + a new card'), ('A quiz goes well', 'the week', 'the week', 'the week'),
-             ('The goal changes', 'the whole plan', 'the whole plan', 'the whole plan'), ('An impossible edit', None, None, None)]
-    cx = [380, 620, 860]
-    y0, dy = 196, 58
-    head = []
-    for (img, a, b, (iw, ih)), x in zip(P, cx):
-        h = 76; w = round(iw / ih * h)
-        head += [f'<image href="assets/cards/chalk/{img}.webp" x="{x}" y="0" width="{w}" height="{h}"/>',
-                 txt(x, 112, a, 'ec-nt'), txt(x, 138, b, 'ec-s')]
-    labels = [txt(0, 112, 'WHAT CHANGED', 'ec-caps'), txt(0, 138, 'in each run', 'ec-s')]
-    rows_static, beat1, beat2 = [], [], []
-    for i, (name, *vals) in enumerate(cases):
-        y = y0 + i * dy
-        rows_static.append(f'<line class="ec-rowhair" x1="0" y1="{y + 22}" x2="1110" y2="{y + 22}"/>' if i < 7 else '')
-        rows_static.append(txt(0, y, name, 'ec-item ec-ink'))
-        if vals[0]:
-            beat1.append(g([nd(x + 6, y - 7, 'ec-new', 7) + txt(x + 24, y, v, 'ec-item') for x, v in zip(cx, vals)], step=1, m='fade'))
+    who = [('search_trees', (603, 640), 'Mechanical student', '8 → 4 h a week', 42, 24, 479, 240),
+           ('probability', (640, 426), 'Economics student', '5 → 2 h a week', 27, 18, 300, 119),
+           ('pitching', (602, 640), 'CS student', '8 → 4 h a week', 29, 21, 480, 240)]
+    tx, pitch, tw, th = 420, 25, 19, 44
+    o = [txt(0, 20, 'CASE 1 · THE STUDENT CUTS WEEKLY HOURS · EACH TILE IS ONE PLANNED SESSION', 'ec-caps')]
+    cut = []
+    for i, (img, (iw, ih), name, hrs, s0, s1, m0, m1) in enumerate(who):
+        y = 110 + i * 112
+        h = 60; w = round(iw / ih * h)
+        o += [f'<image href="assets/cards/chalk/{img}.webp" x="{(70 - w) / 2:.0f}" y="{y - 32}" width="{w}" height="{h}"/>',
+              txt(90, y - 4, name, 'ec-nt'), txt(90, y + 24, f'{hrs} · {m0} min before', 'ec-s')]
+        o += [f'<rect class="ec-tile" x="{tx + j * pitch}" y="{y - th / 2 - 6}" width="{tw}" height="{th}" rx="4"/>' for j in range(s0)]
+        kept = ''.join(f'<rect class="ec-after" x="{tx + j * pitch}" y="{y - th / 2 - 6}" width="{tw}" height="{th}" rx="4"/>' for j in range(s1))
+        gone = ''.join(f'<rect class="ec-gone" x="{tx + j * pitch}" y="{y - th / 2 - 6}" width="{tw}" height="{th}" rx="4"/>' for j in range(s1, s0))
+        cut += [g(gone, step=1, m='fade', d=str(160 * i)), g(kept, step=1, m='fade', d=str(160 * i + 250)),
+                txt(1500, y - 4, f'{m1} min', 'ec-num ec-acc', 'start', f'data-step="1" data-m="count" data-from="{m0}" data-d="{160 * i + 300}"'),
+                g(txt(1500, y + 24, f'{s1} of {s0} sessions kept', 'ec-s'), step=1, m='fade', d=str(160 * i + 700))]
+    cut.append(g(txt(1500, 60, 'after', 'ec-caps'), step=1, m='fade'))
+    # all eight cases, quietly: the one part of the plan each case moved
+    cases = [('Weekly hours cut', 'the week, as above'), ('No room for electives', 'semesters'),
+             ('CGPA crosses the minor line', 'the minor, semesters or standing'), ('A course moves semester', 'semesters'),
+             ('A quiz goes badly', 'the week, and once a new card'), ('A quiz goes well', 'the week'),
+             ('The goal changes', 'the whole plan'), ('An impossible edit', None)]
+    L = [txt(0, 470, 'ALL 8 CASES, 3 STUDENTS EACH · WHAT MOVED IN THE PLAN', 'ec-caps')]
+    for k, (name, what) in enumerate(cases):
+        x, y = (0, 860)[k // 4], 528 + (k % 4) * 54
+        r = [txt(x, y, str(k + 1), 'ec-s'), txt(x + 30, y, name, 'ec-item ec-ink')]
+        if what:
+            r.append(txt(x + 380, y, what, 'ec-item'))
         else:
-            for x in cx:
-                beat2.append(g(f'<path class="ec-gatep" d="M{x - 2} {y - 22} v28 M{x + 16} {y - 22} v28"/>'
-                               f'<line class="ec-gatebar" x1="{x - 8}" y1="{y - 9}" x2="{x + 22}" y2="{y - 9}"/>'
-                               + txt(x + 36, y, 'refused', 'ec-item ec-ink ec-b'), step=2, m='mark', extra=FB))
-    foot = txt(0, y0 + 7 * dy + 66, '8 cases × 3 students = 24 runs. Each refusal names the rule the edit would break, and the plan stays as it was.', 'ec-l3 ec-ko')
-    # the tally and case 1, in minutes
-    px = 1230
-    tally1 = [txt(px, 60, '21', 'ec-tally ec-acc', 'start', 'data-step="1" data-m="count" data-d="200"'),
-              g([txt(px + 96, 34, 'plans changed', 'ec-nt'), txt(px + 96, 62, 'each in the layer it should', 'ec-s')], step=1, m='fade', d='300')]
-    tally2 = [g([txt(px, 158, '3', 'ec-tally'), txt(px + 96, 132, 'edits refused', 'ec-nt'), txt(px + 96, 160, 'each one impossible', 'ec-s')], step=2, m='fade', d='400')]
-    hrs = [('Mechanical', '8 → 4 h a week', 479, 240), ('Economics', '5 → 2 h a week', 300, 119), ('CS', '8 → 4 h a week', 480, 240)]
-    sc = 380 / 480
-    c1 = [txt(px, 266, 'CASE 1 · MINUTES PLANNED A WEEK', 'ec-caps')]
-    bars = []
-    for i, (who, h, a, b) in enumerate(hrs):
-        y = 326 + i * 112
-        c1 += [txt(px, y, who, 'ec-nt'), txt(px + 140, y, h, 'ec-s'),
-               f'<rect class="ec-before" x="{px}" y="{y + 18}" width="{a * sc:.0f}" height="16" rx="3"/>',
-               txt(px + a * sc + 12, y + 32, f'{a}', 'ec-s')]
-        bars.append(g(f'<rect class="ec-after" x="{px}" y="{y + 42}" width="{b * sc:.0f}" height="16" rx="3"/>', step=3, m='grow', d=str(150 * i), extra=FB_L))
-        bars.append(g(txt(px + b * sc + 10, y + 56, f'{b}', 'ec-s ec-acc'), step=3, m='fade', d=str(150 * i + 600)))
-    c1.append(txt(px, 326 + 3 * 112 - 10, 'before, then after', 'ec-s'))
-    svg = (g(head + labels, m='fade') + g(rows_static, extra='data-cascade="fade"') + ''.join(beat1) + ''.join(beat2)
-           + g(foot, m='fade') + ''.join(tally1) + ''.join(tally2) + g(c1, step=3, m='fade') + ''.join(bars))
-    return stage(svg, 'ec-adobe')
-
+            r += [f'<circle class="ec-ok" cx="{x + 391}" cy="{y - 7}" r="11"/><path class="ec-tick" d="M{x + 386} {y - 7} l3.6 3.6 l6.4 -7.2"/>',
+                  txt(x + 412, y, 'refused, rule named; the plan stays', 'ec-item ec-ink')]
+        if k % 4 < 3:
+            r.append(f'<line class="ec-rowhair" x1="{x}" y1="{y + 20}" x2="{x + 800}" y2="{y + 20}"/>')
+        L.append(g(r))
+    return stage(g(o, m='fade') + ''.join(cut) + g(L, step=2, extra='data-cascade="fade"'), 'ec-adobe')
 
 
 BODIES = {T18: turn(), T16: planner(), T15: dropped(), A34: boundary(), A28: ledger(), T17: adobe()}

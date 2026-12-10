@@ -20,12 +20,29 @@
 .uix .ux-goal img { display: block; width: auto; max-width: 100%; align-self: flex-start; }
 .uix .ux-cap { position: absolute; left: 520px; bottom: 112px; font-size: 26px; font-weight: 600; color: var(--ink-2); }
 
-/* 9 · Transcript: two windows onto the same real review */
-.uix .ux-tr { display: flex; gap: 72px; justify-content: center; align-items: flex-start; }
-.uix .ux-grp { display: flex; flex-direction: column; gap: 22px; }
-.uix .ux-gh { display: flex; flex-direction: column; gap: 6px; padding-left: 14px; border-left: 3px solid var(--accent); }
-.uix .ux-gh b { font-size: 30px; font-weight: 660; color: var(--ink); letter-spacing: -0.01em; }
+/* 9 · Transcript: synthetic grade sheet → two real review cards */
+.uix .ux-sheet { position: absolute; box-sizing: border-box; padding: 32px; background: var(--ink); color: var(--ground); border-radius: 6px; filter: drop-shadow(0 22px 34px var(--ground)); transform-origin: center; }
+.uix .ux-sh-top { height: 44px; display: flex; justify-content: space-between; align-items: baseline; }
+.uix .ux-sh-top b { font-size: 28px; font-weight: 700; letter-spacing: -0.01em; }
+.uix .ux-sh-top span { font-size: 20px; font-weight: 600; }
+.uix .ux-sh-id { height: 44px; margin-bottom: 18px; display: flex; align-items: center; gap: 12px; border-bottom: 2px solid var(--ground); }
+.uix .ux-sh-id i { font-style: normal; font-size: 20px; }
+.uix .ux-sh-id s { display: block; height: 18px; background: var(--ground); border-radius: 2px; margin-right: 18px; }
+.uix .ux-sheet table { width: 100%; border-collapse: collapse; font-size: 22px; }
+.uix .ux-sheet th { height: 40px; text-align: left; font-size: 20px; font-weight: 600; }
+.uix .ux-sheet td { height: 52px; border-top: 1px solid color-mix(in srgb, var(--ground) 22%, transparent); font-variant-numeric: tabular-nums; }
+.uix .ux-sheet td:first-child { width: 100px; font-weight: 600; }
+.uix .ux-sheet td:nth-child(3), .uix .ux-sheet td:nth-child(4), .uix .ux-sheet th:nth-child(3), .uix .ux-sheet th:nth-child(4) { width: 72px; text-align: right; }
+.uix .ux-sheet tr.hl td { background: color-mix(in srgb, var(--accent) 34%, transparent); }
+.uix .ux-gh { position: absolute; display: flex; align-items: baseline; gap: 14px; padding-left: 14px; border-left: 3px solid var(--accent); white-space: nowrap; }
+.uix .ux-gh b { font-size: 28px; font-weight: 660; color: var(--ink); letter-spacing: -0.01em; }
 .uix .ux-gh span { font-size: 21px; color: var(--ink-2); }
-.uix .ux-part { position: relative; overflow: hidden; flex: none; filter: drop-shadow(0 22px 34px var(--ground)); }
-.uix .ux-part img { position: absolute; left: 0; height: auto; display: block; }
-.uix .ux-tr .ux-foot { left: 0; right: 0; top: auto; bottom: 0; width: auto; text-align: left; padding-left: 0; position: absolute; }
+.uix .ux-part { position: absolute; overflow: hidden; filter: drop-shadow(0 22px 34px var(--ground)); }
+.uix .ux-part img { position: absolute; height: auto; display: block; }
+.uix .ux-tr .ux-foot { left: 20px; top: 630px; width: 600px; font-size: 24px; }
+
+/* 14 · Arena: ring + one goal's rooms */
+.uix .ux-ar .ux-gh { flex-direction: column; gap: 6px; }
+.uix .ux-others { position: absolute; left: 994px; top: 600px; right: 0; display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; }
+.uix .ux-others span { width: 100%; font-size: 21px; color: var(--ink-2); }
+.uix .ux-others i { font-style: normal; font-size: 21px; color: var(--ink); padding: 8px 16px; border-radius: 999px; border: 1px solid var(--hair); }

@@ -51,11 +51,12 @@ html.present .opn .cv-lift.m-shown .kc-chalk { animation: opn-dev-chalk 1300ms e
 html.present .opn .cv-lift.m-shown .kc-shot:not(.kc-chalk) { animation: opn-dev-art 1300ms ease-out 980ms both; }
 
 /* ───────── thesis: a real grade sheet beside the chalk column nobody fills ───────── */
+.opn.opn-thesis .body { margin-top: 0; }   /* the title lives in the body here: sit it exactly where every .head h1 sits */
 .opn .th { flex: 1; display: flex; flex-direction: column; }
-.opn .th-h { font-size: 76px; line-height: 1.06; font-weight: 700; letter-spacing: -.03em; font-variation-settings: 'opsz' 32, 'ROND' 60; }
+.opn .th-h { font-size: 62px; line-height: 1.06; font-weight: 700; letter-spacing: -0.025em; font-variation-settings: 'opsz' 32, 'ROND' 60; max-width: 1560px; }
 .opn .th-a, .opn .th-b { display: block; }
 .opn .th-a { color: var(--ink); }
-.opn .th-b { color: var(--accent); }
+.opn .th-b { color: var(--ink); filter: url(#chalky); }   /* Then world: chalk, not Plux amber */
 .opn .th-stage { flex: 1; display: flex; align-items: center; }
 .opn .th-pair { display: flex; align-items: flex-start; gap: 72px; }
 .opn .gs { width: 820px; padding: 34px 44px 22px; border-radius: 8px; background: var(--paper); color: var(--ground);
@@ -76,4 +77,23 @@ html.present .opn .cv-lift.m-shown .kc-shot:not(.kc-chalk) { animation: opn-dev-
 .opn .kn-row { height: 66px; display: grid; grid-template-columns: 76px 1fr 72px; align-items: center; gap: 16px; border-top: 1.5px dashed var(--hair); }
 .opn .kn-t img { display: block; width: 64px; height: 64px; object-fit: contain; }
 .opn .kn-s { font-size: 33px; color: var(--ink); }
-.opn .kn-q { font-size: 62px; line-height: 1; text-align: center; color: var(--accent); }
+.opn .kn-q { font-size: 62px; line-height: 1; text-align: center; color: var(--ink); }
+
+/* ───────── appendix opener: the cover, one beat later ───────── */
+.opn-appx .cv::before { background: radial-gradient(80% 85% at 70% 44%, color-mix(in srgb, var(--ground) 58%, transparent), color-mix(in srgb, var(--ground) 90%, transparent) 72%, var(--ground)); }
+.opn-appx .cv-wall { -webkit-mask-image: radial-gradient(70% 95% at 74% 40%, black 30%, rgb(0 0 0 / .5) 62%, rgb(0 0 0 / .12) 100%);
+          mask-image: radial-gradient(70% 95% at 74% 40%, black 30%, rgb(0 0 0 / .5) 62%, rgb(0 0 0 / .12) 100%); }
+.opn-appx .wt.home img { opacity: 1; filter: drop-shadow(0 18px 28px color-mix(in srgb, var(--ground) 85%, transparent)); }
+.opn-appx .wt.home::after { content: ''; position: absolute; inset: -60px; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 16%, transparent), transparent); }
+.opn-appx .cv-title { position: absolute; left: 112px; top: 318px; z-index: 3; max-width: 900px; }
+.opn-appx .cv-title::before { content: ''; position: absolute; left: -240px; top: -260px; width: 1300px; height: 860px; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, var(--ground) 30%, color-mix(in srgb, var(--ground) 70%, transparent) 62%, transparent); }
+.opn-appx .cv-k { margin: 0 0 18px; font-size: 22px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+.opn-appx .cv-h { margin: 0; font-size: 112px; font-weight: 800; letter-spacing: -0.045em; line-height: .95; color: var(--ink);
+  font-variation-settings: 'opsz' 32, 'ROND' 75; text-wrap: balance; }
+.opn-appx .wt.home img { width: 200px; height: 284px; object-fit: contain; }
+/* lockup sized by ink, not by the files' padding: mark a touch taller than the wordmark, one tight gap */
+.opn .cv-lock { gap: 22px; align-items: center; }
+.opn .cv-mascot { height: 104px; }
+.opn .cv-word { height: 88px; }

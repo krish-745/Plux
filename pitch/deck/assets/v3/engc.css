@@ -112,3 +112,25 @@
 .engc .ec-sieve { stroke: var(--accent); stroke-width: 5; stroke-dasharray: 4 7; stroke-linecap: round; }
 .engc .ec-copy { fill: none; stroke: var(--ink-2); stroke-width: 2.2; stroke-dasharray: 8 8; }
 .engc .ec-back { stroke-dasharray: 2 7; stroke-linecap: round; }
+/* round 4 · hill-climb 1 */
+.engc .ec-ko { paint-order: normal; stroke: none; }                 /* no halos: Lane A's calmer ground does the job */
+.engc .ec-tile { fill: var(--ink-3); opacity: .55; }
+.engc .ec-gone { fill: var(--ground); stroke: var(--ink-3); stroke-width: 1.2; stroke-dasharray: 3 4; }
+.engc .ec-sys .ec-item { fill: var(--ink-3); }
+.engc .ec-sys .ec-wire { stroke-width: 3.5; opacity: 1; }
+.engc .ec-better { stroke: var(--ink-2); stroke-width: 2; }
+/* 15 · three first ideas, three columns */
+.engc .ec-col { stroke: var(--hair); stroke-width: 1.5; }
+.engc .ec-qq { font-size: 19px; font-weight: 760; letter-spacing: 0.14em; fill: var(--ink-3); }
+.engc .ec-oldt.big { font-size: 36px; }
+.engc .ec-claim { font-family: 'Virgil', 'Allo', sans-serif; font-size: 23px; fill: var(--ink-2); }
+.engc .ec-ob { fill: none; stroke: var(--ink-2); stroke-width: 2.5; stroke-dasharray: 7 6; }
+.engc .ec-nb { fill: var(--accent); }
+.engc .ec-oldv.big { font-size: 26px; font-weight: 600; fill: var(--ink-3); font-feature-settings: 'tnum'; }
+.engc .ec-newv.big { font-size: 34px; font-weight: 780; fill: var(--ink); font-feature-settings: 'tnum'; }
+.engc .ec-base { stroke: var(--ink-3); stroke-width: 2; }
+.engc .ec-bl { font-size: 22px; fill: var(--ink-3); font-weight: 600; }
+.engc .ec-bn { font-size: 24px; fill: var(--ink); font-weight: 720; }
+.engc .ec-delta { font-size: 30px; font-weight: 760; fill: var(--good); letter-spacing: -0.01em; }
+.engc .ec-drop3 .ec-why { font-size: 22px; fill: var(--ink-2); }
+.engc .ec-drop3 [data-m="grow-y"] { transform-box: fill-box; transform-origin: 50% 100%; }

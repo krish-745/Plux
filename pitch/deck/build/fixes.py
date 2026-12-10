@@ -7,7 +7,7 @@ icon = SMP.icon
 # One line each (template: one-liner title). Spoken English, plain words.
 TITLES = {
     'Each of these students wants something their branch doesn’t teach.': 'Each of these students wants what their branch doesn’t teach.',
-    'Students patch plans together from AI chat, YouTube and seniors’ notes; none of it knows the institute.': 'AI chat, YouTube and seniors’ notes don’t know the institute.',
+    'Students patch plans together from AI chat, YouTube and seniors’ notes; none of it knows the institute.': 'AI chat, YouTube and textbooks don’t know the institute.',
     'Plux updates one plan at four speeds, from every answer to every semester.': 'Plux updates one plan at four speeds.',
     'The Today page shows one next step and how it fits into tonight’s free time.': 'Today shows one next step that fits tonight’s free time.',
     'A skill card stays chalk until the student proves the skill, then it turns to colour.': 'A skill card turns from chalk to colour once it’s proven.',

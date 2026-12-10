@@ -1,0 +1,111 @@
+/* v3 lane apxb: appendix learner, mastery, planner, algorithms. Token colours only (assets/v3/tokens.css). */
+.apxb .body { margin-top: 28px; }
+.apxb .ab-st { position: relative; width: 1696px; height: 740px; flex: none; margin: 0 auto; }
+.apxb .ab-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; font-family: 'Allo', sans-serif; }
+.apxb .ab-tipm { fill: none; stroke: context-stroke; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* text in SVG */
+.apxb .a-big { font-size: 64px; font-weight: 760; letter-spacing: -0.02em; fill: var(--ink); }
+.apxb .a-mid { font-size: 44px; font-weight: 740; letter-spacing: -0.015em; fill: var(--ink); }
+.apxb .a-lab { font-size: 25px; font-weight: 660; fill: var(--ink); }
+.apxb .a-sm { font-size: 22px; font-weight: 500; fill: var(--ink-2); }
+.apxb .a-xs { font-size: 19px; font-weight: 500; fill: var(--ink-3); }
+.apxb .a-xs2 { font-size: 20px; font-weight: 640; fill: var(--ink-2); }
+.apxb .a-num { font-feature-settings: "tnum"; }
+.apxb .a-ink { fill: var(--ink); } .apxb .a-acc { fill: var(--accent); } .apxb .a-good { fill: var(--good); } .apxb .a-bad { fill: var(--bad); } .apxb .a-mute { fill: var(--mute); }
+.apxb .a-mono { font-family: 'JetBrains Mono', 'SF Mono', ui-monospace, Menlo, monospace; }
+
+/* marks */
+.apxb .f-ink { fill: var(--ink); } .apxb .f-acc { fill: var(--accent); } .apxb .f-good { fill: var(--good); } .apxb .f-bad { fill: var(--bad); }
+.apxb .f-mute { fill: var(--mute); } .apxb .f-hair { fill: var(--hair); } .apxb .f-ref { fill: none; stroke: var(--ink-3); stroke-width: 2.5; }
+.apxb .f-stock { fill: var(--stock); stroke: var(--stock-rim); stroke-width: 1.5; }
+.apxb .f-acc-o { fill: var(--ground); stroke: var(--accent); stroke-width: 3; }
+.apxb .f-ink-o { fill: var(--ground); stroke: var(--ink-2); stroke-width: 3; }
+.apxb .s-hair { stroke: var(--hair); stroke-width: 1.5; }
+.apxb .s-guide { stroke: var(--hair); stroke-width: 1.5; stroke-dasharray: 2 7; stroke-linecap: round; }
+.apxb .s-axis { stroke: var(--ink-3); stroke-width: 1.5; }
+.apxb .s-ink { stroke: var(--ink); stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.apxb .s-ink2 { stroke: var(--ink-2); stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.apxb .s-acc { stroke: var(--accent); stroke-width: 4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.apxb .s-good { stroke: var(--good); stroke-width: 4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.apxb .s-bad { stroke: var(--bad); stroke-width: 4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.apxb .s-mute { stroke: var(--mute); stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.apxb .s-dash { stroke: var(--ink-3); stroke-width: 2; fill: none; stroke-dasharray: 6 8; stroke-linecap: round; }
+.apxb .s-dash-acc { stroke: var(--accent); stroke-width: 2.5; fill: none; stroke-dasharray: 8 8; stroke-linecap: round; }
+.apxb .s-thread { stroke: var(--ink-2); stroke-width: 4; fill: none; stroke-linecap: round; }
+.apxb .s-thread.acc { stroke: var(--accent); }
+.apxb .s-break { stroke: var(--bad); stroke-width: 3.5; fill: none; stroke-linecap: round; }
+.apxb .s-brace { stroke: var(--ink-3); stroke-width: 2; fill: none; }
+.apxb .s-brace-h { stroke: var(--accent); stroke-width: 2.5; fill: none; }
+.apxb .s-lolli { stroke: var(--ink-3); stroke-width: 3; stroke-linecap: round; }
+.apxb .s-gap { stroke: var(--ink-3); stroke-width: 5; stroke-linecap: round; opacity: .6; }
+.apxb .s-band { fill: var(--accent); opacity: .16; }
+.apxb .s-band-ink { fill: var(--ink); opacity: .08; }
+.apxb .s-area { fill: var(--accent); opacity: .22; }
+
+/* html over the stage */
+.apxb .ab-tx { position: absolute; color: var(--ink-2); font-size: 22px; line-height: 1.38; text-wrap: pretty; }
+.apxb .ab-words p { margin: 0 0 18px; }
+.apxb .ab-words.num p { display: grid; grid-template-columns: 34px 1fr; }
+.apxb .ab-words.num b { color: var(--accent); font-weight: 760; font-feature-settings: "tnum"; }
+.apxb .ab-words strong { color: var(--ink); font-weight: 680; }
+.apxb .ab-cap { font-size: 20px; color: var(--ink-3); }
+.apxb .ab-quote { font-family: 'Virgil', 'Allo', sans-serif; font-size: 34px; color: var(--ink); line-height: 1.25; }
+.apxb .ab-math { font-family: 'JetBrains Mono', 'SF Mono', ui-monospace, Menlo, monospace; color: var(--ink); line-height: 1.5; letter-spacing: -0.01em; }
+.apxb .ab-math .mx-l { white-space: pre; }
+.apxb .ab-math .mx-c { font-family: 'Allo', sans-serif; font-size: 0.78em; color: var(--ink-3); margin: 2px 0 2px; white-space: normal; }
+.apxb .ab-math .mx-gap { height: 0.55em; }
+.apxb .ab-math .acc { color: var(--accent); }
+.apxb .ab-ui { position: absolute; height: auto; filter: drop-shadow(0 18px 30px rgb(0 0 0 / .45)); }
+.apxb .ab-chip { display: inline-block; padding: 6px 14px; border-radius: 999px; background: var(--stock); border: 1px solid var(--stock-rim); color: var(--ink-2); font-size: 19px; font-weight: 600; white-space: nowrap; }
+.apxb .ab-chip.us { color: var(--ground); background: var(--accent); border-color: var(--accent); font-weight: 760; }
+.apxb .ab-rule { position: absolute; font-size: 19px; color: var(--ink-3); }
+.apxb .ab-insight p { margin: 0 0 16px; font-size: 22px; color: var(--ink-2); }
+.apxb .ab-insight p strong { color: var(--ink); font-weight: 700; }
+.apxb .ab-insight p.hot strong { color: var(--accent); }
+.apxb .ab-insight.sm p { font-size: 20px; margin-bottom: 14px; }
+.apxb .ab-chip.sm { font-size: 18px; padding: 4px 12px; margin: 0 6px 6px 0; }
+.apxb .ab-chips { display: flex; flex-wrap: wrap; }
+.apxb .ab-chips.r { justify-content: flex-end; }
+.apxb .ab-pole { font-size: 21px; color: var(--ink-3); font-weight: 600; line-height: 1.2; }
+.apxb .ab-pole.hi { color: var(--ink); }
+.apxb .a-ground { fill: var(--ground); }
+.apxb .ab-words.sm p { font-size: 21px; margin-bottom: 16px; }
+.apxb .ab-pin { font-size: 24px; color: var(--ink); line-height: 1.32; font-weight: 560; }
+.apxb .ab-lim { font-size: 22px; color: var(--ink-2); line-height: 1.4; }
+.apxb .ab-lim strong { display: block; font-size: 26px; color: var(--ink); font-weight: 680; margin-bottom: 4px; }
+.apxb .ab-colhead { font-size: 22px; color: var(--ink); font-weight: 680; }
+.apxb .ab-rowhead { font-size: 22px; color: var(--ink); font-weight: 600; line-height: 1.25; }
+.apxb .ab-rowhead.good, .apxb .ab-cell.good { color: var(--good); }
+.apxb .ab-job .lj { font-size: 24px; font-weight: 700; color: var(--ink); }
+.apxb .ab-job .ls { font-size: 20px; color: var(--accent); margin-top: 4px; line-height: 1.3; }
+.apxb .ab-job .lt { font-size: 18px; color: var(--ink-3); margin-top: 4px; line-height: 1.3; }
+.apxb .ab-hub { font-size: 24px; color: var(--ink-2); font-weight: 600; }
+.apxb .ab-stat { font-size: 22px; color: var(--ink-3); font-feature-settings: "tnum"; }
+.apxb .ab-stat b { color: var(--ink); font-size: 30px; font-weight: 740; }
+.apxb .ab-stat b.acc, .apxb .ab-math .acc { color: var(--accent); }
+.apxb .ab-math.one { white-space: pre; color: var(--ink-2); }
+.apxb .ab-math.one.us { color: var(--accent); }
+.apxb .ab-lim2 { font-size: 22px; color: var(--ink-2); line-height: 1.4; }
+.apxb .ab-lim2 strong { color: var(--ink); }
+.apxb .ab-cell { font-size: 21px; color: var(--ink-2); line-height: 1.3; font-feature-settings: "tnum"; }
+/* typeset maths (KaTeX at 1.21em of the box size) */
+.apxb .ab-tex { color: var(--ink); line-height: 1.25; }
+.apxb .ab-tex .tl { margin: 0 0 12px; white-space: nowrap; }
+.apxb .ab-tex .tc { font-family: 'Allo', sans-serif; font-size: 19px; color: var(--ink-3); margin: 6px 0 6px; }
+.apxb .ab-tex .ts { font-family: 'Allo', sans-serif; font-size: 21px; color: var(--ink-2); line-height: 1.4; margin: 0 0 10px; }
+.apxb .ab-tex .tg { height: 10px; }
+.apxb .ab-tex.us, .apxb .ab-texs.acc { color: var(--accent); }
+.apxb .ab-texs { font-size: 21px; color: var(--ink-2); line-height: 1.3; white-space: nowrap; }
+.apxb .ab-texs.bad { color: var(--bad); }
+.apxb .ab-texs.row { color: var(--ink); }
+.apxb .ab-texs.row.acc { color: var(--accent); }
+.apxb .ab-texs .say { color: var(--ink-3); font-size: 21px; }
+.apxb .ab-tex .katex-display { margin: 0; text-align: left; }
+.apxb .ab-tex .katex-display > .katex { text-align: left; white-space: nowrap; }
+.apxb .ab-tex .tl { margin: 0 0 14px; }
+.apxb .ab-tex .tc { margin: 12px 0 8px; font-size: 20px; }
+.apxb .ab-tex > :first-child { margin-top: 0; }
+.apxb .ab-texs .say { margin-left: 22px; }
+.apxb .ab-texs .katex + .say { margin-left: 22px; }
+.apxb .ab-texs .say:first-child { margin-left: 0; }

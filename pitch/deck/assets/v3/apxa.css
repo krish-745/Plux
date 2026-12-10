@@ -1,0 +1,148 @@
+/* v3 lane apxa: appendix data + engineering. Colours only from assets/v3/tokens.css. Every rule is scoped to .apxa. */
+.apxa .body { margin-top: 36px; }
+.apxa .ax-st { flex: 1; min-height: 0; display: flex; }
+.apxa .ax-svg { width: 100%; height: 100%; overflow: visible; }
+.apxa :where(.ax-svg text) { font-family: 'Allo', ui-sans-serif, sans-serif; fill: var(--ink); font-size: 22px; font-weight: 420;
+  font-variation-settings: 'opsz' 14, 'ROND' 40; font-feature-settings: 'tnum'; }
+
+/* type voices */
+.apxa .ax-h2 { font-size: 32px; font-weight: 700; font-variation-settings: 'opsz' 32, 'ROND' 60; letter-spacing: -0.01em; }
+.apxa .ax-h3 { font-size: 26px; font-weight: 650; font-variation-settings: 'opsz' 20, 'ROND' 60; }
+.apxa .ax-h4 { font-size: 23px; font-weight: 600; font-variation-settings: 'opsz' 16, 'ROND' 60; }
+.apxa .ax-l { font-size: 22px; fill: var(--ink-2); }
+.apxa .ax-s { font-size: 19px; fill: var(--ink-3); }
+.apxa .ax-q { font-size: 24px; fill: var(--ink); font-weight: 520; }
+.apxa .ax-ink { fill: var(--ink) !important; }
+.apxa .ax-acc { fill: var(--accent) !important; }
+.apxa .ax-bad { fill: var(--bad) !important; }
+.apxa .ax-good { fill: var(--good) !important; }
+.apxa .ax-big { font-size: 64px; font-weight: 760; letter-spacing: -0.02em; font-variation-settings: 'opsz' 48, 'ROND' 40; }
+.apxa .ax-big-s { font-size: 46px; font-weight: 760; letter-spacing: -0.02em; font-variation-settings: 'opsz' 40, 'ROND' 40; }
+.apxa .ax-num { font-size: 30px; font-weight: 720; font-variation-settings: 'opsz' 28, 'ROND' 40; }
+.apxa .ax-num-s { font-size: 22px; font-weight: 680; fill: var(--ink); }
+.apxa .ax-step { font-size: 20px; font-weight: 760; fill: var(--ink-3); letter-spacing: .08em; }
+.apxa .ax-edge { font-size: 20px; fill: var(--ink-2); font-style: italic; }
+.apxa .ax-wt { font-size: 24px; font-weight: 760; fill: var(--accent); }
+.apxa .ax-callout { font-size: 26px; font-weight: 560; fill: var(--ink); }
+.apxa .ax-mono { font-family: ui-monospace, 'SF Mono', Menlo, monospace !important; font-size: 19px; fill: var(--ink-2); }
+
+/* surfaces and strokes */
+.apxa .ax-stock { fill: var(--stock); stroke: var(--stock-rim); stroke-width: 1.5; }
+.apxa .ax-ghost { fill: none; stroke: var(--hair); stroke-width: 1.5; }
+.apxa .ax-dash { fill: none; stroke: var(--ink-3); stroke-width: 1.6; stroke-dasharray: 8 8; }
+.apxa .ax-ring { stroke: var(--accent); stroke-width: 2.5; }
+.apxa .ax-hair { stroke: var(--hair); stroke-width: 1.5; fill: var(--hair); }
+.apxa .ax-hair-b { fill: none; stroke: var(--ink-3); stroke-width: 1.5; }
+.apxa .ax-wire { fill: none; stroke: var(--ink-3); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.apxa .ax-wire.ax-w4 { stroke-width: 3; stroke: var(--ink-2); }
+.apxa .ax-wire.ax-w6 { stroke-width: 4; stroke: var(--ink-2); }
+.apxa .ax-wire.ax-w7 { stroke-width: 5; stroke: var(--accent); }
+.apxa .ax-wire.ax-w8 { stroke-width: 5; stroke: var(--ink-2); }
+.apxa .ax-acc-w { stroke: var(--accent) !important; stroke-width: 3; }
+.apxa .ax-bad-w { stroke: var(--bad) !important; stroke-dasharray: 6 7; }
+.apxa .ax-good-w { stroke: var(--good) !important; }
+.apxa .ax-tip { fill: var(--ink-3); }
+.apxa .ax-tip-a { fill: var(--accent); }
+.apxa .ax-tip-b { fill: var(--bad); }
+.apxa .ax-ic { color: var(--ink-2); }
+.apxa .ax-ic-a { color: var(--accent); }
+.apxa .ax-ic3 { color: var(--ink-3); }
+.apxa .ax-logo { fill: var(--ink); }
+.apxa .ax-logo-2 { fill: var(--ink-2); }
+.apxa .ax-dot { fill: var(--ink); }
+.apxa .ax-goal { fill: var(--stock); stroke: var(--accent); stroke-width: 2.5; }
+
+/* charts */
+.apxa .ax-bar { fill: var(--mute); }
+.apxa .ax-bar-hi { fill: var(--ink-2); }
+.apxa .ax-bar-acc { fill: var(--accent); }
+.apxa .ax-bar-bad { fill: var(--bad); }
+.apxa .ax-track { fill: var(--hair); }
+.apxa .ax-fill { fill: var(--ink-2); }
+.apxa .ax-fill-good { fill: var(--good); }
+.apxa .ax-fill-bad { fill: var(--bad); }
+.apxa .ax-sq { fill: none; stroke: var(--ink-3); stroke-width: 1.6; stroke-dasharray: 5 6; }
+.apxa .ax-sq-ok { fill: var(--good); opacity: .9; }
+.apxa .ax-sq-gap { fill: var(--good); }
+.apxa .ax-seg1 { fill: var(--mute); }
+.apxa .ax-seg2 { fill: var(--good); }
+.apxa .ax-seg3 { fill: var(--ink-3); }
+.apxa .ax-seg-bad { fill: var(--bad); }
+.apxa .ax-sdot { fill: var(--ink-3); }
+.apxa .ax-post { fill: var(--ink-2); }
+
+/* pipeline rail */
+.apxa .ax-rail { fill: none; stroke: var(--ink-3); stroke-width: 3; }
+.apxa .ax-node-c { fill: var(--ink); }
+.apxa .ax-node-m { fill: var(--ground); stroke: var(--accent); stroke-width: 3; }
+
+/* transcript thumbnails: the same page, degraded */
+.apxa .ax-paper { fill: #ece6da; }
+.apxa .ax-ink-line { fill: #3b3530; }
+.apxa .ax-page { transform-box: fill-box; transform-origin: center; }
+.apxa .ax-f-grain { filter: url(#chalky) contrast(.9); }
+.apxa .ax-f-rot { transform: rotate(-9deg); }
+.apxa .ax-f-flip { transform: rotate(180deg); }
+.apxa .ax-f-dark { filter: brightness(.38); }
+.apxa .ax-f-left { transform: rotate(-90deg) scale(.82); }
+.apxa .ax-f-right { transform: rotate(90deg) scale(.82); }
+.apxa .ax-f-blur { filter: blur(5px); }
+.apxa .ax-f-tiny { filter: blur(2.2px) contrast(.7); transform: scale(.55); }
+.apxa .ax-tagbg { fill: var(--bad); }
+.apxa .ax-tag { font-size: 18px !important; font-weight: 760; fill: #2a1a14 !important; }
+.apxa .ax-chip { fill: none; stroke: var(--stock-rim); stroke-width: 1.5; }
+.apxa .ax-chip.ax-chip-x { stroke: var(--bad); stroke-dasharray: 5 5; }
+.apxa .ax-strike { text-decoration: line-through; fill: var(--ink-3) !important; }
+/* engineering */
+.apxa .ax-door { fill: var(--accent); }
+.apxa .ax-rule { stroke: var(--ink-3); stroke-width: 1.6; fill: none; }
+.apxa .ax-mark { stroke: var(--ink-2); stroke-width: 2; stroke-dasharray: 4 5; }
+.apxa .ax-mark.ax-acc { stroke: var(--accent); }
+.apxa .ax-mark.ax-bad { stroke: var(--bad); }
+.apxa .ax-break { stroke: var(--ground); stroke-width: 6; fill: none; }
+.apxa .ax-key { fill: var(--stock); stroke: var(--stock-rim); stroke-width: 1.5; filter: drop-shadow(0 6px 10px rgb(0 0 0 / .35)); }
+.apxa .ax-bubble { fill: var(--stock); stroke: var(--stock-rim); stroke-width: 1.5; }
+.apxa .ax-scope { fill: var(--accent); opacity: .08; stroke: var(--accent); stroke-opacity: .5; stroke-width: 1.5; stroke-dasharray: 6 7; }
+.apxa .ax-node-acc { fill: var(--accent); }
+.apxa .ax-node-dim { fill: var(--mute); }
+.apxa .ax-ink-line2 { fill: var(--ink-3); opacity: .55; }
+.apxa .ax-dumb { stroke: var(--ink-2); stroke-width: 4; }
+.apxa .ax-reply { font-size: 28px; fill: var(--ink); font-weight: 460; }
+.apxa .ax-reply-s { font-size: 22px; fill: var(--ink); }
+.apxa .ax-cut { fill: var(--ink-3) !important; }
+.apxa .ax-cut-line { stroke: var(--bad); stroke-width: 2.5; }
+.apxa .ax-cite { fill: var(--accent); opacity: .18; stroke: var(--accent); stroke-width: 1.5; }
+.apxa .ax-cite-t { font-size: 20px; font-weight: 760; fill: var(--accent); }
+.apxa .ax-chip-dim { fill: none; stroke: var(--ink-3); stroke-width: 1.5; stroke-dasharray: 5 5; }
+.apxa .ax-post-acc { fill: var(--accent); }
+.apxa .ax-good-band { fill: var(--good); opacity: .16; stroke: var(--good); stroke-width: 1.5; }
+.apxa .ax-ic-g { color: var(--good); }
+.apxa .ax-on-good { fill: var(--good) !important; }
+.apxa .ax-op { font-size: 44px; fill: var(--ink-3); font-weight: 400; }
+.apxa .ax-zone { fill: var(--bad); opacity: .07; }
+.apxa .ax-zone-bar { fill: none; stroke: var(--ink-3); stroke-width: 1.5; stroke-dasharray: 6 6; }
+.apxa .ax-redact { fill: var(--ink); }
+.apxa .ax-toggle { fill: var(--accent); }
+.apxa .ax-toggle-k { fill: var(--ground); }
+.apxa .ax-row { fill: var(--stock); stroke: var(--stock-rim); stroke-width: 1.5; }
+.apxa .ax-row-gone { fill: none; stroke: var(--hair); stroke-dasharray: 6 6; }
+.apxa .ax-pill { fill: none; stroke: var(--ink-3); stroke-width: 1.5; }
+.apxa .ax-pill-on { fill: var(--bad); stroke: none; opacity: .9; }
+.apxa .ax-ring-1 { fill: var(--accent); fill-opacity: .14; stroke: var(--accent); stroke-width: 2.5; }
+.apxa .ax-ring-2 { fill: none; stroke: var(--ink-2); stroke-width: 2; }
+.apxa .ax-ring-3 { fill: none; stroke: var(--ink-3); stroke-width: 2; stroke-dasharray: 8 8; }
+.apxa .ax-sim { stroke-dasharray: 2 6; stroke: var(--ink-2); }
+.apxa .ax-bar-soft { fill: var(--mute); opacity: .45; }
+.apxa .ax-ring-in { fill: var(--accent); fill-opacity: .10; stroke: var(--accent); stroke-opacity: .6; stroke-width: 1.5; }
+
+/* maths: KaTeX in HTML, placed in the stage through foreignObject */
+.apxa .ax-fo { overflow: visible; }
+.apxa .ax-tex { color: var(--ink); line-height: 1.35; }
+.apxa .ax-tex .katex { font-size: 1em; }
+.apxa .ax-tex .katex-display { margin: 0; text-align: inherit; }
+.apxa .ax-tex .katex-display > .katex { text-align: inherit; }
+.apxa .ax-tex.ax-acc { color: var(--accent); }
+.apxa .ax-tex-s { color: var(--ink-3); }
+.apxa .ax-tex-cap { color: var(--ink-2); line-height: 1.4; }
+.apxa .ax-tex .katex { white-space: nowrap; }
+.apxa .ax-tex-m { font-size: 24px; color: var(--ink); white-space: nowrap; }

@@ -1,0 +1,7 @@
+
+/* footer brand = the cover lockup, at footer scale (same 104:88 ratio and tight gap) */
+.foot .mark .lk { display: flex; align-items: center; gap: 8px; }
+.foot .mark .lk img { display: block; width: auto; }
+.foot .mark .lk img:first-child { height: 34px; }
+.foot .mark .lk img:last-child { height: 29px; }
+.foot .mark { align-items: center; }

@@ -32,18 +32,18 @@ COVER = (f'<div class="cv">'
          f'<div class="cv-wall" data-cascade="rise">{"".join(_tile(i, c) for i, c in enumerate(WALL))}</div>'
          f'<div class="cv-lift" data-m="lift" data-d="980">{CARD}</div>'
          f'<img class="cv-event" data-m="rise" data-d="1900" src="assets/brand/interiit-techmeet.png" alt="Inter IIT Tech Meet 15.0">'
-         f'<div class="cv-lock" data-m="rise" data-d="1800"><img class="cv-mascot" src="assets/brand/mascot.svg" alt="">'
-         f'<img class="cv-word" src="assets/brand/wordmark.svg" alt="plux"></div>'
+         f'<div class="cv-lock" data-m="rise" data-d="1800"><img class="cv-mascot" src="assets/brand/mascot-tight.svg" alt="">'
+         f'<img class="cv-word" src="assets/brand/wordmark-tight.svg" alt="plux"></div>'
          f'<div class="cv-team" data-m="rise" data-d="1950"><span>Team code</span><b>5709</b></div>'
          f'</div>')
 
 
 # ── thesis: the grade sheet (studied) beside the chalk column nobody fills (knows) ──
-ROWS = [('Data Structures', 4, 'A', 'search_trees', 'Search trees'),
-        ('Probability and Statistics', 4, 'B+', 'probability', 'Probability'),
-        ('Operating Systems', 4, 'A−', 'scheduling', 'Scheduling'),
-        ('Database Systems', 3, 'A', 'databases', 'Databases'),
-        ('Linear Algebra', 3, 'B', 'linear_algebra', 'Linear algebra')]
+ROWS = [('Data Structures', 4, 'AA', 'search_trees', 'Search trees'),
+        ('Probability and Statistics', 4, 'BB', 'probability', 'Probability'),
+        ('Operating Systems', 4, 'AB', 'scheduling', 'Scheduling'),
+        ('Database Systems', 3, 'AB', 'databases', 'Databases'),
+        ('Linear Algebra', 3, 'BC', 'linear_algebra', 'Linear algebra')]
 
 SHEET = ('<div class="gs">'   # rides the seam in with the headline: the cut carries the heroes
          '<div class="gs-head"><b>Grade sheet</b><span>Semester 4</span></div>'
@@ -64,3 +64,24 @@ THESIS = ('<div class="th">'
 
 BODIES = {'@cover': COVER, '@thesis': THESIS}
 CLS = {'@cover': 'opn opn-cover', '@thesis': 'opn opn-thesis'}
+
+
+# ── appendix opener: the cover again, one beat later. The proven card has gone home to its slot, in colour;
+#    the title sits on the quiet left of the wall. Same frame: event top-right, Plux bottom-left, team code bottom-right.
+def _tile_home(i, cid):
+    if i == SLOT:
+        return '<div class="wt home"><img src="assets/ui/cards/mock_rounds-proven@2x.png" alt="Mock rounds, proven"></div>'
+    return f'<div class="wt"><img src="assets/v3/opn-wall/{cid}.png" alt=""></div>'
+
+
+APPX = (f'<div class="cv">'
+        f'<div class="cv-wall" data-cascade="rise">{"".join(_tile_home(i, c) for i, c in enumerate(WALL))}</div>'
+        f'<div class="cv-title" data-m="rise" data-d="500"><p class="cv-k">Appendix</p>'
+        f'<p class="cv-h">The details behind every slide.</p></div>'
+        f'<img class="cv-event" data-m="rise" data-d="900" src="assets/brand/interiit-techmeet.png" alt="Inter IIT Tech Meet 15.0">'
+        f'<div class="cv-lock" data-m="rise" data-d="800"><img class="cv-mascot" src="assets/brand/mascot-tight.svg" alt="">'
+        f'<img class="cv-word" src="assets/brand/wordmark-tight.svg" alt="plux"></div>'
+        f'<div class="cv-team" data-m="rise" data-d="950"><span>Team code</span><b>5709</b></div>'
+        f'</div>')
+BODIES['@appendix'] = APPX
+CLS['@appendix'] = 'opn opn-cover opn-appx'

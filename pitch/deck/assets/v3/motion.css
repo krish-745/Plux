@@ -7,3 +7,11 @@ html.present section.slide [data-step]:not([data-step="0"]):not(.m-shown) { visi
 .mw { display: inline-block; }
 @media print { html.present section.slide { display: flex !important; position: relative; transform: none; left: auto; top: auto; }
   html.present [data-step] { visibility: visible !important; } }
+/* m-done = shown without motion (going back, jumping in complete): no CSS keyframes may replay under it */
+html.present .m-done, html.present .m-done * { animation: none !important; }
+/* nav pill morph: a ghost pill glides between items while the real one waits */
+.foot .topnav ul { position: relative; }
+.foot .topnav li { position: relative; z-index: 1; }
+.foot .tn-ghost { position: absolute; top: 0; height: 48px; border-radius: 15px; z-index: 0; pointer-events: none;
+  border: 1px solid transparent; background: linear-gradient(var(--stock-up), var(--stock)) padding-box, var(--rim) border-box; box-shadow: var(--raised); }
+.foot .tn.on.tn-morph { background: none; box-shadow: none; }

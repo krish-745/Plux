@@ -48,6 +48,7 @@ if(AS>0.){
   float pd=length(cc-P);
   float col=MV>.5?lift*exp(-dx*dx)*rise*wisp:0.;
   d+=MV>.5?col:E*.6*exp(-pd/130.)*(.55+.45*sin(pd*.08-RT*6.));
+  d*=smoothstep(150.,330.,cc.y);   /* calm ground band: no toner under the footer nav and bottom captions */
   d=clamp(d,0.,.999);
   float tw=h(id+floor(RT*2.5+h(id)*7.));
   float g=clamp(floor(d*N+(tw-.5)*1.4*step(.04,d)),0.,N-1.);
@@ -120,11 +121,14 @@ c+=(h(gl_FragCoord.xy)-.5)*G;gl_FragColor=vec4(c,1.);}`;
     const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting ? on.add(e.target) : on.delete(e.target)), { threshold: 0.2 });
     all.forEach((s) => io.observe(s));
     let t = 40, last = 0, acc = 0;
+    window.__plxSky = (sl) => paint(sl, t, performance.now() / 1000);   // motion.js: paint the incoming slide at the cut, on the shared clock
     const frame = (ms) => {
       requestAnimationFrame(frame);
       const dt = last ? Math.min((ms - last) / 1000, 0.05) : 0; last = ms; t += dt * BASE_DIAL.speed; acc += dt;
       if (acc < 1 / 30) return; acc = 0;
-      on.forEach((s) => paint(s, t + all.indexOf(s) * 0.7, ms / 1000));
+      if (window.__plxSeam) return;   // a seam is moving the content: give it the frame budget
+      const P = document.documentElement.classList.contains('present');   // presenting: one shared clock, so the ground never jumps at a cut
+      on.forEach((s) => paint(s, t + (P ? 0 : all.indexOf(s) * 0.7), ms / 1000));
     };
     requestAnimationFrame(frame);
   }

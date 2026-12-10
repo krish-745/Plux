@@ -29,8 +29,8 @@ def chalk_mascot(h):
     return s
 
 
-TRACKS = [('Data', 'database'), ('Personalisation', 'user'), ('Adaptation', 'cycle'), ('Mastery', 'flag'),
-          ('Experience', 'sunrise'), ('Engineering', 'servers'), ('Product', 'pack')]
+TRACKS = [('Problem', 'quotes'), ('Data', 'database'), ('Personalisation', 'user'), ('Adaptation', 'cycle'), ('Mastery', 'flag'),
+          ('Experience', 'sunrise'), ('Engineering', 'servers'), ('Product', 'pack'), ('Appendix', 'book')]
 
 
 def topnav(active):

@@ -1,0 +1,385 @@
+"""v3 lane bnt: the bento run. One bento per part of the product, then one for Plux itself.
+Order in the main deck (after 'One door to the model…'): Personalisation · Mastery · Data · Engineering (slide 20,
+moved here from nowb) · Product · Design · Plux. One grid system (6 columns × 4 rows, 18px gaps, matte stock tiles),
+one hero tile per bento, every other tile = one fact + one picture of it. Real product UI only as clean 2× element
+captures (assets/ui, assets/v3/bnt), shown at or below their CSS size, never stretched. Numbers: deck facts only.
+Motion: tiles rise in a §6 cascade (biggest first); bars grow, dots place, the hero number counts."""
+import math, random, re
+from pathlib import Path
+import samples as SMP
+
+D = Path(__file__).resolve().parents[2]
+
+T_SYS = 'One door to the model, one database, and code everywhere else.'
+T_ENG = 'One laptop, half a cent a turn, the same plan every time.'
+T_PER = 'Every plan starts from the student’s own record, goal and week.'
+T_MAS = 'A skill is proven by a fresh check, and the proof is kept fresh.'
+T_DAT = '17,147 questions, and 99% of their answer keys checked twice.'
+T_PRO = 'Four places to work: Today, the plan, Arena and the notebook.'
+T_DES = 'One next step, plain words, and the student always decides.'
+T_PLX = 'Plux plans the week, proves each skill and explains every change.'
+
+
+def M(kind=None, d=None, step=None):
+    a = ''
+    if step is not None: a += f' data-step="{step}"'
+    if kind: a += f' data-m="{kind}"'
+    if d is not None: a += f' data-d="{d}"'
+    return a
+
+
+def ic(name, size=26):
+    return SMP.icon(name, size, 2.2)
+
+
+def logo(name, size=40):
+    s = (D / f'assets/v3/bnt/logo/{name}.svg').read_text()
+    s = re.sub(r'<title>.*?</title>', '', s)
+    return s.replace('<svg ', f'<svg width="{size}" height="{size}" class="bn-logo" fill="currentColor" ', 1)
+
+
+def mascot(size):
+    s = re.sub(r'<title>.*?</title>', '', (D / 'assets/brand/mascot.svg').read_text())
+    s = s.replace('fill="#d8a25e"', 'class="m-a"').replace('fill="#f6f0e4"', 'class="m-b"')
+    return re.sub(r'<svg [^>]*?viewBox', f'<svg width="{size}" height="{size}" class="bn-mascot" viewBox', s, 1)
+
+
+_n = [0]
+
+
+def tile(area, inner, cls=''):
+    """One bento tile. area = 'row / col / row2 / col2' on the 4 × 6 grid. Tiles cascade in source order."""
+    d = 60 * _n[0] if _n[0] < 8 else 420
+    _n[0] += 1
+    return f'<div class="bn-t {cls}" style="grid-area:{area}"{M("rise", d)}>{inner}</div>'
+
+
+def head(icon, label):
+    return f'<div class="bn-h">{ic(icon, 22)}<span class="lbl-eyebrow">{label}</span></div>'
+
+
+def say(text, cls=''):
+    return f'<p class="bn-say {cls}">{text}</p>'
+
+
+def cap(text):
+    return f'<p class="bn-cap lbl-caption">{text}</p>'
+
+
+def grid(*tiles, cls=''):
+    return f'<div class="bn {cls}">{"".join(tiles)}</div>'
+
+
+def img(src, w, cls='', alt=''):
+    """A real UI capture at a fixed CSS width (≤ its 1× size); height follows the PNG, so it can never distort."""
+    return f'<img class="bn-img {cls}" src="{src}" alt="{alt}" style="width:{w}px">'
+
+
+def arc(cx, cy, r, a0, a1):
+    """An arc from fraction a0 to a1 of a full turn, clockwise from 12 o'clock, as a plain path (no transform),
+    so the draw motion and fill-box origins can't move it."""
+    p = lambda f: (cx + r * math.sin(2 * math.pi * f), cy - r * math.cos(2 * math.pi * f))
+    (x0, y0), (x1, y1) = p(a0), p(min(a1, a0 + 0.9999))
+    return f'M{x0:.2f} {y0:.2f} A{r} {r} 0 {1 if a1 - a0 > 0.5 else 0} 1 {x1:.2f} {y1:.2f}'
+
+
+def svg(vb, inner, cls=''):
+    return f'<svg class="bn-svg {cls}" viewBox="{vb}" preserveAspectRatio="xMidYMid meet">{inner}</svg>'
+
+
+# ── Personalisation ──────────────────────────────────────────────────────────────────────────────────────────────
+def personal():
+    _n[0] = 0
+    t = []
+    t.append(tile('1 / 1 / 4 / 3',
+        head('clock', 'Today') + f'<div class="bn-fig">{img("assets/v3/bnt/tonight@2x.png", 360)}</div>'
+        + say('Tonight’s step is sized to tonight’s free time.'), 'bn-hero'))
+    hb = (f'<text class="mb-l" x="0" y="24">8 hours</text>'
+          f'<rect class="mb-mute"{M("grow", 420)} x="110" y="4" width="300" height="26" rx="8"/>'
+          f'<text class="mb-n" x="424" y="25">480 min, 29 sessions</text>'
+          f'<text class="mb-l" x="0" y="70">4 hours</text>'
+          f'<rect class="mb-acc"{M("grow", 500)} x="110" y="50" width="150" height="26" rx="8"/>'
+          f'<text class="mb-n" x="274" y="71">240 min, 21 sessions</text>')
+    t.append(tile('4 / 1 / 5 / 3', '<p class="lbl-eyebrow">Hours cut in half, plan re-made</p><div class="bn-fig">'
+                  + svg('0 0 660 80', hb) + '</div>', 'flat'))
+    t.append(tile('1 / 3 / 5 / 5',
+        head('scan', 'Transcript') + f'<div class="bn-fig bn-fade">{img("assets/ui/transcript_review@2x.png", 380, "top")}</div>'
+        + say('Plux reads the real transcript. The student confirms every row.')))
+    # 40 / 60 ring: the normal-day split
+    ring = (f'<circle class="rg-bg" cx="90" cy="90" r="74"/>'
+            f'<path class="rg-co" d="{arc(90, 90, 74, 0.415, 0.985)}"/>'
+            f'<path class="rg-go"{M("draw", 300)} d="{arc(90, 90, 74, 0.015, 0.385)}"/>'
+            f'<text class="rg-n" x="90" y="104" text-anchor="middle">40%</text>')
+    t.append(tile('1 / 5 / 3 / 7',
+        head('flag', 'The week') + '<div class="bn-row">' + svg('0 0 180 180', ring, 'ring')
+        + '<div class="bn-legend"><p><i class="k-go"></i>for the goal</p><p><i class="k-co"></i>for coursework</p></div></div>'
+        + cap('On a normal study day. Exam weeks shift it.')))
+    rows = [('Fewer hours', 97), ('A better prerequisite', 97), ('A course removed', 96), ('A new goal', 132)]
+    bars = ''
+    for i, (lab, n) in enumerate(rows):
+        y = i * 46
+        bars += (f'<text class="mb-l" x="0" y="{y + 22}">{lab}</text>'
+                 f'<rect class="mb-bg" x="250" y="{y + 6}" width="230" height="22" rx="11"/>'
+                 f'<rect class="mb-v"{M("grow", 380 + i * 70)} x="250" y="{y + 6}" width="230" height="22" rx="11"/>'
+                 f'<text class="mb-n" x="500" y="{y + 23}">{n} of {n}</text>')
+    t.append(tile('3 / 5 / 5 / 7',
+        head('cycle', 'Change one thing') + '<div class="bn-fig">' + svg('0 0 600 180', bars) + '</div>'
+        + cap('Change one input and the plan moves the right way, every time.')))
+    return grid(*t, cls='bn-per')
+
+
+# ── Mastery evaluation ───────────────────────────────────────────────────────────────────────────────────────────
+def mastery():
+    _n[0] = 0
+    t = []
+    states = [('new', 'Not started'), ('progress', 'In progress'), ('shaky', 'Shaky'), ('proven', 'Proven'), ('advanced', 'Advanced')]
+    row = ''.join(f'<figure class="sc-c {k}"{M("rise", 260 + i * 70)}><img src="assets/ui/cards/recursion-{k}@2x.png" alt="">'
+                  f'<figcaption>{lab}</figcaption></figure>' for i, (k, lab) in enumerate(states))
+    t.append(tile('1 / 1 / 3 / 5',
+        head('card-pair', 'The skill card') + f'<div class="bn-fig sc-row">{row}</div>'
+        + say('One card per skill. Proven is the rare state.'), 'bn-hero'))
+    marks = ''
+    for i, (lab, cls) in enumerate([('Clean pass', 'ok'), ('Clean pass', 'ok'), ('Unseen, alone', 'gold')]):
+        x = 30 + i * 150
+        marks += (f'<g{M("place", 300 + i * 120)}><circle class="pm-{cls}" cx="{x + 40}" cy="46" r="38"/>'
+                  + (f'<path class="pm-tick" d="M{x + 24} 47 l11 11 l22 -24"/>' if cls == 'ok' else
+                     f'<path class="pm-star" d="M{x + 40} 24 l6 15 l16 1 l-12 10 l4 16 l-14 -9 l-14 9 l4 -16 l-12 -10 l16 -1 z"/>')
+                  + f'<text class="pm-l" x="{x + 40}" y="118" text-anchor="middle">{lab}</text></g>')
+    t.append(tile('1 / 5 / 3 / 7',
+        head('check', 'The proof rule') + '<div class="bn-fig">' + svg('0 0 480 130', marks) + '</div>'
+        + cap('Two clean passes, and one question it has never seen, answered alone.')))
+    # predicts a later test: three rules on one scale, Plux highest
+    sc = lambda v: 20 + (v - 0.50) / 0.16 * 400
+    pts = [('Textbook rule', 0.554, 'mute'), ('Our first rule', 0.571, 'mute'), ('Plux proof', 0.636, 'acc')]
+    ax = (f'<line class="ax" x1="20" y1="70" x2="420" y2="70"/>'
+          f'<text class="ax-t" x="20" y="104">0.50</text><text class="ax-t" x="420" y="104" text-anchor="end">0.66</text>')
+    for i, (lab, v, cls) in enumerate(pts):
+        x = sc(v)
+        ax += (f'<g{M("place", 360 + i * 90)}><circle class="dt-{cls}" cx="{x:.1f}" cy="70" r="{13 if cls == "acc" else 9}"/>'
+               + (f'<text class="dt-v" x="{x:.1f}" y="40" text-anchor="middle">Plux</text>' if cls == 'acc' else '') + '</g>')
+    ax += f'<text class="ax-t" x="{(sc(0.554) + sc(0.571)) / 2:.1f}" y="40" text-anchor="middle">other rules</text>'
+    t.append(tile('3 / 1 / 5 / 3',
+        head('bar-chart', 'Prediction') + '<div class="bn-big"><b' + M('count', 300) + '>0.636</b></div>'
+        + '<div class="bn-fig sm">' + svg('0 0 440 112', ax) + '</div>'
+        + cap('Plux’s proof predicts a later graded test better than the other rules.')))
+    # badges that broke, Databases: 3.3% vs 7.1%
+    bb = (f'<text class="mb-l" x="0" y="34">Plux proof</text>'
+          f'<rect class="mb-acc"{M("grow", 380)} x="200" y="12" width="{3.3 / 7.1 * 260:.0f}" height="30" rx="8"/>'
+          f'<text class="mb-n" x="{200 + 3.3 / 7.1 * 260 + 14:.0f}" y="34">3.3%</text>'
+          f'<text class="mb-l" x="0" y="94">Finished the work</text>'
+          f'<rect class="mb-mute"{M("grow", 460)} x="200" y="72" width="260" height="30" rx="8"/>'
+          f'<text class="mb-n" x="474" y="94">7.1%</text>')
+    t.append(tile('3 / 3 / 5 / 5',
+        head('alert', 'Badges that broke') + '<div class="bn-fig">' + svg('0 0 560 110', bb) + '</div>'
+        + cap('Less than half as many proofs failed the next three new questions (databases).')))
+    # memory: one lapse, reviews restart short
+    xs = [0, 1, 3, 7, 15, 31, 33, 35, 39, 47]
+    curve = ''
+    px = lambda d: 20 + d / 47 * 440
+    for i, d in enumerate(xs):
+        cls = 'bad' if i == 5 else 'ok'
+        curve += f'<circle class="rv-{cls}" cx="{px(d):.1f}" cy="70" r="{9 if i == 5 else 7}"/>'
+    curve = (f'<line class="ax" x1="20" y1="70" x2="460" y2="70"/>' + f'<g{M("place", 340)}>' + curve + '</g>'
+             f'<text class="rv-t" x="{px(31):.1f}" y="40" text-anchor="middle">a lapse</text>'
+             f'<text class="ax-t" x="20" y="108">reviews, spaced wider each time</text>')
+    t.append(tile('3 / 5 / 5 / 7',
+        head('bell', 'Reviews') + '<div class="bn-fig">' + svg('0 0 480 120', curve) + '</div>'
+        + cap('A memory model times each review. Miss one, and the gaps start short again.')))
+    return grid(*t, cls='bn-mas')
+
+
+
+def pages():
+    """A note, and the page it points to: the cited line lit on the page."""
+    g = '<rect class="pg-note" x="10" y="26" width="150" height="76" rx="10"/>'
+    g += ''.join(f'<rect class="pg-ln" x="26" y="{44 + i * 16}" width="{(110, 96, 64)[i]}" height="6" rx="3"/>' for i in range(3))
+    g += '<path class="pg-link" d="M166 64 C 210 64, 220 50, 262 50"/>'
+    for k in (2, 1, 0):
+        g += f'<rect class="pg-pg" x="{270 + k * 10}" y="{6 + k * 8}" width="140" height="104" rx="6"/>'
+    g += ''.join(f'<rect class="pg-ln" x="286" y="{24 + i * 14}" width="{(100, 108, 84, 104, 70, 96)[i]}" height="5" rx="2.5"/>' for i in range(6))
+    g += '<rect class="pg-hit" x="282" y="45" width="116" height="11" rx="4"/>'
+    return g
+
+# ── Data ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+def data():
+    _n[0] = 0
+    t = []
+    worlds = ['Computer science', 'Mechanical', 'Economics', 'Founder', 'Design', 'Civil services', 'Common core']
+    chips = ''.join(f'<span class="bn-chip"{M("fade", 300 + i * 50)}>{w}</span>' for i, w in enumerate(worlds))
+    rnd = random.Random(17)
+    field = ''
+    for i in range(140):
+        x, y = rnd.uniform(10, 690), rnd.uniform(10, 170)
+        field += f'<circle class="fd-{"a" if i % 23 == 0 else "n"}" cx="{x:.0f}" cy="{y:.0f}" r="{4 if i % 23 == 0 else 2.6}"/>'
+    t.append(tile('1 / 1 / 3 / 4',
+        head('graph', 'The content') + '<div class="bn-big xl"><b' + M('count', 200) + '>17,147</b><span>questions</span></div>'
+        + f'<div class="bn-chips">{chips}</div>' + cap('Seven graphs, one for each world a student might aim for. 4,577 skills in all.'), 'bn-hero'))
+    def meter(pct, label, n, d):
+        r, c = 60, 2 * math.pi * 60
+        return svg('0 0 150 150',
+                   f'<circle class="rg-bg" cx="75" cy="75" r="{r}"/>'
+                   f'<path class="rg-good"{M("draw", d)} d="{arc(75, 75, r, 0, pct)}"/>'
+                   f'<text class="rg-n sm" x="75" y="86" text-anchor="middle">{label}</text>', 'meter')
+    t.append(tile('1 / 4 / 3 / 7',
+        head('check', 'Answer keys') + '<div class="bn-row">' + meter(16973 / 17147, '99.0%', '', 320)
+        + '<div class="bn-stack"><p class="bn-say">A second, independent solver agrees with the key.</p>'
+        + '<p class="lbl-caption">16,973 of 17,147 questions</p></div></div>'))
+    t.append(tile('3 / 1 / 5 / 3',
+        head('notes', 'Notes') + '<div class="bn-big"><b>&gt;99.9%</b></div>'
+        + '<div class="bn-fig"' + M('fade', 360) + '>' + svg('0 0 440 120', pages()) + '</div>'
+        + cap('of notes point to a real page in a real source. 7,051 of 7,052.')))
+    # who we asked: 92 survey squares + 30 interview squares
+    sq = ''
+    for i in range(92):
+        sq += f'<rect class="sv-s" x="{(i % 23) * 20}" y="{(i // 23) * 20}" width="14" height="14" rx="3"/>'
+    for i in range(30):
+        sq += f'<rect class="sv-i" x="{(i % 15) * 20}" y="{100 + (i // 15) * 20}" width="14" height="14" rx="7"/>'
+    sq += '<text class="ax-t" x="470" y="48">92 surveyed</text><text class="ax-t" x="310" y="134">30 interviewed</text>'
+    t.append(tile('3 / 3 / 5 / 5',
+        head('user', 'Students we asked') + '<div class="bn-fig"' + M('place', 340) + '>' + svg('0 0 640 150', sq) + '</div>'
+        + cap('Every design choice starts from what students told us.')))
+    gaps = (f'<text class="mb-l" x="0" y="30">Learning objectives</text><text class="mb-bad" x="470" y="30" text-anchor="end">0 of 132 courses</text>'
+            f'<text class="mb-l" x="0" y="80">Reworded copies caught</text><text class="mb-bad" x="470" y="80" text-anchor="end">7 of 10</text>'
+            f'<text class="mb-l" x="0" y="130">Edge cases, 2+ profiles</text><text class="mb-bad" x="470" y="130" text-anchor="end">60%</text>')
+    t.append(tile('3 / 5 / 5 / 7',
+        head('alert', 'Still thin') + '<div class="bn-fig">' + svg('0 0 480 150', gaps) + '</div>'
+        + cap('We publish the weak spots too, and these are next.')))
+    return grid(*t, cls='bn-dat')
+
+
+# ── Engineering (slide 20, rebuilt on the bento grid) ────────────────────────────────────────────────────────────
+def engineering():
+    _n[0] = 0
+    rnd = random.Random(5709)
+    t = []
+    lap = ('<rect class="lt-lid" x="40" y="6" width="376" height="252" rx="18"/>'
+           '<rect class="lt-scr" x="56" y="22" width="344" height="220" rx="6"/>'
+           '<path class="lt-base" d="M6 272 H450 L436 294 Q432 300 422 300 H34 Q24 300 20 294 Z"/>'
+           '<text class="lt-cmd" x="78" y="64">› one command</text>')
+    for i, lab in enumerate(['agent', 'solver + verifier', 'learning engine', 'database']):
+        y = 98 + i * 36
+        lap += (f'<g{M("fade", 420 + i * 90)}><path class="lt-ok" d="M80 {y} l5 5 l10 -10"/>'
+                f'<text class="lt-line" x="106" y="{y + 6}">{lab}</text></g>')
+    logos = ''.join(f'<span class="bn-lg" title="{n}">{logo(f, 34)}</span>' for f, n in
+                    [('postgresql', 'Postgres'), ('fastapi', 'FastAPI'), ('nextdotjs', 'Next.js'), ('docker', 'Docker'), ('openai', 'OpenAI')])
+    t.append(tile('1 / 1 / 5 / 3',
+        head('servers', 'One laptop') + '<div class="bn-fig">' + svg('0 0 456 318', lap) + '</div>'
+        + f'<div class="bn-logos">{logos}</div>' + say('One command starts it all. No GPU.'), 'bn-hero'))
+    tt = 0.0357
+    h = math.sqrt(1 - tt * tt)
+    coin = lambda cx, cy, r, cls='': (f'<circle class="cn-rim {cls}" cx="{cx}" cy="{cy}" r="{r}"/>'
+                                      f'<path class="cn-half {cls}" d="M{cx + tt * r:.2f} {cy - h * r:.2f} '
+                                      f'A{r} {r} 0 1 0 {cx + tt * r:.2f} {cy + h * r:.2f} Z"/>')
+    cost = coin(104, 104, 96, 'big') + '<text class="cn-l" x="104" y="244" text-anchor="middle">0.52¢ a turn</text>'
+    cost += '<text class="cn-op" x="268" y="124" text-anchor="middle">×</text>'
+    cost += f'<g{M("place", 480)}>' + ''.join(coin(336 + (i % 11) * 26, 18 + (i // 11) * 24.5, 9.5) for i in range(88)) + '</g>'
+    cost += '<text class="cn-l" x="466" y="244" text-anchor="middle">88 real turns</text>'
+    cost += '<text class="cn-op" x="686" y="124" text-anchor="middle">=</text>'
+    cost += f'<text class="cn-sum"{M("count", 480)} x="868" y="134" text-anchor="middle">$0.46</text>'
+    cost += '<text class="cn-l" x="868" y="244" text-anchor="middle">in all</text>'
+    t.append(tile('1 / 3 / 3 / 7', head('tag', 'About half a cent a turn') + '<div class="bn-fig">' + svg('0 0 1000 250', cost) + '</div>'))
+    widths = [rnd.choice((2, 2, 3, 5, 7)) for _ in range(70)]
+    gaps = [rnd.choice((3, 4, 6)) for _ in range(70)]
+    bar = ''
+    for r in range(3):
+        x, y = 86, 4 + r * 50
+        dd = (None, 900, 1200)[r]
+        bar += f'<text class="bc-l"{M("fade", dd) if dd else ""} x="0" y="{y + 26}">Run {r + 1}</text><g{M("fade", dd) if dd else ""}>'
+        for w_, g in zip(widths, gaps):
+            bar += f'<rect class="bc-b" x="{x}" y="{y}" width="{w_}" height="36"/>'
+            x += w_ + g
+        bar += '</g>'
+    bw = 86 + sum(widths) + sum(gaps)
+    t.append(tile('3 / 3 / 5 / 5', head('lock', 'The same plan') + '<div class="bn-fig">' + svg(f'0 0 {bw} 144', bar) + '</div>'
+                  + cap('Byte for byte, on every re-run.')))
+    sc = lambda s: 20 + s / 16 * 440
+    lt = (f'<line class="ax" x1="20" y1="64" x2="460" y2="64"/>'
+          f'<rect class="lt-band"{M("grow", 420)} x="{sc(0):.0f}" y="52" width="{sc(7.1) - sc(0):.0f}" height="24" rx="12"/>'
+          f'<circle class="dt-acc" cx="{sc(3.7):.1f}" cy="64" r="12"/>'
+          f'<circle class="dt-mute" cx="{sc(15.2):.1f}" cy="64" r="8"/>'
+          f'<text class="dt-v" x="{sc(3.7):.1f}" y="32" text-anchor="middle">3.7 s</text>'
+          f'<text class="ax-t" x="{sc(7.1):.1f}" y="104" text-anchor="middle">95% under 7.1 s</text>'
+          f'<text class="ax-t" x="{sc(15.2):.1f}" y="104" text-anchor="middle">slowest 15.2 s</text>')
+    t.append(tile('3 / 5 / 5 / 7', head('clock', 'A real agent turn') + '<div class="bn-fig">' + svg('0 0 480 120', lt) + '</div>'
+                  + cap('88 turns with the real model: 3.7 seconds on average.')))
+    return grid(*t, cls='bn-eng')
+
+
+# ── Product ──────────────────────────────────────────────────────────────────────────────────────────────────────
+def product():
+    _n[0] = 0
+    t = []
+    t.append(tile('1 / 1 / 5 / 3',
+        head('home', 'Today') + f'<div class="bn-fig">{img("assets/ui/today_hero@2x.png", 500)}</div>'
+        + say('One next step, sized to tonight. One tap starts it.'), 'bn-hero'))
+    t.append(tile('1 / 3 / 3 / 7',
+        head('flag', 'Arena') + f'<div class="bn-fig">{img("assets/ui/arena_ring@2x.png", 520)}</div>'
+        + cap('Mocks, interviews and pitches test the goal itself.')))
+    t.append(tile('3 / 3 / 5 / 5',
+        head('book', 'Notebook') + f'<div class="bn-fig">{img("assets/v3/bnt/shelf@2x.png", 330)}</div>'
+        + cap('Everything a student saves, filed by course.')))
+    dots = ''
+    for i in range(24):
+        x, y = (i % 8) * 46 + 24, (i // 8) * 46 + 24
+        ok = i < 21
+        dots += (f'<circle class="{"dt-good" if ok else "dt-bad"}" cx="{x}" cy="{y}" r="16"/>'
+                 + (f'<path class="pm-tick sm" d="M{x - 7} {y} l5 5 l10 -11"/>' if ok else f'<path class="pm-x" d="M{x - 6} {y - 6} l12 12 m0 -12 l-12 12"/>'))
+    t.append(tile('3 / 5 / 5 / 7',
+        head('route', 'The plan answers back') + '<div class="bn-fig"' + M('place', 380) + '>' + svg('0 0 370 140', dots) + '</div>'
+        + cap('Adobe’s 8 cases on 3 students: 21 plans changed, 3 refused with the rule named.')))
+    return grid(*t, cls='bn-pro')
+
+
+# ── Design / UX ──────────────────────────────────────────────────────────────────────────────────────────────────
+def design():
+    _n[0] = 0
+    t = []
+    card = ('<div class="dc-card"><p class="dc-t">Plan for 5 hours a week</p><p class="dc-s">11 changes to this week</p>'
+            '<div class="dc-b"><span class="dc-ok">Approve</span><span class="dc-no">Not now</span></div></div>'
+            f'<p class="dc-undo">{ic("undo", 20)} One tap undoes it.</p>')
+    t.append(tile('1 / 1 / 5 / 3',
+        head('user', 'The student decides') + f'<div class="bn-fig col">{card}</div>'
+        + say('Plux proposes a change. Nothing moves until the student taps Approve.'), 'bn-hero'))
+    t.append(tile('1 / 3 / 3 / 5',
+        head('mic', 'Voice') + f'<div class="bn-fig">{img("assets/v3/bnt/voice@2x.png", 330)}</div>'
+        + cap('Plux can teach out loud: it asks, then answers.')))
+    t.append(tile('1 / 5 / 3 / 7',
+        head('card-pair', 'One card per skill') + '<div class="bn-fig cards">'
+        + img('assets/ui/cards/recursion-proven-back@2x.png', 118, 'tilt-l') + img('assets/ui/cards/recursion-proven@2x.png', 122, 'tilt-r')
+        + '</div>' + cap('Colour is the family. Proof is the rarity.')))
+    t.append(tile('3 / 3 / 5 / 5',
+        head('quotes', 'Honest by default') + '<div class="bn-fig col"><span class="dc-tag">Not from your notes</span></div>'
+        + cap('When an answer isn’t from the student’s notes, the reply says so.')))
+    t.append(tile('3 / 5 / 5 / 7',
+        head('alert', 'Care first') + '<div class="bn-fig col"><p class="dc-q">This needs a person, not a study plan.</p></div>'
+        + cap('Distress gets a fixed reply and a helpline, with no model in the loop.')))
+    return grid(*t, cls='bn-des')
+
+
+# ── Plux ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+def plux():
+    _n[0] = 0
+    t = []
+    side = [('1 / 1 / 2 / 3', 'Personalisation', '40%', 'of a normal study day goes to the goal'),
+            ('2 / 1 / 3 / 3', 'Mastery', '0.636', 'best predictor of a later graded test'),
+            ('3 / 1 / 4 / 3', 'Data', '99.0%', 'of answer keys checked by a second solver'),
+            ('1 / 5 / 2 / 7', 'Engineering', '0.52¢', 'a turn, on one laptop'),
+            ('2 / 5 / 3 / 7', 'Product', '21 of 24', 'Adobe case plans changed, 3 refused by rule'),
+            ('3 / 5 / 4 / 7', 'Design', '1 tap', 'to approve a change, and 1 to undo it')]
+    t.append(tile('1 / 3 / 4 / 5',
+        f'<div class="px-hero"><img class="px-mascot" src="assets/brand/mascot.svg" alt=""><p class="px-mark">{{<b>plux</b>}}</p>'
+        '<p class="px-line">Every student knows their next step and can prove they’re getting there.</p></div>', 'bn-hero px'))
+    for area, lab, n, c in side:
+        t.append(tile(area, f'<p class="lbl-eyebrow">{lab}</p><p class="px-n">{n}</p><p class="lbl-caption">{c}</p>', 'px-s'))
+    return grid(*t, cls='bn-plx')
+
+
+def _a(title, body, track):
+    return {'title': title, 'body': body, 'track': track, 'cls': 'bnt'}
+
+
+BODIES = {T_ENG: engineering()}
+CLS = {T_ENG: 'bnt'}
+TRACK = {T_ENG: 'Engineering'}
+AFTER = {T_SYS: [_a(T_PER, personal(), 'Personalisation'), _a(T_MAS, mastery(), 'Mastery'), _a(T_DAT, data(), 'Data')],
+         T_ENG: [_a(T_PRO, product(), 'Product'), _a(T_DES, design(), 'Experience'), _a(T_PLX, plux(), None)]}

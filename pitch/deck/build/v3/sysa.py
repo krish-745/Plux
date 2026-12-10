@@ -144,14 +144,14 @@ CLS['64 of 92 survey respondents dropped a study plan.'] = 'sysa'
 # ─────────────────────────── Slide 20 · three limits on three lines (Next, darkroom) ───────────────────────────
 # Each limit is one mark on a line, read against its yardstick. Better is always to the right. The fix leaves
 # Plux's mark as a dashed line (not built yet) and lands in a sentence that is still developing.
-AX0, AX1 = 640, 1150                                   # the axis: worse → better, left to right
+AX0, AX1 = 700, 1110                                   # the axis: worse → better, left to right, said on every axis
 LL = lambda v: AX0 + (0.56 - v) / 0.04 * (AX1 - AX0)    # log loss, 0.56 (worse) → 0.52 (better)
 PC = lambda v: AX0 + v / 100 * (AX1 - AX0)              # % fields read right, 0 → 100
 ROWS = [
-    ('Cold start', 'Day one is a guess.', 'how wrong the first guesses are',
-     (LL(0.539), 'Plux', '0.539'), (LL(0.540), 'coin flip', '0.540'), ('A short placement check', 'before the first plan.')),
-    ('Forgetting', 'Some students barely forget.', 'how wrong the memory model is',
-     (LL(0.551), 'Plux', '0.551'), (LL(0.544), 'flat guess', '0.544'), ('A nightly guard refuses', 'weights that switch', 'forgetting off.')),
+    ('Cold start', 'Day one is a guess.', 'how wrong first guesses are (log loss)',
+     (LL(0.539), 'Plux', '0.539'), (LL(0.540), 'guessing the average', '0.540'), ('A short placement check', 'before the first plan.')),
+    ('Forgetting', 'Some students barely forget.', 'how wrong recall guesses are (log loss)',
+     (LL(0.551), 'Plux', '0.551'), (LL(0.544), 'guessing the average', '0.544'), ('A nightly guard refuses', 'weights that switch', 'forgetting off.')),
     ('Transcripts', 'Blurry photos break reading.', 'fields read right from the photo',
      (PC(27.5), 'blurred', '27.5%'), (PC(100), 'clean', '100%'), ('Ask the student to', 'retake the photo', 'instead of guessing.')),
 ]
@@ -162,23 +162,26 @@ def _limits():
     'worse' end and stops where it measured; its yardstick is already there; then the fix develops out of the toner
     and stops part-way, still developing."""
     o = []
-    o.append(f'<g data-m="fade"><text class="end" x="{AX0}" y="16">← worse</text><text class="end" x="{AX1}" y="16" text-anchor="end">better →</text></g>')
-    fx0 = 1262
+    fx0 = 1270
     for k, (kick, head, what, (px, pl, pv), (yx, yl, yv), fix) in enumerate(ROWS):
         ry = 70 + k * 220
         ay = ry + 60                                          # the axis
         b0 = 520 if k == 0 else 0                             # row 1 arrives after the era seam
         st = f'data-step="{k}"'
-        o.append(f'<g {st} data-m="rise"><text class="kick" x="0" y="{ry + 6}">{kick}</text>'
+        o.append(f'<g {st} data-m="rise"><text class="lbl-eyebrow" x="0" y="{ry + 6}">{kick}</text>'
                  f'<text class="hd" x="0" y="{ry + 60}">{head}</text>'
-                 f'<text class="what" x="0" y="{ry + 98}">{what}</text></g>')
+                 f'<text class="lbl-caption" x="0" y="{ry + 98}">{what}</text></g>')
+        bad = px < yx - 2                                     # Plux is on the worse side of its yardstick: the gap is brick
         o.append(f'<g {st} data-m="fade" data-d="120"><path class="axis" d="M{AX0} {ay}H{AX1}"/>'
+                 f'<text class="end" x="{AX0 - 16}" y="{ay + 6}" text-anchor="end">worse</text>'
+                 f'<text class="end" x="{AX1 + 16}" y="{ay + 6}">better</text>'
                  f'<path class="yard" d="M{yx:.1f} {ay - 18}V{ay + 18}"/>'
                  f'<text class="yl" x="{yx:.1f}" y="{ay + 50}" text-anchor="middle">{yl} <tspan class="v">{yv}</tspan></text></g>')
         o.append(f'<g {st} data-m="fade" data-d="300" class="dotg" style="--from:{AX0 - px:.0f}px;--b:{b0 + 300}ms">'
+                 + (f'<path class="gapbad" d="M{px + 12:.1f} {ay}H{yx - 4:.1f}"/>' if bad else '') +
                  f'<circle class="us" cx="{px:.1f}" cy="{ay}" r="11"/>'
                  f'<text class="ul" x="{px:.1f}" y="{ay - 28}" text-anchor="middle">{pl} <tspan class="v">{pv}</tspan></text></g>')
-        o.append(f'<g {st} data-m="fade" data-d="1150"><path class="fixline" d="M{AX1 + 34} {ay}H{fx0 - 30}"/>'
+        o.append(f'<g {st} data-m="fade" data-d="1150"><path class="fixline" d="M{AX1 + 96} {ay}H{fx0 - 30}"/>'
                  f'<path class="fixhead" d="M{fx0 - 38} {ay - 7}l8 7l-8 7"/></g>')
         lh = 34
         top = ay + 8 - (len(fix) - 1) * lh / 2           # centre the lines on the axis
@@ -186,9 +189,9 @@ def _limits():
         # still developing: a small patch of toner at the sentence's tail, where the develop front has not passed
         n = len(fix) - 1
         ex = fx0 + len(fix[n]) * 13.4
-        _, glyphs = develop(f'sysa-dv{k}', ex - 40, top + n * lh - 34, 130, 60, .46, origin=(0.0, 0.5), spread=1.0, keep=keep, kick=3.4, fade=.5)
+        glyphs = ''   # the static toner tail read as dirt at 12 px; the fix still develops in, in present mode
         cover = develop_in(fx0 - 6, top - 64, max(len(t) for t in fix) * 13.4 + 40, len(fix) * lh + 52, origin=(0.0, 0.45), spread=1.0, T=700)
-        o.append(f'<g {st} data-m="fade" data-d="1250" class="fixg" style="--b:{b0 + 1250}ms"><text class="fk" x="{fx0}" y="{top - 44}">Our fix</text>'
+        o.append(f'<g {st} data-m="fade" data-d="1250" class="fixg" style="--b:{b0 + 1250}ms"><text class="lbl-eyebrow" x="{fx0}" y="{top - 44}">Our fix</text>'
                  + ''.join(f'<text class="ft" x="{fx0}" y="{top + i * lh}">{t}</text>' for i, t in enumerate(fix)) + glyphs + cover + '</g>')
     return f'<svg class="lim" viewBox="0 0 1700 700" width="1700" height="700">' + ''.join(o) + '</svg>'
 
@@ -225,7 +228,7 @@ def _rollup(deep=False):
     """The north star, fed by three measures, fed by the product. Closing slide: Plux (the mascot) underneath.
     A8: one level deeper, the parts of Plux that feed each measure. The measure not yet measurable is still developing.
     Closing beats: arrival = the north star, set down; click 1 = Plux, and the three measures it produces;
-    click 2 = the measures feed up into the star."""
+    click 2 = the measures feed up into the star; click 3 = "Now, the demo." beside Plux, the handoff."""
     W = 1696
     xs = [W / 2 - 540, W / 2, W / 2 + 540]
     o = []
@@ -234,7 +237,7 @@ def _rollup(deep=False):
         sy, cap, l0, my, H = 46, 104, 128, 262, 640
     else:
         sy, cap, l0, my, H = 266, 326, 352, 492, 790
-        o.append(f'<text class="nsk"{A(m="fade")} x="{W / 2}" y="16" text-anchor="middle">Our north star</text>'
+        o.append(f'<text class="lbl-eyebrow"{A(m="fade")} x="{W / 2}" y="16" text-anchor="middle">Our north star</text>'
                  f'<text class="ns"{A(m="rise")} x="{W / 2}" y="92" text-anchor="middle">Every student knows their next step</text>'
                  f'<text class="ns"{A(m="rise")} x="{W / 2}" y="164" text-anchor="middle">and can prove they’re getting there.</text>')
     o.append(f'<g class="starg"{A(m="mark", d=600)}>{star(W / 2, sy, 30)}</g>')
@@ -244,7 +247,8 @@ def _rollup(deep=False):
         x = xs[i]
         # drawn from the measure up to the star: the measure feeds the goal
         feeds.append(f'<path class="link{"" if built else " dev"}" d="M{x} {my - 58} L{W / 2} {l0}"/>')
-        rows = [('mn', name)] + ([('mw', t) for t in _wrap(what, 34)] if deep else []) + [('me', ev)]
+        # the closing hands off to the demo: names only (the numbers were already shown on S6 and S16); A8 keeps them
+        rows = [('mn', name)] + ([('mw', t) for t in _wrap(what, 34)] if deep else []) + ([('me', ev)] if deep or not built else [])
         y, keep, body = my, [], f'<circle class="mnode{"" if built else " dev"}" cx="{x}" cy="{my - 50}" r="6"/>'
         for k, (c, t) in enumerate(rows):
             if k:
@@ -276,20 +280,56 @@ def _rollup(deep=False):
                      f'<text class="fdk" x="{x}" y="{fy}" text-anchor="middle">{t}</text>')
             for k, dl in enumerate(_wrap(d, 34)):
                 o.append(f'<text class="fd" x="{x}" y="{fy + 38 + k * 30}" text-anchor="middle">{dl}</text>')
-        o.append(f'<text class="lvl" x="0" y="{sy + 8}">Goal</text><text class="lvl" x="0" y="{my}">Measures</text>'
-                 f'<text class="lvl" x="0" y="{fy}">In Plux today</text>')
+        o.append(f'<text class="lbl-eyebrow" x="0" y="{sy + 8}">Goal</text><text class="lbl-eyebrow" x="0" y="{my}">Measures</text>'
+                 f'<text class="lbl-eyebrow" x="0" y="{fy}">In Plux today</text>')
     else:   # Plux, under all three: every measure comes out of the product (drawn from the mascot upward)
         ups = ''.join(f'<path class="link up{"" if MEASURES[i][3] else " dev"}" d="M{W / 2 + (i - 1) * 40} {H - 148} L{x} {mb + 30}"/>'
                       for i, x in enumerate(xs))
         o.append(f'<g{A(step=1, m="draw", d=200)}>{ups}</g>')
     svg = f'<svg class="roll" viewBox="0 0 {W} {H}" width="{W}" height="{H}">{"".join(o)}</svg>'
-    m = '' if deep else f'<img class="ns-m" data-step="1" data-m="place" src="assets/brand/mascot.svg" alt="" style="top:{H - 144}px">'
+    m = '' if deep else (f'<img class="ns-m" data-step="1" data-m="place" src="assets/brand/mascot.svg" alt="" style="top:{H - 144}px">'
+                         f'<div class="ns-demo" data-step="3" data-m="rise" style="top:{H - 104}px">Now, the demo.</div>')
     return f'<div class="rollw{" deep" if deep else ""}">{svg}{m}</div>'
 
 
 CLOSE_BODY = ('<div class="sysa s21">' + _rollup() + '</div>'
               '<script>document.currentScript.closest("section").classList.add("seam-up")</script>')
-BODIES['One north star, three measures under it.'] = '<div class="a8">' + _rollup(deep=True) + '</div>'
+def _north():
+    """A8, the measurement tree. Top: the north star, in words, and how it is measured. A bracket splits it into
+    three measures, each with its number today and a picture of it. Under a rule: the part of Plux that moves each
+    measure, shown with the real product (a proven card, the planner's checks, Today's time chips)."""
+    W = 1696
+    cx = [260, 848, 1436]
+    br = (f'<path class="a8-br" data-m="draw" data-d="300" d="M{W / 2} 0 V34 M{cx[0]} 70 V34 H{cx[2]} V70 M{cx[1]} 34 V70"/>')
+    dots = ''.join(f'<i class="{"on" if k < 9 else ""}"></i>' for k in range(10))
+    vis = [f'<div class="a8-dots" data-m="place" data-d="520">{dots}</div>',
+           '<div class="a8-bar" data-m="grow" data-d="600"><b></b></div>',
+           '<div class="a8-bar dev"><b></b></div>']
+    big = ['9 in 10', '100%', 'Next']
+    cap = ['proven skills still right on questions they’d never seen',
+           'of 169 plans follow every rule and the student’s hours',
+           'weeks a student finishes the one next step. Measured once students use it.']
+    feed_img = ['<img src="assets/ui/cards/recursion-proven@2x.png" alt="" style="height:132px">',
+                '<span class="a8-chk">' + ''.join(f'<em>{t}</em>' for t in ('Credits', 'Prerequisites', 'Slots', 'Free hours')) + '</span>',
+                '<img src="assets/ui/today_time@2x.png" alt="" style="width:330px">']
+    feed = [('The proof rule', 'Two clean passes, one of them unseen and alone.'),
+            ('The planner and its checker', 'Every institute rule first, then the free hours.'),
+            ('Today', 'One next step that fits tonight’s free time.')]
+    cols = ''
+    for i, (name, _, _, built) in enumerate(MEASURES):
+        cols += (f'<div class="a8-c{"" if built else " dev"}" data-m="rise" data-d="{420 + i * 90}">'
+                 f'<p class="a8-mn">{name}</p><p class="a8-big">{big[i]}</p><p class="a8-cap">{cap[i]}</p>{vis[i]}'
+                 f'<div class="a8-feed"><div class="a8-fi">{feed_img[i]}</div><div><p class="a8-ft">{feed[i][0]}</p>'
+                 f'<p class="a8-fd">{feed[i][1]}</p></div></div></div>')
+    top = (f'<div class="a8-top" data-m="rise"><svg class="a8-star" viewBox="-40 -40 80 80">{star(0, 0, 34)}</svg>'
+           '<div><p class="lbl-eyebrow">Our north star</p>'
+           '<p class="a8-ns">Every student knows their next step and can prove they’re getting there.</p>'
+           '<p class="a8-m">Measured as readiness gained per student, per week</p></div></div>')
+    return (f'<div class="a8n">{top}<svg class="a8-brs" viewBox="0 0 {W} 70" preserveAspectRatio="none">{br}</svg>'
+            f'<div class="a8-cols">{cols}</div><p class="a8-feedl lbl-eyebrow">In Plux today</p></div>')
+
+
+BODIES['One north star, three measures under it.'] = _north()
 CLS['One north star, three measures under it.'] = 'sysa'
 
 
@@ -402,7 +442,6 @@ TOOLS = [  # name, students of 92, centre, label anchor (dx, dy) as fractions of
     ('YouTube', 63, (598, 392), (.16, .18)),
     ('Coding sites', 39, (236, 548), (-.06, .3)),
     ('Textbooks', 36, (726, 176), (.2, -.08)),
-    ('Seniors’ notes', 20, (480, 104), (0, -.12)),
     ('Coaching', 7, (868, 560), (0, .08)),
 ]
 
@@ -440,5 +479,5 @@ def _circles():
             '<div class="s4-k" data-m="fade" data-d="1400">Circle area is the number of students, of 92, who use each one to study.</div>')
 
 
-BODIES['AI chat, YouTube and seniors’ notes don’t know the institute.'] = '<div class="s4">' + _circles() + '</div>'
-CLS['AI chat, YouTube and seniors’ notes don’t know the institute.'] = 'sysa'
+BODIES['AI chat, YouTube and textbooks don’t know the institute.'] = '<div class="s4">' + _circles() + '</div>'
+CLS['AI chat, YouTube and textbooks don’t know the institute.'] = 'sysa'

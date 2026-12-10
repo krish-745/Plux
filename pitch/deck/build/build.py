@@ -52,11 +52,12 @@ def slide(body, title=None, kicker=None, src='', cls='', track=None, sub=None, a
     pg = f'A{appx}' if appx else str(n)
     src = ''  # data-lead hygiene rule: no source lines, file paths, versions or dates on slides
     foot = (f'<footer class="foot"><span class="src"></span>'
-            f'<span class="pg"><span class="mark">{{<b>plux</b>}}</span><span>{pg}</span></span></footer>')
+            f'<span class="pg"><span class="mark"><span class="lk"><img src="assets/brand/mascot-tight.svg" alt=""><img src="assets/brand/wordmark-tight.svg" alt="plux"></span></span><span>{pg}</span></span></footer>')
     era = 'now' if appx else ERA
     trail = '' if appx else '<span class="trail">' + ''.join(f'<i class="{"on" if e == era else ""}">{e.title()}</i>' for e in ('then', 'now', 'next')) + '</span>'
+    track = track or ('Appendix' if appx else ('Problem' if ERA == 'then' else None))   # start and appendix get their own nav item
     nav = '' if 'opener' in cls else SMP.topnav(track)
-    foot = f'<footer class="foot">{nav}<span class="mark">{{<b>plux</b>}}{f"<small>{pg}</small>" if appx else ""}</span></footer>'
+    foot = f'<footer class="foot">{nav}<span class="mark"><span class="lk"><img src="assets/brand/mascot-tight.svg" alt=""><img src="assets/brand/wordmark-tight.svg" alt="plux"></span>{f"<small>{pg}</small>" if appx else ""}</span></footer>'
     slides.append(f'<section class="slide era-{era} {cls}" data-n="{pg}" data-era="{era}" __PULL__>{head}<div class="body">{body}</div>{foot}</section>')
     if after: slide(after['body'], title=after['title'], track=after.get('track'))
     for a in v3after: slide(a['body'], title=a['title'], track=a.get('track'), cls=a.get('cls', ''), appx=(next(A) if a.get('appx') else None))
@@ -272,7 +273,7 @@ snap = f'''<div class="bento" style="grid-template-columns:repeat(4,1fr);grid-te
 slide(FX.CLOSE, src='Every figure on this page appears earlier in the deck, with its source')
 
 # ─────────────────────────────── APPENDIX ───────────────────────────────
-slide('''<div class="col grow" style="justify-content:center"><div class="opener"><div class="idx">Appendix</div><div class="big-word">The details<br><span class="faint">behind every slide.</span></div></div></div>''', cls='deep')
+slide('''<div class="col grow" style="justify-content:center"><div class="opener"><div class="idx">Appendix</div><div class="big-word">The details<br><span class="faint">behind every slide.</span></div></div></div>''', cls='deep', key='@appendix', track='Appendix')
 A = iter(range(1, 100))
 
 def ap(title, body, src=''): slide(body, title=title, src=src, cls='appx', appx=next(A))
@@ -542,13 +543,34 @@ CHALKY = '''<svg width="0" height="0" style="position:absolute"><filter id="chal
 <script>/* chalk boil: a new grain every 125 ms on screen (stop motion), still in print */
 if (!matchMedia('print').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   let k = 0; const a = document.getElementById('chalk-grain'), b = document.getElementById('chalk-wob');
-  setInterval(() => { k = (k + 1) % 4; a.setAttribute('seed', 3 + k); b.setAttribute('seed', 7 + k * 2); }, 125);
+  setInterval(() => { if (window.__plxSeam) return; k = (k + 1) % 4; a.setAttribute('seed', 3 + k); b.setAttribute('seed', 7 + k * 2); }, 125);
 }</script>'''
 
 # Algorithms: every core-loop algorithm shipped and tried, with its maths (build/algo_slides.py)
 import algo_slides
 algo_slides.build(ap, tile, table, statrow)
 
+# appendix chapters: students, north star, data, mastery, planner, engineering, algorithms. Lanes insert slides near
+# their old neighbours; these moves put the planner's time-split pair back with the planner. Matched by h1 text.
+MOVES = [('Tonight’s 240 minutes: 198 for coursework, 42 for the goal.', 'Change one input, and the plan changes the right way.'),
+         ('Keep Saturday free, and the week still adds up.', 'Tonight’s 240 minutes: 198 for coursework, 42 for the goal.')]
+def _h1(sl):
+    m = re.search(r'<h1>(.*?)</h1>', sl, re.S); return m.group(1) if m else None
+for _t, _after in MOVES:
+    _i = next((i for i, x in enumerate(slides) if _h1(x) == _t), None)
+    if _i is None: continue
+    _x = slides.pop(_i)
+    _j = next((i for i, x in enumerate(slides) if _h1(x) == _after), None)
+    slides.insert(_j + 1 if _j is not None else _i, _x)
+# appendix pages are numbered in order after lanes skip or insert slides, so A-numbers never have gaps
+_ak = iter(range(1, 1000))
+def _renum(sl):
+    m = re.search(r'data-n="A\d+"', sl)
+    if not m: return sl
+    k = next(_ak)
+    sl = re.sub(r'data-n="A\d+"', f'data-n="A{k}"', sl, 1)
+    return re.sub(r'<small>A\d+</small>', f'<small>A{k}</small>', sl, 1)
+slides[:] = [_renum(x) for x in slides]
 doc = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Plux · Team 5709</title>
 <meta name="viewport" content="width=1920"><link rel="stylesheet" href="assets/deck.css"><link rel="stylesheet" href="assets/eras.css"><link rel="stylesheet" href="assets/fx_loop.css"><link rel="stylesheet" href="assets/fx_next.css"><link rel="stylesheet" href="assets/v3/tokens.css">{V3.CSS}</head>
 <body>{CHALKY}{''.join(slides)}<script src="assets/charts.js"></script><script src="assets/sky.js"></script><script src="assets/v3/motion.js"></script>{V3.ONLY}</body></html>'''

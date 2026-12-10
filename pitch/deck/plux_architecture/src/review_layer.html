@@ -1,0 +1,139 @@
+<style>
+  #dd-bar{position:fixed;left:16px;bottom:16px;z-index:2147483000;display:flex;gap:6px;align-items:center;
+    background:#0E2A1D;color:#DDF5E6;padding:8px 10px;border-radius:14px;font:600 13px Inter,system-ui,sans-serif;
+    box-shadow:0 6px 24px rgba(0,0,0,.25)}
+  #dd-bar button{font:inherit;color:inherit;background:#1d4632;border:1px solid #2f6b4d;border-radius:9px;padding:6px 10px;cursor:pointer}
+  #dd-bar button.on{background:#BAFA15;color:#083D26;border-color:#BAFA15}
+  #dd-bar .sw{width:20px;height:20px;border-radius:50%;padding:0;border:2px solid transparent}
+  #dd-bar .sw.on{border-color:#fff}
+  #dd-bar .sep{width:1px;height:22px;background:#2f6b4d;margin:0 2px}
+  body.dd-drawing a{pointer-events:none}
+  body.dd-drawing svg{cursor:crosshair;touch-action:none}
+  body.dd-text svg{cursor:text}
+  #dd-msg{position:fixed;left:16px;bottom:66px;z-index:2147483000;background:#083D26;color:#fff;font:500 13px Inter,system-ui;
+    padding:6px 10px;border-radius:8px;display:none}
+</style>
+<div id="dd-bar">
+  <button id="dd-pen" title="Draw on the current sheet (D)">✎ Draw</button>
+  <button id="dd-txt" title="Click to place a text note (T)">T Text</button>
+  <span class="sep"></span>
+  <button class="sw on" data-c="#E11D48" style="background:#E11D48" title="Red"></button>
+  <button class="sw" data-c="#2563EB" style="background:#2563EB" title="Blue"></button>
+  <button class="sw" data-c="#111827" style="background:#111827" title="Black"></button>
+  <span class="sep"></span>
+  <button id="dd-undo" title="Undo (Ctrl+Z)">Undo</button>
+  <button id="dd-clear" title="Clear this sheet">Clear</button>
+  <button id="dd-save" title="Download this sheet with your doodles as PNG">Save PNG</button>
+</div>
+<div id="dd-msg"></div>
+<script>
+(() => {
+  const NS = "http://www.w3.org/2000/svg";
+  let mode = null, color = "#E11D48", cur = null, pts = [];
+  const sheetId = () => { const h = decodeURIComponent(location.hash.slice(1)); return document.getElementById(h) ? h : "overview"; };
+  const inner = () => document.querySelector("#" + CSS.escape(sheetId()) + " > svg");
+  const key = () => "plux-doodle-" + sheetId();
+  const load = () => { try { return JSON.parse(localStorage.getItem(key()) || "[]"); } catch (e) { return []; } };
+  const store = (a) => { try { localStorage.setItem(key(), JSON.stringify(a)); } catch (e) {} };
+  const msg = (t) => { const m = document.getElementById("dd-msg"); m.textContent = t; m.style.display = "block"; clearTimeout(msg.t); msg.t = setTimeout(() => m.style.display = "none", 2600); };
+  function layer(svg) {
+    let g = svg.querySelector(":scope > g.dd-layer");
+    if (!g) { g = document.createElementNS(NS, "g"); g.setAttribute("class", "dd-layer"); svg.appendChild(g); }
+    return g;
+  }
+  function drawItem(g, it) {
+    if (it.t === "p") {
+      const p = document.createElementNS(NS, "path");
+      p.setAttribute("d", it.d); p.setAttribute("fill", "none"); p.setAttribute("stroke", it.c);
+      p.setAttribute("stroke-width", "4"); p.setAttribute("stroke-linecap", "round"); p.setAttribute("stroke-linejoin", "round");
+      g.appendChild(p); return p;
+    }
+    const t = document.createElementNS(NS, "text");
+    t.setAttribute("x", it.x); t.setAttribute("y", it.y); t.setAttribute("font-size", "24"); t.setAttribute("font-weight", "700");
+    t.setAttribute("fill", it.c); t.setAttribute("paint-order", "stroke"); t.setAttribute("stroke", "#fff"); t.setAttribute("stroke-width", "5");
+    t.textContent = it.s; g.appendChild(t); return t;
+  }
+  function render() {
+    document.querySelectorAll("g.dd-layer").forEach(g => g.remove());
+    const svg = inner(); if (!svg) return;
+    const g = layer(svg); load().forEach(it => drawItem(g, it));
+  }
+  function toLocal(svg, e) {
+    const m = svg.getScreenCTM().inverse();
+    const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m);
+    return [Math.round(p.x * 10) / 10, Math.round(p.y * 10) / 10];
+  }
+  function setMode(m) {
+    mode = mode === m ? null : m;
+    document.body.classList.toggle("dd-drawing", !!mode);
+    document.body.classList.toggle("dd-text", mode === "text");
+    document.getElementById("dd-pen").classList.toggle("on", mode === "pen");
+    document.getElementById("dd-txt").classList.toggle("on", mode === "text");
+  }
+  document.addEventListener("pointerdown", (e) => {
+    if (!mode || e.target.closest("#dd-bar") || e.target.closest("[data-feedback-toolbar],[class*='agentation']")) return;
+    const svg = inner(); if (!svg || !svg.contains(e.target) && e.target !== svg) return;
+    e.preventDefault();
+    const [x, y] = toLocal(svg, e);
+    if (mode === "text") {
+      const s = prompt("Note text:"); if (!s) return;
+      const it = { t: "t", x, y, s, c: color }; const a = load(); a.push(it); store(a); drawItem(layer(svg), it); return;
+    }
+    pts = [[x, y]]; cur = drawItem(layer(svg), { t: "p", d: `M${x} ${y}`, c: color });
+    svg.setPointerCapture && svg.setPointerCapture(e.pointerId);
+  }, true);
+  document.addEventListener("pointermove", (e) => {
+    if (!cur) return; const [x, y] = toLocal(inner(), e); pts.push([x, y]);
+    cur.setAttribute("d", "M" + pts.map(p => p.join(" ")).join(" L"));
+  });
+  document.addEventListener("pointerup", () => {
+    if (!cur) return;
+    if (pts.length > 1) { const a = load(); a.push({ t: "p", d: cur.getAttribute("d"), c: color }); store(a); } else cur.remove();
+    cur = null; pts = [];
+  });
+  document.addEventListener("click", (e) => { if (mode && !e.target.closest("#dd-bar")) { e.preventDefault(); } }, true);
+  document.getElementById("dd-pen").onclick = () => setMode("pen");
+  document.getElementById("dd-txt").onclick = () => setMode("text");
+  document.querySelectorAll("#dd-bar .sw").forEach(b => b.onclick = () => {
+    color = b.dataset.c; document.querySelectorAll("#dd-bar .sw").forEach(x => x.classList.toggle("on", x === b));
+  });
+  const undo = () => { const a = load(); a.pop(); store(a); render(); };
+  document.getElementById("dd-undo").onclick = undo;
+  document.getElementById("dd-clear").onclick = () => { if (confirm("Clear doodles on this sheet?")) { store([]); render(); } };
+  document.addEventListener("keydown", (e) => {
+    if (e.target.matches("input,textarea,[contenteditable]")) return;
+    if ((e.ctrlKey || e.metaKey) && e.key === "z") { e.preventDefault(); undo(); }
+    else if (e.key === "d" && !e.ctrlKey && !e.metaKey) setMode("pen");
+    else if (e.key === "t" && !e.ctrlKey && !e.metaKey) setMode("text");
+    else if (e.key === "Escape" && mode) setMode(mode);
+  });
+  document.getElementById("dd-save").onclick = () => {
+    const id = sheetId(), root = document.querySelector("body > svg"), clone = root.cloneNode(true);
+    clone.querySelectorAll("g.sheet, g.overview").forEach(g => g.setAttribute("style", g.id === id ? "display:inline" : "display:none"));
+    const vb = (document.querySelector("#" + CSS.escape(id) + " > svg").getAttribute("viewBox") || "0 0 1920 1080").split(" ").map(Number);
+    const W = vb[2], H = vb[3];
+    clone.setAttribute("width", W); clone.setAttribute("height", H);
+    const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)], { type: "image/svg+xml" }));
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement("canvas"); c.width = W; c.height = H;
+      const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, W, H); x.drawImage(img, 0, 0, W, H);
+      URL.revokeObjectURL(url);
+      c.toBlob(b => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = `plux-feedback-${id}.png`; a.click(); msg(`Saved plux-feedback-${id}.png to Downloads`); });
+    };
+    img.onerror = () => msg("Could not render the PNG in this browser");
+    img.src = url;
+  };
+  window.addEventListener("hashchange", render);
+  render();
+})();
+</script>
+<div id="agentation-root"></div>
+<script type="module">
+  try {
+    const React = (await import("https://esm.sh/react@18.3.1")).default;
+    const { createRoot } = await import("https://esm.sh/react-dom@18.3.1/client?deps=react@18.3.1");
+    const { Agentation } = await import("https://esm.sh/agentation@3.1.2?deps=react@18.3.1,react-dom@18.3.1");
+    createRoot(document.getElementById("agentation-root")).render(React.createElement(Agentation, { endpoint: "http://localhost:4747" }));
+  } catch (e) { console.warn("Agentation did not load", e); }
+</script>
