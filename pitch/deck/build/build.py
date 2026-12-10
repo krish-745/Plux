@@ -276,7 +276,7 @@ slide('<div></div>', key='@thanks')   # body: build/v3/opn.py
 
 # ─────────────────────────────── APPENDIX ───────────────────────────────
 slide('''<div class="col grow" style="justify-content:center"><div class="opener"><div class="idx">Appendix</div><div class="big-word">The details<br><span class="faint">behind every slide.</span></div></div></div>''', cls='deep', key='@appendix', track='Appendix')
-A = iter(range(1, 100))
+A = iter(range(1, 1000))
 
 def ap(title, body, src=''): slide(body, title=title, src=src, cls='appx', appx=next(A))
 

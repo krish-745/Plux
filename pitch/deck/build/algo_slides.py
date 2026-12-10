@@ -476,11 +476,28 @@ def build(ap, tile, table, statrow):
                 ['Plux proof (ships)', 'Full belief on every signal, bar 0.80', '0.636', '16.5%', '55.8%'],
                 ['Finished the work', 'As many answers as the median student', 'no score', '14.9%', '58.0%'],
                 ['Plux, right/wrong only', 'Same belief, without attempts and time', '0.696', '17.6%', '84.2%']], right=(2, 3, 4))
-        + '<div class="note" style="margin-top:22px"><b>Ranks who passes</b> is the AUC within each topic: take one student who passed that topic’s test and one who didn’t; '
+        + '<div class="note" style="margin-top:22px"><b>Ranks who passes</b> is the ROC AUC within each topic (method on the next slide): take one student who passed that topic’s test and one who didn’t; '
           'how often does the score at the end of practice put the passer higher? 0.50 is a coin flip. The test is the class’s own graded test, taken after the practice.</div>'
         + '<div class="note" style="margin-top:14px"><b>What it doesn’t show.</b> The right/wrong-only version ranks better, but it proves 84% of pairs and its proofs break more often on the next three questions (32.1% against 23.4%), so we ship the full rule. '
           'On pass or fail, “finished the work” made fewer false proofs on this test (14.9% against 16.5%). Our win here is ranking, not pass or fail. Replayed logs from a public course, four semesters.</div>',
         'glass', 'flex:1;padding:28px 34px'))
+
+    # ── how slide 14's numbers are calculated ───────────────────────────────
+    ap('How slide 14’s numbers are calculated: ROC AUC within each topic, and badges that broke.', tile(
+        '<div class="label">Top chart: ROC AUC of each rule’s score against the later test (0.554, 0.558, 0.571, 0.636)</div>' + table(
+            ['Step', 'What we did'], [
+                ['1 · Data', 'First programming course, 4 semesters, 30 classes. 748 students who practised and sat a topic test: 3,491 (student, topic) pairs'],
+                ['2 · Practice', 'Homework on topic n before that class’s topic test n, earliest try per exercise, replayed answer by answer'],
+                ['3 · Score', 'Each rule’s score after the last practice answer. Plux: belief that the student beats a 70% chance on a typical question, Pr(θ ≥ b_ref + ln(0.7/0.3)). Textbook: BKT P(known). Our first rule: Elo score σ(θ − b). 70% rule: share right so far'],
+                ['4 · Label', 'Passed = topic-test grade 7 of 10 or more'],
+                ['5 · AUC', 'In each topic, every (passer, non-passer) pair counts 1 if the passer’s score is higher and ½ if tied. Sum over topics ÷ number of pairs. 0.50 = chance'],
+                ['6 · No leaks', '5 folds by student: question difficulty and the BKT fit come only from the other folds’ students']])
+        + '<div class="note" style="margin-top:18px">AUC = Σ<sub>topics</sub> Σ<sub>pass i, fail j</sub> ( [s<sub>i</sub> &gt; s<sub>j</sub>] + ½ [s<sub>i</sub> = s<sub>j</sub>] ) ÷ Σ<sub>topics</sub> (passers × non-passers). '
+          'It ranks the score, not the badge: the badge adds two clean passes and a fresh check on top. No interval was computed for the AUCs.</div>'
+        + '<div class="note" style="margin-top:14px"><b>Bottom chart, “badges that broke”</b> (3.3%, 4.8%, 23.4% against 7.1%, 14.1%, 37.0%): of the badges with at least 2 later answers, '
+          'the share where under half of the next 3 answers on new questions were right. Plux’s badge: belief 0.80 or more, two clean passes on two questions, then one fresh question alone. '
+          '“Finished the work”: as many answers as the median student (16 in the programming course). Same replay, every dataset.</div>',
+        'glass', 'flex:1;padding:26px 34px'))
 
     # ── old loop against new, simulated ─────────────────────────────────────
     ap('Old loop against the new one, both on the old score rule: as safe, with fewer questions.', tile(
