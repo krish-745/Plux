@@ -322,6 +322,20 @@ def build(ap, tile, table, statrow):
             ['Finished the work', '0.711', '7.1%', '87.9%'],
         ], us=0, right=(1, 2, 3)), 'glass dense', 'flex:1;padding:18px 32px'))
 
+    # ── how "about 90%" (slides 7 and 29) is calculated ─────────────────────
+    ap('How “about 90%” is calculated: share right on the next three new questions after a badge.', tile(
+        '<div class="label">Slides 7 and 29 say “about 90% right on questions they’d never seen”. It is 0.899 [0.895, 0.904] here.</div>' + table(
+            ['Step', 'What we did'], [
+                ['1 · Data', 'One public databases course (DBE-KT22): 1,261 students, 212 questions, first tries only. Logs replayed answer by answer; not our users'],
+                ['2 · Badge', 'Plux’s rule replayed on every (student, skill) stream: belief 0.80 or more, two clean passes on two questions, then one fresh question alone. 9,839 badges'],
+                ['3 · After', 'Take the student’s next 3 answers on that skill to questions they had not seen before'],
+                ['4 · Score', 'Share of those answers that were right, over all badges: 0.899. Students not yet proven at the same point: 0.758, so the badge adds +0.141'],
+                ['5 · No leaks', '5 folds by student: question difficulty comes only from the other folds’ students'],
+                ['6 · How sure', '95% interval [0.895, 0.904], from resampling whole students. “Finished the work”: 0.711 [0.684, 0.737]']])
+        + '<div class="note" style="margin-top:18px"><b>What it doesn’t show.</b> The badge was given on 34.1% of streams (it is strict), against 87.9% for “finished the work”. '
+          'These students barely forget, so the next three answers come soon after. On the first programming course the same score is 0.709, not 0.9, and 23.4% of badges broke ([[A:Our proof rule against]]).</div>',
+        'glass', 'flex:1;padding:26px 34px'))
+
     ap('Simulated: twenty proof gates in a toy world, and none was safe enough to ship.', two(
         tile(table(['Gate', 'Rule', 'Proofs', 'False'], [
             ['4 of last 5', 'count of rights ≥ 4', '162', '77.8%'],

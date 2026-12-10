@@ -413,6 +413,19 @@ ap('Slide 16, panel by panel: each number, its data and its detail slide.', tile
       'With no anchor at all, difficulty scores 0.4342, a little better; we anchor so the scale can’t drift as the bank grows ([[A:Anchoring the whole question bank]]). That slide’s chart shows 0.4378 for the offline test; 0.4398 is the finished code’s re-run.</div>',
     'glass', 'flex:1;padding:28px 34px'))
 
+ap('How slide 16’s numbers are calculated: log loss, the data, the splits and the intervals.', tile(
+    '<div class="label">Log loss = −(1/N) Σ [ y·ln p + (1 − y)·ln(1 − p) ] · p = predicted chance of a right answer, y = 1 if right · 0 is perfect, lower is better</div>' + table(
+    ['Panel', 'What is predicted, and on what', 'How it is held out', 'How sure'], [
+    ['Revise · 0.6450 → 0.5508', 'Chance the student remembers, at each review on a later day. 1,261 students, 158,389 answers, 10,498 cards seen on 2+ days: 12,345 review predictions',
+     '5-fold by student; also a year split (2019–20 train, 2021–22 test): 0.6444 → 0.5391', 'FSRS-6 beats the ladder by 0.045 [0.040, 0.051]; FSRS-7 beats FSRS-6 by 0.031 [0.026, 0.036]. AUC 0.473 → 0.586'],
+    ['Next question · 0.4402 → 0.4291', 'Chance each first try is right, predicted before the answer, per student and skill in time order. 158,038 first tries on 212 questions: 299,566 answer × skill predictions',
+     '5-fold by student; year split 0.4312 → 0.4211. Difficulty fitted on training students only', 'Gap −0.0111 [−0.0125, −0.0097], better in every fold. On the 14 swaps the gap is [−0.05, +0.15]: too few to judge'],
+    ['New question · 0.4747 → 0.4398', 'In each fold, a random 20% of questions act as new: they start at the teacher’s level and are recalibrated each night from that day’s answers',
+     'Scored live, with only the difficulty known at the time', 'No interval computed. Never calibrated 0.545; true difficulty 0.4292']])
+    + '<div class="note" style="margin-top:18px">The percentages: (0.6450 − 0.5508) ÷ 0.6450 = 14.6%, shown as 15%. (0.4747 − 0.4398) ÷ 0.4747 = 7.4%, shown as 7%. '
+      'Intervals are 95%, from resampling whole students (2,000 resamples). One public databases course (DBE-KT22) throughout; a leak on two-skill questions was found and fixed before these numbers, and a test pins it.</div>',
+    'glass', 'flex:1;padding:26px 34px'))
+
 ap('The planner’s rulebook, objective and fallback.', f'''<div class="row grow" style="gap:var(--gap)">
   {tile(table(['Constraint group', 'From'], [['OFFERED', 'catalogue'], ['PREREQ_before', 'catalogue'], ['CREDIT_CAP, TOTAL ≤ 28', 'ordinance 8.4(b)'], ['CONTACT_HOURS ≤ 32', 'ordinance 8.4(b)'], ['OPEN_ELECTIVE_SLOTS', 'programme'], ['ONE_PER_SLOT, MUTEX', 'timetable'], ['PROGRAMME_CORE, SLOT', 'programme'], ['USER_PLACE', 'the student']]), style='flex:1.1')}
   <div class="col" style="flex:1;gap:var(--gap)">{tile('<div class="label">Objective</div><div class="note">Maximise goal coverage Σ w·d, then earlier semesters, then course code, so ties break the same way every run.</div>')}{tile('<div class="label">When it’s impossible</div><div class="note">Relax the student’s requests through a minimal unsatisfiable set. Never an institute rule.</div>')}{tile(stat('35', 'students went from relaxed to fully valid with the new planner'))}</div></div>''',
