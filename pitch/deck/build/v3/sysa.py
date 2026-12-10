@@ -298,7 +298,7 @@ def _close():
     with its number today and the real part of Plux behind it. Last beat, bottom-left: Plux hands over to the demo."""
     dots = ''.join(f'<i class="{"on" if k < 9 else ""}"></i>' for k in range(10))
     chk = '<span class="a8-chk">' + ''.join(f'<em>{t}</em>' for t in ('Credits', 'Prerequisites', 'Slots', 'Contact hours')) + '</span>'
-    rows = [('Proofs that hold', '<small>About</small>90%', f'<div class="a8-dots">{dots}</div>', 'right on questions they’d never seen after a proof, in a public course’s data, 1,261 students',
+    rows = [('Proofs that hold', '<small>About</small>90%', f'<div class="a8-dots">{dots}</div>', 'right on questions they’d never seen after a proof',
              '<img class="cl-card" src="assets/ui/cards/recursion-proven@2x.png" alt="">', True),
             ('Plans that fit', '100%', '<div class="a8-bar"><b></b></div>', 'of 169 synthetic test plans follow every institute rule, including the contact-hour cap', chk, True),
             ('Plans kept', 'Next', '<div class="a8-bar dev"><b></b></div>', 'weeks a student finishes their next step. Measured once Plux is in use.',
