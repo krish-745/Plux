@@ -297,7 +297,7 @@ def engineering():
     cost += '<text class="cn-l" x="466" y="244" text-anchor="middle">88 test messages</text>'
     cost += '<text class="cn-op" x="686" y="124" text-anchor="middle">=</text>'
     cost += f'<text class="cn-sum"{M("count", 480)} x="868" y="134" text-anchor="middle">₹43</text>'
-    cost += '<text class="cn-l" x="868" y="244" text-anchor="middle">in all</text>'
+    cost += '<text class="cn-l" x="868" y="214" text-anchor="middle" style="fill:var(--ink)">about a study week</text><text class="cn-l" x="868" y="244" text-anchor="middle">at 18 messages a day</text>'
     t.append(tile('1 / 3 / 3 / 7', head('tag', 'About half a rupee a turn') + '<div class="bn-fig">' + svg('0 0 1000 250', cost) + '</div>'))
     same = ''
     for r in range(3):   # the same week, planned three times: plan = plan = plan
