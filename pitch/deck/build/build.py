@@ -526,7 +526,7 @@ ap('How a student answers, not just whether, halves bad badges.', statrow([('10.
 
 
 # appendix slides the team moved into the main run: (title, the slide it follows, era, section). They keep their lane's drawing.
-MAIN = [('We checked ten rivals and found none that plans from the college’s rules.', 'nobody checks what they know', 'then', 'Problem'),
+MAIN = [('We checked ten rivals and found none that plans from the college’s rules.', 'AI chat, YouTube and textbooks', 'then', 'Problem'),
         ('One lapse, and the reviews start short again.', 'We tested our first ideas on real students’ answers', 'now', 'Mastery'),
         ('Keep Saturday free, and the week still adds up.', 'Plux plans within every rule, then splits the free time.', 'now', 'Personalisation')]
 for _t, _after, _era, _track in MAIN:
