@@ -28,3 +28,8 @@
    .lbl-caption  says one thing about the picture, as a sentence: 20px, secondary ink, sentence case.  */
 .slide .lbl-eyebrow { font-size: 18px; font-weight: 760; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); fill: var(--ink-3); text-shadow: none; }
 .slide .lbl-caption { font-size: 20px; font-weight: 500; letter-spacing: 0; line-height: 1.35; color: var(--ink-2); fill: var(--ink-2); text-shadow: none; }
+
+/* chalk words on the green slides: brighter ink, and a second pass of the same chalk so the grain doesn't eat the letters */
+.slide.era-then .hand, .slide.era-then .sheaf3 text, .slide.era-then text.hs { --ink-2: rgb(238 242 232 / .92); --ink-3: rgb(238 242 232 / .74); }
+.slide.era-then .hand, .slide.era-then .sheaf3, .slide.era-then .th-b { filter: url(#chalky) drop-shadow(0 0 0 #eef2e8); }
+@media print { .slide.era-then .hand, .slide.era-then .sheaf3, .slide.era-then .th-b { filter: url(#chalky) drop-shadow(0 0 0 #eef2e8) !important; } }

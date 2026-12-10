@@ -10,7 +10,7 @@ Motion (assets/v3/motion.js):
 W, H = 1696, 750
 T_TODAY = 'Today shows one next step that fits tonight’s free time.'
 T_TRANS = 'Plux reads the real transcript, and the student confirms it.'
-T_ARENA = 'Arena tests the goal itself: mocks, interviews and pitches.'
+T_ARENA = 'Arena tests the goal itself: mocks, vivas and pitches.'
 
 
 def M(kind=None, step=None, d=None):

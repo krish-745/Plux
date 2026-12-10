@@ -13,7 +13,7 @@ TITLES = {
     'A skill card stays chalk until the student proves the skill, then it turns to colour.': 'A skill card turns from chalk to colour once it’s proven.',
     'Plux starts from the student’s real transcript, and the student confirms it.': 'Plux reads the real transcript, and the student confirms it.',
     'Every recommendation traces back to the institute’s own courses.': 'Every recommendation traces back to the institute’s courses.',
-    'We replaced our own first ideas after testing them on real students.': 'We dropped our own first ideas after testing them on real data.',
+    'We replaced our own first ideas after testing them on real students.': 'We tested our first ideas on real students’ answers and replaced all three.',
     'Every plan follows every institute rule, then splits the week’s remaining time between coursework and the student’s goal.': 'Plux plans within every rule, then splits the free time.',
     'Across Adobe’s 8 test cases, the plan changed 21 times and refused the 3 it should have.': 'Adobe’s 8 cases on 3 students: 21 plans changed, 3 refused.',
     'Plux runs on one laptop, costs half a cent a turn, and gives the same plan every time.': 'One laptop, half a cent a turn, the same plan every time.',
@@ -173,7 +173,7 @@ ARENA = ('<div class="row grow" style="gap:70px;align-items:center">'
          + ''.join(f'<div class="room"><img src="assets/cards/skills/{c}.webp" alt=""><div><b>{t}</b><span>{d}</span></div></div>' for c, t, d in ROOMS) +
          '<div class="room-foot">Every room feeds the same proof rule as practice.</div></div></div>')
 AFTER['Plux’s proof predicts a later test better than other rules.'] = dict(
-    title='Arena tests the goal itself: mocks, interviews and pitches.', body=ARENA, track='Product')
+    title='Arena tests the goal itself: mocks, vivas and pitches.', body=ARENA, track='Product')
 
 # ── Team: A46 (the team's proof-ladder figure) replaces the main skill-card slide ──
 from components import fig as _fig

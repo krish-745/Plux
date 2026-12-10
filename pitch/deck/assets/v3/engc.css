@@ -121,7 +121,7 @@
 .engc .ec-better { stroke: var(--ink-2); stroke-width: 2; }
 /* 15 · three first ideas, three columns */
 .engc .ec-col { stroke: var(--hair); stroke-width: 1.5; }
-.engc .ec-qq { font-size: 19px; font-weight: 760; letter-spacing: 0.14em; fill: var(--ink-3); }
+.engc .ec-qq { font-size: 28px; font-weight: 700; letter-spacing: -0.01em; fill: var(--ink); }
 .engc .ec-oldt.big { font-size: 36px; }
 .engc .ec-claim { font-family: 'Virgil', 'Allo', sans-serif; font-size: 23px; fill: var(--ink-2); }
 .engc .ec-ob { fill: none; stroke: var(--ink-2); stroke-width: 2.5; stroke-dasharray: 7 6; }

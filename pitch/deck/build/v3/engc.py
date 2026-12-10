@@ -7,7 +7,7 @@ frame of every build is the static design."""
 import samples as SMP
 
 W, H = 1696, 750
-T15 = 'We dropped our own first ideas after testing them on real data.'
+T15 = 'We tested our first ideas on real students’ answers and replaced all three.'
 T16 = 'Plux plans within every rule, then splits the free time.'
 T18 = 'The agent proposes, code checks, and the student decides.'
 T_SYS = 'One machine runs it all. Only one call ever leaves it.'
@@ -191,29 +191,29 @@ def dropped():
     how wrong each model was about real students' next answers. Each click strikes the chalk, the shipped bar
     grows beside it, and the reason lands underneath."""
     rows = [  # question, first idea, what we believed, old value, what ships, new value, delta line, why
-        ('When to review', 'A fixed review ladder', 'It won in our own simulator.', 0.645, 'Memory model', 0.551,
-         '15% lower error', 'On real students, it came last.'),
-        ('Which question next', 'An opener, then a hand-over', 'Two models, switching midway.', 0.440, 'Ability model', 0.429,
-         'As good, with one model', 'The hand-over fired on 14 of 299,566 answers.'),
-        ('How hard a new question is', 'Reset difficulty nightly', 'Fresh numbers every night.', 0.475, 'Whole-bank anchor', 0.440,
-         '7% lower error', 'The reset erased what each question had learned.'),
+        ('When should a student revise?', 'Same gaps for everyone', 'After 1 day, 3 days, 7 days, 14 days.', 0.645, 'Gaps for each student', 0.551,
+         '15% less error', 'Fixed gaps came last in this test.'),
+        ('Which question comes next?', 'Swap models midway', 'One to start, another to take over.', 0.440, 'One model throughout', 0.429,
+         'Simpler, and just as accurate', 'It swapped on only 14 of 299,566 answers.'),
+        ('How hard is a new question?', 'Start over every night', 'Work out its difficulty from scratch.', 0.475, 'Keep what we learned', 0.440,
+         '7% less error', 'Starting over wiped out what we’d learned.'),
     ]
     base, top_v, hmax = 560, 0.70, 300
     hh = lambda v: v / top_v * hmax
-    out = [g(txt(0, 26, 'Bars show how wrong each model was about real students’ next answers. Shorter is better.', 'ec-l2'), m='fade')]
+    out = [g(txt(0, 26, 'How far off each idea was when predicting students’ answers. Shorter is better.', 'ec-l2'), m='fade')]
     for i in (1, 2):
         out.append(f'<line class="ec-col" x1="{i * 584 - 26}" y1="70" x2="{i * 584 - 26}" y2="730"/>')
     for step, (q, old, claim, ov, new, nv, delta, why) in enumerate(rows, 1):
         x = (step - 1) * 584
         bo, bn = x + 60, x + 280
         ho, hn = hh(ov), hh(nv)
-        out.append(g([txt(x, 100, q.upper(), 'ec-qq'),
+        out.append(g([txt(x, 100, q, 'ec-qq'),
                       f'<g class="ec-chalk"><text x="{x}" y="156" class="ec-oldt big">{old}</text>'
                       f'<text x="{x}" y="196" class="ec-claim">{claim}</text></g>',
                       f'<rect class="ec-ob ec-chalk" x="{bo}" y="{base - ho:.1f}" width="150" height="{ho:.1f}" rx="6"/>',
                       txt(bo + 75, f'{base - ho - 16:.1f}', f'{ov:.3f}', 'ec-oldv big', 'middle'),
                       f'<line class="ec-base" x1="{x}" y1="{base}" x2="{x + 500}" y2="{base}"/>',
-                      txt(bo + 75, base + 38, 'first idea', 'ec-bl', 'middle')], m='rise', d=str(90 * (step - 1))))
+                      txt(bo + 75, base + 38, 'First idea', 'ec-bl', 'middle')], m='rise', d=str(90 * (step - 1))))
         w = len(old) * 17.5
         beat = [g(f'<line class="ec-strike ec-chalk" x1="{x - 4}" y1="145" x2="{x + w:.0f}" y2="147"/>', step=step, m='draw'),
                 g(f'<rect class="ec-nb" x="{bn}" y="{base - hn:.1f}" width="150" height="{hn:.1f}" rx="6"/>', step=step, m='grow-y', d='320'),
@@ -390,20 +390,16 @@ def adobe():
                 txt(1500, y - 4, f'{m1} min', 'ec-num ec-acc', 'start', f'data-step="1" data-m="count" data-from="{m0}" data-d="{160 * i + 300}"'),
                 g(txt(1500, y + 24, f'{s1} of {s0} sessions kept', 'ec-s'), step=1, m='fade', d=str(160 * i + 700))]
     cut.append(g(txt(1500, 60, 'after', 'ec-caps'), step=1, m='fade'))
-    # all eight cases, quietly: the one part of the plan each case moved
-    cases = [('Weekly hours cut', 'the week, as above'), ('No room for electives', 'semesters'),
-             ('CGPA crosses the minor line', 'the minor, semesters or standing'), ('A course moves semester', 'semesters'),
-             ('A quiz goes badly', 'the week, and once a new card'), ('A quiz goes well', 'the week'),
-             ('The goal changes', 'the whole plan'), ('An impossible edit', None)]
-    L = [txt(0, 470, 'ALL 8 CASES, 3 STUDENTS EACH · WHAT MOVED IN THE PLAN', 'ec-caps')]
+    # all eight cases: what happens, and what Plux did about it (true for all three students)
+    cases = [('Study hours are cut', 'Plans fewer sessions to fit'), ('No elective slots left', 'Takes out electives that no longer fit'),
+             ('CGPA crosses the minor cutoff', 'Rechecks if a minor is allowed'), ('A course changes semester', 'Places it in its new semester'),
+             ('A quiz goes badly', 'Goes back over the topic this week'), ('A quiz goes well', 'Swaps proven topics for new work'),
+             ('The goal changes', 'Swaps courses and weekly sessions'), ('A request breaks a rule', 'Refuses, says why, keeps the plan')]
+    L = [txt(0, 436, 'ALL 8 CASES, TESTED ON THE SAME 3 STUDENTS', 'ec-caps')]
+    L += [txt(x, 482, s, 'ec-s') for c in (0, 860) for x, s in ((c + 30, 'What happens'), (c + 380, 'What Plux does'))]
     for k, (name, what) in enumerate(cases):
         x, y = (0, 860)[k // 4], 528 + (k % 4) * 54
-        r = [txt(x, y, str(k + 1), 'ec-s'), txt(x + 30, y, name, 'ec-item ec-ink')]
-        if what:
-            r.append(txt(x + 380, y, what, 'ec-item'))
-        else:
-            r += [f'<circle class="ec-ok" cx="{x + 391}" cy="{y - 7}" r="11"/><path class="ec-tick" d="M{x + 386} {y - 7} l3.6 3.6 l6.4 -7.2"/>',
-                  txt(x + 412, y, 'refused, rule named; the plan stays', 'ec-item ec-ink')]
+        r = [txt(x, y, str(k + 1), 'ec-s'), txt(x + 30, y, name, 'ec-item'), txt(x + 380, y, what, 'ec-item ec-ink')]
         if k % 4 < 3:
             r.append(f'<line class="ec-rowhair" x1="{x}" y1="{y + 20}" x2="{x + 800}" y2="{y + 20}"/>')
         L.append(g(r))

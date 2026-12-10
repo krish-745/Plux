@@ -387,7 +387,7 @@ New appendix: A42 split by week type (60/40, Protect CPI 75/25, Goal Sprint 45/5
 
 ## v3 additions: speaker notes for the new slides
 
-**15 · We dropped our own first ideas after testing them on real data.** Three columns, one click each. Say: "Each of these was our own first idea. We tested it on real students' answers, and each lost." Bars are log loss (how wrong a model is about the next answer), drawn from zero; shorter is better.
+**15 · We tested our first ideas on real students’ answers and replaced all three.** Three columns, one click each. Say: "Each of these was our own first idea. We tested it on real students' answers, and each lost." Bars are log loss (how wrong a model is about the next answer), drawn from zero; shorter is better.
 - Reviews: the fixed ladder won in our simulator but came last on real data (0.645), so the memory model ships (0.551). That is 15% lower error.
 - Next question: an opener with a hand-over was a tie (0.440 vs 0.429). The hand-over fired on 14 of 299,566 answers, so we kept one model.
 - Difficulty: a nightly reset erased what each question had learned (0.475). The whole-bank anchor ships (0.440), 7% lower error.

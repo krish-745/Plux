@@ -128,7 +128,6 @@ def loop():
         html += (f'<div class="lp-c {c} {side}"{M("rise", st, d0 + 580)} style="{pos};top:{ly - 20}px">'
                  f'<div class="lp-n"><b>{name}</b></div>'  # no pace labels: the data lead found them confusing
                  f'<div class="lp-w">{what}</div><div class="lp-e">{ev}</div></div>')
-    html += f'<div class="lp-key-note"{M("fade", 3, 1100)}>Each mark is one update.<br>One lap is one semester.</div>'
     return stage(''.join(s), html, 'nb-loop')
 
 

@@ -10,7 +10,7 @@ import samples as SMP
 from v3.tex import tex
 
 W, H = 1696, 750
-_ICONS = os.path.expanduser('~/funda-interiit-presentation/pitch/architecture/src/icons')
+_ICONS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'plux_architecture', 'src', 'icons')
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _LOGO_CACHE = os.path.join(_HERE, '..', '..', 'assets', 'v3', 'apxa', 'logos')
 

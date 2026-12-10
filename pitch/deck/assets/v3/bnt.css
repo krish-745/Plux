@@ -32,10 +32,10 @@
 .bnt .bn-chip { font-size: 21px; font-weight: 640; color: var(--ink); padding: 9px 18px; border-radius: 999px; border: 1px solid var(--hair); background: color-mix(in srgb, var(--ground) 40%, transparent); }
 
 /* rings and meters */
-.bnt .rg-bg { fill: none; stroke: var(--hair); stroke-width: 18; }
-.bnt .rg-co { fill: none; stroke: var(--mute); stroke-width: 18; }
-.bnt .rg-go { fill: none; stroke: var(--accent); stroke-width: 18; stroke-linecap: butt; }
-.bnt .rg-good { fill: none; stroke: var(--good); stroke-width: 16; stroke-linecap: round; }
+.bnt .rg-bg { fill: none; stroke: var(--hair); stroke-width: 12; }
+.bnt .rg-co { fill: none; stroke: var(--mute); stroke-width: 12; }
+.bnt .rg-go { fill: none; stroke: var(--accent); stroke-width: 12; stroke-linecap: butt; }
+.bnt .rg-good { fill: none; stroke: var(--good); stroke-width: 11; stroke-linecap: butt; }
 .bnt .rg-n { fill: var(--ink); font-size: 42px; font-weight: 780; font-feature-settings: 'tnum'; }
 .bnt .rg-n.sm { font-size: 32px; }
 
@@ -141,8 +141,8 @@
 .bnt .mx-row { display: flex; align-items: center; gap: 12px; width: 100%; height: 100%; }
 .bnt .mx-row .mx-ring { width: auto; height: 100%; max-height: 86px; flex: none; }
 .bnt .mx-s { margin: 0; font-size: 19px; font-weight: 650; line-height: 1.2; color: var(--ink-2); }
-.bnt .mx-rbg { fill: none; stroke: var(--hair); stroke-width: 9; }
-.bnt .mx-r { fill: none; stroke-width: 9; stroke-linecap: butt; }
+.bnt .mx-rbg { fill: none; stroke: var(--hair); stroke-width: 6; }
+.bnt .mx-r { fill: none; stroke-width: 6; stroke-linecap: butt; }
 .bnt .mx-r.rg-go { stroke: var(--accent); } .bnt .mx-r.rg-good { stroke: var(--good); }
 .bnt .mx-rn { fill: var(--ink); font-size: 17px; font-weight: 780; font-feature-settings: 'tnum'; }
 .bnt .mx-l { fill: var(--ink-3); font-size: 15px; font-weight: 640; }

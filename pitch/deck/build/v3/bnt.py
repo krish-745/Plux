@@ -314,7 +314,7 @@ def product():
         + say('One next step, sized to tonight. One tap starts it.'), 'bn-hero'))
     t.append(tile('1 / 3 / 3 / 7',
         head('flag', 'Arena') + f'<div class="bn-fig">{img("assets/ui/arena_ring@2x.png", 520)}</div>'
-        + cap('Mocks, interviews and pitches test the goal itself.')))
+        + cap('Mocks, vivas and pitches test the goal itself.')))
     t.append(tile('3 / 3 / 5 / 5',
         head('book', 'Notebook') + f'<div class="bn-fig">{img("assets/v3/bnt/shelf@2x.png", 330)}</div>'
         + cap('Everything a student saves, filed by course.')))
@@ -436,7 +436,7 @@ def plux():
     logos = ''.join(logo(f, 22) for f in ('postgresql', 'fastapi', 'nextdotjs', 'docker'))
     t.append(mt('1 / 8 / 3 / 9', 'One laptop', '<div class="mx-col">' + svg('0 0 164 106', lap) + f'<div class="mx-logos">{logos}</div></div>', 'One command. No GPU.'))
     t.append(mt('3 / 6 / 4 / 7', 'A real turn', '<div class="mx-big sm"><b' + M('count', 560) + '>3.7</b><span>s</span></div>', '95% under 7.1 s'))
-    t.append(mt('3 / 7 / 5 / 9', 'Arena', img('assets/ui/arena_ring@2x.png', 378), 'Mocks, interviews and pitches test the goal'))
+    t.append(mt('3 / 7 / 5 / 9', 'Arena', img('assets/ui/arena_ring@2x.png', 378), 'Mocks, vivas and pitches test the goal'))
     dots = ''
     for i in range(24):
         x, y = (i % 8) * 20 + 8, (i // 8) * 18 + 8
