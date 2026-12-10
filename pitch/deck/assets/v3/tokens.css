@@ -9,18 +9,18 @@
    --ground    the slide's own ground colour (for knock-outs, gaps between marks) */
 .slide { --ink: #f4efe6; --ink-2: rgb(244 239 230 / .72); --ink-3: rgb(244 239 230 / .48); --hair: rgb(244 239 230 / .14);
   --mute: #8a8178; --accent: #d8a25e; --good: #bed599; --bad: #f0a08c;
-  --stock: #2e2721; --stock-rim: rgb(255 240 220 / .10); --shadow: 0 1px 0 rgb(255 240 220 / .06) inset, 0 18px 40px -18px rgb(0 0 0 / .7);
-  --ground: #181410; }
+  --stock: #232b27; --stock-rim: rgb(255 255 255 / .085); --shadow: 0 1px 0 rgb(255 240 220 / .06) inset, 0 18px 40px -18px rgb(0 0 0 / .7);
+  --ground: #121916; }
 /* Then: chalk on the product's Chalkboard sky. Strokes are chalk, accent is amber chalk. */
 .slide.era-then { --ink: #eef2e8; --ink-2: rgb(238 242 232 / .70); --ink-3: rgb(238 242 232 / .42); --hair: rgb(238 242 232 / .16);
   --mute: #7f9a8b; --accent: #e3b36e; --stock: #22302a; --stock-rim: rgb(220 245 230 / .10); --ground: #101c17; }
 /* Now: the product's Walnut desk. Matte paper and walnut stock. */
-.slide.era-now { --ground: #181410; }
+.slide.era-now { --ground: #121916; }
 /* Next: the Darkroom. Near-black, lit only by paper-white ASCII toner (chalk → paper → light). No dawn. */
 .slide.era-next { --ink: #f2efe9; --ink-2: rgb(242 239 233 / .72); --ink-3: rgb(242 239 233 / .46); --hair: rgb(242 239 233 / .14);
   --mute: #77716a; --stock: #1d1b19; --stock-rim: rgb(255 255 255 / .09); --ground: #0d0c0b; }
-/* Appendix: reference pages on the quiet desk: the product's walnut ground, only a faint toner grain (sky.js 'appx'). */
-.slide.appx { --ground: #15110d; --stock: #241e19; --stock-rim: rgb(255 240 220 / .08); --mute: #8a8178; }
+/* Appendix: reference pages on the night slate the deck ends on, only a faint toner grain (sky.js 'appx'). */
+.slide.appx { --ground: #0f1311; --era-ground: #0f1311; --stock: #1e2422; --stock-up: #242b28; --stock-rim: rgb(255 255 255 / .08); --mute: #7e8a84; background: #0d100f; }
 
 /* ── Labels: the deck has exactly two. Work in HTML (color) and SVG <text> (fill). No text-shadow, no knock-out stroke:
    the sky keeps a calm ground band (sky.js) under the footer and bottom captions, so text never needs a halo.

@@ -193,3 +193,4 @@
 .bnt .mx-ch { gap: 6px 14px; }
 .bnt .mx-ch p { gap: 6px; font-size: 15px; min-width: 0; }
 .bnt .mx-ch p b { font-size: 17px; }
+.bnt .mx-f > .bn-svg.mx-ring { width: auto; height: 100%; max-height: 74px; }

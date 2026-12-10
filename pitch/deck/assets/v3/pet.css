@@ -1,0 +1,2 @@
+/* the living mascot (pet.js): a box the size of the old image, holding the engine canvas */
+span.pet { position: relative; display: block; flex: none; }

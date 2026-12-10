@@ -525,16 +525,11 @@ ap('On a second dataset, the memory model again beats fixed review steps.', stat
 ap('How a student answers, not just whether, halves bad badges.', statrow([('10.3%', 'badges that didn’t hold up, right/wrong only (algebra tutor)'), ('4.8%', 'with every answer signal the tutor records')], hero=1))
 
 
-# the next era's sky leaks into the last three slides of each era, a little more each slide
+# one ground that drifts: each main slide gets its own palette, interpolated across the deck (build/tone.py)
+import tone, pet
 main = [i for i, h in enumerate(slides) if 'data-n="A' not in h]
-eras = {i: re.search(r'data-era="(\w+)"', slides[i]).group(1) for i in main}
 for k, i in enumerate(main):
-    nxt = next((j for j in main[k + 1:] if eras[j] != eras[i]), None)
-    pull = ''
-    if nxt is not None and 'data-n="A' not in slides[nxt]:
-        d = main.index(nxt) - k
-        if d <= 3: pull = f'style="--pull:{(4 - d) / 3:.2f}" data-to="{eras[nxt]}"'
-    slides[i] = slides[i].replace('__PULL__', pull)
+    slides[i] = slides[i].replace('__PULL__', tone.attrs(k + 1) + f' data-mood="{pet.mood(slides[i], k + 1)}"')
 slides = [h.replace(' __PULL__', '') for h in slides]
 CHALKY = '''<svg width="0" height="0" style="position:absolute"><filter id="chalky" x="-5%" y="-5%" width="110%" height="110%">
   <feTurbulence id="chalk-grain" type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="3" result="n"/>
@@ -575,6 +570,6 @@ def _renum(sl):
 slides[:] = [_renum(x) for x in slides]
 doc = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Plux · Team 5709</title>
 <meta name="viewport" content="width=1920"><link rel="stylesheet" href="assets/deck.css"><link rel="stylesheet" href="assets/eras.css"><link rel="stylesheet" href="assets/fx_loop.css"><link rel="stylesheet" href="assets/fx_next.css"><link rel="stylesheet" href="assets/v3/tokens.css">{V3.CSS}</head>
-<body>{CHALKY}{''.join(slides)}<script src="assets/charts.js"></script><script src="assets/sky.js"></script><script src="assets/v3/motion.js"></script>{V3.ONLY}</body></html>'''
+<body>{CHALKY}{''.join(slides)}<script src="assets/charts.js"></script><script src="assets/sky.js"></script><script src="assets/v3/motion.js"></script><script src="assets/v3/plux-engine.js"></script><script src="assets/v3/pet.js"></script>{V3.ONLY}</body></html>'''
 open(OUT, 'w').write(doc)
 print(f'{len(slides)} slides → {os.path.abspath(OUT)}')

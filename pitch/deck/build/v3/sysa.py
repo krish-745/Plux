@@ -307,10 +307,10 @@ def _close():
                  for i, (n, v, vis, c, o, b) in enumerate(rows))
     br = ('<svg class="cl-br" viewBox="0 0 120 600" preserveAspectRatio="none" data-m="fade" data-d="480">'
           '<path d="M0 300 H60 M60 100 V500 M60 100 H120 M60 300 H120 M60 500 H120"/></svg>')
-    left = ('<div class="cl-l"><div class="cl-k" data-m="rise"><span class="cl-pill">' + SMP.icon('plux', 30, 2.2) + '<b>Plux’s north star</b></span></div>'
+    left = ('<div class="cl-l"><div class="cl-k" data-m="rise"><span class="cl-pill"><img class="cl-mascot" src="assets/brand/mascot-tight.svg" alt=""><b>Plux’s north star</b></span></div>'
             '<h2 class="cl-ns" data-m="words" data-d="120">Every student knows their next step and can prove they’re getting there.</h2>'
             '<p class="cl-m" data-m="fade" data-d="700">Measured as readiness gained per student, per week.</p>'
-            '<div class="cl-demo" data-step="1" data-m="place" data-d="400"><img src="assets/brand/mascot-tight.svg" alt=""><span>Now, the demo.</span></div></div>')
+            '</div>')
     return f'<div class="cl">{left}{br}<div class="cl-rs">{rr}</div></div>'
 
 

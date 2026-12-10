@@ -11,7 +11,7 @@
     then: ['#08130f', '#143128', '#2e6b55', '#aad9bd'],
     now: ['#120e0a', '#2e241a', '#6a5540', '#e6d8c0'],
     next: ['#0b0a09', '#121110', '#2b2825', '#efe8da'],
-    appx: ['#15110d', '#16120e', '#1b1611', '#5e5040']
+    appx: ['#0d100f', '#0f1211', '#141917', '#4b5751']
   };
   const ERA_DIAL = { next: { crest: 0.5, TH: 0.5, scale: 0.4, warp: 0.6 }, appx: { crest: 0.35, TH: 0.62, scale: 0.5 } };
   const BASE_DIAL = { scale: 0.42, warp: 0.5, wind: 0.4, speed: 0.22, noise: 0.012, crest: 0.72, TH: 0.4 };
@@ -80,8 +80,10 @@ c+=(h(gl_FragCoord.xy)-.5)*G;gl_FragColor=vec4(c,1.);}`;
   };
   g.uniform1f(u('N'), RAMP.length); g.uniform2f(u('CELL'), 10, 15);
 
-  function render(era, t, rt) {
-    const c = PAL[era].map(rgb); const DIAL = Object.assign({}, BASE_DIAL, ERA_DIAL[era] || {});
+  /* data-sky on a slide (build/tone.py): its own four stops plus crest and threshold, so the ground drifts slide by slide */
+  function render(era, t, rt, own) {
+    const c = (own ? own.slice(0, 4) : PAL[era]).map(rgb); const DIAL = Object.assign({}, BASE_DIAL, ERA_DIAL[era] || {});
+    if (own) { DIAL.crest = parseFloat(own[4]); DIAL.TH = parseFloat(own[5]); }
     g.uniform2f(u('R'), W, H); g.uniform1f(u('T'), t); g.uniform1f(u('S'), DIAL.scale); g.uniform1f(u('W'), DIAL.warp);
     g.uniform1f(u('G'), DIAL.noise); g.uniform1f(u('B'), DIAL.crest); g.uniform1f(u('AS'), 1); g.uniform1f(u('MV'), 1);
     g.uniform2f(u('P'), -9999, -9999); g.uniform1f(u('RT'), rt); g.uniform1f(u('E'), 0); g.uniform1f(u('TH'), DIAL.TH);
@@ -94,7 +96,8 @@ c+=(h(gl_FragCoord.xy)-.5)*G;gl_FragColor=vec4(c,1.);}`;
   function paint(s, t, rt) {
     const cv = s.querySelector(':scope > canvas.sky'); if (!cv) return;
     const x = cv.getContext('2d');
-    render(s.classList.contains('appx') ? 'appx' : s.dataset.era, t, rt); x.globalAlpha = 1; x.drawImage(gc, 0, 0);   // appendix: the quiet desk
+    const own = !s.classList.contains('appx') && s.dataset.sky ? s.dataset.sky.split(',') : null;
+    render(s.classList.contains('appx') ? 'appx' : s.dataset.era, t, rt, own); x.globalAlpha = 1; x.drawImage(gc, 0, 0);   // appendix: the quiet desk
     const pull = parseFloat(s.style.getPropertyValue('--pull') || '0'), to = s.dataset.to;
     if (pull > 0 && to) {
       render(to, t, rt);

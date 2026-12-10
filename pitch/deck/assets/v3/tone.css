@@ -1,0 +1,8 @@
+/* One drifting ground (build/tone.py). Each main slide carries its own --ground / --stock / --mute inline, so these
+   rules only make every surface read from them instead of from a fixed era colour. */
+html, body { background: #0a0b0b; }
+.slide[data-sky] { --stock-rim: rgb(255 255 255 / .085); --row: var(--stock); --row-up: var(--stock-up); --solid: var(--stock); --solid-2: var(--stock-up);
+  --deep: rgb(from var(--ground) calc(r * .7) calc(g * .7) calc(b * .7)); }
+.slide[data-sky] .tile:not(.amber):not(.board):not(.ghost):not(.bare) { background: linear-gradient(var(--stock-up), var(--stock)) padding-box, var(--rim) border-box; }
+.slide[data-sky]::after, .slide[data-sky].era-next::after { background: linear-gradient(180deg, var(--era-ground) 0%, rgb(from var(--era-ground) r g b / 0.9) 30%, rgb(from var(--era-ground) r g b / 0.58) 62%, rgb(from var(--era-ground) r g b / 0.12) 100%) !important; }
+.slide[data-sky] .win, .slide[data-sky] .win .pane, .slide[data-sky] .lt-screen { background: var(--deep); }
