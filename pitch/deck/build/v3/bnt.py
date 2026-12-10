@@ -16,7 +16,7 @@ T_PER = 'Every plan starts from the student’s own record, goal and week.'
 T_MAS = 'A skill is proven by a fresh check, and the proof is kept fresh.'
 T_DAT = '17,147 questions, and 99% of their answer keys checked twice.'
 T_PRO = 'Four places to work: Today, the plan, Arena and the notebook.'
-T_DES = 'One next step, plain words, and the student always decides.'
+T_DES = 'Plux teaches out loud, asks before changes, and points to a person when it matters.'
 T_PLX = 'Plux plans the week, proves each skill and explains every change.'
 
 
@@ -466,6 +466,6 @@ BODIES = {T_ENG: engineering()}
 CLS = {T_ENG: 'bnt'}
 TRACK = {T_ENG: 'Engineering'}
 AFTER = {T_SYS: [_a(T_PER, personal(), 'Personalisation'), _a(T_MAS, mastery(), 'Mastery'), _a(T_DAT, data(), 'Data')],
-         T_ENG: [_a(T_PRO, product(), 'Product'), _a(T_DES, design(), 'Experience')]}
+         T_ENG: [_a(T_PRO, product(), 'Product'), {**_a(T_DES, design(), 'Experience'), 'cls': 'bnt long-h1'}]}
 BODIES[T_PLX] = plux()
 CLS[T_PLX] = 'bnt'

@@ -242,7 +242,7 @@ slide(f'''<div class="row grow" style="gap:var(--gap)">
   {window('Plux chat', 'Real product, 2×.', 'flex:1', img='assets/shots/chat_change.png', box=(0, 0, 2200, 1400))}
   <div class="col" style="flex:none;width:600px;gap:var(--gap)">
     {tile(fig('stArch', 'width:100%'), '', 'flex:1;padding:18px;justify-content:center')}
-    {tile(stat('141/145', 'planted false claims caught by the claim check. 0 of 245 true ones blocked.', 'mid amber-t'), style='padding:24px 28px')}
+    {tile(stat('97/100', 'false prerequisite claims caught by the claim check. 1 of 200 good sentences blocked.', 'mid amber-t'), style='padding:24px 28px')}
   </div></div>''', title='The agent proposes, code checks, and the student decides.', track='Engineering')
 
 bento = f'''<div class="bento" style="grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:1fr 1fr">
@@ -552,7 +552,7 @@ algo_slides.build(ap, tile, table, statrow)
 
 # appendix chapters: students, north star, data, mastery, planner, engineering, algorithms. Lanes insert slides near
 # their old neighbours; these moves put the planner's time-split pair back with the planner. Matched by h1 text.
-MOVES = [('Tonight’s 240 minutes: 198 for coursework, 42 for the goal.', 'Adobe’s 8 cases on 3 students, case by case.'),
+MOVES = [('Tonight’s 240 minutes: 198 for coursework, 42 for the goal.', 'Adobe’s 8 cases, case by case, and why 6 were refused.'),
          ('Keep Saturday free, and the week still adds up.', 'Tonight’s 240 minutes: 198 for coursework, 42 for the goal.')]
 def _h1(sl):
     m = re.search(r'<h1>(.*?)</h1>', sl, re.S); return m.group(1) if m else None

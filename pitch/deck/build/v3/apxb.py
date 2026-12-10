@@ -596,21 +596,23 @@ def s_cases():
              ('Goal changed', ['Software → AI: weekly topics swap', 'Quant → finance: sem 7 courses swap', 'Founder → software: sems 7, 8 swap']),
              ('An edit that breaks a rule', ['Refused: it’s a compulsory course'] * 3)]
     o, html = '', ''
-    cx0, cw, y0, rh = 400, 430, 70, 78
+    cx0, cw, y0, rh = 400, 430, 56, 68   # the room left under case 8 carries the reasons
     for j, s in enumerate(studs):
         html += box(cx0 + j * cw, 6, cw - 30, s, 'ab-colhead')
     for i, (lab, cells) in enumerate(cases):
         y = y0 + i * rh
         last = i == len(cases) - 1
-        o += ln(40, y + rh - 10, 1690, y + rh - 10, 's-hair')
+        if not last: o += ln(40, y + rh - 10, 1690, y + rh - 10, 's-hair')
         o += t(40, y + 38, str(i + 1), 'a-mid a-num ' + ('a-good' if last else 'a-mute'))
         html += box(100, y + 10, 280, lab, 'ab-rowhead' + (' good' if last else ''))
         for j, c in enumerate(cells):
             html += box(cx0 + j * cw, y + 12, cw - 40, c, 'ab-cell' + (' good' if last else ''), '', M('rise', d=30 * i))
+    html += box(cx0, y0 + 8 * rh + 24, 1250, 'Why refuse: without its required electives (case 2) or a compulsory course (case 8), the student can’t finish the degree. '
+                'Plux names the rule and keeps the old plan. These 6 refusals are the right answer, not failed tests.', 'ab-cell')
     return stage(o, html)
 
 
-put('Adobe’s 8 cases, before and after.', s_cases(), title='Adobe’s 8 cases on 3 students, case by case.')
+put('Adobe’s 8 cases, before and after.', s_cases(), title='Adobe’s 8 cases, case by case, and why 6 were refused.')
 
 
 def s_minutes():

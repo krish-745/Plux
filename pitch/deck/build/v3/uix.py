@@ -87,7 +87,7 @@ TRANS = (f'<div class="ux-st ux-tr">{SHEET}'
          f'{card(16, 194, D1, 1)}'
          f'<div class="ux-gh" style="left:{CX:.0f}px;top:{D2 - 50:.0f}px"{M("rise", 2)}><b>Not sure? Plux asks</b><span>the student checks the match</span></div>'
          f'{card(388, 648, round(D2), 2)}'
-         f'<div class="ux-foot"{M("rise", 2, 400)}><b>Nothing is saved until the student confirms.</b> The file itself is never kept.</div></div>')
+         f'<div class="ux-foot"{M("rise", 2, 400)}><b>Nothing is saved until the student confirms.</b><br>The file itself is never kept.</div></div>')
 
 # 14 · Arena: the ring as the hero, with one student's real rooms (software-engineer goal, N01) at a readable size.
 # Ring capture 729x396 CSS (smallest text 14px) at 1.29x; roster 484x319 CSS (smallest 12.5px) at 1.45x.

@@ -123,7 +123,7 @@
 .engc .ec-col { stroke: var(--hair); stroke-width: 1.5; }
 .engc .ec-qq { font-size: 28px; font-weight: 700; letter-spacing: -0.01em; fill: var(--ink); }
 .engc .ec-oldt.big { font-size: 36px; }
-.engc .ec-claim { font-family: 'Virgil', 'Allo', sans-serif; font-size: 23px; fill: var(--ink-2); }
+.engc .ec-claim { font-family: 'Virgil', 'Allo', sans-serif; font-size: 27px; fill: var(--ink); }
 .engc .ec-ob { fill: none; stroke: var(--ink-2); stroke-width: 2.5; stroke-dasharray: 7 6; }
 .engc .ec-nb { fill: var(--accent); }
 .engc .ec-oldv.big { font-size: 26px; font-weight: 600; fill: var(--ink-3); font-feature-settings: 'tnum'; }

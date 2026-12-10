@@ -81,7 +81,7 @@ def turn():
                         f'<path class="ec-tick" d="M{x - 7} {CY} l5 5 l9 -10"/>',
                         txt(x, CY - 32, lab, 'ec-l3', 'middle')], m='mark', extra=FB))
     b2b += [g(ticks, step=0, extra='data-cascade="mark" data-d="2960"'),
-           g([txt(1316, CY + 50, '141 of 145 planted false claims caught', 'ec-l3', 'end'),
+           g([txt(1316, CY + 50, '97 of 100 false prerequisite claims caught', 'ec-l3', 'end'),
               txt(1316, CY + 80, 'on a copy, before anything is saved', 'ec-l3 ec-dim', 'end')], step=0, m='fade', d='3240')]
 
     # beat 3: the student decides. The proposal arrives as the product's own card; Approve is ringed after a pause
@@ -188,38 +188,38 @@ def planner():
 # through, the arrow runs to what ships, and its number counts down from the old one.
 def dropped():
     """Three columns, one per first idea. Top: the idea in chalk (the past). Then two bars on one zero-based scale:
-    how wrong each model was about real students' next answers. Each click strikes the chalk, the shipped bar
-    grows beside it, and the reason lands underneath."""
-    rows = [  # question, first idea, what we believed, old value, what ships, new value, delta line, why
-        ('When should a student revise?', 'Same gaps for everyone', 'After 1 day, 3 days, 7 days, 14 days.', 0.645, 'Gaps for each student', 0.551,
+    how wrong each model was about real students' next answers. Each click strikes the chalk, what we do now
+    lands under it, the shipped bar grows, and the reason lands underneath."""
+    rows = [  # question, first idea (struck), what we do now, old value, new value, delta line, why
+        ('When should a student revise?', 'Same gaps for everyone', 'Gaps that fit each student’s memory', 0.645, 0.551,
          '15% less error', 'Fixed gaps came last in this test.'),
-        ('Which question comes next?', 'Swap models midway', 'One to start, another to take over.', 0.440, 'One model throughout', 0.429,
+        ('Which question comes next?', 'Swap models midway', 'One model from the first answer', 0.440, 0.429,
          'Simpler, and just as accurate', 'It swapped on only 14 of 299,566 answers.'),
-        ('How hard is a new question?', 'Start over every night', 'Work out its difficulty from scratch.', 0.475, 'Keep what we learned', 0.440,
-         '7% less error', 'Starting over wiped out what we’d learned.'),
+        ('How hard is a new question?', 'Use only that day’s questions', 'Use the whole question bank', 0.475, 0.440,
+         '7% less error', 'One day’s data could wipe out what we’d learned.'),
     ]
     base, top_v, hmax = 560, 0.70, 300
     hh = lambda v: v / top_v * hmax
     out = [g(txt(0, 26, 'How far off each idea was when predicting students’ answers. Shorter is better.', 'ec-l2'), m='fade')]
     for i in (1, 2):
         out.append(f'<line class="ec-col" x1="{i * 584 - 26}" y1="70" x2="{i * 584 - 26}" y2="730"/>')
-    for step, (q, old, claim, ov, new, nv, delta, why) in enumerate(rows, 1):
+    for step, (q, old, now, ov, nv, delta, why) in enumerate(rows, 1):
         x = (step - 1) * 584
         bo, bn = x + 60, x + 280
         ho, hn = hh(ov), hh(nv)
         out.append(g([txt(x, 100, q, 'ec-qq'),
-                      f'<g class="ec-chalk"><text x="{x}" y="156" class="ec-oldt big">{old}</text>'
-                      f'<text x="{x}" y="196" class="ec-claim">{claim}</text></g>',
+                      f'<g class="ec-chalk"><text x="{x}" y="156" class="ec-oldt big">{old}</text></g>',
                       f'<rect class="ec-ob ec-chalk" x="{bo}" y="{base - ho:.1f}" width="150" height="{ho:.1f}" rx="6"/>',
                       txt(bo + 75, f'{base - ho - 16:.1f}', f'{ov:.3f}', 'ec-oldv big', 'middle'),
                       f'<line class="ec-base" x1="{x}" y1="{base}" x2="{x + 500}" y2="{base}"/>',
                       txt(bo + 75, base + 38, 'First idea', 'ec-bl', 'middle')], m='rise', d=str(90 * (step - 1))))
         w = len(old) * 17.5
         beat = [g(f'<line class="ec-strike ec-chalk" x1="{x - 4}" y1="145" x2="{x + w:.0f}" y2="147"/>', step=step, m='draw'),
+                g(txt(x, 204, now, 'ec-claim ec-chalk'), step=step, m='rise', d='200'),
                 g(f'<rect class="ec-nb" x="{bn}" y="{base - hn:.1f}" width="150" height="{hn:.1f}" rx="6"/>', step=step, m='grow-y', d='320'),
                 txt(bn + 75, f'{base - hn - 16:.1f}', f'{nv:.3f}', 'ec-newv big', 'middle',
                     f'data-step="{step}" data-m="count" data-from="{ov}" data-d="320"'),
-                g(txt(bn + 75, base + 38, new, 'ec-bn', 'middle'), step=step, m='rise', d='520'),
+                g(txt(bn + 75, base + 38, 'Now', 'ec-bn', 'middle'), step=step, m='rise', d='520'),
                 g(txt(x, 650, delta, 'ec-delta'), step=step, m='rise', d='760'),
                 g(txt(x, 694, why, 'ec-why'), step=step, m='fade', d='900')]
         out += beat

@@ -1,6 +1,6 @@
 # Plux · the 7-minute presentation
 
-Main deck, slides 1 to 28. 895 spoken words: about 6:35 at 135 words a minute, about 6:45 with the pauses marked below. That leaves about 15 seconds of slack. Every slide is one click and its builds play on arrival, so talk over them. S1 opens and closes; S2 takes the product and the recap.
+Main deck, slides 1 to 28. 896 spoken words: about 6:40 at 135 words a minute, about 6:50 with the pauses marked below. That leaves about 10 seconds of slack. Every slide is one click and its builds play on arrival, so talk over them. S1 opens and closes; S2 takes the product and the recap.
 
 **The throughline:** every student knows their next step and can prove they’re getting there. It is said three times: on the cover, as an echo in the middle (“that’s their next step”, “now, the proving part”), and on the north star.
 
@@ -28,11 +28,11 @@ The rules behind it are in PRESENTING.md.
 | 10 | From a goal to a single skill, every link is weighted and traceable. | 2:38–2:57 | S2 |  |
 | 11 | We check every answer key and every note before a student sees them. | 2:57–3:10 | S2 |  |
 | 12 | A skill counts as proven only after a fresh, unaided check. | 3:10–3:26 | S2 |  |
-| 13 | Plux’s proof predicts a later test better than three other rules. | 3:26–3:42 | S2 | less than half as many |
+| 13 | Plux’s proof predicts a later test better than other rules. | 3:26–3:42 | S2 | less than half as many |
 | 14 | Arena tests the goal itself: mocks, vivas and pitches. | 3:42–3:56 | S2 |  |
 | 15 | We tested our first ideas on real students’ answers and replaced all three. | 3:56–4:11 | S1 | replaced every one |
 | 16 | Plux plans within every rule, then splits the free time. | 4:11–4:24 | S1 | not one |
-| 17 | Adobe’s 8 cases on 3 students: 21 plans changed, 3 refused. | 4:24–4:43 | S1 | three times, Plux said no |
+| 17 | Adobe’s 8 cases on 3 students: 18 edits applied, 6 refused. | 4:24–4:43 | S1 | six times, Plux said no |
 | 18 | The agent proposes, code checks, and the student decides. | 4:43–4:59 | S1 | nothing moves until the student taps |
 | 19 | One machine runs it all. Only one call ever leaves it. | 4:59–5:12 | S1 |  |
 | 20 | Every plan starts from the student’s own record, goal and week. | 5:12–5:29 | S2 |  |
@@ -40,7 +40,7 @@ The rules behind it are in PRESENTING.md.
 | 22 | 17,147 questions, and 99% of their answer keys checked twice. | 5:33–5:39 | S2 |  |
 | 23 | One laptop, half a cent a turn, the same plan every time. | 5:39–5:46 | S2 | half a cent |
 | 24 | Four places to work: Today, the plan, Arena and the notebook. | 5:46–5:50 | S2 |  |
-| 25 | One next step, plain words, and the student always decides. | 5:50–5:56 | S2 |  |
+| 25 | Plux teaches out loud, asks before changes, and points to a person when it matters. | 5:50–5:56 | S2 |  |
 | 26 | Every student knows their next step and can prove they’re getting there. | 5:56–6:20 | S1 | nine in ten |
 | 27 | Plux plans the week, proves each skill and explains every change. | 6:20–6:35 | S1 |  |
 | 28 | Thank you. | 6:35–6:40 | S1 |  |
@@ -146,11 +146,11 @@ The rules behind it are in PRESENTING.md.
 ### 11 · We check every answer key and every note before a student sees them.
 **S2**
 
-**On screen:** One dot for every item checked; the failures in red.
+**On screen:** One mark for every item checked; the few that didn’t pass are dimmer. Pass counts in green.
 
-**Say:** We didn’t trust our own content either. Every dot here is one thing we checked before a student could see it. The red ones failed. We show them on purpose.
+**Say:** Of course, none of this works if the content is wrong, so we checked it before any student could see it. This whole block is our answer keys, one mark each. Ninety-nine in every hundred passed an independent check.
 
-**Do:** Point at one red dot.
+**Do:** Sweep a hand across the big block on the left.
 
 ### 12 · A skill counts as proven only after a fresh, unaided check.
 **S2**
@@ -161,14 +161,14 @@ The rules behind it are in PRESENTING.md.
 
 **Do:** Let the card reach Proven before your last word.
 
-### 13 · Plux’s proof predicts a later test better than three other rules.
+### 13 · Plux’s proof predicts a later test better than other rules.
 **S2**
 
-**On screen:** Four rules, each explained, scored out of 100 on picking who passes; a table of how often "done" was wrong, subject by subject.
+**On screen:** Plux’s proof against the other rules; badges that broke, subject by subject.
 
-**Say:** And being strict pays off. Pick one student who passed a later test and one who failed. Plux ranks them the right way 64 times in 100; the other three rules, 57 at best. And when Plux says done, in databases it is wrong less than half as often.
+**Say:** And being strict pays off. Plux’s proof predicts a later graded test better than every rule we compared it with. And badges that break on the very next questions? In databases, less than half as many.
 
-**Land:** less than half as often
+**Land:** less than half as many
 
 ### 14 · Arena tests the goal itself: mocks, vivas and pitches.
 **S2**
@@ -195,14 +195,14 @@ The rules behind it are in PRESENTING.md.
 
 **Land:** not one
 
-### 17 · Adobe’s 8 cases on 3 students: 21 plans changed, 3 refused.
+### 17 · Adobe’s 8 cases on 3 students: 18 edits applied, 6 refused.
 **S1**
 
 **On screen:** Case 1 as planned sessions before and after; all eight cases below.
 
-**Say:** Then we ran Adobe’s cases on our three students. Cut our mechanical student’s week in half, and Plux rebuilds it around what’s left. And three times, Plux said no, and named the rule the change would break. Honestly, that’s our favourite result.
+**Say:** Then we ran Adobe’s cases on our three students. Cut our mechanical student’s week in half, and Plux rebuilds it around what’s left. Eighteen times, the change was allowed, and Plux made it. And six times, Plux said no, because the change would break a degree rule. Honestly, that’s our favourite result.
 
-**Land:** three times, Plux said no
+**Land:** six times, Plux said no
 
 **Do:** Slow down here. This is the moment to remember.
 
@@ -261,7 +261,7 @@ The rules behind it are in PRESENTING.md.
 
 **Say:** Four places to work, and a plan that answers back.
 
-### 25 · One next step, plain words, and the student always decides.
+### 25 · Plux teaches out loud, asks before changes, and points to a person when it matters.
 **S2**
 
 **On screen:** Bento: Approve, voice, the cards, honest replies, care first.
@@ -291,7 +291,7 @@ The rules behind it are in PRESENTING.md.
 ### 28 · Thank you.
 **S1**
 
-**On screen:** “Thank you. We’d love to show you the demo.”
+**On screen:** “Thank you. We’d love to answer your questions.”
 
 **Say:** We’d love to show you it running.
 
@@ -309,7 +309,7 @@ Suggestions only. The script works on the current slides, but these would make t
 6. **Slide 15:** six log-loss decimals. Keep the bars and the three verdicts (“15% less error”, “just as accurate”, “7% less error”); move the decimals to the appendix.
 7. **Slide 16:** 169 of 169, 1.6 s, 60/40, 80/20, 25/75 on one slide. Keep “every plan follows every rule” and the 60/40 split; the rest is appendix.
 8. **Slide 17:** two slides in one (case 1’s session tiles plus the eight-case table). In a 7-minute talk, show case 1 and the three refusals; the full table is appendix.
-9. **Slide 18:** many small labels (2 tools, ≤ 4 calls, 20 s, 419 → 300 min, 141 of 145, 3.7 s). The three columns are the point. Keep “caught 141 of 145 planted false claims” and Approve; drop the rest.
+9. **Slide 18:** many small labels (2 tools, ≤ 4 calls, 20 s, 419 → 300 min, 97 of 100, 3.7 s). The three columns are the point. Keep “97 of 100 false prerequisite claims caught” and Approve; drop the rest.
 10. **Slide 19:** about 40 labels. For this talk the picture is one dashed box and one arrow out. The detailed version belongs in the appendix.
 11. **Slide 23:** 3.7 s, 95% under 7.1 s and 15.2 s in one tile. Keep “3.7 s a turn”; drop the tail numbers.
 12. **Slide 27 works** as long as nobody narrates the tiles. It is the contributions slide: leave it up while people take it in. *(Winston)*
@@ -318,6 +318,6 @@ Suggestions only. The script works on the current slides, but these would make t
 ## What changed from the last draft
 
 - It opens on one student’s Sunday-night plan breaking, and closes by going back to it.
-- About five data numbers are spoken in seven minutes, each made human (“two out of three”, “less than half as many”, “half a cent”, “nine in ten”, “three times, Plux said no”). The rest stay on the slides.
+- About five data numbers are spoken in seven minutes, each made human (“two out of three”, “less than half as many”, “half a cent”, “nine in ten”, “six times, Plux said no”). The rest stay on the slides.
 - No list the slide already shows is read out. Titles are not read either, except the last line on slide 27, which is said on purpose as the contribution.
 - The demo is not walked through. The close only invites it.

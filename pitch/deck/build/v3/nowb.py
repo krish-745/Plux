@@ -7,7 +7,8 @@ html.present … .m-shown). The final frame of every build is the static design,
   6   arrive: the key is set down, the answer ring writes itself round · → proof ring · → week ring · → semester ring
   12  arrive: Practising card set down · → a token of it walks through gate 1, the check lands · → gate 2 · → gate 3,
       a pause, the token walks into the Proven card, which is set down
-  13  arrive: the four rules rise one by one · → the three subject rows rise
+  13  arrive: the three old rules land near chance · → the Plux dot leaves 0.50 and travels to 0.636, its value
+      counting with it · → the badge rows land on the 'finished the work' values, then each pulls left to Plux's
   20  arrive: tiles cascade; the 88 half-cents fill in as $0.46 counts up; runs 2 and 3 print, identical to run 1"""
 import math, random, re
 from pathlib import Path
@@ -149,33 +150,64 @@ def proof():
     return stage(''.join(s), html, 'nb-proof')
 
 
-# ── 13 · Predicts. Two questions in plain words: which rule picks the student who passes, and how often a "done" was wrong.
+# ── 13 · Predicts. Two number lines on one x-origin: the rules against a coin flip, then badges that broke later.
 def predict():
-    rules = [('Plux proof', 'Weighs how hard each question was, tries taken and time spent', 64, True),
-             ('Our first version', 'A running score that moves up or down with each answer', 57, False),
-             ('The 70% rule', 'At least 70% of answers right, after 3 or more', 56, False),
-             ('Textbook method', 'Knowledge Tracing: the standard estimate of “has learned it”', 55, False)]
-    left = ''
-    for i, (name, what, v, us) in enumerate(rules):
-        left += (f'<div class="pd-rule{" us" if us else ""}"{M("rise", 1, 80 + i * 80)}>'
-                 f'<div class="pd-name"><b>{name}</b><span>{what}</span></div>'
-                 f'<div class="pd-bar"><i style="width:{v}%"></i><em></em></div>'
-                 f'<div class="pd-val">{v}</div></div>')
-    rows = [('Databases', 'DBE-KT22 dataset<br>1,261 students', '7', '3'), ('Algebra', 'KDD Cup 2010 dataset<br>342 students', '14', '5'),
-            ('Programming', 'CodeBench dataset<br>748 students', '37', '23')]
-    right = ('<div class="pd-row pd-th"><span></span><span>Just finished<br>the work</span><span class="us">Plux proof</span></div>')
-    for i, (name, n, old, us) in enumerate(rows):
-        right += (f'<div class="pd-row"{M("rise", 2, 80 + i * 90)}><div class="pd-name"><b>{name}</b><span>{n}</span></div>'
-                  f'<div class="pd-n">{old}</div><div class="pd-n us">{us}</div></div>')
-    html = ('<div class="pd-col left"><div class="pd-q">Who can tell who will pass the next test?</div>'
-            '<div class="pd-how">Take one student who passed and one who failed. Out of 100 such pairs, '
-            'how often did the rule score the passer higher?</div>'
-            f'{left}<div class="pd-foot">Marker at 50 = a coin toss. Higher is better. Data: CodeBench, 748 students.</div></div>'
-            '<div class="pd-col right"><div class="pd-q">When we said “done”, how often were we wrong?</div>'
-            '<div class="pd-how">Out of 100 skills marked done, how many times did the student then miss '
-            '2 or more of the next 3 new questions?</div>'
-            f'{right}<div class="pd-foot">Lower is better. “Finished the work” = answered as many questions as a typical student.</div></div>')
-    return stage('', html, 'nb-pred')
+    s, html = [], ''
+    X0, X1 = 300, 1640
+    ay = 214
+    ax = lambda v: X0 + (v - 0.5) / 0.2 * (X1 - X0)
+    s.append(f'<line class="pd-axis" x1="{X0}" y1="{ay}" x2="{X1}" y2="{ay}"/>')
+    for v in (0.5, 0.55, 0.6, 0.65, 0.7):
+        s.append(f'<line class="pd-tick" x1="{ax(v):.1f}" y1="{ay - 7}" x2="{ax(v):.1f}" y2="{ay + 7}"/>')
+        if v != 0.55:
+            s.append(f'<text class="pd-tl" x="{ax(v):.1f}" y="{ay + 40}" text-anchor="middle">{v:.2f}</text>')
+    s.append(f'<text class="pd-tl" x="{X0}" y="{ay + 68}" text-anchor="middle">chance</text>')
+    s.append(f'<text class="pd-tl" x="{X1}" y="{ay + 68}" text-anchor="end">higher is better →</text>')
+    rules = [(0.554, 'Textbook rule', 'up', 'end'), (0.558, '70% right after 3 answers', 'down', 'start'),
+             (0.571, 'Our first rule', 'up', 'start')]
+    for i, (v, lab, way, anc) in enumerate(rules):
+        x = ax(v)
+        g = f'<g{M("rise", d=120 + i * 70)}>'
+        if way == 'up':
+            tx = x - 10 if anc == 'end' else x + 10
+            g += (f'<line class="pd-lead" x1="{x:.1f}" y1="{ay - 16}" x2="{x:.1f}" y2="{ay - 70}"/>'
+                  f'<text class="pd-rl" x="{tx:.1f}" y="{ay - 64}" text-anchor="{anc}">{lab} <tspan class="pd-rv">{v:.3f}</tspan></text>')
+        else:
+            g += (f'<line class="pd-lead" x1="{x:.1f}" y1="{ay + 16}" x2="{x:.1f}" y2="{ay + 86}"/>'
+                  f'<text class="pd-rl" x="{x + 10:.1f}" y="{ay + 96}">{lab} <tspan class="pd-rv">{v:.3f}</tspan></text>')
+        s.append(g + f'<circle class="pd-dot mute" cx="{x:.1f}" cy="{ay}" r="11"/></g>')
+    # Plux: the dot, its leader and its label travel together from the coin flip; the value counts as it goes
+    px = ax(0.636)
+    s.append(f'<g class="pd-plux"{M("pop", 1, 0)} style="--from:{X0 - px:.1f}px">'
+             f'<line class="pd-lead acc" x1="{px:.1f}" y1="{ay - 20}" x2="{px:.1f}" y2="{ay - 104}"/>'
+             f'<text class="pd-us" x="{px:.1f}" y="{ay - 118}" text-anchor="middle">Plux proof '
+             f'<tspan class="pd-usv"{M("count", 1, 420, **{"from": "0.500"})}>0.636</tspan></text>'
+             f'<circle class="pd-dot acc" cx="{px:.1f}" cy="{ay}" r="16"/></g>')
+    html += '<div class="pd-k" style="top:0">Which rule best predicts a later graded test<span> · chance = 0.50, higher is better · 748 students</span></div>'
+    # B: badges that broke on the next three new questions (lower is better)
+    by0 = 506
+    bx = lambda v: X0 + v / 40 * (X1 - X0)
+    rows = [('Databases', 7.1, 3.3), ('Algebra', 14.1, 4.8), ('Programming', 37.0, 23.4)]
+    for i, (name, old, us) in enumerate(rows):
+        y = by0 + i * 82
+        dl = 760 + i * 110
+        s.append(f'<g{M("rise", 2, 80 + i * 60)}><line class="pd-row" x1="{X0}" y1="{y}" x2="{X1}" y2="{y}"/>'
+                 f'<text class="pd-sub" x="{X0 - 40}" y="{y + 9}" text-anchor="end">{name}</text>'
+                 f'<circle class="pd-dot mute" cx="{bx(old):.1f}" cy="{y}" r="11"/>'
+                 f'<text class="pd-bv mute" x="{bx(old) + 22:.1f}" y="{y + 8}">{old:.1f}%</text></g>')
+        # the pull: the line writes itself from the grey value to Plux's, the amber dot and its value ride the head
+        s.append(f'<line class="pd-gain"{M("pop", 2, dl)} pathLength="1" style="--dl:{dl}ms" '
+                 f'x1="{bx(old) - 14:.1f}" y1="{y}" x2="{bx(us) + 18:.1f}" y2="{y}"/>')
+        hx = bx(us) + 18
+        s.append(f'<g class="pd-head"{M("pop", 2, dl)} style="--dl:{dl}ms;--from:{bx(old) - bx(us):.1f}px">'
+                 f'<path class="pd-tip" d="M{hx + 6:.1f} {y - 6} L{hx:.1f} {y} L{hx + 6:.1f} {y + 6}"/>'
+                 f'<circle class="pd-dot acc" cx="{bx(us):.1f}" cy="{y}" r="11"/>'
+                 f'<text class="pd-bv acc"{M("count", 2, dl, **{"from": f"{old:.1f}"})} x="{bx(us) - 22:.1f}" y="{y + 8}" text-anchor="end">{us:.1f}%</text></g>')
+    yL = by0 + 2 * 82
+    s.append(f'<text class="pd-leg"{M("fade", 2, 260)} x="{bx(37.0):.1f}" y="{yL + 42}" text-anchor="middle">finished the work</text>')
+    s.append(f'<text class="pd-leg acc"{M("fade", 2, 1900)} x="{bx(23.4):.1f}" y="{yL + 42}" text-anchor="middle">Plux proof</text>')
+    html += f'<div class="pd-k"{M("rise", 2, 0)} style="top:{by0 - 104}px">Badges that broke on the next three new questions<span> · fewer is better</span></div>'
+    return stage(''.join(s), html, 'nb-pred')
 
 
 # ── Bento recap: every tile is one claim, drawn.
@@ -295,6 +327,5 @@ def lapse():
 
 
 BODIES = {T_LOOP: loop(), T_LAPSE: lapse(), T_PROOF: proof(), T_PRED: predict()}   # T_ENG (slide 20) moved to lane bnt
-TITLES = {T_PRED: 'Plux’s proof predicts a later test better than three other rules.'}
 CLS = {t: 'nowb' for t in BODIES}
 TRACK = {T_LOOP: 'Adaptation'}

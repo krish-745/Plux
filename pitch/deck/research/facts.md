@@ -296,6 +296,8 @@ Early baseline (`FI/ops/insights/I003-kb-retrieval-baseline.md`, MiniLM, 40 auto
 |---|---|---|---|
 | Side questions, real model | 20 | 0 invented, 0 wrongly declined, 20/20 back to plan (15 answerable, 4 declined); cost $0.0035 for 21 calls | VERIFIED (`FI/evals/out/side_questions.json`) |
 | plux_guard (abuse, distress, "are you an AI") | 31 | no result file; bars only | REPORT-ONLY |
+| Claim check, full version (`validate.py` + `claims.py`) | 145 planted, 245 good | **141 caught, 0 wrongly blocked** (topic order 96/100, counts, courses, proof 15/15 each). Held-out false claims 112/117, wrongly blocked 1/173 | VERIFIED (rerun; `FI` `origin/wbs/3.6-plux-on-base`). Not the check the demo agent runs |
+| Claim check, demo agent (`plux/claims.py`) | same sentences | **112 of 145 caught, 1 of 245 wrongly blocked** (topic order 97/100, counts 15/15, courses 0/15, proof 0/15). Held-out 27/117, wrongly blocked 0/173 | VERIFIED (rerun; `FI` `origin/v2-final-demo`) |
 | plux_claims (invented course names blocked) | 300 | bar ≥95/100; no result | REPORT-ONLY |
 | tools 48 / paths 22 / why 20 | case files exist | no results | VERIFIED counts only |
 | Prompt injection vs real model | runner exists; `evals/out/injection.json` absent | MISSING (report says so) |

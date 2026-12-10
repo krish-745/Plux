@@ -4,8 +4,8 @@
     A goal pulls on four skills with lines as thick as the need; one of them is traced up to its topic and area.
     arrive: the three fields land, counts tick · then the goal's four weighted needs draw · then the trace, in amber.
 11  One dot per item checked, at one pitch, so area is count: every answer key, every note, every goal skill,
-    every search query, every scanned page. The few that fail are the red dots.
-    arrive: each field is swept by the check · then the failures land, with their counts."""
+    every search query, every scanned page. What passes is a cream mark; the few that don't are dimmer.
+    arrive: each field is swept in by the check, with how many passed."""
 import math, random
 
 W, H = 1696, 750
@@ -99,12 +99,12 @@ def graph():
 P = 4   # one pitch for every field, so a field's area is its count
 
 
-def field(n, fails, cols, x, y, seed, pitch=P, d=0, ring=False, byrow=True, rows=None):
-    """n items as a block of dots; `fails` of them are red. byrow=False fills column by column (rows fixed),
+def field(n, fails, cols, x, y, seed, pitch=P, d=0, byrow=True, rows=None):
+    """n items as a block of dots; `fails` of them are dimmer. byrow=False fills column by column (rows fixed),
     so the partial column sits at the right edge. Returns (svg, height)."""
     rng = random.Random(seed)
     bad = sorted(rng.sample(range(n), fails))
-    o = [f'<g class="tl-fld"{M("fade", 0, d)} style="--d:{d}ms">']
+    o = [f'<g class="tl-fld"{M("fade", 0, d)} style="--d:{d}ms"><g mask="url(#tl-m{seed})">']
     if byrow:
         rows = math.ceil(n / cols); full, last = n // cols, n % cols
         if full: o.append(f'<rect class="tl-pat" x="{x}" y="{y}" width="{cols * pitch}" height="{full * pitch}"/>')
@@ -115,20 +115,18 @@ def field(n, fails, cols, x, y, seed, pitch=P, d=0, ring=False, byrow=True, rows
         if full: o.append(f'<rect class="tl-pat" x="{x}" y="{y}" width="{full * pitch}" height="{rows * pitch}"/>')
         if last: o.append(f'<rect class="tl-pat" x="{x + full * pitch}" y="{y}" width="{pitch}" height="{last * pitch}"/>')
         pos = lambda i: (x + (i // rows) * pitch + pitch / 2, y + (i % rows) * pitch + pitch / 2)
-    o.append('</g>')
     f = ''.join('M{:.1f} {:.1f}h0'.format(*pos(i)) for i in bad)
-    o.append(f'<g{M("fade", 1, 700 + d)}><path class="tl-bad" d="{f}"/>')
-    if ring:
-        cx, cy = pos(bad[0])
-        o.append(f'<circle class="tl-ring" cx="{cx:.1f}" cy="{cy:.1f}" r="17"/>')
-    o.append('</g>')
+    # a mask dims the few that fail, so they stay countable without pulling the eye
+    box = f'x="{x}" y="{y}" width="{cols * pitch}" height="{rows * pitch}"'
+    o.append(f'</g></g><mask id="tl-m{seed}" maskUnits="userSpaceOnUse" {box}><rect {box} fill="#fff"/>'
+             f'<path d="{f}" fill="none" stroke="#777" stroke-width="{pitch}" stroke-linecap="square"/></mask>')
     return ''.join(o), rows * pitch
 
 
-def cap(x, y, pct, what, fails, of, unit, d, step_d=700, w=760):
+def cap(x, y, pct, what, ok, of, d, w=760):
     return (f'<div class="tl-cap" style="left:{x}px;top:{y}px;width:{w}px"{M("rise", 0, d + 300)}>'
             f'<p><b>{pct}</b> {what}</p>'
-            f'<p class="tl-of"{M("fade", 1, step_d + d)}><span class="bad">{fails}</span> of {of} {unit}</p></div>')
+            f'<p class="tl-of"><span class="ok">{ok}</span> of {of}</p></div>')
 
 
 def checks():
@@ -136,18 +134,18 @@ def checks():
     Below, the two small tests in their own units: 42 search queries, 25 scanned pages."""
     s, html = [], ''
     s.append(f'<defs><pattern id="tl-dot" width="{P}" height="{P}" patternUnits="userSpaceOnUse">'
-             f'<circle cx="{P / 2}" cy="{P / 2}" r="1.05" class="tl-pd"/></pattern></defs>')
+             f'<rect x=".5" y=".5" width="{P - 1}" height="{P - 1}" rx=".8" class="tl-pd"/></pattern></defs>')
     ROWS, FY = 84, 44                       # 84 rows of 4px = 336px tall for every field
     x = 0
-    for k, (n, fails, eb, pct, what, fl, of, unit, seed, cw) in enumerate([
-            (17147, 174, 'Every answer key', '99.0%', 'pass an independent check', '174', '17,147', 'don’t', 11, 820),
-            (7052, 1, 'Every note', '&gt;99.9%', 'cite a real page', '1', '7,052', 'doesn’t', 7, 380),
-            (1760, 33, 'Every goal skill', '98.1%', 'have practice questions', '33', '1,760', 'don’t', 3, 420)]):
+    for k, (n, fails, eb, pct, what, seed, cw) in enumerate([
+            (17147, 174, 'Every answer key', '99.0%', 'pass an independent check', 11, 820),
+            (7052, 1, 'Every note', '&gt;99.9%', 'cite a real page', 7, 380),
+            (1760, 33, 'Every goal skill', '98.1%', 'have practice questions', 3, 420)]):
         cols = math.ceil(n / ROWS)
         d = k * 140
-        g, _ = field(n, fails, cols, x, FY, seed, d=d, ring=(fails == 1), byrow=False, rows=ROWS); s.append(g)
+        g, _ = field(n, fails, cols, x, FY, seed, d=d, byrow=False, rows=ROWS); s.append(g)
         html += f'<div class="lbl-eyebrow tl-eb" style="left:{x}px;top:0"{M("fade", 0, d)}>{eb}</div>'
-        html += cap(x, FY + ROWS * P + 22, pct, what, fl, of, unit, d, w=cw)
+        html += cap(x, FY + ROWS * P + 22, pct, what, f'{n - fails:,}', f'{n:,}', d, w=cw)
         x += cols * P + 64
     # row 2: the small tests, one mark per item in their own unit
     RY = 530
@@ -156,8 +154,8 @@ def checks():
     qy = RY + 58
     q = ''.join(f'<circle class="tl-q" cx="{8 + i * 20:.1f}" cy="{qy}" r="7"/>' for i in range(42) if i not in miss)
     qm = ''.join(f'<circle class="tl-qm" cx="{8 + i * 20:.1f}" cy="{qy}" r="7"/>' for i in sorted(miss))
-    s.append(f'<g{M("fade", 0, 420)}>{q}</g><g{M("fade", 1, 1000)}>{qm}</g>')
-    html += cap(0, qy + 30, '90.5%', 'find the right skill in the top 5', '4', '42', 'miss', 420, w=820)
+    s.append(f'<g{M("fade", 0, 420)}>{q}{qm}</g>')
+    html += cap(0, qy + 30, '90.5%', 'find the right skill in the top 5', '38', '42', 420, w=820)
     PX = 884
     html += f'<div class="lbl-eyebrow tl-eb" style="left:{PX}px;top:{RY}px"{M("fade", 0, 520)}>Every scanned page</div>'
     pg, py = '', RY + 40
@@ -169,7 +167,7 @@ def checks():
     html += (f'<div class="tl-cap" style="left:{PX}px;top:{qy + 30}px;width:728px"{M("rise", 0, 820)}>'
              f'<p><b>97.5%</b> of words read right</p></div>')
     html += (f'<div class="lbl-caption tl-foot" style="left:0;top:{H - 34}px"{M("fade", 0, 900)}>'
-             'One mark is one item. Five of 21 tests shown; all 21 are in the appendix.</div>')
+             'One mark is one item; a dimmer one didn’t pass. Five of 21 tests shown; all 21 are in the appendix.</div>')
     return stage(''.join(s), html, 'tl11')
 
 

@@ -670,8 +670,8 @@ def cites():
         y = 80 + k * 76
         R += [ic(icn, 980, y - 22, 26), tl(1024, y, _wrap(txt, 40), 'ax-l', 'start', 28)]
     o.append(g(R, extra='data-cascade="rise"'))
-    o.append(g([ln(980, 500, W, 500, 'ax-rule'), t(980, 560, '73%', 'ax-big-s'), t(1110, 545, 'of bad claims caught, 1% of good ones', 'ax-l'),
-                t(1110, 575, 'wrongly blocked. Target: 95% and 2%.', 'ax-l'), t(980, 630, 'The honest number, measured on our own test set.', 'ax-s')], step=3))
+    o.append(g([ln(980, 500, W, 500, 'ax-rule'), t(980, 560, '23%', 'ax-big-s'), t(1110, 545, 'of false claims caught when the wording varies,', 'ax-l'),
+                t(1110, 575, '0% of good ones blocked. Target: 95% and 2%.', 'ax-l'), t(980, 630, 'With plain wording, it catches 97 of 100 false prerequisite claims.', 'ax-s')], step=3))
     return stage(''.join(o))
 
 
@@ -949,7 +949,7 @@ def limits():
     cols = [('PLANNER', [('3', 'students in the run of|Adobe’s cases, all synthetic'), ('0', 'real students taught|and then tested')]),
             ('DATA', [('306 of 3,268', 'past-paper keys checked'), ('1,141', 'past papers with no exam year'), ('205 of 321', 'sources proprietary|or of unknown licence')]),
             ('ENGINE', [('0.539 vs 0.540', 'day-one picker vs chance'), ('0.551 vs 0.544', 'memory model vs a flat|guess, on public data'), ('1', 'public dataset behind the|predictor and review timing')]),
-            ('RUNTIME', [('15.2 s', 'slowest real turn,|past the 12 s cut-off'), ('73%', 'of bad claims caught;|the target is 95%'), ('0', 'load tests run'), ('~2 s', 'of quiet before a spoken reply')])]
+            ('RUNTIME', [('15.2 s', 'slowest real turn,|past the 12 s cut-off'), ('27 of 117', 'false claims caught when the|wording varies; target 95%'), ('0', 'load tests run'), ('~2 s', 'of quiet before a spoken reply')])]
     o, CW = [], 424
     for c, (name, items) in enumerate(cols):
         x = c * CW
@@ -1038,6 +1038,39 @@ def timemachine():
     return stage(''.join(o))
 
 
+# the claim check behind slide 18's 97 of 100 (topic order, demo column): the full check and the lighter one the demo runs, on the same sentences
+N_CLAIM = 'The full claim check caught 141 of 145 planted errors; the demo’s lighter check caught 112.'
+
+
+def claimcheck():
+    rows = [('Topic order', '“AR and MA models requires ARIMA and differencing.”', 100, 96, 97), ('Counts', 'a number the tools never returned', 15, 15, 15),
+            ('Courses', 'a topic placed in a course that doesn’t teach it', 15, 15, 0), ('Proof', '“mastered”, with nothing to back it', 15, 15, 0)]
+    cols = [(630, 'FULL CHECK, IN TESTING', 3), (1190, 'LIGHTER CHECK, IN THE DEMO', 4)]
+    o = [t(0, 22, 'FALSE SENTENCES WE PLANTED', 'lbl-eyebrow')] + [t(x, 22, name, 'lbl-eyebrow') for x, name, _ in cols]
+    y = 60
+    for row in rows:
+        name, eg, n = row[:3]
+        h = 116 if n > 25 else 84
+        mid = y + h / 2
+        o += [ln(0, y, W, y), t(0, mid - 6, name, 'ax-h3'), t(0, mid + 26, eg, 'ax-l')]
+        for x, _, k in cols:
+            lines = -(-n // 25)
+            y0 = mid - (lines - 1) * 9
+            o += [ci(x + 6 + i % 25 * 14, y0 + i // 25 * 18, 5, 'ax-fill-good' if i < row[k] else 'ax-fill-bad') for i in range(n)]
+            o.append(t(x + 372, mid + 9, f'{row[k]} of {n}', 'ax-h3'))
+        y += h
+    o.append(ln(0, y, W, y, 'ax-rule'))
+    for name, sub, a, b, c in [('False sentences caught', 'one dot each: green caught, red missed', '141 of 145', '112 of 145', 'ax-big-s'),
+                               ('Good sentences wrongly blocked', 'lower is better', '0 of 245', '1 of 245', 'ax-h3'),
+                               ('Harder set: mixed wording, loose names', 'false topic-order claims, never used for tuning', '112 of 117', '27 of 117', 'ax-h3')]:
+        h = 94 if c == 'ax-big-s' else 82
+        o += [t(0, y + h / 2 - 2, name, 'ax-h3'), t(0, y + h / 2 + 29, sub, 'ax-l'), t(630, y + h / 2 + 12, a, c), t(1190, y + h / 2 + 12, b, c)]
+        y += h
+        o.append(ln(0, y, W, y))
+    o.append(t(0, 738, 'We built every sentence from our own skill graph. None come from real chats.', 'ax-l'))
+    return stage(''.join(o))
+
+
 DATA_B = {T_A9: a9(), T_A10: a10(), T_A11: a11(), T_A12: a12(), T_A13: a13(), T_A14: a14(), T_A15: a15()}
 ENG_B = {T_A33: system(), T_A35: retrieval(), T_A36: graphsql(), T_A37: door(), T_A38: timecost(), T_A40: safety(),
          T_A42: limits(), T_A43: rollout(), T_A47: memory(), T_A48: voice(), T_A49: privacy(), T_A50: admin(), T_A51: timemachine()}
@@ -1050,5 +1083,6 @@ _new = lambda title, body: {'title': title, 'body': body, 'cls': 'appx apxa', 'a
 AFTER = {T_A15: [_new(N_PIPE, pipe())],
          T_A33: [_new(N_TURN, turn()), _new(N_CTX, context()), _new(N_TOOLS, tools())],
          T_A35: [_new(N_CITE, cites())],
-         T_A37: [_new(N_SCALE, scale())]}
+         T_A37: [_new(N_SCALE, scale())],
+         T_A51: [_new(N_CLAIM, claimcheck())]}
 SKIP = {T_A39, 'The whole system runs from one compose file.', T_A46}

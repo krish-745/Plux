@@ -27,7 +27,7 @@
   const root = document.documentElement;
   const slides = [...document.querySelectorAll('section.slide')];
   let cur = -1, step = 0, live = [], cutTimer = null, cutFn = null, buf = '', typedAt = 0;
-  const CHAPTERS = { s: 'A1', d: 'A9', m: 'A17', p: 'A21', e: 'A25', a: 'A44' };   // first slide of each appendix chapter: update if slides move
+  const CHAPTERS = { s: 'A1', d: 'A9', m: 'A17', p: 'A21', e: 'A25', a: 'A45' };   // first slide of each appendix chapter: update if slides move
 
   /* Entries fill BACKWARDS only: hidden during their delay, and gone once finished, so the element returns to its own CSS.
      (A finished translate:0 left behind turns the element into a containing block and re-anchors absolute children.) */
