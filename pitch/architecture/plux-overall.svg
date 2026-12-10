@@ -43,12 +43,10 @@
 <text x="1942.0" y="146.0" font-size="13.5" font-weight="500" fill="#456358" text-anchor="start">onnxruntime-web</text>
 <rect x="88.0" y="196.0" width="2222.0" height="400.0" rx="16" fill="#D3B9FF" fill-opacity="0.35" stroke="none" stroke-width="0"/>
 <text x="104.0" y="226.0" font-size="15" font-weight="800" fill="#083D26" text-anchor="start" letter-spacing="1.6">1 · ONE TURN</text>
-<text x="256.4" y="226.0" font-size="14.5" font-weight="400" fill="#456358" text-anchor="start">a typed or spoken message, start to finish</text>
 <rect x="88.0" y="624.0" width="2222.0" height="222.0" rx="16" fill="#F9D447" fill-opacity="0.35" stroke="none" stroke-width="0"/>
 <text x="104.0" y="654.0" font-size="15" font-weight="800" fill="#083D26" text-anchor="start" letter-spacing="1.6">2 · KNOWLEDGE &amp; DATA</text>
-<text x="104.0" y="680.0" font-size="14.5" font-weight="400" fill="#456358" text-anchor="start">one Postgres database with</text>
-<text x="104.0" y="699.1" font-size="14.5" font-weight="400" fill="#456358" text-anchor="start">pgvector</text>
-<rect x="88.0" y="878.0" width="2222.0" height="276.0" rx="16" fill="#BAFA15" fill-opacity="0.35" stroke="none" stroke-width="0"/>
+<rect x="88.0" y="878.0" width="2222.0" height="266.0" rx="16" fill="#BAFA15" fill-opacity="0.35" stroke="none" stroke-width="0"/>
+<text x="104.0" y="908.0" font-size="15" font-weight="800" fill="#083D28" text-anchor="start" letter-spacing="1.6">3 · CORE LOOP</text>
 <path d="M500.0 327.0 L554.0 327.0" fill="none" stroke="#083D26" stroke-width="2.3" stroke-linejoin="round"/>
 <path d="M547.2 331.2 L554.0 327.0 L547.2 322.8" fill="none" stroke="#083D26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M947.0 327.0 L1001.0 327.0" fill="none" stroke="#083D26" stroke-width="2.3" stroke-linejoin="round"/>
@@ -70,27 +68,20 @@
 <path d="M1690.2 758.2 L1697.0 754.0 L1690.2 749.8" fill="none" stroke="#083D26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M2018.0 754.0 L1973.0 754.0" fill="none" stroke="#083D26" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="7 6"/>
 <path d="M1979.8 758.2 L1973.0 754.0 L1979.8 749.8" fill="none" stroke="#083D26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M358.0 402.0 L358.0 949.0" fill="none" stroke="#083D26" stroke-width="2.4" stroke-linejoin="round"/>
-<path d="M362.2 942.2 L358.0 949.0 L353.8 942.2" fill="none" stroke="#083D26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M921.0 824.0 L921.0 949.0" fill="none" stroke="#083D26" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="7 6"/>
-<path d="M925.2 942.2 L921.0 949.0 L916.8 942.2" fill="none" stroke="#083D26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M380.0 1027.0 L425.0 1027.0" fill="none" stroke="#083D26" stroke-width="2.4" stroke-linejoin="round"/>
-<path d="M418.2 1031.2 L425.0 1027.0 L418.2 1022.8" fill="none" stroke="#083D26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M698.0 1027.0 L743.0 1027.0" fill="none" stroke="#083D26" stroke-width="2.4" stroke-linejoin="round"/>
-<path d="M736.2 1031.2 L743.0 1027.0 L736.2 1022.8" fill="none" stroke="#083D26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M1016.0 1027.0 L1061.0 1027.0" fill="none" stroke="#083D26" stroke-width="2.4" stroke-linejoin="round"/>
-<path d="M1054.2 1031.2 L1061.0 1027.0 L1054.2 1022.8" fill="none" stroke="#083D26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M1334.0 1027.0 L1379.0 1027.0" fill="none" stroke="#083D26" stroke-width="2.4" stroke-linejoin="round"/>
-<path d="M1372.2 1031.2 L1379.0 1027.0 L1372.2 1022.8" fill="none" stroke="#083D26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M1652.0 1027.0 L1697.0 1027.0" fill="none" stroke="#083D26" stroke-width="2.4" stroke-linejoin="round"/>
-<path d="M1690.2 1031.2 L1697.0 1027.0 L1690.2 1022.8" fill="none" stroke="#083D26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M1970.0 1027.0 L2015.0 1027.0" fill="none" stroke="#083D26" stroke-width="2.4" stroke-linejoin="round"/>
-<path d="M2008.2 1031.2 L2015.0 1027.0 L2008.2 1022.8" fill="none" stroke="#083D26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M2153.0 1102.0 L2153.0 1122.0 Q2153.0 1132.0 2143.0 1132.0 L320.0 1132.0 Q310.0 1132.0 310.0 1122.0 L310.0 1105.0" fill="none" stroke="#083D26" stroke-width="2.4" stroke-linejoin="round"/>
-<path d="M314.2 1111.8 L310.0 1105.0 L305.8 1111.8" fill="none" stroke="#083D26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="98.0" y="890.0" width="2202.0" height="40.0" rx="9" fill="#BAFA15" stroke="#083D26" stroke-width="1.25"/>
-<text x="114.0" y="917.0" font-size="15" font-weight="800" fill="#083D27" text-anchor="start" letter-spacing="1.6">3 · CORE LOOP</text>
-<text x="280.0" y="917.0" font-size="16" font-weight="600" fill="#083D27" text-anchor="start">personalise → practise → grade → update scores → adapt the plan → repeat  ·  no model inside the loop</text>
+<path d="M358.0 402.0 L358.0 939.0" fill="none" stroke="#083D26" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M362.2 932.2 L358.0 939.0 L353.8 932.2" fill="none" stroke="#083D26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M921.0 824.0 L921.0 939.0" fill="none" stroke="#083D26" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M925.2 932.2 L921.0 939.0 L916.8 932.2" fill="none" stroke="#083D26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M500.0 1017.0 L554.0 1017.0" fill="none" stroke="#083D26" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M547.2 1021.2 L554.0 1017.0 L547.2 1012.8" fill="none" stroke="#083D26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M947.0 1017.0 L1001.0 1017.0" fill="none" stroke="#083D26" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M994.2 1021.2 L1001.0 1017.0 L994.2 1012.8" fill="none" stroke="#083D26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1394.0 1017.0 L1448.0 1017.0" fill="none" stroke="#083D26" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M1441.2 1021.2 L1448.0 1017.0 L1441.2 1012.8" fill="none" stroke="#083D26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1841.0 1017.0 L1895.0 1017.0" fill="none" stroke="#083D26" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M1888.2 1021.2 L1895.0 1017.0 L1888.2 1012.8" fill="none" stroke="#083D26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2093.0 1092.0 L2093.0 1112.0 Q2093.0 1122.0 2083.0 1122.0 L320.0 1122.0 Q310.0 1122.0 310.0 1112.0 L310.0 1095.0" fill="none" stroke="#083D26" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M314.2 1101.8 L310.0 1095.0 L305.8 1101.8" fill="none" stroke="#083D26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="76.0" y="184.0" width="2246.0" height="674.0" rx="20" fill="none" stroke="#C2410C" stroke-width="2" stroke-dasharray="9 7"/>
 <rect x="110.0" y="252.0" width="390.0" height="150.0" rx="12" fill="#83CFEA" stroke="#083D26" stroke-width="1.25"/>
 <text x="124.0" y="285.0" font-size="20" font-weight="600" fill="#083D26" text-anchor="start">Student</text>
@@ -171,60 +162,44 @@
 <text x="2032.0" y="785.8" font-size="15" font-weight="400" fill="#083D26" text-anchor="start">files</text>
 <rect x="2234.0" y="664.0" width="40.0" height="40.0" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
 <g transform="translate(2241.2 671.2) scale(1.067)" fill="none" stroke="#083D26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8l4 4v15H6z"/><path d="M14 2.5v4h4M9 12h6M9 16h6"/></g>
-<rect x="110.0" y="952.0" width="270.0" height="150.0" rx="12" fill="#83CFEA" stroke="#083D26" stroke-width="1.25"/>
-<text x="124.0" y="985.0" font-size="20" font-weight="600" fill="#083D26" text-anchor="start">Student Answers</text>
-<text x="124.0" y="1014.2" font-size="15" font-weight="400" fill="#083D26" text-anchor="start">A check, a review or a</text>
-<text x="124.0" y="1034.0" font-size="15" font-weight="400" fill="#083D26" text-anchor="start">rapid-fire question</text>
-<rect x="326.0" y="932.0" width="40.0" height="40.0" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
-<g transform="translate(333.2 939.2) scale(1.067)" fill="none" stroke="#083D26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></g>
-<rect x="428.0" y="952.0" width="270.0" height="150.0" rx="12" fill="#A6E3BC" stroke="#083D26" stroke-width="1.25"/>
-<text x="442.0" y="985.0" font-size="20" font-weight="600" fill="#083D26" text-anchor="start">Grade Answer</text>
-<text x="442.0" y="1014.2" font-size="15" font-weight="400" fill="#083D26" text-anchor="start">Code grades against stored</text>
-<text x="442.0" y="1034.0" font-size="15" font-weight="400" fill="#083D26" text-anchor="start">answers; hints and speed noted</text>
-<rect x="442.0" y="1072.0" width="64.4" height="20.0" rx="6" fill="#FFFFFF" stroke="#083D26" stroke-width="1"/>
-<text x="474.2" y="1086.5" font-size="11.5" font-weight="700" fill="#083D26" text-anchor="middle" letter-spacing="0.6">MASTERY</text>
-<rect x="644.0" y="932.0" width="40.0" height="40.0" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
-<g transform="translate(651.2 939.2) scale(1.067)" fill="none" stroke="#083D26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9"/></g>
-<rect x="746.0" y="952.0" width="270.0" height="150.0" rx="12" fill="#BAFA15" stroke="#083D26" stroke-width="1.25"/>
-<text x="760.0" y="985.0" font-size="20" font-weight="600" fill="#083D26" text-anchor="start">Update Scores</text>
-<text x="760.0" y="1014.2" font-size="15" font-weight="400" fill="#083D26" text-anchor="start">Skill score per student (B1PL)</text>
-<text x="760.0" y="1034.0" font-size="15" font-weight="400" fill="#083D26" text-anchor="start">and next review (FSRS-7)</text>
-<rect x="760.0" y="1072.0" width="64.4" height="20.0" rx="6" fill="#FFFFFF" stroke="#083D26" stroke-width="1"/>
-<text x="792.2" y="1086.5" font-size="11.5" font-weight="700" fill="#083D26" text-anchor="middle" letter-spacing="0.6">MASTERY</text>
-<rect x="962.0" y="932.0" width="40.0" height="40.0" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
-<g transform="translate(969.2 939.2) scale(1.067)" fill="none" stroke="#083D26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></g>
-<rect x="1064.0" y="952.0" width="270.0" height="150.0" rx="12" fill="#BAFA15" stroke="#083D26" stroke-width="1.25"/>
-<text x="1078.0" y="985.0" font-size="20" font-weight="600" fill="#083D26" text-anchor="start">Practice Evidence</text>
-<text x="1078.0" y="1014.2" font-size="15" font-weight="400" fill="#083D26" text-anchor="start">Time spent and paced practice</text>
-<text x="1078.0" y="1034.0" font-size="15" font-weight="400" fill="#083D26" text-anchor="start">recorded</text>
-<rect x="1078.0" y="1072.0" width="100.4" height="20.0" rx="6" fill="#FFFFFF" stroke="#083D26" stroke-width="1"/>
-<text x="1128.2" y="1086.5" font-size="11.5" font-weight="700" fill="#083D26" text-anchor="middle" letter-spacing="0.6">ADAPTABILITY</text>
-<rect x="1280.0" y="932.0" width="40.0" height="40.0" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
-<g transform="translate(1287.2 939.2) scale(1.067)" fill="none" stroke="#083D26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5L4.5 14H11l-1 7.5L19.5 10H13z"/></g>
-<rect x="1382.0" y="952.0" width="270.0" height="150.0" rx="12" fill="#BAFA15" stroke="#083D26" stroke-width="1.25"/>
-<text x="1396.0" y="985.0" font-size="20" font-weight="600" fill="#083D26" text-anchor="start">Weekly Planner</text>
-<text x="1396.0" y="1014.2" font-size="15" font-weight="400" fill="#083D26" text-anchor="start">Week presets, semester by</text>
-<text x="1396.0" y="1034.0" font-size="15" font-weight="400" fill="#083D26" text-anchor="start">CP-SAT; changes as proposals</text>
-<rect x="1396.0" y="1072.0" width="100.4" height="20.0" rx="6" fill="#FFFFFF" stroke="#083D26" stroke-width="1"/>
-<text x="1446.2" y="1086.5" font-size="11.5" font-weight="700" fill="#083D26" text-anchor="middle" letter-spacing="0.6">ADAPTABILITY</text>
-<rect x="1598.0" y="932.0" width="40.0" height="40.0" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
-<text x="1618.0" y="956.6" font-size="12.8" font-weight="800" fill="#083D26" text-anchor="middle">CP</text>
-<rect x="1700.0" y="952.0" width="270.0" height="150.0" rx="12" fill="#A6E3BC" stroke="#083D26" stroke-width="1.25"/>
-<text x="1714.0" y="985.0" font-size="20" font-weight="600" fill="#083D26" text-anchor="start">verify_plan</text>
-<text x="1714.0" y="1014.2" font-size="15" font-weight="400" fill="#083D26" text-anchor="start">Independent check; an invalid</text>
-<text x="1714.0" y="1034.0" font-size="15" font-weight="400" fill="#083D26" text-anchor="start">plan is never saved</text>
-<rect x="1714.0" y="1072.0" width="100.4" height="20.0" rx="6" fill="#FFFFFF" stroke="#083D26" stroke-width="1"/>
-<text x="1764.2" y="1086.5" font-size="11.5" font-weight="700" fill="#083D26" text-anchor="middle" letter-spacing="0.6">ADAPTABILITY</text>
-<rect x="1916.0" y="932.0" width="40.0" height="40.0" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
-<g transform="translate(1923.2 939.2) scale(1.067)" fill="none" stroke="#083D26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8 3v6c0 5-3.4 8.8-8 10.5C7.4 20.3 4 16.5 4 11.5v-6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></g>
-<rect x="2018.0" y="952.0" width="270.0" height="150.0" rx="12" fill="#83CFEA" stroke="#083D26" stroke-width="1.25"/>
-<text x="2032.0" y="985.0" font-size="20" font-weight="600" fill="#083D26" text-anchor="start">Today View</text>
-<text x="2032.0" y="1014.2" font-size="15" font-weight="400" fill="#083D26" text-anchor="start">Next checks and reviews; every</text>
-<text x="2032.0" y="1034.0" font-size="15" font-weight="400" fill="#083D26" text-anchor="start">plan kept, one-tap undo</text>
-<rect x="2234.0" y="932.0" width="40.0" height="40.0" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
-<g transform="translate(2241.2 939.2) scale(1.067)" fill="none" stroke="#083D26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></g>
-<rect x="76.0" y="1182.0" width="2246.0" height="58.0" rx="14" fill="#FFFFFF" stroke="#C2410C" stroke-width="2" stroke-dasharray="9 7"/>
-<g transform="translate(96.0 1197.0) scale(1.167)" fill="none" stroke="#C2410C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17a8 8 0 1116 0"/><path d="M12 17l4-6"/></g>
-<text x="136.0" y="1219.0" font-size="15" font-weight="800" fill="#C2410C" text-anchor="start" letter-spacing="1.6">SCALE &amp; COST</text>
-<text x="280.0" y="1219.0" font-size="16" font-weight="500" fill="#083D26" text-anchor="start">The dashed frame wraps every call above: limited Postgres connection slots · six caches · circuit breaker on the model · cost measured per turn · runs from one Docker Compose file</text>
+<rect x="110.0" y="942.0" width="390.0" height="150.0" rx="12" fill="#83CFEA" stroke="#083D26" stroke-width="1.25"/>
+<text x="124.0" y="975.0" font-size="20" font-weight="600" fill="#083D26" text-anchor="start">Student Answers</text>
+<text x="124.0" y="1004.2" font-size="15" font-weight="400" fill="#083D26" text-anchor="start">A check, a review or a rapid-fire question</text>
+<rect x="446.0" y="922.0" width="40.0" height="40.0" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<g transform="translate(453.2 929.2) scale(1.067)" fill="none" stroke="#083D26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></g>
+<rect x="557.0" y="942.0" width="390.0" height="150.0" rx="12" fill="#BAFA15" stroke="#083D26" stroke-width="1.25"/>
+<text x="571.0" y="975.0" font-size="20" font-weight="600" fill="#083D26" text-anchor="start">Grade &amp; Update Scores</text>
+<text x="571.0" y="1004.2" font-size="15" font-weight="400" fill="#083D26" text-anchor="start">Code grades against stored answers, then</text>
+<text x="571.0" y="1024.0" font-size="15" font-weight="400" fill="#083D26" text-anchor="start">updates the skill score (B1PL) and next</text>
+<text x="571.0" y="1043.8" font-size="15" font-weight="400" fill="#083D26" text-anchor="start">review (FSRS-7)</text>
+<rect x="571.0" y="1062.0" width="64.4" height="20.0" rx="6" fill="#FFFFFF" stroke="#083D26" stroke-width="1"/>
+<text x="603.2" y="1076.5" font-size="11.5" font-weight="700" fill="#083D26" text-anchor="middle" letter-spacing="0.6">MASTERY</text>
+<rect x="893.0" y="922.0" width="40.0" height="40.0" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<g transform="translate(900.2 929.2) scale(1.067)" fill="none" stroke="#083D26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></g>
+<rect x="1004.0" y="942.0" width="390.0" height="150.0" rx="12" fill="#BAFA15" stroke="#083D26" stroke-width="1.25"/>
+<text x="1018.0" y="975.0" font-size="20" font-weight="600" fill="#083D26" text-anchor="start">Practice Evidence</text>
+<text x="1018.0" y="1004.2" font-size="15" font-weight="400" fill="#083D26" text-anchor="start">Time spent and paced practice recorded</text>
+<rect x="1018.0" y="1062.0" width="100.4" height="20.0" rx="6" fill="#FFFFFF" stroke="#083D26" stroke-width="1"/>
+<text x="1068.2" y="1076.5" font-size="11.5" font-weight="700" fill="#083D26" text-anchor="middle" letter-spacing="0.6">ADAPTABILITY</text>
+<rect x="1340.0" y="922.0" width="40.0" height="40.0" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<g transform="translate(1347.2 929.2) scale(1.067)" fill="none" stroke="#083D26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5L4.5 14H11l-1 7.5L19.5 10H13z"/></g>
+<rect x="1451.0" y="942.0" width="390.0" height="150.0" rx="12" fill="#BAFA15" stroke="#083D26" stroke-width="1.25"/>
+<text x="1465.0" y="975.0" font-size="20" font-weight="600" fill="#083D26" text-anchor="start">Weekly Planner</text>
+<text x="1465.0" y="1004.2" font-size="15" font-weight="400" fill="#083D26" text-anchor="start">Week presets, semester by CP-SAT; verify_plan</text>
+<text x="1465.0" y="1024.0" font-size="15" font-weight="400" fill="#083D26" text-anchor="start">rejects any invalid plan; changes go out as</text>
+<text x="1465.0" y="1043.8" font-size="15" font-weight="400" fill="#083D26" text-anchor="start">proposals</text>
+<rect x="1465.0" y="1062.0" width="100.4" height="20.0" rx="6" fill="#FFFFFF" stroke="#083D26" stroke-width="1"/>
+<text x="1515.2" y="1076.5" font-size="11.5" font-weight="700" fill="#083D26" text-anchor="middle" letter-spacing="0.6">ADAPTABILITY</text>
+<rect x="1787.0" y="922.0" width="40.0" height="40.0" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<text x="1807.0" y="946.6" font-size="12.8" font-weight="800" fill="#083D26" text-anchor="middle">CP</text>
+<rect x="1898.0" y="942.0" width="390.0" height="150.0" rx="12" fill="#83CFEA" stroke="#083D26" stroke-width="1.25"/>
+<text x="1912.0" y="975.0" font-size="20" font-weight="600" fill="#083D26" text-anchor="start">Today View</text>
+<text x="1912.0" y="1004.2" font-size="15" font-weight="400" fill="#083D26" text-anchor="start">Next checks and reviews; every plan kept,</text>
+<text x="1912.0" y="1024.0" font-size="15" font-weight="400" fill="#083D26" text-anchor="start">one-tap undo</text>
+<rect x="2234.0" y="922.0" width="40.0" height="40.0" rx="10" fill="#FFFFFF" stroke="#083D26" stroke-width="1.25"/>
+<g transform="translate(2241.2 929.2) scale(1.067)" fill="none" stroke="#083D26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></g>
+<rect x="76.0" y="1172.0" width="2246.0" height="58.0" rx="14" fill="#FFFFFF" stroke="#C2410C" stroke-width="2" stroke-dasharray="9 7"/>
+<g transform="translate(96.0 1187.0) scale(1.167)" fill="none" stroke="#C2410C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17a8 8 0 1116 0"/><path d="M12 17l4-6"/></g>
+<text x="136.0" y="1209.0" font-size="15" font-weight="800" fill="#C2410C" text-anchor="start" letter-spacing="1.6">SCALE &amp; COST</text>
+<text x="280.0" y="1209.0" font-size="16" font-weight="500" fill="#083D26" text-anchor="start">The dashed frame wraps every call above: limited Postgres connection slots · six caches · circuit breaker on the model · cost measured per turn · runs from one Docker Compose file</text>
 <text x="76.0" y="1300.0" font-size="15" font-weight="400" fill="#456358" text-anchor="start">Solid arrows: the turn and the loop.  Dashed: read-only or seeded inputs.  Tags show which engine owns each loop step.</text></svg></g></svg>

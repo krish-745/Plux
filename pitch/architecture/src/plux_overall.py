@@ -49,8 +49,7 @@ def draw_body(S, top=196, CH=150, ts=20, bs=15):
     RD, DH = L2Y + 60, CH - 10
     L2H = RD + DH + 22 - L2Y
     L3Y = L2Y + L2H + 32
-    BAR = L3Y + 12
-    RL = BAR + 62
+    RL = L3Y + 64
     LB = RL + CH + 30                                 # loop-back line
     L3H = LB + 22 - L3Y
     am = CH / 2                                       # arrow height inside a card
@@ -58,14 +57,11 @@ def draw_body(S, top=196, CH=150, ts=20, bs=15):
     def layer(y, h, fill, label, sub, stack=False):
         S.zone(cx(0) - 22, y, 7 * P - 4, h, fill)
         S.text(cx(0) - 6, y + 30, label, 15, 800, INK, ls=1.6)
-        if stack:  # subtitle under the label, inside the empty first column
-            S.para(cx(0) - 6, y + 56, sub, 220, 14.5, 400, MUTED)
-        else:
-            S.text(cx(0) - 6 + len(label) * 11.2 + 18, y + 30, sub, 14.5, 400, MUTED)
 
     layer(L1Y, L1H, PURPLE, "1 · ONE TURN", "a typed or spoken message, start to finish")
     layer(L2Y, L2H, YELLOW, "2 · KNOWLEDGE & DATA", "one Postgres database with pgvector", stack=True)
     S.zone(cx(0) - 22, L3Y, 7 * P - 4, L3H, LIME)
+    S.text(cx(0) - 6, L3Y + 30, "3 · CORE LOOP", 15, 800, "#083D28", ls=1.6)   # left of every arrow that enters
 
     # ---- arrows (drawn under the cards)
     mid = lambda i: cx(i) + CW / 2  # noqa: E731
@@ -83,15 +79,9 @@ def draw_body(S, top=196, CH=150, ts=20, bs=15):
     S.route([(cx(6), RD + DH / 2), (cx(5) + CW + 3, RD + DH / 2)], sw=2.2, dash=True)     # seed -> KG
     S.route([(cx(0) + 248, R1 + CH), (cx(0) + 248, RL - 3)], sw=2.4)                      # student answers a check
     S.route([(mid(2) + 40, RD + DH), (mid(2) + 40, RL - 3)], sw=2.4, dash=True)           # profile priors -> scores
-    for i in range(6):
-        S.route([(cx(i) + CW, RL + am), (cx(i + 1) - 3, RL + am)], sw=2.4)
-    S.route([(mid(6), RL + CH), (mid(6), LB), (cx(0) + 200, LB), (cx(0) + 200, RL + CH + 3)], sw=2.4)
-
-    # ---- core loop bar (drawn over the arrows that pass beneath it)
-    S.rect(cx(0) - 12, BAR, 7 * P - 24, 40, LIME, INK, rx=9)
-    S.text(cx(0) + 4, BAR + 27, "3 · CORE LOOP", 15, 800, "#083D27", ls=1.6)
-    S.text(cx(0) + 170, BAR + 27, "personalise → practise → grade → update scores → adapt the plan → repeat  ·  "
-           "no model inside the loop", 16, 600, "#083D27")
+    for i in range(4):
+        S.route([(tx(i) + TW, RL + am), (tx(i + 1) - 3, RL + am)], sw=2.4)
+    S.route([(tx(4) + TW / 2, RL + CH), (tx(4) + TW / 2, LB), (tx(0) + 200, LB), (tx(0) + 200, RL + CH + 3)], sw=2.4)
 
     # ---- scale frame around layers 1 and 2
     S.rect(cx(0) - 34, L1Y - 12, 7 * P + 20, L2Y + L2H - L1Y + 24, "none", "#C2410C", rx=20, sw=2, dash="9 7")
@@ -112,14 +102,12 @@ def draw_body(S, top=196, CH=150, ts=20, bs=15):
     c(5, RD, "Knowledge Graph", "L1 course → L2 topic → L3 skill → notes, questions", YELLOW, "graph", DH)
     c(6, RD, "Course Seed", "Notes, questions and graph edges loaded from checked seed files", PURPLE, "doc", DH)
     L = [("Student Answers", "A check, a review or a rapid-fire question", BLUE, "user", None),
-         ("Grade Answer", "Code grades against stored answers; hints and speed noted", GREEN, "check", "MASTERY"),
-         ("Update Scores", "Skill score per student (B1PL) and next review (FSRS-7)", LIME, "target", "MASTERY"),
+         ("Grade & Update Scores", "Code grades against stored answers, then updates the skill score (B1PL) and next review (FSRS-7)", LIME, "target", "MASTERY"),
          ("Practice Evidence", "Time spent and paced practice recorded", LIME, "bolt", "ADAPTABILITY"),
-         ("Weekly Planner", "Week presets, semester by CP-SAT; changes as proposals", LIME, "t:CP", "ADAPTABILITY"),
-         ("verify_plan", "Independent check; an invalid plan is never saved", GREEN, "shield", "ADAPTABILITY"),
+         ("Weekly Planner", "Week presets, semester by CP-SAT; verify_plan rejects any invalid plan; changes go out as proposals", LIME, "t:CP", "ADAPTABILITY"),
          ("Today View", "Next checks and reviews; every plan kept, one-tap undo", BLUE, "eye", None)]
     for i, (tt, b, f, ic, tag) in enumerate(L):
-        c(i, RL, tt, b, f, ic, tag=tag)
+        S.card(tx(i), RL, TW, tt, b, f, CH, ic, None, tsize=ts, bsize=bs, tag=tag)
     return L1Y - 12, L3Y + L3H                        # top of the frame, bottom of the loop
 
 
@@ -170,7 +158,7 @@ def deck_rect(m):
 
 def deck_theme(s):
     s = re.sub(r"<rect [^>]*/>", deck_rect, s)
-    for a, b in [('fill="#FFFFFE"', f'fill="{D["ground"]}"'), ('fill="#083D27"', f'fill="{D["ground"]}"'),
+    for a, b in [('fill="#FFFFFE"', f'fill="{D["ground"]}"'), ('fill="#083D27"', f'fill="{D["ground"]}"'), ('fill="#083D28"', f'fill="{D["accent"]}"'),
                  (f'fill="{INK}"', f'fill="{D["ink"]}"'), (f'stroke="{INK}"', f'stroke="{D["line"]}"'),
                  (f'fill="{MUTED}"', f'fill="{D["ink2"]}"'), (f'fill="{LIME}"', f'fill="{D["accent"]}"'),
                  ('#C2410C', D["mute"]), ('fill="#000000"', f'fill="{D["ink"]}"')]:
@@ -251,9 +239,9 @@ def tokenise(svg):
 S2 = Sheet()
 top, bot = draw_body(S2, top=30, CH=160, ts=22, bs=16.5)
 x0, x1 = cx(0) - 34, cx(0) - 34 + 7 * P + 20
-lab = "SCALE & COST  ·  the dashed frame wraps every call: connection slots, six caches, a breaker, cost per turn"
-S2.rect(x1 - len(lab) * 8.6 - 40, top - 15, len(lab) * 8.6 + 24, 30, "#0E2A1D", "#C2410C", rx=8, sw=1.5)
-S2.text(x1 - 28, top + 5, lab, 15, 700, "#C2410C", "end", ls=0.4)
+lab = "SCALE & COST"
+S2.rect(x1 - len(lab) * 12 - 44, top - 17, len(lab) * 12 + 28, 34, "#0E2A1D", "#C2410C", rx=8, sw=1.5)
+S2.text(x1 - 30, top + 6, lab, 15, 800, "#C2410C", "end", ls=1.6)
 k = min(1696 / (x1 - x0), 750 / (bot - top + 22))
 ox = (1696 - (x1 - x0) * k) / 2
 frag = tokenise(deck_theme(S2.svg()))
