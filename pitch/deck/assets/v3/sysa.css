@@ -242,3 +242,6 @@ html.present .sysa .sheaf3 .hq3.m-shown { animation: sysa-write 800ms cubic-bezi
 .sysa .cl-pill b { font-size: 24px; font-weight: 720; color: var(--ink); letter-spacing: -0.005em; }
 .sysa .cl-mascot { height: 32px; width: auto; display: block; }
 .sysa .cl-l { padding-bottom: 0; }
+/* audit 11 Dec: "About 90%" and "Contact hours" stay on one line */
+.cl-v b, .sysa .a8-chk em { white-space: nowrap; }
+.cl-v b small { font-size: .5em; font-weight: 640; letter-spacing: 0; margin-right: .2em; }

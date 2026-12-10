@@ -209,8 +209,8 @@ def star(cx, cy, r, cls='star'):
 
 
 MEASURES = [  # name, what it counts, evidence so far, built?
-    ('Proofs that hold', 'proven skills still right on the next fresh check', '9 in 10 right on questions they’d never seen', True),
-    ('Plans that fit', 'plans valid against every rule and the student’s hours', '100% of 169 plans follow every rule', True),
+    ('Proofs that hold', 'proven skills still right on the next fresh check', 'About 90% right on questions they’d never seen (public DBE-KT22 data)', True),
+    ('Plans that fit', 'plans valid against every institute rule', '100% of 169 synthetic test plans follow every rule', True),
     ('Plans kept', 'weeks the student finished the one next step', 'Measured once students use it', False),
 ]
 
@@ -297,10 +297,10 @@ def _close():
     """Closing slide, left to right: the north star in words (left), splitting into its three measures (right), each
     with its number today and the real part of Plux behind it. Last beat, bottom-left: Plux hands over to the demo."""
     dots = ''.join(f'<i class="{"on" if k < 9 else ""}"></i>' for k in range(10))
-    chk = '<span class="a8-chk">' + ''.join(f'<em>{t}</em>' for t in ('Credits', 'Prerequisites', 'Slots', 'Free hours')) + '</span>'
-    rows = [('Proofs that hold', '9 in 10', f'<div class="a8-dots">{dots}</div>', 'proven skills still right on questions they’d never seen',
+    chk = '<span class="a8-chk">' + ''.join(f'<em>{t}</em>' for t in ('Credits', 'Prerequisites', 'Slots', 'Contact hours')) + '</span>'
+    rows = [('Proofs that hold', '<small>About</small>90%', f'<div class="a8-dots">{dots}</div>', 'right on questions they’d never seen after a proof, public DBE-KT22 data, 1,261 students',
              '<img class="cl-card" src="assets/ui/cards/recursion-proven@2x.png" alt="">', True),
-            ('Plans that fit', '100%', '<div class="a8-bar"><b></b></div>', 'of 169 plans follow every rule and the student’s hours', chk, True),
+            ('Plans that fit', '100%', '<div class="a8-bar"><b></b></div>', 'of 169 synthetic test plans follow every institute rule, including the contact-hour cap', chk, True),
             ('Plans kept', 'Next', '<div class="a8-bar dev"><b></b></div>', 'weeks a student finishes their next step. Measured once Plux is in use.',
              '<img class="cl-today" src="assets/ui/today_time@2x.png" alt="">', False)]
     rr = ''.join(f'<div class="cl-r{"" if b else " dev"}" data-m="rise" data-d="{620 + i * 110}"><div class="cl-o">{o}</div>'
@@ -330,12 +330,12 @@ def _north():
     vis = [f'<div class="a8-dots" data-m="place" data-d="520">{dots}</div>',
            '<div class="a8-bar" data-m="grow" data-d="600"><b></b></div>',
            '<div class="a8-bar dev"><b></b></div>']
-    big = ['9 in 10', '100%', 'Next']
-    cap = ['proven skills still right on questions they’d never seen',
-           'of 169 plans follow every rule and the student’s hours',
+    big = ['About 90%', '100%', 'Next']
+    cap = ['right on questions they’d never seen after a proof, public DBE-KT22 data, 1,261 students',
+           'of 169 synthetic test plans follow every institute rule, including the contact-hour cap',
            'weeks a student finishes the one next step. Measured once students use it.']
     feed_img = ['<img src="assets/ui/cards/recursion-proven@2x.png" alt="" style="height:132px">',
-                '<span class="a8-chk">' + ''.join(f'<em>{t}</em>' for t in ('Credits', 'Prerequisites', 'Slots', 'Free hours')) + '</span>',
+                '<span class="a8-chk">' + ''.join(f'<em>{t}</em>' for t in ('Credits', 'Prerequisites', 'Slots', 'Contact hours')) + '</span>',
                 '<img src="assets/ui/today_time@2x.png" alt="" style="width:330px">']
     feed = [('The proof rule', 'Two clean passes, then one unseen question, alone.'),
             ('The planner and its checker', 'Every institute rule first, then the free hours.'),
