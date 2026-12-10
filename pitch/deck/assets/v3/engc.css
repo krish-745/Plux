@@ -134,3 +134,5 @@
 .engc .ec-delta { font-size: 30px; font-weight: 760; fill: var(--good); letter-spacing: -0.01em; }
 .engc .ec-drop3 .ec-why { font-size: 22px; fill: var(--ink-2); }
 .engc .ec-drop3 [data-m="grow-y"] { transform-box: fill-box; transform-origin: 50% 100%; }
+.engc .ec-pulse { fill: var(--ink); opacity: .38; }
+.engc .ec-pulse-a { fill: var(--accent); opacity: .6; }

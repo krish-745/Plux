@@ -10,7 +10,7 @@ W, H = 1696, 750
 T15 = 'We dropped our own first ideas after testing them on real data.'
 T16 = 'Plux plans within every rule, then splits the free time.'
 T18 = 'The agent proposes, code checks, and the student decides.'
-T_SYS = 'One door to the model, one database, and code everywhere else.'
+T_SYS = 'One machine runs it all. Only one call ever leaves it.'
 
 FB = 'style="transform-box:fill-box;transform-origin:center"'          # scale/place from the object's own centre
 FB_L = 'style="transform-box:fill-box;transform-origin:0 50%"'         # grow from the left edge
@@ -500,8 +500,33 @@ def arch():
            + g(b, step=1, m='draw')
            + g(mine, step=2, m='draw') + g(c, step=2, m='draw', d='200') + g(loop_nodes, step=2, extra='data-cascade="rise"')
            + g(d, step=3, m='draw') + g(door, step=3, m='mark', d='500', extra=FB)
-           + g(outl, step=3, m='draw', d='700') + g(prov, step=3, m='fade', d='900') + g(key, m='fade', d='300'))
+           + g(outl, step=3, m='draw', d='700') + g(prov, step=3, m='fade', d='900') + g(key, m='fade', d='300')
+           + g(current(), step=4, m='fade'))
     return stage(svg, 'ec-arch')
+
+
+def current():
+    """The live current: dots run along every path of slide 19 once the build has landed (ink = code, amber = the
+    student's answer and the one call to the model)."""
+    paths = [  # (path, amber?, seconds, dots)
+        ('M300 125 H 1110', 0, 3.2, 2),                                                   # the turn
+        ('M680 111 C 680 70, 700 60, 740 60 H 1502', 1, 2.6, 1),                          # out through the door
+        ('M680 210 V 368', 0, 1.6, 1),                                                    # agent -> memory
+        ('M680 210 V 284 Q680 300 696 300 H 804 Q820 300 820 316 V 368', 0, 2.0, 1),      # agent -> graph search
+        ('M550 368 V 180', 0, 1.6, 1),                                                    # profile -> context
+        ('M836 370 C 870 328, 950 328, 984 370', 0, 1.4, 1),                              # search walks the graph
+        ('M1164 370 C 1130 328, 1050 328, 1016 370', 0, 1.4, 1),                          # seed fills the graph
+        ('M300 210 V 560 Q300 600 340 600 H 386', 1, 2.2, 1),                             # the student's answer
+        ('M400 600 H 1202 a58 58 0 0 1 58 58 a58 58 0 0 1 -58 58 H 358 a58 58 0 0 1 -58 -58 a58 58 0 0 1 58 -58 Z',
+         0, 6.0, 2),                                                                      # the core loop
+    ]
+    out = []
+    for d, amber, dur, n in paths:
+        dur *= 2.2                                    # slow and quiet: a hint of current, not traffic
+        for k in range(n):
+            out.append(f'<circle class="ec-pulse{"-a" if amber else ""}" r="3.2">'
+                       f'<animateMotion dur="{dur:.1f}s" begin="{-k * dur / n:.2f}s" repeatCount="indefinite" path="{d}"/></circle>')
+    return out
 
 
 AFTER = {T18: [{'title': T_SYS, 'body': arch(), 'track': 'Engineering', 'cls': 'engc'}]}

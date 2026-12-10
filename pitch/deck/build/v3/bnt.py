@@ -1,5 +1,5 @@
 """v3 lane bnt: the bento run. One bento per part of the product, then one for Plux itself.
-Order in the main deck (after 'One door to the model…'): Personalisation · Mastery · Data · Engineering (slide 20,
+Order in the main deck (after 'One machine runs it all…'): Personalisation · Mastery · Data · Engineering (slide 20,
 moved here from nowb) · Product · Design · Plux. One grid system (6 columns × 4 rows, 18px gaps, matte stock tiles),
 one hero tile per bento, every other tile = one fact + one picture of it. Real product UI only as clean 2× element
 captures (assets/ui, assets/v3/bnt), shown at or below their CSS size, never stretched. Numbers: deck facts only.
@@ -10,7 +10,7 @@ import samples as SMP
 
 D = Path(__file__).resolve().parents[2]
 
-T_SYS = 'One door to the model, one database, and code everywhere else.'
+T_SYS = 'One machine runs it all. Only one call ever leaves it.'
 T_ENG = 'One laptop, half a cent a turn, the same plan every time.'
 T_PER = 'Every plan starts from the student’s own record, goal and week.'
 T_MAS = 'A skill is proven by a fresh check, and the proof is kept fresh.'
