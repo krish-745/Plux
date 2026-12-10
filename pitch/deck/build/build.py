@@ -562,10 +562,19 @@ if (!matchMedia('print').matches && !matchMedia('(prefers-reduced-motion: reduce
 # Algorithms: every core-loop algorithm shipped and tried, with its maths (build/algo_slides.py)
 import algo_slides
 algo_slides.build(ap, tile, table, statrow)
+# How the weekly plan is built, end to end (build/week_slides.py); MOVES below puts them with the planner
+import week_slides
+week_slides.build(ap, tile, table)
 
 # appendix chapters: students, north star, data, mastery, planner, engineering, algorithms. Lanes insert slides near
 # their old neighbours; this move puts the planner's time split back with the planner. Matched by h1 text.
-MOVES = [('Tonight’s 240 minutes: 198 for coursework, 42 for the goal.', 'Adobe’s 8 cases, case by case, and why 6 were refused.')]
+_W = week_slides.TITLES   # the weekly plan, one run: overview → split rule → split example → topics → packing → days
+MOVES = [(_W[0], 'Adobe’s 8 cases, case by case, and why 6 were refused.'),
+         ('How a week is split between coursework and the goal.', _W[0]),
+         ('Tonight’s 240 minutes: 198 for coursework, 42 for the goal.', 'How a week is split between coursework and the goal.'),
+         (_W[1], 'Tonight’s 240 minutes: 198 for coursework, 42 for the goal.'),
+         (_W[2], _W[1]),
+         (_W[3], _W[2])]
 def _h1(sl):
     m = re.search(r'<h1>(.*?)</h1>', sl, re.S); return m.group(1) if m else None
 for _t, _after in MOVES:
