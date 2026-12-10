@@ -705,7 +705,11 @@ def graphsql():
           mx(520, 250, 340, 80, tex(r'\text{weight} = \frac{1}{\text{steps out}}', True), 28, '', 'start'),
           t(520, 190, 'needs first, 2 steps out,', 'ax-s'), t(520, 216, 'never looping back', 'ax-s')]
     o.append(g(W1, step=1))
-    B = [t(520, 700, 'One store means one backup, one transaction to forget a student, and one place for vectors.', 'lbl-caption')]
+    B = [t(520, 470, 'SAME 30 QUESTIONS, BOTH 30 OF 30 RIGHT · TIME PER WALK', 'lbl-eyebrow')]
+    for k, (lab, ms, c) in enumerate((('Plain SQL in Postgres', 0.7, 'ax-bar-acc'), ('A graph database', 23.8, 'ax-bar'))):
+        y = 510 + k * 80
+        B += [t(520, y + 26, lab, 'ax-h4'), r(840, y + 4, max(700 * ms / 23.8, 8), 32, c, 6, FBL + ' data-m="grow"'), t(840 + max(700 * ms / 23.8, 8) + 14, y + 30, f'{ms:g} ms', 'ax-num-s' + (' ax-acc' if k == 0 else ''))]
+    B.append(t(520, 700, 'One store means one backup, one transaction to forget a student, and one place for vectors.', 'lbl-caption'))
     o.append(g(B, step=2))
     return stage(''.join(o))
 
@@ -1046,5 +1050,5 @@ _new = lambda title, body: {'title': title, 'body': body, 'cls': 'appx apxa', 'a
 AFTER = {T_A15: [_new(N_PIPE, pipe())],
          T_A33: [_new(N_TURN, turn()), _new(N_CTX, context()), _new(N_TOOLS, tools())],
          T_A35: [_new(N_CITE, cites())],
-         }
+         T_A37: [_new(N_SCALE, scale())]}
 SKIP = {T_A39, 'The whole system runs from one compose file.', T_A46}

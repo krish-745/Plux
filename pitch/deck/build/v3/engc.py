@@ -339,9 +339,11 @@ def ledger():
         ('A hand-over rule helps the picker', '14 of 299,566', 'answers it ever fired on', 'The ability model alone'),
         ('Re-guess difficulty every night', '0.475 vs 0.440', 'the reset erased the day’s learning', 'Anchor the whole bank'),
         ('The old picker predicts better', '0.4402 vs 0.4291', 'once a leak in two-skill questions was fixed', 'Ours, and a test pins the fix'),
+        ('A graph needs a graph database', '23.8 ms vs 0.7 ms', 'both answered 30 of 30', 'Recursive SQL in Postgres'),
+        ('Store full-size embeddings', '¼ the storage', 'same note recall at 768 dims as at 3,072', '768 dimensions'),
     ]
     bx, mx, sx = 0, 560, 1290
-    y0, dy = 150, 140
+    y0, dy = 136, 100
     s = [txt(bx, 40, 'WE BELIEVED', 'ec-caps'), txt(mx, 40, 'WE MEASURED', 'ec-caps'), txt(sx, 40, 'WE SHIP', 'ec-caps')]
     lines = []
     for i, (bel, num, what, ship) in enumerate(rows):
