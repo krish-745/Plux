@@ -576,7 +576,8 @@ def s_rules():
     o += g(dot(cx, yb + 30, 12, 'f-acc') + t(cx, yb + 74, 'one plan', 'a-lab a-acc', 'middle'), M('mark', step=1))
     html += words(['<strong>Then it picks the best plan:</strong> the most goal coverage, then earlier semesters, then course code. Ties break the same way every run.',
                    '<strong>When nothing fits,</strong> it drops the fewest of the student’s own picks. It never bends an institute rule.',
-                   '<strong>35 students</strong> went from a relaxed plan to a fully valid one when we switched to this planner.'],
+                   '<strong>35 students</strong> went from a relaxed plan to a fully valid one when we switched to this planner.',
+                   '<strong>169 of 169</strong> synthetic test plans pass the checker, each solved in 1.6 s or less. It checks credits, contact hours, prerequisites, offerings, slots, CGPA, permissions and backlogs.'],
                   1340, 120, 350, 'sm', M('rise', step=1))
     return stage(o, html)
 
@@ -645,6 +646,7 @@ def s_minutes():
                + f'<rect x="{x + c * 2.8}" y="{ky + 16}" width="{(100 - c) * 2.8}" height="20" rx="2" class="f-ink"/>' + t(x, ky + 64, f'{c} coursework · {100 - c} goal', 'a-xs a-num'), M('rise', step=3, d=60 * k))
     html += box(x0 + 100 * sc + 60, 70, 300, 'Required work and due reviews go in first. A course session that also serves the goal counts once.', 'ab-cap')
     html += box(x0 + 100 * sc + 60, 230, 300, 'Illustrative student, synthetic inputs.', 'ab-cap')
+    html += box(x0 + 100 * sc + 60, 290, 300, 'The goal starts at 40% on a normal day. Signals move time to coursework; only Goal Sprint moves it back.', 'ab-cap')
     return stage(o, html)
 
 
@@ -776,7 +778,8 @@ def s_target():
                + (f'<path d="M{x + 290} {oy + 30} h30" class="s-ink2" marker-end="url(#ab-tip)"/>' if k < 3 else ''), M('in-l', step=2, d=80 * k))
     html += words(['Seven in ten is hard enough to learn from, and easy enough to keep going.',
                    'Inside the band, Plux picks the least-answered question, so new questions get calibrated.',
-                   'A review tests memory, not the edge of ability: a 70% question fails 3 in 10 even for someone who remembers.'], x0, 430, 820, 'sm', M('rise', step=2))
+                   'A review tests memory, not the edge of ability: a 70% question fails 3 in 10 even for someone who remembers.',
+                   '70% is our design choice, not fitted to data. We haven’t yet measured how often students actually get 7 in 10 right.'], x0, 430, 820, 'sm', M('rise', step=2))
     html += texm(['#practice: inside the band first',
                   r'\text{in band: fewest answers, then } |p - 0.70|',
                   r'\text{none in band: } |p - 0.70|, \text{ then most information } I',
@@ -1194,10 +1197,10 @@ def s_seventeen():
             ('Finished the work', .711, 'bad', '7.1% · 87.9%')]
     o = t(40, 18, 'Share right on the next three new questions, after the badge', 'lbl-eyebrow') + t(1390, 18, 'Didn’t hold up · covered', 'lbl-eyebrow')
     o += dotplot(rows, .70, .91, 560, 1290, 52, 37, fmt='{:.3f}', ticks=(.70, .75, .80, .85, .90), note_x=1390)
-    return stage(o)
+    return stage(o, box(1390, 700, 320, 'DBE-KT22: one public databases course, 1,261 students. Their logs replayed, not our students.', 'ab-cap'))
 
 
-put('Seventeen ways to decide “proven”, on 1,261 real students: ours holds up best.', s_seventeen(), title='Seventeen “proven” rules on real students: ours holds up best.')
+put('Seventeen ways to decide “proven”, on 1,261 real students: ours holds up best.', s_seventeen(), title='Seventeen “proven” rules on real students’ logs: ours holds up best.')
 
 
 def s_toy():

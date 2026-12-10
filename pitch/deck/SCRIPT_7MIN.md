@@ -43,7 +43,7 @@ The rules behind it are in PRESENTING.md.
 | 25 | One laptop, half a rupee a turn, the same plan every time. | 5:31–5:37 | S2 | half a rupee |
 | 26 | Four places to work: Today, the plan, Arena and the notebook. | 5:37–5:42 | S2 |  |
 | 27 | Plux teaches out loud, asks before changes, and points to a person when it matters. | 5:42–5:47 | S2 |  |
-| 28 | Every student knows their next step and can prove they’re getting there. | 5:47–6:11 | S1 | nine in ten |
+| 28 | Every student knows their next step and can prove they’re getting there. | 5:47–6:11 | S1 | about 90% |
 | 29 | Plux plans the week, proves each skill and explains every change. | 6:11–6:23 | S1 |  |
 | 30 | Thank you. | 6:23–6:26 | S1 |  |
 
@@ -289,9 +289,9 @@ The rules behind it are in PRESENTING.md.
 
 **On screen:** The north star, and its three measures.
 
-**Say:** So, back to Sunday night. This is what we want: every student knows their next step, and can prove they’re getting there. Part of it we can show today: nine in ten proofs still hold on questions the student has never seen. Whether students keep their plans, we’ll know once they use it.
+**Say:** So, back to Sunday night. This is what we want: every student knows their next step, and can prove they’re getting there. Part of it we can show today: after a proof, students got about 90% of new questions right. That’s on a public databases course with 1,261 students. Whether students keep their plans, we’ll know once they use it.
 
-**Land:** nine in ten
+**Land:** about 90%
 
 **Do:** Say the north star slowly. It’s the third time; it should sound like the first.
 
@@ -334,6 +334,6 @@ Suggestions only. The script works on the current slides, but these would make t
 ## What changed from the last draft
 
 - It opens on one student’s Sunday-night plan breaking, and closes by going back to it.
-- About five data numbers are spoken in seven minutes, each made human (“two out of three”, “less than half as many”, “half a rupee”, “nine in ten”, “six times, Plux said no”). The rest stay on the slides.
+- About five data numbers are spoken in seven minutes, each made human (“two out of three”, “less than half as many”, “half a rupee”, “about 90%”, “six times, Plux said no”). The rest stay on the slides.
 - No list the slide already shows is read out. Titles are not read either, except the last line on slide 29, which is said on purpose as the contribution.
 - The demo is not walked through. The close only invites it.
