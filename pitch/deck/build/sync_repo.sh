@@ -16,7 +16,7 @@ if [[ -n "$SYNC_PULL" ]]; then git pull --rebase origin presentation; fi
 mkdir -p pitch/feedback/applied .claude/skills
 rsync -a --delete --exclude '__pycache__' --exclude '.DS_Store' --exclude 'deck_overview.png' --exclude 'review_live' \
   --exclude 'build/package_src' --exclude 'build/figs_src/img' --exclude 'build/figs_src/out' --exclude 'build/figs_src/figs' \
-  --exclude 'build/figs_src/**/*.pdf' --exclude 'build/figs_src/*.pdf' --exclude '*.log' --exclude 'Plux_5709.pdf' --exclude 'HANDOFF.md' --exclude '_*.html' \
+  --exclude 'build/figs_src/**/*.pdf' --exclude 'build/figs_src/*.pdf' --exclude '*.log' --exclude 'Plux_5709.pdf' --exclude 'HANDOFF.md' --exclude 'deck_v2.html' --exclude '_*.html' \
   "$DECK/" pitch/deck/
 cp "$DECK/build/package_src/CLAUDE.md" pitch/CLAUDE.md
 cp "$DECK/build/package_src/README_repo.md" pitch/README.md

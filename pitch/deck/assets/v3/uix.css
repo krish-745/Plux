@@ -1,0 +1,31 @@
+/* v3 Lane E (uix): real product elements on the desk, pinned. Token colours only (assets/v3/tokens.css). */
+.uix .ux-st { position: relative; width: 1696px; height: 750px; flex: none; margin: auto 0; }
+.uix .ux-el { position: absolute; display: block; height: auto; filter: drop-shadow(0 22px 34px var(--ground)); }
+.uix .ux-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.uix .ux-lead { fill: none; stroke: var(--ink-3); stroke-width: 2; stroke-dasharray: 1 8; stroke-linecap: round; }
+.uix .ux-knot { fill: var(--accent); stroke: var(--ground); stroke-width: 5; }
+.uix .ux-lab { position: absolute; width: 560px; }
+.uix .ux-w { font-size: 32px; font-weight: 640; line-height: 1.2; color: var(--ink); letter-spacing: -0.01em; text-wrap: balance; }
+.uix .ux-e { font-size: 22px; line-height: 1.35; color: var(--ink-2); margin-top: 8px; text-wrap: balance; }
+.uix .ux-lab.l { width: 440px; }
+.uix .ux-foot { position: absolute; left: 1110px; top: 690px; width: 586px; font-size: 22px; line-height: 1.35; color: var(--ink-2); }
+.uix .ux-foot b { color: var(--ink); font-weight: 640; }
+
+/* 14 · Arena */
+.uix .ux-goals { position: absolute; left: 520px; top: 0; right: 0; display: flex; gap: 28px; align-items: flex-start; }
+.uix .ux-goal { margin: 0; flex: 1; display: flex; flex-direction: column; gap: 14px; }
+.uix .ux-goal figcaption { display: flex; flex-direction: column; gap: 4px; padding-left: 14px; border-left: 3px solid var(--accent); }
+.uix .ux-goal figcaption b { font-size: 27px; font-weight: 680; color: var(--ink); letter-spacing: -0.01em; }
+.uix .ux-goal figcaption span { font-size: 20px; color: var(--ink-2); }
+.uix .ux-goal img { display: block; width: auto; max-width: 100%; align-self: flex-start; }
+.uix .ux-cap { position: absolute; left: 520px; bottom: 112px; font-size: 26px; font-weight: 600; color: var(--ink-2); }
+
+/* 9 · Transcript: two windows onto the same real review */
+.uix .ux-tr { display: flex; gap: 72px; justify-content: center; align-items: flex-start; }
+.uix .ux-grp { display: flex; flex-direction: column; gap: 22px; }
+.uix .ux-gh { display: flex; flex-direction: column; gap: 6px; padding-left: 14px; border-left: 3px solid var(--accent); }
+.uix .ux-gh b { font-size: 30px; font-weight: 660; color: var(--ink); letter-spacing: -0.01em; }
+.uix .ux-gh span { font-size: 21px; color: var(--ink-2); }
+.uix .ux-part { position: relative; overflow: hidden; flex: none; filter: drop-shadow(0 22px 34px var(--ground)); }
+.uix .ux-part img { position: absolute; left: 0; height: auto; display: block; }
+.uix .ux-tr .ux-foot { left: 0; right: 0; top: auto; bottom: 0; width: auto; text-align: left; padding-left: 0; position: absolute; }

@@ -1,6 +1,7 @@
 /* The product's own sky (prototype/frontend/src/base/Sky.tsx), run behind every slide.
    Shader source is copied unchanged; only the driver is new: one WebGL canvas renders, each slide shows a copy.
-   Eras use the product's palettes (palettes.ts): Then = Chalkboard, Now = Walnut and beige, Next = Blue cloud.
+   Eras use the product's palettes (palettes.ts): Then = Chalkboard, Now = Walnut and beige, Next = Darkroom: near-black,
+   lit only by the product's ASCII toner in paper light, as if the future is still developing (Develop.tsx). No dawn.
    A slide near the end of its era carries the next era's sky in from the right edge (--pull 0..1).
    Live in the browser (only the slide on screen moves); one still frame per slide when printed. */
 (function () {
@@ -9,9 +10,10 @@
   const PAL = {
     then: ['#08130f', '#143128', '#2e6b55', '#aad9bd'],
     now: ['#120e0a', '#2e241a', '#6a5540', '#e6d8c0'],
-    next: ['#0e1a26', '#254b63', '#c58260', '#f5d0a9']
+    next: ['#0b0a09', '#121110', '#2b2825', '#efe8da'],
+    appx: ['#15110d', '#16120e', '#1b1611', '#5e5040']
   };
-  const ERA_DIAL = { next: { crest: 0.88, TH: 0.34, scale: 0.36 } };
+  const ERA_DIAL = { next: { crest: 0.5, TH: 0.5, scale: 0.4, warp: 0.6 }, appx: { crest: 0.35, TH: 0.62, scale: 0.5 } };
   const BASE_DIAL = { scale: 0.42, warp: 0.5, wind: 0.4, speed: 0.22, noise: 0.012, crest: 0.72, TH: 0.4 };
   function glyphAtlas() {
     const c = document.createElement('canvas'); c.width = TILE_W * RAMP.length; c.height = TILE_H;
@@ -91,7 +93,7 @@ c+=(h(gl_FragCoord.xy)-.5)*G;gl_FragColor=vec4(c,1.);}`;
   function paint(s, t, rt) {
     const cv = s.querySelector(':scope > canvas.sky'); if (!cv) return;
     const x = cv.getContext('2d');
-    render(s.dataset.era, t, rt); x.globalAlpha = 1; x.drawImage(gc, 0, 0);
+    render(s.classList.contains('appx') ? 'appx' : s.dataset.era, t, rt); x.globalAlpha = 1; x.drawImage(gc, 0, 0);   // appendix: the quiet desk
     const pull = parseFloat(s.style.getPropertyValue('--pull') || '0'), to = s.dataset.to;
     if (pull > 0 && to) {
       render(to, t, rt);

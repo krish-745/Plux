@@ -1,0 +1,162 @@
+/* v3 Lane A (sysa). Colours only from tokens.css. Every selector under .sysa. */
+
+/* ── shared: toner glyphs (the product's Develop, frozen part-way) ── */
+.sysa .toner text { fill: var(--ink-2); font-weight: 700; text-anchor: middle; font-feature-settings: 'tnum'; }
+
+/* ── 3 · the wiped board ── */
+.sysa .s3 { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
+.sysa .board3 { position: relative; margin-left: -40px; margin-top: -10px; overflow: visible; flex: none; }
+.sysa .board3 .pl { fill: none; stroke: var(--ink); stroke-width: 2.4; }
+.sysa .board3 .pl-h { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.sysa .board3 .pl-l { stroke: var(--ink-2); stroke-width: 2.2; stroke-linecap: round; }
+.sysa .board3 .pl-b { fill: none; stroke: var(--ink-2); stroke-width: 1.8; }
+.sysa .board3 .pl-t { fill: none; stroke: var(--good); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.sysa .board3 .ghost { opacity: 0.26; }
+.sysa .board3 .ghost2 { opacity: 0.1; }
+.sysa .board3 .ghost.clear { opacity: 0.1; } .sysa .board3 .ghost2.clear { opacity: 0; }
+.sysa .board3 .hw { font-family: 'Virgil', 'Allo', sans-serif; font-size: 26px; fill: var(--ink-2); }
+.sysa .board3 .swipe path { fill: var(--ink); }
+.sysa .board3 .swipe { opacity: 0.34; }
+.sysa .board3 .br { fill: none; stroke: var(--ink-3); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.sysa .board3 .hn { font-family: 'Virgil', 'Allo', sans-serif; font-size: 44px; fill: var(--ink-2); }
+.sysa .board3 .hn.big { font-size: 54px; fill: var(--ink); }
+.sysa .board3 .hq { font-family: 'Virgil', 'Allo', sans-serif; font-size: 76px; fill: var(--ink); }
+.sysa .s3-foot { margin-top: 56px; display: flex; align-items: flex-end; justify-content: space-between; gap: 80px; }
+.sysa .s3 .lab { font-size: 21px; color: var(--ink-3); font-weight: 560; letter-spacing: 0.01em; }
+.sysa .s3-int .s3-seq { font-size: 40px; margin-top: 10px; color: var(--ink-2); white-space: nowrap; }
+.sysa .s3-int .s3-seq b { color: var(--ink); font-weight: 400; }
+.sysa .s3-int .s3-seq i { font-style: normal; color: var(--ink-3); padding: 0 6px; }
+.sysa .s3-m { position: absolute; right: 26px; bottom: 0; opacity: 0.92; }
+.sysa .s3-who { padding-bottom: 6px; }
+.sysa .s3-m .chalk-mascot path, .sysa .s3-m .chalk-mascot circle, .sysa .s3-m .chalk-mascot ellipse, .sysa .s3-m .chalk-mascot rect { stroke: var(--ink); }
+
+/* ── 20 · three limits, three lines ── */
+.sysa .s20 { flex: 1; display: flex; align-items: center; }
+.sysa .lim { overflow: visible; }
+.sysa .lim .kick { font-size: 17px; font-weight: 760; letter-spacing: 0.14em; text-transform: uppercase; fill: var(--ink-3); }
+.sysa .lim .hd { font-size: 40px; font-weight: 760; letter-spacing: -0.015em; fill: var(--ink); }
+.sysa .lim .what { font-size: 21px; fill: var(--ink-3); }
+.sysa .lim .axis { stroke: var(--hair); stroke-width: 2; }
+.sysa .lim .end { font-size: 17px; fill: var(--ink-3); font-weight: 560; }
+.sysa .lim .yard { stroke: var(--mute); stroke-width: 4; stroke-linecap: round; }
+.sysa .lim .yl { font-size: 20px; fill: var(--ink-3); }
+.sysa .lim .ul { font-size: 22px; font-weight: 700; fill: var(--accent); }
+.sysa .lim .v { font-weight: 760; font-feature-settings: 'tnum'; }
+.sysa .lim .yl .v { fill: var(--ink-2); }
+.sysa .lim .us { fill: var(--accent); stroke: var(--ground); stroke-width: 5; paint-order: stroke; }
+.sysa .lim .fixline { stroke: var(--ink-2); stroke-width: 2.2; stroke-dasharray: 2 9; stroke-linecap: round; fill: none; }
+.sysa .lim .fixhead { stroke: var(--ink-2); stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.sysa .lim .fk { font-size: 15px; font-weight: 760; letter-spacing: 0.14em; text-transform: uppercase; fill: var(--ink-3); }
+.sysa .lim .ft { font-size: 27px; font-weight: 600; fill: var(--ink); }
+
+/* ── north star roll-up: 21 (closing) and A8 ── */
+.sysa.s21 { flex: 1; display: flex; align-items: center; justify-content: center; }
+.sysa .rollw { position: relative; width: 1696px; }
+.sysa .roll { display: block; overflow: visible; }
+.sysa .roll .ns { font-size: 66px; font-weight: 800; letter-spacing: -0.03em; fill: var(--ink); font-variation-settings: 'opsz' 32, 'ROND' 75; }
+.sysa .roll .star { fill: var(--ink); }
+.sysa .roll .nsm { font-size: 24px; fill: var(--ink-3); }
+.sysa .roll .nsk { font-size: 17px; font-weight: 760; letter-spacing: 0.14em; text-transform: uppercase; fill: var(--ink-3); }
+.sysa .roll .link { stroke: var(--ink-3); stroke-width: 2; fill: none; stroke-linecap: round; }
+.sysa .roll .link.dev { stroke-dasharray: 2 9; }
+.sysa .roll .link.up { stroke: var(--accent); opacity: 0.75; }
+.sysa .roll .mnode { fill: var(--ink); }
+.sysa .roll .mnode.dev { fill: var(--ground); stroke: var(--ink-2); stroke-width: 2; }
+.sysa .roll .mn { font-size: 38px; font-weight: 760; letter-spacing: -0.01em; fill: var(--ink); }
+.sysa .roll .mw { font-size: 22px; fill: var(--ink-3); }
+.sysa .roll .me { font-size: 22px; fill: var(--ink-2); font-feature-settings: 'tnum'; }
+.sysa .rollw.deep .roll .me { fill: var(--ink); font-weight: 560; }
+.sysa .ns-m { position: absolute; left: 50%; width: 140px; translate: -50% 0; }
+.sysa .roll .mn { font-size: 36px; }
+.sysa .roll .fdk { font-size: 26px; font-weight: 700; fill: var(--accent); }
+.sysa .roll .fd { font-size: 20px; fill: var(--ink-3); }
+.sysa .roll .link.feed { stroke: var(--accent); opacity: 0.6; }
+.sysa .roll .lvl { font-size: 16px; font-weight: 760; letter-spacing: 0.14em; text-transform: uppercase; fill: var(--ink-3); }
+.sysa .a8 { flex: 1; display: flex; align-items: center; }
+
+/* ── A2 · the same 92 students, sorted three ways ── */
+.sysa .a2 { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.sysa .who { overflow: visible; }
+.sysa .who .sq { fill: var(--ink-2); }
+.sysa .who .sq.mute { fill: var(--mute); opacity: 0.55; }
+.sysa .who .sq.hi { fill: var(--ink); } .sysa .who .sq.lo { fill: var(--ink-3); }
+.sysa .who .rl { font-size: 26px; font-weight: 760; fill: var(--ink); }
+.sysa .who .gn { font-size: 19px; fill: var(--ink-2); }
+.sysa .who .gn .gv { font-weight: 760; fill: var(--ink); font-feature-settings: 'tnum'; }
+.sysa .who .gn.m, .sysa .who .gn.m .gv { fill: var(--ink-3); }
+.sysa .who .tick { stroke: var(--hair); stroke-width: 1.5; }
+.sysa .a2-k { font-size: 20px; color: var(--ink-3); margin-top: 6px; padding-left: 250px; }
+
+/* ── motion (present mode only; every move ends on the static design above) ── */
+.sysa [data-m="mark"] { transform-box: fill-box; transform-origin: center; }
+/* Develop, played: a cover of toner cells clears in the product's order (develop_in in sysa.py) */
+.sysa .cover { display: none; }
+html.present .sysa .cover { display: inline; }
+.sysa .cover .cc rect { fill: var(--ground); }
+.sysa .cover .cc text { fill: var(--ink-2); font-weight: 700; text-anchor: middle; }
+html.present .sysa .fixg.m-shown .cc { animation: sysa-clear 170ms linear both; animation-delay: calc(var(--b, 0ms) + var(--t)); }
+@keyframes sysa-clear { from { opacity: 1; } to { opacity: 0; } }
+
+/* 3 · the plans as drawn, before the duster (present only), gone as the duster passes each one */
+.sysa .board3 .bf { opacity: 0; }
+html.present .sysa .board3 .bf { opacity: 1; }
+html.present .sysa .board3:has(.swipe.m-shown) .bf { animation: sysa-gone 220ms linear both; animation-delay: calc(var(--t) + 60ms); }
+@keyframes sysa-gone { from { opacity: 1; } to { opacity: 0; } }
+html.present .sysa .board3 .swipe.m-shown path { animation: sysa-sweep 760ms cubic-bezier(.65, 0, .35, 1) both; animation-delay: var(--t); }
+@keyframes sysa-sweep { from { clip-path: inset(-30% 100% -30% 0); } to { clip-path: inset(-30% -2% -30% 0); } }
+/* 3 · the words are written, left to right, like chalk */
+html.present .sysa .board3 .hq.m-shown { animation: sysa-write 800ms cubic-bezier(.45, 0, .55, 1) both; animation-delay: var(--t, 0ms); }
+@keyframes sysa-write { from { clip-path: inset(-30% 100% -30% -2%); } to { clip-path: inset(-30% -2% -30% -2%); } }
+
+/* 20 · Plux's dot sets off from the 'worse' end and stops where it measured; its value lands after */
+html.present .sysa .dotg.m-shown .us { animation: sysa-travel 820ms cubic-bezier(.16, 1, .3, 1) both; animation-delay: var(--b); }
+@keyframes sysa-travel { from { translate: var(--from) 0; } to { translate: 0 0; } }
+html.present .sysa .dotg.m-shown .ul { animation: sysa-pop 240ms linear both; animation-delay: calc(var(--b) + 640ms); }
+@keyframes sysa-pop { from { opacity: 0; } to { opacity: 1; } }
+
+/* ── 3 · the frayed sheaf (replaces the wiped board) ── */
+.sysa .sheaf3 { overflow: visible; flex: none; }
+.sysa .sheaf3 .st path { fill: none; stroke: var(--ink-3); stroke-width: 1.5; stroke-linecap: round; }
+.sysa .sheaf3 .st path.kp { stroke: var(--ink); stroke-width: 1.9; opacity: 1; }
+.sysa .sheaf3 .tl path { fill: none; stroke: var(--ink-3); stroke-width: 1.4; stroke-linecap: round; opacity: 0.75; }
+.sysa .sheaf3 .du circle { fill: var(--ink-3); opacity: 0.6; }
+.sysa .sheaf3 .hn { font-family: 'Virgil', 'Allo', sans-serif; font-size: 40px; fill: var(--ink-2); }
+.sysa .sheaf3 .hn.big { font-size: 58px; fill: var(--ink); }
+.sysa .s3-q { text-align: right; }
+.sysa .s3-qt { font-size: 50px; color: var(--ink); margin-bottom: 8px; }
+html.present .sysa .sheaf3 .sheaf.m-shown { animation: sysa-s3a 1500ms cubic-bezier(.3, 0, .2, 1) both; }
+@keyframes sysa-s3a { from { clip-path: inset(-30% 100% -30% -1%); } to { clip-path: inset(-30% 80% -30% -1%); } }
+html.present .sysa .sheaf3:has(.run.m-shown) .sheaf { animation: sysa-s3b 2100ms cubic-bezier(.45, 0, .35, 1) both; }
+@keyframes sysa-s3b { from { clip-path: inset(-30% 80% -30% -1%); } to { clip-path: inset(-30% -2% -30% -1%); } }
+
+/* ── 2 · three tracks, three cards off them ── */
+.sysa .s2 { flex: 1; display: flex; align-items: center; }
+.sysa .trk3 { overflow: visible; }
+.sysa .trk3 .trk path { stroke: var(--ink); stroke-width: 2.6; fill: none; stroke-linecap: round; }
+.sysa .trk3 .trk path.sl { stroke: var(--ink-2); stroke-width: 3.2; }
+.sysa .trk3 .sm { font-size: 16px; font-weight: 600; fill: var(--ink-3); letter-spacing: 0.02em; }
+.sysa .trk3 .you { fill: var(--ink); }
+.sysa .trk3 .hs, .sysa .tools4 .hs { font-family: 'Virgil', 'Allo', sans-serif; font-size: 28px; fill: var(--ink-2); }
+.sysa .trk3 .hs.nc { fill: var(--ink-3); font-size: 26px; }
+.sysa .trk3 .br3 { font-family: 'Virgil', 'Allo', sans-serif; font-size: 46px; fill: var(--ink); }
+.sysa .trk3 .id3 { font-size: 18px; font-weight: 560; fill: var(--ink-3); }
+.sysa .trk3 .wt { font-family: 'Virgil', 'Allo', sans-serif; font-size: 34px; fill: var(--ink); }
+.sysa .trk3 .veer path { fill: none; stroke: var(--ink-2); stroke-width: 2.6; stroke-linecap: round; }
+.sysa .trk3 .veer .vl { stroke-dasharray: 3 11; }
+html.present .sysa .trk3 .veer.m-shown { animation: sysa-sweep 900ms cubic-bezier(.3, 0, .3, 1) both; animation-delay: var(--t); }
+
+/* ── 4 · what the tools know ── */
+.sysa .s4 { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.sysa .tools4 { overflow: visible; }
+.sysa .tools4 .tc { fill: none; stroke: var(--ink-2); stroke-width: 2.4; }
+.sysa .tools4 .tn { font-family: 'Virgil', 'Allo', sans-serif; fill: var(--ink); }
+.sysa .tools4 .tv { font-size: 20px; font-weight: 600; fill: var(--ink-3); font-feature-settings: 'tnum'; }
+.sysa .tools4 .ic { fill: none; stroke: var(--ink); stroke-width: 3; }
+.sysa .tools4 .ik { font-size: 20px; font-weight: 700; fill: var(--ink-3); letter-spacing: 0.02em; }
+.sysa .tools4 .it { font-family: 'Virgil', 'Allo', sans-serif; font-size: 36px; fill: var(--ink); }
+.sysa .tools4 .gap path { fill: none; stroke: var(--ink-3); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.sysa .tools4 .gn4 { fill: var(--ink-3); }
+.sysa .s4-k { font-size: 18px; color: var(--ink-3); margin-top: 4px; }
+.sysa .sheaf3 .hq3 { font-family: 'Virgil', 'Allo', sans-serif; font-size: 52px; fill: var(--ink); }
+.sysa .sheaf3 .hw3 { font-family: 'Virgil', 'Allo', sans-serif; font-size: 24px; fill: var(--ink-3); }
+html.present .sysa .sheaf3 .hq3.m-shown { animation: sysa-write 800ms cubic-bezier(.45, 0, .55, 1) both; animation-delay: var(--t, 0ms); }

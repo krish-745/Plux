@@ -59,3 +59,21 @@ nodes, real objects). Pick the level that fits 3-second reading (usually l1–l3
 - Report: slide → form chosen → one line why; doubts; anything you need from another lane.
 
 Title dump: `python3 -c "import re;s=open('_<lane>.html').read();[print(m.group(1),'|',m.group(2)) for m in re.finditer(r'data-n=\"([^\"]+)\"[^>]*>.*?<h1>(.*?)</h1>',s)]"`
+
+## Motion (the user wants it now: tasteful, thoughtful, from the house motion doctrine)
+Runtime: `assets/v3/motion.js` (read its header). Press **P** in the deck (or open `deck.html?present`) to present.
+Seams between slides are handled for you (cut-the-curve LEFT; inverse zoom at era changes; add class `seam-up` via `CLS`
+for an elevation beat, `seam-pull` for an arrival). Inside a slide you only add attributes:
+- `data-step="N"` = held back until the presenter's Nth click (staged reveals are the default route: the speaker
+  paces the slide, the frame keeps gaining information). No data-step = arrives with the slide.
+- `data-m=` `rise` (default) · `words` (waterfall title/hero line) · `draw` (chalk/SVG strokes write themselves, labels land
+  after) · `grow`/`grow-y` (bars from their baseline) · `count` (a number ticks to its value) · `place` (a real object set
+  down on the desk) · `in-l` (rides the current in from the right) · `mark` (an amber ring/highlight lands with a little
+  overshoot) · `fade` (quiet: axes, hairlines only).
+- `data-d="ms"` delay. Use **300–750ms of stillness before a payoff** (the dramatic comma). `data-cascade="rise"` on a parent
+  = its children arrive as a wave (gaps shrink ×0.84).
+Laws: motion must MEAN something (cause → effect: the card walks through the gates, then becomes Proven; the dot
+travels to 0.636; the bar grows to its value). Every slide has at most ~3 beats. No idle loops, wobble, float, pulse or
+glow. No bounce/elastic. One direction per cascade. Similar elements share one motion. Print/PDF/PNG = final frame, so the
+static design must stand on its own. Verify: build, then `python3 /tmp/deckwork/motion_frames.py <html> <outdir> <prev slide n>`
+freezes the seam into that slide's first frames; for builds, open `?present#N` and step with →.

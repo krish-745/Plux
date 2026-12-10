@@ -166,6 +166,12 @@ Speakers: **S1** = Speaker 1, **S2** = Speaker 2. Times are cumulative. "Stage" 
   - "Plux knows two things a chatbot doesn't: your institute, and what you've actually shown you can do."
   - "A skill stays a sketch until you prove it. Then the plan moves." (point at the card)
 - **Source line:** Plan → Do → Prove → Adapt compresses the PS's six stages.
+- **Numbers on the four-speeds slide (data lead):** every answer 7 in 10 · every proof 9 in 10 · every week 40% · every semester 100% of 169 plans. No pace labels.
+- **If judges ask:**
+  - 7 in 10 is what we aim for when picking a question, not a test result.
+  - 9 in 10 is from past course data, not Plux users. It holds for databases and algebra; programming was about 7 in 10.
+  - 40% is the starting split on a normal day (the other 60% is coursework). It changes around exams and for each student.
+  - The 169 plans are for synthetic students.
 
 #### 7 · Onboarding reads your transcript · 2:00–2:25 · S2 · tracker: Personalisation · NEW
 - **Title:** Onboarding starts from your real transcript: the model reads it, code checks it, and you confirm it.

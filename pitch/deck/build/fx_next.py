@@ -5,8 +5,8 @@ import samples as SMP
 
 icon = SMP.icon
 
-# sky.js: the Next era uses the product's 'Exam dawn' palette (palettes.ts) with a higher crest and more glyphs.
-NEXT_SKY = {'palette': ['#0e1a26', '#254b63', '#c58260', '#f5d0a9'], 'crest': 0.88, 'TH': 0.34, 'scale': 0.36}
+# sky.js: the Next era is the v3 Darkroom (near-black, paper-light ASCII toner). The dawn is gone.
+NEXT_SKY = {'palette': ['#0b0a09', '#121110', '#2b2825', '#efe8da'], 'crest': 0.5, 'TH': 0.5, 'scale': 0.4}  # v3 darkroom, mirrors sky.js
 
 
 def pair(label_a, a, label_b, b, mx, fmt, lower_better=True):
@@ -53,3 +53,9 @@ CLOSE_BODY = ('<div class="nclose">'
               '<div class="nclose-f">Measured as readiness gained per student per week.</div></div></div>'
               '<div class="nclose-stats">' + ''.join(f'<div><div class="ncl-n">{n}</div><div class="ncl-c">{c}</div></div>' for n, c in STATS) + '</div>'
               '</div>')
+
+# v3 (Lane A): the closing slide is the north-star roll-up from build/v3/sysa.py (fixes.py reads CLOSE_BODY from here).
+try:
+    from v3.sysa import CLOSE_BODY  # noqa: F401,E402
+except Exception as _e:  # keep the old close if the lane is mid-edit
+    import sys as _s; print(f'fx_next: v3 close skipped: {_e}', file=_s.stderr)

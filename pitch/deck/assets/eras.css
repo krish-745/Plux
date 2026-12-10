@@ -7,18 +7,18 @@
 
 /* ── The ground is the product's own sky (sky.js), in the era's palette. No toner, no glass. ── */
 .slide { background: #120e0a; }
-.slide.era-then { background: #08130f; } .slide.era-next { background: #0a1020; }
+.slide.era-then { background: #08130f; } .slide.era-next { background: #0b0a09; }
 .slide > canvas.sky { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -3; pointer-events: none; }
 .slide::before { display: none; }
 .slide::after { background: linear-gradient(180deg, var(--era-ground) 0%, rgb(from var(--era-ground) r g b / 0.9) 30%, rgb(from var(--era-ground) r g b / 0.55) 62%, rgb(from var(--era-ground) r g b / 0.05) 100%); }
-.slide { --era-ground: #181410; } .slide.era-then { --era-ground: #18201c; } .slide.era-next { --era-ground: #10141f; }
+.slide { --era-ground: #181410; } .slide.era-then { --era-ground: #18201c; } .slide.era-next { --era-ground: #0d0c0b; }
 .era-then { --accent-era: #a6dcb6; color: #f1f4ea; }
-.era-next { --accent-era: #96c5f9; }
+.era-next { --accent-era: #efe8da; }   /* Next = light: paper toner, no dawn, no blue */
 /* tiles are the product's card stock (look-ascii.css): matte, lit rim, real shadow. Never frosted. */
 .tile:not(.amber):not(.board):not(.ghost):not(.bare) { border: 1px solid transparent; background: linear-gradient(var(--stock-up), var(--stock)) padding-box, var(--rim) border-box; box-shadow: var(--raised); -webkit-backdrop-filter: none; backdrop-filter: none; }
 .tile.bare { background: none; border: 0; box-shadow: none; padding: 0; }
 .era-then .tile:not(.board):not(.amber):not(.bare) { background: linear-gradient(#2d3731, #232c27) padding-box, var(--rim) border-box; }
-.era-next .tile:not(.board):not(.amber):not(.bare) { background: linear-gradient(#333333, #2b2b2a) padding-box, var(--rim) border-box; }
+.era-next .tile:not(.board):not(.amber):not(.bare) { background: linear-gradient(#24221f, #1c1a18) padding-box, var(--rim) border-box; }
 /* the era trail, bottom left: where we are in the story */
 .trail { display: flex; gap: 22px; font-size: 17px; font-weight: 640; color: rgb(244 241 236 / 0.3); }
 .trail i { font-style: normal; display: inline-flex; align-items: center; gap: 8px; }

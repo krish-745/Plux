@@ -1,0 +1,185 @@
+/* v3 Lane B (nowb): product story on the Walnut desk. Token colours only (assets/v3/tokens.css). */
+.nowb .nb-st { position: relative; width: 1696px; height: 750px; flex: none; margin: auto 0; }
+.nowb .nb-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; font-family: 'Allo', sans-serif; }
+.nowb .nb-tip { fill: none; stroke: context-stroke; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.nowb .nb-mascot .m-a { fill: var(--accent); }
+.nowb .nb-mascot .m-b { fill: var(--ground); }
+
+/* ── 6 · four speeds ── */
+.nowb .c-ans { --c: var(--accent); } .nowb .c-proof { --c: var(--good); }
+.nowb .c-week { --c: var(--ink); } .nowb .c-sem { --c: var(--ink-2); }
+.nowb .lp-hair { fill: none; stroke: var(--hair); stroke-width: 2; }
+.nowb .lp-sem-k { fill: var(--ink-2); stroke: var(--ground); stroke-width: 5; }
+.nowb .lp-week { stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
+.nowb .lp-proof { fill: var(--good); }
+.nowb .lp-ans { stroke: var(--accent); stroke-width: 2.2; stroke-linecap: round; }
+.nowb .lp-key { fill: var(--ink); filter: drop-shadow(0 18px 22px var(--ground)); }
+.nowb .lp-lead { stroke: var(--c); stroke-width: 2; stroke-dasharray: 1 8; stroke-linecap: round; opacity: .9; }
+.nowb .lp-knot { fill: var(--c); stroke: var(--ground); stroke-width: 5; }
+.nowb .lp-c { position: absolute; width: 400px; }
+.nowb .lp-c.l { text-align: right; }
+.nowb .lp-n { display: flex; align-items: baseline; gap: 12px; font-size: 27px; line-height: 40px; }
+.nowb .lp-c.l .lp-n { justify-content: flex-end; }
+.nowb .lp-n b { color: var(--c); font-weight: 720; }
+.nowb .lp-n span { color: var(--ink-3); font-size: 21px; font-weight: 600; }
+.nowb .lp-w { font-size: 32px; font-weight: 640; color: var(--ink); line-height: 1.18; margin-top: 8px; letter-spacing: -0.01em; text-wrap: balance; }
+.nowb .lp-e { font-size: 22px; color: var(--ink-2); line-height: 1.3; margin-top: 10px; text-wrap: balance; }
+.nowb .lp-key-note { position: absolute; right: 1264px; top: 30px; text-align: right; font-size: 19px; line-height: 1.4; color: var(--ink-3); }
+
+/* ── 12 · proof gates ── */
+.nowb .pg-walk { stroke: var(--ink-3); stroke-width: 2.5; stroke-dasharray: 2 10; stroke-linecap: round; }
+.nowb .pg-arch { fill: none; stroke: var(--ink-2); stroke-width: 3; stroke-linejoin: round; }
+.nowb .pg-sill { stroke: var(--ink-3); stroke-width: 3; stroke-linecap: round; }
+.nowb .pg-ic { color: var(--ink); }
+.nowb .pg-pass { fill: var(--good); stroke: var(--ground); stroke-width: 6; }
+.nowb .pg-pass-t { fill: none; stroke: var(--ground); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.nowb .pg-card { filter: drop-shadow(0 26px 30px var(--ground)); }
+.nowb .pg-card.dim { opacity: .92; }
+.nowb .pg-lab { position: absolute; width: 310px; text-align: center; }
+.nowb .pg-lab b { display: block; font-size: 30px; font-weight: 700; color: var(--ink); line-height: 1.2; letter-spacing: -0.01em; }
+.nowb .pg-lab span { display: block; font-size: 21px; color: var(--ink-2); margin-top: 10px; line-height: 1.3; }
+.nowb .pg-state { position: absolute; text-align: center; font-size: 24px; font-weight: 640; color: var(--ink-3); }
+.nowb .pg-state.on { color: var(--good); font-size: 28px; font-weight: 720; }
+
+/* ── 13 · predicts ── */
+.nowb .pd-k { position: absolute; left: 0; font-size: 28px; font-weight: 680; color: var(--ink); letter-spacing: -0.01em; }
+.nowb .pd-k span { color: var(--ink-3); font-weight: 560; }
+.nowb .pd-axis, .nowb .pd-row { stroke: var(--hair); stroke-width: 2; }
+.nowb .pd-tick { stroke: var(--ink-3); stroke-width: 2; }
+.nowb .pd-tl { fill: var(--ink-3); font-size: 20px; font-weight: 560; font-feature-settings: 'tnum'; }
+.nowb .pd-lead { stroke: var(--ink-3); stroke-width: 1.5; }
+.nowb .pd-lead.acc { stroke: var(--accent); }
+.nowb .pd-rl { fill: var(--ink-2); font-size: 23px; font-weight: 560; }
+.nowb .pd-rv { fill: var(--ink); font-weight: 700; font-feature-settings: 'tnum'; }
+.nowb .pd-us { fill: var(--accent); font-size: 30px; font-weight: 720; }
+.nowb .pd-usv { font-size: 40px; font-weight: 800; font-feature-settings: 'tnum'; }
+.nowb .pd-dot { stroke: var(--ground); stroke-width: 4; }
+.nowb .pd-dot.mute { fill: var(--mute); } .nowb .pd-dot.acc { fill: var(--accent); }
+.nowb .pd-sub { fill: var(--ink); font-size: 26px; font-weight: 640; }
+.nowb .pd-gain { stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
+.nowb .pd-tip { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.nowb .pd-bv { font-size: 24px; font-weight: 700; font-feature-settings: 'tnum'; }
+.nowb .pd-bv.mute { fill: var(--ink-2); } .nowb .pd-bv.acc { fill: var(--accent); }
+.nowb .pd-leg { fill: var(--ink-3); font-size: 19px; font-weight: 600; } .nowb .pd-leg.acc { fill: var(--accent); }
+
+/* ── 19 · bento: tiles are the product's matte card stock, each holding one drawn claim ── */
+.nowb .nb-bento { flex: 1; display: grid; gap: 18px; grid-template-columns: 540px 1fr 1fr; grid-template-rows: 1fr 1fr; min-height: 0; }
+.nowb .bt { background: var(--stock); border: 1px solid var(--stock-rim); box-shadow: var(--shadow); border-radius: 28px;
+  padding: 28px 32px 30px; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.nowb .bt-a { grid-row: 1 / 3; }
+.nowb .bt-b, .nowb .bt-c3 { grid-column: 2 / 4; }
+.nowb .bt-lap { margin: auto 0; }
+.nowb .bt-sub { font-size: 21px; font-weight: 600; color: var(--ink-3); margin: 0 0 4px; }
+.nowb .bt-lat { height: 118px; margin-bottom: 22px; }
+.nowb .cn-l { fill: var(--ink-3); font-size: 22px; font-weight: 600; }
+.nowb .bt-h { display: flex; align-items: center; gap: 12px; font-size: 24px; font-weight: 680; color: var(--ink-2); }
+.nowb .bt-h .ic { color: var(--ink-2); }
+.nowb .bt-v { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 14px 0; }
+.nowb .bt-svg { width: 100%; height: 100%; overflow: visible; font-family: 'Allo', sans-serif; }
+.nowb .bt-c { font-size: 25px; font-weight: 600; color: var(--ink); line-height: 1.25; text-wrap: balance; }
+.nowb .bt-gpu { display: flex; align-items: center; gap: 12px; color: var(--ink-3); font-size: 24px; margin: 0 0 22px; }
+.nowb .bt-gpu s { color: var(--ink-2); font-weight: 700; text-decoration-color: var(--bad); text-decoration-thickness: 3px; }
+.nowb .lt-lid { fill: var(--ground); stroke: var(--ink-3); stroke-width: 2; }
+.nowb .lt-scr { fill: var(--ground); stroke: var(--hair); stroke-width: 1.5; }
+.nowb .lt-base { fill: var(--stock); stroke: var(--ink-3); stroke-width: 2; }
+.nowb .lt-cmd { fill: var(--ink); font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 19px; }
+.nowb .lt-line { fill: var(--ink-2); font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 18px; }
+.nowb .lt-ok { fill: none; stroke: var(--good); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.nowb .cn-rim { fill: none; stroke: var(--accent); stroke-width: 4; } .nowb .cn-rim:not(.big) { stroke-width: 2; }
+.nowb .cn-half { fill: var(--accent); }
+.nowb .cn-op { fill: var(--ink-3); font-size: 56px; font-weight: 500; }
+.nowb .cn-sum { fill: var(--ink); font-size: 84px; font-weight: 780; letter-spacing: -0.03em; font-feature-settings: 'tnum'; }
+.nowb .bc-l { fill: var(--ink-3); font-size: 18px; font-weight: 600; }
+.nowb .bc-b { fill: var(--ink); }
+.nowb .lt-ax { stroke: var(--hair); stroke-width: 6; stroke-linecap: round; }
+.nowb .lt-tk { fill: var(--ink-3); font-size: 16px; font-feature-settings: 'tnum'; }
+.nowb .lt-mk { stroke: var(--ink-2); stroke-width: 3; stroke-linecap: round; } .nowb .lt-mk.dim { stroke: var(--mute); }
+.nowb .lt-ml { fill: var(--ink-2); font-size: 18px; font-weight: 640; } .nowb .lt-ml.dim { fill: var(--ink-3); }
+.nowb .lt-avg { fill: var(--ink); stroke: var(--stock); stroke-width: 4; }
+.nowb .lt-avgl { fill: var(--ink); font-size: 30px; font-weight: 760; }
+
+/* ── motion (assets/v3/motion.js). SVG actors scale and move about their own box. Bespoke moves below play only in
+   present mode once their step is shown; their last frame is the static design. ── */
+.nowb svg [data-m] { transform-box: fill-box; transform-origin: 50% 50%; }
+.nowb { --ez-walk: cubic-bezier(.65, 0, .35, 1); --ez-expo: cubic-bezier(.16, 1, .3, 1); }
+/* 12 · the token of the card walks the gates; only the newest token shows */
+.nowb .pg-chip { display: none; }
+html.present .nowb .pg-chip.m-shown { display: inline; filter: drop-shadow(0 8px 10px var(--ground)); }
+html.present .nowb .pg-chip.k1.m-shown { animation: nb-k1 760ms var(--ez-walk) both; }
+html.present .nowb .pg-chip.k2.m-shown { animation: nb-k2 760ms var(--ez-walk) both; }
+html.present .nowb .pg-chip.k3.m-shown { animation: nb-k3 2100ms linear both; }
+html.present .nowb .nb-proof:has(.pg-chip.k2.m-shown) .pg-chip.k1,
+html.present .nowb .nb-proof:has(.pg-chip.k3.m-shown) .pg-chip.k2 { display: none; }
+@keyframes nb-k1 { from { translate: 0 0; } to { translate: 290px 0; } }
+@keyframes nb-k2 { from { translate: 290px 0; } to { translate: 620px 0; } }
+@keyframes nb-k3 { 0% { translate: 620px 0; animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
+  36% { translate: 950px 0; } 68% { translate: 950px 0; animation-timing-function: cubic-bezier(.55, 0, .7, .4); }
+  88% { filter: drop-shadow(0 8px 10px var(--ground)) opacity(1); }
+  100% { translate: 1225px 0; filter: drop-shadow(0 8px 10px var(--ground)) opacity(0); } }
+/* 13 · the Plux dot travels from the coin flip; badge lines are pulled left with the amber dot on their head */
+html.present .nowb .pd-plux.m-shown { animation: nb-from 1100ms var(--ez-expo) 420ms both; }
+html.present .nowb .pd-head.m-shown { animation: nb-from 900ms var(--ez-expo) var(--dl) both; }
+html.present .nowb .pd-gain.m-shown { stroke-dasharray: 1 1; animation: nb-pull 900ms var(--ez-expo) var(--dl) both; }
+@keyframes nb-from { from { translate: var(--from) 0; } to { translate: 0 0; } }
+@keyframes nb-pull { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+/* bento · runs 2 and 3 print left to right */
+html.present .nowb .bc-run.m-shown { animation: nb-print 700ms cubic-bezier(.33, 1, .68, 1) var(--pd, 0ms) both; }
+.nowb .bc-run[data-d="1100"] { --pd: 1100ms; } .nowb .bc-run[data-d="1500"] { --pd: 1500ms; }
+@keyframes nb-print { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+/* data lead (slide 6): the evidence number reads first, at a glance */
+.nowb .lp-e b { font-weight: 760; color: var(--ink); font-feature-settings: "tnum"; }
+
+/* ── 8 · one card over time ── */
+.nowb .lc-axis { stroke: var(--hair); stroke-width: 2; }
+.nowb .lc-time { fill: var(--ink-3); font-size: 19px; font-weight: 600; }
+.nowb .lc-trace { fill: none; stroke-width: 4; stroke-linecap: round; }
+.nowb .lc-trace.up { stroke: var(--good); } .nowb .lc-trace.down { stroke: var(--bad); }
+.nowb .lc-pin { stroke: var(--ink-3); stroke-width: 1.5; stroke-dasharray: 1 6; stroke-linecap: round; }
+.nowb .lc-knot { stroke: var(--ground); stroke-width: 4; } .nowb .lc-knot.up { fill: var(--good); } .nowb .lc-knot.down { fill: var(--bad); }
+.nowb .lc-foot { fill: var(--ink-3); }
+.nowb .nb-card { filter: drop-shadow(0 22px 26px var(--ground)); }
+.nowb .lc-st { position: absolute; width: 240px; text-align: center; font-size: 22px; font-weight: 700; letter-spacing: .02em; color: var(--ink-2); }
+.nowb .lc-st.proven { color: var(--good); } .nowb .lc-st.advanced { color: var(--accent); } .nowb .lc-st.shaky { color: var(--bad); }
+.nowb .lc-ev { position: absolute; width: 320px; text-align: center; }
+.nowb .lc-ev b { display: block; font-size: 24px; font-weight: 700; color: var(--ink); line-height: 1.2; }
+.nowb .lc-ev span { display: block; font-size: 20px; color: var(--ink-2); margin-top: 6px; }
+.nowb .lc-note { position: absolute; width: 300px; text-align: center; font-size: 19px; color: var(--ink-3); }
+
+/* ── appendix · quiet reference pages ── */
+.nowb .rq-page { flex: 1; min-height: 0; display: flex; gap: 64px; align-items: flex-start; }
+.nowb .rq-col { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.nowb .rq-col.wide { flex: 1.55; }
+.nowb .rq-cap { font-size: 17px; font-weight: 640; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 14px; }
+.nowb .rq-cap.sp { margin-top: 40px; }
+.nowb .rq { display: flex; flex-direction: column; font-feature-settings: 'tnum'; }
+.nowb .rq-h, .nowb .rq-r { display: grid; grid-template-columns: var(--gc, repeat(var(--cols), auto)); column-gap: 24px; align-items: baseline; }
+.nowb .rq-h { font-size: 16px; font-weight: 640; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); padding-bottom: 10px; border-bottom: 1px solid var(--hair); }
+.nowb .rq-r { font-size: 21px; color: var(--ink-2); padding: 11px 0; border-bottom: 1px solid var(--hair); }
+.nowb .rq-r > span:first-child { color: var(--ink); }
+.nowb .rq-r.us, .nowb .rq-r.us > span:first-child { color: var(--accent); font-weight: 680; }
+.nowb .rq .n { text-align: right; }
+.nowb .rq-2 { --gc: 1fr auto; } .nowb .rq-3 { --gc: auto 1fr auto; }
+.nowb .rq-2.tall .rq-r { --gc: 300px 1fr; } .nowb .rq-2.tall .rq-r > span:last-child { color: var(--ink-2); }
+.nowb .rq-2.tall .rq-h { --gc: 300px 1fr; }
+.nowb .rq-sched { --gc: 1fr auto auto 190px auto auto auto; }
+.nowb .rq-track { position: relative; display: block; height: 2px; background: var(--hair); top: -6px; }
+.nowb .rq-dot { position: absolute; top: -6px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--mute); }
+.nowb .rq-dot.us { background: var(--accent); }
+.nowb .rq-scale { display: flex; justify-content: space-between; letter-spacing: 0; } .nowb .rq-scale em { font-style: normal; }
+.nowb .rq-note { font-size: 18px; line-height: 1.45; color: var(--ink-3); margin: 16px 0 0; max-width: 900px; }
+.nowb .rq-steps { list-style: none; margin: 0; padding: 0; counter-reset: rq; }
+.nowb .rq-steps li { counter-increment: rq; position: relative; padding: 0 0 22px 46px; }
+.nowb .rq-steps li::before { content: counter(rq); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%;
+  border: 1.5px solid var(--ink-3); color: var(--ink-2); font-size: 16px; font-weight: 700; display: grid; place-items: center; }
+.nowb .rq-steps li:not(:last-child)::after { content: ''; position: absolute; left: 14px; top: 34px; bottom: 4px; width: 1.5px; background: var(--hair); }
+.nowb .rq-steps b { display: block; font-size: 23px; font-weight: 680; color: var(--ink); line-height: 1.2; }
+.nowb .rq-steps span { display: block; font-size: 19px; color: var(--ink-2); margin-top: 4px; line-height: 1.3; }
+.nowb .rq-fork { display: flex; gap: 28px; padding: 16px 0 0 46px; border-top: 1px solid var(--hair); }
+.nowb .rq-fork > div { flex: 1; } .nowb .rq-fork b { display: block; font-size: 22px; color: var(--ink); }
+.nowb .rq-fork .ok b { color: var(--good); } .nowb .rq-fork span { display: block; font-size: 18px; color: var(--ink-2); margin-top: 4px; }
+.nowb .rq-math { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 18px; line-height: 1.6; color: var(--ink-2); margin: 0; white-space: pre; }
+.nowb .rq-shot { position: relative; overflow: hidden; border-radius: 18px; flex: none; border: 1px solid var(--stock-rim); box-shadow: var(--shadow); }
+.nowb .rq-shot img { position: absolute; max-width: none; }
+.nowb .rq-side { flex: 1; min-width: 0; padding-top: 8px; }
+.nowb .rq-rule { font-size: 28px; line-height: 1.3; color: var(--ink); font-weight: 600; margin: 0 0 34px; text-wrap: balance; }

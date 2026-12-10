@@ -1,0 +1,79 @@
+/* v3 Lane D (opn): the cover and the thesis. Colours from tokens only (cards are the product's own captures). */
+
+/* ───────── cover: the wall of chalk cards, one proven card lifted out of its slot ───────── */
+.opn.opn-cover::after { display: none; }
+.opn.opn-cover .foot { display: none; }
+.opn .cv { position: absolute; inset: 0; overflow: hidden; }
+.opn .cv::before { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(80% 85% at 56% 44%, color-mix(in srgb, var(--ground) 62%, transparent), color-mix(in srgb, var(--ground) 90%, transparent) 72%, var(--ground)); }
+.opn .cv-wall { position: absolute; left: -36px; top: -64px; display: grid; grid-template-columns: repeat(9, 200px); grid-auto-rows: 284px; gap: 24px;
+  -webkit-mask-image: radial-gradient(80% 95% at 62% 40%, black 30%, rgb(0 0 0 / .55) 66%, rgb(0 0 0 / .25) 100%);
+          mask-image: radial-gradient(80% 95% at 62% 40%, black 30%, rgb(0 0 0 / .55) 66%, rgb(0 0 0 / .25) 100%); }
+.opn .wt { position: relative; }
+.opn .wt img { display: block; width: 200px; height: 284px; object-fit: contain; opacity: .62; }
+.opn .wt.slot { border-radius: 20px; outline: 2.5px dashed var(--ink-2); outline-offset: -3px; filter: url(#chalky); }
+
+/* the lifted card and the light it throws on the wall: centre stage, just left of the slot it rose out of */
+.opn .cv-lift { position: absolute; left: 792px; top: 168px; width: 400px; rotate: -7deg; z-index: 2; }
+.opn .cv-lift::before { content: ''; position: absolute; left: -260px; top: -140px; width: 920px; height: 960px; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 15%, transparent), transparent); }
+.opn .kc-real { position: relative; width: 400px; }
+.opn .kc-real .kc-shot { display: block; width: 100%; height: auto; filter: drop-shadow(0 46px 40px color-mix(in srgb, var(--ground) 88%, transparent)); }
+.opn .kc-real .kc-chalk { position: absolute; left: 0; top: 19.66%; width: 100%; opacity: 0; }
+
+/* calm corners: the wall falls quiet under the three lockups */
+.opn .cv-wall { z-index: 0; }
+.opn .cv::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    radial-gradient(34% 30% at 92% 8%, var(--ground) 0, color-mix(in srgb, var(--ground) 80%, transparent) 55%, transparent 100%),
+    linear-gradient(to bottom, color-mix(in srgb, var(--ground) 70%, transparent) 0, transparent 230px),
+    linear-gradient(to top, var(--ground) 0, color-mix(in srgb, var(--ground) 78%, transparent) 170px, transparent 440px); }
+
+/* the frame: event top-right, Plux bottom-left, team code bottom-right; 112 side margins, 84 top and bottom */
+.opn .cv-event { position: absolute; right: 112px; top: 84px; height: 56px; width: auto; z-index: 3; }
+.opn .cv-lock { position: absolute; left: 112px; bottom: 84px; display: flex; align-items: center; gap: 28px; z-index: 3; }
+.opn .cv-mascot { height: 150px; width: auto; display: block; }
+.opn .cv-word { height: 125px; width: auto; display: block; }
+.opn .cv-team { position: absolute; right: 112px; bottom: 84px; z-index: 3; display: grid; justify-items: end; }
+.opn .cv-team span { font-size: 20px; font-weight: 640; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2); line-height: 1; }
+.opn .cv-team b { font-size: 104px; font-weight: 800; letter-spacing: -.04em; line-height: .8; color: var(--accent); margin-top: 18px;
+  font-variant-numeric: tabular-nums; font-feature-settings: 'tnum'; font-variation-settings: 'opsz' 32, 'ROND' 75; }
+
+/* motion (present mode only; the final frame is the static design above).
+   The card rises out of its empty slot, turning as it comes forward, and develops from chalk to colour on the way. */
+@keyframes opn-lift { 0% { translate: 416px -154px; scale: .5; rotate: 0deg; } 100% { translate: 0 0; scale: 1; rotate: -7deg; } }
+@keyframes opn-dev-chalk { 0%, 30% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes opn-dev-art { 0%, 30% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes opn-spill { 0%, 40% { opacity: 0; } 100% { opacity: 1; } }
+html.present .opn .cv-lift.m-shown { animation: opn-lift 1100ms cubic-bezier(.16, 1, .3, 1) 980ms both; }
+html.present .opn .cv-lift.m-shown::before { animation: opn-spill 1300ms ease-out 980ms both; }
+html.present .opn .cv-lift.m-shown .kc-chalk { animation: opn-dev-chalk 1300ms ease-out 980ms both; }
+html.present .opn .cv-lift.m-shown .kc-shot:not(.kc-chalk) { animation: opn-dev-art 1300ms ease-out 980ms both; }
+
+/* ───────── thesis: a real grade sheet beside the chalk column nobody fills ───────── */
+.opn .th { flex: 1; display: flex; flex-direction: column; }
+.opn .th-h { font-size: 76px; line-height: 1.06; font-weight: 700; letter-spacing: -.03em; font-variation-settings: 'opsz' 32, 'ROND' 60; }
+.opn .th-a, .opn .th-b { display: block; }
+.opn .th-a { color: var(--ink); }
+.opn .th-b { color: var(--accent); }
+.opn .th-stage { flex: 1; display: flex; align-items: center; }
+.opn .th-pair { display: flex; align-items: flex-start; gap: 72px; }
+.opn .gs { width: 820px; padding: 34px 44px 22px; border-radius: 8px; background: var(--paper); color: var(--ground);
+  box-shadow: var(--shadow), 0 50px 80px -40px color-mix(in srgb, var(--ground) 95%, transparent); }
+.opn .gs-head { height: 40px; margin-bottom: 14px; display: flex; align-items: baseline; justify-content: space-between; }
+.opn .gs-head b { font-size: 30px; font-weight: 760; letter-spacing: -.02em; }
+.opn .gs-head span { font-size: 22px; color: color-mix(in srgb, var(--ground) 58%, transparent); }
+.opn .gs-row { display: grid; grid-template-columns: 1fr 120px 96px; align-items: center; height: 66px; font-size: 27px;
+  border-top: 1.5px solid color-mix(in srgb, var(--ground) 12%, transparent); }
+.opn .gs-row > span:nth-child(2) { text-align: center; color: color-mix(in srgb, var(--ground) 62%, transparent); font-variant-numeric: tabular-nums; }
+.opn .gs-row .gs-g { text-align: center; font-size: 32px; font-weight: 760; }
+.opn .gs-th { height: 44px; border-top: 0; font-size: 16px; font-weight: 640; letter-spacing: .1em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--ground) 52%, transparent); }
+.opn .gs-th > span:nth-child(3) { text-align: center; }
+
+.opn .kn { padding-top: 88px; width: 600px; }
+.opn .kn-h { height: 44px; display: flex; align-items: center; font-size: 40px; color: var(--ink); }
+.opn .kn-row { height: 66px; display: grid; grid-template-columns: 76px 1fr 72px; align-items: center; gap: 16px; border-top: 1.5px dashed var(--hair); }
+.opn .kn-t img { display: block; width: 64px; height: 64px; object-fit: contain; }
+.opn .kn-s { font-size: 33px; color: var(--ink); }
+.opn .kn-q { font-size: 62px; line-height: 1; text-align: center; color: var(--accent); }

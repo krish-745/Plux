@@ -1,0 +1,66 @@
+"""v3 Lane D (opn): the cover and the thesis, the two hero slides of the Then era.
+Cover: the report cover's wall, made of the product's real cards. Every skill is chalk until it is proven; one card, Mock
+rounds, has been proven and has lifted out of its slot, in full colour. Its slot is left empty. Real captures only.
+Thesis: a real grade sheet on the slate. The grade column is printed and filled; next to it, in chalk, the column nobody
+fills: does the student know it? Each course's skill is still a chalk creature with a question mark."""
+
+import os
+
+
+# ── cover: a 9 × 4 wall of the product's real unproven cards (Lane E captures, deck size, trimmed to their own pixels:
+#    assets/v3/opn-wall/<skill>.png). The slot at row 1, column 6 is empty: Mock rounds rose out of it. ──
+import random as _r
+_ALL = sorted(f[:-4] for f in os.listdir(os.path.join(os.path.dirname(__file__), '..', '..', 'assets', 'v3', 'opn-wall')) if f.endswith('.png'))
+WALL = [c for c in _ALL if c not in ('mock_rounds', 'regression_classification')]
+_r.Random(11).shuffle(WALL)
+SLOT = 15
+WALL.insert(SLOT, 'mock_rounds')
+
+
+def _tile(i, cid):
+    if i == SLOT:
+        return '<div class="wt slot"></div>'
+    return f'<div class="wt"><img src="assets/v3/opn-wall/{cid}.png" alt=""></div>'
+
+
+# The real card, captured from the running product (Lane E: assets/ui/cards/mock_rounds-advanced@2x.png and -new@2x.png),
+# trimmed to their own pixels (assets/v3/opn-card-*.png). Advanced = the report cover's card. No remake.
+CARD = ('<div class="kc-real"><img class="kc-shot" src="assets/v3/opn-card-advanced@2x.png" alt="Mock rounds, proven, advanced">'
+        '<img class="kc-shot kc-chalk" src="assets/v3/opn-card-new@2x.png" alt=""></div>')
+
+COVER = (f'<div class="cv">'
+         f'<div class="cv-wall" data-cascade="rise">{"".join(_tile(i, c) for i, c in enumerate(WALL))}</div>'
+         f'<div class="cv-lift" data-m="lift" data-d="980">{CARD}</div>'
+         f'<img class="cv-event" data-m="rise" data-d="1900" src="assets/brand/interiit-techmeet.png" alt="Inter IIT Tech Meet 15.0">'
+         f'<div class="cv-lock" data-m="rise" data-d="1800"><img class="cv-mascot" src="assets/brand/mascot.svg" alt="">'
+         f'<img class="cv-word" src="assets/brand/wordmark.svg" alt="plux"></div>'
+         f'<div class="cv-team" data-m="rise" data-d="1950"><span>Team code</span><b>5709</b></div>'
+         f'</div>')
+
+
+# ── thesis: the grade sheet (studied) beside the chalk column nobody fills (knows) ──
+ROWS = [('Data Structures', 4, 'A', 'search_trees', 'Search trees'),
+        ('Probability and Statistics', 4, 'B+', 'probability', 'Probability'),
+        ('Operating Systems', 4, 'A−', 'scheduling', 'Scheduling'),
+        ('Database Systems', 3, 'A', 'databases', 'Databases'),
+        ('Linear Algebra', 3, 'B', 'linear_algebra', 'Linear algebra')]
+
+SHEET = ('<div class="gs">'   # rides the seam in with the headline: the cut carries the heroes
+         '<div class="gs-head"><b>Grade sheet</b><span>Semester 4</span></div>'
+         '<div class="gs-row gs-th"><span>Course</span><span>Credits</span><span>Grade</span></div>'
+         + ''.join(f'<div class="gs-row"><span>{c}</span><span>{cr}</span><span class="gs-g">{g}</span></div>' for c, cr, g, _, _ in ROWS)
+         + '</div>')
+
+KNOWS = ('<div class="kn" data-step="1" data-cascade="rise">'
+         '<div class="kn-h hand">knows it?</div>'
+         + ''.join(f'<div class="kn-row"><span class="kn-t"><img src="assets/cards/chalk/{cid}.webp" alt=""></span>'
+                   f'<span class="kn-s hand">{sk}</span><span class="kn-q hand">?</span></div>' for _, _, _, cid, sk in ROWS)
+         + '</div>')
+
+THESIS = ('<div class="th">'
+          '<h2 class="th-h"><span class="th-a">Marksheets show what students studied,</span>'
+          '<span class="th-b" data-step="1" data-m="words" data-d="420">but nobody checks what they know.</span></h2>'
+          f'<div class="th-stage"><div class="th-pair">{SHEET}{KNOWS}</div></div></div>')
+
+BODIES = {'@cover': COVER, '@thesis': THESIS}
+CLS = {'@cover': 'opn opn-cover', '@thesis': 'opn opn-thesis'}

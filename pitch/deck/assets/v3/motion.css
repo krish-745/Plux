@@ -1,0 +1,9 @@
+/* Present mode (assets/v3/motion.js): one slide at a time, scaled to the screen. Scroll view and print are untouched. */
+html.present, html.present body { background: #000; overflow: hidden; height: 100%; cursor: none; }
+html.present section.slide { display: none; position: fixed; left: 50%; top: 50%; margin: 0;
+  transform: translate(-50%, -50%) scale(var(--k, 1)); transform-origin: 50% 50%; }
+html.present section.slide.is-cur { display: flex; }
+html.present section.slide [data-step]:not([data-step="0"]):not(.m-shown) { visibility: hidden; }
+.mw { display: inline-block; }
+@media print { html.present section.slide { display: flex !important; position: relative; transform: none; left: auto; top: auto; }
+  html.present [data-step] { visibility: visible !important; } }

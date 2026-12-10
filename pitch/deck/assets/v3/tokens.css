@@ -16,7 +16,8 @@
   --mute: #7f9a8b; --accent: #e3b36e; --stock: #22302a; --stock-rim: rgb(220 245 230 / .10); --ground: #101c17; }
 /* Now: the product's Walnut desk. Matte paper and walnut stock. */
 .slide.era-now { --ground: #181410; }
-/* Next: the product's ASCII light on near-black (chalk → paper → light). */
-.slide.era-next { --ink: #f2efe9; --mute: #77716a; --stock: #1d1b19; --stock-rim: rgb(255 255 255 / .09); --ground: #0f0e0d; }
-/* Appendix: reference material. Flat product ground, no sky, no glow. */
-.slide.appx { --ground: #1e1e1e; --stock: #2b2b2a; --stock-rim: rgb(255 255 255 / .08); --mute: #8a8784; }
+/* Next: the Darkroom. Near-black, lit only by paper-white ASCII toner (chalk → paper → light). No dawn. */
+.slide.era-next { --ink: #f2efe9; --ink-2: rgb(242 239 233 / .72); --ink-3: rgb(242 239 233 / .46); --hair: rgb(242 239 233 / .14);
+  --mute: #77716a; --stock: #1d1b19; --stock-rim: rgb(255 255 255 / .09); --ground: #0d0c0b; }
+/* Appendix: reference pages on the quiet desk: the product's walnut ground, only a faint toner grain (sky.js 'appx'). */
+.slide.appx { --ground: #15110d; --stock: #241e19; --stock-rim: rgb(255 240 220 / .08); --mute: #8a8178; }

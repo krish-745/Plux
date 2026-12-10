@@ -1,0 +1,114 @@
+/* v3 Lane C (engc): engineering slides. Colours only from assets/v3/tokens.css. */
+.engc .body { margin-top: 44px; }
+.engc .ec-st { flex: 1; min-height: 0; display: flex; }
+.engc .ec-svg { width: 100%; height: 100%; overflow: visible; }
+/* base text voice: low specificity so every class below wins */
+.engc :where(.ec-svg text) { font-family: 'Allo', ui-sans-serif, sans-serif; fill: var(--ink); font-size: 22px; font-weight: 420;
+  font-variation-settings: 'opsz' 14, 'ROND' 40; font-feature-settings: 'tnum'; }
+.engc .ec-ic { color: var(--ink-2); }
+.engc .ec-ic3 { color: var(--ink-3); }
+.engc .ec-hair { stroke: var(--hair); stroke-width: 1.5; }
+.engc .ec-tip { fill: var(--ink-2); }
+.engc .ec-tip-a { fill: var(--accent); }
+
+/* shared voices */
+.engc .ec-l2 { font-size: 24px; fill: var(--ink-2); }
+.engc .ec-l3 { font-size: 21px; fill: var(--ink-3); }
+.engc .ec-dim { font-size: 19px; }
+
+/* 18 · one turn */
+.engc .ec-lane { font-size: 30px; font-weight: 700; font-variation-settings: 'opsz' 32, 'ROND' 60; letter-spacing: -0.01em; }
+.engc .ec-lane .ec-verb { fill: var(--ink-3); font-weight: 420; }
+.engc .ec-bubble { fill: var(--stock); stroke: var(--stock-rim); stroke-width: 1.5; }
+.engc .ec-msg { font-size: 25px; fill: var(--ink); }
+.engc .ec-thread { fill: none; stroke: var(--ink-2); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.engc .ec-thread.ec-mine { stroke: var(--accent); stroke-width: 3.5; }
+.engc .ec-code { fill: var(--ink); }
+.engc .ec-draft { fill: none; stroke: var(--ink-2); stroke-width: 2; stroke-dasharray: 9 8; }
+.engc .ec-card { fill: var(--stock); stroke: var(--stock-rim); stroke-width: 1.5; }
+.engc .ec-card-t { font-size: 25px; font-weight: 640; font-variation-settings: 'opsz' 14, 'ROND' 60; }
+.engc .ec-ok { fill: var(--good); }
+.engc .ec-tick { fill: none; stroke: var(--ground); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.engc .ec-approve { fill: var(--good); }
+.engc .ec-approve-t { font-size: 22px; font-weight: 640; fill: var(--ground) !important; }
+.engc .ec-ring { fill: none; stroke: var(--accent); stroke-width: 3; }
+.engc .ec-notnow { fill: none; stroke: var(--hair); stroke-width: 1.5; }
+
+/* 16 · rules as gates */
+.engc .ec-post { stroke: var(--ink-3); stroke-width: 2; }
+.engc .ec-post-soft { stroke-dasharray: 8 9; }
+.engc .ec-gate { font-size: 21px; font-weight: 640; fill: var(--ink-2); font-variation-settings: 'opsz' 12, 'ROND' 60; }
+.engc .ec-gate2 { font-size: 20px; fill: var(--ink-3); }
+.engc .ec-strand { fill: none; stroke: var(--mute); stroke-width: 2; opacity: .75; }
+.engc .ec-strand.ec-win { stroke-width: 4; opacity: 1; }
+.engc .ec-stop { stroke: var(--mute); stroke-width: 3; stroke-linecap: round; }
+.engc .ec-band-c { fill: var(--ink-3); }
+.engc .ec-band-g { fill: var(--accent); }
+.engc .ec-split { font-size: 30px; font-weight: 700; font-variation-settings: 'opsz' 32, 'ROND' 60; }
+.engc .ec-split-n { font-size: 26px; fill: var(--ink-2); }
+.engc .ec-acc { fill: var(--accent) !important; }
+
+/* 15 · first ideas, measured */
+.engc .ec-q { font-size: 32px; font-weight: 700; font-variation-settings: 'opsz' 32, 'ROND' 60; letter-spacing: -0.01em; }
+.engc .ec-track { stroke: var(--hair); stroke-width: 2; }
+.engc .ec-chalk { filter: url(#chalky); opacity: .92; }
+.engc .ec-old { fill: none; stroke: var(--ink-2); stroke-width: 3; }
+.engc .ec-oldt { font-family: 'Virgil', 'Allo', sans-serif; font-size: 30px; fill: var(--ink); }
+.engc .ec-strike { stroke: var(--ink-2); stroke-width: 2; stroke-linecap: round; }
+.engc .ec-oldv { font-size: 22px; fill: var(--ink-3); }
+.engc .ec-move { stroke: var(--accent); stroke-width: 5; stroke-linecap: round; }
+.engc .ec-new { fill: var(--accent); }
+.engc .ec-newt { font-size: 28px; font-weight: 700; font-variation-settings: 'opsz' 32, 'ROND' 60; }
+.engc .ec-newv { font-size: 22px; fill: var(--accent); }
+.engc .ec-why { font-size: 22px; fill: var(--ink-3); }
+.engc .ec-tickl { font-size: 19px; fill: var(--ink-3); }
+.engc .ec-l2b { font-size: 21px; font-weight: 640; fill: var(--ink-2); }
+.engc .ec-ruler { fill: none; stroke: var(--ink-3); stroke-width: 1.5; }
+.engc .ec-gate-soft { fill: var(--ink-3); }
+.engc .ec-sm { font-size: 23px; }
+/* new · the whole system */
+.engc .ec-machine { fill: none; stroke: var(--ink-3); stroke-width: 1.8; stroke-dasharray: 10 9; }
+.engc .ec-colh { font-size: 26px; font-weight: 700; font-variation-settings: 'opsz' 32, 'ROND' 60; }
+.engc .ec-item { font-size: 22px; fill: var(--ink-2); }
+.engc .ec-calls { fill: var(--ground); stroke: var(--accent); stroke-width: 3; }
+.engc .ec-wire { fill: none; stroke: var(--accent); stroke-width: 2; opacity: .85; }
+.engc .ec-drop { stroke: var(--hair); stroke-width: 2; }
+.engc .ec-rail { stroke: var(--ink-2); stroke-width: 5; stroke-linecap: round; }
+.engc .ec-loop { fill: none; stroke: var(--ink-3); stroke-width: 2; }
+.engc .ec-door { fill: var(--accent); }
+.engc .ec-out { stroke: var(--ink); stroke-width: 4; }
+.engc .ec-provider { fill: none; stroke: var(--ink-2); stroke-width: 2; stroke-dasharray: 7 7; }
+/* captions that sit on the sky's toner: a halo in the ground colour knocks the grain out behind the letters */
+.engc .ec-ko { paint-order: stroke; stroke: var(--ground); stroke-width: 7px; stroke-linejoin: round; stroke-opacity: .85; }
+/* appendix: quiet reference pages */
+.engc .ec-caps { font-size: 17px; font-weight: 640; letter-spacing: .14em; fill: var(--ink-3); font-variation-settings: 'opsz' 12, 'ROND' 60; }
+.engc .ec-rowhair { stroke: var(--hair); stroke-width: 1; }
+.engc .ec-ink { fill: var(--ink); }
+.engc .ec-wall { stroke: var(--ink-2); stroke-width: 4; stroke-linecap: round; }
+.engc .ec-cross { stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 3 6; opacity: .7; }
+.engc .ec-belief { font-family: 'Virgil', 'Allo', sans-serif; font-size: 24px; fill: var(--ink-2); }
+.engc .ec-num { font-size: 26px; font-weight: 700; fill: var(--ink); font-variation-settings: 'opsz' 32, 'ROND' 60; }
+.engc .ec-ship { font-size: 25px; font-weight: 640; fill: var(--ink); font-variation-settings: 'opsz' 14, 'ROND' 60; }
+.engc .ec-strike-q { stroke: var(--ink-3); stroke-width: 1.6; }
+/* round 3 · 17 and the engineering/planner appendix */
+.engc .ec-nt { font-size: 23px; font-weight: 700; fill: var(--ink); font-variation-settings: 'opsz' 24, 'ROND' 60; }
+.engc .ec-s { font-size: 19px; fill: var(--ink-3); }
+.engc .ec-b { font-weight: 700; }
+.engc .ec-big { font-size: 36px; font-weight: 700; fill: var(--ink); font-variation-settings: 'opsz' 32, 'ROND' 60; }
+.engc .ec-tally { font-size: 76px; font-weight: 700; fill: var(--ink); font-variation-settings: 'opsz' 48, 'ROND' 60; letter-spacing: -0.02em; }
+.engc .ec-line { fill: none; stroke: var(--ink-3); stroke-width: 2; }
+.engc .ec-axis { stroke: var(--ink-3); stroke-width: 1.5; }
+.engc .ec-window { fill: none; stroke: var(--ink-2); stroke-width: 2; }
+.engc .ec-gatep { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; fill: none; }
+.engc .ec-gatebar { stroke: var(--bad); stroke-width: 4; stroke-linecap: round; }
+.engc .ec-badt { fill: var(--bad) !important; }
+.engc .ec-badl { fill: none; stroke: var(--bad); stroke-width: 2; stroke-dasharray: 6 6; opacity: .8; }
+.engc .ec-before { fill: none; stroke: var(--ink-3); stroke-width: 1.6; }
+.engc .ec-before-dot { fill: var(--ground); stroke: var(--ink-2); stroke-width: 2.5; }
+.engc .ec-after { fill: var(--accent); }
+.engc .ec-step { fill: var(--ink-2); }
+.engc .ec-dfill { fill: var(--ink-2); }
+.engc .ec-dhol { fill: none; stroke: var(--ink-3); stroke-width: 1.4; }
+.engc .ec-sieve { stroke: var(--accent); stroke-width: 5; stroke-dasharray: 4 7; stroke-linecap: round; }
+.engc .ec-copy { fill: none; stroke: var(--ink-2); stroke-width: 2.2; stroke-dasharray: 8 8; }
+.engc .ec-back { stroke-dasharray: 2 7; stroke-linecap: round; }

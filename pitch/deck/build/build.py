@@ -25,8 +25,11 @@ def window(label, note, style='', img=None, crop='top left', zoom=1.0, box=None,
     box=(x0, y0, x1, y1) in capture pixels keeps that region in view; a matching .mp4 plays as a loop."""
     return shot(img or '', label, note, crop, zoom, style, box=box, video=video)
 
-def slide(body, title=None, kicker=None, src='', cls='', track=None, sub=None, appx=None):
+def slide(body, title=None, kicker=None, src='', cls='', track=None, sub=None, appx=None, key=None):
     after = None
+    if key and not title:   # untitled slides (cover, thesis) take v3 overrides by a stable key such as '@cover'
+        if key in V3.BODIES: body = V3.BODIES[key]
+        if key in V3.CLS: cls = cls + ' ' + V3.CLS[key]
     if title in SMP.BODIES and not appx:   # the approved sample layout replaces the old body
         body = re.sub(r'<canvas class="ascii-icon"[^>]*></canvas>', '', SMP.BODIES[title]); sub = None
     if title in FX.BODIES and not appx: body = FX.BODIES[title]; sub = None
@@ -147,7 +150,7 @@ def section(word, line):  # section opener: the mascot large on the left, one wo
 # ───────────────────────────────── THEN ─────────────────────────────────
 slide(f'''<div class="col center grow" style="gap:48px">
   <div class="row" style="align-items:center;gap:56px"><img src="assets/brand/mascot.svg" style="height:300px" alt=""><img src="assets/brand/wordmark.svg" style="height:250px" alt="plux"></div>
-  <div class="soft" style="font-size:30px">Team 5709 · Adobe · Inter IIT</div></div>''', cls='opener')
+  <div class="soft" style="font-size:30px">Team 5709 · Adobe · Inter IIT</div></div>''', cls='opener', key='@cover')
 
 
 slide(f'''<div class="row grow" style="gap:var(--gap)">
@@ -173,7 +176,7 @@ slide(f'''<div class="row grow" style="gap:90px">
 
 slide(f'''<div class="col grow" style="justify-content:center">
   <div class="display" style="font-size:112px;line-height:1.02;letter-spacing:-0.035em;max-width:1350px">Marksheets show what students studied,<br><span class="amber-t">but nobody checks what they know.</span></div>
-  {mascot(380, 'host')}</div>''', cls='deep')
+  {mascot(380, 'host')}</div>''', cls='deep', key='@thesis')
 
 # ───────────────────────────────── NOW ─────────────────────────────────
 ERA = 'now'
@@ -548,6 +551,6 @@ algo_slides.build(ap, tile, table, statrow)
 
 doc = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Plux · Team 5709</title>
 <meta name="viewport" content="width=1920"><link rel="stylesheet" href="assets/deck.css"><link rel="stylesheet" href="assets/eras.css"><link rel="stylesheet" href="assets/fx_loop.css"><link rel="stylesheet" href="assets/fx_next.css"><link rel="stylesheet" href="assets/v3/tokens.css">{V3.CSS}</head>
-<body>{CHALKY}{''.join(slides)}<script src="assets/charts.js"></script><script src="assets/sky.js"></script>{V3.ONLY}</body></html>'''
+<body>{CHALKY}{''.join(slides)}<script src="assets/charts.js"></script><script src="assets/sky.js"></script><script src="assets/v3/motion.js"></script>{V3.ONLY}</body></html>'''
 open(OUT, 'w').write(doc)
 print(f'{len(slides)} slides → {os.path.abspath(OUT)}')

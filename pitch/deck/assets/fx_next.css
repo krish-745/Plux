@@ -1,8 +1,9 @@
-/* Next era (Fork B): Dawn. The product's 'Exam dawn' palette on the same sky; peach light rises higher than in Now.
-   What isn't built yet is a dashed outline with toner still settling in it (the product's Develop move, paused). */
-.slide.era-next { --era-ground: #0e1a26; --dawn: #f3c39b; --dawn-ink: #3a1e0c; --dawn-soft: rgb(243 195 155 / 0.62); --accent-era: #f3c39b; background: #0e1a26; }
-/* the dawn rises: the top stays dark for the title, the glow climbs further up than the Now desk's */
-.slide.era-next::after { background: linear-gradient(180deg, #0e1a26 0%, rgb(14 26 38 / 0.86) 22%, rgb(14 26 38 / 0.45) 52%, rgb(14 26 38 / 0.18) 80%, rgb(14 26 38 / 0.3) 100%) !important; }
+/* Next era: the Darkroom (v3, no dawn). Near-black; the only light is the product's ASCII toner in paper white,
+   pooled low, as if what comes next is still developing (Develop.tsx). What isn't built yet is drawn mid-develop.
+   --dawn names are kept so older rules still resolve; they now point at paper light. */
+.slide.era-next { --era-ground: #0d0c0b; --dawn: #efe8da; --dawn-ink: #1a1714; --dawn-soft: rgb(239 232 218 / 0.6); --accent-era: #efe8da; background: #0b0a09; }
+/* the darkroom: the top stays black for the title, the toner light only gathers near the floor */
+.slide.era-next::after { background: linear-gradient(180deg, #0d0c0b 0%, rgb(13 12 11 / 0.92) 30%, rgb(13 12 11 / 0.62) 62%, rgb(13 12 11 / 0.22) 100%) !important; }
 .era-next .amber-t { color: var(--dawn); }
 .era-next .tn.on .ic { color: var(--dawn); }
 
@@ -47,4 +48,10 @@
 .era-next .ncl-c { font-size: 22px; color: rgb(244 241 236 / 0.7); margin-top: 10px; line-height: 1.35; }
 @media print { .era-next .nclose-drift { opacity: 0.12; } }
 
-.era-next .nclose-stats::before { content: ''; position: absolute; inset: -30px -60px -40px; z-index: -1; background: radial-gradient(60% 80% at 50% 50%, rgb(14 26 38 / 0.7), transparent 75%); }
+.era-next .nclose-stats::before { content: ''; position: absolute; inset: -30px -60px -40px; z-index: -1; background: radial-gradient(60% 80% at 50% 50%, rgb(13 12 11 / 0.7), transparent 75%); }
+
+/* v3: the appendix divider in the darkroom. Amber means Plux, so the kicker is quiet ink. */
+.slide.era-next.deep .opener .idx { color: rgb(242 239 233 / 0.46); }
+/* v3 motion: a quiet push into the appendix (present mode only; ends on the static frame) */
+html.present .slide.era-next.deep.is-cur .opener { animation: sysa-push 1500ms cubic-bezier(.16, 1, .3, 1) both; transform-origin: 0 50%; }
+@keyframes sysa-push { from { scale: .955; } to { scale: 1; } }
