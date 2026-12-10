@@ -40,10 +40,10 @@ COVER = (f'<div class="cv">'
 
 # ── thesis: the grade sheet (studied) beside the chalk column nobody fills (knows) ──
 ROWS = [('Data Structures', 4, 'AA', 'search_trees', 'Search trees'),
-        ('Probability and Statistics', 4, 'BB', 'probability', 'Probability'),
+        ('Probability and Statistics', 4, 'BB', 'probability', 'Markov chains'),
         ('Operating Systems', 4, 'AB', 'scheduling', 'Scheduling'),
-        ('Database Systems', 3, 'AB', 'databases', 'Databases'),
-        ('Linear Algebra', 3, 'BC', 'linear_algebra', 'Linear algebra')]
+        ('Database Systems', 3, 'AB', 'databases', 'SQL joins'),
+        ('Linear Algebra', 3, 'BC', 'linear_algebra', 'Eigenvalues')]
 
 SHEET = ('<div class="gs">'   # rides the seam in with the headline: the cut carries the heroes
          '<div class="gs-head"><b>Grade sheet</b><span>Semester 4</span></div>'

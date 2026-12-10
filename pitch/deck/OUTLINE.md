@@ -91,7 +91,7 @@ Rule from the team: slides must **sound natural, like Apple slides**. McKinsey s
 | 1 | (lockup only) | mascot + `{plux}` |
 | 2 | Three students. Three lives their branch wasn't built for. | 3 chalk cards with branch → goal |
 | 3 | 64 of 92 survey respondents dropped a study plan. | waffle 64 / 92 + one quote |
-| 4 | They get by on AI chat, YouTube and seniors' notes. | bars + "None of it knows your institute." with the struck list |
+| 4 | They get by on AI chat, YouTube and textbooks. | bars + "None of it knows your institute." with the struck list |
 | 5 | Your marksheet says what you studied. Nobody checks what you know. | (the slide is the line) + mascot |
 | 6 | One plan. It moves when you prove something. | chalk loop around the mascot + card chalk → colour |
 | 7 | Upload your transcript. Plux reads it. You check it. | chalk pipeline + "0 files kept" + "100%" |
@@ -147,8 +147,8 @@ Speakers: **S1** = Speaker 1, **S2** = Speaker 2. Times are cumulative. "Stage" 
 - **Q&A → A1–A6.**
 
 #### 4 · What they use instead · 0:58–1:18
-- **Title:** They patch it together from AI chat, YouTube and seniors' notes. None of it knows the institute.
-- **Stage:** ranked bars (all grey, since this is "what is" and Plux isn't on it): AI chat 72, YouTube 63, coding sites 39, textbooks 36, seniors' notes 20, coaching 7 (of 92). On the right, four struck-through lines in display type: "Your credit cap", "Your electives", "Your past papers", "Whether you learned it".
+- **Title:** They patch it together from AI chat, YouTube and textbooks. None of it knows the institute.
+- **Stage:** ranked bars (all grey, since this is "what is" and Plux isn't on it): AI chat 72, YouTube 63, coding sites 39, textbooks 36, seniors' notes 20, coaching 7 (of 92). On the right, three nested circles: "Your institute" (academic calendar, credit cap), "Your courses" (electives, past papers), "You" (what you know).
 - **Say:** "Seventy-two of ninety-two already use an AI chat. It explains forever. It doesn't know your credit cap, your electives or your past papers, and it never checks whether you learned anything."
 - **Source line:** Source: Team survey, Dec 2026 (n = 92), students using each tool.
 

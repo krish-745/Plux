@@ -134,16 +134,16 @@ html.present .nowb .bc-run.m-shown { animation: nb-print 700ms cubic-bezier(.33,
 .nowb .lc-axis { stroke: var(--hair); stroke-width: 2; }
 .nowb .lc-time { fill: var(--ink-3); font-size: 19px; font-weight: 600; }
 .nowb .lc-trace { fill: none; stroke-width: 4; stroke-linecap: round; }
-.nowb .lc-trace.up { stroke: var(--good); } .nowb .lc-trace.down { stroke: var(--bad); }
+.nowb .lc-trace.up { stroke: var(--good); } .nowb .lc-trace.down { stroke: var(--bad); } .nowb .lc-trace.fork { stroke: var(--ink-2); }
 .nowb .lc-pin { stroke: var(--ink-3); stroke-width: 1.5; stroke-dasharray: 1 6; stroke-linecap: round; }
-.nowb .lc-knot { stroke: var(--ground); stroke-width: 4; } .nowb .lc-knot.up { fill: var(--good); } .nowb .lc-knot.down { fill: var(--bad); }
+.nowb .lc-knot { stroke: var(--ground); stroke-width: 4; } .nowb .lc-knot.up { fill: var(--good); } .nowb .lc-knot.down { fill: var(--bad); } .nowb .lc-knot.fork { fill: var(--ink); }
 .nowb .lc-foot { fill: var(--ink-3); }
 .nowb .nb-card { filter: drop-shadow(0 22px 26px var(--ground)); }
 .nowb .lc-st { position: absolute; width: 240px; text-align: center; font-size: 22px; font-weight: 700; letter-spacing: .02em; color: var(--ink); }
+.nowb .lc-way { font-size: 22px; font-weight: 700; } .nowb .lc-way.up { fill: var(--good); } .nowb .lc-way.down { fill: var(--bad); }
 .nowb .lc-ev { position: absolute; width: 320px; text-align: center; }
 .nowb .lc-ev b { display: block; font-size: 24px; font-weight: 700; color: var(--ink); line-height: 1.2; }
 .nowb .lc-ev span { display: block; font-size: 20px; color: var(--ink-2); margin-top: 6px; }
-.nowb .lc-note { position: absolute; width: 300px; text-align: center; font-size: 19px; color: var(--ink-3); }
 
 /* ── appendix · quiet reference pages ── */
 .nowb .rq-page { flex: 1; min-height: 0; display: flex; gap: 64px; align-items: flex-start; }

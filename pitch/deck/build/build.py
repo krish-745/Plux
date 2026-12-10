@@ -57,7 +57,7 @@ def slide(body, title=None, kicker=None, src='', cls='', track=None, sub=None, a
     trail = '' if appx else '<span class="trail">' + ''.join(f'<i class="{"on" if e == era else ""}">{e.title()}</i>' for e in ('then', 'now', 'next')) + '</span>'
     track = track or ('Appendix' if appx else ('Problem' if ERA == 'then' else None))   # start and appendix get their own nav item
     nav = '' if 'opener' in cls else SMP.topnav(track)
-    foot = f'<footer class="foot">{nav}<span class="mark"><span class="lk"><img src="assets/brand/mascot-tight.svg" alt=""><img src="assets/brand/wordmark-tight.svg" alt="plux"></span>{f"<small>{pg}</small>" if appx else ""}</span></footer>'
+    foot = f'<footer class="foot">{nav}<span class="mark"><span class="lk"><img src="assets/brand/mascot-tight.svg" alt=""><img src="assets/brand/wordmark-tight.svg" alt="plux"></span><small>{pg}</small></span></footer>'
     slides.append(f'<section class="slide era-{era} {cls}" data-n="{pg}" data-era="{era}" __PULL__>{head}<div class="body">{body}</div>{foot}</section>')
     if after: slide(after['body'], title=after['title'], track=after.get('track'))
     for a in v3after: slide(a['body'], title=a['title'], track=a.get('track'), cls=a.get('cls', ''), appx=(next(A) if a.get('appx') else None))

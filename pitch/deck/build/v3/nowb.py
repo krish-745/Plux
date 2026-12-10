@@ -275,7 +275,8 @@ def bento():
     return f'<div class="nb-bento">{A}{B}{C}</div>'
 
 
-# ── 8 · One card over time. Height = how strong the proof is; it climbs to Advanced, then a missed review pulls it down.
+# ── 8 · One card over time. Height = how strong the proof is; it climbs to Advanced, a missed review pulls it down,
+#     and one re-check decides: passed keeps the proof, failed goes back to practice.
 T_LAPSE = 'A proof can get stronger. It can also lapse.'
 
 
@@ -284,17 +285,15 @@ def lapse():
     BH = 1006 / 720 * W8
     sy = lambda st: 470 - (st - 0.4) * 350     # proof strength → height on the desk (the product's own weights)
     path = [  # x, strength, real state, product label, step, delay
-        (150, 0.4, 'progress', 'In progress', None, 0),
-        (520, 1.0, 'proven', 'Proven', 1, 560),
-        (880, 1.2, 'advanced', 'Advanced', 1, 1560),
-        (1220, 0.7, 'shaky', 'Shaky', 2, 560),
-        (1560, 0.4, 'progress', 'In progress', 2, 1860),
+        (120, 0.4, 'progress', 'In progress', None, 0),
+        (455, 1.0, 'proven', 'Proven', 1, 560),
+        (795, 1.2, 'advanced', 'Advanced', 1, 1560),
+        (1120, 0.7, 'shaky', 'Shaky', 2, 560),
     ]
     events = [  # what moved the card: head, detail, rising?
         ('Passes the proof check', 'two passes, then a fresh one', True),
         ('Hard question, timed set', 'the proof gets stronger', True),
-        ('Fails a review when it’s due', 'one fresh re-check comes next', False),
-        ('Fails the re-check', 'back to practice; the card is kept', False),
+        ('Fails a review when it’s due', 'the card turns shaky', False),
     ]
     AX = 652
     s, html = [], ''
@@ -319,9 +318,22 @@ def lapse():
         s.append(card('recursion', state, x, cy, W8, M('place', st, d)))
         html += (f'<div class="lc-st {state}"{M("fade", st, d + 120)} style="left:{x - 120}px;top:{cy - BH / 2 - 44:.0f}px">'
                  f'{lab}</div>')
-    x, stg = path[3][0], path[3][1]
-    html += (f'<div class="lc-note"{M("fade", 2, 1100)} style="left:{x - 150}px;top:{sy(stg) + BH / 2 + 14:.0f}px">'
-             'Passes the re-check? It stays proven.</div>')
+    # the re-check forks: two smaller cards, one above the other, so both fit over the axis
+    WF, XF = 172, 1608
+    x0, y0, xb = path[3][0] + W8 / 2 + 10, sy(path[3][1]), XF - WF / 2 - 10
+    fx = x0 + 32                                # where the path splits
+    s.append(f'<g{M("fade", 2, 1360)}><path class="lc-trace fork" d="M{x0:.0f} {y0:.0f}H{fx:.0f}"/>'
+             f'<line class="lc-pin" x1="{fx:.0f}" y1="{y0 + 12:.0f}" x2="{fx:.0f}" y2="{AX}"/>'
+             f'<circle class="lc-foot" cx="{fx:.0f}" cy="{AX}" r="4"/></g>')
+    html += (f'<div class="lc-ev"{M("rise", 2, 1400)} style="left:{fx - 160:.0f}px;top:{AX + 16}px">'
+             '<b>One fresh re-check</b><span>pass keeps it, fail means practice</span></div>')
+    for y, way, state, lab, d in [(200, 'up', 'proven', 'Passed: Proven', 1860), (482, 'down', 'progress', 'Failed: In progress', 2460)]:
+        s.append(f'<path class="lc-trace {way}"{M("draw", 2, d - 400)} '
+                 f'd="M{fx:.0f} {y0:.0f} C{fx + 40:.0f} {y0:.0f} {fx + 24:.0f} {y} {fx + 72:.0f} {y} H{xb:.0f}"/>')
+        s.append(card('recursion', state, XF, y, WF, M('place', 2, d)))
+        s.append(f'<text class="lc-way {way}"{M("fade", 2, d - 200)} x="{xb:.0f}" y="{y - 16 if way == "up" else y + 32}" '
+                 f'text-anchor="end">{lab}</text>')  # on its arrow, on the side the curve doesn't come from
+    s.append(f'<circle class="lc-knot fork"{M("fade", 2, 1360)} cx="{fx:.0f}" cy="{y0:.0f}" r="7"/>')
     return stage(''.join(s), html, 'nb-lapse')
 
 

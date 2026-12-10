@@ -453,7 +453,7 @@ def _ring(cx, cy, r, cls=''):
 
 def _circles():
     """Beats. Arrival: the tools chalk themselves in, biggest first, with their counts.
-    Click 1: the institute's circle, what a plan needs, across the board. Click 2: the gap is marked."""
+    Click 1: what a plan needs, as nested circles (institute, courses, you), across the board. Click 2: the gap is marked."""
     o, k = [], 22.0                                  # r = k * sqrt(students): area, not radius, carries the count
     grp = []
     for name, n, (cx, cy), (dx, dy) in TOOLS:
@@ -464,12 +464,17 @@ def _circles():
                    f'<text class="tn" x="{lx:.0f}" y="{ly:.0f}" text-anchor="middle" style="font-size:{fs}px">{name}</text>'
                    f'<text class="tv" x="{lx:.0f}" y="{ly + fs * .95:.0f}" text-anchor="middle">{n} of 92</text></g>')
     o.append(f'<g data-cascade="draw">{"".join(grp)}</g>')
-    IX, IY, IR = 1420, 360, 252
-    items = ['your credit cap', 'your electives', 'your past papers', 'whether you learned it']
-    o.append(f'<g data-step="1" data-m="draw">{_ring(IX, IY, IR, "ic chalk")}</g>'
+    IX, IY, IR = 1400, 370, 290
+    # nested, resting near the bottom so each ring keeps a crescent on top for its words: centre y, radius, whose, [(words, y)]
+    nest = [(IY, IR, ('Your institute', 124), [('academic calendar', 168), ('credit cap', 212)]),
+            (443, 205, ('Your courses', 280), [('electives', 322), ('past papers', 364)]),
+            (517, 115, ('You', 468), [('what you', 512), ('know', 554)])]
+    o.append(f'<g data-step="1" data-m="draw">{"".join(_ring(IX, cy, r, "ic chalk") for cy, r, _, _ in nest)}</g>'
              f'<text class="ik" data-step="1" data-m="fade" data-d="300" x="{IX}" y="{IY - IR - 30}" text-anchor="middle">What none of them knows</text>'
              f'<g data-step="1" data-cascade="rise" data-d="400">'
-             + ''.join(f'<text class="it" x="{IX}" y="{IY - 96 + j * 70}" text-anchor="middle">{t}</text>' for j, t in enumerate(items))
+             + ''.join(f'<g><text class="ik" x="{IX}" y="{ky}" text-anchor="middle">{key}</text>'
+                       + ''.join(f'<text class="it" x="{IX}" y="{y}" text-anchor="middle">{t}</text>' for t, y in words) + '</g>'
+                       for _, _, (key, ky), words in nest)
              + '</g>')
     gx0, gx1, gy = 958, IX - IR - 26, IY + 4
     o.append(f'<g class="gap chalk" data-step="2" data-m="draw"><path d="M{gx0} {gy}H{gx1}"/>'
