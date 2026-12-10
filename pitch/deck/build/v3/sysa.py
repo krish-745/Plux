@@ -209,7 +209,7 @@ def star(cx, cy, r, cls='star'):
 
 
 MEASURES = [  # name, what it counts, evidence so far, built?
-    ('Proofs that hold', 'proven skills still right on the next fresh check', 'About 90% right on questions they’d never seen (a public course’s data)', True),
+    ('Proofs that hold', 'proven skills still right on the next fresh check', 'About 90% right on questions they’d never seen (public DBE-KT22 data)', True),
     ('Plans that fit', 'plans valid against every institute rule', '100% of 169 synthetic test plans follow every rule', True),
     ('Plans kept', 'weeks the student finished the one next step', 'Measured once students use it', False),
 ]
@@ -331,7 +331,7 @@ def _north():
            '<div class="a8-bar" data-m="grow" data-d="600"><b></b></div>',
            '<div class="a8-bar dev"><b></b></div>']
     big = ['About 90%', '100%', 'Next']
-    cap = ['right on questions they’d never seen after a proof, in a public course’s data, 1,261 students',
+    cap = ['right on questions they’d never seen after a proof, public DBE-KT22 data, 1,261 students',
            'of 169 synthetic test plans follow every institute rule, including the contact-hour cap',
            'weeks a student finishes the one next step. Measured once students use it.']
     feed_img = ['<img src="assets/ui/cards/recursion-proven@2x.png" alt="" style="height:132px">',
