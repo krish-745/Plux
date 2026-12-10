@@ -28,7 +28,7 @@ The rules behind it are in PRESENTING.md.
 | 10 | From a goal to a single skill, every link is weighted and traceable. | 2:38–2:57 | S2 |  |
 | 11 | We check every answer key and every note before a student sees them. | 2:57–3:10 | S2 |  |
 | 12 | A skill counts as proven only after a fresh, unaided check. | 3:10–3:26 | S2 |  |
-| 13 | Plux’s proof predicts a later test better than other rules. | 3:26–3:42 | S2 | less than half as many |
+| 13 | Plux’s proof predicts a later test better than three other rules. | 3:26–3:42 | S2 | less than half as many |
 | 14 | Arena tests the goal itself: mocks, vivas and pitches. | 3:42–3:56 | S2 |  |
 | 15 | We tested our first ideas on real students’ answers and replaced all three. | 3:56–4:11 | S1 | replaced every one |
 | 16 | Plux plans within every rule, then splits the free time. | 4:11–4:24 | S1 | not one |
@@ -162,14 +162,14 @@ The rules behind it are in PRESENTING.md.
 
 **Do:** Let the card reach Proven before your last word.
 
-### 13 · Plux’s proof predicts a later test better than other rules.
+### 13 · Plux’s proof predicts a later test better than three other rules.
 **S2**
 
-**On screen:** Plux’s proof against the other rules; badges that broke, subject by subject.
+**On screen:** Four rules, each explained, scored out of 100 on picking who passes; a table of how often "done" was wrong, subject by subject.
 
-**Say:** And being strict pays off. Plux’s proof predicts a later graded test better than every rule we compared it with. And badges that break on the very next questions? In databases, less than half as many.
+**Say:** And being strict pays off. Pick one student who passed a later test and one who failed. Plux ranks them the right way 64 times in 100; the other three rules, 57 at best. And when Plux says done, in databases it is wrong less than half as often.
 
-**Land:** less than half as many
+**Land:** less than half as often
 
 ### 14 · Arena tests the goal itself: mocks, vivas and pitches.
 **S2**

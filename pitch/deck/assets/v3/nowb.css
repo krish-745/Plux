@@ -40,26 +40,26 @@
 .nowb .pg-state { position: absolute; text-align: center; font-size: 24px; font-weight: 640; color: var(--ink-3); }
 .nowb .pg-state.on { color: var(--ink); font-size: 28px; font-weight: 720; }
 
-/* ── 13 · predicts ── */
-.nowb .pd-k { position: absolute; left: 0; font-size: 28px; font-weight: 680; color: var(--ink); letter-spacing: -0.01em; }
-.nowb .pd-k span { color: var(--ink-3); font-weight: 560; }
-.nowb .pd-axis, .nowb .pd-row { stroke: var(--hair); stroke-width: 2; }
-.nowb .pd-tick { stroke: var(--ink-3); stroke-width: 2; }
-.nowb .pd-tl { fill: var(--ink-3); font-size: 20px; font-weight: 560; font-feature-settings: 'tnum'; }
-.nowb .pd-lead { stroke: var(--ink-3); stroke-width: 1.5; }
-.nowb .pd-lead.acc { stroke: var(--accent); }
-.nowb .pd-rl { fill: var(--ink-2); font-size: 23px; font-weight: 560; }
-.nowb .pd-rv { fill: var(--ink); font-weight: 700; font-feature-settings: 'tnum'; }
-.nowb .pd-us { fill: var(--accent); font-size: 30px; font-weight: 720; }
-.nowb .pd-usv { font-size: 40px; font-weight: 800; font-feature-settings: 'tnum'; }
-.nowb .pd-dot { stroke: var(--ground); stroke-width: 4; }
-.nowb .pd-dot.mute { fill: var(--mute); } .nowb .pd-dot.acc { fill: var(--accent); }
-.nowb .pd-sub { fill: var(--ink); font-size: 26px; font-weight: 640; }
-.nowb .pd-gain { stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
-.nowb .pd-tip { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.nowb .pd-bv { font-size: 24px; font-weight: 700; font-feature-settings: 'tnum'; }
-.nowb .pd-bv.mute { fill: var(--ink-2); } .nowb .pd-bv.acc { fill: var(--accent); }
-.nowb .pd-leg { fill: var(--ink-3); font-size: 19px; font-weight: 600; } .nowb .pd-leg.acc { fill: var(--accent); }
+/* ── 13 · predicts: two questions side by side ── */
+.nowb .pd-col { position: absolute; top: 0; bottom: 0; display: flex; flex-direction: column; }
+.nowb .pd-col.left { left: 0; width: 950px; }
+.nowb .pd-col.right { right: 0; width: 660px; }
+.nowb .pd-q { font-size: 32px; font-weight: 720; color: var(--ink); letter-spacing: -0.01em; }
+.nowb .pd-how { font-size: 24px; font-weight: 520; line-height: 1.4; color: var(--ink-2); margin: 12px 0 24px; min-height: 68px; }
+.nowb .pd-rule { display: grid; grid-template-columns: 440px 1fr 80px; column-gap: 24px; align-items: center; height: 122px; border-top: 2px solid var(--hair); }
+.nowb .pd-name b { display: block; font-size: 28px; font-weight: 700; color: var(--ink); }
+.nowb .pd-name span { display: block; font-size: 22px; font-weight: 520; line-height: 1.3; color: var(--ink-2); margin-top: 4px; }
+.nowb .pd-bar { position: relative; height: 22px; background: var(--hair); border-radius: 11px; }
+.nowb .pd-bar i { position: absolute; inset: 0 auto 0 0; background: var(--mute); border-radius: 11px; }
+.nowb .pd-bar em { position: absolute; left: 50%; top: -9px; bottom: -9px; width: 3px; background: var(--ink); }
+.nowb .pd-val { font-size: 42px; font-weight: 800; color: var(--ink-2); text-align: right; font-feature-settings: 'tnum'; }
+.nowb .pd-rule.us .pd-name b, .nowb .pd-rule.us .pd-val { color: var(--accent); }
+.nowb .pd-rule.us .pd-bar i { background: var(--accent); }
+.nowb .pd-row { display: grid; grid-template-columns: 1fr 200px 180px; align-items: center; height: 142px; border-top: 2px solid var(--hair); }
+.nowb .pd-row.pd-th { height: 80px; border-top: 0; font-size: 22px; font-weight: 680; line-height: 1.25; color: var(--ink-2); text-align: center; }
+.nowb .pd-n { font-size: 64px; font-weight: 800; color: var(--ink-2); text-align: center; font-feature-settings: 'tnum'; }
+.nowb .pd-row .us { color: var(--accent); }
+.nowb .pd-foot { margin-top: auto; font-size: 22px; font-weight: 520; line-height: 1.35; color: var(--ink-3); }
 
 /* ── 19 · bento: tiles are the product's matte card stock, each holding one drawn claim ── */
 .nowb .nb-bento { flex: 1; display: grid; gap: 18px; grid-template-columns: 540px 1fr 1fr; grid-template-rows: 1fr 1fr; min-height: 0; }
@@ -101,12 +101,6 @@
    present mode once their step is shown; their last frame is the static design. ── */
 .nowb svg [data-m] { transform-box: fill-box; transform-origin: 50% 50%; }
 .nowb { --ez-walk: cubic-bezier(.65, 0, .35, 1); --ez-expo: cubic-bezier(.16, 1, .3, 1); }
-/* 13 · the Plux dot travels from the coin flip; badge lines are pulled left with the amber dot on their head */
-html.present .nowb .pd-plux.m-shown { animation: nb-from 1100ms var(--ez-expo) 420ms both; }
-html.present .nowb .pd-head.m-shown { animation: nb-from 900ms var(--ez-expo) var(--dl) both; }
-html.present .nowb .pd-gain.m-shown { stroke-dasharray: 1 1; animation: nb-pull 900ms var(--ez-expo) var(--dl) both; }
-@keyframes nb-from { from { translate: var(--from) 0; } to { translate: 0 0; } }
-@keyframes nb-pull { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 /* bento · runs 2 and 3 print left to right */
 html.present .nowb .bc-run.m-shown { animation: nb-print 700ms cubic-bezier(.33, 1, .68, 1) var(--pd, 0ms) both; }
 .nowb .bc-run[data-d="1100"] { --pd: 1100ms; } .nowb .bc-run[data-d="1500"] { --pd: 1500ms; }
