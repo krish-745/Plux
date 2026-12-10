@@ -11,7 +11,7 @@ import samples as SMP
 D = Path(__file__).resolve().parents[2]
 
 T_SYS = 'One machine runs it all. Only one call ever leaves it.'
-T_ENG = 'One laptop, half a cent a turn, the same plan every time.'
+T_ENG = 'One laptop, half a rupee a turn, the same plan every time.'
 T_PER = 'Every plan starts from the student’s own record, goal and week.'
 T_MAS = 'A skill is proven by a fresh check, and the proof is kept fresh.'
 T_DAT = '17,147 questions, and 99% of their answer keys checked twice.'
@@ -200,6 +200,23 @@ def pages():
     g += '<rect class="pg-hit" x="282" y="45" width="116" height="11" rx="4"/>'
     return g
 
+WEEK = [[(0, 2, 'mute'), (3, 1, 'acc')], [(1, 1, 'acc'), (2, 2, 'mute')], [(0, 1, 'mute'), (2, 2, 'acc')], [(0, 3, 'mute')], [(1, 2, 'acc'), (3, 1, 'mute')]]
+
+
+def week(x, y, w, h, days=True):
+    """A small weekly plan (illustrative): five days, coursework in grey and goal work in amber. Every call draws the same week."""
+    top, pad = (30 if days else 5), (10 if days else 6)
+    cw, rh = (w - 2 * pad) / 5, (h - top - (10 if days else 5)) / 4
+    o = f'<rect class="wk-f" x="{x}" y="{y}" width="{w}" height="{h}" rx="{10 if days else 6}"/>'
+    for d, blocks in enumerate(WEEK):
+        cx = x + pad + d * cw
+        if days:
+            o += f'<text class="wk-d" x="{cx + cw / 2:.1f}" y="{y + 21}" text-anchor="middle">{"MTWTF"[d]}</text>'
+        for s, n, c in blocks:
+            o += f'<rect class="mb-{c}" x="{cx + 1.5:.1f}" y="{y + top + s * rh + 1:.1f}" width="{cw - 3:.1f}" height="{n * rh - 2:.1f}" rx="{3 if days else 1.5}"/>'
+    return o
+
+
 # ── Data ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 def data():
     _n[0] = 0
@@ -238,12 +255,16 @@ def data():
     t.append(tile('3 / 3 / 5 / 5',
         head('user', 'Students we asked') + '<div class="bn-fig"' + M('place', 340) + '>' + svg('0 0 640 150', sq) + '</div>'
         + cap('Every design choice starts from what students told us.')))
-    gaps = (f'<text class="mb-l" x="0" y="30">Learning objectives</text><text class="mb-bad" x="470" y="30" text-anchor="end">0 of 132 courses</text>'
-            f'<text class="mb-l" x="0" y="80">Reworded copies caught</text><text class="mb-bad" x="470" y="80" text-anchor="end">7 of 10</text>'
-            f'<text class="mb-l" x="0" y="130">Edge cases, 2+ profiles</text><text class="mb-bad" x="470" y="130" text-anchor="end">60%</text>')
+    # ready to practise: two shares, each bar drawn to its true length
+    pr = ''
+    for i, (lab, n, d, v) in enumerate([('Goal skills with questions', 1727, 1760, '98.1%'), ('Questions with a hint', 16994, 17147, '99.1%')]):
+        y = i * 78
+        pr += (f'<text class="mb-l" x="0" y="{y + 22}">{lab}</text><text class="mb-n" x="470" y="{y + 22}" text-anchor="end">{v}</text>'
+               f'<rect class="mb-bg" x="0" y="{y + 36}" width="470" height="16"/>'
+               f'<rect class="mb-v"{M("grow", 380 + i * 80)} x="0" y="{y + 36}" width="{n / d * 470:.1f}" height="16"/>')
     t.append(tile('3 / 5 / 5 / 7',
-        head('alert', 'Still thin') + '<div class="bn-fig">' + svg('0 0 480 150', gaps) + '</div>'
-        + cap('We publish the weak spots too, and these are next.')))
+        head('flag', 'Ready to practise') + '<div class="bn-fig">' + svg('0 0 480 140', pr) + '</div>'
+        + cap('Almost every skill a goal needs has questions, and almost every question has a hint.')))
     return grid(*t, cls='bn-dat')
 
 
@@ -265,33 +286,26 @@ def engineering():
     t.append(tile('1 / 1 / 5 / 3',
         head('servers', 'One laptop') + '<div class="bn-fig">' + svg('0 0 456 318', lap) + '</div>'
         + f'<div class="bn-logos">{logos}</div>' + say('One command starts it all. No GPU.'), 'bn-hero'))
-    tt = 0.0357
+    tt = -0.022   # the coin is filled to 49 paise of a rupee
     h = math.sqrt(1 - tt * tt)
     coin = lambda cx, cy, r, cls='': (f'<circle class="cn-rim {cls}" cx="{cx}" cy="{cy}" r="{r}"/>'
                                       f'<path class="cn-half {cls}" d="M{cx + tt * r:.2f} {cy - h * r:.2f} '
-                                      f'A{r} {r} 0 1 0 {cx + tt * r:.2f} {cy + h * r:.2f} Z"/>')
-    cost = coin(104, 104, 96, 'big') + '<text class="cn-l" x="104" y="244" text-anchor="middle">0.52¢ a turn</text>'
+                                      f'A{r} {r} 0 0 0 {cx + tt * r:.2f} {cy + h * r:.2f} Z"/>')
+    cost = coin(104, 104, 96, 'big') + '<text class="cn-l" x="104" y="244" text-anchor="middle">₹0.49 a turn</text>'
     cost += '<text class="cn-op" x="268" y="124" text-anchor="middle">×</text>'
     cost += f'<g{M("place", 480)}>' + ''.join(coin(336 + (i % 11) * 26, 18 + (i // 11) * 24.5, 9.5) for i in range(88)) + '</g>'
-    cost += '<text class="cn-l" x="466" y="244" text-anchor="middle">88 real turns</text>'
+    cost += '<text class="cn-l" x="466" y="244" text-anchor="middle">88 test messages</text>'
     cost += '<text class="cn-op" x="686" y="124" text-anchor="middle">=</text>'
-    cost += f'<text class="cn-sum"{M("count", 480)} x="868" y="134" text-anchor="middle">$0.46</text>'
+    cost += f'<text class="cn-sum"{M("count", 480)} x="868" y="134" text-anchor="middle">₹43</text>'
     cost += '<text class="cn-l" x="868" y="244" text-anchor="middle">in all</text>'
-    t.append(tile('1 / 3 / 3 / 7', head('tag', 'About half a cent a turn') + '<div class="bn-fig">' + svg('0 0 1000 250', cost) + '</div>'))
-    widths = [rnd.choice((2, 2, 3, 5, 7)) for _ in range(70)]
-    gaps = [rnd.choice((3, 4, 6)) for _ in range(70)]
-    bar = ''
-    for r in range(3):
-        x, y = 86, 4 + r * 50
-        dd = (None, 900, 1200)[r]
-        bar += f'<text class="bc-l"{M("fade", dd) if dd else ""} x="0" y="{y + 26}">Run {r + 1}</text><g{M("fade", dd) if dd else ""}>'
-        for w_, g in zip(widths, gaps):
-            bar += f'<rect class="bc-b" x="{x}" y="{y}" width="{w_}" height="36"/>'
-            x += w_ + g
-        bar += '</g>'
-    bw = 86 + sum(widths) + sum(gaps)
-    t.append(tile('3 / 3 / 5 / 5', head('lock', 'The same plan') + '<div class="bn-fig">' + svg(f'0 0 {bw} 144', bar) + '</div>'
-                  + cap('Byte for byte, on every re-run.')))
+    t.append(tile('1 / 3 / 3 / 7', head('tag', 'About half a rupee a turn') + '<div class="bn-fig">' + svg('0 0 1000 250', cost) + '</div>'))
+    same = ''
+    for r in range(3):   # the same week, planned three times: plan = plan = plan
+        x, mo = r * 190, M('fade', (300, 900, 1200)[r])
+        same += f'<g{mo}>' + (f'<text class="wk-eq" x="{x - 23}" y="80" text-anchor="middle">=</text>' if r else '')
+        same += week(x, 0, 144, 132) + f'<text class="bc-l" x="{x + 72}" y="160" text-anchor="middle">Run {r + 1}</text></g>'
+    t.append(tile('3 / 3 / 5 / 5', head('lock', 'The same plan') + '<div class="bn-fig">' + svg('0 0 524 166', same) + '</div>'
+                  + cap('Same student, same details: Plux makes exactly the same plan every time.')))
     sc = lambda s: 20 + s / 16 * 440
     lt = (f'<line class="ax" x1="20" y1="64" x2="460" y2="64"/>'
           f'<rect class="lt-band"{M("grow", 420)} x="{sc(0):.0f}" y="52" width="{sc(7.1) - sc(0):.0f}" height="24" rx="12"/>'
@@ -301,7 +315,7 @@ def engineering():
           f'<text class="ax-t" x="{sc(7.1):.1f}" y="104" text-anchor="middle">95% under 7.1 s</text>'
           f'<text class="ax-t" x="{sc(15.2):.1f}" y="104" text-anchor="middle">slowest 15.2 s</text>')
     t.append(tile('3 / 5 / 5 / 7', head('clock', 'A real agent turn') + '<div class="bn-fig">' + svg('0 0 480 120', lt) + '</div>'
-                  + cap('88 turns with the real model: 3.7 seconds on average.')))
+                  + cap('88 test messages on GPT-5.6 Terra: 3.7 seconds on average.')))
     return grid(*t, cls='bn-eng')
 
 
@@ -417,18 +431,13 @@ def plux():
     cs = coin(24, 30, 22) + '<text class="mx-op" x="64" y="40" text-anchor="middle">×</text>'
     cs += f'<g{M("place", 560)}>' + ''.join(coin(88 + (i % 11) * 10.5, 4 + (i // 11) * 7.4, 3.3) for i in range(88)) + '</g>'
     cs += '<text class="mx-op" x="222" y="40" text-anchor="middle">=</text>'
-    cs += f'<text class="mx-sum" x="246" y="45">$0.46</text>'
-    t.append(mt('1 / 6 / 2 / 8', 'Half a cent a turn', svg('0 0 378 60', cs), '0.52¢ × 88 real turns'))
-    rnd = random.Random(5709)
-    ws = [rnd.choice((2, 2, 3, 4, 6)) for _ in range(54)]; gs = [rnd.choice((2, 3, 4)) for _ in range(54)]
-    bc = ''
+    cs += f'<text class="mx-sum" x="246" y="45">₹43</text>'
+    t.append(mt('1 / 6 / 2 / 8', 'Half a rupee a turn', svg('0 0 378 60', cs), '₹0.49 × 88 test messages'))
+    same = ''
     for r in range(3):
-        x, y = 0, r * 18
-        bc += f'<g{M("fade", 560 + r * 160)}>'
-        for w_, g in zip(ws, gs):
-            bc += f'<rect class="bc-b" x="{x}" y="{y}" width="{w_}" height="13"/>'; x += w_ + g
-        bc += '</g>'
-    t.append(mt('2 / 6 / 3 / 8', 'The same plan', svg(f'0 0 {sum(ws) + sum(gs)} 49', bc), 'Byte for byte, on every re-run'))
+        x = r * 132
+        same += f'<g{M("fade", 560 + r * 160)}>' + (f'<text class="mx-op" x="{x - 19}" y="37" text-anchor="middle">=</text>' if r else '') + week(x, 0, 94, 50, False) + '</g>'
+    t.append(mt('2 / 6 / 3 / 8', 'The same plan', svg('0 0 358 50', same), 'Same details in, same plan out'))
     lap = ('<rect class="lt-lid" x="18" y="2" width="128" height="86" rx="8"/><rect class="lt-scr" x="24" y="8" width="116" height="74" rx="3"/>'
            '<path class="lt-base" d="M2 94 H162 L156 102 Q154 104 150 104 H14 Q10 104 8 102 Z"/>')
     for i in range(4):

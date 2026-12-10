@@ -16,7 +16,7 @@ TITLES = {
     'We replaced our own first ideas after testing them on real students.': 'We tested our first ideas on real students’ answers and replaced all three.',
     'Every plan follows every institute rule, then splits the week’s remaining time between coursework and the student’s goal.': 'Plux plans within every rule, then splits the free time.',
     'Across Adobe’s 8 test cases, the plan changed 21 times and refused the 3 it should have.': 'Adobe’s 8 cases on 3 students: 21 plans changed, 3 refused.',
-    'Plux runs on one laptop, costs half a cent a turn, and gives the same plan every time.': 'One laptop, half a cent a turn, the same plan every time.',
+    'Plux runs on one laptop, costs half a cent a turn, and gives the same plan every time.': 'One laptop, half a rupee a turn, the same plan every time.',
     'Three things Plux still gets wrong, and what we do about each.': 'Three things Plux still gets wrong, and our fix for each.',
     'Interviews: 27 of 30 made a plan. 21 dropped it, 17 restarted.': '27 of 30 made a plan. 21 dropped it, 17 restarted.',
     'Goals move: 49 of 92 changed their main goal, 22 of them twice or more.': '49 of 92 students changed their main goal.',

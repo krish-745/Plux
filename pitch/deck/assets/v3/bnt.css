@@ -77,7 +77,8 @@
 .bnt .cn-op { fill: var(--ink-3); font-size: 56px; font-weight: 500; }
 .bnt .cn-sum { fill: var(--ink); font-size: 88px; font-weight: 780; letter-spacing: -0.03em; font-feature-settings: 'tnum'; }
 .bnt .bc-l { fill: var(--ink-3); font-size: 20px; font-weight: 600; }
-.bnt .bc-b { fill: var(--ink); }
+.bnt .wk-f { fill: var(--ground); stroke: var(--ink-3); stroke-width: 1.5; } .bnt .wk-d { fill: var(--ink-3); font-size: 14px; font-weight: 700; }
+.bnt .wk-eq { fill: var(--ink); font-size: 36px; font-weight: 600; }
 .bnt .bn-logos { display: flex; gap: 22px; justify-content: center; color: var(--ink-2); flex: none; padding: 4px 0 6px; }
 .bnt .bn-logo { display: block; }
 
@@ -118,6 +119,7 @@
 .bnt .sc-c figcaption { font-size: 20px; font-weight: 640; color: var(--ink-3); }
 .bnt .sc-c.proven figcaption, .bnt .sc-c.advanced figcaption { color: var(--accent); }
 .bnt .sc-c.proven img { max-height: 236px; }
+.bnt .sc-c.advanced img { height: 245px; max-height: none; flex: none; }   /* its picture has more glow padding: this makes the card itself match Proven */
 /* notes: a note and its page */
 .bnt .pg-note { fill: var(--ground); stroke: var(--hair); stroke-width: 1.5; }
 .bnt .pg-pg { fill: var(--ground); stroke: var(--ink-3); stroke-width: 1.2; }
@@ -187,6 +189,7 @@
 .bnt .mx-ch p b { margin-left: auto; font-size: 18px; font-weight: 760; color: var(--ink); font-feature-settings: 'tnum'; }
 .bnt .mx-card { max-height: 164px; margin: 0 -26px; }
 .bnt .mx-card.proven { max-height: 180px; }
+.bnt .mx-card.advanced { height: 187px; max-height: none; }
 .bnt .mx-ch { gap: 6px 14px; }
 .bnt .mx-ch p { gap: 6px; font-size: 15px; min-width: 0; }
 .bnt .mx-ch p b { font-size: 17px; }

@@ -472,7 +472,7 @@ def system():
     o.append(g([p('M540 510 V 600 H 1300', 'ax-wire ax-acc-w'), t(900, 586, 'every model call, foreground or background', 'ax-s', 'middle'),
                 r(1306, 530, 24, 140, 'ax-door', 12), p('M1336 600 H 1478', 'ax-wire ax-acc-w', 'marker-end="url(#ax-tip-a)"'),
                 t(1290, 548, 'Model door', 'ax-h4 ax-acc', 'end'), tl(1284, 640, ['strips personal details,', 'caches, 8 calls at once'], 'ax-s', 'end', 25),
-                ci(1560, 600, 76, 'ax-ghost'), logo('openai', 1536, 576, 48), t(1560, 712, 'Model provider', 'ax-h4', 'middle'), t(1560, 740, 'the only call out', 'ax-s', 'middle')], step=3))
+                ci(1560, 600, 76, 'ax-ghost'), logo('openai', 1536, 576, 48), t(1560, 704, 'GPT-5.6 Terra', 'ax-h4', 'middle'), t(1560, 730, 'and text-embedding-3-large', 'ax-s', 'middle'), t(1560, 755, 'the only calls out', 'ax-s', 'middle')], step=3))
     o.append(g([ci(40 + 9, 693, 8, 'ax-node-m'), t(72, 700, 'calls the model', 'ax-l'), ci(300, 693, 6, 'ax-node-c'), t(322, 700, 'plain code', 'ax-l')]))
     return stage(''.join(o))
 
@@ -770,7 +770,7 @@ def scale():
 # E10 (A38 slot) · time and cost, measured
 T_A38 = 'Real agent turns: 3.7 s on average, 15.2 s at worst.'
 T_A39 = 'What it costs, measured and estimated.'
-N_TIME = 'A real turn takes 3.7 s on average and costs about half a cent.'
+N_TIME = 'A real turn takes 3.7 s on average and costs about half a rupee.'
 
 
 def timecost():
@@ -787,22 +787,22 @@ def timecost():
         x = X0 + v * PX
         o.append(g([ci(x, RY, 11, 'ax-node-acc' if c else 'ax-node-c'), t(x, RY - 52, f'{v:g} s', 'ax-num ' + c, 'middle'), t(x, RY - 24, lab, 'ax-s', 'middle')], m='place'))
     # cost on a log ladder
-    o.append(t(0, 390, 'WHAT IT COSTS, ON A LOG SCALE', 'lbl-eyebrow'))
+    o.append(t(0, 390, 'WHAT IT COSTS, ON A LOG SCALE · ₹92.5 TO THE DOLLAR', 'lbl-eyebrow'))
     LY, LX0, LX1 = 560, 0, 1600
-    lg = lambda v: LX0 + (math.log10(v) + 4) / 5 * (LX1 - LX0)
+    lg = lambda v: LX0 + (math.log10(v) + 2) / 5 * (LX1 - LX0)   # rupees, 0.01 to 1,000
     L = [ln(LX0, LY, LX1, LY, 'ax-rule')]
-    for e, lab in ((-4, '$0.0001'), (-3, '$0.001'), (-2, '1¢'), (-1, '10¢'), (0, '$1'), (1, '$10')):
+    for e, lab in ((-2, '₹0.01'), (-1, '₹0.1'), (0, '₹1'), (1, '₹10'), (2, '₹100'), (3, '₹1,000')):
         x = lg(10 ** e)
         L += [ln(x, LY - 8, x, LY + 8, 'ax-rule'), t(x, LY + 40, lab, 'ax-s', 'middle')]
     o.append(g(L))
-    pts = [(0.00017, '$0.00017', 'a side question', '', 'measured'), (0.0052, '$0.0052', 'a turn', 'ax-acc', 'measured'),
-           (0.10, '~$0.10', 'a student’s day', '', r'\$0.0052 \times 20\ \text{turns} \approx \$0.10'),
-           (2.60, '≤ $2.60', 'a whole day', '', r'\$0.0052 \times 500\ \text{calls, the cap} = \$2.60')]
+    pts = [(0.0154, '₹0.015', 'a side question', '', 'measured'), (0.486, '₹0.49', 'a turn', 'ax-acc', 'measured'),
+           (9.8, '~₹10', 'a student’s day', '', '₹0.49 × 20 turns ≈ ₹10'),
+           (245, '≤ ₹245', 'a whole day', '', '₹0.49 × 500 calls, the cap = ₹245')]
     for k, (v, n, lab, c, note) in enumerate(pts):
         x = lg(v)
         o.append(g([ci(x, LY, 11, 'ax-node-acc' if c else 'ax-node-c'), t(x, LY - 70, n, 'ax-num ' + c, 'middle'), t(x, LY - 42, lab, 'ax-s', 'middle'),
-                    (t(x, LY + 78, note, 'ax-s', 'middle') if k < 2 else mx(x - 220, LY + 56, 440, 44, tex(note), 24, 'ax-tex-s', 'middle'))], step=1 if k < 2 else 2))
-    o.append(g([t(lg(2.60), LY + 136, 'an estimate', 'ax-s', 'middle')], step=2))
+                    t(x, LY + 78, note, 'ax-s', 'middle')], step=1 if k < 2 else 2))
+    o.append(g([t(lg(245), LY + 112, 'an estimate', 'ax-s', 'middle')], step=2))
     return stage(''.join(o))
 
 # A40 · safety, as the paths a message can take (the guard runs before any model call)

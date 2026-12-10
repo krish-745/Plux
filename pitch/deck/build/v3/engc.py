@@ -482,7 +482,7 @@ def arch():
     px = 1560
     outl = f'<line class="ec-out" x1="{R + 14}" y1="{DOOR}" x2="{px - 58}" y2="{DOOR}" marker-end="url(#ec-tip)"/>'
     prov = [f'<circle class="ec-provider" cx="{px}" cy="{DOOR}" r="46"/>', ic('spark', px - 16, DOOR - 16, 32, 'ec-ic'),
-            txt(px, DOOR + 88, 'Model', 'ec-colh', 'middle'), txt(px, DOOR + 118, 'the only call out', 'ec-l3', 'middle'),
+            txt(px, DOOR + 88, 'GPT-5.6 Terra', 'ec-colh', 'middle'), txt(px, DOOR + 118, 'the only call out', 'ec-l3', 'middle'),
             txt(R + 40, 250, 'Model door', 'ec-colh ec-acc'),
             txt(R + 40, 282, 'strips personal details', 'ec-l3'),
             txt(R + 40, 310, 'caches, 8 calls at once', 'ec-l3')]

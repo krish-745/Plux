@@ -19,7 +19,7 @@ W, H = 1696, 750
 T_LOOP = 'Plux updates one plan at four speeds.'
 T_PROOF = 'A skill counts as proven only after a fresh, unaided check.'
 T_PRED = 'Plux’s proof predicts a later test better than other rules.'
-T_ENG = 'One laptop, half a cent a turn, the same plan every time.'
+T_ENG = 'One laptop, half a rupee a turn, the same plan every time.'
 
 
 def M(kind=None, step=None, d=None, **kw):
