@@ -42,7 +42,8 @@
   const fit = () => root.style.setProperty('--k', Math.min(innerWidth / 1920, innerHeight / 1080));
   const stepOf = (el) => parseInt(el.dataset.step || '0', 10);
   const actors = (s) => [...s.querySelectorAll('[data-m],[data-step],[data-cascade]')];
-  const maxStep = (s) => actors(s).reduce((m, el) => Math.max(m, stepOf(el)), 0);
+  const AP = () => true;   // every slide is one click: each build plays on arrival, in its step order
+  const maxStep = (s) => AP(s) ? 0 : actors(s).reduce((m, el) => Math.max(m, stepOf(el)), 0);
 
   /* ---------- one element's arrival ---------- */
   const ON = (d) => [{ opacity: 0, offset: 0 }, { opacity: 1, offset: Math.min(0.04, 16 / Math.max(d, 1)) }, { opacity: 1 }]; // binary pop, not a fade
@@ -112,15 +113,16 @@
 
   /* ---------- builds ---------- */
   function reveal(s, n, base) {
-    let t = base, g = 60, spent = 0;
+    let t = base, g = 60, spent = 0; const ap = AP(s);
     actors(s).forEach((el) => {
-      if (stepOf(el) !== n || el.parentElement.closest('[data-cascade]')) return;   // cascade children play with their parent
+      if ((ap ? n !== 0 : stepOf(el) !== n) || el.parentElement.closest('[data-cascade]')) return;   // cascade children play with their parent
       el.classList.remove('m-done'); el.classList.add('m-shown');
-      play(el, t);
+      play(el, t + (ap ? stepOf(el) * 420 : 0));
       if (!el.dataset.d && spent < 500) { t += g; spent += g; g *= 0.84; }   // total stagger ≤ 500ms
     });
   }
   function settle(s, upto) {   // final frame, no motion (going back, or reduced motion)
+    if (AP(s) && upto >= 0) upto = 1e9;
     actors(s).forEach((el) => { if (stepOf(el) <= upto) el.classList.add('m-shown', 'm-done'); else el.classList.remove('m-shown', 'm-done');   // m-done: shown without motion, so CSS keyframes gated on .m-shown:not(.m-done) don't replay
       if (el.dataset.fin) el.textContent = el.dataset.fin; });
   }
@@ -237,7 +239,13 @@
     else if (k === 'f' || k === 'F') { document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen(); }
     else if (k === 'Escape' || k === 'p' || k === 'P') leavePresent();
   });
-  addEventListener('click', (e) => { if (root.classList.contains('present') && !e.target.closest('a,button,video')) next(); });
+  addEventListener('click', (e) => {
+    if (!root.classList.contains('present') || e.target.closest('a,button,video')) return;
+    const li = e.target.closest('.foot .topnav li');   // a nav item jumps to the first slide of its section
+    if (li) { const idx = [...li.parentElement.querySelectorAll(':scope > li')].indexOf(li), t = slides.findIndex((s) => navOn(s)[1] === idx);
+      if (t >= 0 && t !== cur) { flush(); go(t, { jump: true, complete: false }); } return; }
+    next();
+  });
   if (Q.has('present')) (document.fonts ? document.fonts.ready : Promise.resolve()).then(enterPresent);
   window.PluxMotion = { go: (n) => go(slides.findIndex((s) => s.dataset.n === String(n))), next, prev, enterPresent };
 })();
