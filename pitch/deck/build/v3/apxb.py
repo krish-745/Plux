@@ -609,7 +609,9 @@ def s_cases():
         for j, c in enumerate(cells):
             html += box(cx0 + j * cw, y + 12, cw - 40, c, 'ab-cell' + (' good' if last else ''), '', M('rise', d=30 * i))
     html += box(cx0, y0 + 8 * rh + 24, 1250, 'Why refuse: without its required electives (case 2) or a compulsory course (case 8), the student can’t finish the degree. '
-                'Plux names the rule and keeps the old plan. These 6 refusals are the right answer, not failed tests.', 'ab-cell')
+                'Plux names the rule and keeps the old plan. These 6 refusals are the right answer, not failed tests. '
+                '8 cases × 3 students = 24 edits: 18 applied, 6 refused, run on the new core loop. The three students are synthetic. '
+                'Slide 23’s “3 of 3” rows are cases 1, 4, 7 and 6: the plan moved the right way for all three students.', 'ab-cell')
     return stage(o, html)
 
 
